@@ -12,6 +12,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-11-dk-utilidades/` | Comercial de 45 s "O tempo passa" pra DK Utilidades (relógio, globo, estátuas de mármore, preto e ouro), feito por código com recorte de fundo verde | filme completo de 38 s; produtos ainda são vídeos de banco e falta o contato |
 | `2026-11-aranha-primeira-pessoa/` | Homem-Aranha balançando na teia **em primeira pessoa**, pôr do sol em Nova York, 10 s em 1080p com som. Cidade 3D em WebGL renderizada quadro a quadro (sombras do sol, vidro que reflete, caixas d'água), desfoque de movimento por subquadros, som sintetizado (vento, thwip) | v1 |
 | `2026-11-gojo-distractions/` | Speed edit estilo tutorial de Photoshop no Gojo, mesma estrutura e música ("Distractions") da referência: letra escrita dentro das cenas (óculos, testa, braços abertos), Gojo saindo da tela do PC, pôster vermelho com card da música | v1 |
+| `2026-11-ferrari-speed-ramp/` | Edit 9:16 de uma LaFerrari no estilo do tutorial de CapCut: rampa de velocidade 6x→0,1x e volta de ré, carro recortado do próximo plano entrando por cima, cortes na batida, música do tutorial sem a narração (Spleeter) | v1 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
