@@ -205,3 +205,8 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - Já tem site: se for proposta, é reformulação (preço a combinar, porte bem maior que comércio local). Pendências no README da pasta.
 - Status: prévia pronta, nada enviado.
 
+## Panificadora e Pizzaria Oliveira · lead (29/11/2026)
+- Padaria + pizzaria, WhatsApp Business **+55 77 9851-6911** ("Responde rapidamente"; o link é `wa.me/557798516911`, como o WhatsApp mostra). DDD 77 (sudoeste/oeste da Bahia), **cidade não informada**. Horário no perfil: **domingo 05:40–11:00 e 17:00–23:00** (outros dias não apareciam no print).
+- Catálogo do WhatsApp (print): pizza meio a meio, pizza de calabresa (com azeitona e cebola), cupcake azul com cereja, dois doces enrolados com morango (um claro, um de chocolate com granulado) e uma página do cardápio impresso com a **Vegetariana** (mussarela, pimentão, cebola, molho, azeitona, ervilha, tomate, palmito, milho e orégano).
+- O Davi mandou o print + prompt "Projeto Oliveira, experiência digital de alto padrão". Prévia em `sites/oliveira` (medalha 3D do logo + topo dia/noite, a farinha soprada que revela a pizza em fatias, pedido pelo relógio do dia com meio a meio e sacola) + `oliveira-arquivo-unico.html` (2,0 MB). Pendências no README da pasta (cidade, endereço, horário da semana, cardápio e preços, entrega, fotos da casa, Instagram).
+- Status: prévia pronta, nada enviado.
