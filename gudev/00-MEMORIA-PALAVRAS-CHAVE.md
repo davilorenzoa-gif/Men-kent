@@ -339,5 +339,4 @@ Depois o Davi avisou que a referência certa era outra (edit pronto de 44,5 s co
 
 ## 28/11/2026: Ferrari speed ramp (pessoal, não é GuDev)
 Palavras: Ferrari, LaFerrari, CapCut, tutorial, speed ramp, curva de velocidade, 6x 0,1x, duplicar e inverter, overlay, remover fundo, keyframe, ease out, carro recortado, 9:16, Spleeter, separar voz, narração, sherpa-onnx, isnet-general-use.
-O Davi pediu pra editar direto no CapCut (não dá: sessão na nuvem sem a tela dele). Feito por código em `Vídeos Davi/2026-11-ferrari-speed-ramp/ferrari-edit.mp4` (22 s, 1080×1920). A música do tutorial tinha narração por cima: separada com Spleeter (sherpa-onnx). Detalhes no README da pasta.
-
+O Davi pediu pra editar direto no CapCut (não dá: sessão na nuvem sem a tela dele). Feito por código em `Vídeos Davi/2026-11-ferrari-speed-ramp/ferrari-edit.mp4` (22 s, 1080×1920). A música do tutorial tinha narração por cima: separada com Spleeter (sherpa-onnx). Detalhes no README da pasta. Revisão v2 (29/11): `ferrari-edit-v2.mp4`, sem congelar (rampa só nas pontas), sem ré, 2 entradas de recorte, exposição igualada por take, 11 planos sem repetir. Palavras: revisão profissional, congelado, exposição por take, empurrão de câmera.
