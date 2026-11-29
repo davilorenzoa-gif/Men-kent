@@ -185,6 +185,7 @@ O prompt do getlayers aponta pra .glb/.png em `api.getlayers.ai`, que dá 403 aq
 
 ## 18/11/2026: GSAP + transform no CSS (vinheta do Jimmy Neutron)
 Elemento com `transform:translateX(-120%) skewX(...)` no CSS e animado com `xPercent` no GSAP: o GSAP leu o -120% como `x` em px e somou, as faixas nunca entraram na tela. Regra: posição inicial de algo animado pelo GSAP vai no `gsap.set`, nunca no CSS.
+- **Aconteceu de novo na King Lanches (29/11):** o título da abertura fica escondido pelo CSS (`.js.intro ... translateY(110%)`, pra não piscar antes do JS) e o GSAP somou isso ao `yPercent`; o título só aparecia no fim. Quando o CSS precisa esconder antes do JS, zere no set: `gsap.set(el, { y: 0, yPercent: 110 })` e anime `{ y: 0, yPercent: 0 }`.
 - **Líquido com ondas (Névoa, 24/11/2026):** empurrar só a 1ª e a última coluna da onda a cada quadro de sacudida cria um serrote regular e artificial. Espalhar o impulso em ~8 colunas (perfil gaussiano) e somar um pouco de difusão na velocidade. O balanço principal tem que ter limite (±0,5 rad) e amortecimento ~0,1, senão continua inclinado com o frasco parado.
 - **Vidro em 3D (Névoa, 24/11/2026):** vidro só fica crível com contraste no ambiente. Estúdio todo claro = vidro cinza chapado; laterais escuras + softboxes estreitos é que desenham as faixas da espessura nas quinas. Líquido com muito "espalhamento" vira leite: deixar quase só absorção. Teste no Playwright roda a GPU emulada na CPU: o FPS medido aqui não vale pro celular (a resolução adaptativa cai pra 0,7× no teste).
 
@@ -212,3 +213,10 @@ A bandeja da encomenda ficava `position:sticky` no celular pra pessoa ver ela en
 ## 27/11/2026: faca toda preta no celular (Fio)
 No Playwright a faca saía com o HDRI; no app do Davi, toda preta. Causa: o `EXRLoader.load()` busca o `data:` com `fetch`, e o visualizador do app bloqueia isso (CSP `connect-src`). Sem ambiente, metal com `metalness: 1` reflete o nada = preto. Reproduzido aqui com `<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">`.
 **Regra:** em arquivo único, nunca carregar asset com `fetch`/loader por URL. Decodificar o base64 na mão e usar `loader.parse(buffer)` (HDRI, glTF, áudio). E sempre um ambiente reserva (`RoomEnvironment`) já no 1º quadro. **Testar toda prévia 3D com essa meta de CSP antes de mandar.**
+
+## 29/11/2026: King Lanches (carrinho, recorte e prévia)
+- **`hidden` não esconde se a classe tem `display`:** o campo de endereço (`<label class="campo" hidden>`, com `.campo{display:grid}`) aparecia com "Retirada" marcada. Todo site com JS que usa `hidden`: `[hidden]{display:none!important}` no começo do CSS.
+- **Pillow 13: `Image.fromarray()` sai só leitura pro `ImageDraw.floodfill`:** o preenchimento não grava e não dá erro (o logo saiu com fundo branco). Usar `Image.fromarray(...).copy()`.
+- **Recorte de foto daqui:** o Hugging Face dá 403, mas o modelo do rembg baixa do GitHub (`github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx`, entrada 1024, normalização `(x − 0,5)/1`). Recortou hambúrguer limpo (alface, bacon, cheddar escorrendo). Script em `sites/king-lanches/ferramentas/preparar_fotos.py`.
+- **Foto que o JS monta (cardápio) não entra na prévia de arquivo único:** a `previa_embutida.py` só troca `src="img/..."` que está no HTML. Pôr as fotos num `<div hidden id="fotos">` com `<img loading="lazy">` (não baixa no site normal) e o JS pega o `src` de lá.
+- **Cardápio lido de print pequeno:** nome e preço dá pra ler ampliando 4 a 8x com nitidez; descrição de letra miúda não. O que não dá pra ler com certeza vira `null` ("a confirmar") e a leitura fica num campo interno `conferir`, nunca no site.

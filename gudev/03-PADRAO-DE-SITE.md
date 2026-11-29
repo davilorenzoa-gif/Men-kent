@@ -142,6 +142,10 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
   - "põe a mesa": a rolagem troca Café/Lanche/Festa, toalha muda e os pratos (fotos do catálogo) saem e entram girando;
   - "monte a bandeja (v2: no celular não fica presa, os controles de pessoas e itens ficam colados embaixo dela)": nº de pessoas enche a bandeja de forminhas (favo de mel, do centro pra fora) com recortes das fotos reais dentro (`background-position` sorteado), boleira no meio se pedir bolo.
   - técnica: imagem usada só pelo JS entra num `<div hidden>` com `<img>`, senão o `arquivo_unico.py` não embute.
+- **King Lanches** (lead, hamburgueria, `sites/king-lanches`, 29/11/2026, JS puro + GSAP + Lenis, HTML único):
+  - brasa: o hambúrguer recortado começa como silhueta e uma linha de fogo sobe e acende ele (gradiente animado com `mask-image` = a própria foto, posta pelo JS com o `currentSrc`); fagulhas em canvas (`lighter` + sprite) atrás e na frente, o mouse abana, o toque solta faíscas;
+  - coroa de maionese: seção presa, a rolagem faz uma bisnaga (SVG) desenhar uma coroa de maionese em cima do pão (canvas com 5 passadas: sombra, corpo, miolo, brilho tracejado, reflexo quente; Catmull-Rom com tremido de mão; pérolas nas pontas; brilho que corre); a base da coroa segue a curva do pão;
+  - a comanda: carrinho de verdade em forma de comanda de papel no trilho da chapa (borda serrilhada com `mask: conic-gradient`), linha nova "imprime", carimbo "Pedido enviado" ao mandar pro WhatsApp. Serve de base pra qualquer lanchonete/restaurante com pedido (dados num bloco `DADOS · TROQUE AQUI`, preço `null` = "a confirmar").
 - **Site da própria GuDev** (página de venda, `sites/gudev`, 05/11/2026):
   - porta de aço laranja que sobe com a rolagem e mostra a rua, com um celular subindo e pedidos chegando;
   - conversa de WhatsApp que se escreve com a rolagem;
