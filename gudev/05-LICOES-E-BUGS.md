@@ -226,4 +226,5 @@ No Playwright a faca saía com o HDRI; no app do Davi, toda preta. Causa: o `EXR
 ## 30/11/2026: arte do carrossel borrada no celular (Reis e Reis)
 O canvas de cada slide era medido quando o slide estava escondido (`display:none` no celular) e ficava com ~10 px; depois o CSS esticava e saía tudo borrado. Além disso, o mosaico era desenhado pixel a pixel em baixa resolução.
 **Regra:** canvas dentro de slide/aba escondido mede o tamanho a cada quadro (`clientWidth * dpr` diferente de `width` → redimensiona), e arte gerada em código é desenhada em vetor (polígonos/linhas), não em bitmap ampliado. Arte abstrata ganha legenda dizendo de onde veio.
+Segundo bug no mesmo carrossel: no celular os slides eram `display:none`/`grid` e, durante a troca, os dois ficavam visíveis um embaixo do outro: a página crescia, a tela "descia" e a arte piscava. **Regra:** slides empilhados na mesma célula do grid (`grid-area:1/1`) e trocados com `visibility`, assim a altura nunca muda.
 
