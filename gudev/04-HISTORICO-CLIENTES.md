@@ -191,3 +191,9 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - Sem site e sem perfil no Google achado na busca.
 - Prévia em `sites/silvani-vaz` (selo confeitado, põe a mesa, monte a bandeja). Faltas no README da pasta. Mensagem de apresentação escrita na conversa de 27/11 (abaixo).
 - Status: prévia pronta, mensagem ainda não enviada.
+
+## King Lanches · lead (29/11/2026)
+- Hamburgueria artesanal, WhatsApp Business (11) 96843-9158 ("Responde rapidamente"), horário no perfil 18h30 às 23h, slogan "O verdadeiro hambúrguer artesanal com uma deliciosa maionese caseira #vemprokinglanches". Logo "BBQ King Lanches, hambúrguer artesanal". Endereço e Instagram não informados.
+- Cardápio lido do catálogo do WhatsApp (print de baixa resolução): Frango Crispy Empanado R$ 45, King Magnífico (sem preço), receitas especiais R$ 35 a 55, 10 lanches no pão francês R$ 20 a 45, 5 hot dogs (sem preço), combo + R$ 15.
+- Prévia em `sites/king-lanches` (brasa na abertura, coroa de maionese, comanda com carrinho de verdade) + `king-lanches-arquivo-unico.html`. Pendências no README da pasta (fotos da casa, preços que faltam, dias, entrega, endereço).
+- Status: prévia pronta, nada enviado ainda.
