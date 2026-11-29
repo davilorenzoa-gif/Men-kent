@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reis e Reis | Química para Construção</title>
+<meta name="description" content="Reis e Reis, referência em química para construção há mais de 30 anos. Produtos de alta performance para obras e pisos industriais: Reisfórmula®, RR Barrier® e Durafort®.">
+<meta name="theme-color" content="#03163f">
+<meta property="og:title" content="Reis e Reis | Química para Construção">
+<meta property="og:description" content="Produtos de alta performance para obras e pisos industriais. +30 anos de mercado.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Reis e Reis","description":"Referência em química para construção. Produtos de alta performance em obras e pisos industriais. +30 anos de mercado.","url":"https://www.reisereis.com.br","sameAs":["https://www.instagram.com/reisereis.oficial/","https://linktr.ee/reisereis"]}</script>
+<style>
+:root{
+  --navy-0:#020b22; --navy-1:#03163f; --navy-2:#06245c; --navy-3:#0b3277;
+  --azul:#2f7bff; --azul-2:#7fb0ff; --logo-azul:#0e5c9e;
+  --aco:#9aa3b2; --aco-2:#c9ced8; --aco-3:#5d6676;
+  --branco:#f4f6fa; --papel:#eef0f4;
+  --linha:rgba(201,206,216,.16); --linha-2:rgba(201,206,216,.3);
+  --f-disp:'Archivo',system-ui,sans-serif; --f-txt:'IBM Plex Sans',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --gut:clamp(18px,4.2vw,64px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--navy-0)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--f-txt);color:var(--branco);background:var(--navy-0);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--azul);color:#fff}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.disp{font-family:var(--f-disp);font-stretch:125%;font-weight:800;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+
+/* ---------- 3D fixo ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s linear}
+#gl.on{opacity:1}
+.sem-3d #gl{display:none}
+#veu{position:fixed;inset:0;z-index:60;background:var(--navy-0);pointer-events:none}
+main,footer{position:relative;z-index:2}
+
+/* ---------- topo ---------- */
+.barra-prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--azul);z-index:80}
+header.topo{position:fixed;inset:0 0 auto;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--gut);transition:background .4s,transform .5s var(--ease),padding .4s}
+header.topo.solido{background:rgba(2,11,34,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--linha)}
+header.topo.some{transform:translateY(-110%)}
+.marca{display:flex;align-items:center;gap:12px}
+.marca svg{width:52px;height:auto}
+.marca b{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.06em;line-height:1}
+.marca small{display:block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;color:var(--aco);margin-top:4px;text-transform:uppercase}
+nav.menu{display:flex;gap:30px;align-items:center}
+nav.menu a{font-size:13px;font-weight:500;color:var(--aco-2);position:relative;padding:6px 0}
+nav.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--azul);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav.menu a:hover{color:#fff}
+nav.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 26px;font-family:var(--f-disp);font-stretch:112%;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;overflow:hidden;isolation:isolate;transition:color .35s}
+.btn .seta{width:16px;height:16px;transition:transform .45s var(--ease)}
+.btn:hover .seta{transform:translateX(4px)}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-azul::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn-azul:hover{color:var(--navy-1)}
+.btn-azul:hover::before{transform:none}
+.btn-linha{border:1px solid var(--linha-2);color:#fff}
+.btn-linha::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.08);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);z-index:-1}
+.btn-linha:hover::before{transform:none}
+.btn-pq{min-height:42px;padding:0 18px;font-size:11px}
+.so-menu{display:none}
+.hamb{display:none;width:44px;height:44px;position:relative}
+.hamb i{position:absolute;left:11px;right:11px;height:1.5px;background:#fff;transition:transform .4s var(--ease),top .4s var(--ease)}
+.hamb i:nth-child(1){top:17px}.hamb i:nth-child(2){top:26px}
+.menu-aberto .hamb i:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-aberto .hamb i:nth-child(2){top:21px;transform:rotate(-45deg)}
+.gaveta{position:fixed;inset:0;z-index:65;background:var(--navy-1);display:flex;flex-direction:column;justify-content:center;padding:90px var(--gut) 40px;gap:6px;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease);visibility:hidden}
+.menu-aberto .gaveta{clip-path:inset(0);visibility:visible}
+.gaveta a.g{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(30px,9vw,44px);text-transform:uppercase;line-height:1.15;display:flex;align-items:baseline;gap:14px;padding:6px 0;border-bottom:1px solid var(--linha)}
+.gaveta a.g span{font-family:var(--f-mono);font-size:11px;color:var(--azul-2);font-weight:400}
+.gaveta .btn{margin-top:28px;align-self:flex-start}
+
+/* ---------- índice lateral ---------- */
+.indice{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px;mix-blend-mode:difference}
+.indice a{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-family:var(--f-mono);font-size:10px;color:transparent;height:14px;transition:color .3s}
+.indice a i{width:14px;height:1px;background:rgba(255,255,255,.45);transition:width .4s var(--ease),background .3s}
+.indice a.at i{width:30px;background:#fff}
+.indice:hover a{color:rgba(255,255,255,.75)}
+
+/* ---------- cursor ---------- */
+.cursor,.cursor-p{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;display:none}
+.tem-cursor .cursor,.tem-cursor .cursor-p{display:block}
+.cursor{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(255,255,255,.55);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s}
+.cursor-p{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff}
+.cursor.sobre{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(47,123,255,.14);border-color:var(--azul)}
+.cursor.arraste::after{content:"ARRASTE";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.14em;color:#fff}
+.cursor.arraste{width:78px;height:78px;margin:-39px 0 0 -39px;background:var(--azul);border-color:var(--azul)}
+.tem-cursor,.tem-cursor a,.tem-cursor button{cursor:none}
+
+/* ---------- reveal de linhas ---------- */
+.lin{display:block;white-space:nowrap;overflow:hidden;padding:.16em 0 .06em;margin:-.16em 0 -.06em}
+.lin>span{display:block;will-change:transform}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:620px}
+.hero-pin{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.hero-luz{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,70%) var(--my,40%),rgba(47,123,255,.13),transparent 60%);z-index:1}
+.hero-fallback{position:absolute;inset:0;background:var(--navy-0);display:none}
+.hero-fallback img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.sem-3d .hero-fallback{display:block}
+.hero-fallback::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,11,34,.92) 0%,rgba(2,11,34,.55) 50%,rgba(2,11,34,.1) 100%)}
+.hero-txt{position:absolute;left:var(--gut);bottom:clamp(60px,12vh,130px);z-index:3;max-width:64vw}
+.hero-txt .pre{display:flex;align-items:center;gap:12px;color:var(--azul-2);margin-bottom:26px}
+.hero-txt .pre::before{content:"";width:34px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(30px,3.85vw,66px)}
+.hero h1 em{font-style:normal;color:var(--azul-2)}
+.hero .sub{margin-top:26px;max-width:520px;color:var(--aco-2);font-size:clamp(15px,1.15vw,17.5px)}
+.hero .acoes{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-marca{width:clamp(70px,5.4vw,92px);margin-bottom:26px}
+.hero-marca svg{width:100%;height:auto;overflow:visible}
+.acabamentos{position:absolute;right:var(--gut);bottom:clamp(60px,12vh,130px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.acabamentos .mono{color:var(--aco)}
+.acab-lista{display:flex;gap:6px;padding:5px;border:1px solid var(--linha);background:rgba(2,11,34,.55);border-radius:2px}
+.acab-lista button{display:flex;align-items:center;gap:9px;padding:9px 12px;font-size:12.5px;color:var(--aco-2);border-radius:1px;transition:background .3s,color .3s}
+.acab-lista button i{width:16px;height:16px;border-radius:50%;background-size:cover;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.acab-lista button[aria-pressed=true]{background:rgba(255,255,255,.1);color:#fff}
+.acab-lista button:hover{color:#fff}
+.role{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--aco)}
+.role i{width:1px;height:38px;background:linear-gradient(var(--azul),transparent);animation:role 2.2s var(--ease) infinite}
+@keyframes role{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-meta{position:absolute;right:var(--gut);top:clamp(96px,15vh,150px);z-index:3;text-align:right;color:var(--aco);display:flex;flex-direction:column;gap:6px}
+.hero-meta b{color:#fff;font-weight:500}
+.mira{position:absolute;z-index:2;width:18px;height:18px;pointer-events:none;opacity:.5}
+.mira::before,.mira::after{content:"";position:absolute;background:var(--aco-2)}
+.mira::before{left:50%;top:0;bottom:0;width:1px}.mira::after{top:50%;left:0;right:0;height:1px}
+
+/* ---------- seções ---------- */
+section{position:relative}
+.sec-cab{display:flex;align-items:center;gap:14px;color:var(--azul-2);margin-bottom:28px}
+.sec-cab b{color:#fff;font-weight:500}
+.sec-cab::after{content:"";flex:1;max-width:120px;height:1px;background:var(--linha-2)}
+.h2{font-size:clamp(30px,4.3vw,66px)}
+
+/* 30 anos */
+.anos{background:var(--branco);color:var(--navy-1);padding:clamp(90px,13vw,190px) var(--gut);overflow:hidden}
+.anos .sec-cab{color:var(--logo-azul)}.anos .sec-cab b{color:var(--navy-1)}.anos .sec-cab::after{background:rgba(3,22,63,.2)}
+.anos-grade{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(40px,6vw,100px);align-items:center}
+.anos p.txt{margin-top:28px;max-width:500px;color:#3b4660;font-size:17px}
+.contadores{margin-top:56px;display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:0}
+.contador{padding:0 34px;border-left:1px solid rgba(3,22,63,.16)}
+.contador:first-child{padding-left:0;border-left:0}
+.contador .n{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(54px,6.4vw,104px);line-height:.9;letter-spacing:-.03em;color:var(--navy-1);display:flex;align-items:flex-start}
+.contador .n sup{font-size:.42em;color:var(--azul);margin-left:2px;margin-top:.1em}
+.contador .r{margin-top:12px;color:#55617a;max-width:150px}
+.anos-vis{position:relative;aspect-ratio:4/5;max-height:78vh;width:100%}
+.anos-vis .foto{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 0);background:#0b1430}
+.anos-vis .foto img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.anos-vis svg.tec{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tec line,.tec path,.tec rect,.tec circle{vector-effect:non-scaling-stroke}
+.etq{position:absolute;display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(2,11,34,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 10px;border:1px solid rgba(255,255,255,.14)}
+.etq i{width:6px;height:6px;border-radius:50%;background:var(--azul);box-shadow:0 0 0 4px rgba(47,123,255,.25)}
+.anos-vis .cap{position:absolute;left:0;bottom:-30px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:#7a849a;text-transform:uppercase}
+
+/* tecnologias */
+.tecs{padding:clamp(90px,11vw,160px) 0 clamp(70px,8vw,120px);overflow:hidden;transition:background-color 1s var(--ease);background:#04173f}
+.tecs .topo-sec{padding:0 var(--gut);display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.palco{position:relative;margin-top:clamp(40px,5vw,70px);height:clamp(560px,72vh,720px);perspective:1600px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.slide{position:absolute;inset:0 var(--gut);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(30px,4vw,70px);transform-style:preserve-3d;will-change:transform,opacity;visibility:hidden}
+.slide.at{visibility:visible}
+.slide>*{min-width:0}
+.slide .arte{position:relative;height:100%;max-height:640px;border:1px solid var(--linha);overflow:hidden;transform-style:preserve-3d;background:rgba(0,0,0,.18)}
+.slide .arte canvas{position:absolute;inset:0;width:100%;height:100%}
+.slide .arte .num{position:absolute;left:22px;top:18px;color:rgba(255,255,255,.6)}
+.slide .arte .canto{position:absolute;width:14px;height:14px;border-color:rgba(255,255,255,.55);border-style:solid;border-width:0}
+.canto.a{left:-1px;top:-1px;border-left-width:1px;border-top-width:1px}.canto.b{right:-1px;top:-1px;border-right-width:1px;border-top-width:1px}
+.canto.c{left:-1px;bottom:-1px;border-left-width:1px;border-bottom-width:1px}.canto.d{right:-1px;bottom:-1px;border-right-width:1px;border-bottom-width:1px}
+.slide .info .linha-tipo{color:var(--azul-2);margin-bottom:22px}
+.slide h3{white-space:nowrap;font-family:var(--f-disp);font-stretch:118%;font-weight:900;font-size:clamp(34px,3.7vw,72px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase}
+.slide h3 .ch{display:inline-block;will-change:transform}
+.slide h3 sup{font-size:.28em;vertical-align:top;position:relative;top:.25em;color:var(--azul-2);font-weight:500}
+.slide .desc{margin-top:26px;max-width:440px;color:var(--aco-2);font-size:16.5px}
+.slide .ficha{margin-top:22px;display:grid;gap:0;max-width:440px;border-top:1px solid var(--linha)}
+.slide .ficha div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.slide .ficha dt{color:var(--aco)}.slide .ficha dd{text-align:right}
+.slide .info .btn{margin-top:32px}
+.nav-tecs{padding:0 var(--gut);margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.pontos{display:flex;gap:10px;flex:1;max-width:520px}
+.pontos button{flex:1;text-align:left;padding-top:14px;position:relative;color:var(--aco);font-size:12.5px;transition:color .3s}
+.pontos button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--linha-2)}
+.pontos button i{position:absolute;left:0;top:0;height:2px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.pontos button.at{color:#fff}
+.setas{display:flex;gap:8px}
+.setas button{width:52px;height:52px;border:1px solid var(--linha-2);display:grid;place-items:center;border-radius:50%;transition:background .3s,border-color .3s}
+.setas button:hover{background:#fff;color:var(--navy-1);border-color:#fff}
+.setas svg{width:18px;height:18px}
+
+/* ciência */
+.ciencia{height:400vh;background:transparent}
+.ciencia-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.ciencia-txt{position:absolute;left:var(--gut);top:clamp(96px,16vh,170px);max-width:640px;z-index:2}
+.ciencia .h2{font-size:clamp(24px,2.9vw,48px)}
+.ciencia-txt p{margin-top:22px;color:var(--aco-2);max-width:430px}
+.ciencia .aviso{position:absolute;left:var(--gut);bottom:26px;color:var(--aco);z-index:2;max-width:70vw}
+.camadas-rot{position:absolute;inset:0;pointer-events:none;z-index:2}
+.camadas-rot svg{position:absolute;inset:0;width:100%;height:100%}
+.rot{position:absolute;left:0;top:0;width:250px;opacity:0;will-change:transform,opacity}
+.rot .k{font-family:var(--f-mono);font-size:10.5px;color:var(--azul-2);letter-spacing:.12em}
+.rot b{display:block;font-family:var(--f-disp);font-stretch:118%;font-weight:700;font-size:15px;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.rot span.d{display:block;font-size:13px;color:var(--aco-2);margin-top:4px;line-height:1.45}
+.medidor{position:absolute;right:var(--gut);bottom:70px;z-index:2;text-align:right;color:var(--aco)}
+.medidor b{display:block;font-family:var(--f-disp);font-stretch:125%;font-size:44px;color:#fff;font-weight:800;line-height:1}
+.ciencia-bg{position:absolute;inset:0;background:radial-gradient(70% 60% at 60% 55%,rgba(11,50,119,.35),transparent 70%);z-index:0;pointer-events:none}
+.grade-fundo{position:absolute;inset:0;z-index:0;opacity:.35;background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 80%)}
+
+/* galeria */
+.galeria{background:var(--navy-0);padding:clamp(90px,11vw,170px) var(--gut)}
+.gal-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
+.gal-cab p{max-width:380px;color:var(--aco-2)}
+.gal-grade{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.4vw,22px)}
+.gal-item{position:relative;overflow:hidden;background:#0a1433;cursor:zoom-in;display:block;text-align:left}
+.gal-item .mask{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0)}
+.gal-item img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gal-item:hover img{transform:scale(1.06)}
+.gal-item .figc{z-index:1;position:absolute;left:0;right:0;bottom:0;padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;background:linear-gradient(transparent,rgba(2,11,34,.82));font-size:14px}
+.gal-item .figc .mono{color:var(--aco-2);font-size:10px}
+.g1{grid-column:1/8;aspect-ratio:16/10}.g2{grid-column:8/13;aspect-ratio:4/5;align-self:end}
+.g3{grid-column:1/5;aspect-ratio:4/5}.g4{grid-column:5/13;aspect-ratio:16/9;align-self:center}
+.g5{grid-column:2/7;aspect-ratio:1}.g6{grid-column:7/12;aspect-ratio:5/4;margin-top:12%}
+.gal-nota{margin-top:26px;color:var(--aco-3)}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(2,8,24,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox figure{position:relative;max-width:min(1300px,92vw);width:100%}
+.lightbox img{width:100%;max-height:80vh;object-fit:contain;transform:scale(.96);transition:transform .6s var(--ease)}
+.lightbox.on img{transform:none}
+.lightbox figcaption{margin-top:16px;display:flex;justify-content:space-between;color:var(--aco-2);font-size:14px;gap:20px}
+.lb-btn{position:absolute;width:52px;height:52px;border:1px solid var(--linha-2);border-radius:50%;display:grid;place-items:center;background:rgba(2,11,34,.6)}
+.lb-btn svg{width:18px;height:18px}
+.lb-fecha{top:20px;right:20px}.lb-ant{left:20px;top:50%;margin-top:-26px}.lb-prox{right:20px;top:50%;margin-top:-26px}
+
+/* por que */
+.porque{background:var(--papel);color:var(--navy-1);padding:clamp(90px,11vw,170px) var(--gut)}
+.porque .sec-cab{color:var(--logo-azul)}.porque .sec-cab b{color:var(--navy-1)}.porque .sec-cab::after{background:rgba(3,22,63,.2)}
+.pilares{margin-top:clamp(46px,5vw,80px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(3,22,63,.16)}
+.pilar{position:relative;padding:34px 28px 40px;border-right:1px solid rgba(3,22,63,.12);overflow:hidden;isolation:isolate;transition:color .5s}
+.pilar:last-child{border-right:0}
+.pilar::before{content:"";position:absolute;inset:0;background:var(--navy-1);transform:translateY(101%);transition:transform .7s var(--ease);z-index:-1}
+.pilar:hover::before{transform:none}
+.pilar:hover{color:#fff}
+.pilar .n{font-family:var(--f-mono);font-size:12px;color:var(--logo-azul);transition:color .5s}
+.pilar:hover .n{color:var(--azul-2)}
+.pilar svg.ic{width:74px;height:74px;margin:34px 0 46px;overflow:visible}
+.pilar svg.ic *{fill:none;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pilar svg.ic .az{stroke:var(--azul)}
+.pilar h3{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(19px,1.6vw,24px);letter-spacing:.02em}
+.pilar p{margin-top:12px;color:#4a5670;font-size:15px;transition:color .5s;max-width:260px}
+.pilar:hover p{color:var(--aco-2)}
+
+.pilar svg.ic *{transition:transform .7s var(--ease);transform-box:fill-box;transform-origin:center}
+.pilar:hover .gira{transform:rotate(180deg);transform-origin:37px 37px;transform-box:view-box}
+.pilar:hover .seta-d{transform:translateY(5px)}
+.pilar:hover .enc-a{transform:translateX(5px)}.pilar:hover .enc-b{transform:translateX(-5px)}
+.pilar:hover svg.ic .az{stroke:var(--azul-2)}
+.modo-render body>*:not(#gl){display:none!important}
+.modo-render #gl{opacity:1;position:fixed;width:auto;height:auto;max-width:none;transition:none}
+/* CTA */
+.cta{background:var(--navy-1);padding:clamp(90px,11vw,170px) var(--gut);overflow:hidden}
+.cta-grade>*,.anos-grade>*{min-width:0}
+.cta .h2{font-size:clamp(26px,3.1vw,50px)}
+.cta-grade{position:relative;z-index:2;display:grid;grid-template-columns:1fr minmax(320px,520px);gap:clamp(40px,6vw,110px);align-items:start}
+.cta p.txt{margin-top:26px;color:var(--aco-2);max-width:480px;font-size:17px}
+.cta .acoes{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.cta .canais{margin-top:46px;display:grid;gap:0;max-width:480px;border-top:1px solid var(--linha)}
+.cta .canais a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--linha);font-size:15px;transition:padding .45s var(--ease),color .3s}
+.cta .canais a span.mono{color:var(--aco)}
+.cta .canais a:hover{padding-left:10px;color:var(--azul-2)}
+.cta-luz{position:absolute;inset:0;background:radial-gradient(900px circle at 85% 10%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px circle at 0% 100%,rgba(14,92,158,.25),transparent 60%);pointer-events:none}
+.cta-bloco{position:absolute;left:26%;bottom:-14%;width:min(34%,520px);height:auto;pointer-events:none;opacity:.28;z-index:1}
+form.contato{background:var(--branco);color:var(--navy-1);padding:clamp(26px,3vw,40px);position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+form.contato h3{font-family:var(--f-disp);font-stretch:118%;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+form.contato .sub{color:#55617a;font-size:14px;margin-top:6px;margin-bottom:22px}
+.campo{position:relative;margin-top:14px}
+.campo label{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#55617a;margin-bottom:6px}
+.campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:16px;color:var(--navy-1);background:#fff;border:1px solid #cdd3de;border-radius:2px;padding:12px 14px;transition:border-color .25s,box-shadow .25s;appearance:none;-webkit-appearance:none}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2303163f' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;padding-right:38px}
+.campo textarea{min-height:104px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(47,123,255,.18)}
+.campo.erro input,.campo.erro select{border-color:#c4382f}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.contato .btn{width:100%;margin-top:22px}
+form.contato .nota{margin-top:14px;font-size:12.5px;color:#66708a}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:110;background:#fff;color:var(--navy-1);padding:14px 20px;font-size:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .4s,transform .5s var(--ease);max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* rodapé */
+footer{background:var(--navy-0);padding:clamp(70px,8vw,110px) var(--gut) 30px;border-top:1px solid var(--linha)}
+.rod-grade{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.rod-grade .marca svg{width:74px}
+.rod-grade p{margin-top:20px;color:var(--aco);font-size:14.5px;max-width:330px}
+.rod-col h4{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aco);font-weight:400;margin-bottom:18px}
+.rod-col a{display:block;padding:5px 0;font-size:14.5px;color:var(--aco-2);transition:color .25s}
+.rod-col a:hover{color:#fff}
+.rod-nome{margin-top:clamp(60px,8vw,110px);font-family:var(--f-disp);font-stretch:125%;font-weight:900;font-size:clamp(48px,13.4vw,236px);line-height:.8;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(201,206,216,.22);white-space:nowrap;text-align:center;user-select:none}
+.rod-base{margin-top:30px;padding-top:22px;border-top:1px solid var(--linha);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--aco-3);font-size:12.5px}
+.rod-base a:hover{color:#fff}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1100px){
+  nav.menu{display:none}.hamb{display:block}.so-menu{display:flex}
+  .topo .btn-pq{display:none}
+  .indice{display:none}
+  .anos-grade{grid-template-columns:1fr}
+  .anos-vis{aspect-ratio:4/3;max-height:none}
+  .pilares{grid-template-columns:1fr 1fr}
+  .pilar:nth-child(2){border-right:0}
+  .pilar:nth-child(-n+2){border-bottom:1px solid rgba(3,22,63,.12)}
+  .cta-grade{grid-template-columns:1fr}
+  .rod-grade{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .h2{font-size:clamp(20px,6.2vw,34px);font-stretch:104%}
+  .cta-grade>*,.anos-grade>*{min-width:0}
+  .hero-txt{max-width:none;right:var(--gut);bottom:auto;top:auto}
+  .hero-txt{bottom:calc(env(safe-area-inset-bottom) + 118px)}
+  .hero h1{font-size:clamp(22px,7.3vw,40px);font-stretch:100%}
+  .hero .sub{font-size:15px;margin-top:16px}
+  .hero .acoes{margin-top:22px}
+  .hero .acoes .btn{flex:1 1 100%;min-height:50px}
+  .hero-txt .pre{margin-bottom:14px}
+  .hero-marca{width:58px;margin-bottom:16px}
+  .hero-pin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 22%,rgba(2,11,34,.55) 45%,rgba(2,11,34,.88) 70%)}
+  .hero-meta{display:none}
+  .acabamentos{left:var(--gut);right:var(--gut);bottom:calc(env(safe-area-inset-bottom) + 20px);align-items:stretch}
+  .acabamentos .mono{display:none}
+  .acab-lista{justify-content:space-between}
+  .acab-lista button{flex:1;justify-content:center;padding:10px 4px;font-size:12px;gap:6px}
+  .role{display:none}
+  .contadores{grid-template-columns:auto 1fr}
+  .contador{padding:0 22px}
+  .palco{height:auto;min-height:0;perspective:none}
+  .slide{position:relative;inset:auto;margin:0 var(--gut);display:none;grid-template-columns:1fr;gap:26px}
+  .slide.at{display:grid}
+  .slide .arte{height:auto;aspect-ratio:1/1}
+  .slide h3{font-size:clamp(28px,9.4vw,56px);font-stretch:100%}
+  .nav-tecs{flex-direction:column-reverse;align-items:stretch}
+  .setas{justify-content:space-between}
+  .ciencia{height:300vh}
+  .ciencia-txt{top:84px;right:var(--gut)}
+  .ciencia .h2{font-size:clamp(19px,6vw,30px);font-stretch:100%}
+  .ciencia-txt p{font-size:14px;margin-top:12px}
+  .medidor{display:none}
+  .rot{width:150px}
+  .rot b{font-size:12px}.rot span.d{display:none}
+  .gal-grade{grid-template-columns:1fr 1fr}
+  .g1,.g4{grid-column:1/-1;aspect-ratio:4/3;margin:0}
+  .g2,.g3,.g5,.g6{grid-column:auto;aspect-ratio:3/4;margin:0;align-self:auto}
+  .gal-item .figc{z-index:1;padding:10px 12px;font-size:12.5px;flex-direction:column;align-items:flex-start;gap:2px}
+  .pilares{grid-template-columns:1fr}
+  .pilar{border-right:0;border-bottom:1px solid rgba(3,22,63,.12);display:grid;grid-template-columns:56px 1fr;column-gap:20px;padding:28px 0}
+  .pilar svg.ic{width:52px;height:52px;margin:0;grid-row:1/4;grid-column:1}
+  .pilar .n{grid-column:2}
+  .pilar h3{grid-column:2;margin-top:6px}.pilar p{grid-column:2}
+  .pilar::before{display:none}.pilar:hover{color:inherit}.pilar:hover p{color:#4a5670}
+  .duas{grid-template-columns:1fr}
+  .cta-bloco{display:none}
+  .rod-grade{grid-template-columns:1fr}
+  .lb-ant,.lb-prox{top:auto;bottom:24px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .ciencia{height:auto}.ciencia-pin{position:relative;height:100svh}
+}
+</style>
+</head>
+<body>
+<div id="veu" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="barra-prog" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-p" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo-rr" viewBox="0 0 100 86">
+      <rect x="0" y="0" width="100" height="86" fill="#03205c"/>
+      <rect x="7.5" y="8.5" width="85" height="69" fill="none" stroke="#fff" stroke-width="2.6" class="lg-moldura"/>
+      <path class="lg-tri" d="M41.5 15 H58.5 L50 41 Z" fill="#0e5c9e"/>
+      <path class="lg-tri" d="M41.5 15 H50 V41 Z" fill="#2f7fc4"/>
+      <path class="lg-cont" d="M27 22.5 H31.5 a6 6 0 0 1 0 12 H27 Z" fill="#fff"/>
+      <path class="lg-cont" d="M73 22.5 H68.5 a6 6 0 0 0 0 12 H73 Z" fill="#fff"/>
+      <path class="lg-pe" d="M27.5 41 L21 54.5 H27.5 Z" fill="#4b95d6"/>
+      <path class="lg-pe" d="M27.5 41 L34 54.5 H27.5 Z" fill="#fff"/>
+      <path class="lg-pe" d="M72.5 41 L66 54.5 H72.5 Z" fill="#4b95d6"/>
+      <path class="lg-pe" d="M72.5 41 L79 54.5 H72.5 Z" fill="#fff"/>
+      <text x="50" y="65.5" text-anchor="middle" fill="#fff" font-family="Archivo,Arial Black,sans-serif" font-weight="800" font-size="10.6" letter-spacing=".2" style="font-stretch:112%">REIS E REIS</text>
+      <rect x="11.5" y="68" width="77" height="6.6" fill="#fff"/>
+      <text x="50" y="73.1" text-anchor="middle" fill="#03205c" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="4.6">Química para Construção</text>
+    </symbol>
+    <symbol id="seta" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="seta-e" viewBox="0 0 16 16"><path d="M15 8H2M7 3L2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Reis e Reis, início">
+    <svg viewBox="0 0 100 86"><use href="#logo-rr"/></svg>
+    <span><b>REIS E REIS</b><small>Química para Construção</small></span>
+  </a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#tecnologias">Tecnologias</a>
+    <a href="#ciencia">Ciência</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#por-que">Por que</a>
+  </nav>
+  <a class="btn btn-azul btn-pq magnetico" href="#contato" data-acao="contato">Fale com a equipe</a>
+  <button class="hamb" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="gaveta" aria-hidden="true">
+  <a class="g" href="#trajetoria"><span>01</span>Trajetória</a>
+  <a class="g" href="#tecnologias"><span>02</span>Tecnologias</a>
+  <a class="g" href="#ciencia"><span>03</span>Ciência</a>
+  <a class="g" href="#galeria"><span>04</span>Galeria</a>
+  <a class="g" href="#por-que"><span>05</span>Por que</a>
+  <a class="btn btn-azul" href="#contato" data-acao="contato">Fale com nossa equipe <svg class="seta"><use href="#seta"/></svg></a>
+</div>
+
+<nav class="indice" aria-label="Seções">
+  <a href="#inicio" data-sec="inicio">00 Início<i></i></a>
+  <a href="#trajetoria" data-sec="trajetoria">01 Trajetória<i></i></a>
+  <a href="#tecnologias" data-sec="tecnologias">02 Tecnologias<i></i></a>
+  <a href="#ciencia" data-sec="ciencia">03 Ciência<i></i></a>
+  <a href="#galeria" data-sec="galeria">04 Galeria<i></i></a>
+  <a href="#por-que" data-sec="por-que">05 Por que<i></i></a>
+  <a href="#contato" data-sec="contato">06 Contato<i></i></a>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio" data-sec="inicio">
+  <div class="hero-pin">
+    <div class="hero-fallback"><img src="img/amostra.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="hero-luz"></div>
+    <div class="hero-meta mono prof" data-prof="6" aria-hidden="true"><span>Amostra <b>3D</b></span><span>Sistema de piso em camadas</span></div>
+    <div class="hero-txt prof" data-prof="4">
+      <div class="hero-marca" aria-hidden="true"><svg viewBox="0 0 100 86"><use href="#logo-rr"/></svg></div>
+      <p class="pre mono">+30 anos · Química para construção</p>
+      <h1 class="disp"><span class="lin"><span>Engenharia química</span></span><span class="lin"><span>para construir</span></span><span class="lin"><span>o <em>extraordinário.</em></span></span></h1>
+      <p class="sub">Há mais de 30 anos desenvolvendo soluções de alta performance que elevam o padrão da construção e dos pisos industriais.</p>
+      <div class="acoes">
+        <a class="btn btn-azul magnetico" href="#tecnologias">Conheça nossas soluções <svg class="seta"><use href="#seta"/></svg></a>
+        <a class="btn btn-linha magnetico" href="#contato" data-acao="contato">Fale com um especialista</a>
+      </div>
+    </div>
+    <div class="acabamentos">
+      <span class="mono">Acabamento da amostra</span>
+      <div class="acab-lista" role="group" aria-label="Trocar acabamento da amostra 3D">
+        <button data-acab="sal" aria-pressed="true"><i data-am="sal"></i>Sal e pimenta</button>
+        <button data-acab="creme" aria-pressed="false"><i data-am="creme"></i>Creme</button>
+        <button data-acab="agregado" aria-pressed="false"><i data-am="agregado"></i>Agregado aparente</button>
+      </div>
+    </div>
+    <div class="role mono" aria-hidden="true"><i></i>Role</div>
+  </div>
+</section>
+
+<!-- ============ 30 ANOS ============ -->
+<section class="anos" id="trajetoria" data-sec="trajetoria">
+  <div class="anos-grade">
+    <div>
+      <p class="sec-cab mono"><b>01</b> Trajetória</p>
+      <h2 class="disp h2"><span class="lin"><span>Três décadas</span></span><span class="lin"><span>transformando</span></span><span class="lin"><span>a construção.</span></span></h2>
+      <p class="txt rev">Experiência, tecnologia e compromisso com a qualidade. A Reis e Reis construiu sua trajetória desenvolvendo soluções químicas que atendem às exigências de obras e ambientes industriais.</p>
+      <div class="contadores">
+        <div class="contador rev"><div class="n"><span data-conta="30">0</span><sup>+</sup></div><p class="r">Anos de mercado</p></div>
+        <div class="contador rev"><div class="n"><span data-conta="3">0</span></div><p class="r">Linhas registradas: Reisfórmula®, RR Barrier® e Durafort®</p></div>
+      </div>
+    </div>
+    <div class="anos-vis">
+      <div class="foto"><img src="img/piso-galpao.jpg" alt="Piso industrial polido refletindo a luz de um galpão" loading="lazy" decoding="async"></div>
+      <svg class="tec" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none">
+          <line class="tl" x1="0" y1="340" x2="400" y2="340"/>
+          <line class="tl" x1="120" y1="0" x2="120" y2="500"/>
+          <rect class="tl" x="160" y="250" width="150" height="150"/>
+          <line class="tl" x1="310" y1="250" x2="360" y2="200"/>
+          <circle class="tl" cx="120" cy="340" r="14"/>
+        </g>
+      </svg>
+      <span class="etq" style="left:52%;top:33%"><i></i>Superfície</span>
+      <span class="etq" style="left:6%;top:62%"><i></i>Nível</span>
+      <span class="etq" style="right:6%;bottom:8%"><i></i>Alto desempenho</span>
+      <span class="cap">Render 3D ilustrativo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECNOLOGIAS ============ -->
+<section class="tecs" id="tecnologias" data-sec="tecnologias">
+  <div class="topo-sec">
+    <div>
+      <p class="sec-cab mono"><b>02</b> Nossas tecnologias</p>
+      <h2 class="disp h2"><span class="lin"><span>Três linhas.</span></span><span class="lin"><span>Uma assinatura.</span></span></h2>
+    </div>
+    <p class="mono" style="color:var(--aco)">Arraste, use as setas ou o teclado</p>
+  </div>
+  <div class="palco" aria-roledescription="carrossel" aria-label="Linhas de produtos"></div>
+  <div class="nav-tecs">
+    <div class="pontos" role="tablist"></div>
+    <div class="setas">
+      <button class="ant magnetico" aria-label="Produto anterior"><svg><use href="#seta-e"/></svg></button>
+      <button class="prox magnetico" aria-label="Próximo produto"><svg><use href="#seta"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIÊNCIA ============ -->
+<section class="ciencia" id="ciencia" data-sec="ciencia">
+  <div class="ciencia-pin">
+    <div class="ciencia-bg"></div><div class="grade-fundo"></div>
+    <div class="ciencia-txt">
+      <p class="sec-cab mono"><b>03</b> A ciência por trás da performance</p>
+      <h2 class="disp h2"><span class="lin"><span>Alta performance</span></span><span class="lin"><span>começa onde</span></span><span class="lin"><span>a tecnologia</span></span><span class="lin"><span>encontra a matéria.</span></span></h2>
+      <p class="rev">Cada projeto exige soluções à altura dos seus desafios. Conheça a proposta da Reis e Reis para a química aplicada à construção.</p>
+    </div>
+    <div class="medidor mono" aria-hidden="true">Camada<b class="med-n">05</b><span class="med-t">Acabamento</span></div>
+    <div class="camadas-rot" aria-hidden="true"><svg></svg></div>
+    <p class="aviso mono">Representação conceitual de um sistema de piso. Não é ensaio nem demonstração dos produtos.</p>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="galeria" id="galeria" data-sec="galeria">
+  <div class="gal-cab">
+    <div>
+      <p class="sec-cab mono"><b>04</b> Galeria</p>
+      <h2 class="disp h2"><span class="lin"><span>Resultados que</span></span><span class="lin"><span>impressionam.</span></span></h2>
+    </div>
+    <p class="rev">Superfícies, acabamentos e a matéria do dia a dia de quem constrói. Toque numa imagem para ampliar.</p>
+  </div>
+  <div class="gal-grade">
+    <a class="gal-item g1" href="img/galeria-piso-galpao.jpg"><div class="mask"><img src="img/galeria-piso-galpao.jpg" alt="Piso industrial polido refletindo a luz de um galpão" loading="lazy" decoding="async"></div><span class="figc"><span class="t">Piso industrial polido</span><span class="mono">Ambiente</span></span></a>
+    <a class="gal-item g2" href="img/galeria-sal-pimenta.jpg"><div class="mask"><img src="img/galeria-sal-pimenta.jpg" alt="Close de acabamento sal e pimenta polido" loading="lazy" decoding="async"></div><span class="figc"><span class="t">Sal e pimenta</span><span class="mono">Acabamento</span></span></a>
+    <a class="gal-item g3" href="img/galeria-camadas.jpg"><div class="mask"><img src="img/galeria-camadas.jpg" alt="Amostra de piso com as camadas separadas" loading="lazy" decoding="async"></div><span class="figc"><span class="t">Sistema em camadas</span><span class="mono">Conceito</span></span></a>
+    <a class="gal-item g4" href="img/galeria-agregado.jpg"><div class="mask"><img src="img/galeria-agregado.jpg" alt="Superfície com agregado aparente polido e reflexo de luz" loading="lazy" decoding="async"></div><span class="figc"><span class="t">Agregado aparente</span><span class="mono">Acabamento</span></span></a>
+    <a class="gal-item g5" href="img/galeria-creme.jpg"><div class="mask"><img src="img/galeria-creme.jpg" alt="Amostra com acabamento creme e faixa de luz refletida" loading="lazy" decoding="async"></div><span class="figc"><span class="t">Creme</span><span class="mono">Acabamento</span></span></a>
+    <a class="gal-item g6" href="img/galeria-amostra.jpg"><div class="mask"><img src="img/galeria-amostra.jpg" alt="Amostra de piso sobre concreto, com luz azul" loading="lazy" decoding="async"></div><span class="figc"><span class="t">Amostra de piso</span><span class="mono">Estrutura</span></span></a>
+  </div>
+  <p class="gal-nota mono">Imagens: renderizações 3D ilustrativas</p>
+</section>
+
+<!-- ============ POR QUE ============ -->
+<section class="porque" id="por-que" data-sec="por-que">
+  <p class="sec-cab mono"><b>05</b> Por que Reis e Reis?</p>
+  <h2 class="disp h2"><span class="lin"><span>Quatro pilares</span></span><span class="lin"><span>sob cada metro.</span></span></h2>
+  <div class="pilares">
+    <article class="pilar">
+      <span class="n">01</span>
+      <svg class="ic" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="34"/><circle cx="37" cy="37" r="25"/><circle class="az" cx="37" cy="37" r="16"/><circle cx="37" cy="37" r="7"/><path class="gira" d="M37 3v10"/></svg>
+      <h3>EXPERIÊNCIA</h3><p>Mais de 30 anos de atuação no mercado.</p>
+    </article>
+    <article class="pilar">
+      <span class="n">02</span>
+      <svg class="ic" viewBox="0 0 74 74" aria-hidden="true"><path d="M37 6l25 14.5v29L37 64 12 49.5v-29z"/><path class="az" d="M37 22l12 7v14l-12 7-12-7V29z"/><path d="M37 6v16M62 20.5l-13 8.5M62 49.5L49 43M37 64V50M12 49.5L25 43M12 20.5l13 8.5"/></svg>
+      <h3>TECNOLOGIA</h3><p>Soluções voltadas à química para construção.</p>
+    </article>
+    <article class="pilar">
+      <span class="n">03</span>
+      <svg class="ic" viewBox="0 0 74 74" aria-hidden="true"><path class="seta-d az" d="M37 4v30M27 24l10 10 10-10"/><rect x="6" y="44" width="62" height="10"/><rect x="6" y="54" width="62" height="14"/><path d="M14 61h4M28 61h4M42 61h4M56 61h4"/></svg>
+      <h3>DESEMPENHO</h3><p>Produtos desenvolvidos para aplicações de alta performance.</p>
+    </article>
+    <article class="pilar">
+      <span class="n">04</span>
+      <svg class="ic" viewBox="0 0 74 74" aria-hidden="true"><path class="enc-a" d="M6 22h26v10h-8v10h8v10H6z"/><path class="enc-b az" d="M68 22H42v10h8v10h-8v10h26z"/></svg>
+      <h3>CONFIANÇA</h3><p>Uma trajetória construída com compromisso e qualidade.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contato" data-sec="contato">
+  <div class="cta-luz"></div>
+  <img class="cta-bloco" src="img/bloco.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="cta-grade">
+    <div>
+      <p class="sec-cab mono"><b>06</b> Contato comercial</p>
+      <h2 class="disp h2"><span class="lin"><span>Seu próximo projeto</span></span><span class="lin"><span>merece uma solução</span></span><span class="lin"><span>à altura.</span></span></h2>
+      <p class="txt rev">Converse com nossa equipe e descubra as soluções da Reis e Reis para o seu projeto.</p>
+      <div class="acoes rev"><a class="btn btn-azul magnetico" href="#form-contato" data-acao="whats">Fale com nossa equipe <svg class="seta"><use href="#seta"/></svg></a></div>
+      <div class="canais rev">
+        <a href="https://www.instagram.com/reisereis.oficial/" target="_blank" rel="noopener">Instagram <span class="mono">@reisereis.oficial ↗</span></a>
+        <a href="https://linktr.ee/reisereis" target="_blank" rel="noopener">Todos os links <span class="mono">linktr.ee/reisereis ↗</span></a>
+        <a class="canal-whats" href="#form-contato" hidden>WhatsApp <span class="mono num-whats"></span></a>
+      </div>
+    </div>
+    <form class="contato rev" id="form-contato" novalidate>
+      <h3>Fale com um especialista</h3>
+      <p class="sub">Preencha e sua mensagem sai pronta para a nossa equipe.</p>
+      <div class="duas">
+        <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+        <div class="campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+      </div>
+      <div class="duas">
+        <div class="campo"><label for="f-tel">Telefone</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div class="campo"><label for="f-int">Interesse</label>
+          <select id="f-int" name="interesse">
+            <option>Reisfórmula®</option><option>RR Barrier®</option><option>Durafort®</option>
+            <option>Pisos industriais</option><option>Obra / construção</option><option>Outro assunto</option>
+          </select></div>
+      </div>
+      <div class="campo"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" placeholder="Conte um pouco sobre o seu projeto"></textarea></div>
+      <button class="btn btn-azul" type="submit">Enviar mensagem <svg class="seta"><use href="#seta"/></svg></button>
+      <p class="nota form-nota"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="rod-grade">
+    <div>
+      <a class="marca" href="#inicio" aria-label="Reis e Reis, início"><svg viewBox="0 0 100 86"><use href="#logo-rr"/></svg></a>
+      <p>Referência em química para construção. Produtos de alta performance em obras e pisos industriais. Mais de 30 anos de mercado.</p>
+    </div>
+    <div class="rod-col"><h4>Navegação</h4><a href="#trajetoria">Trajetória</a><a href="#tecnologias">Tecnologias</a><a href="#ciencia">Ciência</a><a href="#galeria">Galeria</a><a href="#por-que">Por que Reis e Reis</a></div>
+    <div class="rod-col"><h4>Produtos</h4><a href="#tecnologias" data-prod="0">Reisfórmula®</a><a href="#tecnologias" data-prod="1">RR Barrier®</a><a href="#tecnologias" data-prod="2">Durafort®</a></div>
+    <div class="rod-col"><h4>Contato</h4><a href="#contato">Fale com nossa equipe</a><a href="https://www.instagram.com/reisereis.oficial/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://linktr.ee/reisereis" target="_blank" rel="noopener">Linktree ↗</a><a href="https://www.reisereis.com.br" target="_blank" rel="noopener">reisereis.com.br ↗</a></div>
+  </div>
+  <div class="rod-nome" aria-hidden="true">REIS E REIS</div>
+  <div class="rod-base"><span>© <span class="ano">2026</span> Reis e Reis · Química para Construção. Todos os direitos reservados.</span><span>Reisfórmula®, RR Barrier® e Durafort® são marcas da Reis e Reis.</span></div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <figure><img alt=""><figcaption><span class="lb-t"></span><span class="mono lb-n"></span></figcaption></figure>
+  <button class="lb-btn lb-fecha" aria-label="Fechar"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <button class="lb-btn lb-ant" aria-label="Anterior"><svg><use href="#seta-e"/></svg></button>
+  <button class="lb-btn lb-prox" aria-label="Próxima"><svg><use href="#seta"/></svg></button>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
+<!--APP-->
+</body>
+</html>
