@@ -63,5 +63,11 @@ Falta (depende do dono): cases não se aplicam; mapa e "Como chegar" (sem endere
 - Prévia de arquivo único: offline, com toda a rede bloqueada e com `connect-src 'none'` (o bloqueio do app que deixou a faca do Fio preta): selo 3D, forno 3D, fotos, fonte e GSAP funcionando, nenhum pedido pra fora, 390 e 1440.
 - **Não testado:** celular de verdade (FPS do selo e dos 30 mil grãos num aparelho fraco; aqui a GPU é emulada), Safari/iPhone (máscara `mask-composite` do pão e WebGL), e o WhatsApp abrindo de fato (no teste a abertura foi interceptada).
 
+## Ajuste 29/11 (print do Davi: "não gostei disso")
+- A foto da vitrine ficava cortada em forma de olho depois da troca (o círculo da revelação não cobria o lado oposto). Agora a foto nova abre do centro como íris enquanto o prato gira, o recorte é tirado no fim e a foto antiga só escurece (antes ela piscava preta).
+- Prato menor no celular (76% da largura) e fotos do catálogo em 720 px na prévia: menos borrão.
+- Celular: depois do topo, o cabeçalho ganha um degradê na cor da seção, e o logo não fica mais por cima do texto.
+- Conferido em vídeo (Playwright, 390 px) nas 4 trocas: uma camada só e sem recorte no fim de cada uma.
+
 ## Créditos
 Fotos ilustrativas: Unsplash (licença Unsplash). HDRI `studio`: Poly Haven (CC0). Three.js (MIT), GSAP (licença padrão GSAP, grátis), Lenis (MIT). Fontes Gloock e Schibsted Grotesk (OFL, via Fontsource). Logo e fotos do catálogo: perfil do WhatsApp Business da Oliveira.
