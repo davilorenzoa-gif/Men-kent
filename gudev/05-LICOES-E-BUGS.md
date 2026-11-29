@@ -222,3 +222,8 @@ No Playwright a faca saía com o HDRI; no app do Davi, toda preta. Causa: o `EXR
 - **Cardápio lido de print pequeno:** nome e preço dá pra ler ampliando 4 a 8x com nitidez; descrição de letra miúda não. O que não dá pra ler com certeza vira `null` ("a confirmar") e a leitura fica num campo interno `conferir`, nunca no site.
 - **Carrossel 3D: o clique não chegava nos cards de trás (King Lanches 2.0):** com `transform-style: preserve-3d`, o trilho transparente fica no plano z = 0 e os cards empurrados pra trás (`translateZ` negativo) ficam atrás dele na ordem 3D; o `z-index` não vale ali. O clique caía no trilho. Regra: contêiner 3D com `pointer-events:none` e só os itens com `pointer-events:auto`. Testar com `document.elementFromPoint` no ponto do clique.
 - **Variável com o mesmo nome de uma função auxiliar quebra a página inteira:** um `var faixa = {...}` novo apagou a função `faixa()` da coroa ("faixa is not a function" a cada quadro). Antes de criar estado novo num HTML grande, procurar o nome com `grep`.
+
+## 30/11/2026: arte do carrossel borrada no celular (Reis e Reis)
+O canvas de cada slide era medido quando o slide estava escondido (`display:none` no celular) e ficava com ~10 px; depois o CSS esticava e saía tudo borrado. Além disso, o mosaico era desenhado pixel a pixel em baixa resolução.
+**Regra:** canvas dentro de slide/aba escondido mede o tamanho a cada quadro (`clientWidth * dpr` diferente de `width` → redimensiona), e arte gerada em código é desenhada em vetor (polígonos/linhas), não em bitmap ampliado. Arte abstrata ganha legenda dizendo de onde veio.
+
