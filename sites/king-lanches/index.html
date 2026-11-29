@@ -550,6 +550,160 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .voo{position:fixed;left:0;top:0;z-index:96;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff3c4,#ffb340 40%,#ff5a1a 70%,transparent 72%);box-shadow:0 0 18px 6px rgba(255,120,30,.7)}
 .faiscas{position:fixed;inset:0;z-index:97;pointer-events:none;width:100%;height:100%}
 
+/* =========================================================
+   2.0 · vitrine 3D, editorial, cursor e microinterações
+   ========================================================= */
+/* barra de progresso da página */
+.progresso{position:fixed;left:0;top:0;z-index:70;width:100%;height:2px;background:linear-gradient(90deg,var(--vermelho),var(--brasa) 70%,var(--ouro));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+/* luz que segue o mouse nos botões e nos cartões */
+.btn::after,.btn-add::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(90px circle at var(--lx,50%) var(--ly,50%),rgba(255,214,160,.42),transparent 70%);opacity:0;transition:opacity .3s}
+.btn-fio::after{background:radial-gradient(120px circle at var(--lx,50%) var(--ly,50%),rgba(255,140,60,.24),transparent 70%)}
+.btn:hover::after,.btn-add:hover::after{opacity:1}
+.magnetico{translate:var(--mgx,0px) var(--mgy,0px);transition:translate .4s var(--suave),transform .2s var(--suave),background-color .2s,box-shadow .3s}
+.card::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--lx,50%) var(--ly,50%),rgba(255,150,70,.14),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover::after{opacity:1}
+.btn .ok{display:none}
+.btn.feito .mais{display:none}
+.btn.feito .ok{display:block}
+.btn-rei.feito{background:#1f8f4e;box-shadow:0 10px 30px -12px rgba(31,143,78,.9)}
+.conta.vira{animation:vira .55s var(--mola)}
+@keyframes vira{0%{transform:scale(.3)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.voo.foto{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:0;background:center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.flutua-zap::after{content:"";position:absolute;inset:0;border-radius:50%;animation:pulso 3s infinite var(--suave);pointer-events:none}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(31,174,91,.55)}70%,100%{box-shadow:0 0 0 18px rgba(31,174,91,0)}}
+
+/* cursor extra (só mouse): o cursor normal continua aparecendo */
+.cursor{position:fixed;left:0;top:0;z-index:99;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.cursor.ver{opacity:1}
+.cursor.some{opacity:0}
+.cursor-anel{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,150,70,.8);transition:transform .4s var(--suave),background-color .3s,border-color .3s}
+.cursor-txt{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.6);font:700 11.5px/1 var(--f-txt);letter-spacing:.05em;color:#fff;opacity:0;white-space:nowrap;transition:opacity .25s,transform .4s var(--suave)}
+.cursor.link .cursor-anel{transform:scale(.5);background:rgba(255,122,26,.4);border-color:transparent}
+.cursor.rotulo .cursor-anel{transform:scale(2.4);background:rgba(215,38,30,.9);border-color:transparent}
+.cursor.rotulo .cursor-txt{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media not all and (hover:hover) and (pointer:fine){.cursor{display:none}}
+
+/* abertura: profundidade atrás do lanche */
+.hero-palavra{--px:0px;--py:0px;position:absolute;z-index:-1;left:50%;top:30%;transform:translate(-50%,-50%) translate3d(var(--px),var(--py),0);font:900 clamp(170px,52vw,300px)/.8 var(--f-tit);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,140,60,.21);white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none}
+@media (min-width:1024px){.hero-palavra{left:auto;right:-3vw;top:52%;transform:translate(0,-50%) translate3d(var(--px),var(--py),0);font-size:clamp(280px,31vw,540px)}}
+.hero-holofote{position:absolute;z-index:-1;left:0;top:0;width:min(900px,140vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,40,.24),rgba(215,38,30,.09) 55%,transparent);pointer-events:none;will-change:transform}
+.hero-veu{position:absolute;inset:0;z-index:6;background:#0d0a08;opacity:0;pointer-events:none}
+.hero h1 .pal{display:inline-block;transform-origin:0 100%}
+
+/* ---------- vitrine (carrossel 3D) ---------- */
+.vitrine{position:relative;z-index:2;margin-top:-30px;padding:72px 0 84px;border-radius:30px 30px 0 0;overflow:hidden;background:radial-gradient(60% 40% at 50% 52%,rgba(255,110,30,.2),transparent 72%),linear-gradient(#16100c,#100c09 70%,var(--carvao));box-shadow:0 -1px 0 rgba(255,140,60,.3),0 -40px 80px rgba(0,0,0,.6)}
+@media (min-width:1024px){.vitrine{margin-top:-56px;border-radius:40px 40px 0 0;padding-top:90px}}
+.vit-cab{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.vit-cab h2{font-size:clamp(42px,9vw,92px);font-weight:900;letter-spacing:-.03em;line-height:.92}
+.vit-cab p{display:flex;align-items:center;gap:10px;color:var(--creme-2);font-size:15px}
+.vit-cab p .ico{color:var(--brasa)}
+.vit-palco{position:relative;height:clamp(420px,122vw,560px);perspective:1300px;perspective-origin:50% 36%;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent}
+@media (min-width:700px){.vit-palco{height:clamp(540px,70vw,640px)}.vit-card{width:clamp(232px,42vw,340px)}}
+.vit-palco:focus-visible{box-shadow:inset 0 0 0 2.5px var(--ouro);border-radius:28px}
+.vit-palco.arrastando{cursor:grabbing}
+.vit-nome-fundo{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:900 clamp(96px,25vw,330px)/.8 var(--f-tit);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px rgba(255,140,60,.15);white-space:nowrap;pointer-events:none}
+.vit-nome-fundo span{display:inline-block}
+.vit-luz{position:absolute;left:50%;bottom:3%;width:min(96vw,820px);height:130px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,120,40,.5),rgba(215,38,30,.16) 55%,transparent);filter:blur(12px);pointer-events:none}
+.vit-trilho{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}   /* os cards de trás ficam atrás do plano do trilho: só eles recebem o toque */
+.vit-card{--foco:1;--lado:0;pointer-events:auto;position:absolute;left:50%;top:55%;width:clamp(232px,62vw,360px);aspect-ratio:4/5;translate:-50% -50%;transform-style:preserve-3d;will-change:transform,opacity}
+.vit-card-fundo{position:absolute;inset:0;border-radius:30px;overflow:hidden;opacity:calc(.45 + var(--foco) * .55);background:
+  radial-gradient(90% 55% at 50% 108%,rgba(255,110,30,.5),transparent 65%),
+  repeating-linear-gradient(-28deg,transparent 0 26px,rgba(0,0,0,.22) 26px 34px),
+  linear-gradient(165deg,#3a271c,#1a120d 58%,#120c09);
+  box-shadow:inset 0 0 0 1px rgba(255,150,70,calc(.12 + var(--foco) * .22)),0 40px 70px -30px rgba(0,0,0,.95)}
+.vit-card-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,220,180,.10) 45%,transparent 60%);transform:translateX(calc(var(--lado) * 60%))}
+.vit-caixa{position:absolute;left:-11%;right:-11%;top:-17%;height:80%;pointer-events:none}
+.vit-burger{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 26px 24px rgba(0,0,0,.7));transform:translate3d(0,calc(var(--foco) * -5%),0) scale(calc(.88 + var(--foco) * .12));opacity:calc(.38 + var(--foco) * .62);-webkit-user-drag:none;user-select:none}
+.vit-card-nome{position:absolute;left:22px;right:22px;bottom:22px;font:800 clamp(22px,5.4vw,30px)/1 var(--f-tit);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.01em;opacity:calc(.35 + var(--foco) * .65)}
+.vit-card .selo-ilustr{top:14px;right:14px;bottom:auto;opacity:calc(var(--foco))}
+.vit-info{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:14px}
+.vit-ctrl{display:flex;align-items:center;gap:14px}
+@media (max-width:379px){.vit-ctrl{gap:10px}.vit-contador{display:none}}
+.vit-seta{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--creme);box-shadow:inset 0 0 0 1.5px rgba(244,235,221,.28);overflow:hidden;isolation:isolate;transition:background-color .25s,box-shadow .25s,transform .2s}
+.vit-seta::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40px circle at var(--lx,50%) var(--ly,50%),rgba(255,140,60,.35),transparent 70%);opacity:0;transition:opacity .3s}
+.vit-seta:hover{box-shadow:inset 0 0 0 1.5px var(--brasa)}
+.vit-seta:hover::after{opacity:1}
+.vit-seta:active{transform:scale(.9)}
+.vit-seta .ico{transition:transform .35s var(--suave)}
+.vit-seta.ant:hover .ico{transform:translateX(-3px)}
+.vit-seta.prox:hover .ico{transform:translateX(3px)}
+.vit-pontos{display:flex;gap:6px}
+.vit-ponto{display:block;width:16px;height:4px;border-radius:4px;background:rgba(244,235,221,.2);transition:background-color .3s,width .45s var(--suave)}
+.vit-ponto.on{width:36px;background:var(--brasa)}
+.vit-contador{min-width:62px;font:600 13.5px/1 var(--f-txt);font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--creme-2)}
+.vit-contador b{color:var(--creme);font-weight:700}
+.vit-texto{display:grid;justify-items:center;gap:8px;min-height:150px}
+.vit-cat{color:#ffb27a;font-size:13px;font-weight:600;letter-spacing:.02em}
+.vit-nome{font-size:clamp(38px,8.4vw,74px);font-weight:900;letter-spacing:-.03em}
+.vit-desc{max-width:50ch;color:var(--creme-2);font-size:15.5px}
+.vit-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 14px}
+.vit-pe .preco{font-size:24px;margin-right:4px}
+.vit-pe .preco.pend{font-size:14px}
+.vit-info .btn-texto{margin-top:8px;justify-self:center}
+@media (min-width:1024px){
+  .vit-cab h2{font-size:clamp(50px,5.4vw,78px)}
+  .vit-palco{height:clamp(470px,38vw,540px)}
+  .vit-card{width:clamp(270px,22.5vw,330px);top:54%}
+}
+@media (min-width:1280px){
+  .vit-info{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;justify-items:stretch;text-align:left;column-gap:40px;row-gap:6px;margin-top:4px}
+  .vit-ctrl{grid-column:1;grid-row:1}
+  .vit-texto{grid-column:2;grid-row:1;justify-items:start;gap:4px;min-height:0}
+  .vit-nome{font-size:clamp(34px,3.3vw,50px)}
+  .vit-desc{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+  .vit-pe{grid-column:3;grid-row:1;justify-content:flex-end;flex-wrap:nowrap}
+  .vit-info .btn-texto{grid-column:1/-1;margin-top:10px}
+}
+
+/* ---------- a experiência King Lanches (editorial) ---------- */
+.experiencia{position:relative;padding:110px 0 0;overflow:hidden;background:radial-gradient(50% 35% at 85% 18%,rgba(255,110,30,.12),transparent 70%),var(--carvao)}
+.exp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.exp-rotulo{display:flex;align-items:center;gap:12px;font:600 14px/1.2 var(--f-txt);letter-spacing:.04em;color:#ffb27a}
+.exp-rotulo::before{content:"";width:34px;height:2px;border-radius:2px;background:var(--brasa)}
+.exp-titulo{position:relative;z-index:2;font:900 clamp(50px,14vw,190px)/.86 var(--f-tit);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.045em;text-shadow:0 6px 40px rgba(13,10,8,.55)}
+.exp-l{display:block;overflow:hidden;padding-bottom:.05em;margin-bottom:-.05em}
+.exp-l>span{display:inline-block;transform:translateY(105%) scale(1.06);transform-origin:0 100%;opacity:0;transition:transform 1.2s var(--suave),opacity .8s}
+.exp-l.dentro>span{transform:none;opacity:1}
+.exp-l2{padding-left:.55em}
+.exp-l3{padding-left:1.3em}
+.exp-foto{position:relative;margin:0}
+.exp-quadro{position:relative;overflow:hidden;border-radius:26px;clip-path:inset(12% 10% 12% 10% round 26px);transition:clip-path 1.4s var(--suave)}
+.exp-foto.dentro .exp-quadro{clip-path:inset(0 0 0 0 round 26px)}
+.exp-alto .exp-quadro{aspect-ratio:4/5}
+.exp-largo .exp-quadro{aspect-ratio:16/10}
+.exp-quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2);will-change:transform}
+.exp-alto .exp-quadro::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,8,.55),transparent 45%)}
+.exp-texto{display:grid;gap:22px;align-content:center}
+.exp-seq{font:800 clamp(34px,6vw,70px)/1.02 var(--f-tit);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.025em;max-width:12ch}
+.exp-sublinha{position:relative;display:inline-block;white-space:nowrap}
+.exp-sublinha svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.42em;overflow:visible}
+.exp-sublinha path{fill:none;stroke:var(--brasa);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s var(--suave) .35s}
+.exp-texto.dentro .exp-sublinha path{stroke-dashoffset:0}
+.exp-texto .btn{justify-self:start}
+.exp-selo{position:absolute;right:12px;top:-54px;z-index:3;width:clamp(116px,22vw,180px);aspect-ratio:1}
+.exp-selo svg{width:100%;height:100%;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.selo-anel{transform-origin:100px 100px;will-change:transform}
+.exp-faixa{margin-top:90px;padding:22px 0;border-block:1px solid rgba(255,140,60,.25);overflow:hidden;white-space:nowrap}
+.exp-faixa-in{display:inline-flex;align-items:center;gap:clamp(24px,4vw,48px);will-change:transform}
+.exp-faixa span{font:900 clamp(54px,9.5vw,136px)/1 var(--f-tit);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(255,140,60,.75)}
+.exp-faixa .ico{width:clamp(36px,5vw,66px);height:clamp(36px,5vw,66px);color:var(--brasa);stroke-width:1.6}
+@media (min-width:980px){
+  .experiencia{padding-top:150px}
+  .exp-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:0;align-items:start}
+  .exp-rotulo{grid-column:1/7;grid-row:1}
+  .exp-titulo{grid-column:1/13;grid-row:2;margin-top:34px;font-size:clamp(96px,12.4vw,186px)}
+  .exp-alto{grid-column:8/13;grid-row:1/4;margin-top:-24px;z-index:1}
+  .exp-largo{grid-column:1/8;grid-row:4;margin-top:90px}
+  .exp-texto{grid-column:8/13;grid-row:4;align-self:center;margin-top:90px;padding-left:56px}
+  .exp-seq{font-size:clamp(30px,3.1vw,52px)}
+  .exp-selo{right:-48px;top:-70px;width:clamp(128px,13vw,180px)}
+}
+
+/* contato: o título acende palavra por palavra quando chega */
+.contato h2 .pl{opacity:.14;transition:opacity .6s}
+.contato h2.dentro .pl{opacity:1}
+
 /* revelar (um momento de entrada só, no cardápio) */
 .js .revela{opacity:0;transform:translateY(28px)}
 
@@ -564,11 +718,16 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .estatico .sabor-palco{min-height:820px}
 .estatico .ess-burger{height:auto;width:min(100%,520px)}
 .estatico .ess-cena{min-height:560px}
-.estatico .flutua-zap,.estatico .barra-pedido{display:none}
+.estatico .flutua-zap,.estatico .barra-pedido,.estatico .cursor{display:none}
+.estatico .exp-l>span{transform:none;opacity:1}
+.estatico .exp-quadro{clip-path:none}
+.estatico .contato h2 .pl{opacity:1}
 </style>
 </head>
 <body>
 <a class="pular" href="#cardapio">Pular para o cardápio</a>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-anel"></span><span class="cursor-txt"></span></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-zap" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
@@ -582,6 +741,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   <symbol id="i-coroa" viewBox="0 0 24 24"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z"/><path d="M5 21h14"/></symbol>
   <symbol id="i-chama" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
   <symbol id="i-seta-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-seta-esq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-seta-dir" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-arraste" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-loja" viewBox="0 0 24 24"><path d="M3 9h18l-1.5-5h-15z"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></symbol>
   <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h2l3 11.5"/><path d="M5.5 17.5 9 10h6l-3.5 7.5"/></symbol>
@@ -605,7 +767,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
         <svg class="ico" aria-hidden="true"><use href="#i-sacola"/></svg>
         <span class="conta" aria-hidden="true">0</span>
       </button>
-      <a class="btn btn-rei topo-cta" href="#cardapio">Fazer pedido</a>
+      <a class="btn btn-rei topo-cta magnetico" href="#cardapio">Fazer pedido</a>
       <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menuCel" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </div>
@@ -629,6 +791,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 <!-- ================= ABERTURA ================= -->
 <section class="hero" id="inicio" aria-labelledby="titulo-hero">
   <div class="hero-fundo" aria-hidden="true"></div>
+  <div class="hero-holofote" aria-hidden="true"></div>
+  <div class="hero-palavra" aria-hidden="true">KING</div>
   <canvas class="brasas brasas-tras" aria-hidden="true"></canvas>
   <div class="hero-grid">
     <div class="hero-texto">
@@ -639,7 +803,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
       </h1>
       <p class="hero-sub">Prepare-se para conhecer o verdadeiro <strong>hambúrguer artesanal</strong>, acompanhado de uma deliciosa <strong>maionese caseira</strong>.</p>
       <div class="hero-botoes">
-        <a class="btn btn-rei" href="https://wa.me/5511968439158" data-zap="Olá, King Lanches! Quero fazer um pedido." target="_blank" rel="noopener"><svg class="ico ico-zap" aria-hidden="true"><use href="#i-zap"/></svg>Fazer meu pedido</a>
+        <a class="btn btn-rei magnetico" href="https://wa.me/5511968439158" data-zap="Olá, King Lanches! Quero fazer um pedido." target="_blank" rel="noopener"><svg class="ico ico-zap" aria-hidden="true"><use href="#i-zap"/></svg>Fazer meu pedido</a>
         <a class="btn btn-fio" href="#cardapio">Explorar cardápio</a>
       </div>
       <ul class="hero-info">
@@ -659,6 +823,40 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     </figure>
   </div>
   <canvas class="brasas brasas-frente" aria-hidden="true"></canvas>
+  <div class="hero-veu" aria-hidden="true"></div>
+</section>
+
+<!-- ================= VITRINE (carrossel 3D dos burgers da casa) ================= -->
+<section class="vitrine" id="vitrine" aria-labelledby="titulo-vitrine">
+  <div class="wrap vit-cab">
+    <h2 id="titulo-vitrine">A vitrine do King</h2>
+    <p><svg class="ico" aria-hidden="true"><use href="#i-arraste"/></svg>Arraste pro lado e escolha o seu.</p>
+  </div>
+  <div class="vit-palco" id="vitPalco" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Burgers da casa. Use as setas do teclado pra trocar e Enter pra ver os detalhes." data-cursor="Arraste">
+    <div class="vit-nome-fundo" aria-hidden="true"><span id="vitNomeFundo"></span></div>
+    <div class="vit-luz" aria-hidden="true"></div>
+    <div class="vit-trilho" id="vitTrilho"></div>
+  </div>
+  <div class="wrap vit-info">
+    <div class="vit-ctrl">
+      <button class="vit-seta ant" type="button" id="vitAnt" aria-label="Burger anterior"><svg class="ico" aria-hidden="true"><use href="#i-seta-esq"/></svg></button>
+      <div class="vit-pontos" id="vitPontos" aria-hidden="true"></div>
+      <span class="vit-contador" id="vitContador" aria-hidden="true"></span>
+      <button class="vit-seta prox" type="button" id="vitProx" aria-label="Próximo burger"><svg class="ico" aria-hidden="true"><use href="#i-seta-dir"/></svg></button>
+    </div>
+    <div class="vit-texto" aria-live="polite">
+      <p class="vit-cat" id="vitCat"></p>
+      <h3 class="vit-nome" id="vitNome"></h3>
+      <p class="vit-desc" id="vitDesc"></p>
+    </div>
+    <div class="vit-pe">
+      <span class="preco" id="vitPreco"></span>
+      <button class="btn btn-rei magnetico" type="button" id="vitAdd" data-add=""><svg class="ico mais" aria-hidden="true"><use href="#i-mais"/></svg><svg class="ico ok" aria-hidden="true"><use href="#i-ok"/></svg><span class="rot">Adicionar<span class="rot-ext"> ao pedido</span></span></button>
+      <button class="btn btn-fio" type="button" id="vitVer" data-abre-produto="">Ver detalhes</button>
+    </div>
+    <a class="btn-texto" href="#cardapio">Ver o cardápio completo</a>
+  </div>
+  <noscript><p class="wrap">Pra ver a vitrine, ative o JavaScript ou chame a King no WhatsApp: (11) 96843-9158.</p></noscript>
 </section>
 
 <!-- ================= CARDÁPIO ================= -->
@@ -715,6 +913,32 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   </div>
 </section>
 
+<!-- ================= A EXPERIÊNCIA KING LANCHES (editorial) ================= -->
+<section class="experiencia" id="experiencia" aria-labelledby="titulo-exp">
+  <div class="wrap exp-grid">
+    <h2 class="exp-rotulo" id="titulo-exp">A experiência King Lanches</h2>
+    <p class="exp-titulo" aria-label="O verdadeiro hambúrguer artesanal.">
+      <span class="exp-l" aria-hidden="true"><span>O verdadeiro</span></span>
+      <span class="exp-l exp-l2" aria-hidden="true"><span>hambúrguer</span></span>
+      <span class="exp-l exp-l3" aria-hidden="true"><span>artesanal.</span></span>
+    </p>
+    <figure class="exp-foto exp-alto">
+      <div class="exp-quadro"><img src="img/ed-alto.webp" width="1000" height="1250" loading="lazy" alt="Close de hambúrguer com cheddar derretido, molho e alface"></div>
+      <figcaption class="selo-ilustr">Foto ilustrativa</figcaption>
+    </figure>
+    <div class="exp-texto">
+      <p class="exp-seq">com uma deliciosa <span class="exp-sublinha">maionese caseira.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 60 4, 120 18, 180 9 S 268 5, 296 12"/></svg></span></p>
+      <a class="btn btn-rei magnetico" href="#vitrine">Escolher meu burger</a>
+    </div>
+    <figure class="exp-foto exp-largo">
+      <div class="exp-quadro"><img src="img/ed-largo.webp" width="1300" height="813" loading="lazy" alt="Hambúrguer duplo com cheddar ao lado de batatas fritas numa tábua de madeira"></div>
+      <figcaption class="selo-ilustr">Foto ilustrativa</figcaption>
+      <div class="exp-selo" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="arcoSelo" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs><circle cx="100" cy="100" r="98" fill="#ff7a1a"/><g class="selo-anel"><circle cx="100" cy="100" r="88" fill="none" stroke="#1a0f08" stroke-width="1.5" stroke-dasharray="2 5"/><text font-family="Archivo, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#1a0f08"><textPath href="#arcoSelo">HAMBÚRGUER ARTESANAL • MAIONESE CASEIRA •</textPath></text></g><path d="M70 116 l5-30 14 13 11-21 11 21 14-13 5 30z" fill="#1a0f08"/><rect x="70" y="120" width="60" height="7" rx="2" fill="#1a0f08"/></svg></div>
+    </figure>
+  </div>
+  <div class="exp-faixa" aria-hidden="true"><div class="exp-faixa-in" id="faixaIn"><span>#vemprokinglanches</span><svg class="ico" aria-hidden="true"><use href="#i-coroa"/></svg><span>#vemprokinglanches</span><svg class="ico" aria-hidden="true"><use href="#i-coroa"/></svg><span>#vemprokinglanches</span><svg class="ico" aria-hidden="true"><use href="#i-coroa"/></svg><span>#vemprokinglanches</span><svg class="ico" aria-hidden="true"><use href="#i-coroa"/></svg><span>#vemprokinglanches</span><svg class="ico" aria-hidden="true"><use href="#i-coroa"/></svg><span>#vemprokinglanches</span><svg class="ico" aria-hidden="true"><use href="#i-coroa"/></svg><span>#vemprokinglanches</span><svg class="ico" aria-hidden="true"><use href="#i-coroa"/></svg><span>#vemprokinglanches</span><svg class="ico" aria-hidden="true"><use href="#i-coroa"/></svg></div></div>
+</section>
+
 <!-- ================= O SABOR EM PRIMEIRO PLANO ================= -->
 <section class="sabor" id="sabor" aria-labelledby="titulo-sabor">
   <div class="sabor-palco">
@@ -741,7 +965,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   <div class="wrap">
     <h2 id="titulo-contato">Seu próximo hambúrguer favorito está a um clique.</h2>
     <div class="contato-acoes">
-      <a class="btn btn-rei" href="https://wa.me/5511968439158" data-zap="Olá, King Lanches! Vim pelo site e quero fazer um pedido." target="_blank" rel="noopener"><svg class="ico ico-zap" aria-hidden="true"><use href="#i-zap"/></svg>Pedir agora pelo WhatsApp</a>
+      <a class="btn btn-rei magnetico" href="https://wa.me/5511968439158" data-zap="Olá, King Lanches! Vim pelo site e quero fazer um pedido." target="_blank" rel="noopener"><svg class="ico ico-zap" aria-hidden="true"><use href="#i-zap"/></svg>Pedir agora pelo WhatsApp</a>
       <a class="btn btn-fio" href="#cardapio">Montar meu pedido</a>
     </div>
     <div class="contato-info">
@@ -877,7 +1101,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 </div>
 
 <!-- fotos que o JS usa no cardápio (assim a prévia de arquivo único também embute) -->
-<div hidden id="fotos"><img data-foto="p-frango-crispy" src="img/p-frango-crispy.webp" alt="" loading="lazy"><img data-foto="p-king-magnifico" src="img/p-king-magnifico.webp" alt="" loading="lazy"><img data-foto="p-king-carnivoro" src="img/p-king-carnivoro.webp" alt="" loading="lazy"><img data-foto="p-king-picanha" src="img/p-king-picanha.webp" alt="" loading="lazy"><img data-foto="p-king-pepper" src="img/p-king-pepper.webp" alt="" loading="lazy"><img data-foto="p-combo-fritas" src="img/p-combo-fritas.webp" alt="" loading="lazy"><img data-foto="c-pao-frances" src="img/c-pao-frances.webp" alt="" loading="lazy"><img data-foto="c-hot-dog" src="img/c-hot-dog.webp" alt="" loading="lazy"></div>
+<div hidden id="fotos"><img data-foto="p-frango-crispy" src="img/p-frango-crispy.webp" alt="" loading="lazy"><img data-foto="p-king-magnifico" src="img/p-king-magnifico.webp" alt="" loading="lazy"><img data-foto="p-king-carnivoro" src="img/p-king-carnivoro.webp" alt="" loading="lazy"><img data-foto="p-king-picanha" src="img/p-king-picanha.webp" alt="" loading="lazy"><img data-foto="p-king-pepper" src="img/p-king-pepper.webp" alt="" loading="lazy"><img data-foto="p-combo-fritas" src="img/p-combo-fritas.webp" alt="" loading="lazy"><img data-foto="c-pao-frances" src="img/c-pao-frances.webp" alt="" loading="lazy"><img data-foto="c-hot-dog" src="img/c-hot-dog.webp" alt="" loading="lazy"><img data-foto="v-frango-crispy" src="img/v-frango-crispy.webp" alt="" loading="lazy"><img data-foto="v-king-magnifico" src="img/v-king-magnifico.webp" alt="" loading="lazy"><img data-foto="v-king-pepper" src="img/v-king-pepper.webp" alt="" loading="lazy"><img data-foto="v-king-picanha" src="img/v-king-picanha.webp" alt="" loading="lazy"><img data-foto="v-king-carnivoro" src="img/v-king-carnivoro.webp" alt="" loading="lazy"></div>
 <a class="flutua-zap" id="flutuaZap" href="https://wa.me/5511968439158" data-zap="Olá, King Lanches! Vim pelo site e quero fazer um pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"><svg class="ico ico-zap" aria-hidden="true"><use href="#i-zap"/></svg></a>
 <button class="barra-pedido" id="barraPedido" type="button" data-abre-comanda tabindex="-1" aria-hidden="true"><span>Ver meu pedido <b id="barraQtd"></b></span><span id="barraTotal"></span></button>
 <div class="aviso" id="aviso" role="status" aria-live="polite"><span id="avisoTxt"></span><button type="button" data-abre-comanda>Ver pedido</button></div>
@@ -895,6 +1119,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
      (aparece "Preço a confirmar" e o WhatsApp diz "valor a confirmar").
    - descricao: texto ou null (null = "a King confirma os ingredientes").
    - foto: nome do arquivo em img/ (sem .webp) ou null (item vira linha de cardápio).
+   - recorte: foto sem fundo (img/v-*.webp) = o lanche entra na vitrine 3D (2.0).
    - ilustrativa: true enquanto a foto não for da casa (mostra o selo "Foto ilustrativa").
    - visivel: false guarda o item sem mostrar (ex.: nome ainda não confirmado).
    - conferir: nota interna pra confirmar com o dono. Não aparece no site.
@@ -926,22 +1151,22 @@ var PRODUTOS = [
   { id: 'artesanal-n1', cat: 'artesanais', nome: null, visivel: false, preco: 42,
     descricao: 'Pão australiano, cebola roxa, hambúrguer artesanal, queijo cheddar, bacon e cheddar cremoso e cebola caramelizada.',
     conferir: 'Nome cortado no print (é o nº 1 da página de fotos). Confirmar o nome e trocar visivel pra true.' },
-  { id: 'frango-crispy-empanado', cat: 'artesanais', nome: 'Frango Crispy Empanado', preco: 45, destaque: true, combo: true,
+  { id: 'frango-crispy-empanado', cat: 'artesanais', nome: 'Frango Crispy Empanado', preco: 45, destaque: true, combo: true, recorte: 'v-frango-crispy',
     foto: 'p-frango-crispy', ilustrativa: true, fotoAlt: 'Lanche de frango empanado crocante com alface, tomate e molho no pão',
     descricao: 'Pão de brioche, alface, cebola roxa, frango crispy, queijo cheddar, bacon, maionese do King e cebola crispy.',
     ingredientes: ['Pão de brioche', 'Alface', 'Cebola roxa', 'Frango crispy', 'Queijo cheddar', 'Bacon', 'Maionese do King', 'Cebola crispy'] },
-  { id: 'king-magnifico', cat: 'artesanais', nome: 'King Magnífico', preco: null, combo: true,
-    foto: 'p-king-magnifico', ilustrativa: true, fotoAlt: 'Hambúrguer com bacon, cheddar derretido, alface e tomate',
+  { id: 'king-magnifico', cat: 'artesanais', nome: 'King Magnífico', preco: null, combo: true, recorte: 'v-king-magnifico',
+    foto: 'p-king-magnifico', ilustrativa: true, fotoAlt: 'Hambúrguer duplo com cheddar derretido e picles no pão brioche',
     descricao: 'Pão brioche, cebola roxa, hambúrguer artesanal de 200 g, queijo cheddar e mais.',
     ingredientes: ['Pão brioche', 'Cebola roxa', 'Hambúrguer artesanal 200 g', 'Queijo cheddar'], incompleto: true,
     conferir: 'Preço e o fim da lista de ingredientes ficaram fora do print.' },
 
   /* --- receitas especiais --- */
-  { id: 'king-pepper', cat: 'receitas', nome: 'King Pepper', preco: 55, combo: true, foto: 'p-king-pepper', ilustrativa: true, fotoAlt: 'Hambúrguer alto com alface, tomate, cebola roxa e cheddar',
+  { id: 'king-pepper', cat: 'receitas', nome: 'King Pepper', preco: 55, combo: true, recorte: 'v-king-pepper', foto: 'p-king-pepper', ilustrativa: true, fotoAlt: 'Hambúrguer alto com alface, tomate, cebola roxa e cheddar',
     descricao: null, conferir: 'Parece: pão, hambúrguer Angus 200 g, queijo, bacon, queijo coalho, maionese, cebola roxa e geleia de pimenta.' },
-  { id: 'king-picanha', cat: 'receitas', nome: 'King Picanha', preco: 52, combo: true, foto: 'p-king-picanha', ilustrativa: true, fotoAlt: 'Hambúrguer duplo com cheddar e cebola caramelizada no pão de gergelim',
+  { id: 'king-picanha', cat: 'receitas', nome: 'King Picanha', preco: 52, combo: true, recorte: 'v-king-picanha', foto: 'p-king-picanha', ilustrativa: true, fotoAlt: 'Hambúrguer duplo com cheddar e cebola caramelizada no pão de gergelim',
     descricao: null, conferir: 'Parece: hambúrguer de picanha 200 g, queijo, Catupiry, bacon, cebola roxa, alface, tomate e maionese.' },
-  { id: 'king-carnivoro', cat: 'receitas', nome: 'King Carnívoro', preco: 48, combo: true, foto: 'p-king-carnivoro', ilustrativa: true, fotoAlt: 'Hambúrguer duplo com cheddar, tomate, cebola e alface',
+  { id: 'king-carnivoro', cat: 'receitas', nome: 'King Carnívoro', preco: 48, combo: true, recorte: 'v-king-carnivoro', foto: 'p-king-carnivoro', ilustrativa: true, fotoAlt: 'Hambúrguer duplo com cheddar, tomate, cebola e alface',
     descricao: null, conferir: 'Parece: hambúrguer de costela 200 g, queijo, Catupiry ou cheddar, bacon, alface, tomate e maionese.' },
   { id: 'king-chicken', cat: 'receitas', nome: 'King Chicken', preco: 44, combo: true, descricao: null,
     conferir: 'Parece: pão brioche, hambúrguer de frango, maionese, cebola roxa, bacon, Catupiry, alface e tomate.' },
@@ -1000,6 +1225,7 @@ var PRODUTOS = [
   var reais = function (n) { return BRL.format(n).replace(/ /g, ' '); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ico = function (id, extra) { return '<svg class="ico' + (extra ? ' ' + extra : '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
+  var fotoDe = function (p) { return p.recorte ? fotoSrc(p.recorte) : (p.foto ? fotoSrc(p.foto) : null); };
   var fotoSrc = function (n) { var i = document.querySelector('#fotos img[data-foto="' + n + '"]'); return i ? i.getAttribute('src') : 'img/' + n + '.webp'; };
   var zapUrl = function (txt) { return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(txt); };
   var ano = $('#ano'); if (ano) ano.textContent = new Date().getFullYear();
@@ -1074,7 +1300,9 @@ var PRODUTOS = [
      ===================================================================== */
   var topo = $('#topo');
   var navBrasa = $('.nav-brasa');
-  var secoes = ['inicio', 'cardapio', 'essencia', 'contato'].map(function (id) { return document.getElementById(id); });
+  // [seção, link do menu]: a vitrine conta como cardápio; editorial e sabor, como essência
+  var secoes = [['inicio', 'inicio'], ['vitrine', 'cardapio'], ['cardapio', 'cardapio'], ['essencia', 'essencia'], ['contato', 'contato']]
+    .map(function (q) { return [document.getElementById(q[0]), q[1]]; });
   var atual = '';
   function marcaSecao(id) {
     if (id === atual) return;
@@ -1091,8 +1319,7 @@ var PRODUTOS = [
   }
   function secaoAtual() {
     var linha = window.innerHeight * 0.4, id = 'inicio';
-    secoes.forEach(function (s) { if (s && s.getBoundingClientRect().top <= linha) id = s.id; });
-    // a seção "sabor" fica entre essência e contato: conta como essência
+    secoes.forEach(function (s) { if (s[0] && s[0].getBoundingClientRect().top <= linha) id = s[1]; });
     marcaSecao(id);
   }
 
@@ -1274,6 +1501,11 @@ var PRODUTOS = [
     tilt.style.transform = 'translate3d(' + (tiltAtual.x * 14) + 'px,' + (respira - sobe) + 'px,0) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(' + (1 + rolHero * 0.06) + ')';
     heroTexto.style.transform = 'translate3d(0,' + (rolHero * 50) + 'px,0)';
     heroTexto.style.opacity = String(1 - rolHero * 0.9);
+    if (heroPalavra) {
+      heroPalavra.style.setProperty('--px', (tiltAtual.x * -40).toFixed(1) + 'px');
+      heroPalavra.style.setProperty('--py', (tiltAtual.y * -22 + rolHero * 160).toFixed(1) + 'px');
+    }
+    if (holofote) posHolofote();
     if (hero.getBoundingClientRect().bottom > 0) requestAnimationFrame(animaHero); else heroParado = true;
   }
   var heroParado = false;
@@ -1289,20 +1521,20 @@ var PRODUTOS = [
       if (foi) return; foi = true;
       mascaraBurger();
       var fogo = $('.burger-fogo');
-      gsap.set('.hero h1 .linha>span', { y: 0, yPercent: 110 });   // y:0 zera o translate do CSS (senão soma)
+      gsap.set('.hero h1 .pal', { yPercent: 118, rotate: 7 });   // as palavras; o pai fica escondido pelo CSS até tirar a classe
       gsap.set('.hero-sub,.hero-botoes,.hero-info', { opacity: 0, y: 14 });
       gsap.set('.topo', { opacity: 0, y: -12 });
       gsap.set('.burger-sombra,.burger-chao', { opacity: 0 });
       gsap.set(fogo, { opacity: 1, backgroundPosition: '0% 0%' });
       doc.classList.remove('intro');
       gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: function () {
-        gsap.set('.topo,.hero h1 .linha>span,.hero-sub,.hero-botoes,.hero-info,.burger-sombra,.burger-chao', { clearProps: 'all' });
+        gsap.set('.topo,.hero h1 .pal,.hero-sub,.hero-botoes,.hero-info,.burger-sombra,.burger-chao', { clearProps: 'all' });
       } })
         .to('.burger-chao', { opacity: 1, duration: 1.4, ease: 'power2.out' }, 0)
         .to(fogo, { backgroundPosition: '0% 100%', duration: 1.5, ease: 'power2.inOut' }, 0.1)
         .to(fogo, { opacity: 0, duration: 0.4, ease: 'power1.out' }, 1.45)
         .to('.burger-sombra', { opacity: 1, duration: 0.8 }, 1.0)
-        .to('.hero h1 .linha>span', { y: 0, yPercent: 0, duration: 1.1, stagger: 0.09 }, 0.5)
+        .to('.hero h1 .pal', { yPercent: 0, rotate: 0, duration: 1.15, stagger: 0.07 }, 0.5)
         .to('.hero-sub,.hero-botoes,.hero-info', { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.9)
         .to('.topo', { opacity: 1, y: 0, duration: 0.8 }, 1.0);
     }
@@ -1327,7 +1559,7 @@ var PRODUTOS = [
   }
   function cardHtml(p) {
     var desc = p.descricao ? esc(p.descricao) : 'Ingredientes a confirmar';
-    return '<article class="card revela' + (p.destaque ? ' destaque' : '') + '" data-id="' + p.id + '">' +
+    return '<article class="card revela' + (p.destaque ? ' destaque' : '') + '" data-id="' + p.id + '" data-cursor="Ver">' +
       '<div class="card-foto"><img src="' + fotoSrc(p.foto) + '" width="820" height="615" loading="lazy" alt="' + esc(p.fotoAlt || p.nome) + '">' +
       (p.ilustrativa ? '<span class="selo-ilustr">Foto ilustrativa</span>' : '') + '</div>' +
       '<div class="card-corpo">' +
@@ -1391,7 +1623,11 @@ var PRODUTOS = [
       grupos.forEach(function (g) { g.hidden = !(id === 'tudo' || g.getAttribute('data-grupo') === id); });
       var vis = grupos.filter(function (g) { return !g.hidden; });
       $$('.revela', gruposEl).forEach(function (el) { el.classList.remove('revela'); el.style.opacity = ''; el.style.transform = ''; });
-      if (temGsap && !reduz) gsap.fromTo(vis, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.06, clearProps: 'all' });
+      if (temGsap && !reduz) {
+        var itens = vis.reduce(function (a, g) { return a.concat($$('.grupo-cab,.card,.linha-item,.faixa,.turbine', g)); }, []).slice(0, 16);
+        gsap.set(vis, { opacity: 1, y: 0 });
+        gsap.fromTo(itens, { opacity: 0, y: 26, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'expo.out', stagger: 0.035, clearProps: 'all' });
+      }
       if (window.ScrollTrigger) ScrollTrigger.refresh();
       if (rolar || $('#grupos').getBoundingClientRect().top < 0) irPara('#grupos', -70);
     };
@@ -1438,7 +1674,7 @@ var PRODUTOS = [
     var l = pedido.linhas.filter(function (x) { return x.k === chave; })[0];
     if (l) { l.qtd = Math.min(30, l.qtd + qtd); l.nova = true; }
     else pedido.linhas.push({ k: chave, id: id, qtd: qtd, combo: !!combo, obs: obs, nova: true });
-    salva(); atualizaContadores(true);
+    salva(); atualizaContadores(false);
     if (comandaAberta) desenhaComanda();
   }
 
@@ -1450,7 +1686,7 @@ var PRODUTOS = [
     conta.textContent = t.qtd;
     conta.classList.toggle('tem', t.qtd > 0);
     btnComanda.setAttribute('aria-label', t.qtd ? 'Abrir meu pedido (' + t.qtd + (t.qtd > 1 ? ' itens' : ' item') + ')' : 'Abrir meu pedido (vazio)');
-    if (pulo) { btnComanda.classList.remove('pula'); void btnComanda.offsetWidth; btnComanda.classList.add('pula'); }
+    if (pulo) pulaSacola();
     $('#barraQtd').textContent = '(' + t.qtd + ')';
     $('#barraTotal').textContent = t.total ? reais(t.total) + (t.pend ? ' +' : '') : (t.pend ? 'a confirmar' : '');
     atualizaFlutuantes();
@@ -1479,19 +1715,25 @@ var PRODUTOS = [
     }
     if (faiscas.length) requestAnimationFrame(passoFaisca); else { faiscaRodando = false; fctx.clearRect(0, 0, innerWidth, innerHeight); }
   }
-  function voa(origem) {
+  function pulaSacola() {
+    btnComanda.classList.remove('pula'); void btnComanda.offsetWidth; btnComanda.classList.add('pula');
+    conta.classList.remove('vira'); void conta.offsetWidth; conta.classList.add('vira');
+  }
+  /* o lanche (miniatura sem fundo) voa até a sacola num arco */
+  function voa(origem, foto) {
     var alvo = (barra.classList.contains('ver') && window.innerWidth < 860) ? barra : btnComanda;
     var o = origem.getBoundingClientRect(), a = alvo.getBoundingClientRect();
     var x0 = o.left + o.width / 2, y0 = o.top + o.height / 2, x1 = a.left + a.width / 2, y1 = a.top + a.height / 2;
     soltaFaiscas(x0, y0);
-    if (reduz || !temGsap) return;
-    var v = document.createElement('div'); v.className = 'voo'; document.body.appendChild(v);
+    if (reduz || !temGsap) { pulaSacola(); return; }
+    var v = document.createElement('div'); v.className = 'voo' + (foto ? ' foto' : ''); document.body.appendChild(v);
+    if (foto) v.style.backgroundImage = 'url("' + foto + '")';
     var obj = { t: 0 };
     var topoArco = Math.min(y0, y1) - 120;
     gsap.to(obj, { t: 1, duration: 0.75, ease: 'power2.inOut', onUpdate: function () {
       var t = obj.t, x = lerp(x0, x1, t), y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * topoArco + t * t * y1;
-      v.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (1 - t * 0.4) + ')';
-    }, onComplete: function () { v.remove(); } });
+      v.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (foto ? 1.15 - t * 0.8 : 1 - t * 0.4) + ') rotate(' + (foto ? t * -20 : 0) + 'deg)';
+    }, onComplete: function () { v.remove(); pulaSacola(); } });
   }
 
   /* aviso curto depois de adicionar */
@@ -1512,7 +1754,7 @@ var PRODUTOS = [
     b.classList.add('feito');
     var rot = $('.rot', b); if (rot) rot.textContent = 'Adicionado';
     setTimeout(function () { b.classList.remove('feito'); if (rot) rot.innerHTML = 'Adicionar<span class="rot-ext"> ao pedido</span>'; }, 1500);
-    voa(b);
+    voa(b, fotoDe(p));
     avisa(p.nome + ' entrou no pedido.');
   });
 
@@ -1573,7 +1815,7 @@ var PRODUTOS = [
   $('#jpAdd').addEventListener('click', function () {
     var p = jp.p, combo = $('#jpComboCheck').checked && p.combo;
     adiciona(p.id, jp.qtd, combo, $('#jpObs').value);
-    var b = $('#jpAdd'); voa(b);
+    var b = $('#jpAdd'); voa(b, fotoDe(p));
     avisa(jp.qtd + 'x ' + p.nome + (combo ? ' (combo)' : '') + ' no pedido.');
     var volta = jp.volta; jp.volta = null;
     fechaProduto();
@@ -1915,6 +2157,259 @@ var PRODUTOS = [
   }
 
   /* =====================================================================
+     2.0 · VITRINE: carrossel 3D dos burgers da casa.
+     Arraste (dedo ou mouse) com inércia, setas, teclado e trackpad.
+     O botão usa o mesmo pedido (data-add) e a mesma janela do produto.
+     ===================================================================== */
+  var vitItens = PRODUTOS.filter(function (p) { return p.recorte && p.visivel !== false && p.nome; });
+  var vitPalco = $('#vitPalco'), vitTrilho = $('#vitTrilho');
+  var vit = { n: vitItens.length, pos: 0, alvo: 0, arrasta: false, ativo: -1, rodando: false, esp: 260 };
+  vitTrilho.innerHTML = vitItens.map(function (p, i) {
+    return '<div class="vit-card" data-i="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' de ' + vitItens.length + ': ' + esc(p.nome) + '">' +
+      '<div class="vit-card-fundo" aria-hidden="true"></div>' +
+      '<div class="vit-caixa"><img class="vit-burger" src="' + fotoSrc(p.recorte) + '" width="640" height="560" alt="' + esc(p.fotoAlt || p.nome) + '" draggable="false"></div>' +
+      '<span class="vit-card-nome" aria-hidden="true">' + esc(p.nome) + '</span>' +
+      (p.ilustrativa ? '<span class="selo-ilustr">Foto ilustrativa</span>' : '') + '</div>';
+  }).join('');
+  var vitCards = $$('.vit-card', vitTrilho);
+  $('#vitPontos').innerHTML = vitItens.map(function () { return '<i class="vit-ponto"></i>'; }).join('');
+  var vitPontos = $$('.vit-ponto');
+  function medeVitrine() { if (vitCards[0]) vit.esp = vitCards[0].offsetWidth * (window.innerWidth < 700 ? 0.72 : 0.82); }
+  function delta(i, pos) { var n = vit.n, d = ((i - pos) % n + n) % n; if (d >= n / 2) d -= n; return d; }
+  function desenhaVitrine() {
+    var esp = vit.esp;
+    vitCards.forEach(function (c, i) {
+      var d = delta(i, vit.pos), a = Math.abs(d), s = d < 0 ? -1 : 1;
+      var x = s * (Math.min(a, 1) * esp + Math.max(a - 1, 0) * esp * 0.58);
+      var op = a > 1.8 ? clamp(1 - (a - 1.8) * 1.6, 0, 1) : 1;
+      c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + (-a * 210).toFixed(1) + 'px) rotateY(' + clamp(-d * 26, -50, 50).toFixed(2) + 'deg) scale(' + (1 - Math.min(a, 2) * 0.1).toFixed(3) + ')';
+      c.style.opacity = op.toFixed(3);
+      c.style.visibility = op < 0.01 ? 'hidden' : 'visible';
+      c.style.zIndex = String(100 - Math.round(a * 10));
+      c.style.setProperty('--foco', (1 - Math.min(a, 1)).toFixed(3));
+      c.style.setProperty('--lado', clamp(d, -1, 1).toFixed(3));
+    });
+  }
+  function vitAtivo() {
+    var n = vit.n, i = ((Math.round(vit.pos) % n) + n) % n;
+    if (i === vit.ativo) return;
+    var primeira = vit.ativo < 0;
+    vit.ativo = i;
+    var p = vitItens[i], cat = catPorId[p.cat];
+    $('#vitCat').textContent = cat ? cat.nome : '';
+    $('#vitNome').textContent = p.nome;
+    $('#vitDesc').textContent = p.descricao || 'Ingredientes a confirmar com a King no WhatsApp.';
+    var pr = $('#vitPreco'); pr.textContent = p.preco == null ? 'Preço a confirmar' : reais(p.preco); pr.classList.toggle('pend', p.preco == null);
+    var add = $('#vitAdd'); add.setAttribute('data-add', p.id); add.setAttribute('aria-label', 'Adicionar ' + p.nome + ' ao pedido');
+    var ver = $('#vitVer'); ver.setAttribute('data-abre-produto', p.id); ver.setAttribute('aria-label', 'Ver detalhes de ' + p.nome);
+    $('#vitNomeFundo').textContent = p.nome.replace(/^King\s+/i, '').replace(/\s+Empanado$/i, '').split(/\s+/).pop();
+    $('#vitContador').innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b> / ' + String(n).padStart(2, '0');
+    vitPontos.forEach(function (pt, k) { pt.classList.toggle('on', k === i); });
+    vitCards.forEach(function (c, k) { c.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    if (primeira || reduz || !temGsap) return;
+    gsap.killTweensOf('.vit-texto > *, #vitNomeFundo, .vit-pe');
+    gsap.fromTo('.vit-texto > *, .vit-pe', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.05, overwrite: true });
+    gsap.fromTo('#vitNomeFundo', { yPercent: 16, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, ease: 'expo.out', overwrite: true });
+  }
+  var vitUlt = 0;
+  function passoVit(t) {
+    var dt = vitUlt ? Math.min(50, t - vitUlt) : 16; vitUlt = t;
+    if (!vit.arrasta) {
+      vit.pos += (vit.alvo - vit.pos) * (reduz ? 1 : 1 - Math.exp(-dt / 105));
+      if (Math.abs(vit.alvo - vit.pos) < 0.0008) vit.pos = vit.alvo;
+    }
+    desenhaVitrine(); vitAtivo();
+    if (vit.arrasta || vit.pos !== vit.alvo) requestAnimationFrame(passoVit);
+    else { vit.rodando = false; vitUlt = 0; }
+  }
+  function animaVit() { if (!vit.rodando) { vit.rodando = true; requestAnimationFrame(passoVit); } }
+  function vaiPara(k) { vit.alvo = k; vitPalco.classList.add('usado'); animaVit(); }
+  var vitIni = null;
+  vitPalco.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    vitIni = { x: e.clientX, y: e.clientY, pos: vit.pos, id: e.pointerId, moveu: false, card: e.target.closest('.vit-card'), hist: [[performance.now(), e.clientX]] };
+  });
+  vitPalco.addEventListener('pointermove', function (e) {
+    if (!vitIni || e.pointerId !== vitIni.id) return;
+    var dx = e.clientX - vitIni.x, dy = e.clientY - vitIni.y;
+    if (!vitIni.moveu) {
+      if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+      if (Math.abs(dy) > Math.abs(dx)) { vitIni = null; return; }   // é rolagem da página
+      vitIni.moveu = true; vit.arrasta = true;
+      try { vitPalco.setPointerCapture(e.pointerId); } catch (er) {}
+      vitPalco.classList.add('arrastando', 'usado');
+    }
+    vit.pos = vitIni.pos - dx / vit.esp;
+    var agora = performance.now();
+    vitIni.hist.push([agora, e.clientX]);
+    vitIni.hist = vitIni.hist.filter(function (h) { return agora - h[0] < 110; });
+    animaVit();
+  });
+  function vitSolta(cancelou) {
+    var ini = vitIni; vitIni = null;
+    if (!ini) return;
+    vitPalco.classList.remove('arrastando');
+    if (!ini.moveu) {
+      if (cancelou || !ini.card) return;
+      var i = +ini.card.getAttribute('data-i'), d = delta(i, vit.pos);
+      if (Math.abs(d) < 0.5) abreProduto(vitItens[i].id, $('#vitVer'));
+      else vaiPara(Math.round(vit.pos + d));
+      return;
+    }
+    vit.arrasta = false;
+    var h = ini.hist, v = 0;
+    if (h.length > 1 && h[h.length - 1][0] - h[0][0] > 8) v = (h[h.length - 1][1] - h[0][1]) / (h[h.length - 1][0] - h[0][0]);
+    var proj = vit.pos - (v * 240) / vit.esp;                       // inércia do arremesso
+    vaiPara(Math.round(clamp(proj, vit.pos - 2, vit.pos + 2)));
+  }
+  vitPalco.addEventListener('pointerup', function () { vitSolta(false); });
+  vitPalco.addEventListener('pointercancel', function () { vitSolta(true); if (vit.arrasta) { vit.arrasta = false; vaiPara(Math.round(vit.pos)); } });
+  vitPalco.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); vaiPara(Math.round(vit.alvo) + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); vaiPara(Math.round(vit.alvo) - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abreProduto(vitItens[vit.ativo].id, vitPalco); }
+  });
+  $('#vitAnt').addEventListener('click', function () { vaiPara(Math.round(vit.alvo) - 1); });
+  $('#vitProx').addEventListener('click', function () { vaiPara(Math.round(vit.alvo) + 1); });
+  var rodaTimer;
+  vitPalco.addEventListener('wheel', function (e) {   // trackpad: gesto de lado mexe a vitrine
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
+    e.preventDefault();
+    vit.arrasta = true; vit.pos += e.deltaX / vit.esp * 0.9; vitPalco.classList.add('usado'); animaVit();
+    clearTimeout(rodaTimer);
+    rodaTimer = setTimeout(function () { vit.arrasta = false; vaiPara(Math.round(vit.pos)); }, 130);
+  }, { passive: false });
+  medeVitrine(); desenhaVitrine(); vitAtivo();
+  /* a vitrine entra subindo quando chega na tela */
+  if (temGsap && !reduz && !embed && 'IntersectionObserver' in window) {
+    gsap.set(vitTrilho, { opacity: 0, y: 70, rotationX: 10 });
+    var vitIO = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      vitIO.disconnect();
+      gsap.to(vitTrilho, { opacity: 1, y: 0, rotationX: 0, duration: 1.3, ease: 'expo.out', clearProps: 'opacity,transform' });
+    }, { threshold: 0.2 });
+    vitIO.observe(vitPalco);
+  }
+
+  /* =====================================================================
+     2.0 · EDITORIAL "A experiência King Lanches": linhas que sobem com
+     escala, fotos que abrem e andam devagar, selo que gira e faixa
+     #vemprokinglanches que acelera com a rolagem.
+     ===================================================================== */
+  function quandoChega(els, lim) {
+    if (embed || reduz || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('dentro'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('dentro'); io.unobserve(e.target); } });
+    }, { threshold: lim || 0.25 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  var expLinhas = $$('.exp-l');
+  expLinhas.forEach(function (l, i) { l.firstElementChild.style.transitionDelay = (i * 0.12) + 's'; });
+  quandoChega(expLinhas, 0.5);
+  quandoChega($$('.exp-foto'), 0.15);
+  quandoChega([$('.exp-texto')], 0.4);
+  var expImgs = $$('.exp-quadro img');
+  var selo = $('.selo-anel');
+  function quadroEditorial() {
+    if (reduz || embed) return;
+    var H = window.innerHeight;
+    expImgs.forEach(function (img) {
+      var r = img.parentNode.getBoundingClientRect();
+      if (r.bottom < -60 || r.top > H + 60) return;
+      var k = (r.top + r.height / 2 - H / 2) / H;
+      img.style.transform = 'translate3d(0,' + (k * -r.height * 0.1).toFixed(1) + 'px,0) scale(1.2)';
+    });
+    if (selo) selo.style.transform = 'rotate(' + (window.pageYOffset * 0.12).toFixed(1) + 'deg)';
+  }
+  var faixaIn = $('#faixaIn'), letreiro = { x: 0, dir: -1, vel: 0, ultY: window.pageYOffset, vivo: false, w: 0 };
+  function medeFaixa() { letreiro.w = faixaIn.scrollWidth / 2; }
+  function passoFaixa() {
+    if (!letreiro.vivo) return;
+    var y = window.pageYOffset, dy = y - letreiro.ultY; letreiro.ultY = y;
+    if (dy) letreiro.dir = dy > 0 ? -1 : 1;
+    letreiro.vel = lerp(letreiro.vel, Math.min(Math.abs(dy) * 0.5, 20), 0.1);
+    letreiro.x += letreiro.dir * (0.7 + letreiro.vel);
+    if (letreiro.w) { if (letreiro.x <= -letreiro.w) letreiro.x += letreiro.w; if (letreiro.x > 0) letreiro.x -= letreiro.w; }
+    faixaIn.style.transform = 'translate3d(' + letreiro.x.toFixed(1) + 'px,0,0)';
+    requestAnimationFrame(passoFaixa);
+  }
+  if (!reduz && !embed && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var v = es[0].isIntersecting;
+      if (v && !letreiro.vivo) { letreiro.vivo = true; medeFaixa(); letreiro.ultY = window.pageYOffset; requestAnimationFrame(passoFaixa); }
+      letreiro.vivo = v;
+    }).observe($('.exp-faixa'));
+  }
+
+  /* contato: o título acende palavra por palavra quando chega (por tempo) */
+  var tituloContato = $('#titulo-contato');
+  tituloContato.innerHTML = tituloContato.textContent.trim().split(/\s+/).map(function (w, i) {
+    return '<span class="pl" style="transition-delay:' + (i * 0.07).toFixed(2) + 's">' + esc(w) + '</span>';
+  }).join(' ');
+  quandoChega([tituloContato], 0.5);
+
+  /* título da abertura: cada palavra sobe da máscara (a abertura anima) */
+  $$('.hero h1 .linha>span').forEach(function (el) {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) { return '<span class="pal">' + esc(w) + '</span>'; }).join(' ');
+  });
+
+  /* abertura: palavra KING ao fundo e holofote laranja seguem o lanche */
+  var heroPalavra = $('.hero-palavra'), holofote = $('.hero-holofote'), heroVeu = $('.hero-veu');
+  function posHolofote() {
+    var br = burgerFig.getBoundingClientRect(), hr0 = hero.getBoundingClientRect();
+    var x = br.left - hr0.left + br.width / 2 + tiltAtual.x * br.width * 0.6;
+    var y = br.top - hr0.top + br.height * 0.55 + tiltAtual.y * br.height * 0.5;
+    holofote.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+  }
+  posHolofote();
+
+  /* =====================================================================
+     2.0 · MICROINTERAÇÕES (só mouse): cursor extra, luz que segue o
+     ponteiro nos botões e cartões, botões principais magnéticos.
+     O cursor normal continua; no celular nada disso roda.
+     ===================================================================== */
+  var progressoBarra = $('#progresso');
+  var cursor = $('#cursor'), cursorTxt = $('.cursor-txt');
+  if (mouse && !dentro && !embed) {
+    var cur = { x: -100, y: -100, tx: -100, ty: -100, rodando: false };
+    var passoCursor = function () {
+      var k = reduz ? 1 : 0.22;
+      cur.x += (cur.tx - cur.x) * k; cur.y += (cur.ty - cur.y) * k;
+      cursor.style.transform = 'translate3d(' + cur.x.toFixed(1) + 'px,' + cur.y.toFixed(1) + 'px,0)';
+      if (Math.abs(cur.tx - cur.x) + Math.abs(cur.ty - cur.y) > 0.3) requestAnimationFrame(passoCursor); else cur.rodando = false;
+    };
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || (e.clientX === 0 && e.clientY === 0)) return;
+      cur.tx = e.clientX; cur.ty = e.clientY;
+      if (!cursor.classList.contains('ver')) { cur.x = cur.tx; cur.y = cur.ty; cursor.classList.add('ver'); }
+      if (!cur.rodando) { cur.rodando = true; requestAnimationFrame(passoCursor); }
+      var el = e.target.closest && e.target.closest('.btn,.btn-add,.card,.vit-seta');
+      if (el) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--lx', (e.clientX - r.left).toFixed(0) + 'px');
+        el.style.setProperty('--ly', (e.clientY - r.top).toFixed(0) + 'px');
+        if (!reduz && el.classList.contains('magnetico')) {
+          el.style.setProperty('--mgx', clamp((e.clientX - r.left - r.width / 2) * 0.18, -8, 8).toFixed(1) + 'px');
+          el.style.setProperty('--mgy', clamp((e.clientY - r.top - r.height / 2) * 0.3, -6, 6).toFixed(1) + 'px');
+        }
+      }
+    }, { passive: true });
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target;
+      if (!t.closest) return;
+      var rot = t.closest('[data-cursor]'), campo = t.closest('input,textarea,select'), link = t.closest('a,button,label,summary');
+      cursor.classList.toggle('some', !!campo);
+      if (rot && !link) { cursor.classList.add('rotulo'); cursor.classList.remove('link'); cursorTxt.textContent = rot.getAttribute('data-cursor'); }
+      else { cursor.classList.remove('rotulo'); cursor.classList.toggle('link', !!link); }
+    });
+    document.addEventListener('pointerout', function (e) {
+      var el = e.target.closest && e.target.closest('.magnetico');
+      if (el && !el.contains(e.relatedTarget)) { el.style.setProperty('--mgx', '0px'); el.style.setProperty('--mgy', '0px'); }
+    });
+    document.documentElement.addEventListener('mouseleave', function () { cursor.classList.remove('ver'); });
+  }
+
+  /* =====================================================================
      LAÇO DA ROLAGEM: uma conta só, num quadro só
      ===================================================================== */
   var pedidoQuadro = false;
@@ -1933,6 +2428,11 @@ var PRODUTOS = [
     if (er.bottom > -100 && er.top < window.innerHeight + 100) quadroEssencia(progresso(ess));
     var sr = sabor.getBoundingClientRect();
     if (sr.bottom > -100 && sr.top < window.innerHeight + 100) quadroSabor(progresso(sabor));
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    progressoBarra.style.transform = 'scaleX(' + (docH > 0 ? clamp(y / docH, 0, 1) : 0).toFixed(4) + ')';
+    heroVeu.style.opacity = (reduz || embed ? 0 : rolHero * 0.8).toFixed(3);
+    if (reduz || embed) posHolofote();
+    quadroEditorial();
   }
   function pedeQuadro() { if (!pedidoQuadro) { pedidoQuadro = true; requestAnimationFrame(quadro); } }
   window.addEventListener('scroll', pedeQuadro, { passive: true });
@@ -1941,7 +2441,7 @@ var PRODUTOS = [
   var largura = window.innerWidth;
   window.addEventListener('resize', function () {
     posFiltro(); posBrasa();
-    if (window.innerWidth !== largura) { largura = window.innerWidth; medeCoroa(); }
+    if (window.innerWidth !== largura) { largura = window.innerWidth; medeCoroa(); medeVitrine(); desenhaVitrine(); medeFaixa(); }
     pedeQuadro();
   });
 
