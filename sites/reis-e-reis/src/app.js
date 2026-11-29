@@ -801,7 +801,7 @@ function carrossel(irPara) {
     const s = document.createElement('article'); s.className = 'slide'; s.setAttribute('aria-roledescription', 'slide'); s.setAttribute('aria-label', `${i + 1} de ${PRODUTOS.length}: ${p.nome}®`);
     const letras = [...p.nome].map((c) => (c === ' ' ? ' ' : `<span class="ch">${c}</span>`)).join('');
     const ficha = p.ficha && p.ficha.length ? `<dl class="ficha">${p.ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '';
-    s.innerHTML = `<div class="arte"><canvas></canvas><span class="num mono">0${i + 1} / 0${PRODUTOS.length}</span><i class="canto a"></i><i class="canto b"></i><i class="canto c"></i><i class="canto d"></i></div>
+    s.innerHTML = `<div class="arte"><canvas></canvas><span class="num mono">0${i + 1} / 0${PRODUTOS.length}</span><span class="leg mono">Arte do ícone da linha</span><i class="canto a"></i><i class="canto b"></i><i class="canto c"></i><i class="canto d"></i></div>
       <div class="info"><p class="linha-tipo mono">Linha 0${i + 1} · Química para construção</p>
       <h3 aria-label="${p.nome}®"><span class="lin"><span>${letras}<sup>®</sup></span></span></h3>
       <p class="desc">${p.descricao || DESC_NEUTRA}</p>${ficha}
@@ -884,32 +884,39 @@ function carrossel(irPara) {
 function criaArte(tipo, cv) {
   const x = cv.getContext('2d'); let w = 1, h = 1, dpr = 1; let pt = null, ptS = { x: 0.5, y: 0.4 };
   const r = rng({ celulas: 3, cristais: 5, fibras: 9 }[tipo]);
-  const tamanho = () => { dpr = Math.min(devicePixelRatio || 1, 2); const b = cv.getBoundingClientRect(); w = Math.max(10, b.width); h = Math.max(10, b.height); cv.width = w * dpr; cv.height = h * dpr; };
+  const tamanho = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = Math.max(10, cv.clientWidth); h = Math.max(10, cv.clientHeight); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); };
   tamanho();
   let desenha;
   if (tipo === 'celulas') {
-    // mosaico de pedras (Voronoi) iluminado por uma luz que passeia
-    const R = celular() ? 220 : 300, n = 64, sem = [];
-    for (let gy = 0; gy < 8; gy++) for (let gx = 0; gx < 8; gx++) sem.push([(gx + 0.15 + r() * 0.7) / 8, (gy + 0.15 + r() * 0.7) / 8, r()]);
-    const id = new Int16Array(R * R), borda = new Float32Array(R * R);
-    for (let py = 0; py < R; py++) for (let px = 0; px < R; px++) {
-      const u = px / R, v = py / R; let d1 = 9, d2 = 9, k = 0;
-      for (let i = 0; i < n; i++) { const dx = u - sem[i][0], dy = v - sem[i][1], d = dx * dx + dy * dy; if (d < d1) { d2 = d1; d1 = d; k = i; } else if (d < d2) d2 = d; }
-      id[py * R + px] = k; borda[py * R + px] = Math.sqrt(d2) - Math.sqrt(d1);
-    }
-    const off = canvas(R, R), ox = off.getContext('2d'), im = ox.createImageData(R, R);
-    desenha = (t) => {
-      const lx = pt ? ptS.x : 0.5 + Math.cos(t * 0.35) * 0.35, ly = pt ? ptS.y : 0.5 + Math.sin(t * 0.27) * 0.3;
-      const cor = sem.map(([sx, sy, s]) => { const d = Math.hypot(sx - lx, sy - ly); const l = Math.max(0, 1 - d * 1.9) ** 2; return [6 + s * 10 + l * 60, 24 + s * 18 + l * 95, 70 + s * 30 + l * 170]; });
-      const dd = im.data;
-      for (let i = 0; i < R * R; i++) {
-        const c = cor[id[i]], b = borda[i], e = b < 0.0035 ? 1 : b < 0.008 ? (0.008 - b) / 0.0045 : 0;
-        const bevel = Math.min(1, b * 60) * 0.25 + 0.75;
-        dd[i * 4] = c[0] * bevel + e * (225 - c[0]); dd[i * 4 + 1] = c[1] * bevel + e * (232 - c[1]); dd[i * 4 + 2] = c[2] * bevel + e * (245 - c[2]); dd[i * 4 + 3] = 255;
+    // mosaico de pedras (Voronoi em vetor, nítido em qualquer tela), como o ícone do destaque
+    const sem = [];
+    for (let gy = 0; gy < 6; gy++) for (let gx = 0; gx < 6; gx++) sem.push([(gx + 0.2 + r() * 0.6) / 6, (gy + 0.2 + r() * 0.6) / 6, r()]);
+    const corta = (poli, nx, ny, c) => { // mantém o lado nx*x+ny*y <= c
+      const out = [];
+      for (let i = 0; i < poli.length; i++) {
+        const A = poli[i], B = poli[(i + 1) % poli.length], da = nx * A[0] + ny * A[1] - c, db = nx * B[0] + ny * B[1] - c;
+        if (da <= 0) out.push(A);
+        if (da * db < 0) { const t = da / (da - db); out.push([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]); }
       }
-      ox.putImageData(im, 0, 0);
-      const lado = Math.max(w, h) * dpr * 1.08;
-      x.imageSmoothingEnabled = true; x.drawImage(off, (w * dpr - lado) / 2 + Math.sin(t * 0.1) * 10, (h * dpr - lado) / 2, lado, lado);
+      return out;
+    };
+    const celulas = sem.map(([sx, sy], i) => {
+      let poli = [[-0.1, -0.1], [1.1, -0.1], [1.1, 1.1], [-0.1, 1.1]];
+      sem.forEach(([ox, oy], j) => { if (i === j) return; const nx = ox - sx, ny = oy - sy; poli = corta(poli, nx, ny, (ox * ox + oy * oy - sx * sx - sy * sy) / 2); });
+      return poli;
+    });
+    desenha = (t) => {
+      const S = Math.min(w, h) * dpr * 0.78, ox = (w * dpr - S) / 2, oy = (h * dpr - S) / 2;
+      const lx = pt ? ptS.x : 0.5 + Math.cos(t * 0.35) * 0.3, ly = pt ? ptS.y : 0.5 + Math.sin(t * 0.27) * 0.28;
+      x.save(); x.beginPath(); x.arc(ox + S / 2, oy + S / 2, S / 2, 0, 6.283); x.clip();
+      x.fillStyle = '#03205c'; x.fillRect(ox, oy, S, S);
+      celulas.forEach((poli, i) => {
+        const d = Math.hypot(sem[i][0] - lx, sem[i][1] - ly), l = Math.max(0, 1 - d * 1.8) ** 2, s = sem[i][2];
+        x.beginPath(); poli.forEach(([u, v], k) => (k ? x.lineTo(ox + u * S, oy + v * S) : x.moveTo(ox + u * S, oy + v * S))); x.closePath();
+        x.fillStyle = `rgb(${8 + s * 10 + l * 50 | 0},${36 + s * 18 + l * 90 | 0},${96 + s * 26 + l * 140 | 0})`; x.fill();
+        x.lineWidth = 2.2 * dpr; x.strokeStyle = 'rgba(236,241,250,.92)'; x.lineJoin = 'round'; x.stroke();
+      });
+      x.restore();
     };
   } else if (tipo === 'cristais') {
     const cr = [];
@@ -941,7 +948,8 @@ function criaArte(tipo, cv) {
     const F = []; for (let i = 0; i < 170; i++) { const a = r() * 6.28, b = Math.acos(2 * r() - 1), L = 0.25 + r() * 0.55; const c = [(r() - 0.5) * 1.1, (r() - 0.5) * 1.1, (r() - 0.5) * 1.1]; const d = [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]; F.push({ p: c.map((v, k) => v - d[k] * L / 2), q: c.map((v, k) => v + d[k] * L / 2), az: r() < 0.12 }); }
     let rx = 0, ry = 0;
     desenha = (t) => {
-      const S = Math.min(w, h) * dpr * 0.62, cx = w * dpr / 2, cy = h * dpr / 2;
+      const S = Math.min(w, h) * dpr * 0.3, cx = w * dpr / 2, cy = h * dpr / 2;
+      x.save(); x.beginPath(); x.arc(cx, cy, Math.min(w, h) * dpr * 0.39, 0, 6.283); x.clip(); x.fillStyle = '#0b1322'; x.fill();
       ry = lerp(ry, pt ? (ptS.x - 0.5) * 1.6 : t * 0.12, pt ? 0.08 : 1); rx = lerp(rx, pt ? (ptS.y - 0.5) * 1 : 0.35, 0.05);
       const ca = Math.cos(ry), sa = Math.sin(ry), cb = Math.cos(rx), sb = Math.sin(rx);
       const proj = ([X, Y, Z]) => { const x1 = X * ca - Z * sa, z1 = X * sa + Z * ca; const y1 = Y * cb - z1 * sb, z2 = Y * sb + z1 * cb; const k = 2.6 / (2.6 + z2); return [cx + x1 * S * k, cy + y1 * S * k, z2]; };
@@ -953,16 +961,19 @@ function criaArte(tipo, cv) {
         x.lineWidth = (0.7 + prof * 1.8) * dpr;
         x.beginPath(); x.moveTo(l.a[0], l.a[1]); x.lineTo(l.b[0], l.b[1]); x.stroke();
       }
+      x.restore();
     };
   }
-  let ultimo = -1;
   return {
     tamanho,
     ponteiro: (px, py) => { if (px === null) { pt = null; return; } pt = { x: px, y: py }; },
     quadro(t) {
       if (pt) { ptS.x = lerp(ptS.x, pt.x, 0.08); ptS.y = lerp(ptS.y, pt.y, 0.08); }
-      if (tipo === 'celulas' && t - ultimo < 1 / 30) return; ultimo = t; // o mosaico roda a 30 fps
+            if (Math.round(cv.clientWidth * dpr) !== cv.width || Math.round(cv.clientHeight * dpr) !== cv.height) tamanho();
       x.clearRect(0, 0, cv.width, cv.height); desenha(reduz ? 2 : t);
+      if (tipo === 'cristais') return;
+      const S = Math.min(w, h) * dpr * 0.78;
+      x.beginPath(); x.arc(w * dpr / 2, h * dpr / 2, S / 2 + 10 * dpr, 0, 6.283); x.lineWidth = 1.5 * dpr; x.strokeStyle = 'rgba(201,206,216,.45)'; x.stroke();
     },
   };
 }
