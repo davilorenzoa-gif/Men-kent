@@ -198,3 +198,10 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - Prévia em `sites/king-lanches` (brasa na abertura, coroa de maionese, comanda com carrinho de verdade) + `king-lanches-arquivo-unico.html`. Pendências no README da pasta (fotos da casa, preços que faltam, dias, entrega, endereço).
 - 2.0 no mesmo dia (prompt do Davi "Upgrade 2.0"): vitrine em carrossel 3D com os 5 burgers recortados, seção editorial "A experiência King Lanches" (só com o slogan e a hashtag da casa), abertura com mais profundidade e microinterações. Detalhes e QA no README da pasta.
 - Status: prévia pronta, nada enviado ainda.
+
+## Reis e Reis | Química para Construção · prévia (29/11/2026)
+- Empresa real de química para construção e pisos industriais, @reisereis.oficial (verificado, 9.980 seguidores), +30 anos, linhas Reisfórmula®, RR Barrier® e Durafort®, site próprio reisereis.com.br, linktr.ee/reisereis. Sem WhatsApp no print.
+- O Davi mandou o print + prompt "Industrial Luxury Digital Experience". Prévia em `sites/reis-e-reis` (amostra de piso 3D em camadas, acabamentos do Instagram, ciência em camadas, carrossel das 3 linhas) + `reis-e-reis-arquivo-unico.html`.
+- Já tem site: se for proposta, é reformulação (preço a combinar, porte bem maior que comércio local). Pendências no README da pasta.
+- Status: prévia pronta, nada enviado.
+
