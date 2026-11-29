@@ -4,7 +4,20 @@ Pedido do Davi (28/11/2026): reproduzir o estilo de um tutorial de CapCut ("tren
 por keyframe) no vídeo de uma Ferrari LaFerrari, em 9:16, com a música do tutorial. Ele pediu para editar *dentro do CapCut*; a sessão
 roda na nuvem sem acesso à tela do computador dele, então a edição foi feita por código (mesmas técnicas do tutorial).
 
-- `ferrari-edit.mp4`: 22 s, 1080×1920, 30 fps, H.264 (crf 17) + AAC 320k.
+- `ferrari-edit-v2.mp4`: 22 s, 1080×1920, 30 fps, H.264 (crf 16) + AAC 320k. **Versão atual.** (A v1 foi apagada; está no histórico do git.)
+
+## v2 — revisão (29/11/2026)
+O Davi achou a v1 muito abaixo. Problemas achados no vídeo exportado e o que mudou no `edit_car.py`:
+| Problema da v1 | Correção |
+|---|---|
+| Rampa 6x→0,1x esticava 1,5 s de take por ~2 s: abertura, lateral, escudo e traseiras praticamente congelados (16 quadros repetidos) | rampa só nas pontas (entra a ~3x e assenta; acelera nos últimos 0,2 s); no meio 0,5–0,84x com mistura de quadros vizinhos, nunca para |
+| Volta de ré deixava o tremor da câmera estranho | sem ré |
+| Carro inteiro minúsculo colado em cima do close do escudo; entradas viravam borrão | só 2 entradas, onde a escala combina (farol sobre a frente aberta, placa sobre a traseira), 3 subquadros curtos, sem imagem dupla |
+| Exposição de 55 a 155 entre takes; saturação extra deixava o vermelho pesado | exposição por take (gama, 55 % rumo ao alvo), joelho nas altas, S leve, sem aumento de saturação; vermelho fica 193–224 como no original |
+| Duas aberturas parecidas em sequência (traseira aberta → frente aberta) e a frente aberta repetida | 11 planos, sem repetir: frente → farol → frente 3/4 → escudo → lateral → porta → motor → traseira → placa → traseira aberta → letreiro |
+| Vinheta escura e nitidez forte | vinheta quase imperceptível, nitidez leve |
+| Abertura parada com o carro pequeno | empurrão de câmera 1,00→1,08 centrado no carro; traseira aberta 1,00→1,10 no carro; demais sem zoom ou ≤3 % |
+QA no arquivo final: 0 quadros congelados, preto só nos 4 quadros do fade, os 10 cortes até 1 quadro da batida.
 - `projeto/edit_car.py`: a edição inteira (ordem dos planos, rampa, entradas, cor, música).
 - `projeto/recortes/`: o carro recortado do 1º quadro de cada plano (rembg `isnet-general-use`).
 
