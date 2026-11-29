@@ -22,13 +22,22 @@ FOTOS = {
     'sabor-macro':       ('1607013251379-e6eecfffe234', 'retrato', 1400),
     'brasa-grelha':      ('1508615263227-c5d58c1e5821', 'brasa',   1400),
     'p-frango-crispy':   ('1615297928064-24977384d0da', 'card',     820),
-    'p-king-magnifico':  ('1550317138-10000687a72b',   'card',     820),
+    'p-king-magnifico':  ('1607013251379-e6eecfffe234', 'card',     820),   # mesma foto do "sabor em primeiro plano"
     'p-king-carnivoro':  ('1568901346375-23c9450c58cd', 'card',     820),
     'p-king-picanha':    ('1572802419224-296b0aeee0d9', 'card',     820),
     'p-king-pepper':     ('1603064752734-4c48eff53d05', 'card',     820),
     'p-combo-fritas':    ('1630384060421-cb20d0e0649d', 'card',     820),
     'c-pao-frances':     ('1550507992-eb63ffee0847',   'faixa',   1000),
     'c-hot-dog':         ('1541214113241-21578d2d9b62', 'faixa',   1000),
+    # editorial "A experiência King Lanches" (v2)
+    'ed-alto':           ('1606131731446-5568d87113aa', 'alto',     1000),
+    'ed-largo':          ('1561758033-d89a9ad46330',   'largo',    1300),
+    # vitrine (v2): recortes sem fundo; 'cintura' corta o reflexo no chão
+    'v-frango-crispy':   ('1615297928064-24977384d0da', 'vitrine',  640),
+    'v-king-magnifico':  ('1607013251379-e6eecfffe234', 'vitrine',  640),
+    'v-king-pepper':     ('1603064752734-4c48eff53d05', 'cintura',  640),
+    'v-king-picanha':    ('1572802419224-296b0aeee0d9', 'vitrine',  640),
+    'v-king-carnivoro':  ('1568901346375-23c9450c58cd', 'vitrine',  640),
 }
 
 import onnxruntime as ort
@@ -89,6 +98,25 @@ for nome, (uid, modo, larg) in FOTOS.items():
         w = (x1 - x0) / 0.82; h = w * 4 / 3
         c = recorta_proporcao(im, cx, cy + h * 0.06, w, h).resize((larg, round(larg * 4 / 3)), Image.LANCZOS)
         c.save(os.path.join(OUT, nome + '.webp'), 'WEBP', quality=76, method=6)
+    elif modo in ('vitrine', 'cintura'):
+        m = np.asarray(mascara(im)).astype(np.float32) / 255
+        m = np.clip((m - 0.3) / 0.4, 0, 1)          # borda firme (sem fantasma de fundo)
+        if modo == 'cintura':                        # corta no ponto mais estreito entre o lanche e o reflexo
+            lin = (m > 0.5).sum(1); ys = np.where(lin > 0)[0]; a0, a1 = ys[0], ys[-1]
+            a = int(a0 + (a1 - a0) * 0.45); b = int(a0 + (a1 - a0) * 0.85)
+            m[a + int(np.argmin(lin[a:b])):] = 0
+        mi = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
+        rgba = im.copy(); rgba.putalpha(mi)
+        rgba = rgba.crop(Image.fromarray(((np.asarray(mi) > 30) * 255).astype(np.uint8)).getbbox())
+        rgba = rgba.resize((larg, round(larg * rgba.height / rgba.width)), Image.LANCZOS)
+        rgba.save(os.path.join(OUT, nome + '.webp'), 'WEBP', quality=78, method=6, alpha_quality=85)
+    elif modo == 'alto':
+        c = im.crop((0, int(im.height * 0.06), im.width, int(im.height * 0.06) + int(im.width * 5 / 4)))
+        c.resize((larg, round(larg * 5 / 4)), Image.LANCZOS).save(os.path.join(OUT, nome + '.webp'), 'WEBP', quality=72, method=6)
+    elif modo == 'largo':
+        h = int(im.width * 10 / 16); y0 = max(0, (im.height - h) // 2)
+        c = im.crop((0, y0, im.width, y0 + h))
+        c.resize((larg, round(larg * 10 / 16)), Image.LANCZOS).save(os.path.join(OUT, nome + '.webp'), 'WEBP', quality=70, method=6)
     elif modo == 'brasa':
         # só a grelha com as chamas (metade de baixo), escurecida pra ficar atrás de texto
         c = im.crop((0, int(im.height * 0.36), im.width, int(im.height * 0.36) + int(im.width * 9 / 16)))

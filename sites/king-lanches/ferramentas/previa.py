@@ -20,7 +20,9 @@ RAIZ = os.path.dirname(os.path.dirname(SITE))
 saida = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(SITE, 'king-lanches-arquivo-unico.html')
 
 # largura máxima de cada foto na prévia (o resto fica em 720 px)
-LARGURA = {'hero-burger': 900, 'essencia-burger': 760, 'sabor-macro': 900, 'brasa-grelha': 900}
+LARGURA = {'hero-burger': 900, 'essencia-burger': 760, 'sabor-macro': 900, 'brasa-grelha': 900,
+           'ed-alto': 680, 'ed-largo': 760,
+           'v-frango-crispy': 480, 'v-king-magnifico': 480, 'v-king-pepper': 480, 'v-king-picanha': 480, 'v-king-carnivoro': 480}
 
 with tempfile.TemporaryDirectory() as tmp:
     dst = os.path.join(tmp, 'king-lanches')
