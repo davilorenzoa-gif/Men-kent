@@ -1,0 +1,20 @@
+# Site estático: sem build. No Netlify, "Base directory" = sites/oliveira
+# (js/cena3d.js já vem pronto; só refazer com `node build.mjs` se mexer em src/cena.js)
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
