@@ -113,6 +113,8 @@ main:focus{outline:none}
 .cabeca{position:fixed;inset:14px var(--g) auto;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;transition:transform .45s var(--mola)}
 .cabeca>*{pointer-events:auto}
 .cabeca.some{transform:translateY(-130%)}
+.cabeca::before{content:"";position:absolute;left:calc(-1 * var(--g));right:calc(-1 * var(--g));top:-14px;height:104px;background:linear-gradient(var(--fundo-cab,transparent) 58%,transparent);opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
+@media (max-width:760px){.cabeca.com-fundo::before{opacity:1}}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;border-radius:999px}
 .marca img{width:56px;height:56px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
 .pilula{display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(251,248,242,.94);color:var(--tinta);box-shadow:0 10px 30px -14px rgba(0,0,0,.45),inset 0 0 0 1px rgba(29,21,16,.08)}
@@ -253,7 +255,7 @@ main:focus{outline:none}
 .vitrine-nota{margin-top:clamp(32px,5vw,60px);text-align:center;font-size:14px;color:var(--tinta-2)}
 @media (max-width:900px){
   .vitrine-grade{grid-template-columns:minmax(0,1fr)}
-  .prato-area{width:min(88vw,440px)}
+  .prato-area{width:min(76vw,380px)}
   .vit-nome{min-height:0}
   .vit-desc{min-height:0}
   .miniaturas{display:none}
@@ -1238,7 +1240,18 @@ var CARDAPIO = {
   }
 
   /* ---------- topo fixo: some ao descer, volta ao subir; barra de progresso ---------- */
-  var cab = $('#cabeca'), barra = $('.barra-progresso'), flut = $('#flutua'), ultimoY = scrollY;
+  var cab = $('#cabeca'), barra = $('.barra-progresso'), flut = $('#flutua'), ultimoY = scrollY, corCabY = -999;
+  function corDaSecao(x, y) {
+    var els = document.elementsFromPoint(x, y);
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].closest('.cabeca, .flutua, .cursor, .toast')) continue;
+      for (var el = els[i]; el && el !== document.documentElement; el = el.parentElement) {
+        var c = getComputedStyle(el).backgroundColor;
+        if (c && c !== 'transparent' && !/rgba\(.*, 0\)$/.test(c)) return c;
+      }
+    }
+    return 'rgba(21,16,12,1)';
+  }
   var pedidoEl = $('#pedido'), formVisivel = false;
   new IntersectionObserver(function (es) { formVisivel = es[0].isIntersecting; }, { rootMargin: '-20% 0px -20% 0px' }).observe($('#form-pedido'));
   function noScroll() {
@@ -1249,6 +1262,10 @@ var CARDAPIO = {
     ultimoY = y;
     var mostra = y > innerHeight * .6 && !DENTRO && !(formVisivel && MOVEL());
     flut.classList.toggle('ve', mostra);
+    // celular: depois do topo, o cabeçalho ganha um degradê na cor da seção que está embaixo dele
+    var passou = MOVEL() && y > hero.offsetHeight - 70;
+    cab.classList.toggle('com-fundo', passou);
+    if (passou && Math.abs(y - corCabY) > 24) { corCabY = y; cab.style.setProperty('--fundo-cab', corDaSecao(innerWidth / 2, 56)); }
   }
 
   /* =====================================================================
@@ -1297,14 +1314,17 @@ var CARDAPIO = {
     vOcupado = true; vT0 = performance.now(); anel._p = 0;
     var nova = camadaFoto(VITRINE[i]), velha = fotoAtual;
     pratoGiro.appendChild(nova);
-    var ox = origem ? origem.x : (dir > 0 ? 92 : 8), oy = origem ? origem.y : 50;
     vGiro += dir * 90;
     if (G && !RM) {
+      // a foto nova abre do centro do prato como íris (sempre redonda) enquanto o prato gira;
+      // 71% = do centro até o canto do quadrado, então no fim cobre tudo, e o recorte é tirado
       G.to(pratoGiro, { rotate: vGiro, duration: 1.1, ease: 'power3.inOut' });
       G.set(nova.querySelector('img'), { rotate: -vGiro });
-      G.fromTo(nova, { clipPath: 'circle(0% at ' + ox + '% ' + oy + '%)' }, { clipPath: 'circle(75% at ' + ox + '% ' + oy + '%)', duration: 1.05, ease: 'power3.inOut' });
-      G.fromTo(nova.querySelector('img'), { scale: 1.35 }, { scale: 1.02, duration: 1.3, ease: 'power3.out' });
-      G.to(velha.querySelector('img'), { scale: 1.18, filter: 'brightness(.55)', duration: 1.05, ease: 'power3.inOut', onComplete: function () { velha.remove(); vOcupado = false; } });
+      G.fromTo(nova, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(72% at 50% 50%)', duration: .95, ease: 'power3.inOut',
+        onComplete: function () { G.set(nova, { clearProps: 'clipPath' }); } });
+      G.fromTo(nova.querySelector('img'), { scale: 1.3 }, { scale: 1.02, duration: 1.2, ease: 'power3.out' });
+      // o filtro parte de brightness(1): de "none" o GSAP passa pelo preto
+      G.fromTo(velha.querySelector('img'), { filter: 'brightness(1)' }, { scale: 1.12, filter: 'brightness(.62)', duration: .95, ease: 'power3.inOut', onComplete: function () { velha.remove(); vOcupado = false; } });
     } else {
       nova.style.opacity = 0; nova.style.transition = 'opacity .35s';
       requestAnimationFrame(function () { nova.style.opacity = 1; });

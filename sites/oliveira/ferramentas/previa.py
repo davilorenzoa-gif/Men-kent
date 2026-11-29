@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory() as tmp:
         nome, ext = os.path.splitext(f)
         if ext != '.webp':
             continue
-        larg, q = TAM.get(nome, (560 if nome.startswith('cat-') else 640, 66))
+        larg, q = TAM.get(nome, (720 if nome.startswith('cat-') else 640, 66 if not nome.startswith('cat-') else 70))
         im = Image.open(os.path.join(pasta_img, f))
         if im.width > larg:
             im = im.resize((larg, round(larg * im.height / im.width)), Image.LANCZOS)
