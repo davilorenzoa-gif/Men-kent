@@ -9,10 +9,10 @@ orig, modelo = sys.argv[1], sys.argv[2]
 aqui = os.path.dirname(os.path.abspath(__file__))
 dst = os.path.join(aqui, 'assets', 'fotos'); os.makedirs(dst, exist_ok=True)
 # retrato: lado em que a foto fica (o texto entra do outro lado)
-LADO = {'ebola': .70, 'phumzile': .70, 'shakahola': .68, 'barro': .66}
+LADO = {'ebola': .70, 'phumzile': .70, 'shakahola': .68, 'barro': .66, 'solar2': .68}
 ALTURA = {'ebola': .66}   # fração da altura ocupada pelo retrato (foto pequena fica menor, sem perder nitidez)
 # recortes: Joanesburgo sem o carro; mina de coltan sem a legenda do relatório
-RECORTE = {'joburg': (.20, .02, 1.0, .64), 'coltan': (0, 0, 1, .965)}
+RECORTE = {'joburg': (.20, .02, 1.0, .64), 'coltan': (0, 0, 1, .965), 'berlim': (0, 0, 1, .955)}
 feitas = []
 for f in sorted(os.listdir(orig)):
     if not f.endswith('.jpg'): continue
@@ -41,7 +41,8 @@ NOMES = {'nairobi': 'Nairóbi', 'kinshasa': 'Kinshasa', 'sahara': 'Saara', 'mina
          'ebola': 'Unidade de tratamento de ebola, Libéria', 'hiv': 'Oficina sobre HIV e tuberculose', 'navio': 'Canal de Suez', 'cartum': 'Cartum',
          'refugiados': 'Refugiados sudaneses em Adré', 'goma': 'Goma e lago Kivu', 'coltan': 'Mina artesanal de tântalo', 'sahel': 'Guesselbodi, Níger',
          'bamenda': 'Bamenda', 'joburg': 'Joanesburgo', 'union': 'Union Buildings', 'phumzile': 'Phumzile Mlambo-Ngcuka', 'shakahola': 'Rio Galana, Shakahola',
-         'cairo': 'Anel Viário do Cairo', 'barro': 'Refrigerador de barro, Ouahigouya', 'lagos': 'Lagos', 'solar': 'Energia solar', 'saude': 'Agente de saúde'}
+         'cairo': 'Anel Viário do Cairo', 'barro': 'Refrigerador de barro, Ouahigouya', 'lagos': 'Lagos', 'solar': 'Energia solar', 'saude': 'Agente de saúde', 'unsc': 'Conselho de Segurança da ONU',
+         'berlim': 'Conferência de Berlim (ilustração, 1884)', 'tas': 'Tribunal Arbitral do Esporte', 'solar2': 'Sistema solar no Quênia'}
 linhas = []
 for k, c in C.items():
     a = c['artist'] or 'autor não identificado'

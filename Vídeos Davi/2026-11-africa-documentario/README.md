@@ -1,23 +1,25 @@
 # África: entre crises e transformações (documentário, trabalho escolar)
 
-Documentário de 5 min 23 s, 16:9, 1920×1080, 25 qps, feito por código a partir de 3 áudios do grupo.
+Documentário de 7 min 22 s, 16:9, 1920×1080, 25 qps, feito por código a partir de 4 áudios do grupo.
 Estética de reportagem especial: globo e mapas de satélite, manchetes reais, dados com fonte, fotos com profundidade (2,5D), legendas.
 
-- **Vídeo final:** `africa-documentario.mp4` (52 MB, 1,3 Mbps, bom para celular e para o repositório). A versão de alta qualidade para projetar (3 Mbps, ~125 MB) não cabe no repositório: foi enviada direto pro Davi; dá pra gerar de novo com o comando no fim.
+- **Vídeo final:** `africa-documentario.mp4` (versão leve, ~1,3 Mbps, boa para celular e para o repositório). A versão de alta qualidade para projetar (3 Mbps) não cabe no repositório: foi enviada direto pro Davi; dá pra gerar de novo com o comando no fim.
 - **Roteiro completo (cena por cena, com segundos):** `ROTEIRO.md`
 - **Projeto (para reeditar):** `projeto/`
 
-## Os 3 áudios
+## Os 4 áudios
 
 | Parte | Áudio | Quem fala | Trecho usado | No filme |
 |---|---|---|---|---|
-| Abertura + I | `VID-20261129-WA0046.mp4` (103 s) | **Paulin Bacana (a confirmar)** | 3,15–101,37 s (corta "E aí, olá a todos" e o "Obrigado") | 6,9–18,1 s e 29,0–115,7 s |
-| II | `VID-20261129-WA0027.mp4` (87 s) | **nome a confirmar** | 0,75–87,10 s (inteiro) | 120,5–206,9 s |
-| III | ElevenLabs "Para fechar…" (79 s) | **Vinnycius** (texto dele, voz do ElevenLabs) | inteiro | 212,0–290,6 s |
+| Abertura + I | `VID-20261129-WA0046.mp4` (103 s) | nome a confirmar | 3,15–101,37 s (corta "E aí, olá a todos" e o "Obrigado") | 6,9–18,1 s e 29,0–115,7 s |
+| II | `VID-20261129-WA0027.mp4` (87 s) | nome a confirmar | 0,75–87,10 s (inteiro) | 120,5–206,9 s |
+| III | `AUD-20261130-WA0004.m4a` (138 s) | **Paulin Bacana** | editado para 117 s (ver abaixo) | 208,4–325,4 s |
+| IV | ElevenLabs "Para fechar…" (79 s) | **Vinnycius** (texto dele, voz do ElevenLabs) | inteiro | 331,0–409,6 s |
 
-Nenhuma frase foi mudada, reordenada ou acelerada. Os 3 áudios são de 3 vozes diferentes (conferido com modelo de voz).
-O prompt fala de Etiópia, Eritreia, Quênia, Senegal e Marrocos na parte do Paulin: **nenhum dos áudios fala disso**, então essas cenas não entraram.
-Se existir outro áudio do Paulin, ele vira um capítulo a mais.
+Nenhuma frase foi mudada, reordenada ou acelerada. Os 4 áudios são de 4 vozes diferentes (conferido com modelo de voz).
+**Áudio do Paulin (30/11, 2ª versão do vídeo):** gravação com ruído de fundo grave; passou por redução de ruído espectral (perfil tirado dos primeiros segundos, que são só ruído).
+Só saíram hesitações: o ruído antes de começar, "camponeses solares, não," (ele se corrige para "componentes solares"), um "Tri-" antes de "Tribunal Arbitral" e um começo repetido entre "na economia" e "e na transição energética"; pausas acima de 0,7 s viraram 0,45 s.
+Script: `projeto/audio/editar_paulin.py` (os cortes estão listados no topo). Conferido transcrevendo o resultado.
 
 ## Checagem dos fatos citados (30/11/2026)
 
@@ -35,6 +37,11 @@ Se existir outro áudio do Paulin, ele vira um capítulo a mais.
 | Morte da 1ª mulher vice-presidente da África do Sul, aos 71 | **Confere**: Phumzile Mlambo-Ngcuka, morreu em 20/11/2026 | AP; EWN |
 | Caminhão-tanque perto do Cairo, dezenas de mortos | **Confere**: 25/11/2026, Anel Viário (Warraq, Gizé), 31 mortos | The Irish Times 25/11; Al Jazeera 26/11/2026 |
 | Sobreviventes apoiando crianças doentes | **Confere**: sobreviventes do ebola cuidam de crianças nas alas de isolamento da RDC | Reuters/TimesLIVE, 03/11/2026 |
+| Paulin: pressão da União Africana por representatividade no Conselho de Segurança e nas instituições financeiras | **Confere**: a África não tem assento permanente; o Consenso de Ezulwini (UA, 2005) pede pelo menos 2 | Carta da ONU; União Africana |
+| Paulin: cobranças por reparação e reconhecimento do colonialismo | **Confere**: 2025 foi o ano da UA dedicado a "justiça para africanos e afrodescendentes por meio de reparações" | União Africana |
+| Paulin: China tentando conter a escalada entre Etiópia e Eritreia | **Confere**: enviados especiais da China a Etiópia, Eritreia, Djibouti e Egito em novembro de 2026; disputa ligada ao acesso da Etiópia ao Mar Vermelho | Al Jazeera, 24/11/2026 |
+| Paulin: Quênia como destino de componentes solares chineses e exportações de energia limpa | **Confere**: US$ 576 milhões em células solares chinesas de jan. a out. de 2026 (cerca de US$ 5 milhões no mesmo período de 2025); painéis montados lá seguem para EUA, Egito e Indonésia | Bloomberg via pv magazine, 27/11/2026 |
+| Paulin: o Tribunal Arbitral do Esporte devolveu ao Senegal o título da Copa Africana após a disputa com o Marrocos | **Confere**: a CAF deu a vitória ao Marrocos em março de 2026 (3 × 0); o TAS restabeleceu o 1 × 0 do Senegal em 24/11/2026; o Marrocos diz que vai recorrer | Insider Sport e The National, 25/11/2026 |
 | Resfriamento de baixo custo com energia solar e barro | **Parcial**: existem as duas coisas (câmaras frias solares, AP 16/06/2026; refrigerador de pote de barro), mas não achei uma notícia única de "solar + barro" em 2026. Mostrei as duas, sem inventar manchete | AP 16/06/2026; MIT J-WAFS |
 
 Regra seguida: nenhum número, manchete ou imagem inventada. Manchetes estrangeiras aparecem como "tradução livre".
@@ -52,9 +59,10 @@ Tudo é um HTML (`projeto/index.html`) com WebGL (globo e fotos), canvas (mapas)
 cd projeto
 python3 prep_fotos.py <pasta_das_fotos_originais> <depth_anything_v2_vits.onnx>
 node render.js /tmp/teste t:30,60,140 nofotos      # quadros soltos para conferir
-N=8075; for i in 0 1 2 3; do node render.js /tmp/q $((i*N/4)) $(((i+1)*N/4)) & done; wait
+N=11050; for i in 0 1 2 3; do node render.js /tmp/q $((i*N/4)) $(((i+1)*N/4)) & done; wait
 python3 audio/trilha.py musica.wav efeitos.wav
-python3 audio/mix.py audio/originais/WA0046-paulin.m4a audio/originais/WA0027-conflitos.m4a audio/originais/elevenlabs-vinnycius.mp3 musica.wav efeitos.wav mix.wav
+python3 audio/editar_paulin.py audio/originais/AUD-WA0004-paulin.m4a paulin.wav paulin_mapa.json
+python3 audio/mix.py audio/originais/WA0046-ola-a-todos.m4a audio/originais/WA0027-conflitos.m4a paulin.wav audio/originais/elevenlabs-vinnycius.mp3 musica.wav efeitos.wav mix.wav
 # versão leve (repositório): 2 passadas a 1150k; versão alta: troque por -b:v 3000k
 ffmpeg -framerate 25 -i /tmp/q/%05d.jpg -vf hqdn3d=1.5:1.5:4:4 -c:v libx264 -b:v 1150k -maxrate 3000k -bufsize 6000k -preset slow -tune film -pix_fmt yuv420p -pass 1 -an -f null /dev/null
 ffmpeg -framerate 25 -i /tmp/q/%05d.jpg -i mix.wav -map 0:v -map 1:a -vf hqdn3d=1.5:1.5:4:4 -c:v libx264 -b:v 1150k -maxrate 3000k -bufsize 6000k -preset slow -tune film -pix_fmt yuv420p -pass 2 -c:a aac -b:a 128k -shortest -movflags +faststart africa-documentario.mp4
@@ -64,7 +72,6 @@ Os áudios originais estão em `projeto/audio/originais/` (só o áudio, copiado
 As fotos ficam em `projeto/assets/fotos/` já em 16:9 com o mapa de profundidade; autor e licença de cada uma em `_creditos.json` e nos créditos do vídeo.
 
 ## O que falta confirmar
-1. **Quem fala em cada áudio.** Assumi "Olá a todos…" = Paulin Bacana e "Para fechar…" = Vinnycius; o áudio dos conflitos ficou sem nome. Troca em `NOMES`, no topo do `timeline.js` (aparece na identificação de cada parte e nos créditos), e renderiza de novo só os trechos com nome (≈ 29–35 s, 120–126 s, 212–217 s e os créditos).
-2. **A parte do Paulin sobre Etiópia, Eritreia, Quênia, Senegal e Marrocos**: não está em nenhum áudio. Se existir, mandar o áudio que vira capítulo.
-3. **Crédito da voz do ElevenLabs** nos créditos finais: deixei por transparência; se o professor não exigir, dá pra tirar em `creditos.js`.
-4. Ouvir no celular/caixa de som (a mixagem foi conferida por transcrição e medição: fala clara, −16 LUFS).
+1. **Quem fala no "Olá a todos" (capítulo I) e nos conflitos (capítulo II).** Estão sem nome na tela. Troca em `NOMES`, no topo do `timeline.js`, e renderiza de novo só os trechos com nome (≈ 29–35 s, 120–126 s e os créditos).
+2. **Crédito da voz do ElevenLabs** nos créditos finais: deixei por transparência; se o professor não exigir, dá pra tirar em `creditos.js`.
+3. Ouvir no celular/caixa de som (a mixagem foi conferida por transcrição e medição: fala clara, −16 LUFS).

@@ -1,11 +1,13 @@
 // ROTEIRO DO FILME (tempos em segundos do vídeo final, 25 qps).
-// Narrações (trecho do áudio original → início no filme):
-//   A  Paulin, áudio "WA0046"  3,15–14,50  → 6,85      (abertura sobre o globo)
-//   B  Paulin, áudio "WA0046" 14,70–101,37 → 29,00     (capítulo I)
-//   C  2º apresentador, "WA0027" 0,75–87,10 → 120,50   (capítulo II)
-//   D  Vinnycius, ElevenLabs   0,00–78,50  → 212,00    (capítulo III)
-// Nomes: troque aqui se a ordem dos apresentadores for outra.
-const NOMES = { I: 'Paulin Bacana', II: null, III: 'Vinnycius' };
+// Narrações (trecho do áudio → início no filme):
+//   A  "Olá a todos" (WA0046)         3,15–14,50  → 6,85     abertura sobre o globo
+//   B  "Olá a todos" (WA0046)        14,70–101,37 → 29,00    capítulo I
+//   C  conflitos (WA0027)             0,75–87,10  → 120,50   capítulo II
+//   P  Paulin (AUD-WA0004, editado)   0–116,98    → 208,40   capítulo III (inserido em 30/11; ver INSERCAO no fim)
+//   D  Vinnycius (ElevenLabs)         0–78,55     → 212,00 + INSERCAO.delta  capítulo IV
+// Os tempos escritos abaixo são os da 1ª versão; tudo a partir de 207 s é empurrado por INSERCAO.delta no fim do arquivo.
+// Nomes de quem apresenta cada parte (null = sem nome na tela).
+const NOMES = { I: null, II: null, III: 'Paulin Bacana', IV: 'Vinnycius' };
 const OFF = { A: 3.70, B: 14.30, C: 119.75, D: 212.0 };
 
 const AFRICA = ['Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cameroon', 'Cabo Verde', 'Central African Rep.', 'Chad', 'Comoros', 'Congo', 'Dem. Rep. Congo', "Côte d'Ivoire", 'Djibouti', 'Egypt', 'Eq. Guinea', 'Eritrea', 'eSwatini', 'Ethiopia', 'Gabon', 'Gambia', 'Ghana', 'Guinea', 'Guinea-Bissau', 'Kenya', 'Lesotho', 'Liberia', 'Libya', 'Madagascar', 'Malawi', 'Mali', 'Mauritania', 'Mauritius', 'Morocco', 'Mozambique', 'Namibia', 'Niger', 'Nigeria', 'Rwanda', 'São Tomé and Principe', 'Senegal', 'Seychelles', 'Sierra Leone', 'Somalia', 'Somaliland', 'South Africa', 'S. Sudan', 'Sudan', 'Tanzania', 'Togo', 'Tunisia', 'Uganda', 'W. Sahara', 'Zambia', 'Zimbabwe'];
@@ -362,8 +364,8 @@ const OV = [
   { type: 'kw', t0: 203.0, t1: 206.4, text: 'soluções políticas', cls: 'serif g', x: 96, y: 640, fout: .6 },
   { type: 'kw', t0: 204.6, t1: 206.4, text: 'e não apenas respostas militares', x: 100, y: 720, fout: .6 },
   // capítulo III
-  { type: 'cap', t0: 207.4, t1: 212.0, num: 'III', title: 'Justiça, perdas e inovação', sub: 'Quênia · África do Sul · Egito', fout: .6 },
-  NOMES.III && { type: 'lt', t0: 212.0, t1: 217.4, k: 'Parte III · apresentação', n: NOMES.III },
+  { type: 'cap', t0: 207.4, t1: 212.0, num: 'IV', title: 'Justiça, perdas e inovação', sub: 'Quênia · África do Sul · Egito', fout: .6 },
+  NOMES.IV && { type: 'lt', t0: 212.0, t1: 217.4, k: 'Parte IV · apresentação', n: NOMES.IV },
   { type: 'kw', t0: 217.2, t1: 220.6, text: 'o dia a dia &nbsp;·&nbsp; a justiça &nbsp;·&nbsp; os contrastes sociais', x: 96, y: 170, cls: 'g', fout: .4 },
   { type: 'data', t0: 228.6, t1: 234.6, num: '123', lab: 'acusações de homicídio culposo: Paul Mackenzie é condenado pela 4ª vez, em 27/11/2026', fonte: 'The Star · Citizen Digital (Quênia)', x: 110, y: 420, fout: .4 },
   { type: 'place', t0: 231.0, t1: 241.0, p: 'Rio Galana · Shakahola', c: 'condado de Kilifi, Quênia · 2026', fout: .4 },
@@ -395,15 +397,186 @@ const TIMELINE = {
   hudLabels: [[0, 'Terra'], [8.5, 'África'], [24.8, 'África'], [30.4, 'Minerais críticos'], [37.2, 'Diplomacia'], [44.8, 'Saúde pública'], [54, 'RD Congo · ebola'], [69.6, 'Nigéria'], [74.4, 'HIV/aids'], [88.2, 'Rotas marítimas'], [101.8, 'Conexões globais'],
     [116.2, 'África'], [131, 'Sudão'], [146.4, 'Mar Vermelho'], [153, 'Leste da RD Congo'], [172.3, 'Sahel'], [185.3, 'Camarões'], [198.3, 'África'],
     [207.4, 'África'], [220.1, 'Quênia'], [241.1, 'África do Sul'], [256, 'Egito'], [266.7, 'África'], [271.3, 'Inovação local'], [286.2, 'África']],
-  chapters: [[24.8, 'I', 'Um continente estratégico'], [116.2, 'II', 'Conflitos armados'], [207.4, 'III', 'Justiça, perdas e inovação']],
+  chapters: [[24.8, 'I', 'Um continente estratégico'], [116.2, 'II', 'Conflitos armados'], [207.4, 'IV', 'Justiça, perdas e inovação']],
   letterbox: [[0, 1], [24.4, 1], [25.6, 0, 'inOut'], [290.6, 0], [292.6, 1, 'inOut'], [323, 1]],
   vignette: [[0, .7], [25, .55], [290, .55], [295, .75]],
   fade: [[0, 1], [2.4, 0, 'out'], [304.4, 0], [306.4, 1, 'in'], [306.5, 0, 'lin'], [321.4, 0], [323, 1]],
 };
+// ================= INSERÇÃO DO CAPÍTULO III (Paulin) =================
+// Tudo que estava a partir de 207 s anda INSERCAO.delta segundos; o capítulo III ocupa esse espaço.
+const INSERCAO = { corte: 207.0, delta: 119.0, p0: 208.4 };   // p0 = início da fala do Paulin
+(function () {
+  const { corte, delta, p0 } = INSERCAO, T = TIMELINE;
+  const sh = t => (t >= corte ? t + delta : t);
+  T.cam.forEach(k => { k.t = sh(k.t); });
+  for (const lst of [T.vectors, T.photos, T.overlays]) lst.forEach(o => {
+    if (o.t0 >= corte) { o.t0 += delta; o.t1 += delta; if (o.blocked) o.blocked += delta; if (o.dimAt) o.dimAt += delta;
+      if (o.mask) { if (o.mask.t0 != null) o.mask.t0 += delta; if (o.mask.t1 != null) o.mask.t1 += delta; } }
+  });
+  T.subs.forEach(c => { if (c[0] >= corte) { c[0] += delta; c[1] += delta; } });
+  const trk = k => { k[0] = sh(k[0]); };
+  Object.values(T.globe).forEach(arr => arr.forEach(trk));
+  ['hud', 'hudLabels', 'chapters', 'letterbox', 'vignette', 'fade'].forEach(n => T[n].forEach(trk));
+  T.dur += delta;
+  const L = t => p0 + t;   // tempo da fala editada → tempo do filme
+
+  // legendas (tempo do áudio editado)
+  [[0.00, 3.20, 'Decisões políticas, diplomacia e economia.'],
+   [3.20, 9.95, 'Na minha parte, quero destacar que as decisões políticas, | diplomáticas e econômicas que estão redesenhando'],
+   [9.95, 16.24, 'o tabuleiro na África. No campo diplomático e multilateral, | há uma pressão crescente na *União Africana*'],
+   [16.24, 22.76, 'de lideranças globais por meio de representatividade africana | em espaços de decisões,'],
+   [22.76, 28.46, 'como o *Conselho de Segurança* | e instituições financeiras internacionais,'],
+   [28.46, 33.05, 'e além de cobranças por *reparação* | e reconhecimento do legado histórico,'],
+   [33.05, 37.01, 'como o *colonialismo*.'],
+   [37.01, 42.02, 'Também vemos o movimento diplomático | de potências externas'],
+   [42.02, 46.89, 'para evitar que as tensões regionais | virem guerra aberta.'],
+   [46.89, 53.77, 'Como articulações da *China* | para tentar conter a escalada'],
+   [53.77, 57.33, 'entre a *Etiópia* e a *Eritreia*,'],
+   [57.33, 64.02, 'buscando proteger investimentos | e estabilidade no *Chifre da África*.'],
+   [64.02, 68.49, 'Na economia e na transição energética,'],
+   [68.49, 75.78, 'chama a atenção como países africanos | vêm se inserindo em novas cadeias produtivas.'],
+   [75.78, 79.14, 'O *Quênia*, por exemplo, ganhou destaque'],
+   [79.14, 83.20, 'como destino de componentes solares chineses'],
+   [83.20, 86.77, 'e na ampliação de exportações | ligadas à energia limpa.'],
+   [86.77, 90.25, 'Além disso, decisões judiciais'],
+   [90.25, 95.21, 'e esportivas também ganham repercussão internacional.'],
+   [95.21, 101.01, 'O recurso no *Tribunal Arbitral do Esporte*'],
+   [101.01, 105.83, 'devolveu ao *Senegal* o título da Copa Africana'],
+   [105.83, 108.70, 'após a disputa contra o *Marrocos*.'],
+   [108.70, 116.98, 'Essas decisões mostram um continente ativo, | negociando espaços e interesses.'],
+  ].forEach(([a, b, txt]) => T.subs.push([L(a), L(b), txt]));
+  T.subs.sort((a, b) => a[0] - b[0]);
+
+  // câmera (entre a chave de 204 s e a do capítulo IV)
+  T.cam.push(
+    { t: 207.8, lon: 20, lat: 6, R: 880, ox: 330, e: 'sine' },
+    { t: 212.2, lon: 20, lat: 6, R: 890, ox: 330 },
+    { t: 214.0, lon: 10, lat: 10, R: 930, ox: 0, e: 'inOut' },         // o tabuleiro
+    { t: 221.2, lon: 12, lat: 9, R: 960, ox: 0, e: 'sine' },
+    { t: 236.8, lon: 12, lat: 9, R: 960, ox: 0 },
+    { t: 246.8, lon: 40.5, lat: 12.8, R: 2300, ox: 150, e: 'inOut' },  // Chifre da África (sob a foto)
+    { t: 255.0, lon: 40.0, lat: 13.2, R: 2450, ox: 150, e: 'sine' },
+    { t: 257.4, lon: 76, lat: 22, R: 620, ox: 0, e: 'inOut' },          // China ↔ Chifre
+    { t: 261.8, lon: 72, lat: 21, R: 640, ox: 0, e: 'sine' },
+    { t: 264.0, lon: 41.6, lat: 11.2, R: 2700, ox: 200, e: 'inOut' },   // ferrovia, acesso ao mar
+    { t: 272.4, lon: 41.8, lat: 11.4, R: 2850, ox: 200, e: 'sine' },
+    { t: 274.4, lon: 78, lat: 16, R: 600, ox: 0, e: 'inOut' },          // China → Quênia
+    { t: 277.0, lon: 75, lat: 14, R: 620, ox: 0, e: 'sine' },
+    { t: 284.4, lon: 37.8, lat: -0.6, R: 2800, ox: 260, e: 'inOut' },  // Quênia (sob a foto)
+    { t: 291.4, lon: 37.9, lat: -0.6, R: 2950, ox: 260, e: 'sine' },
+    { t: 293.0, lon: 30, lat: 12, R: 440, ox: 0, e: 'inOut' },          // exportações
+    { t: 295.2, lon: 28, lat: 13, R: 450, ox: 0, e: 'sine' },
+    { t: 297.2, lon: -2, lat: 28, R: 1150, ox: 0, e: 'inOut' },         // Senegal, Marrocos, Lausanne
+    { t: 317.0, lon: -1.5, lat: 28, R: 1190, ox: 0, e: 'sine' },
+    { t: 319.2, lon: 12, lat: 6, R: 900, ox: 300, e: 'inOut' },         // continente ativo
+    { t: 325.6, lon: 14, lat: 5, R: 880, ox: 300, e: 'sine' },
+  );
+  T.cam.sort((a, b) => a.t - b.t);
+
+  // aparência do globo nas vistas largas (China, exportações) + grade do capítulo
+  const add = (n, keys) => { T.globe[n].push(...keys); T.globe[n].sort((a, b) => a[0] - b[0]); };
+  const larg = (a, b, on, off) => [[a, off], [a + 1.4, on], [b - 1.0, on], [b, off]];
+  for (const [n, on, off] of [['light', .85, 0], ['cloud', .35, 0], ['grade', .3, 1], ['stars', .8, 0], ['atmo', 1, 0]]) {
+    add(n, [...larg(255.6, 263.2, on, off), ...larg(273.0, 278.0, on, off), ...larg(291.8, 296.6, on, off)]);
+  }
+  add('desat', [[207.6, 1.25], [209.6, .9], [325.6, .9]]);
+  add('expo', [[207.6, .62], [209.6, .8], [325.6, .8]]);
+  add('sun', [[250, [60, 14]], [300, [40, 10]]]);
+
+  const V = T.vectors, F = T.photos, O = T.overlays;
+  // o tabuleiro: capitais com bandeira
+  const capitais = (t0, t1, st = .3) => [
+    { type: 'pin', t0: t0, t1, at: [38.75, 9.03], label: 'ADIS ABEBA', sub: 'Etiópia · sede da UA', flag: 'et', dx: 60, dy: 30 },
+    { type: 'pin', t0: t0 + st, t1, at: [38.93, 15.32], label: 'ASMARA', sub: 'Eritreia', flag: 'er', dx: 60, dy: -40 },
+    { type: 'pin', t0: t0 + 2 * st, t1, at: [36.82, -1.29], label: 'NAIRÓBI', sub: 'Quênia', flag: 'ke', dx: 60, dy: 40 },
+    { type: 'pin', t0: t0 + 3 * st, t1, at: [-17.45, 14.69], label: 'DACAR', sub: 'Senegal', flag: 'sn', dx: -60, dy: 40, align: 'right' },
+    { type: 'pin', t0: t0 + 4 * st, t1, at: [-6.84, 34.02], label: 'RABAT', sub: 'Marrocos', flag: 'ma', dx: -60, dy: -40, align: 'right' },
+  ];
+  V.push(
+    { type: 'africa', t0: 207.6, t1: 222.0, draw: 2.2, color: 'rgba(201,164,92,.9)' },
+    { type: 'borders', t0: 207.8, t1: 296.8, africaOnly: true, color: 'rgba(255,255,255,.2)' },
+    { type: 'grat', t0: 213.0, t1: 221.8, fin: 1.2 },
+    ...capitais(213.4, 221.8),
+    // Chifre da África: tensão Etiópia × Eritreia
+    { type: 'country', t0: 246.0, t1: 255.6, names: ['Ethiopia', 'Eritrea'], fill: 'rgba(194,65,47,.12)', stroke: 'rgba(226,90,70,.9)', glow: 'rgba(226,90,70,.6)' },
+    { type: 'zone', t0: 247.6, t1: 255.6, at: [39.2, 14.6], r: 70, label: 'FRONTEIRA', sub: 'Etiópia × Eritreia', dx: 90, scaleWithZoom: false },
+    { type: 'pin', t0: 247.0, t1: 255.6, at: [38.75, 9.03], label: 'ADIS ABEBA', flag: 'et', dx: -60, dy: 30, align: 'right' },
+    { type: 'pin', t0: 247.3, t1: 255.6, at: [38.93, 15.32], label: 'ASMARA', flag: 'er', dx: -60, dy: -36, align: 'right' },
+    { type: 'label', t0: 247.6, t1: 255.4, at: [39.6, 18.6], text: 'MAR VERMELHO', font: 'italic 400 24px Serif', ls: '3px', color: 'rgba(226,200,143,.95)' },
+    { type: 'label', t0: 248.0, t1: 255.4, at: [43.2, 11.7], text: 'DJIBOUTI', font: '600 14px Sans', color: 'rgba(255,255,255,.6)' },
+    // China
+    { type: 'pin', t0: 256.6, t1: 262.8, at: [116.4, 39.9], label: 'PEQUIM', sub: 'enviados especiais · nov. 2026', flag: 'cn', dx: -60, dy: -36, align: 'right' },
+    { type: 'arcs', t0: 257.0, t1: 262.8, from: [116.4, 39.9], to: [[38.75, 9.03], [38.93, 15.32], [43.15, 11.59], [31.24, 30.04]], stagger: .45, draw: 1.6 },
+    { type: 'label', t0: 258.4, t1: 262.6, at: [36.0, 12.0], text: 'ETIÓPIA · ERITREIA · DJIBOUTI · EGITO', font: '600 13px Sans', color: 'rgba(226,200,143,.95)', dy: 40 },
+    // ferrovia e acesso ao mar
+    { type: 'country', t0: 263.6, t1: 272.8, names: ['Ethiopia', 'Eritrea'], fill: 'rgba(201,164,92,.08)' },
+    { type: 'route', t0: 264.4, t1: 272.8, pts: [[38.75, 9.03], [39.9, 8.9], [41.86, 9.6], [42.8, 11.1], [43.15, 11.59]], draw: 2.2 },
+    { type: 'label', t0: 265.6, t1: 272.6, at: [41.2, 9.1], text: 'FERROVIA ADIS ABEBA–DJIBOUTI', sub: 'construída por empresas chinesas', font: '600 14px Sans', dy: 46, color: 'rgba(226,200,143,.95)' },
+    { type: 'label', t0: 266.4, t1: 272.6, at: [41.4, 14.8], text: 'Etiópia busca acesso ao Mar Vermelho', font: 'italic 400 22px Serif', ls: '0px', color: 'rgba(255,255,255,.9)' },
+    { type: 'pin', t0: 264.0, t1: 272.8, at: [38.75, 9.03], label: 'ADIS ABEBA', flag: 'et', dx: -60, dy: -30, align: 'right' },
+    { type: 'pin', t0: 264.3, t1: 272.8, at: [38.93, 15.32], label: 'ASMARA', flag: 'er', dx: -60, dy: -36, align: 'right' },
+    // China → Quênia: componentes solares
+    { type: 'pin', t0: 273.6, t1: 278.2, at: [116.4, 39.9], label: 'CHINA', flag: 'cn', dx: -60, dy: -36, align: 'right' },
+    { type: 'arcs', t0: 274.2, t1: 278.2, from: [116.4, 39.9], to: [[39.67, -4.04]], draw: 1.8 },
+    { type: 'pin', t0: 275.4, t1: 278.2, at: [39.67, -4.04], label: 'QUÊNIA', sub: 'células solares', flag: 'ke', dx: -60, dy: 40, align: 'right' },
+    { type: 'country', t0: 284.2, t1: 292.0, name: 'Kenya', fill: 'rgba(201,164,92,.12)', label: 'QUÊNIA', at: [37.8, 0.8] },
+    { type: 'pin', t0: 285.0, t1: 292.0, at: [36.82, -1.29], label: 'NAIRÓBI', flag: 'ke', dx: -60, dy: -40, align: 'right' },
+    { type: 'pin', t0: 285.4, t1: 292.0, at: [39.67, -4.04], label: 'MOMBAÇA', sub: 'porto', dx: -60, dy: 40, align: 'right' },
+    // exportações ligadas à energia limpa
+    { type: 'arcs', t0: 292.6, t1: 296.8, from: [36.82, -1.29], to: [[31.24, 30.04], [106.85, -6.2], [-77.04, 38.9]], stagger: .4, draw: 1.6 },
+    { type: 'label', t0: 293.4, t1: 296.6, at: [31.24, 30.04], text: 'EGITO', font: '600 14px Sans', dy: -22 },
+    { type: 'label', t0: 293.8, t1: 296.6, at: [106.85, -6.2], text: 'INDONÉSIA', font: '600 14px Sans', dy: -22 },
+    { type: 'label', t0: 294.2, t1: 296.6, at: [-25, 22], text: '→ EUA', font: '600 14px Sans', dy: -22 },
+    // Senegal × Marrocos e o TAS
+    { type: 'country', t0: 297.0, t1: 317.4, names: ['Senegal', 'Morocco'], fill: 'rgba(201,164,92,.14)' },
+    { type: 'pin', t0: 297.6, t1: 317.4, at: [-17.45, 14.69], label: 'SENEGAL', flag: 'sn', dx: 60, dy: 30 },
+    { type: 'pin', t0: 298.0, t1: 317.4, at: [-6.84, 34.02], label: 'MARROCOS', flag: 'ma', dx: -60, dy: 40, align: 'right' },
+    { type: 'pin', t0: 303.6, t1: 317.4, at: [6.63, 46.52], label: 'LAUSANNE', sub: 'Tribunal Arbitral do Esporte (TAS)', dx: -60, dy: -30, align: 'right' },
+    { type: 'arcs', t0: 303.9, t1: 317.4, from: [-17.45, 14.69], to: [[6.63, 46.52]], draw: 1.6 },
+    { type: 'arcs', t0: 304.3, t1: 317.4, from: [-6.84, 34.02], to: [[6.63, 46.52]], draw: 1.4, color: 'rgba(255,255,255,.55)' },
+    // um continente ativo
+    { type: 'africa', t0: 318.6, t1: 326.6, draw: 2, color: 'rgba(226,200,143,.9)' },
+    { type: 'borders', t0: 318.8, t1: 326.6, africaOnly: true, color: 'rgba(255,255,255,.2)' },
+    ...capitais(319.6, 326.6, .25),
+  );
+
+  F.push(
+    { key: 'ua', t0: 221.3, t1: 225.6, fin: .3, fout: .4, mask: { at: [38.75, 9.03] }, zoom: [1.12, 1.2], shift: [[.02, 0], [-.02, 0]] },
+    { key: 'unsc', t0: 225.4, t1: 237.0, fin: .4, fout: .4, zoom: [1.06, 1.24], ease: 'sine', focus: [[.5, .45]], shift: [[-.02, 0], [.02, 0]] },
+    { key: 'berlim', t0: 236.8, t1: 246.0, fin: .4, fout: .8, zoom: [1.06, 1.24], ease: 'sine', focus: [[.5, .45], [.42, .4]], shift: [[-.015, 0], [.015, 0]], grade: { sat: 0, con: 1.08, warm: 1.2, expo: .92 } },
+    { key: 'solar2', t0: 276.8, t1: 284.6, fin: .6, fout: .8, zoom: [1.06, 1.2], ease: 'sine', shift: [[-.015, 0], [.015, 0]] },
+    { key: 'tas', t0: 305.0, t1: 309.8, fin: .5, fout: .5, mask: { at: [6.63, 46.52] }, zoom: [1.1, 1.22], shift: [[-.02, 0], [.02, 0]] },
+  );
+
+  O.push(
+    { type: 'cap', t0: 207.6, t1: 212.2, num: 'III', title: 'Decisões, diplomacia e economia', sub: 'Etiópia · Eritreia · Quênia · Senegal · Marrocos', fout: .6 },
+    NOMES.III && { type: 'lt', t0: 212.2, t1: 217.8, k: 'Parte III · apresentação', n: NOMES.III },
+    { type: 'place', t0: 221.8, t1: 225.4, p: 'Adis Abeba · Etiópia', c: 'sede da União Africana', fout: .3 },
+    { type: 'place', t0: 225.8, t1: 236.6, p: 'Conselho de Segurança da ONU · Nova York', c: 'imagem de arquivo', fout: .4 },
+    { type: 'data', t0: 230.8, t1: 236.6, num: '0', lab: 'assentos permanentes da África no Conselho de Segurança; a União Africana pede pelo menos 2', fonte: 'Carta da ONU · Consenso de Ezulwini (UA, 2005)', x: 110, y: 420, fout: .4 },
+    { type: 'place', t0: 237.2, t1: 245.6, p: 'Conferência de Berlim · 1884–1885', c: 'potências europeias dividem a África · ilustração da época', fout: .4 },
+    { type: 'data', t0: 238.4, t1: 245.4, num: '2025', lab: 'tema do ano da União Africana: justiça para africanos e afrodescendentes por meio de reparações', fonte: 'União Africana', r: 110, y: 560, w: 560, fout: .4 },
+    { type: 'kw', t0: 257.6, t1: 262.6, text: 'enviados especiais da China &nbsp;·&nbsp; novembro de 2026', x: 96, y: 186, cls: 'g', fout: .4 },
+    { type: 'news', t0: 266.2, t1: 272.6, src: 'Al Jazeera', date: '24/11/2026', hl: 'China caminha sobre uma “linha tênue” para evitar outra guerra no Chifre da África', tr: 'Tradução livre', x: 96, y: 150, fout: .4 },
+    { type: 'place', t0: 277.2, t1: 284.2, p: 'Sistema solar com baterias · Quênia', c: 'imagem de arquivo', fout: .4 },
+    { type: 'data', t0: 285.4, t1: 291.8, num: 'US$ 576', unit: 'milhões', lab: 'em células solares chinesas importadas pelo Quênia de janeiro a outubro de 2026; no mesmo período de 2025, cerca de US$ 5 milhões', fonte: 'Bloomberg, via pv magazine · 27/11/2026', x: 110, y: 420, w: 640, fout: .4 },
+    { type: 'kw', t0: 293.0, t1: 296.6, text: 'exportações de painéis solares', x: 96, y: 186, cls: 'g', fout: .4 },
+    { type: 'place', t0: 305.4, t1: 309.6, p: 'Tribunal Arbitral do Esporte · Lausanne', c: 'Château de Béthusy, Suíça · imagem de arquivo', fout: .3 },
+    { type: 'news', t0: 309.8, t1: 316.8, src: 'Insider Sport', date: '25/11/2026', hl: 'Senegal volta a ser campeão da Copa Africana de 2025 após decisão do TAS', tr: 'Tradução livre', r: 96, y: 150, fromRight: 1, fout: .4 },
+    { type: 'data', t0: 310.4, t1: 316.8, num: '1 × 0', lab: 'Senegal × Marrocos, final da Copa Africana 2025. Em março de 2026 a CAF deu a vitória ao Marrocos (3 × 0); em novembro, o TAS restabeleceu o 1 × 0', fonte: 'TAS · Insider Sport · The National', x: 110, y: 430, w: 620, fout: .4 },
+    { type: 'kw', t0: 318.8, t1: 325.8, text: 'um continente ativo', cls: 'serif g', x: 96, y: 740, fout: .6 },
+    { type: 'kw', t0: 320.6, t1: 325.8, text: 'negociando espaços e interesses', x: 100, y: 822, fout: .6 },
+  );
+  T.overlays = O.filter(Boolean);
+  T.hudLabels.push([207.6, 'África'], [213.6, 'O tabuleiro'], [221.2, 'União Africana'], [225.4, 'Conselho de Segurança'], [236.8, 'Reparações'], [245.8, 'Chifre da África'], [256.6, 'China'], [263.8, 'Chifre da África'], [273.0, 'Transição energética'], [284.4, 'Quênia'], [292.8, 'Exportações'], [297.0, 'Senegal × Marrocos'], [303.6, 'Lausanne'], [317.2, 'África']);
+  T.hudLabels.sort((a, b) => a[0] - b[0]);
+  T.chapters.push([207.6, 'III', 'Decisões, diplomacia e economia']); T.chapters.sort((a, b) => a[0] - b[0]);
+})();
+
 // mosaico usa todas as fotos
-TIMELINE.vectors.find(v => v.type === 'mosaic').keys = [...new Set(FOTOS.map(f => f.key))];
+TIMELINE.vectors.find(v => v.type === 'mosaic').keys = [...new Set(TIMELINE.photos.map(f => f.key))];
 // créditos (gerados em creditos.js)
 if (window.CREDITOS) {
-  const ap = [NOMES.I, NOMES.II, NOMES.III].map((n, i) => n ? `${n} <span style="color:rgba(255,255,255,.5);font-size:.8em">· parte ${['I', 'II', 'III'][i]}</span>` : null).filter(Boolean).join('<br>');
-  TIMELINE.overlays.push({ type: 'creds', t0: 306.6, t1: 323, html: window.CREDITOS.replace('__APRESENTACAO__', ap), y0: 560, fin: .01, fout: .01 });
+  const ap = [NOMES.I, NOMES.II, NOMES.III, NOMES.IV].map((n, i) => n ? `${n} <span style="color:rgba(255,255,255,.5);font-size:.8em">· parte ${['I', 'II', 'III', 'IV'][i]}</span>` : null).filter(Boolean).join('<br>');
+  TIMELINE.overlays.push({ type: 'creds', t0: 306.6 + INSERCAO.delta, t1: 323 + INSERCAO.delta, html: window.CREDITOS.replace('__APRESENTACAO__', ap), y0: 560, fin: .01, fout: .01 });
 }

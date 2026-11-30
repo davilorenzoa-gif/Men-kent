@@ -13,7 +13,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-11-aranha-primeira-pessoa/` | Homem-Aranha balançando na teia **em primeira pessoa**, pôr do sol em Nova York, 10 s em 1080p com som. Cidade 3D em WebGL renderizada quadro a quadro (sombras do sol, vidro que reflete, caixas d'água), desfoque de movimento por subquadros, som sintetizado (vento, thwip) | v1 |
 | `2026-11-gojo-distractions/` | Speed edit estilo tutorial de Photoshop no Gojo, mesma estrutura e música ("Distractions") da referência: letra escrita dentro das cenas (óculos, testa, braços abertos), Gojo saindo da tela do PC, pôster vermelho com card da música | v1 |
 | `2026-11-ferrari-speed-ramp/` | Edit 9:16 de uma LaFerrari no estilo do tutorial de CapCut: rampa de velocidade 6x→0,1x e volta de ré, carro recortado do próximo plano entrando por cima, cortes na batida, música do tutorial sem a narração (Spleeter) | v1 |
-| `2026-11-africa-documentario/` | Trabalho escolar: documentário "África: entre crises e transformações" (5 min 23 s, 16:9) a partir de 3 áudios do grupo: globo de satélite com zoom, mapas, fotos reais com paralaxe, manchetes e números checados, legendas, trilha sintetizada | v1 (falta confirmar os nomes de quem fala) |
+| `2026-11-africa-documentario/` | Trabalho escolar: documentário "África: entre crises e transformações" (7 min 22 s, 16:9) a partir de 4 áudios do grupo: globo de satélite com zoom, mapas, fotos reais com paralaxe, manchetes e números checados, legendas, trilha sintetizada | v2 (com a parte do Paulin; faltam os nomes dos capítulos I e II) |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
@@ -70,4 +70,6 @@ Nesse caso valem as regras da GuDev: só dado real do cliente, nada inventado.
 - **Textura do satélite no WebGL:** servir o HTML por um servidor local no `render.js`; com `file://` o Chrome bloqueia a textura e o globo sai preto. A camada de fotos por cima precisa de contexto com `alpha: true`, senão cobre tudo de preto.
 - **Fotos com profundidade:** Depth Anything V2 (ONNX das releases do GitHub `fabio-sim/Depth-Anything-ONNX`) + deslocamento no shader = paralaxe 2,5D em foto parada.
 - **Wikimedia Commons:** baixar o original dá 429 com espera de 10 min (e renova). Usar a miniatura em **tamanho padrão** (500, 960, 1280, 1920 ou 3840 px) pelo caminho `upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Nome.jpg/1920px-Nome.jpg`: não tem limite. Tamanho fora do padrão dá 400; `thumb.wikimedia.org` é bloqueado. Na API, respeitar o `Retry-After`.
+- **Inserir uma parte no meio** sem reescrever o roteiro: bloco `INSERCAO` no fim do `timeline.js` empurra tudo depois do corte; na trilha, `put()` desloca os eventos depois do corte. Só renderiza de novo do corte pra frente.
+- **Gravação ruidosa de celular:** redução espectral com o perfil de ruído tirado de um trecho sem fala (`audio/editar_paulin.py`), depois conferir transcrevendo.
 - Trilha sem direito autoral: `audio/trilha.py` (drone, pulso, percussão grave, piano, cordas, vento nas aproximações) + `audio/mix.py` (limpeza da voz, −16 LUFS, ducking).
