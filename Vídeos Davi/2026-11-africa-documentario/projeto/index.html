@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>África: entre crises e transformações</title>
+<style>
+@font-face{font-family:Serif;src:url(fonts/source-serif-4-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:Serif;src:url(fonts/source-serif-4-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;unicode-range:U+0100-024F}
+@font-face{font-family:Serif;src:url(fonts/source-serif-4-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:Serif;src:url(fonts/source-serif-4-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal}
+@font-face{font-family:Serif;src:url(fonts/source-serif-4-latin-600-italic.woff2) format('woff2');font-weight:600;font-style:italic}
+@font-face{font-family:Serif;src:url(fonts/source-serif-4-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:Sans;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Sans;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Sans;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Sans;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Sans;src:url(fonts/inter-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500}
+:root{--gold:#c9a45c;--gold2:#e2c88f;--ink:#0a0b0d;--red:#c2412f;--paper:#f3efe6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#ui{position:absolute;inset:0;font-family:Sans;color:#fff;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+/* legenda */
+#sub{position:absolute;left:0;right:0;bottom:64px;text-align:center;font:500 35px/1.32 Sans;letter-spacing:.005em;color:#fff;
+  text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.6);padding:0 220px}
+#sub b{color:var(--gold2);font-weight:600}
+/* HUD de coordenadas */
+#hud{position:absolute;left:64px;top:56px;font:500 16px/1.5 Mono;letter-spacing:.12em;color:rgba(255,255,255,.78);text-transform:uppercase}
+#hud .l{color:var(--gold);}
+#hud .bar{display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
+#chap{position:absolute;right:64px;top:56px;font:500 15px/1.5 Mono;letter-spacing:.2em;color:rgba(255,255,255,.62);text-transform:uppercase;text-align:right}
+#chap i{font-style:normal;color:var(--gold)}
+/* manchete */
+.news{position:absolute;width:720px;padding:26px 30px 28px;background:rgba(9,10,12,.82);border-left:3px solid var(--gold);
+  box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.news .src{font:600 15px/1 Sans;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);display:flex;justify-content:space-between;gap:20px}
+.news .src span:last-child{font:500 15px/1 Mono;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+.news .hl{font:600 37px/1.18 Serif;margin-top:16px;color:#fff;letter-spacing:-.005em}
+.news .tr{font:400 13px/1 Mono;letter-spacing:.14em;color:rgba(255,255,255,.42);margin-top:16px;text-transform:uppercase}
+/* dado */
+.data{position:absolute;color:#fff}
+.data .num{font:600 112px/1 Serif;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.data .num small{font-size:.45em;font-weight:400;margin-left:8px;color:var(--gold2)}
+.data .lab{font:500 22px/1.3 Sans;letter-spacing:.02em;margin-top:10px;color:rgba(255,255,255,.88);max-width:560px}
+.data .fonte{font:400 14px/1.4 Mono;letter-spacing:.08em;margin-top:14px;color:rgba(255,255,255,.5);text-transform:uppercase}
+.data.nome .num{font:600 58px/1.1 Serif;letter-spacing:0}
+.data,.kw,.lt,.place,.cap{text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
+.data::before,.lt::before,.place::before{content:'';position:absolute;inset:-70px -110px;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0));z-index:-1}
+.data,.lt,.place{isolation:isolate}
+.data .rule{width:64px;height:2px;background:var(--gold);margin-bottom:18px}
+/* lower third */
+.lt{position:absolute;left:96px;bottom:200px}
+.lt .rule{height:2px;background:var(--gold);width:340px}
+.lt .k{font:600 15px/1 Sans;letter-spacing:.28em;color:var(--gold2);text-transform:uppercase;margin-top:16px}
+.lt .n{font:600 54px/1.05 Serif;margin-top:10px;color:#fff}
+.lt .r{font:400 22px/1.3 Sans;margin-top:8px;color:rgba(255,255,255,.75)}
+/* capítulo */
+.cap{position:absolute;left:150px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.cap .num{font:italic 400 150px/1 Serif;color:var(--gold)}
+.cap .t{font:600 82px/1.02 Serif;letter-spacing:-.01em;margin-top:14px;max-width:1300px}
+.cap .s{font:500 20px/1.4 Sans;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:26px}
+.cap .rule{height:2px;background:var(--gold);margin-top:34px;width:220px}
+/* título */
+.title{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.title .a{font:600 178px/1 Serif;letter-spacing:.16em;padding-left:.16em}
+.title .b{font:500 30px/1 Sans;letter-spacing:.62em;padding-left:.62em;text-transform:uppercase;color:var(--gold2);margin-top:34px}
+.title .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);width:760px;margin-top:40px}
+/* palavras-chave */
+.kw{position:absolute;font:600 28px/1 Sans;letter-spacing:.3em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.kw.g{color:var(--gold2)}
+.kw.serif{font:600 64px/1.05 Serif;letter-spacing:0;text-transform:none}
+/* rótulo de foto */
+.cred{position:absolute;right:40px;bottom:22px;font:400 12px/1 Mono;letter-spacing:.06em;color:rgba(255,255,255,.55);text-align:right}
+.place{position:absolute;left:96px;top:120px}
+.place .p{font:600 15px/1 Sans;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.place .c{font:500 15px/1 Mono;letter-spacing:.1em;color:rgba(255,255,255,.6);margin-top:10px}
+/* frase final */
+.fim{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fim .l1,.fim .l2{font:400 62px/1.25 Serif;letter-spacing:-.005em}
+.fim .l2{font-style:italic;color:var(--gold2)}
+/* créditos */
+.creds{position:absolute;left:0;right:0;top:0;text-align:center}
+.creds h3{font:600 15px/1 Sans;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);margin:54px 0 18px}
+.creds p{font:400 25px/1.45 Serif;color:rgba(255,255,255,.9)}
+.creds p.s{font:400 16px/1.6 Mono;letter-spacing:.02em;color:rgba(255,255,255,.62);max-width:1300px;margin:0 auto}
+.creds .big{font:600 64px/1.1 Serif;letter-spacing:.12em;margin-top:150px}
+#lb{position:absolute;left:0;right:0;background:#000}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="globe" width="1920" height="1080"></canvas>
+  <canvas id="photo" width="1920" height="1080"></canvas>
+  <canvas id="vec" width="1920" height="1080"></canvas>
+  <div id="ui"></div>
+  <canvas id="post" width="1920" height="1080"></canvas>
+</div>
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="engine.js"></script>
+<script src="creditos_fotos.js"></script>
+<script src="creditos.js"></script>
+<script src="timeline.js"></script>
+<script>
+window.addEventListener('load', () => Engine.init(TIMELINE).then(() => { window.pronto = true; }).catch(e => { window.erro = String(e && e.stack || e); }));
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-11-aranha-primeira-pessoa/` | Homem-Aranha balançando na teia **em primeira pessoa**, pôr do sol em Nova York, 10 s em 1080p com som. Cidade 3D em WebGL renderizada quadro a quadro (sombras do sol, vidro que reflete, caixas d'água), desfoque de movimento por subquadros, som sintetizado (vento, thwip) | v1 |
 | `2026-11-gojo-distractions/` | Speed edit estilo tutorial de Photoshop no Gojo, mesma estrutura e música ("Distractions") da referência: letra escrita dentro das cenas (óculos, testa, braços abertos), Gojo saindo da tela do PC, pôster vermelho com card da música | v1 |
 | `2026-11-ferrari-speed-ramp/` | Edit 9:16 de uma LaFerrari no estilo do tutorial de CapCut: rampa de velocidade 6x→0,1x e volta de ré, carro recortado do próximo plano entrando por cima, cortes na batida, música do tutorial sem a narração (Spleeter) | v1 |
+| `2026-11-africa-documentario/` | Trabalho escolar: documentário "África: entre crises e transformações" (5 min 23 s, 16:9) a partir de 3 áudios do grupo: globo de satélite com zoom, mapas, fotos reais com paralaxe, manchetes e números checados, legendas, trilha sintetizada | v1 (falta confirmar os nomes de quem fala) |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
@@ -62,3 +63,11 @@ Nesse caso valem as regras da GuDev: só dado real do cliente, nada inventado.
 - **Desfoque de movimento:** renderizar 4 subquadros por quadro e juntar com `tmix=frames=4` + `select` de 1 em 4. Sem isso, câmera rápida "pisca".
 - **Tempo:** 1280×720 com sombra leva ~1,8 s por subquadro no SwiftShader (sem GPU); 960 subquadros ≈ 35 min com 2 processos.
 - Sombra em WebGL 1: profundidade empacotada em RGBA (funciona sem extensão), mapa preso na grade de texels pra a sombra não "ferver" com a câmera andando.
+
+## Documentário com mapas e satélite (30/11/2026, África)
+- Motor: `2026-11-africa-documentario/projeto/` (HTML + WebGL2 + d3-geo, um `render(t)` por quadro; ~0,2 s por quadro com 4 processos).
+- **Globo:** shader com a mesma projeção ortográfica do `d3.geoOrthographic().rotate([-lon,-lat])`, assim os vetores (d3, canvas 2D) caem exatos em cima do satélite. Texturas NASA vêm do pacote npm `three-globe` (o site da NASA é bloqueado aqui); fronteiras do `world-atlas`.
+- **Textura do satélite no WebGL:** servir o HTML por um servidor local no `render.js`; com `file://` o Chrome bloqueia a textura e o globo sai preto. A camada de fotos por cima precisa de contexto com `alpha: true`, senão cobre tudo de preto.
+- **Fotos com profundidade:** Depth Anything V2 (ONNX das releases do GitHub `fabio-sim/Depth-Anything-ONNX`) + deslocamento no shader = paralaxe 2,5D em foto parada.
+- **Wikimedia Commons:** baixar o original dá 429 com espera de 10 min (e renova). Usar a miniatura em **tamanho padrão** (500, 960, 1280, 1920 ou 3840 px) pelo caminho `upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Nome.jpg/1920px-Nome.jpg`: não tem limite. Tamanho fora do padrão dá 400; `thumb.wikimedia.org` é bloqueado. Na API, respeitar o `Retry-After`.
+- Trilha sem direito autoral: `audio/trilha.py` (drone, pulso, percussão grave, piano, cordas, vento nas aproximações) + `audio/mix.py` (limpeza da voz, −16 LUFS, ducking).
