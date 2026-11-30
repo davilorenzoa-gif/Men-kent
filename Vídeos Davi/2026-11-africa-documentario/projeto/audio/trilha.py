@@ -9,7 +9,10 @@ import numpy as np
 from scipy.signal import lfilter, butter, sosfilt, oaconvolve
 
 SR = 48000
-DUR = 323.0
+# capítulo III (Paulin) inserido em 207 s: tudo que vinha depois anda 119 s
+CORTE, DELTA = 207.0, 119.0
+DUR = 323.0 + DELTA
+DESLOCA = True
 N = int(DUR * SR)
 BPM = 84.0
 BEAT = 60 / BPM
@@ -25,6 +28,7 @@ def hz(note):  # 'D3', 'F#4', 'Bb2'
 music = np.zeros((N, 2), np.float32); sfx = np.zeros((N, 2), np.float32)
 
 def put(bus, sig, t, gain=1.0, pan=0.0):
+    if DESLOCA and t >= CORTE: t += DELTA
     if sig.ndim == 1:
         sig = np.stack([sig * np.sqrt(0.5 * (1 - pan)), sig * np.sqrt(0.5 * (1 + pan))], 1)
     i = int(t * SR)
@@ -243,6 +247,46 @@ boom(304.2, 0.35)
 # créditos
 sine_pad(['F2', 'C3', 'A3'], 306.0, 15.0, gain=0.06, a=2, r=3)
 for k, nt in enumerate(['C5', 'A4', 'F4', 'G4', 'A4', 'C5', 'D5', 'C5']): piano(nt, 307.0 + k * 1.9, 0.06, pan=.2 * np.sin(k))
+
+# ---------- CAPÍTULO III · Paulin (207,0–326,0, tempos já no filme novo) ----------
+DESLOCA = False
+T3n = 207.6
+boom(T3n, 0.6); whoosh(207.7, 0.22)
+sine_pad(['A1', 'E2'], 207.4, 118, gain=0.07, a=3, r=4)
+seqP = [Am, F, C, ['G2', 'D3', 'B3']]
+chord_seq(seqP, T3n + 0.4, 40, gain=0.055, cutoff=1300, a=2.2, r=2.4)
+t = T3n + 2 * bar
+while t < 324.0:                       # pulso diplomático: colcheias suaves, acento no 1
+    for k in range(8):
+        tt = t + k * BEAT / 2
+        if tt >= 324.0: break
+        tick(tt, 0.018 if k % 2 else 0.028, pan=(-.2 if k % 2 else .2))
+    thump(t, 0.08)
+    t += bar
+motifP = ['A4', 'C5', 'E5', 'D5', 'C5', 'B4', 'A4', 'E4']
+for i, tt in enumerate(np.arange(T3n + 4 * bar, 320, 4 * bar)):
+    for j in range(3): piano(motifP[(i * 3 + j) % len(motifP)], tt + j * BEAT * 1.5, 0.06, pan=.2 * (j - 1))
+# Chifre da África: tensão
+sine_pad(['A1', 'Bb1'], 245.4, 10.5, gain=0.06, a=2, r=2)
+drum(245.6, 0.4, f0=95, f1=40, dec=1.4, noise=0.35); wind(247.0, din=2.0, dout=0.8, gain=0.22)
+for tt in (247.0, 249.9, 252.7): drum(tt, 0.16, dec=0.8)
+wind(257.4, din=2.2, dout=1.0, gain=0.24, f0=140, f1=1200)   # afasta até a China
+wind(264.0, din=1.6, dout=0.8, gain=0.2)
+# economia e Quênia: abre para maior
+wind(274.4, din=1.8, dout=0.8, gain=0.22, f0=140, f1=1100)
+pad(['C3', 'G3', 'E4'], 276.9, 7.2, gain=0.06, a=2.0, r=1.5, cutoff=2200, vib=.003)
+wind(284.4, din=2.0, dout=0.8, gain=0.2)
+wind(293.0, din=1.5, dout=0.8, gain=0.2, f0=150, f1=1200)
+# esporte: percussão sobe
+wind(297.2, din=1.8, dout=0.8, gain=0.2)
+for tt in np.arange(297.4, 316.8, bar): drum(tt, 0.14, f0=120, dec=0.6); drum(tt + 2 * BEAT, 0.1, f0=140, dec=0.5)
+boom(309.6, 0.35)
+# continente ativo
+pad(['F2', 'C3', 'A3', 'C4'], 317.1, 4.4, gain=0.09, a=1.2, r=1.2, cutoff=2400, vib=.003)
+pad(['G2', 'D3', 'B3', 'D4'], 321.3, 4.6, gain=0.09, a=1.0, r=1.6, cutoff=2400, vib=.003)
+piano('C5', 318.6, 0.08); piano('E5', 319.8, 0.07); piano('G5', 321.3, 0.07); piano('D5', 323.0, 0.07)
+riser(326.4, 2.0, 0.22)
+DESLOCA = True
 
 # ---------- reverb (IR sintético) ----------
 def ir(t60=2.6, pre=0.02):

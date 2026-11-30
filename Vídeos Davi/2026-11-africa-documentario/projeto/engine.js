@@ -194,7 +194,7 @@
   const Engine = {};
   window.Engine = Engine;
   let TL, G, P, gGL, pGL, V, ui, post, sub;
-  const IMG = {}, PT = {};
+  const IMG = {}, PT = {}, FLAGS = {};
   let world, countries, byName = {}, africaUnion, africaNames;
 
   Engine.init = async function (timeline) {
@@ -229,6 +229,8 @@
     countries.forEach(f => { byName[f.properties.name] = f; });
     africaNames = TL.africa || [];
     africaUnion = topojson.merge(world, world.objects.countries.geometries.filter(g => africaNames.includes(g.properties.name)));
+    const flagCodes = [...new Set((TL.vectors || []).filter(v => v.flag).map(v => v.flag))];
+    await Promise.all(flagCodes.map(async c => { FLAGS[c] = await loadImg(`assets/bandeiras/${c}.png`); }));
     V = document.getElementById('vec').getContext('2d');
     post = document.getElementById('post').getContext('2d');
     ui = document.getElementById('ui');
@@ -427,6 +429,13 @@
           V.fillStyle = it.color || '#e2c88f'; V.beginPath(); V.arc(c[0], c[1], 5 * k + .01, 0, 7); V.fill();
           if (it.line !== false && it.label) { V.strokeStyle = 'rgba(226,200,143,.8)'; V.lineWidth = 1.2; V.beginPath(); V.moveTo(c[0], c[1]); V.lineTo(c[0] + (it.dx ?? 40) * k, c[1] + (it.dy ?? -40) * k); V.stroke(); }
           if (it.label) label(c[0] + (it.dx ?? 40) + (it.align === 'right' ? -8 : 8), c[1] + (it.dy ?? -40), it.label, { align: it.align || 'left', sub: it.sub, color: it.lcolor });
+          if (it.flag && FLAGS[it.flag]) {   // bandeira acima do rótulo
+            const fi = FLAGS[it.flag], fh = 26, fw = fh * fi.width / fi.height;
+            const lx = c[0] + (it.dx ?? 40) + (it.align === 'right' ? -8 : 8), ly = c[1] + (it.dy ?? -40);
+            const fx = it.align === 'right' ? lx - fw : lx, fy = ly - 16 - fh, kk = E_.out(p);
+            V.save(); V.globalAlpha *= kk; V.shadowColor = 'rgba(0,0,0,.6)'; V.shadowBlur = 8;
+            V.drawImage(fi, fx, fy + (1 - kk) * 8, fw, fh); V.shadowBlur = 0; V.strokeStyle = 'rgba(255,255,255,.55)'; V.lineWidth = 1; V.strokeRect(fx + .5, fy + (1 - kk) * 8 + .5, fw - 1, fh - 1); V.restore();
+          }
           break;
         }
         case 'route': { // linha geodésica/rota com brilho, desenhada aos poucos

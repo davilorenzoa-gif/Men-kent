@@ -1,23 +1,26 @@
 """Mixagem final: narrações (limpas e niveladas) + trilha com ducking + efeitos.
-Uso: python3 mix.py WA0046.mp4 WA0027.mp4 elevenlabs.mp3 musica.wav efeitos.wav saida.wav
+Uso: python3 mix.py WA0046 WA0027 paulin_editado.wav elevenlabs.mp3 musica.wav efeitos.wav saida.wav
+(paulin_editado.wav sai do editar_paulin.py)
 O texto das falas não muda: só se corta "E aí / Olá a todos" e o "Obrigado" do áudio 1.
 """
 import sys, subprocess, wave, json
 import numpy as np
 from scipy.signal import sosfilt, butter
 
-SR = 48000; DUR = 323.0; N = int(DUR * SR)
-a46, a27, ael, fmus, fsfx, out = sys.argv[1:7]
+SR = 48000; DUR = 323.0 + 119.0; N = int(DUR * SR)   # 119 s = capítulo III (Paulin) inserido em 207 s
+a46, a27, apa, ael, fmus, fsfx, out = sys.argv[1:8]
 
 # (arquivo, início no áudio, fim no áudio, início no filme)
 CLIPS = [
     (a46, 3.15, 14.50, 3.15 + 3.70),
     (a46, 14.70, 101.37, 29.00),
     (a27, 0.75, 87.10, 120.50),
-    (ael, 0.00, 78.55, 212.00),
+    (apa, 0.00, 116.98, 208.40),
+    (ael, 0.00, 78.55, 212.00 + 119.0),
 ]
 VOZ = {a46: 'highpass=f=85,afftdn=nr=10:nf=-48,equalizer=f=220:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.5:g=2.5,acompressor=threshold=-22dB:ratio=3:attack=6:release=140:makeup=2',
        a27: 'highpass=f=85,afftdn=nr=10:nf=-50,equalizer=f=220:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.5:g=3,acompressor=threshold=-24dB:ratio=3:attack=6:release=140:makeup=3',
+       apa: 'highpass=f=95,equalizer=f=240:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.5:g=2.5,acompressor=threshold=-22dB:ratio=3:attack=6:release=140:makeup=2',
        ael: 'highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=8:release=160'}
 
 def load(path, af=None):
@@ -73,4 +76,4 @@ if pk > 0.89:  # limitador simples (ganho suave nos picos)
 d = (np.clip(mix, -1, 1) * 32767).astype('<i2')
 with wave.open(out, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(d.tobytes())
-print(json.dumps({'lufs_final': round(lufs(mix), 1), 'pico': round(float(np.abs(mix).max()), 3), 'voz_lufs_trecho': round(lufs(voz[int(29 * SR):int(115 * SR)] * 10 ** ((-16.0 - L) / 20)), 1)}))
+print(json.dumps({'lufs_final': round(lufs(mix), 1), 'pico': round(float(np.abs(mix).max()), 3), 'voz_lufs_trecho': round(lufs(voz[int(29 * SR):int(115 * SR)] * 10 ** ((-16.0 - L) / 20)), 1), 'paulin_lufs': round(lufs(voz[int(209 * SR):int(325 * SR)] * 10 ** ((-16.0 - L) / 20)), 1)}))
