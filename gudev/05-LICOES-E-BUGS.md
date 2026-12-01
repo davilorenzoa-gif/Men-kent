@@ -240,3 +240,17 @@ Segundo bug no mesmo carrossel: no celular os slides eram `display:none`/`grid` 
 - **Fundo do cabeçalho com `position: fixed` dentro de um cabeçalho que o GSAP animou:** o GSAP deixa `transform` inline e o `fixed` passa a ser relativo ao cabeçalho (o degradê não cobria o topo da tela). Usar `position: absolute` com margens negativas, ou `clearProps: 'transform'` no fim da animação.
 - **Wikimedia Commons bloqueando download (30/11/2026):** baixar o arquivo original em `upload.wikimedia.org` dá 429 com 10 min de espera, que renova a cada tentativa. Solução: pedir a miniatura em tamanho padrão (500, 960, 1280, 1920 ou 3840 px) pelo caminho `/wikipedia/commons/thumb/a/ab/Nome.jpg/1920px-Nome.jpg` no mesmo host: passa sem limite. Tamanho fora do padrão dá 400 e `thumb.wikimedia.org` é bloqueado pela rede daqui. Na API do Commons, esperar o `Retry-After` em vez de tentar de novo logo.
 - **Globo/textura WebGL preto no Playwright (30/11/2026):** textura carregada de `file://` sai preta; servir a pasta por um servidor local. Duas camadas WebGL empilhadas: a de cima precisa de `alpha: true` ou cobre a de baixo.
+
+## 01/12/2026: filme BEYOND DIGITAL (Three.js renderizado quadro a quadro)
+- **Materiais com `onBeforeCompile` diferentes e parâmetros iguais dividem o mesmo shader no Three.js.** O "Dev" não ficava laranja porque Gu, Dev e "_" usavam o programa do primeiro. Sempre pôr `material.customProgramCacheKey = () => 'nome-da-variante'`.
+- **Clarão somado antes do tone mapping vira véu cinza.** 1–2% de luz linear já aparece como cinza ~15% depois do sRGB. Clarão só nos cortes grandes e curtíssimo (`exp(-28·t)`), nunca "decaindo devagar".
+- **`InstancedMesh` com mais instâncias do que o usado desenha as sobras na matriz identidade** (apareceu uma lasca gigante no meio do logo). Zerar a escala de todas as instâncias ao criar.
+- **Cromo:** em HDRI claro vira plástico branco; em ambiente todo preto vira plástico preto. O que funcionou: ambiente escuro + réguas de luz + um softbox em degradê atrás da câmera (prateia as faces chapadas) + chanfro no 3D pra pegar as réguas.
+- **Vidro aditivo por cima da tela (celular/notebook) lava o site** com o reflexo do HDRI: `envMapIntensity` ~0,25.
+- **Pedaço da interface saltando da tela parecia imagem duplicada** (o original continua embaixo). Resolve com um "buraco" escuro na tela embaixo de cada pedaço enquanto ele está fora, e o pedaço volta e encaixa antes de o site rolar.
+- **Desfoque de lente (`BokehPass`) faz quadrados em brilho pequeno fora de foco** (lascas, faíscas). `maxblur` ≤ 0,006 e quase sem desfoque nesses trechos.
+- **Cada material de interface e o logo precisam de MSAA** (render target com `samples: 4`), senão a borda serrilha no SwiftShader.
+- **Espectrograma com `fscale=log` do ffmpeg pode mostrar uma "faixa" que não existe** (parecia um zumbido de 1 kHz no filme todo; era o pad). Antes de caçar defeito, conferir com `fscale=lin` e com FFT por faixa.
+- **Filtro com corte variando:** não recalcular um IIR a cada bloco carregando o estado (`sosfilt` com `zi`): pode zumbir na taxa dos blocos. Usar filtro no espectro (STFT com sobreposição), como em `gudev/videos/beyond-digital/projeto/audio.py`.
+- **Link de portfólio que não abre daqui (`ENOTFOUND`)**: avisar o Davi, usar os sites do repositório e deixar o endereço numa constante fácil de trocar.
+- **Tempo de render:** 1080×1920 com Three.js pesado no Playwright sem GPU = ~1,1 s por quadro com 4 processos (cada um leva ~15 s pra abrir e compilar). 50 s a 60 q/s ≈ 70 min por formato.
