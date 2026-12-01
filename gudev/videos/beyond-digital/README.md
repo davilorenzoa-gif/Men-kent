@@ -1,4 +1,62 @@
-# BEYOND DIGITAL — filme de marca da GuDev (01/12/2026)
+# BEYOND DIGITAL — filme de marca da GuDev
+
+## 2.0 (01/12/2026) — versão principal, na música de referência do Davi
+
+Evolução da v1 (não começou do zero): mesmas cenas e identidade, recortada em **33,6 s** na grade da música que o Davi mandou (136 bpm), com abertura nova, laranja da marca desde o começo, destaques de venda nos projetos e chamada com clique.
+
+| Arquivo | O que é |
+|---|---|
+| `gudev-beyond-digital-2-vertical.mp4` | **Principal.** 1080×1920, 30 q/s, −14 LUFS |
+| `gudev-beyond-digital-2-horizontal.mp4` | 1920×1080 |
+| `gudev-beyond-digital-2-efeitos.m4a` | Só o sound design (pra trocar a música mantendo os efeitos) |
+| `projeto2/` | Código da 2.0 (reaproveita `projeto/` por mapas de tempo) |
+
+### Análise técnica da v1 → o que mudou
+| Problema na v1 | Na 2.0 |
+|---|---|
+| 0,9 s de tela preta e linha lenta: sem gancho nos 2 primeiros segundos | Abre no escuro com fachos laranja e partículas, a câmera chega e **no 1º tempo forte (0,69 s) a luz varre o logo cromado** (reflexo anamórfico); o "Dev" fica laranja atrás da luz e o "_" acende |
+| 50 s: longo pra Reels | 33,6 s, cortes no compasso da música (1,765 s) |
+| Laranja só aos 33 s | Luz da marca desde o início: fachos volumétricos, réguas laranja refletindo no cromo e no titânio dos aparelhos |
+| Projetos bonitos mas sem argumento | Um **destaque por projeto apontando o que o site faz de verdade**: Katraka "Orçamento direto no WhatsApp", Andrade "A armação se monta na rolagem", Péçaí "Pedido de atacado pelo WhatsApp" |
+| Chamada fraca (endereço não confirmado) | "Seu próximo cliente pode estar *a um clique de distância.*" + botão **Solicite seu projeto** que o cursor clica + WhatsApp (11) 96465-0141 · @gudev.ofc |
+| Macro do logo trepidando, flash cinza | Macro só na abertura (lento), clarões curtos e quentes |
+
+### Roteiro 2.0 (compasso k começa em 0,69 + 1,765·k s)
+| Tempo | Cena | Texto |
+|---|---|---|
+| 0–4,2 s | Escuro + fachos laranja → câmera chega no logo → varredura de luz em 0,69 s → plano herói → mergulho no "_", que ofusca e **vira a linha de luz** (match cut) | SITES QUE *vendem.* |
+| 4,2–6,0 s | A linha (laranja → branca) revela o Möbius cromado | O DIGITAL *não para.* |
+| 6,0–9,5 s | Möbius vira partículas → camadas de interface → mergulho → a última camada vira o site da Katraka | SUA MARCA TAMBÉM *não deveria.* |
+| 9,5–19,6 s | Katraka (celular), chicote em 13,04 s, Andrade (notebook abrindo), chicote em 16,57 s, Péçaí (celular). Recortes saltam da tela, destaque de cada um, site rola | 01/02/03 + destaques |
+| 19,6–23,6 s | Os três juntos; telas apagam uma a uma (a música abafa) | NÓS TRANSFORMAMOS IDEIAS EM *experiências.* |
+| 23,6–28,9 s | Drop: lascas → logo em 25,40 s; onda de luz acende o laranja; "_" acende em 27,16 s | SUA PRESENÇA DIGITAL *começa aqui.* |
+| 28,9–33,6 s | O logo sobe; frase final; em 30,03 s (última pancada da música) entra o botão; o cursor clica em 31,15 s | SEU PRÓXIMO CLIENTE PODE ESTAR *a um clique de distância.* · SOLICITE SEU PROJETO · WhatsApp (11) 96465-0141 · @gudev.ofc |
+
+### Som
+- **Música: a que o Davi mandou** (vídeo de letra do TikTok @musicalremedy1, rap com voz, 136 bpm, provável Fá menor). Usada de 0 a 30,05 s (depois disso é a vinheta do TikTok). Ela entra abafada e **abre quando a luz acende no logo**; abafa de novo no suspense das telas apagando e **volta cheia no drop das lascas**. Depois de 30,05 s, a cauda é a reverberação do último compasso da própria música.
+- Sound design por cima, ~6 dB abaixo da música: corrida no escuro, varredura brilhante, "pops" de vidro nos recortes, "tique" nos destaques, chicotes, telas apagando, chuva de lascas, pancada do logo, o "_" acendendo (Fá/Dó/Sol, no tom da música), assinatura de 4 notas no botão e o **clique**.
+- −14,2 LUFS integrado, pico real −1,4 dBTP. O Claude não ouve: medido (curva de volume música × efeitos). Ouvir no celular.
+
+### ⚠️ Direitos da música
+A faixa é de terceiros (sem licença). **Post orgânico** no Instagram/TikTok: pode ser silenciado ou reivindicado; o mais seguro é subir o vídeo com `gudev-beyond-digital-2-efeitos.m4a` e escolher a mesma música pela biblioteca do app, começando do início. **Anúncio pago ou vídeo de apresentação fora das redes: precisa de música licenciada** (Artlist, Epidemic, Musicbed…), de preferência ~136 bpm, alinhando o 1º tempo forte dela em 0,69 s; os efeitos continuam valendo.
+
+### Pendências
+1. Ouvir no celular (voz da música + efeitos).
+2. Decidir a música pra anúncio pago (ver acima).
+3. Confirmar com os donos (Katraka, Andrade, Péçaí) antes de anúncio pago.
+
+### Refazer a 2.0
+```
+cd projeto2        # assets/, seq/ e node_modules/ são links pra ../projeto (rodar lá: npm install, capturar-sites.js, recortes.py)
+python3 ferramentas/montar_film_v2.py          # gera film.js = film.js da v1 + ferramentas/v2code.js
+node render.js events && python3 audio2.py events.json   # e normalizar como na v1 (G≈5 dB)
+for k in 0 1 2 3; do node render.js seq $((k*504)) $((k*504+504)) 60 & done; wait
+bash juntar.sh 1080x1920 ../gudev-beyond-digital-2-vertical.mp4     # W=1920 H=1080 pro horizontal
+```
+
+---
+
+## v1 (01/12/2026, primeira versão, 50 s, trilha original)
 
 Comercial institucional de **50 s**, feito do zero por código (Three.js renderizado quadro a quadro + trilha original sintetizada). Pedido do Davi: prompt "Master Creative Direction" (estúdio internacional, preto/cromo/prata/vidro, 5 cenas, música no espírito de "A Moment Apart" do ODESZA).
 

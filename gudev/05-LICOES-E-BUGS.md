@@ -254,3 +254,12 @@ Segundo bug no mesmo carrossel: no celular os slides eram `display:none`/`grid` 
 - **Filtro com corte variando:** não recalcular um IIR a cada bloco carregando o estado (`sosfilt` com `zi`): pode zumbir na taxa dos blocos. Usar filtro no espectro (STFT com sobreposição), como em `gudev/videos/beyond-digital/projeto/audio.py`.
 - **Link de portfólio que não abre daqui (`ENOTFOUND`)**: avisar o Davi, usar os sites do repositório e deixar o endereço numa constante fácil de trocar.
 - **Tempo de render:** 1080×1920 com Three.js pesado no Playwright sem GPU = ~1,1 s por quadro com 4 processos (cada um leva ~15 s pra abrir e compilar). 50 s a 60 q/s ≈ 70 min por formato.
+
+## 01/12/2026: BEYOND DIGITAL 2.0 (recortar um filme pronto numa música nova)
+- **Recortar sem reanimar:** cada trecho do filme novo aponta pro tempo equivalente do filme antigo (`pw(t, MAP)`, mapa por trechos lineares). Os pontos de virada (chicotes, cortes) caem no compasso da música nova escolhendo bem as âncoras do mapa. `projeto2/ferramentas/montar_film_v2.py` gera o `film.js` novo a partir do antigo + o código só da 2.0, sem duplicar manutenção.
+- **Brilho extremo + desfoque de lente = mancha ciano.** Emissivo muito alto (o "_" a 3,5×) com `BokehPass` num close de 0,4 unidade virou um borrão ciano. No mergulho final: sem desfoque e emissivo no máximo ~1,7×; o "ofuscar" é feito com clarão no pós (quente, `uFC`).
+- **Feixe volumétrico laranja vira "parede marrom"** se for largo e forte: gaussiana estreita (σ ≈ 0,1 da largura do plano) e intensidade baixa; o preto tem que dominar.
+- **Destaque (callout) sobre aparelho 3D:** projetar o ponto 3D da peça (`Vector3.project(camera)`) pra posicionar o ponto e a linha no HTML a cada quadro. O texto não pode repetir o título que já está na tela do site (o da Andrade repetia) nem cair na faixa de baixo que o Instagram cobre (y > ~77%).
+- **Música de TikTok baixada vem com a vinheta no fim** (logo + "boing" alto): achar o corte no espectrograma (aqui 30,05 s) e fazer a cauda com a reverberação do último compasso da própria música (fica no tom).
+- **Volume música × efeitos:** medir o curto prazo (ebur128 S) das duas trilhas separadas; normalizar pelo pico deixou os efeitos 8 dB acima da música no logo. Regra que funcionou: efeitos ~6 dB abaixo no geral, iguais só no impacto principal.
+
