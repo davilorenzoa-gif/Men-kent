@@ -8,6 +8,7 @@ Evolução da 2.0 (mesmo motor e mesmas cenas fortes), 34 s, vertical 1080×1920
 |---|---|
 | `gudev-beyond-digital-3-vertical.mp4` | **Principal.** 1080×1920, 30 q/s, −14 LUFS |
 | `gudev-beyond-digital-3-musica.m4a` / `-3-efeitos.m4a` | Trilha original e sound design separados |
+| `gudev-beyond-digital-3-vertical-musica-referencia.mp4` | **3.0 na música de referência do Davi** (32,6 s): mesmos quadros, retemporizados pra cair na grade de 136 bpm (`projeto3/retemporizar.py` + `audio3b.py`): luz no 1º tempo forte, salão no refrão, botão no grave pesado (28,9 s), clique na última pancada (30,03 s). Música de terceiro: pra anúncio pago usar a versão com trilha original |
 | `projeto3/` | Código da 3.0 (`ferramentas/montar_film_v3.py` gera o `film.js` a partir da v1 + `ferramentas/v3code.js`) |
 
 ### O que a análise da 2.0 apontou e o que mudou
