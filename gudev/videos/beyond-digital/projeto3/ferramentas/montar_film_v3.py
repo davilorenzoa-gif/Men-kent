@@ -31,10 +31,10 @@ rep("    w.i.style.transform = `translateY(${(1 - e) * 108}%)`;",
 a = s.index("function buildTexts() {"); b = s.index("// ---------------------------------------------------------------- montagem")
 s = s[:a] + """function buildTexts() {
   const S = (V ? 1 : .9);
-  block({ t0: 4.25, t1: 7.7, y: V ? .75 : .8, out: .4, d3: true, lines: [{ c: 's', size: 66 * S, w: [['NÓS', 4.3], ['TRANSFORMAMOS', 4.42]] }, { c: 's', size: 66 * S, w: [['IDEIAS', 4.75], ['EM', 4.87]] }, { c: 'i', size: 136 * S, mt: 2, w: [['experiências.', 5.15]] }] });
+  block({ t0: 4.25, t1: 6.75, y: V ? .75 : .8, out: .45, d3: true, lines: [{ c: 's', size: 66 * S, w: [['NÓS', 4.3], ['TRANSFORMAMOS', 4.42]] }, { c: 's', size: 66 * S, w: [['IDEIAS', 4.75], ['EM', 4.87]] }, { c: 'i', size: 136 * S, mt: 2, w: [['experiências.', 5.15]] }] });
   block({ t0: 20.3, t1: 22.75, y: V ? .715 : .78, out: .35, d3: true, lines: [{ c: 's', size: 56 * S, w: [['SEU', 20.35], ['NEGÓCIO', 20.47], ['MERECE', 20.6]] }, { c: 'i', size: 86 * S, mt: 2, w: [['uma', 20.85], ['experiência', 20.95]] }, { c: 'i', size: 86 * S, w: [['digital', 21.12], ['à', 21.25], ['altura.', 21.33]] }] });
   block({ t0: 23.3, t1: 25.5, y: V ? .2 : .2, out: .35, d3: true, lines: [{ c: 's', size: 62 * S, w: [['DESIGN', 23.35], ['QUE', 23.47], ['IMPRESSIONA.', 23.6]] }, { c: 'i', size: 96 * S, mt: 6, w: [['Experiências', 24.0]] }, { c: 'i', size: 96 * S, w: [['que', 24.15], ['conectam.', 24.27]] }] });
-  block({ t0: 27.1, t1: 29.35, y: V ? .56 : .72, out: .35, drift: 0, dur: .9, lines: [{ c: 'url', size: 34 * S, ls: .5, w: [['DIGITAL', 27.15], ['EXPERIENCES', 27.35]] }] });
+  block({ t0: 27.1, t1: 29.35, y: V ? .56 : .72, out: .35, drift: 0, dur: .9, lines: [{ c: 'url', size: 42 * S, ls: .42, w: [['DIGITAL', 27.15], ['EXPERIENCES', 27.35]] }] });
   block({ t0: 29.6, t1: 99, y: V ? .5 : .54, cut: true, drift: 0, d3: true, lines: [{ c: 's', size: 56 * S, w: [['SEU', 29.65], ['PRÓXIMO', 29.77], ['CLIENTE', 29.89]] }, { c: 's', size: 56 * S, w: [['PODE', 30.01], ['ESTAR', 30.13]] }, { c: 'i', size: 100 * S, mt: 4, w: [['a', 30.3], ['um', 30.38], ['clique', 30.46], ['de', 30.58], ['distância.', 30.66]] }] });
   tag({ t0: 8.7, t1: 11.6, n: '01', title: 'Katraka', desc: 'Oficina VW a ar · Tatuapé, SP' });
   tag({ t0: 12.55, t1: 15.6, n: '02', title: 'Andrade Ferro e Aço', desc: 'Ferro e aço sob medida · São Paulo' });
