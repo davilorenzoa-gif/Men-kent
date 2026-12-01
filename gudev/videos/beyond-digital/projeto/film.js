@@ -712,12 +712,12 @@ function frameA4(t) {
   const fitW = fitDist(LOGO_W / (V ? .8 : .46), LOGO_H / .3), vh = 2 * fitW * Math.tan(THREE.MathUtils.degToRad(15)), yo = V ? -.11 * vh : -.13 * vh;
   let pos, look, focus;
   const wide0 = V3(.35, .2, fitW * 1.22), wide1 = V3(.1, .06, fitW * 1.0);
-  const m0 = V3(-1.45, .34, 1.2), m1 = V3(.95, .16, .98), hero = V3(.85, .32 + yo * .2, fitW * 1.0);
+  const m0 = V3(-1.45, .34, 1.2), m1 = V3(-1.02, .12, 1.12), hero = V3(.85, .32 + yo * .2, fitW * 1.0);
   if (t < 30.0) { const e = seg(t, 27.5, 30.0, x => x); pos = wide0.clone().lerp(wide1, e); look = V3(0, 0, 0); }
   else if (t < 30.55) { const e = seg(t, 30.0, 30.55, x => x); pos = wide1.clone().lerp(V3(.05, .04, fitW * .93), e); look = V3(0, 0, 0); }
   else if (t < 31.25) { const e = seg(t, 30.55, 31.25, eio5); pos = V3(.05, .04, fitW * .93).lerp(m0, e); look = V3(0, 0, 0).lerp(V3(-1.8, .05, 0), e); }
-  else if (t < 32.6) { const e = seg(t, 31.25, 32.6, x => x); pos = m0.clone().lerp(m1, e); look = V3(lerp(-1.8, 1.05, e), lerp(.05, -.02, e), 0); }
-  else if (t < 35) { const e = seg(t, 32.6, 34.1, eio5); pos = m1.clone().lerp(hero, e); look = V3(lerp(1.05, 0, e), lerp(-.02, yo, e), 0); }
+  else if (t < 32.6) { const e = seg(t, 31.25, 32.6, x => x * (2 - x)); pos = m0.clone().lerp(m1, e); look = V3(lerp(-1.8, -1.42, e), lerp(.05, -.02, e), 0); }
+  else if (t < 35) { const e = seg(t, 32.6, 34.1, eio5); pos = m1.clone().lerp(hero, e); look = V3(lerp(-1.42, 0, e), lerp(-.02, yo, e), 0); }
   else { const e = seg(t, 35, 42.5, x => x); pos = V3(lerp(hero.x, -.9, e), lerp(hero.y, .45 + yo * .2, e), fitW * lerp(1.0, .955, e)); look = V3(0, yo, 0); }
   if (t < 30.0 && t > 29.3) { const k = (t - 29.3) / .7; pos.x += Math.sin(t * 61) * .01 * k; pos.y += Math.cos(t * 47) * .008 * k; }
   camera.position.copy(pos); camera.lookAt(look); focus = pos.distanceTo(V3(look.x, look.y, .02));
@@ -792,7 +792,7 @@ window.seek = async t => {
 // clarões curtos nos cortes fortes
 function flash(t) {
   let f = 0;
-  for (const [t0, a] of [[12.5, .22], [27.5, .3]]) if (t >= t0 && t - t0 < .25) f += a * Math.exp(-(t - t0) * 28);
+  for (const [t0, a] of [[12.5, .22], [27.5, .17]]) if (t >= t0 && t - t0 < .25) f += a * Math.exp(-(t - t0) * 28);
   return f;
 }
 window.ready = init().then(() => true).catch(e => { console.error('INIT', e.message, e.stack); throw e; });
