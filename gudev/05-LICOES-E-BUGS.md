@@ -263,3 +263,9 @@ Segundo bug no mesmo carrossel: no celular os slides eram `display:none`/`grid` 
 - **Música de TikTok baixada vem com a vinheta no fim** (logo + "boing" alto): achar o corte no espectrograma (aqui 30,05 s) e fazer a cauda com a reverberação do último compasso da própria música (fica no tom).
 - **Volume música × efeitos:** medir o curto prazo (ebur128 S) das duas trilhas separadas; normalizar pelo pico deixou os efeitos 8 dB acima da música no logo. Regra que funcionou: efeitos ~6 dB abaixo no geral, iguais só no impacto principal.
 
+## 01/12/2026: BEYOND DIGITAL 3.0
+- **Luz pontual colorida em metal faz ponto estourado** se ficar de frente pra câmera (o laranja da Katraka virou uma bola no topo do celular): luz de lado e mais fraca; a cor aparece no reflexo da borda, não como mancha.
+- **"Luz que corre" (cometa) no chão:** brilho grande e ponto de luz forte perto do logo viram um borrão laranja. O que funcionou: filete fino no chão, brilho pequeno, ponto de luz que apaga quando chega no logo.
+- **Fundo escuro com 3D atrás do texto:** conferir quadro a quadro onde o texto cai durante a câmera andando (no salão o texto pegou em cima do logo no fim do corredor). Texto no chão escuro ou no alto depois que os objetos passam.
+- **Três versões no mesmo dia** (v1, 2.0, 3.0) sem duplicar código: a v1 é a fonte; cada versão é um script que gera o `film.js` dela (`montar_film_v2.py`, `montar_film_v3.py`) com mapas de tempo pras cenas reaproveitadas.
+
