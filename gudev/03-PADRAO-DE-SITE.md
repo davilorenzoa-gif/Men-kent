@@ -178,6 +178,12 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
   - **frasco v3 (24/11): vidro 3D por ray tracing analítico em WebGL2, sem Three.js.** Receita pra qualquer produto de vidro (perfume, garrafa, copo, joia): caixa arredondada por SDF (`sdRoundBox`) com entrada por sphere tracing a partir do slab da caixa e **saída marchando de trás pra frente** a partir do slab (convexo, converge rápido); cavidade = segunda caixa; superfície do líquido = plano vindo da física + ondas num `uniform float[48]`, achada por amostragem + bisseção; rótulo = textura de canvas na face da frente; estúdio procedural com softboxes. Câmera de "lente shift" (plano da imagem vertical) com o ponto principal calculado pra que o plano z=0 bata pixel a pixel com a física 2D: a física, o toque e as gotas continuam em px.
   - técnica: plano B em CSS se não tiver WebGL2 ou meia precisão (`sem-gl`); a simulação pausa fora da tela; no celular, grade menor (96/384) e borrifada mais fraca (a forte cobria a tela toda no 390).
 
+- **Lacre** (adega fictícia, `sites/lacre`, 02/12/2026, conceito):
+  - lacre de cera em WebGL que pinga, assenta e carimba o monograma, com a luz seguindo o mouse (Originkit *Wax Seal* convertido);
+  - aduelas de carvalho em código que tostam no toque, com borda em brasa, do cru à tosta forte e à taça (Originkit *Liquid Burn Reveal* virado sequência);
+  - "Feche sua caixa": 3 garrafas no engradado, fita e o lacre carimbando as iniciais do cliente na cor escolhida, pedido no WhatsApp.
+  - Técnica: o lacre lê qualquer canvas como logo (texto branco em fundo transparente); `ctx.font` tem que ser "peso tamanho família", senão sai em 10 px e vira um pontinho.
+
 ## Repertório de efeitos prontos (testados, ainda não usados em cliente)
 Código em `efeitos/particulas-coracao-botao-fugitivo.html`: um arquivo só, JS puro em canvas, sem biblioteca. Testado no celular (09/11/2026). O Davi gostou. Ponto de partida pra variar, nunca pra colar igual.
 - **Nome em partículas:** o texto se forma com ~2.000 pontinhos que voam de todo lado. O dedo empurra e o toque explode, e eles voltam pro lugar.
