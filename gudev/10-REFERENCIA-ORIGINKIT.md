@@ -67,7 +67,7 @@ Ideias de nicho (usar só se o cliente combinar):
 
 ## Atualização 02/12/2026 (acesso pelo Claude)
 - O site `originkit.dev` é bloqueado na rede daqui. O que funciona: **`https://mcp.originkit.dev/v1/registry`** (catálogo público, sem chave, sem gastar cota). Hoje: **1023 itens** (931 componentes + 92 seções; 316 fundos, 146 interativos, 95 textos, 62 galerias, 44 efeitos em foto, 8 jogos). O catálogo não diz quais são grátis.
-- **Código de um componente:** `GET https://mcp.originkit.dev/v1/components/<nome>?styling=css` com `Authorization: Bearer <chave>`. A chave (grátis) sai em Originkit → Profile → API Keys e fica salva como segredo de rede do ambiente pra `mcp.originkit.dev` (nunca no repo nem no chat). Cota: **10 componentes/dia e 30/semana**, somando site, CLI e MCP. Conferir a chave com `GET /v1/me` (não gasta cota).
+- **Código de um componente:** `GET https://mcp.originkit.dev/v1/components/<nome>?styling=css` com `Authorization: Bearer <chave>`. A chave (grátis) sai em Originkit → Profile → API Keys e fica salva como segredo de rede do ambiente pra `mcp.originkit.dev` (nunca no repo nem no chat). Cota: **3 componentes/dia no grátis** (a API respondeu isso em 02/12; Pro dá 25/dia), somando site, CLI e MCP. Conferir a chave com `GET /v1/me` (não gasta cota).
 - CLI oficial: `npx originkit add <nome>` (é pra projeto React; pro nosso HTML único, melhor pegar pelo endpoint e converter).
 - **Funcionando desde 02/12** (2ª tentativa da chave). Teste: `wax-seal` veio em React (`.jsx`, 54 KB, usa Three.js; pede Tailwind v4). Tem que converter pro HTML único.
 - **O repositório é público:** nunca subir o código original do Originkit aqui (seria redistribuir). Só a versão convertida, dentro do site do cliente. Precisou de novo, puxa de novo (gasta 1 da cota).
@@ -85,3 +85,8 @@ Ideias de nicho (usar só se o cliente combinar):
 | `image-flipper` | Painel split-flap que troca as fotos | Cardápio, horários, rodoviária/viagem |
 | `stack-tower` / `slice-blade` | Minijogo de empilhar / cortar o título | 3º WOW com cupom real confirmado pelo cliente |
 | `money-rain` | Notas caindo em 3D | Só vídeo/post da GuDev (Black Friday, "site que vende"), nunca em site de cliente |
+
+### O que o Davi quer do Originkit (02/12/2026)
+- Reprovou o **Lacre** (efeitos soltos num site normal). Aprovou como referência o **Glimmer Vale** (`glimmer-vale`, categoria cena/fundo): WebGL2 puro, sem biblioteca, cena de tela inteira com purpurina iridescente, bloom HDR, flores desfocadas com franja de lente, grão e vinheta.
+- Regra daqui pra frente: procurar no catálogo **cenas inteiras** (background-animation, interactive-elements) e fazer a cena **ser o site**: fixa no fundo, rolagem mudando a cena, conteúdo por cima. Exemplo: `sites/margarida`.
+- Converter: o componente é um `useEffect` gigante; vira uma função que recebe o elemento e um objeto `live` com as props (a página muda `live` na rolagem).

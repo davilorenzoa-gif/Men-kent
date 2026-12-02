@@ -269,3 +269,8 @@ Segundo bug no mesmo carrossel: no celular os slides eram `display:none`/`grid` 
 - **Fundo escuro com 3D atrás do texto:** conferir quadro a quadro onde o texto cai durante a câmera andando (no salão o texto pegou em cima do logo no fim do corredor). Texto no chão escuro ou no alto depois que os objetos passam.
 - **Três versões no mesmo dia** (v1, 2.0, 3.0) sem duplicar código: a v1 é a fonte; cada versão é um script que gera o `film.js` dela (`montar_film_v2.py`, `montar_film_v3.py`) com mapas de tempo pras cenas reaproveitadas.
 
+
+## 02/12/2026: Lacre reprovado, Margarida (Originkit)
+- **"Site diferenciado" pro Davi = cena imersiva de tela inteira**, não site comum com 2 ou 3 efeitos. O Lacre (lacre de cera + madeira tostando + caixa) foi reprovado; a referência dele foi o Glimmer Vale. Antes de um conceito livre, mostrar a direção (print ou cena) antes de montar o resto.
+- Canvas 2D: `ctx.font` é "peso tamanho família". `"380px 600 Bodoni"` é inválido e cai pra 10 px sem erro.
+- Originkit grátis: **3 cópias/dia**. Se o Davi colar o código no chat, usar o que ele colou (não gasta cota). Chave colada no chat: pedir pra revogar e gerar outra.

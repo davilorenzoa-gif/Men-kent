@@ -184,6 +184,12 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
   - "Feche sua caixa": 3 garrafas no engradado, fita e o lacre carimbando as iniciais do cliente na cor escolhida, pedido no WhatsApp.
   - Técnica: o lacre lê qualquer canvas como logo (texto branco em fundo transparente); `ctx.font` tem que ser "peso tamanho família", senão sai em 10 px e vira um pontinho.
 
+- **Margarida** (floricultura fictícia, `sites/margarida`, 02/12/2026, conceito):
+  - a cena é o site: campo noturno do Glimmer Vale (Originkit) fixo na tela inteira, mouse/inclinação movem a câmera, segurar estoura o brilho;
+  - a rolagem passa a noite: crepúsculo, meia-noite, aurora, manhã (paleta inteira interpolada, câmera descendo pro campo);
+  - "Qual é o recado?": Amor/Saudade/Parabéns/Desculpa pintam o campo nas cores do buquê, e o recado vai pro pedido no WhatsApp.
+  - Legibilidade sobre cena brilhante: degradê escuro do lado do texto + `text-shadow` duplo (um curto, um largo).
+
 ## Repertório de efeitos prontos (testados, ainda não usados em cliente)
 Código em `efeitos/particulas-coracao-botao-fugitivo.html`: um arquivo só, JS puro em canvas, sem biblioteca. Testado no celular (09/11/2026). O Davi gostou. Ponto de partida pra variar, nunca pra colar igual.
 - **Nome em partículas:** o texto se forma com ~2.000 pontinhos que voam de todo lado. O dedo empurra e o toque explode, e eles voltam pro lugar.
