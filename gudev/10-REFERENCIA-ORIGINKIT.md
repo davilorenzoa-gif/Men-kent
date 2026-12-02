@@ -69,7 +69,8 @@ Ideias de nicho (usar só se o cliente combinar):
 - O site `originkit.dev` é bloqueado na rede daqui. O que funciona: **`https://mcp.originkit.dev/v1/registry`** (catálogo público, sem chave, sem gastar cota). Hoje: **1023 itens** (931 componentes + 92 seções; 316 fundos, 146 interativos, 95 textos, 62 galerias, 44 efeitos em foto, 8 jogos). O catálogo não diz quais são grátis.
 - **Código de um componente:** `GET https://mcp.originkit.dev/v1/components/<nome>?styling=css` com `Authorization: Bearer <chave>`. A chave (grátis) sai em Originkit → Profile → API Keys e fica salva como segredo de rede do ambiente pra `mcp.originkit.dev` (nunca no repo nem no chat). Cota: **10 componentes/dia e 30/semana**, somando site, CLI e MCP. Conferir a chave com `GET /v1/me` (não gasta cota).
 - CLI oficial: `npx originkit add <nome>` (é pra projeto React; pro nosso HTML único, melhor pegar pelo endpoint e converter).
-- Em 02/12 a chave foi cadastrada no ambiente, mas o `/v1/me` ainda respondia "unauthorized": conferir se a chave foi colada certa.
+- **Funcionando desde 02/12** (2ª tentativa da chave). Teste: `wax-seal` veio em React (`.jsx`, 54 KB, usa Three.js; pede Tailwind v4). Tem que converter pro HTML único.
+- **O repositório é público:** nunca subir o código original do Originkit aqui (seria redistribuir). Só a versão convertida, dentro do site do cliente. Precisou de novo, puxa de novo (gasta 1 da cota).
 
 ### Novos que valem pra comércio local (escolhidos pelo catálogo de 02/12)
 | Nome | O que faz | Pra quem |
