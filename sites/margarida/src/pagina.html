@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margarida, floricultura do campo (conceito GuDev)</title>
+<meta name="description" content="Margarida é uma floricultura fictícia, um conceito da GuDev: um campo de margaridas que brilha a noite inteira e muda de cor com o recado que você quer mandar.">
+<meta name="theme-color" content="#0b0f2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--pad:clamp(20px,5vw,72px);--papel:#f4f0ff;--suave:rgba(244,240,255,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#05060f}
+body{color:var(--papel);font:400 17px/1.55 var(--sans);overflow-x:clip;background:#05060f}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+#cena{position:fixed;inset:0;z-index:0;background:#0b0f2e}
+#cena::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 45%,transparent 55%,rgba(0,0,0,.9));opacity:.15}
+.grao{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:overlay;opacity:.05}
+.sem-gl #cena{background:radial-gradient(ellipse at 65% 45%,#f6e8e2 0,#62649a 22%,#3a3f8e 55%,#05060f 100%)}
+main{position:relative;z-index:2}
+.nav{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);pointer-events:none}
+.nav>*{pointer-events:auto}
+.marca{font:400 28px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.hora{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--suave);display:flex;align-items:center;gap:10px}
+.hora i{width:34px;height:1px;background:currentColor;opacity:.5}
+.hora b{font-weight:700;color:var(--papel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .3s,color .3s}
+.btn:active{transform:scale(.97)}
+.btn-claro{background:var(--papel);color:#1a1640}
+.btn-claro:hover{background:#fff}
+.btn-linha{border:1px solid rgba(244,240,255,.4);background:rgba(10,10,30,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-linha:hover{background:rgba(244,240,255,.1)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+
+.cap{min-height:100svh;display:flex;align-items:flex-start;padding:clamp(110px,16vh,170px) var(--pad) 60px;position:relative}
+.cap::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,6,22,.62),rgba(6,6,22,.3) 40%,transparent 60%)}
+.direita::before{background:linear-gradient(270deg,rgba(6,6,22,.62),rgba(6,6,22,.3) 40%,transparent 60%)}
+.cap .txt{position:relative;max-width:560px;text-shadow:0 2px 30px rgba(5,6,20,.55)}
+.cap h1{font:400 clamp(64px,12vw,190px)/.86 var(--serif);letter-spacing:-.02em}
+.cap h2{font:400 clamp(44px,6.4vw,96px)/.95 var(--serif);letter-spacing:-.01em}
+.cap h1 em,.cap h2 em{font-style:italic}
+.cap p{font-size:clamp(17px,1.4vw,20px);color:rgba(244,240,255,.9);text-shadow:0 1px 3px rgba(5,6,20,.9),0 0 18px rgba(5,6,20,.8);max-width:36ch;margin:22px 0 30px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.dica{position:absolute;left:var(--pad);bottom:28px;font-size:13px;color:var(--suave);display:flex;gap:10px;align-items:center}
+.dica span{width:1px;height:36px;background:linear-gradient(var(--papel),transparent);animation:desce 2.2s ease-in-out infinite}
+@keyframes desce{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.direita{justify-content:flex-end;text-align:right}
+.direita .txt{margin-left:auto}
+.direita p{margin-left:auto}
+.lista{list-style:none;display:grid;gap:14px;margin-top:26px;font-size:17px;color:rgba(244,240,255,.85);text-shadow:0 1px 3px rgba(5,6,20,.9),0 0 18px rgba(5,6,20,.8)}
+.lista b{color:var(--papel);font-weight:500}
+
+/* recado: muda a cor do campo */
+.recados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px;max-width:520px}
+.recado{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(10,10,30,.35);border:1px solid rgba(244,240,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;transition:border-color .3s,background-color .3s}
+.recado:hover{border-color:rgba(244,240,255,.45)}
+.recado[aria-pressed=true]{border-color:var(--papel);background:rgba(244,240,255,.14)}
+.recado i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:0 0 18px currentColor}
+.recado b{display:block;font-weight:700;font-size:16px}
+.recado span{font-size:13px;color:var(--suave)}
+
+/* pedido */
+.pedido{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:110px var(--pad) 60px}
+.cartao{width:min(100%,520px);padding:clamp(24px,4vw,40px);border-radius:22px;background:rgba(12,10,24,.42);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.cartao h2{font:400 clamp(40px,5vw,64px)/.95 var(--serif)}
+.cartao p.sub{color:var(--suave);margin:12px 0 22px}
+.grupo{margin-top:18px}
+.grupo>span{display:block;font-size:13px;color:var(--suave);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.22);font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--papel);color:#1a1640;border-color:var(--papel)}
+textarea{width:100%;min-height:76px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.2);color:var(--papel);font:italic 400 22px/1.25 var(--serif);padding:12px 14px;resize:vertical}
+textarea::placeholder{color:rgba(244,240,255,.45)}
+.resumo{margin:20px 0 16px;font-size:15px;color:var(--suave);min-height:1.5em}
+.conceito{font-size:12.5px;color:rgba(244,240,255,.55);margin-top:12px}
+footer{position:relative;z-index:2;padding:30px var(--pad) 34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--suave);background:linear-gradient(transparent,rgba(5,4,10,.75))}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:760px){
+  .cap{padding-top:96px}
+  .direita{text-align:left;justify-content:flex-start}
+  .direita .txt,.direita p{margin-left:0}
+  .hora{display:none}
+  .recados{grid-template-columns:minmax(0,1fr)}
+  .cap::before,.direita::before{background:linear-gradient(180deg,rgba(6,6,22,.45),rgba(6,6,22,.15) 45%,transparent 65%)}
+}
+@media (prefers-reduced-motion:reduce){.dica span{animation:none}}
+</style>
+</head>
+<body>
+<div id="cena" aria-hidden="true"></div>
+<div class="grao" id="grao" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="marca" href="#topo">Margarida</a>
+  <div class="hora" aria-hidden="true"><b id="hora-nome">Crepúsculo</b><i></i><span id="hora-n">1 de 4</span></div>
+  <a class="btn btn-claro" href="#pedido">Montar buquê</a>
+</header>
+
+<main>
+  <section class="cap" id="topo" data-hora="0">
+    <div class="txt">
+      <h1>Margarida</h1>
+      <p>Floricultura de bairro. Buquê do campo, montado na hora e entregue antes do sol se pôr de novo.</p>
+      <div class="acoes"><a class="btn btn-claro" href="#pedido">Montar meu buquê</a><a class="btn btn-linha" href="#recado">Escolher pelo recado</a></div>
+    </div>
+    <div class="dica"><span></span>role devagar: a noite passa</div>
+  </section>
+
+  <section class="cap direita" data-hora="1">
+    <div class="txt">
+      <h2>Flor do campo, <em>não de catálogo.</em></h2>
+      <p>Margarida, lisiantos, camomila, cravo. O que chegou bonito de manhã vira o buquê da tarde.</p>
+      <ul class="lista"><li><b>Montado na hora</b>, na sua frente ou por vídeo</li><li><b>Papel kraft e barbante</b>, sem plástico</li><li><b>Cartão escrito à mão</b> com o seu recado</li></ul>
+    </div>
+  </section>
+
+  <section class="cap" id="recado" data-hora="2">
+    <div class="txt">
+      <h2>Qual é o <em>recado?</em></h2>
+      <p>Escolhe e olha o campo: o buquê sai nessas cores.</p>
+      <div class="recados" id="recados" role="group" aria-label="Recado do buquê"></div>
+    </div>
+  </section>
+
+  <section class="pedido" id="pedido" data-hora="3">
+    <div class="cartao">
+      <h2>Seu buquê</h2>
+      <p class="sub">Três escolhas e o recado. A gente confirma no WhatsApp.</p>
+      <div class="grupo"><span>Tamanho</span><div class="seg" id="tam" role="group" aria-label="Tamanho"><button type="button" aria-pressed="false">Mão</button><button type="button" aria-pressed="true">Braço</button><button type="button" aria-pressed="false">Abraço</button></div></div>
+      <div class="grupo"><span>Recado</span><div class="seg" id="rec2" role="group" aria-label="Recado"></div></div>
+      <div class="grupo"><label for="cartao" style="display:block;font-size:13px;color:var(--suave);margin-bottom:8px">O que vai escrito no cartão</label><textarea id="cartao" maxlength="160" placeholder="Pra você lembrar de mim quando abrir a janela."></textarea></div>
+      <p class="resumo" id="resumo"></p>
+      <a class="btn btn-claro" id="pedir" href="#" target="_blank" rel="noopener" style="width:100%">Pedir pelo WhatsApp</a>
+      <p class="conceito">A Margarida é um conceito da GuDev: o pedido de teste cai no WhatsApp da GuDev. Preço e entrega, na conversa.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Margarida não existe. É um conceito da GuDev, @gudev.ofc</span>
+  <span>Campo em WebGL adaptado do Glimmer Vale (Originkit). <a href="https://wa.me/5511964650141?text=Oi%2C%20vi%20o%20conceito%20Margarida%20e%20quero%20um%20site%20assim" target="_blank" rel="noopener">Quero um site assim</a></span>
+</footer>
+<!--APP-->
+</body>
+</html>

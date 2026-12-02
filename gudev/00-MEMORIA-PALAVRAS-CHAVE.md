@@ -386,3 +386,7 @@ O Davi mandou o link do Originkit. O site é bloqueado daqui, mas o catálogo p�
 ## 02/12/2026: Lacre (site com os efeitos do Originkit)
 Palavras: Lacre, adega, vinho, lacre de cera, sinete, monograma, iniciais, wax-seal, liquid-burn-reveal, brasa, tosta do barril, carvalho, aduela, tosta leve/média/forte, engradado, feche sua caixa, Bodoni Moda, Manrope, puxar-originkit.sh, ctx.font 10px.
 Depois da chave do Originkit funcionar, o Davi pediu "um site diferenciado com o que você aprendeu". Feito `sites/lacre/` (adega fictícia): os 2 efeitos do Originkit convertidos de React pra JS puro (cera com material de cera no lugar de ouro; brasa virou sequência de 5 etapas com toque no celular) + aduelas de carvalho geradas em código + caixa com lacre das iniciais do cliente. QA em 390/1024/1440 no Playwright. Falta ver no celular de verdade.
+
+## 02/12/2026: Margarida (Glimmer Vale)
+Palavras: Margarida, floricultura, Glimmer Vale, campo de purpurina, morros iridescentes, margaridas desfocadas, bloom, WebGL2, cena de tela inteira, horas da noite, crepúsculo, meia-noite, aurora, manhã, qual é o recado, amor, saudade, parabéns, desculpa, Mão/Braço/Abraço, Lacre reprovado, cota 3 por dia.
+O Davi não gostou do Lacre e colou o código do Glimmer Vale ("queria algo mais assim"). Feito `sites/margarida/`: a cena é o site, a rolagem passa a noite e o recado pinta o campo. Lição no `05`, regra no `10`.
