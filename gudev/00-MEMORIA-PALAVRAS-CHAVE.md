@@ -381,4 +381,4 @@ Mesmo dia da 2.0, o Davi mandou um prompt "elevar ao nível de agência internac
 
 ## 02/12/2026: Originkit de novo (dá pra usar?)
 Palavras: Originkit, originkit.dev bloqueado, mcp.originkit.dev, /v1/registry, /v1/components, /v1/me, chave de API, segredo de rede, cota 10/dia 30/semana, CLI originkit, wax-seal, liquid-burn-reveal, sticker-peel, compare-slider, image-flipper, stack-tower, slice-blade, money-rain.
-O Davi mandou o link do Originkit. O site é bloqueado daqui, mas o catálogo público (1023 itens) abre pela API. A chave grátis foi cadastrada como segredo do ambiente, mas a API ainda dizia "unauthorized" no fim da conversa. Seleção nova por nicho e como puxar o código no `10`, seção "Atualização 02/12/2026".
+O Davi mandou o link do Originkit. O site é bloqueado daqui, mas o catálogo público (1023 itens) abre pela API. A chave grátis está salva como segredo do ambiente e funciona (na 2ª tentativa). Teste: `wax-seal` baixou em React/Three.js. Repo é público: código original do Originkit não sobe. Seleção nova por nicho e como puxar o código no `10`, seção "Atualização 02/12/2026".
