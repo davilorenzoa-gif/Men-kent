@@ -54,7 +54,7 @@
 | **Nonna Lina** | Sorveteria (lead), 04/11 | `sites/nonna-lina` |
 | **Onda de Fluxo, Túnel, partículas** | Efeitos Three.js de 11/11 | `gudev/efeitos/` |
 | **Órbita, Honda City 360** | Conceito de seminovos + Reel 360 | `sites/orbita-seminovos` |
-| **originkit** | Biblioteca de efeitos (licença, conversão) | `10` |
+| **originkit** | Biblioteca de efeitos (licença, conversão, catálogo pela API, chave, wax-seal, liquid-burn-reveal) | `10` |
 | **Péçaí, atacado** | Açaí real em Guarulhos, site só B2B (10, 2 e 1 L); WhatsApp do atacado (11) 92563-9960 | `sites/pecai`, `04` |
 | **Poly Haven, HDRI, CC0** | Fonte padrão de 3D desde 18/11 (HDRI, modelos glTF, texturas, 1K + comprimir); 18 HDRIs prontos | `03`, `07`, `gudev/efeitos/hdri/` |
 | **preço, R$ 800, R$ 60** | Referência R$ 800 por site; plano mensal R$ 60 | `01` |
@@ -378,3 +378,7 @@ O Davi mandou um prompt de "evolução, não substituição" + uma música de re
 Palavras: 3.0, ultimate, agência de elite, Apple, Nothing, Porsche, Buck, salão arquitetônico, pilares, filetes de luz, telas flutuando, portas de vidro, luz laranja no chão, cometa, logo que se parte, lascas ao contrário, luz por marca, roxo e verde da Péçaí, aço frio da Andrade, feixe de luz na transição, DIGITAL EXPERIENCES, "Seu negócio merece uma experiência digital à altura", "Design que impressiona. Experiências que conectam.", trilha original 120 bpm Ré menor, assinatura Ré–Lá–Mi.
 Mesmo dia da 2.0, o Davi mandou um prompt "elevar ao nível de agência internacional, sem trocar o material". Feito em `gudev/videos/beyond-digital/projeto3/` (gerado da v1 + `ferramentas/v3code.js`): saiu o Möbius (abstrato), o momento parado dos 3 aparelhos virou o salão com as telas dos sites flutuando e a luz laranja correndo até o logo, cada projeto ganhou a luz da própria marca, os chicotes ganharam um feixe de luz cruzando a tela e a música virou trilha original (o prompt pede licenciada ou original). 34 s, vertical.
 - Depois o Davi perguntou da música de referência: feita `gudev-beyond-digital-3-vertical-musica-referencia.mp4` (32,6 s) **sem renderizar de novo**: os quadros de 60 q/s da 3.0 foram retemporizados por pontos (`projeto3/retemporizar.py`, velocidades 0,8–1,45×) pra cada virada cair na batida, e o sound design foi refeito nos tempos novos (`audio3b.py`). Palavras: retemporizar, versão com a música do Davi.
+
+## 02/12/2026: Originkit de novo (dá pra usar?)
+Palavras: Originkit, originkit.dev bloqueado, mcp.originkit.dev, /v1/registry, /v1/components, /v1/me, chave de API, segredo de rede, cota 10/dia 30/semana, CLI originkit, wax-seal, liquid-burn-reveal, sticker-peel, compare-slider, image-flipper, stack-tower, slice-blade, money-rain.
+O Davi mandou o link do Originkit. O site é bloqueado daqui, mas o catálogo público (1023 itens) abre pela API. A chave grátis foi cadastrada como segredo do ambiente, mas a API ainda dizia "unauthorized" no fim da conversa. Seleção nova por nicho e como puxar o código no `10`, seção "Atualização 02/12/2026".

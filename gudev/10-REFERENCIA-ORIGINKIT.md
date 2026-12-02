@@ -64,3 +64,23 @@ Ideias de nicho (usar só se o cliente combinar):
 - Um efeito do Originkit é **um** WOW. O resto do site continua calmo.
 - Os nomes de componentes com número ("Cloud Sky 3", "Hero 24") são variações. Olhar todas antes de escolher.
 - Código de componente pago não se copia sem plano, nem por outros meios.
+
+## Atualização 02/12/2026 (acesso pelo Claude)
+- O site `originkit.dev` é bloqueado na rede daqui. O que funciona: **`https://mcp.originkit.dev/v1/registry`** (catálogo público, sem chave, sem gastar cota). Hoje: **1023 itens** (931 componentes + 92 seções; 316 fundos, 146 interativos, 95 textos, 62 galerias, 44 efeitos em foto, 8 jogos). O catálogo não diz quais são grátis.
+- **Código de um componente:** `GET https://mcp.originkit.dev/v1/components/<nome>?styling=css` com `Authorization: Bearer <chave>`. A chave (grátis) sai em Originkit → Profile → API Keys e fica salva como segredo de rede do ambiente pra `mcp.originkit.dev` (nunca no repo nem no chat). Cota: **10 componentes/dia e 30/semana**, somando site, CLI e MCP. Conferir a chave com `GET /v1/me` (não gasta cota).
+- CLI oficial: `npx originkit add <nome>` (é pra projeto React; pro nosso HTML único, melhor pegar pelo endpoint e converter).
+- Em 02/12 a chave foi cadastrada no ambiente, mas o `/v1/me` ainda respondia "unauthorized": conferir se a chave foi colada certa.
+
+### Novos que valem pra comércio local (escolhidos pelo catálogo de 02/12)
+| Nome | O que faz | Pra quem |
+|---|---|---|
+| `wax-seal` | Lacre de cera derrete, assenta e carimba o logo | Confeitaria, doceria, cartório, ateliê, vinho (WOW de abertura com o logo real) |
+| `liquid-burn-reveal` | Cursor queima a foto com borda em brasa e mostra a 2ª | Hamburgueria, pizzaria, churrasco (King Lanches, Oliveira) |
+| `sticker-peel` / `draggablesticker` | Foto vira adesivo que descola e dobra | Lanchonete, marca jovem (Eduburger's já usa adesivo: não repetir no mesmo cliente) |
+| `compare-slider` | Antes/depois arrastando | Barbearia, estética, oficina, reforma, pintura |
+| `image-magnifier` / `blur-reveal` | Lupa ou lente nítida sobre a foto | Joalheria, relojoaria, tecido, detalhe de produto |
+| `dry-brush-reveal` | Pincel seco pinta a 2ª foto | Pintura, decoração, salão |
+| `poster-page-curl` | Cartaz que descola da pilha | Evento, gráfica, cardápio do dia |
+| `image-flipper` | Painel split-flap que troca as fotos | Cardápio, horários, rodoviária/viagem |
+| `stack-tower` / `slice-blade` | Minijogo de empilhar / cortar o título | 3º WOW com cupom real confirmado pelo cliente |
+| `money-rain` | Notas caindo em 3D | Só vídeo/post da GuDev (Black Friday, "site que vende"), nunca em site de cliente |
