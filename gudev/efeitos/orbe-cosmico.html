@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbe cósmico · efeito GuDev</title>
+<!--
+  Orbe cósmico (GuDev, 02/12/2026). Feito do zero a partir do print do Cosmic Orb do Originkit e da
+  descrição pública do catálogo ("uma galáxia viva selada numa esfera de vidro, nebulosas à deriva,
+  estrelas piscando e um reflexo cromático na borda"). Nada do código deles. WebGL2 puro.
+  - Por dentro: o raio entra na esfera (refratado) e atravessa uma nebulosa 3D (fbm) com estrelas em 3D,
+    então girar a esfera mostra profundidade de verdade.
+  - Borda: Fresnel com as 3 cores separadas (franja arco-íris), brilho de vidro e reflexo de janela.
+  - Arrastar gira a galáxia com inércia; o mouse inclina; dado sorteia outra galáxia; pausa; recomeçar.
+  TROQUE AQUI: bloco CONFIG.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+canvas.arrastando{cursor:grabbing}
+.ctl{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;display:flex;gap:8px}
+.ctl button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background-color .2s}
+.ctl button:hover{background:rgba(255,255,255,.14)}
+.ctl button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sem{position:fixed;inset:0;display:none;place-items:center}
+.sem i{width:50vmin;height:50vmin;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 1%,#5a2a6a 10%,#1a0c2a 55%,#000 72%);box-shadow:inset 0 0 40px rgba(160,180,255,.4)}
+.sem-gl .sem{display:grid}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Esfera de vidro com uma galáxia dentro. Arraste para girar."></canvas>
+<div class="ctl">
+  <button type="button" id="dado" aria-label="Sortear outra galáxia"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="12" height="12" rx="2"/><path d="M9 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4"/><circle cx="7" cy="13" r=".6" fill="currentColor"/><circle cx="11" cy="17" r=".6" fill="currentColor"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></button>
+  <button type="button" id="pausa" aria-label="Pausar" aria-pressed="false"><svg viewBox="0 0 24 24" id="ico-pausa"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button type="button" id="reset" aria-label="Recomeçar"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+</div>
+<div class="sem"><i></i></div>
+<script>
+// ── TROQUE AQUI ──────────────────────────────────────────────
+const CONFIG = {
+  tamanho: 0.27,         // raio da esfera (fração da menor dimensão da tela)
+  nebulosa1: "#b0306a",  // nebulosa quente (magenta)
+  nebulosa2: "#3a2a9a",  // nebulosa fria (anil)
+  nebulosa3: "#2a6a9a",  // véu azul-petróleo
+  estrelas: 1.0,         // quantidade de estrelas (0.5 a 2)
+  velocidade: 1.0,       // deriva da nebulosa e giro
+  semente: 0,            // muda a galáxia (o dado sorteia)
+};
+// ────────────────────────────────────────────────────────────
+
+const cv = document.getElementById("c");
+const gl = cv.getContext("webgl2", { antialias: false, alpha: false });
+if (!gl) document.documentElement.classList.add("sem-gl");
+
+const VS = `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+out vec4 o;
+uniform vec2 uRes;
+uniform float uTime, uR, uSeed, uStars;
+uniform mat3 uRot;
+uniform vec3 uC1, uC2, uC3;
+uniform vec2 uTilt;
+
+float h13(vec3 p){ p = fract(p * 0.1031 + uSeed * 0.013); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+vec3 h33(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973) + uSeed * 0.017); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+float noise(vec3 p){
+  vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(h13(i), h13(i + vec3(1,0,0)), f.x), mix(h13(i + vec3(0,1,0)), h13(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h13(i + vec3(0,0,1)), h13(i + vec3(1,0,1)), f.x), mix(h13(i + vec3(0,1,1)), h13(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return s; }
+
+// estrelas em 3D: poucas células acendem; cada estrela tem brilho e piscar próprios
+float hs(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7)) + uSeed * 1.37) * 43758.5453); }
+vec3 stars(vec3 p, vec3 dir, float px){
+  vec3 c = vec3(0.0);
+  for (int l = 0; l < 2; l++) {
+    float sc = l == 0 ? 6.0 : 11.0;
+    vec3 q = p * sc, id = floor(q), f = fract(q);
+    float r = hs(id);
+    if (r > 1.0 - (l == 0 ? 0.22 : 0.16) * uStars) {
+      vec3 sp = 0.25 + 0.5 * vec3(hs(id + 1.3), hs(id + 2.7), hs(id + 4.1));
+      vec3 dd = f - sp;
+      float d = length(cross(dd, dir)) / sc;              // distância da estrela até o raio: vira ponto na tela
+      float g = hs(id + 9.1), k = hs(id + 5.5);
+      float tw = 0.6 + 0.4 * sin(uTime * (1.2 + 3.0 * g) + k * 40.0);
+      float b = smoothstep(px * (1.2 + 1.6 * g), 0.0, d) * tw * (0.45 + 0.9 * k * k);
+      c += mix(vec3(0.8, 0.88, 1.0), vec3(1.0, 0.88, 0.8), g) * b;
+    }
+  }
+  return c;
+}
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+  float R = uR;
+  vec2 q = uv / R;                       // -1..1 dentro da esfera
+  float rr = dot(q, q);
+  float px = 1.0 / (min(uRes.x, uRes.y) * R);
+
+  vec3 col = vec3(0.0);
+  // halo fraquinho fora (a esfera "acende" o escuro em volta)
+  float halo = exp(-max(sqrt(rr) - 1.0, 0.0) * 9.0);
+  col += mix(uC2, uC1, 0.4) * halo * 0.03;
+
+  if (rr < 1.0) {
+    // ponto na superfície e normal (esfera de raio 1, câmera ortográfica + leve perspectiva)
+    float z = sqrt(1.0 - rr);
+    vec3 n = normalize(vec3(q, z));
+    vec3 rd = normalize(vec3(q * 0.25 + uTilt * 0.15, -1.0));
+    vec3 ro = vec3(q, z);
+    vec3 inside = refract(rd, n, 1.0 / 1.33);
+    // distância até sair do outro lado
+    float b = dot(ro, inside), cc = dot(ro, ro) - 1.0;
+    float tf = -b + sqrt(max(b * b - cc, 0.0));
+
+    // marcha pela nebulosa
+    float t = uTime * 0.04;
+    vec3 acc = vec3(0.0); float T = 1.0;
+    const int N = 22;
+    float dt = tf / float(N);
+    float jit = h13(vec3(gl_FragCoord.xy, uTime));
+    for (int i = 0; i < N; i++) {
+      vec3 p = ro + inside * (dt * (float(i) + jit));
+      vec3 pr = uRot * p;
+      vec3 w = pr * 1.35 + vec3(t, -t * 0.6, t * 0.3);
+      // deriva: a nebulosa se torce devagar
+      w += 0.45 * vec3(fbm(w * 0.8 + 3.0 + t), fbm(w * 0.8 + 11.0 - t), fbm(w * 0.8 + 21.0));
+      float d = fbm(w);
+      float d2 = fbm(w * 1.9 + 5.0);
+      float dens = smoothstep(0.5, 0.9, d) * 1.3 + smoothstep(0.62, 0.95, d2) * 0.5;
+      dens *= smoothstep(1.0, 0.55, length(p));           // mais denso no miolo
+      vec3 c = mix(uC2, uC1, smoothstep(0.45, 0.75, d2));
+      c = mix(c, uC3, smoothstep(0.6, 0.9, fbm(w * 0.6 + 40.0)) * 0.7);
+      float a = dens * dt * 2.2;
+      acc += T * c * a * 1.15;
+      T *= exp(-a * 0.9);
+      // estrelas em 3 profundidades fixas (sem o sorteio do passo, senão piscam)
+      if (i == N / 4 || i == N / 2 || i == 3 * N / 4) {
+        float fz = float(i) / float(N);
+        vec3 sp = uRot * (ro + inside * tf * fz), sd = normalize(uRot * inside);
+        acc += T * stars(sp + 3.0 + fz * 29.0, sd, px) * (1.1 - fz);
+      }
+    }
+    col = acc;
+
+    // estrela do miolo com brilho e raio em diagonal (o lens flare)
+    vec3 core = uRot * vec3(0.0);
+    vec2 cp = q - vec2(0.02, 0.06) - uTilt * 0.05;
+    float cd = length(cp);
+    float pulse = 0.9 + 0.1 * sin(uTime * 1.3);
+    col += vec3(1.0, 0.97, 0.95) * (0.012 / (cd * cd * 40.0 + 0.012)) * pulse;
+    col += vec3(0.9, 0.85, 1.0) * 0.08 * exp(-cd * 9.0);
+    vec2 dg = mat2(0.8, -0.6, 0.6, 0.8) * cp;
+    col += vec3(1.0, 0.9, 0.95) * exp(-abs(dg.y) * 160.0) * exp(-abs(dg.x) * 9.0) * 0.6 * pulse;
+
+    // vidro: Fresnel com as cores separadas (franja arco-íris na borda)
+    float e = sqrt(rr);
+    vec3 fr = vec3(
+      smoothstep(0.86, 1.0, e * 1.012),
+      smoothstep(0.86, 1.0, e),
+      smoothstep(0.86, 1.0, e * 0.988));
+    vec3 rim = fr * fr * fr * vec3(0.45, 0.55, 0.9);
+    // a franja cromática gira com o tempo, como reflexo de luz em vidro
+    float ang = atan(q.y, q.x);
+    vec3 irid = 0.5 + 0.5 * cos(ang * 2.0 + uTime * 0.3 + vec3(0.0, 2.1, 4.2));
+    col += rim * (0.25 + 0.55 * irid);
+    // reflexo de janela no alto à esquerda + borda de baixo acesa
+    vec2 hp = q - vec2(-0.42, 0.5) - uTilt * 0.08;
+    col += vec3(0.85, 0.9, 1.0) * smoothstep(0.32, 0.0, length(hp * vec2(1.0, 1.7))) * 0.10;
+    col += vec3(0.6, 0.7, 1.0) * smoothstep(0.92, 1.0, e) * smoothstep(-0.2, -0.9, q.y) * 0.25;
+    // escurece de leve antes da borda (espessura do vidro)
+    col *= 1.0 - 0.35 * smoothstep(0.7, 0.97, e) * (1.0 - fr.g);
+    // antialias da silhueta
+    col *= smoothstep(1.0, 1.0 - px * 1.5, e);
+  }
+  // tom e grão
+  col = 1.0 - exp(-col * 1.6);
+  col += (h13(vec3(gl_FragCoord.xy, uTime * 60.0)) - 0.5) * 0.018;
+  o = vec4(pow(max(col, 0.0), vec3(0.95)), 1.0);
+}`;
+
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+
+if (gl) {
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n);
+  const u = { res: U("uRes"), time: U("uTime"), r: U("uR"), seed: U("uSeed"), stars: U("uStars"), rot: U("uRot"), c1: U("uC1"), c2: U("uC2"), c3: U("uC3"), tilt: U("uTilt") };
+
+  // só os pixels da esfera custam: o resto é barato, mas o celular ainda pede menos resolução
+  let W = 0, H = 0;
+  function resize(){
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 1.75);
+    W = Math.round(innerWidth * dpr); H = Math.round(innerHeight * dpr);
+    cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+  }
+  addEventListener("resize", resize); resize();
+
+  // giro com inércia + inclinação pelo ponteiro
+  let yaw = 0, pitch = 0, vy = 0, vp = 0, tx = 0, ty = 0, mx = 0, my = 0, drag = null;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); cv.classList.add("arrastando"); });
+  cv.addEventListener("pointermove", e => {
+    mx = (e.clientX / innerWidth) * 2 - 1; my = -((e.clientY / innerHeight) * 2 - 1);
+    if (!drag) return;
+    vy = (e.clientX - drag.x) * 0.005; vp = (e.clientY - drag.y) * 0.005;
+    drag.x = e.clientX; drag.y = e.clientY;
+  });
+  const solta = () => { drag = null; cv.classList.remove("arrastando"); };
+  cv.addEventListener("pointerup", solta); cv.addEventListener("pointercancel", solta);
+  cv.addEventListener("pointerleave", () => { if (!drag) { mx = 0; my = 0; } });
+
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pausado = false, time = 0, last = performance.now(), seed = CONFIG.semente;
+  const bPausa = document.getElementById("pausa");
+  bPausa.addEventListener("click", () => {
+    pausado = !pausado;
+    bPausa.setAttribute("aria-pressed", String(pausado));
+    bPausa.setAttribute("aria-label", pausado ? "Continuar" : "Pausar");
+    document.getElementById("ico-pausa").innerHTML = pausado ? '<path d="M7 5l12 7-12 7z"/>' : '<path d="M8 5v14M16 5v14"/>';
+  });
+  document.getElementById("dado").addEventListener("click", () => { seed = Math.floor(Math.random() * 997) + 1; });
+  document.getElementById("reset").addEventListener("click", () => { yaw = pitch = vy = vp = 0; time = 0; seed = CONFIG.semente; });
+
+  function rot(a, b){
+    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+    return new Float32Array([ca, 0, -sa, sa * sb, cb, ca * sb, sa * cb, -sb, ca * cb]);
+  }
+  const c1 = hex(CONFIG.nebulosa1), c2 = hex(CONFIG.nebulosa2), c3 = hex(CONFIG.nebulosa3);
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (document.hidden) return;
+    if (!pausado) {
+      time += dt * CONFIG.velocidade * (reduz ? 0.3 : 1);
+      if (!drag) { vy *= Math.pow(0.05, dt); vp *= Math.pow(0.05, dt); if (!reduz) yaw += dt * 0.05 * CONFIG.velocidade; }
+      yaw += vy; pitch = Math.max(-1.2, Math.min(1.2, pitch + vp));
+    }
+    tx += (mx - tx) * (1 - Math.exp(-5 * dt)); ty += (my - ty) * (1 - Math.exp(-5 * dt));
+    gl.uniform2f(u.res, W, H);
+    gl.uniform1f(u.time, time);
+    gl.uniform1f(u.r, CONFIG.tamanho * (innerWidth < 700 ? 1.45 : 1));
+    gl.uniform1f(u.seed, seed);
+    gl.uniform1f(u.stars, CONFIG.estrelas);
+    gl.uniformMatrix3fv(u.rot, false, rot(yaw + tx * 0.25, pitch + ty * 0.2));
+    gl.uniform3fv(u.c1, c1); gl.uniform3fv(u.c2, c2); gl.uniform3fv(u.c3, c3);
+    gl.uniform2f(u.tilt, tx, ty);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

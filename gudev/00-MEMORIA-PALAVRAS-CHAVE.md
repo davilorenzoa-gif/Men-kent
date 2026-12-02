@@ -394,3 +394,7 @@ O Davi não gostou do Lacre e colou o código do Glimmer Vale ("queria algo mais
 ## 02/12/2026: Ícone de vidro (Glass Icon sem o Originkit)
 Palavras: Glass Icon, ícone de vidro, glass-icon, anel de vidro, toro, X de vidro, esfera, pílula, ray marching, refração, dispersão, GLASS ICON, cota esgotada, "faz só com o que eu mandei".
 O Davi pediu o Glass Icon do Originkit, mas a cota grátis do dia acabou. Ele disse "tenta fazer só com o que eu mandei" (vídeo + descrição) e foi recriado do zero em `gudev/efeitos/icone-de-vidro.html`. Testado no Playwright em 1440 e 390, sem erro. Detalhe no `03`.
+
+## 02/12/2026: Orbe cósmico (Cosmic Orb pelo que é grátis)
+Palavras: Cosmic Orb, orbe cósmico, galáxia na esfera, bola de cristal, nebulosa, estrelas piscando, lens flare, franja cromática, cdn.originkit.dev bloqueado, prévia em vídeo, "só com as informações de graça".
+O Davi perguntou se dá pra ver código e referência do Originkit: o catálogo (nome, descrição, tags, dependências) é grátis e aberto; código só pela cota (3/dia); os vídeos de prévia ficam em `cdn.originkit.dev`, bloqueado na rede do ambiente (dá pra liberar). Ele mandou o print do Cosmic Orb e foi feito do zero em `gudev/efeitos/orbe-cosmico.html`. Detalhe no `03`.
