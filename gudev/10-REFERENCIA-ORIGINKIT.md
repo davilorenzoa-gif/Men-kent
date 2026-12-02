@@ -90,3 +90,9 @@ Ideias de nicho (usar só se o cliente combinar):
 - Reprovou o **Lacre** (efeitos soltos num site normal). Aprovou como referência o **Glimmer Vale** (`glimmer-vale`, categoria cena/fundo): WebGL2 puro, sem biblioteca, cena de tela inteira com purpurina iridescente, bloom HDR, flores desfocadas com franja de lente, grão e vinheta.
 - Regra daqui pra frente: procurar no catálogo **cenas inteiras** (background-animation, interactive-elements) e fazer a cena **ser o site**: fixa no fundo, rolagem mudando a cena, conteúdo por cima. Exemplo: `sites/margarida`.
 - Converter: o componente é um `useEffect` gigante; vira uma função que recebe o elemento e um objeto `live` com as props (a página muda `live` na rolagem).
+
+## O que é grátis (02/12/2026)
+- `GET /v1/registry`: os 1023 itens com nome, descrição, categoria, tags, dependências e link da prévia. Sem chave, sem cota.
+- `GET /v1/me`: confere a chave, não gasta cota.
+- `GET /v1/components/<nome>`: o código. **Gasta cota (3/dia no grátis).**
+- Prévias (`preview.mp4` e `preview.poster`, 898 itens) ficam em `cdn.originkit.dev`, **bloqueado na rede deste ambiente**. Liberando esse host, dá pra ver o vídeo de qualquer efeito e recriar do zero sem gastar cota (como o Glass Icon e o Cosmic Orb, em `gudev/efeitos/`).
