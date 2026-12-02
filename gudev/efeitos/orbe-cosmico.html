@@ -41,10 +41,10 @@ canvas.arrastando{cursor:grabbing}
 <script>
 // ── TROQUE AQUI ──────────────────────────────────────────────
 const CONFIG = {
-  tamanho: 0.27,         // raio da esfera (fração da menor dimensão da tela)
-  nebulosa1: "#b0306a",  // nebulosa quente (magenta)
-  nebulosa2: "#3a2a9a",  // nebulosa fria (anil)
-  nebulosa3: "#2a6a9a",  // véu azul-petróleo
+  tamanho: 0.3,          // raio da esfera (fração da menor dimensão da tela)
+  nebulosa1: "#8a2e62",  // faixas quentes (magenta apagado)
+  nebulosa2: "#3a1e3c",  // fundo da nuvem (ameixa)
+  nebulosa3: "#3a4a68",  // véu cinza-azulado
   estrelas: 1.0,         // quantidade de estrelas (0.5 a 2)
   velocidade: 1.0,       // deriva da nebulosa e giro
   semente: 0,            // muda a galáxia (o dado sorteia)
@@ -65,7 +65,7 @@ uniform vec2 uRes;
 uniform float uTime, uR, uSeed, uStars;
 uniform mat3 uRot;
 uniform vec3 uC1, uC2, uC3;
-uniform vec2 uTilt;
+uniform vec2 uTilt, uAng;
 
 float h13(vec3 p){ p = fract(p * 0.1031 + uSeed * 0.013); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 vec3 h33(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973) + uSeed * 0.017); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
@@ -78,23 +78,29 @@ float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a 
 
 // estrelas em 3D: poucas células acendem; cada estrela tem brilho e piscar próprios
 float hs(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7)) + uSeed * 1.37) * 43758.5453); }
-vec3 stars(vec3 p, vec3 dir, float px){
-  vec3 c = vec3(0.0);
-  for (int l = 0; l < 2; l++) {
-    float sc = l == 0 ? 6.0 : 11.0;
-    vec3 q = p * sc, id = floor(q), f = fract(q);
-    float r = hs(id);
-    if (r > 1.0 - (l == 0 ? 0.22 : 0.16) * uStars) {
-      vec3 sp = 0.25 + 0.5 * vec3(hs(id + 1.3), hs(id + 2.7), hs(id + 4.1));
-      vec3 dd = f - sp;
-      float d = length(cross(dd, dir)) / sc;              // distância da estrela até o raio: vira ponto na tela
-      float g = hs(id + 9.1), k = hs(id + 5.5);
-      float tw = 0.6 + 0.4 * sin(uTime * (1.2 + 3.0 * g) + k * 40.0);
-      float b = smoothstep(px * (1.2 + 1.6 * g), 0.0, d) * tw * (0.45 + 0.9 * k * k);
-      c += mix(vec3(0.8, 0.88, 1.0), vec3(1.0, 0.88, 0.8), g) * b;
-    }
+// estrelas em camadas: cada camada é um céu 2D numa profundidade; ao girar, as de trás andam menos (parallax)
+float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)) + uSeed * 1.37) * 43758.5453); }
+float starLayer(vec2 p, float px, float dens, float big){
+  vec2 id = floor(p), f = fract(p);
+  float c = 0.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 cid = id + vec2(x, y);
+    if (h21(cid) < 1.0 - dens) continue;
+    vec2 sp = vec2(x, y) + 0.2 + 0.6 * vec2(h21(cid + 1.3), h21(cid + 2.7));
+    float d = length(f - sp);
+    float g = h21(cid + 9.1), k = h21(cid + 5.5);
+    float tw = 0.6 + 0.4 * sin(uTime * (1.2 + 3.0 * g) + k * 40.0);
+    float sz = px * (1.1 + big * g * g);
+    c += (smoothstep(sz, sz * 0.3, d) + exp(-d / (px * 2.2)) * 0.12) * tw * (0.35 + 0.95 * k * k);
   }
   return c;
+}
+// manchas fora de foco (bokeh), grandes e apagadas
+float bokeh2(vec2 p){
+  vec2 id = floor(p), f = fract(p);
+  if (h21(id + 50.0) < 0.86) return 0.0;
+  vec2 sp = 0.3 + 0.4 * vec2(h21(id + 51.0), h21(id + 52.0));
+  return smoothstep(0.2, 0.0, length(f - sp)) * 0.12;
 }
 
 void main(){
@@ -103,86 +109,84 @@ void main(){
   vec2 q = uv / R;                       // -1..1 dentro da esfera
   float rr = dot(q, q);
   float px = 1.0 / (min(uRes.x, uRes.y) * R);
-
   vec3 col = vec3(0.0);
-  // halo fraquinho fora (a esfera "acende" o escuro em volta)
-  float halo = exp(-max(sqrt(rr) - 1.0, 0.0) * 9.0);
-  col += mix(uC2, uC1, 0.4) * halo * 0.03;
 
   if (rr < 1.0) {
-    // ponto na superfície e normal (esfera de raio 1, câmera ortográfica + leve perspectiva)
+    float e = sqrt(rr);
     float z = sqrt(1.0 - rr);
     vec3 n = normalize(vec3(q, z));
     vec3 rd = normalize(vec3(q * 0.25 + uTilt * 0.15, -1.0));
     vec3 ro = vec3(q, z);
-    vec3 inside = refract(rd, n, 1.0 / 1.33);
-    // distância até sair do outro lado
+    vec3 inside = refract(rd, n, 1.0 / 1.45);
     float b = dot(ro, inside), cc = dot(ro, ro) - 1.0;
     float tf = -b + sqrt(max(b * b - cc, 0.0));
 
-    // marcha pela nebulosa
-    float t = uTime * 0.04;
+    // nebulosa em faixas (o ruído é esticado num eixo), cor de ameixa e magenta apagados
+    float t = uTime * 0.035;
     vec3 acc = vec3(0.0); float T = 1.0;
-    const int N = 22;
+    const int N = 20;
     float dt = tf / float(N);
-    float jit = h13(vec3(gl_FragCoord.xy, uTime));
+    float jit = h13(vec3(gl_FragCoord.xy, floor(uTime * 30.0)));
     for (int i = 0; i < N; i++) {
       vec3 p = ro + inside * (dt * (float(i) + jit));
       vec3 pr = uRot * p;
-      vec3 w = pr * 1.35 + vec3(t, -t * 0.6, t * 0.3);
-      // deriva: a nebulosa se torce devagar
-      w += 0.45 * vec3(fbm(w * 0.8 + 3.0 + t), fbm(w * 0.8 + 11.0 - t), fbm(w * 0.8 + 21.0));
+      vec3 w = pr * vec3(1.1, 2.4, 1.1) + vec3(t, -t * 0.5, t * 0.3);
+      w += 0.6 * vec3(fbm(w * 0.7 + 3.0 + t), fbm(w * 0.7 + 11.0 - t), fbm(w * 0.7 + 21.0));
       float d = fbm(w);
-      float d2 = fbm(w * 1.9 + 5.0);
-      float dens = smoothstep(0.5, 0.9, d) * 1.3 + smoothstep(0.62, 0.95, d2) * 0.5;
-      dens *= smoothstep(1.0, 0.55, length(p));           // mais denso no miolo
-      vec3 c = mix(uC2, uC1, smoothstep(0.45, 0.75, d2));
-      c = mix(c, uC3, smoothstep(0.6, 0.9, fbm(w * 0.6 + 40.0)) * 0.7);
-      float a = dens * dt * 2.2;
-      acc += T * c * a * 1.15;
-      T *= exp(-a * 0.9);
-      // estrelas em 3 profundidades fixas (sem o sorteio do passo, senão piscam)
-      if (i == N / 4 || i == N / 2 || i == 3 * N / 4) {
-        float fz = float(i) / float(N);
-        vec3 sp = uRot * (ro + inside * tf * fz), sd = normalize(uRot * inside);
-        acc += T * stars(sp + 3.0 + fz * 29.0, sd, px) * (1.1 - fz);
-      }
+      float d2 = fbm(w * 1.7 + 5.0);
+      float dens = smoothstep(0.54, 0.84, d) * 1.1 + smoothstep(0.6, 0.9, d2) * 0.35;
+      vec3 c = mix(uC2, uC1, smoothstep(0.4, 0.7, d2));
+      c = mix(c, uC3, smoothstep(0.62, 0.85, fbm(w * 0.5 + 40.0)) * 0.6);
+      float a = dens * dt * 1.3;
+      acc += T * c * a;
+      T *= exp(-a * 0.8);
     }
     col = acc;
 
-    // estrela do miolo com brilho e raio em diagonal (o lens flare)
-    vec3 core = uRot * vec3(0.0);
-    vec2 cp = q - vec2(0.02, 0.06) - uTilt * 0.05;
-    float cd = length(cp);
-    float pulse = 0.9 + 0.1 * sin(uTime * 1.3);
-    col += vec3(1.0, 0.97, 0.95) * (0.012 / (cd * cd * 40.0 + 0.012)) * pulse;
-    col += vec3(0.9, 0.85, 1.0) * 0.08 * exp(-cd * 9.0);
-    vec2 dg = mat2(0.8, -0.6, 0.6, 0.8) * cp;
-    col += vec3(1.0, 0.9, 0.95) * exp(-abs(dg.y) * 160.0) * exp(-abs(dg.x) * 9.0) * 0.6 * pulse;
+    // estrelas e manchas com dispersão: cada cor refrata um pouco diferente,
+    // então perto da borda a estrela se abre em pontinhos vermelho, verde e azul
+    vec3 st = vec3(0.0);
+    for (int ch = 0; ch < 3; ch++) {
+      // lente: o meio aproxima, a borda comprime; cada cor comprime um pouco diferente
+      float k = 0.2 + (float(ch) - 1.0) * 0.007;
+      vec2 qc = q * (1.0 - k * rr);
+      float v = 0.0;
+      v += starLayer(qc * 9.0 + uAng * 0.9 + 3.0, px * 9.0, 0.30 * uStars, 3.0) * 1.2;
+      v += starLayer(qc * 17.0 + uAng * 1.6 + 11.0, px * 17.0, 0.18 * uStars, 1.5) * 0.75;
+      v += starLayer(qc * 30.0 + uAng * 2.6 + 23.0, px * 30.0, 0.10 * uStars, 0.5) * 0.5;
+      v += bokeh2(qc * 3.2 + uAng * 0.5 + 7.0);
+      st[ch] = v;
+    }
+    // a névoa da borda cobre as estrelas de lá (no print elas somem no leite)
+    col += st * (1.0 - 0.75 * smoothstep(0.78, 0.98, e));
 
-    // vidro: Fresnel com as cores separadas (franja arco-íris na borda)
-    float e = sqrt(rr);
-    vec3 fr = vec3(
-      smoothstep(0.86, 1.0, e * 1.012),
-      smoothstep(0.86, 1.0, e),
-      smoothstep(0.86, 1.0, e * 0.988));
-    vec3 rim = fr * fr * fr * vec3(0.45, 0.55, 0.9);
-    // a franja cromática gira com o tempo, como reflexo de luz em vidro
+    // estrela do miolo: bolinha estourada com um rabinho curto pra baixo e à esquerda
+    vec2 cp = q - vec2(0.0, 0.03) - uTilt * 0.05;
+    float cd = length(cp);
+    float pulse = 0.92 + 0.08 * sin(uTime * 1.3);
+    col += vec3(1.0) * smoothstep(0.042, 0.012, cd) * pulse;
+    col += vec3(0.9, 0.88, 1.0) * 0.25 * exp(-cd * 14.0) * pulse;
+    vec2 tl = mat2(0.88, -0.47, 0.47, 0.88) * cp;       // eixo do rabo
+    float along = clamp(-tl.x, 0.0, 0.32);
+    col += vec3(0.85, 0.85, 0.95) * exp(-abs(tl.y) / (0.006 + along * 0.06)) * smoothstep(0.32, 0.0, along) * step(tl.x, 0.0) * 0.35;
+
+    // vidro: névoa leitosa que cresce pra borda (cinza-azulado à direita, lilás à esquerda), sem anel colorido
     float ang = atan(q.y, q.x);
-    vec3 irid = 0.5 + 0.5 * cos(ang * 2.0 + uTime * 0.3 + vec3(0.0, 2.1, 4.2));
-    col += rim * (0.25 + 0.55 * irid);
-    // reflexo de janela no alto à esquerda + borda de baixo acesa
-    vec2 hp = q - vec2(-0.42, 0.5) - uTilt * 0.08;
-    col += vec3(0.85, 0.9, 1.0) * smoothstep(0.32, 0.0, length(hp * vec2(1.0, 1.7))) * 0.10;
-    col += vec3(0.6, 0.7, 1.0) * smoothstep(0.92, 1.0, e) * smoothstep(-0.2, -0.9, q.y) * 0.25;
-    // escurece de leve antes da borda (espessura do vidro)
-    col *= 1.0 - 0.35 * smoothstep(0.7, 0.97, e) * (1.0 - fr.g);
-    // antialias da silhueta
+    // a névoa não é igual em volta: mais grossa à esquerda e em cima, fina embaixo
+    float irr = 0.2 + 1.1 * fbm(vec3(cos(ang) * 1.6, sin(ang) * 1.6, 4.0 + uSeed * 0.01));
+    float fres = pow(smoothstep(0.68, 1.0, e), 2.0) * irr;
+    vec3 leite = mix(vec3(0.5, 0.42, 0.52), vec3(0.38, 0.48, 0.66), 0.5 + 0.5 * cos(ang));
+    leite = mix(leite, vec3(0.6, 0.62, 0.66), smoothstep(0.2, 0.9, q.y) * 0.5);
+    col = col * (1.0 - fres * 0.25) + leite * fres * 0.5;
+    // faixas de reflexo suaves (janela) e um fio mais claro rente à borda
+    col += vec3(0.7, 0.75, 0.85) * smoothstep(0.75, 1.0, e) * smoothstep(0.2, 0.0, abs(q.x + 0.55 + q.y * 0.35)) * 0.12;
+    col += leite * smoothstep(0.97, 1.0, e) * 0.1;
+    col += vec3(0.25, 0.42, 0.78) * smoothstep(0.86, 1.0, e) * smoothstep(0.1, 0.9, q.x) * 0.5;
+    // antialias da silhueta (borda nítida contra o preto, nada de brilho por fora)
     col *= smoothstep(1.0, 1.0 - px * 1.5, e);
   }
-  // tom e grão
-  col = 1.0 - exp(-col * 1.6);
-  col += (h13(vec3(gl_FragCoord.xy, uTime * 60.0)) - 0.5) * 0.018;
+  col = 1.0 - exp(-col * 1.5);
+  col += (h13(vec3(gl_FragCoord.xy, uTime * 60.0)) - 0.5) * 0.012 * step(rr, 1.0);
   o = vec4(pow(max(col, 0.0), vec3(0.95)), 1.0);
 }`;
 
@@ -197,7 +201,7 @@ if (gl) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(pr, n);
-  const u = { res: U("uRes"), time: U("uTime"), r: U("uR"), seed: U("uSeed"), stars: U("uStars"), rot: U("uRot"), c1: U("uC1"), c2: U("uC2"), c3: U("uC3"), tilt: U("uTilt") };
+  const u = { res: U("uRes"), time: U("uTime"), r: U("uR"), seed: U("uSeed"), stars: U("uStars"), rot: U("uRot"), c1: U("uC1"), c2: U("uC2"), c3: U("uC3"), tilt: U("uTilt"), ang: U("uAng") };
 
   // só os pixels da esfera custam: o resto é barato, mas o celular ainda pede menos resolução
   let W = 0, H = 0;
@@ -257,6 +261,7 @@ if (gl) {
     gl.uniformMatrix3fv(u.rot, false, rot(yaw + tx * 0.25, pitch + ty * 0.2));
     gl.uniform3fv(u.c1, c1); gl.uniform3fv(u.c2, c2); gl.uniform3fv(u.c3, c3);
     gl.uniform2f(u.tilt, tx, ty);
+    gl.uniform2f(u.ang, yaw + tx * 0.25, -(pitch + ty * 0.2));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   requestAnimationFrame(frame);

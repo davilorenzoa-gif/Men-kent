@@ -398,3 +398,4 @@ O Davi pediu o Glass Icon do Originkit, mas a cota grátis do dia acabou. Ele di
 ## 02/12/2026: Orbe cósmico (Cosmic Orb pelo que é grátis)
 Palavras: Cosmic Orb, orbe cósmico, galáxia na esfera, bola de cristal, nebulosa, estrelas piscando, lens flare, franja cromática, cdn.originkit.dev bloqueado, prévia em vídeo, "só com as informações de graça".
 O Davi perguntou se dá pra ver código e referência do Originkit: o catálogo (nome, descrição, tags, dependências) é grátis e aberto; código só pela cota (3/dia); os vídeos de prévia ficam em `cdn.originkit.dev`, bloqueado na rede do ambiente (dá pra liberar). Ele mandou o print do Cosmic Orb e foi feito do zero em `gudev/efeitos/orbe-cosmico.html`. Detalhe no `03`.
+Orbe v2 (mesmo dia): o Davi achou as bordas diferentes; refeito comparando lado a lado com o print ampliado (névoa leitosa em vez de anel arco-íris, dispersão só nas estrelas da borda, nebulosa em faixas). Palavras: borda leitosa, comparar lado a lado.
