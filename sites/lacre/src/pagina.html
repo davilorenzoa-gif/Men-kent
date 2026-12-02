@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lacre · adega de bairro (conceito GuDev)</title>
+<meta name="description" content="Lacre é uma adega fictícia, um conceito da GuDev: o lacre de cera carimba na tela, a aduela de carvalho tosta no seu dedo e você fecha sua caixa com suas iniciais.">
+<meta name="theme-color" content="#1e1612">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carvalho:#1e1612; --carvalho-2:#2a1f19; --papel:#efe8dc; --papel-2:#e3d9c8;
+  --cera:#7b1a26; --latao:#b4925a; --garrafa:#1f3a30; --tinta:#1b1411;
+  --serif:"Bodoni Moda", Didot, "Times New Roman", serif;
+  --sans:Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--carvalho);color:var(--papel);font:400 17px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--latao);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s}
+.btn:active{transform:scale(.97)}
+.btn-cera{background:var(--cera);color:var(--papel)}
+.btn-cera:hover{background:#8f2231}
+.btn-linha{border:1px solid rgba(239,232,220,.35)}
+.btn-linha:hover{background:rgba(239,232,220,.08)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* topo */
+.nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
+.marca{font:600 26px/1 var(--serif);letter-spacing:.02em;text-decoration:none}
+.nav a.zap{font-size:15px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--latao);padding-bottom:2px}
+.topo{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:110px var(--pad) 60px;max-width:1340px;margin:0 auto}
+.topo h1{font:500 clamp(44px,6.4vw,96px)/.98 var(--serif);letter-spacing:-.015em}
+.topo h1 em{font-style:italic;color:#d9b98a}
+.topo p{max-width:30ch;margin:26px 0 34px;font-size:19px;color:#d8cdbd}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.etiqueta{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center}
+.etiqueta .papel{position:absolute;inset:6% 4%;background:var(--papel);border-radius:6px;transform:rotate(-4deg);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.etiqueta .papel::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,rgba(80,50,30,.035) 0 2px,transparent 2px 7px)}
+.etiqueta .barbante{position:absolute;left:-30%;top:48%;width:80%;height:2px;background:linear-gradient(90deg,transparent,#a88b63 30%,#a88b63);transform:rotate(-9deg);transform-origin:right}
+.etiqueta .escrito{position:absolute;left:12%;right:12%;bottom:13%;color:var(--tinta);font:italic 400 clamp(15px,1.6vw,19px)/1.35 var(--serif);transform:rotate(-4deg)}
+.etiqueta .escrito b{display:block;font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7a6650;margin-bottom:6px;font-style:normal}
+.selo{position:absolute;left:50%;top:44%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-4deg)}
+.selo-fallback{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a3293a,#5c0f19 70%);display:none;align-items:center;justify-content:center;font:600 120px/1 var(--serif);color:#4a0b14;text-shadow:1px 1px 0 #b03244}
+.sem-webgl .selo-fallback{display:flex}
+.dica{position:absolute;right:8%;bottom:0;font-size:13px;color:#a8998a}
+
+/* prateleira */
+.prateleira{background:var(--papel);color:var(--tinta);padding:clamp(80px,10vw,140px) 0}
+.prateleira h2,.tosta h2,.caixa h2{font:500 clamp(34px,4.6vw,64px)/1.03 var(--serif);letter-spacing:-.01em;max-width:16ch}
+.prat-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:56px;align-items:start}
+.prat-grid figure{border-radius:6px;overflow:hidden}
+.prat-grid .grande img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.passos{display:grid;gap:34px}
+.passo{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;align-items:start}
+.passo img{width:88px;height:110px;object-fit:cover;border-radius:4px}
+.passo h3{font:600 22px/1.2 var(--serif);margin-bottom:6px}
+.passo p{color:#55463a;font-size:16px;max-width:40ch}
+.passo .n{font:700 12px/1 var(--sans);color:var(--cera);letter-spacing:.06em;margin-bottom:8px}
+
+/* tosta */
+.tosta{padding:clamp(80px,10vw,140px) 0}
+.tosta .topo-sec{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.tosta .topo-sec p{max-width:40ch;color:#cbbfae}
+.palco{position:relative;margin-top:44px;border-radius:8px;overflow:hidden;aspect-ratio:16/8;background:#120d0a;cursor:crosshair;touch-action:pan-y}
+.palco canvas{position:absolute;inset:0}
+.palco .toque{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,14,11,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.leitura{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:22px}
+.leitura h3{font:500 clamp(26px,3vw,38px)/1.1 var(--serif)}
+.leitura p{color:#cbbfae;margin-top:6px;max-width:52ch;min-height:3.2em}
+.niveis{display:flex;gap:8px}
+.niveis button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(239,232,220,.25);font-size:12px;font-weight:700;display:grid;place-items:center;transition:background-color .3s,border-color .3s}
+.niveis button[aria-current=true]{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+
+/* caixa */
+.caixa{background:var(--garrafa);padding:clamp(80px,10vw,140px) 0;position:relative}
+.caixa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);margin-top:48px;align-items:start}
+.vinhos{display:grid;gap:10px}
+.vinho{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:8px;background:rgba(239,232,220,.05);border:1px solid rgba(239,232,220,.1);text-align:left;transition:background-color .25s,border-color .25s}
+.vinho:hover{background:rgba(239,232,220,.1)}
+.vinho[aria-pressed=true]{border-color:var(--latao);background:rgba(180,146,90,.14)}
+.vinho svg{width:34px;height:56px}
+.vinho b{display:block;font:600 19px/1.2 var(--serif)}
+.vinho span{font-size:14px;color:#bfcfc5}
+.vinho i{font-style:normal;font-size:13px;font-weight:700;color:var(--latao)}
+.engradado{position:sticky;top:30px}
+.tampa{position:relative;background:#6b4a2e;border-radius:10px;padding:clamp(18px,3vw,30px);box-shadow:inset 0 0 0 6px #5a3d25,0 40px 80px -30px rgba(0,0,0,.6)}
+.tampa::before{content:"";position:absolute;inset:6px;border-radius:6px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 9px),linear-gradient(90deg,#7a5536,#6b4a2e 40%,#7a5536)}
+.slots{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.slot{position:relative;aspect-ratio:1/2.3;border-radius:6px;background:rgba(30,20,12,.55);box-shadow:inset 0 6px 14px rgba(0,0,0,.5);display:grid;place-items:end center;padding-bottom:6%;overflow:hidden}
+.slot svg{width:62%;height:auto;transform:translateY(110%);transition:transform .6s cubic-bezier(.2,.9,.25,1.15)}
+.slot.cheio svg{transform:none}
+.slot small{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:12px;color:#c7a77c;opacity:.75}
+.slot.cheio small{opacity:0}
+.selo-caixa{position:absolute;left:50%;top:54%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .2s}
+.fechada .selo-caixa{opacity:1}
+.fita{position:absolute;left:0;right:0;top:54%;height:26px;transform:translateY(-50%) scaleX(0);transform-origin:left;background:linear-gradient(#cdb48a,#b4925a);box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.fechada .fita{transform:translateY(-50%) scaleX(1)}
+.form{margin-top:22px;display:grid;gap:16px}
+.campo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.campo label{display:block;font-size:14px;color:#bfcfc5;margin-bottom:6px}
+.campo input{width:100%;min-height:50px;border-radius:8px;border:1px solid rgba(239,232,220,.25);background:rgba(0,0,0,.18);color:var(--papel);font:600 22px/1 var(--serif);letter-spacing:.14em;padding:0 16px;text-transform:uppercase}
+.cores{display:flex;gap:8px}
+.cores button{width:44px;height:44px;border-radius:50%;border:2px solid transparent}
+.cores button[aria-pressed=true]{border-color:var(--papel)}
+.status{font-size:15px;color:#bfcfc5;min-height:1.5em}
+.conceito{font-size:13px;color:#93a79b}
+
+/* fim */
+.fim{padding:clamp(80px,10vw,130px) 0 50px}
+.fim h2{font:500 clamp(34px,5vw,70px)/1.02 var(--serif);max-width:15ch}
+.fim p{color:#cbbfae;max-width:46ch;margin:20px 0 30px}
+.creditos{margin-top:80px;padding-top:24px;border-top:1px solid rgba(239,232,220,.12);font-size:13px;color:#8f8072;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .topo{grid-template-columns:minmax(0,1fr);padding-top:90px;min-height:auto;gap:8px}
+  .etiqueta{order:-1;width:min(100%,420px)}
+  .topo p{margin:18px 0 26px}
+  .dica{display:none}
+  .prat-grid,.caixa-grid{grid-template-columns:minmax(0,1fr)}
+  .palco{aspect-ratio:4/5}
+  .leitura{grid-template-columns:minmax(0,1fr)}
+  .engradado{position:relative;top:0;order:-1}
+}
+@media (prefers-reduced-motion:reduce){
+  .slot svg,.fita{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <a class="marca" href="#topo">Lacre</a>
+  <a class="zap" href="#caixa">Montar minha caixa</a>
+</nav>
+
+<header class="topo" id="topo">
+  <div>
+    <h1>Cada garrafa sai daqui <em>lacrada.</em></h1>
+    <p>Adega de bairro. A gente prova antes de pôr na prateleira, e você leva com o selo de quem provou.</p>
+    <div class="acoes">
+      <a class="btn btn-cera" href="#caixa">Montar minha caixa</a>
+      <a class="btn btn-linha" href="#tosta">Ver como a gente escolhe</a>
+    </div>
+  </div>
+  <div class="etiqueta" aria-hidden="true">
+    <div class="barbante"></div>
+    <div class="papel"></div>
+    <div class="selo" id="selo"><div class="selo-fallback">L</div></div>
+    <div class="escrito"><b>Provado em</b>sexta, na bancada, por quem vai te atender.</div>
+    <span class="dica">mexe o mouse: a luz corre na cera</span>
+  </div>
+</header>
+
+<section class="prateleira" aria-labelledby="t-prat">
+  <div class="wrap">
+    <h2 id="t-prat">Antes da prateleira, a garrafa passa pela bancada.</h2>
+    <div class="prat-grid">
+      <figure class="grande"><img src="IMG:prateleira" alt="Prateleira de madeira com garrafas de vinho deitadas" width="1200" height="800" loading="lazy"></figure>
+      <div class="passos">
+        <div class="passo"><img src="IMG:servindo" alt="Vinho tinto sendo servido numa taça" width="800" height="1200" loading="lazy"><div><div class="n">1</div><h3>Abre e prova</h3><p>Toda remessa nova é aberta na bancada. Se não passar, não entra.</p></div></div>
+        <div class="passo"><img src="IMG:degustacao" alt="Tábua com queijos, pão e quatro taças de vinho" width="900" height="1200" loading="lazy"><div><div class="n">2</div><h3>Anota com o que combina</h3><p>Cada garrafa ganha uma etiqueta escrita à mão: pra qual comida, pra qual dia.</p></div></div>
+        <div class="passo"><img src="IMG:brinde" alt="Amigos brindando com taças de vinho tinto" width="1200" height="800" loading="lazy"><div><div class="n">3</div><h3>Lacra na saída</h3><p>A caixa fecha com cera e com as suas iniciais. Presente que já chega pronto.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tosta" id="tosta" aria-labelledby="t-tosta">
+  <div class="wrap">
+    <div class="topo-sec">
+      <h2 id="t-tosta">O gosto começa no fogo do barril.</h2>
+      <p>Por dentro, o barril de carvalho é tostado. Quanto mais fogo, mais o vinho puxa pra baunilha, café ou defumado. Toca na madeira e tosta você.</p>
+    </div>
+    <div class="palco" id="palco" role="img" aria-label="Aduelas de carvalho que tostam ao toque, do cru à tosta forte, até a taça de vinho">
+      <span class="toque" id="toque">Toque na madeira pra tostar</span>
+    </div>
+    <div class="leitura" aria-live="polite">
+      <div><h3 id="nivel-nome">Carvalho cru</h3><p id="nivel-texto">Madeira seca e tanino verde. Ninguém quer isso no vinho.</p></div>
+      <div class="niveis" id="niveis" aria-label="Pontos de tosta">
+        <button type="button" aria-current="true" aria-label="Cru">0</button>
+        <button type="button" aria-label="Tosta leve">1</button>
+        <button type="button" aria-label="Tosta média">2</button>
+        <button type="button" aria-label="Tosta forte">3</button>
+        <button type="button" aria-label="Na taça"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10c0 5-2 8-5 8s-5-3-5-8zM12 11v8M8 21h8"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="caixa" id="caixa" aria-labelledby="t-caixa">
+  <div class="wrap">
+    <h2 id="t-caixa">Escolhe três. A gente fecha com o seu lacre.</h2>
+    <div class="caixa-grid">
+      <div>
+        <div class="vinhos" id="vinhos"></div>
+        <p class="conceito" style="margin-top:14px">Rótulos de exemplo: o Lacre é um conceito. Preço e estoque, só na conversa.</p>
+      </div>
+      <div class="engradado">
+        <div class="tampa" id="tampa">
+          <div class="slots" id="slots">
+            <div class="slot"><small>1ª garrafa</small></div>
+            <div class="slot"><small>2ª garrafa</small></div>
+            <div class="slot"><small>3ª garrafa</small></div>
+          </div>
+          <div class="fita"></div>
+          <div class="selo-caixa" id="selo-caixa"></div>
+        </div>
+        <div class="form">
+          <div class="campo">
+            <div><label for="iniciais">Iniciais no lacre</label><input id="iniciais" maxlength="3" autocomplete="off" placeholder="AB" inputmode="text"></div>
+            <div class="cores" role="group" aria-label="Cor da cera">
+              <button type="button" data-cor="#7b1a26" style="background:#7b1a26" aria-pressed="true" aria-label="Cera bordô"></button>
+              <button type="button" data-cor="#1d4a3a" style="background:#1d4a3a" aria-label="Cera verde garrafa"></button>
+              <button type="button" data-cor="#b8924f" style="background:#b8924f" aria-label="Cera dourada"></button>
+            </div>
+          </div>
+          <p class="status" id="status">Escolhe 3 garrafas na lista.</p>
+          <div class="acoes">
+            <button class="btn btn-linha" type="button" id="lacrar" disabled>Lacrar a caixa</button>
+            <a class="btn btn-cera" id="pedir" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pedir pelo WhatsApp</a>
+          </div>
+          <p class="conceito">Conceito da GuDev: o pedido de teste cai no WhatsApp da GuDev.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="fim">
+  <div class="wrap">
+    <h2>Quer um site que ninguém passa reto?</h2>
+    <p>O Lacre não existe: é um conceito da GuDev pra mostrar o que dá pra fazer com o seu negócio de verdade, com as suas fotos e o seu jeito.</p>
+    <a class="btn btn-cera" href="https://wa.me/5511964650141?text=Oi%2C%20vi%20o%20conceito%20Lacre%20e%20quero%20um%20site%20assim" target="_blank" rel="noopener">Falar com a GuDev</a>
+    <div class="creditos"><span>Lacre, um conceito da GuDev. @gudev.ofc</span><span>Fotos ilustrativas: Unsplash. Efeitos de lacre e brasa adaptados do Originkit.</span></div>
+  </div>
+</footer>
+<!--APP-->
+</body>
+</html>

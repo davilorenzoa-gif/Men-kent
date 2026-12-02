@@ -382,3 +382,7 @@ Mesmo dia da 2.0, o Davi mandou um prompt "elevar ao nível de agência internac
 ## 02/12/2026: Originkit de novo (dá pra usar?)
 Palavras: Originkit, originkit.dev bloqueado, mcp.originkit.dev, /v1/registry, /v1/components, /v1/me, chave de API, segredo de rede, cota 10/dia 30/semana, CLI originkit, wax-seal, liquid-burn-reveal, sticker-peel, compare-slider, image-flipper, stack-tower, slice-blade, money-rain.
 O Davi mandou o link do Originkit. O site é bloqueado daqui, mas o catálogo público (1023 itens) abre pela API. A chave grátis está salva como segredo do ambiente e funciona (na 2ª tentativa). Teste: `wax-seal` baixou em React/Three.js. Repo é público: código original do Originkit não sobe. Seleção nova por nicho e como puxar o código no `10`, seção "Atualização 02/12/2026".
+
+## 02/12/2026: Lacre (site com os efeitos do Originkit)
+Palavras: Lacre, adega, vinho, lacre de cera, sinete, monograma, iniciais, wax-seal, liquid-burn-reveal, brasa, tosta do barril, carvalho, aduela, tosta leve/média/forte, engradado, feche sua caixa, Bodoni Moda, Manrope, puxar-originkit.sh, ctx.font 10px.
+Depois da chave do Originkit funcionar, o Davi pediu "um site diferenciado com o que você aprendeu". Feito `sites/lacre/` (adega fictícia): os 2 efeitos do Originkit convertidos de React pra JS puro (cera com material de cera no lugar de ouro; brasa virou sequência de 5 etapas com toque no celular) + aduelas de carvalho geradas em código + caixa com lacre das iniciais do cliente. QA em 390/1024/1440 no Playwright. Falta ver no celular de verdade.

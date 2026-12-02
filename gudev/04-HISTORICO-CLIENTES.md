@@ -183,6 +183,7 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - **DOZE V12, Espelho, Basalto, Meridiano, APEX, APEX GT (`sites/apex-gt`, 20/11), Moenda, Sulco, Fervo:** conceitos e demos de portfólio (`sites/` e `gudev/demos/`).
 - **Davi 26:** trabalho de escola do Davi (`sites/presidente-davi-26/`), nem é GuDev.
 - **Fio:** cutelaria fictícia (`sites/fio/`, 27/11/2026), pedido "site aleatório pra ver seu nível, use o Poly Haven". Conceito, nunca case; WhatsApp vai pra GuDev marcado como teste.
+- **Lacre:** adega fictícia (`sites/lacre/`, 02/12/2026), pedido "um site diferenciado com o que você aprendeu" (Originkit). Conceito, nunca case; WhatsApp vai pra GuDev marcado como teste.
 - **Âncora:** relojoaria fictícia (`sites/ancora/`, 25/11/2026), feita quando o Davi pediu "me surpreenda de novo, pode usar 3D". Relógio esqueleto em Three.js (v2 do vídeo de referência, 133 peças), lupa de relojoeiro, desmontagem peça por peça na rolagem, timegrapher pra regular. Conceito, nunca case; todos os WhatsApp vão pra GuDev ("quero um site assim").
 - **Névoa:** perfumaria fictícia (`sites/nevoa/`, 24/11/2026), feita quando o Davi pediu "um site de sua escolha pra mostrar seu nível atual". Conceito, nunca case. O WhatsApp do frasco abre sem número (a pessoa escolhe pra quem mandar); o "Quero um site assim" vai pra GuDev.
 
