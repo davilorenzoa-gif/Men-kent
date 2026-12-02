@@ -274,3 +274,6 @@ Segundo bug no mesmo carrossel: no celular os slides eram `display:none`/`grid` 
 - **"Site diferenciado" pro Davi = cena imersiva de tela inteira**, não site comum com 2 ou 3 efeitos. O Lacre (lacre de cera + madeira tostando + caixa) foi reprovado; a referência dele foi o Glimmer Vale. Antes de um conceito livre, mostrar a direção (print ou cena) antes de montar o resto.
 - Canvas 2D: `ctx.font` é "peso tamanho família". `"380px 600 Bodoni"` é inválido e cai pra 10 px sem erro.
 - Originkit grátis: **3 cópias/dia**. Se o Davi colar o código no chat, usar o que ele colou (não gasta cota). Chave colada no chat: pedir pra revogar e gerar outra.
+
+## Recriar efeito pelo print: comparar lado a lado (02/12/2026)
+O 1º Orbe cósmico tinha anel arco-íris forte na borda; o Davi achou diferente. Ampliando o print, a borda real era névoa leitosa e a cor só aparecia nas estrelas da borda. **Regra:** ao recriar de print/vídeo, recortar e ampliar a referência e montar uma imagem lado a lado (referência | minha) a cada ajuste, antes de mandar. Olhar a miniatura engana.
