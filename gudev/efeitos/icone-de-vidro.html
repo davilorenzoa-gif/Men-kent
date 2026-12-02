@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ícone de vidro · efeito GuDev</title>
+<!--
+  Ícone de vidro (GuDev, 02/12/2026). Feito do zero a partir do vídeo do Glass Icon do Originkit
+  (só olhando: nada do código deles). WebGL2 puro, sem biblioteca.
+  - Uma forma de vidro (anel, X, esfera ou pílula) por ray marching, com refração de verdade
+    (entra e sai do vidro), dispersão (as cores se separam nas bordas) e reflexo de estúdio.
+  - O texto atrás é desenhado num canvas e o vidro distorce ele.
+  - Inclina pro lado do mouse/dedo; arrastar gira com inércia; parado, gira devagar sozinho.
+  TROQUE AQUI: bloco CONFIG logo abaixo do <script>.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+canvas.arrastando{cursor:grabbing}
+.formas{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.formas button{font:600 13px/1 inherit;font-family:inherit;color:rgba(255,255,255,.7);background:none;border:0;border-radius:999px;padding:10px 14px;cursor:pointer;transition:background-color .25s,color .25s}
+.formas button[aria-pressed=true]{background:#fff;color:#000}
+.formas button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sem{position:fixed;inset:0;display:none;place-items:center;font:800 12vw/0.9 system-ui;text-align:center}
+.sem-gl .sem{display:grid}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Forma de vidro girando sobre o texto GLASS ICON"></canvas>
+<div class="formas" role="group" aria-label="Forma do vidro">
+  <button type="button" data-f="0" aria-pressed="true">Anel</button>
+  <button type="button" data-f="1" aria-pressed="false">X</button>
+  <button type="button" data-f="2" aria-pressed="false">Esfera</button>
+  <button type="button" data-f="3" aria-pressed="false">Pílula</button>
+</div>
+<div class="sem">GLASS<br>ICON</div>
+<script>
+// ── TROQUE AQUI ──────────────────────────────────────────────
+const CONFIG = {
+  texto: ["GLASS", "ICON"],                 // linhas do texto atrás do vidro
+  fonte: '900 {px}px "Helvetica Neue", Arial, system-ui, sans-serif',
+  corTexto: "#ffffff",
+  fundo: "#000000",
+  forma: 0,          // 0 anel, 1 X, 2 esfera, 3 pílula
+  ior: 1.48,         // índice de refração (vidro ~1.5; mais = distorce mais)
+  dispersao: 0.035,  // separação das cores na borda
+  tamanho: 0.62,     // tamanho do vidro (fração da menor dimensão)
+  giroSozinho: 0.25, // velocidade do giro parado
+};
+// ────────────────────────────────────────────────────────────
+
+const cv = document.getElementById("c");
+const gl = cv.getContext("webgl2", { antialias: false, alpha: false });
+if (!gl) document.documentElement.classList.add("sem-gl");
+
+const VS = `#version 300 es
+in vec2 p; out vec2 uv;
+void main(){ uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o;
+uniform sampler2D uTxt;
+uniform vec2 uRes;
+uniform mat3 uRot;
+uniform float uShapeA, uShapeB, uMorph, uIor, uDisp, uHalf, uTime;
+uniform vec3 uBg;
+
+// ── formas (SDF) ──
+float sdTorus(vec3 p, vec2 t){ vec2 q = vec2(length(p.xz) - t.x, p.y); return length(q) - t.y; }
+float sdCapsule(vec3 p, vec3 a, vec3 b, float r){ vec3 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h) - r; }
+float smin(float a, float b, float k){ float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
+float shape(vec3 p, float s){
+  if (s < 0.5) return sdTorus(p.xzy, vec2(0.78, 0.2));
+  if (s < 1.5) { float a = sdCapsule(p, vec3(-0.7, -0.7, 0.0), vec3(0.7, 0.7, 0.0), 0.22);
+                 float b = sdCapsule(p, vec3(-0.7, 0.7, 0.0), vec3(0.7, -0.7, 0.0), 0.22); return smin(a, b, 0.12); }
+  if (s < 2.5) return length(p) - 0.82;
+  return sdCapsule(p, vec3(-0.62, 0.0, 0.0), vec3(0.62, 0.0, 0.0), 0.34);
+}
+float map(vec3 p){
+  p = uRot * p;
+  // troca de forma: as duas se derretem uma na outra
+  if (uMorph >= 1.0) return shape(p, uShapeB);
+  return mix(shape(p, uShapeA), shape(p, uShapeB), smoothstep(0.0, 1.0, uMorph));
+}
+vec3 nrm(vec3 p){
+  vec2 e = vec2(0.0015, 0.0);
+  return normalize(vec3(map(p + e.xyy) - map(p - e.xyy), map(p + e.yxy) - map(p - e.yxy), map(p + e.yyx) - map(p - e.yyx)));
+}
+
+// ── o que fica atrás: o texto num plano em z = -1.2 ──
+vec3 behind(vec3 ro, vec3 rd){
+  float t = (-1.2 - ro.z) / min(rd.z, -1e-3);
+  vec3 h = ro + rd * t;
+  // sem vidro na frente, o texto cai exatamente na tela (câmera em z=3.2, plano a 4.4)
+  float hh = uHalf * 4.4 / 3.2, asp = uRes.x / uRes.y;
+  vec2 tuv = vec2(h.x / (asp * hh), h.y / hh) * 0.5 + 0.5;
+  float m = texture(uTxt, clamp(tuv, 0.0, 1.0)).r;
+  if (tuv.x < 0.0 || tuv.x > 1.0 || tuv.y < 0.0 || tuv.y > 1.0) m = 0.0;
+  return mix(uBg, vec3(1.0), m);
+}
+
+// ── reflexo: estúdio escuro com faixas de luz (é o que dá as listras pretas e brancas) ──
+vec3 env(vec3 d){
+  float y = d.y, x = d.x;
+  vec3 c = vec3(0.015);
+  c += vec3(1.0) * smoothstep(0.86, 0.98, abs(sin(x * 3.2 + 0.6))) * smoothstep(-0.2, 0.5, y) * 1.4;
+  c += vec3(0.95, 0.97, 1.0) * smoothstep(0.55, 0.62, y) * 1.2;
+  c += vec3(0.6, 0.75, 1.0) * smoothstep(0.88, 0.99, abs(cos(y * 5.0 + x * 1.5))) * 0.5;
+  c += vec3(1.0, 0.85, 0.7) * pow(max(dot(d, normalize(vec3(-0.6, 0.4, 0.7))), 0.0), 40.0) * 2.0;
+  return c;
+}
+
+void main(){
+  vec2 p = (uv * 2.0 - 1.0) * vec2(uRes.x / uRes.y, 1.0);
+  vec3 ro = vec3(0.0, 0.0, 3.2);
+  vec3 rd = normalize(vec3(p * uHalf / 3.2, -1.0));
+  vec3 col = behind(ro, rd);
+
+  // marcha até o vidro
+  float t = 0.0, d = 1.0;
+  for (int i = 0; i < 90; i++) {
+    d = map(ro + rd * t);
+    if (d < 0.0008 || t > 6.0) break;
+    t += d;
+  }
+  if (d < 0.0008) {
+    vec3 hp = ro + rd * t;
+    vec3 n = nrm(hp);
+    float fres = pow(1.0 - max(dot(-rd, n), 0.0), 4.0);
+    vec3 refl = env(reflect(rd, n));
+    // cada cor com um índice um pouco diferente: a dispersão
+    vec3 acc = vec3(0.0);
+    for (int ch = 0; ch < 3; ch++) {
+      float ior = uIor + (float(ch) - 1.0) * uDisp;
+      vec3 r1 = refract(rd, n, 1.0 / ior);
+      // atravessa por dentro até a outra face
+      vec3 q = hp + r1 * 0.01; float ti = 0.0;
+      for (int j = 0; j < 40; j++) { float di = -map(q + r1 * ti); if (di < 0.0006) break; ti += max(di, 0.004); }
+      vec3 xp = q + r1 * ti;
+      vec3 n2 = -nrm(xp);
+      vec3 r2 = refract(r1, n2, ior);
+      vec3 c = dot(r2, r2) < 0.01 ? env(reflect(r1, n2)) * 0.8 : behind(xp, r2) + env(r2) * 0.12;
+      acc[ch] = c[ch];
+    }
+    // vidro levemente frio e um pouco escuro nas espessuras
+    vec3 glass = acc * vec3(0.94, 0.97, 1.0);
+    col = mix(glass, refl, clamp(0.08 + fres * 0.9, 0.0, 1.0));
+    col += refl * 0.12;
+  }
+  // grão leve e vinheta
+  float g = fract(sin(dot(gl_FragCoord.xy + uTime, vec2(12.9898, 78.233))) * 43758.5453);
+  col += (g - 0.5) * 0.025;
+  col *= 1.0 - 0.35 * dot(uv - 0.5, uv - 0.5);
+  o = vec4(pow(max(col, 0.0), vec3(0.95)), 1.0);
+}`;
+
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+
+if (gl) {
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n);
+  const u = { txt: U("uTxt"), res: U("uRes"), rot: U("uRot"), a: U("uShapeA"), b: U("uShapeB"), morph: U("uMorph"), ior: U("uIor"), disp: U("uDisp"), half: U("uHalf"), time: U("uTime"), bg: U("uBg") };
+
+  // ── texto num canvas (o vidro lê ele como textura) ──
+  const tex = gl.createTexture();
+  function desenhaTexto(){
+    const asp = innerWidth / innerHeight;
+    const H = 1024, W = Math.round(H * asp);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+    const linhas = CONFIG.texto;
+    // tamanho: as linhas ocupam ~o tamanho do vidro
+    let px = H * 0.24 * (CONFIG.tamanho / 0.62);
+    g.font = CONFIG.fonte.replace("{px}", px);
+    const larg = Math.max(...linhas.map(l => g.measureText(l).width));
+    if (larg > W * 0.86) { px *= (W * 0.86) / larg; g.font = CONFIG.fonte.replace("{px}", px); }
+    const lh = px * 0.92;
+    linhas.forEach((l, i) => g.fillText(l, W / 2, H / 2 + (i - (linhas.length - 1) / 2) * lh));
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+
+  // ── tamanho (celular: menos pixels, o ray marching é pesado) ──
+  let W = 0, H = 0;
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.3 : 1.6);
+    W = Math.round(innerWidth * dpr); H = Math.round(innerHeight * dpr);
+    cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+    desenhaTexto();
+  }
+  addEventListener("resize", resize); resize();
+  document.fonts && document.fonts.ready.then(desenhaTexto);
+
+  // ── giro: inclina pro ponteiro, arrastar gira com inércia ──
+  let yaw = 0.6, pitch = 0.9, vy = 0, vp = 0, tiltX = 0, tiltY = 0, mx = 0, my = 0, drag = null;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); cv.classList.add("arrastando"); });
+  cv.addEventListener("pointermove", e => {
+    mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1;
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    vy = dx * 0.006; vp = dy * 0.006;
+  });
+  const solta = () => { drag = null; cv.classList.remove("arrastando"); };
+  cv.addEventListener("pointerup", solta); cv.addEventListener("pointercancel", solta);
+  cv.addEventListener("pointerleave", () => { if (!drag) { mx = 0; my = 0; } });
+
+  // ── troca de forma ──
+  let forma = CONFIG.forma, de = forma, morph = 1;
+  const botoes = [...document.querySelectorAll(".formas button")];
+  botoes.forEach(b => b.addEventListener("click", () => {
+    const f = +b.dataset.f; if (f === forma) return;
+    de = forma; forma = f; morph = 0;
+    botoes.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+
+  function rotMat(a, b){
+    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+    // Ry(a) * Rx(b), coluna a coluna
+    return new Float32Array([ca, 0, -sa,  sa * sb, cb, ca * sb,  sa * cb, -sb, ca * cb]);
+  }
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bg = CONFIG.fundo.match(/\w\w/g).map(h => parseInt(h, 16) / 255);
+  let last = performance.now(), time = 0;
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+    if (!drag) {
+      vy *= Math.pow(0.04, dt); vp *= Math.pow(0.04, dt);
+      if (!reduz) vy += (CONFIG.giroSozinho * dt - vy) * 0.02;
+    }
+    yaw += vy; pitch += vp;
+    tiltX += (mx * 0.35 - tiltX) * (1 - Math.exp(-6 * dt));
+    tiltY += (my * 0.35 - tiltY) * (1 - Math.exp(-6 * dt));
+    morph = Math.min(1, morph + dt * 1.6);
+    gl.uniform1f(u.a, de); gl.uniform1f(u.b, forma); gl.uniform1f(u.morph, morph);
+    gl.uniform2f(u.res, W, H);
+    gl.uniformMatrix3fv(u.rot, false, rotMat(yaw + tiltX, pitch + tiltY));
+    gl.uniform1f(u.ior, CONFIG.ior); gl.uniform1f(u.disp, CONFIG.dispersao);
+    // meia altura visível no plano do vidro: o anel (raio ~1) ocupa "tamanho" da tela
+    gl.uniform1f(u.half, 1.0 / CONFIG.tamanho * Math.max(1, innerHeight / innerWidth * 0.72));
+    gl.uniform1f(u.time, time);
+    gl.uniform3fv(u.bg, bg);
+    gl.uniform1i(u.txt, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

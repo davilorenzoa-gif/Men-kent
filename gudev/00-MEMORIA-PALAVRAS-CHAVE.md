@@ -390,3 +390,7 @@ Depois da chave do Originkit funcionar, o Davi pediu "um site diferenciado com o
 ## 02/12/2026: Margarida (Glimmer Vale)
 Palavras: Margarida, floricultura, Glimmer Vale, campo de purpurina, morros iridescentes, margaridas desfocadas, bloom, WebGL2, cena de tela inteira, horas da noite, crepúsculo, meia-noite, aurora, manhã, qual é o recado, amor, saudade, parabéns, desculpa, Mão/Braço/Abraço, Lacre reprovado, cota 3 por dia.
 O Davi não gostou do Lacre e colou o código do Glimmer Vale ("queria algo mais assim"). Feito `sites/margarida/`: a cena é o site, a rolagem passa a noite e o recado pinta o campo. Lição no `05`, regra no `10`.
+
+## 02/12/2026: Ícone de vidro (Glass Icon sem o Originkit)
+Palavras: Glass Icon, ícone de vidro, glass-icon, anel de vidro, toro, X de vidro, esfera, pílula, ray marching, refração, dispersão, GLASS ICON, cota esgotada, "faz só com o que eu mandei".
+O Davi pediu o Glass Icon do Originkit, mas a cota grátis do dia acabou. Ele disse "tenta fazer só com o que eu mandei" (vídeo + descrição) e foi recriado do zero em `gudev/efeitos/icone-de-vidro.html`. Testado no Playwright em 1440 e 390, sem erro. Detalhe no `03`.
