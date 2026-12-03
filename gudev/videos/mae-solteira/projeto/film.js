@@ -333,7 +333,7 @@ function s06(t) { // 15.63–20.34  aparelhos de verdade (iPhone e MacBook dos v
     const n = P.n === 'katraka' ? 'katraka-cel' : 'pecai-cel';
     device(g, ap(n, u * (APN[n] - 8)), W / 2, 1210, 1120 * lerp(1.18, 1, zoom) * (1 + punch), { shadow: .35 });
   } else {
-    device(g, ap('andrade-nb', u * (APN['andrade-nb'] - 1)), W / 2, 1160, 980 * lerp(1.2, 1, zoom) * (1 + punch), { shadow: .5 });
+    device(g, ap('andrade-nb', u * 50), W / 2, 1160, 980 * lerp(1.2, 1, zoom) * (1 + punch), { shadow: .5 });
   }
   const a = eo(seg(t, P.t0 + .05, P.t0 + .3)), out = 1 - seg(t, P.t1 - .08, P.t1);
   mono(g, P.num + ' — PROJETO REAL', 90, 190, 40, P.fg, a * out, 'left');

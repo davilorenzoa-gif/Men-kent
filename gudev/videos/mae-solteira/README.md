@@ -4,7 +4,7 @@ Edição de marca da GuDev na faixa "Mãe Solteira" (03/12/2026), no estilo do v
 
 ## 2.0 (03/12/2026): versão principal
 Feedback do Davi: legibilidade, CTA e aparelhos. Os detalhes de CTA, legibilidade e testes A/B estão no **`ESTRATEGIA.md`**.
-- **Aparelhos de verdade:** o celular e o notebook em código saíram. Entraram os vídeos de iPhone e MacBook em fundo verde que o Davi mandou (gratuitos, liberados pela Apple, segundo ele) em `projeto/assets/aparelhos/`. Passos: recorte em volta do aparelho → Real-ESRGAN 4× (`gudev/ferramentas/nitidez_ia.py`) → `projeto/aparelhos.py` (tira o verde, acha a tela preta, encaixa o site em perspectiva com ilha/entalhe e reflexo) → `assets/ap/<site>-cel|nb/*.webp` com alfa.
+- **Aparelhos de verdade:** o celular e o notebook em código saíram. Entraram os vídeos de iPhone e MacBook em fundo verde que o Davi mandou (gratuitos, liberados pela Apple, segundo ele) em `projeto/assets/aparelhos/`. Passos: recorte em volta do aparelho → Real-ESRGAN 4× (`gudev/ferramentas/nitidez_ia.py`) → `projeto/aparelhos.py` (tira o verde, acha a tela preta, encaixa o site em perspectiva: cantos por retas ajustadas nos lados, recuo da borda preta, site com cantos arredondados, ilha/entalhe e reflexo; correção de 03/12 depois do "as bordas estão ruins") → `assets/ap/<site>-cel|nb/*.webp` com alfa.
 - Grade 2×3 trocando na batida inteira, duplicação de texto mais fraca, texto fora da área da legenda do app, rótulos maiores.
 - **Final com CTA:** logo → SEU NEGÓCIO MERECE MAIS. → botão (40,05 s) + 0,8 s parado depois da música (42,8 s no total).
 
