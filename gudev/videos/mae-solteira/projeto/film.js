@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const W = 1080, H = 1920, FIM = 41.98;
+const W = 1080, H = 1920, FIM = 42.8, FIM_MUSICA = 41.98;
+const CTA = new URLSearchParams(location.search).get('cta') || 'wa'; // wa | bio | coment
 const RED = '#E3261C', WHITE = '#F2F0EC', BLACK = '#0A0A0B', GRAY = '#B9B7B3', DGRAY = '#2A2A2C', ORANGE = '#F0612D';
 const URL_PORTF = 'gudev-sites.pages.dev';
 // batidas medidas na faixa (librosa, 92 bpm)
@@ -34,6 +35,12 @@ function img(src) {
 }
 const site = (n, v, i) => `assets/sites/${n}-${v}/${String(Math.min(v === 'm' ? 89 : 44, Math.round(i))).padStart(3, '0')}.jpg`;
 const N_M = 90, N_D = 45;
+const APN = { 'katraka-cel': 86, 'andrade-cel': 86, 'pecai-cel': 79, 'pecai-cel2': 86, 'andrade-nb': 58 };
+const ap = (n, i) => img(`assets/ap/${n}/${String(cl(Math.round(i), 0, APN[n] - 1)).padStart(3, '0')}.webp`);
+// desenha o aparelho com altura h centrado em (cx, cy); sombra no chão opcional
+function device(c, im, cx, cy, h, o = {}) { if (!im) return; const w = h * im.width / im.height; c.save(); c.globalAlpha = o.a ?? 1; c.translate(cx, cy); if (o.rot) c.rotate(o.rot);
+  if (o.shadow) { const r = c.createRadialGradient(0, h * .5, 0, 0, h * .5, w * .7); r.addColorStop(0, `rgba(0,0,0,${o.shadow})`); r.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r; c.save(); c.scale(1, .16); c.fillRect(-w, h * .5 / .16 - w, w * 2, w * 2); c.restore(); }
+  if (o.dim) c.filter = `brightness(${1 - o.dim})`; c.drawImage(im, -w / 2, -h / 2, w, h); c.restore(); }
 
 // ---------- 2D ----------
 const tx = document.getElementById('tx'); tx.width = W; tx.height = H;
@@ -51,7 +58,8 @@ function T(c, str, o) {
   c.translate(o.x ?? W / 2, o.y ?? H / 2); if (o.rot) c.rotate(o.rot);
   const sc = o.sc ?? 1; c.scale(sc * (o.sx ?? 1), sc); if (o.sk) c.transform(1, 0, o.sk, 1, 0, 0);
   c.textAlign = o.al || 'center'; c.textBaseline = 'middle'; c.globalAlpha = o.a ?? 1;
-  if (o.ab) { // aberração cromática controlada
+  if (o.ab) o.ab *= .45;
+  if (o.ab > .6) { // aberração cromática controlada (curta e fraca: o texto tem que ler no celular)
     c.globalCompositeOperation = o.light ? 'multiply' : 'screen';
     c.fillStyle = o.light ? '#00e5ff' : '#ff2a1a'; c.fillText(str, -o.ab, 0);
     c.fillStyle = o.light ? '#ff2a1a' : '#00d0ff'; c.fillText(str, o.ab, 0);
@@ -122,15 +130,15 @@ const ring = new THREE.Group(); const RING = ['katraka', 'andrade', 'pecai', 'ka
 const GRID = ['katraka-m/000', 'nevoa-m/000', 'andrade-m/000', 'ancora-m/000', 'pecai-m/000', 'fio-m/000', 'reticula-m/000', 'katraka-m/045', 'margarida-m/000', 'andrade-m/045', 'lume-m/000', 'pecai-m/045'];
 const sGrid = new THREE.Scene(); sGrid.background = new THREE.Color(0x0a0a0b);
 const TW = 1, TH = 4 / 3, GAP = .06;
-const tiles = []; for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) {
-  const i = r * 3 + q; const C = canvasTex(540, 720);
+const tiles = []; for (let r = 0; r < 3; r++) for (let q = 0; q < 2; q++) {
+  const i = r * 2 + q; const C = canvasTex(540, 720);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(TW, TH), new THREE.MeshBasicMaterial({ map: C.t, toneMapped: false, side: THREE.DoubleSide }));
-  m.position.set((q - 1) * (TW + GAP), (1.5 - r) * (TH + GAP), 0); m.userData = { C, i, home: m.position.clone(), cur: -1 }; sGrid.add(m); tiles.push(m);
+  m.position.set((q - .5) * (TW + GAP), (1 - r) * (TH + GAP), 0); m.userData = { C, i, home: m.position.clone(), cur: -1 }; sGrid.add(m); tiles.push(m);
 }
 function tileDraw(m, k, word, t) { // k = índice do site; word = tile de texto (estilo do vídeo de referência)
   const { C } = m.userData; const key = word ? 'w' + word + k : 's' + k; if (m.userData.cur === key) return;
   const x = C.x;
-  if (word) { const cols = [WHITE, BLACK, RED, GRAY]; const bgc_ = cols[k % 4]; x.fillStyle = bgc_; x.fillRect(0, 0, 540, 720); T(x, word, { f: 'PF', s: 110, x: 270, y: 360, c: bgc_ === WHITE || bgc_ === GRAY ? BLACK : WHITE, maxW: 470 }); }
+  if (word) { const cols = [WHITE, BLACK, RED, GRAY]; const bgc_ = cols[k % 4]; x.fillStyle = bgc_; x.fillRect(0, 0, 540, 720); T(x, word, { f: 'PF', s: 150, x: 270, y: 360, c: bgc_ === WHITE || bgc_ === GRAY ? BLACK : WHITE, maxW: 470 }); }
   else { const im = img(`assets/sites/${GRID[k % GRID.length]}.jpg`); if (!im) return; const sw = im.width, sh = sw * 720 / 540; x.drawImage(im, 0, 0, sw, sh, 0, 0, 540, 720); }
   C.t.needsUpdate = true; m.userData.cur = key;
 }
@@ -172,9 +180,9 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshBa
 const pillars = []; for (let i = 0; i < 10; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(.5, 30, .5), new THREE.MeshStandardMaterial({ color: 0x111112, metalness: .6, roughness: .5, envMap: ENV, envMapIntensity: .25 })); p.position.set((i % 2 ? 1 : -1) * 7.5, 15, 10 - Math.floor(i / 2) * 7); sBig.add(p); pillars.push(p); }
 function drawBig(t, mode) {
   const x = BIG.x, cw = 1080, ch = 1560; x.fillStyle = '#050505'; x.fillRect(0, 0, cw, ch);
-  if (mode === 'logo') { const w = 960, h = w / LOGO_AR; x.drawImage(LOGO, cw / 2 - w / 2, ch / 2 - h / 2 - 40, w, h); x.font = '500 46px MO'; x.letterSpacing = '8px'; x.fillStyle = '#f2f0ec'; x.textAlign = 'center'; x.fillText('SITES QUE VENDEM.', cw / 2, ch / 2 + 220); x.letterSpacing = '0px'; }
+  if (mode === 'logo') { const w = 960, h = w / LOGO_AR; x.drawImage(LOGO, cw / 2 - w / 2, ch / 2 - h / 2 - 40, w, h);  }
   else { // sites trocando no telão a cada meia batida
-    const b = lastBeat(t); const k = b * 2 + (t - BT[b] > .32 ? 1 : 0);
+    const k = lastBeat(t);
     const sets = ['katraka-m/030', 'andrade-m/030', 'pecai-m/030', 'nevoa-m/000', 'ancora-m/000', 'fio-m/000', 'reticula-m/000', 'margarida-m/000'];
     const im = img(`assets/sites/${sets[k % sets.length]}.jpg`); if (im) x.drawImage(im, 0, 0, im.width, im.width * ch / cw, 0, 0, cw, ch);
   }
@@ -314,82 +322,64 @@ const PROJ = [
   { n: 'andrade', t0: 17.55, t1: 18.95, num: '02', nome: 'ANDRADE', sub: 'Ferro e Aço · desde 1989', feito: 'A ARMAÇÃO SE MONTA NA ROLAGEM', bg: '#0C0D10', fg: WHITE, dev: 'laptop' },
   { n: 'pecai', t0: 18.95, t1: 20.34, num: '03', nome: 'PÉÇAÍ', sub: 'Açaí no atacado · Guarulhos', feito: 'PEDIDO DE ATACADO PELO WHATSAPP', bg: '#BEBBB6', fg: BLACK, dev: 'phone' },
 ];
-function s06(t) { // 15.63–20.34
+function s06(t) { // 15.63–20.34  aparelhos de verdade (iPhone e MacBook dos vídeos verdes) com o site rolando dentro
   const P = PROJ.find(p => t < p.t1) || PROJ[2]; const u = seg(t, P.t0, P.t1);
-  // fundo com o nome gigante (atrás do aparelho)
-  bg.fillStyle = P.bg; bg.fillRect(0, 0, W, H);
-  bg.save(); const ba = P.fg === WHITE ? .08 : .09; const drift = lerp(160, -160, u);
-  for (let k = -1; k <= 1; k++) T(bg, P.nome, { f: 'AN', s: 640, x: W / 2 + drift * (k % 2 ? -1 : 1), y: H / 2 + 150 + k * 600, c: P.fg, tr: -6, a: ba });
-  bg.restore(); bgTex.needsUpdate = true;
-  phone.visible = P.dev === 'phone'; laptop.visible = P.dev === 'laptop'; ring.visible = false; shadow.visible = true;
-  const zoom = eo(seg(t, P.t0, P.t0 + .45));
+  fill(g, P.bg);
+  const drift = lerp(160, -160, u);
+  for (let k = -1; k <= 1; k++) T(g, P.nome, { f: 'AN', s: 640, x: W / 2 + drift * (k % 2 ? -1 : 1), y: H / 2 + 150 + k * 600, c: P.fg, tr: -6, a: P.fg === WHITE ? .07 : .08 });
+  const zoom = eo(seg(t, P.t0, P.t0 + .4)); const mid = P.t0 + (P.t1 - P.t0) * .55;
+  const punch = t > mid ? Math.exp(-(t - mid) * 5) * .06 : 0; // zoom rápido no meio
   if (P.dev === 'phone') {
-    phoneScreen(phone, site(P.n, 'm', cl(u * 1.15, 0, 1) * (N_M - 1)));
-    phone.position.set(0, .05, 0); phone.rotation.set(lerp(.25, -.08, eio(u)), lerp(-.9, .42, eio(u)), lerp(.12, -.05, u));
-    phone.scale.setScalar(lerp(1.4, 1, zoom));
-    // soco de zoom no meio (o "zoom rápido")
-    const pz = Math.exp(-Math.max(0, t - (P.t0 + (P.t1 - P.t0) * .55)) * 6) * (t > P.t0 + (P.t1 - P.t0) * .55 ? 1 : 0);
-    cam.position.set(lerp(.4, -.2, u), .05, lerp(4.4, 3.6, eio(u)) - pz * .9); cam.lookAt(0, 0, 0);
-    shadow.position.set(0, -1.05, 0);
+    const n = P.n === 'katraka' ? 'katraka-cel' : 'pecai-cel';
+    device(g, ap(n, u * (APN[n] - 8)), W / 2, 1210, 1120 * lerp(1.18, 1, zoom) * (1 + punch), { shadow: .35 });
   } else {
-    const S = laptop.userData.S; const im = img(site(P.n, 'd', cl(u * 1.25, 0, 1) * (N_D - 1))); if (im) { S.x.drawImage(im, 0, 0, 1440, 900); S.t.needsUpdate = true; }
-    laptop.userData.lid.rotation.x = lerp(-1.45, -.06, eo(seg(t, P.t0, P.t0 + .6)));
-    laptop.rotation.set(0, lerp(.55, -.35, eio(u)), 0); laptop.position.set(0, -.45, -.4);
-    cam.position.set(0, lerp(1.9, 1.1, eio(u)), lerp(7.4, 6.4, u)); cam.lookAt(0, .35, 0);
-    shadow.position.set(0, -.46, .2);
+    device(g, ap('andrade-nb', u * (APN['andrade-nb'] - 1)), W / 2, 1160, 980 * lerp(1.2, 1, zoom) * (1 + punch), { shadow: .5 });
   }
-  R.render(sDev, cam);
-  // tipografia por cima
-  g.clearRect(0, 0, W, H);
   const a = eo(seg(t, P.t0 + .05, P.t0 + .3)), out = 1 - seg(t, P.t1 - .08, P.t1);
-  mono(g, P.num + ' — PROJETO REAL', 90, 150, 30, P.fg, a * out, 'left');
-  T(g, P.nome, { f: 'PF', s: 150, x: 90, y: 270, c: P.fg, al: 'left', a: a * out, sc: lerp(1.2, 1, a), maxW: 900 });
-  T(g, P.sub, { f: 'IT', s: 38, x: 92, y: 365, c: P.fg, al: 'left', a: a * out * .8 });
-  const b = eo(seg(t, P.t0 + (P.t1 - P.t0) * .45, P.t0 + (P.t1 - P.t0) * .45 + .25));
-  if (b > 0) { g.save(); g.globalAlpha = out; g.fillStyle = RED; const w = 900 * b; g.fillRect(90, H - 330, w, 96); g.restore(); T(g, P.feito, { f: 'IT', s: 36, x: 120, y: H - 282, c: WHITE, al: 'left', a: seg(b, .5, 1) * out, maxW: 840 }); }
+  mono(g, P.num + ' — PROJETO REAL', 90, 190, 40, P.fg, a * out, 'left');
+  T(g, P.nome, { f: 'PF', s: 160, x: 90, y: 320, c: P.fg, al: 'left', a: a * out, sc: lerp(1.15, 1, a), maxW: 900 });
+  T(g, P.sub, { f: 'IT', s: 46, x: 92, y: 425, c: P.fg, al: 'left', a: a * out * .85 });
+  const b = eo(seg(t, P.t0 + .25, P.t0 + .5));
+  if (b > 0) { g.save(); g.globalAlpha = out; g.fillStyle = RED; g.fillRect(70, 490, 940 * b, 100); g.restore(); T(g, P.feito, { f: 'IT', s: 46, x: 100, y: 541, c: WHITE, al: 'left', a: seg(b, .5, 1) * out, maxW: 880 }); }
   grain(g, t, .05);
   flash(g, (1 - seg(t, P.t0, P.t0 + .1)) * .8);
 }
 
-function s07(t) { // 20.34–23.1  carrossel 3D ("vivendo meu auge") → nave (mergulho)
-  { const rg = bg.createRadialGradient(W / 2, H * .5, 0, W / 2, H * .5, H * .7); rg.addColorStop(0, '#2b2b2e'); rg.addColorStop(1, '#070707'); bg.fillStyle = rg; bg.fillRect(0, 0, W, H); bg.save(); T(bg, 'GUDEV', { f: 'AN', s: 560, y: H / 2, c: WHITE, sx: .9, a: .06 }); bg.restore(); bgTex.needsUpdate = true; }
-  phone.visible = false; laptop.visible = false; ring.visible = true; shadow.visible = false;
-  const spin = t < 21.62 ? eio(seg(t, 20.34, 21.62)) * Math.PI * 1.35 : Math.PI * 1.35 + ei(seg(t, 21.62, 23.1)) * Math.PI * 5;
-  RING.forEach((p, i) => { const a = i / 8 * Math.PI * 2 + spin; p.position.set(Math.sin(a) * 2.5, 0, Math.cos(a) * 2.5); p.rotation.set(0, a, 0); phoneScreen(p, site(p.userData.n, 'm', Math.floor((20 + i * 11 + (t - 20.34) * 18) % N_M))); });
-  ring.rotation.set(lerp(-.32, .1, seg(t, 20.34, 23.1)), 0, lerp(.12, 0, seg(t, 20.34, 23.1)));
+function s07(t) { // 20.34–23.1  esteira de iPhones ("vivendo meu auge") → mergulho (nave)
+  const rg = g.createRadialGradient(W / 2, H * .5, 0, W / 2, H * .5, H * .7); rg.addColorStop(0, '#2b2b2e'); rg.addColorStop(1, '#070707'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  T(g, 'GUDEV', { f: 'AN', s: 560, y: H / 2, c: WHITE, sx: .9, a: .06 });
+  const SEQ = ['katraka-cel', 'andrade-cel', 'pecai-cel2', 'katraka-cel', 'andrade-cel', 'pecai-cel2'];
   const dive = ei(seg(t, 21.9, 23.1));
-  cam.position.set(0, lerp(1.4, 0, dive), lerp(7.4, -2.6, dive)); cam.lookAt(0, 0, lerp(0, -8, dive));
-  cam.fov = lerp(38, 70, dive); cam.updateProjectionMatrix();
-  R.render(sDev, cam); cam.fov = 38; cam.updateProjectionMatrix();
-  g.clearRect(0, 0, W, H);
-  if (t > 20.97 && t < 21.62) { const u = eo(seg(t, 20.97, 21.15)); T(g, 'NO AUGE.', { f: 'PF', s: 200, y: H - 380, c: WHITE, sc: lerp(1.3, 1, u), ab: (1 - u) * 14, maxW: 960 }); }
-  if (t < 20.97) { const a = seg(t, 20.4, 20.6) * (1 - seg(t, 20.85, 20.97)); mono(g, '3 NEGÓCIOS REAIS · FEITOS PELA GUDEV', W / 2, 220, 30, WHITE, a); }
-  // riscos de velocidade
+  // posição da esteira: anda na batida (passo com freio), para com o Péçaí no meio antes do mergulho
+  let pos = 0; for (const bt of BT) if (bt >= 20.3 && bt < 21.7 && t >= bt) pos += eo(cl((t - bt) / .35));
+  const items = SEQ.map((n, k) => ({ n, x: (k - 1 - pos) * .62 })).filter(o => o.x > -1.3 && o.x < 1.3).sort((a, b) => Math.abs(b.x) - Math.abs(a.x));
+  for (const o of items) {
+    const ax = Math.abs(o.x), sc = 1 - .42 * Math.min(1, ax);
+    const big = ax < .2 ? lerp(1, 3.4, dive) : 1;
+    device(g, ap(o.n, 40 + o.x * 34), W / 2 + o.x * 640 * (1 + dive * 2), H / 2 + 40, 1150 * sc * big, { dim: Math.min(.6, ax * .55), shadow: .3, a: ax < .2 ? 1 : 1 - dive });
+  }
+  if (t > 20.97 && t < 21.62) { const u = eo(seg(t, 20.97, 21.15)); g.fillStyle = 'rgba(0,0,0,.82)'; g.fillRect(0, H - 700, W * eio(cl(u * 1.5)), 280); T(g, 'NO AUGE.', { f: 'PF', s: 200, y: H - 560, c: WHITE, sc: lerp(1.3, 1, u), maxW: 960 }); }
+  if (t < 20.97) { const a = seg(t, 20.4, 20.6) * (1 - seg(t, 20.85, 20.97)); mono(g, '3 NEGÓCIOS REAIS · FEITOS PELA GUDEV', W / 2, 260, 38, WHITE, a); }
   if (dive > 0) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 70; i++) { const an = hash(i) * 7, r0 = 120 + hash(i * 3) * 300 + ((t * 2400 + hash(i * 5) * 2000) % 1400), len = 80 + dive * 600; g.strokeStyle = i % 5 === 0 ? 'rgba(227,38,28,.8)' : `rgba(255,255,255,${.25 + dive * .5})`; g.lineWidth = 2 + hash(i * 9) * 3; g.beginPath(); g.moveTo(W / 2 + Math.cos(an) * r0, H / 2 + Math.sin(an) * r0); g.lineTo(W / 2 + Math.cos(an) * (r0 + len), H / 2 + Math.sin(an) * (r0 + len)); g.stroke(); } g.restore(); }
   flash(g, seg(t, 22.9, 23.1));
   grain(g, t, .05); vignette(g, .45);
 }
 
 const EDIT = [ // recortes editoriais (23.1–25.4): o que o site faz
-  { t0: 23.1, src: () => site('katraka', 'm', 0), txt: ['LISO NO', 'CELULAR.'], bg: WHITE, fg: BLACK, rot: -.05 },
-  { t0: 23.75, src: () => site('pecai', 'm', 60), txt: ['PEDIDO NO', 'WHATSAPP.'], bg: BLACK, fg: WHITE, rot: .04 },
-  { t0: 24.38, src: () => site('andrade', 'm', 40), txt: ['FEITO SOB', 'MEDIDA.'], bg: RED, fg: WHITE, rot: -.03 },
-  { t0: 25.05, src: () => site('pecai', 'm', 0), txt: ['NADA DE', 'TEMPLATE.'], bg: GRAY, fg: BLACK, rot: .05 },
+  { t0: 23.1, src: () => ap('katraka-cel', 30), h: 1050, txt: ['LISO NO', 'CELULAR.'], bg: WHITE, fg: BLACK, rot: -.05 },
+  { t0: 23.75, src: () => ap('pecai-cel', 70), h: 1050, txt: ['PEDIDO NO', 'WHATSAPP.'], bg: BLACK, fg: WHITE, rot: .04 },
+  { t0: 24.38, src: () => ap('andrade-cel', 45), h: 1050, txt: ['FEITO SOB', 'MEDIDA.'], bg: RED, fg: WHITE, rot: -.03 },
+  { t0: 25.05, src: () => ap('andrade-nb', 25), h: 720, txt: ['NADA DE', 'TEMPLATE.'], bg: GRAY, fg: BLACK, rot: .05 },
 ];
 function s08(t) { // 23.1–25.4
   let k = 0; for (let i = 0; i < EDIT.length; i++) if (t >= EDIT[i].t0) k = i; const E = EDIT[k]; const u = seg(t, E.t0, E.t0 + .65);
   fill(g, E.bg);
   // texto gigante atrás, cortado pela foto
   const ia = eo(seg(t, E.t0, E.t0 + .2));
-  T(g, E.txt[0], { f: 'PF', s: 170, y: 380, c: E.fg, maxW: 980, sc: lerp(1.2, 1, ia) });
-  T(g, E.txt[1], { f: 'PFI', s: 210, y: H - 330, c: E.bg === RED ? WHITE : RED, maxW: 1000, sc: lerp(1.3, 1, ia), a: seg(t, E.t0 + .08, E.t0 + .2) });
-  const im = img(E.src());
-  if (im) { // cartão que entra virando a página (de baixo, com skew) e fica respirando
-    const e = eo(seg(t, E.t0, E.t0 + .28)); const cw = 560, ch = cw * im.height / im.width;
-    g.save(); g.translate(W / 2, H / 2 + 20 + (1 - e) * 1200); g.rotate(E.rot + (1 - e) * .35); g.scale(lerp(.92, 1.02, u), lerp(.92, 1.02, u));
-    g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 60; g.shadowOffsetY = 30; roundRect(g, -cw / 2, -ch * .3, cw, ch * .62, 36); g.fillStyle = '#000'; g.fill(); g.shadowColor = 'transparent';
-    roundRect(g, -cw / 2, -ch * .3, cw, ch * .62, 36); g.clip(); g.drawImage(im, 0, 0, im.width, im.height * .62, -cw / 2, -ch * .3, cw, ch * .62); g.restore();
-  }
+  T(g, E.txt[0], { f: 'PF', s: 170, y: 330, c: E.fg, maxW: 980, sc: lerp(1.2, 1, ia) });
+  T(g, E.txt[1], { f: 'PFI', s: 200, y: H - 450, c: E.bg === RED ? WHITE : RED, maxW: 1000, sc: lerp(1.3, 1, ia), a: seg(t, E.t0 + .08, E.t0 + .2) });
+  const im = E.src();
+  if (im) { const e = eo(seg(t, E.t0, E.t0 + .28)); g.save(); g.translate(0, (1 - e) * 1300); device(g, im, W / 2, 900, E.h * .84 * lerp(.95, 1.02, u), { rot: E.rot + (1 - e) * .3, shadow: .3 }); g.restore(); }
   mono(g, `0${k + 1}/04`, W - 90, 150, 28, E.fg, .7, 'right'); mono(g, 'GUDEV', 90, 150, 28, E.fg, .7, 'left');
   grain(g, t, .06);
 }
@@ -401,7 +391,7 @@ function s09(t) { // 25.4–28.4  "chama o … Davi" (a letra cita o Davi) → "
     const u = eo(seg(t, 25.4, 25.6)); T(g, 'CHAMA O', { f: 'PF', s: 190, y: H / 2 - (davi ? 300 : 0), c: WHITE, sc: lerp(1.3, 1, u), maxW: 980 });
     if (davi) { const v = back(seg(t, 26.6, 26.85)); T(g, 'DAVI.', { f: 'PF', s: 360, y: H / 2 + 20, c: BLACK, sc: v, ab: (1 - seg(t, 26.6, 26.8)) * 18, light: 1 });
       const w = eo(seg(t, 26.8, 27.0)); g.globalAlpha = w; g.fillStyle = WHITE; roundRect(g, W / 2 - 360, H / 2 + 300, 720, 120, 60); g.fill(); g.globalAlpha = 1;
-      T(g, '(11) 96465-0141', { f: 'MO', s: 50, y: H / 2 + 360, c: BLACK, a: w, tr: 2 }); mono(g, 'ELE MESMO. NO WHATSAPP.', W / 2, H / 2 + 500, 30, WHITE, w); }
+      T(g, '(11) 96465-0141', { f: 'MO', s: 50, y: H / 2 + 360, c: BLACK, a: w, tr: 2 }); mono(g, 'ELE MESMO. NO WHATSAPP.', W / 2, H / 2 + 500, 40, WHITE, w); }
     g.restore(); flash(g, davi ? 1 - seg(t, 26.6, 26.72) : 0);
   } else { // barra de endereço: batizar = dar nome ao negócio na internet
     fill(g, BLACK);
@@ -422,23 +412,23 @@ function s09(t) { // 25.4–28.4  "chama o … Davi" (a letra cita o Davi) → "
 
 function s10(t) { // 28.4–32.35  GRADE na batida → câmera atravessa
   const b = lastBeat(t), p = pulse(t, 6);
-  // cada batida troca alguns quadrados (site ↔ palavra do refrão); a cada meia batida, outros
-  const half = Math.floor((t - 28.4) / .325);
-  const WORDS = ['FAZ', 'ACONTECER', 'SER', 'VISTO', 'GUDEV', 'SITE'];
+  // troca só na batida inteira (0,65 s): dá tempo de ler cada quadrado
+  const WORDS = ['FAZ', 'ACONTECER', 'SEJA', 'VISTO', 'GUDEV', 'SITE'];
+  const nb = Math.max(0, b - 44);
   tiles.forEach((m, i) => {
-    const flipN = Math.floor((half + i * 3) / 4); const flipping = hash(i * 13 + flipN) > .62 && t > 29.2;
-    const showWord = flipping && (flipN + i) % 3 === 0;
-    tileDraw(m, showWord ? (i + flipN) : (i + (t > 29.2 ? flipN * 5 : 0)) % GRID.length, showWord ? WORDS[(i + flipN) % WORDS.length] : null, t);
-    const ph = ((t - 28.4) / .325 + i * 3) % 4 / 4; // fase local
-    const pop = (hash(i * 7 + b) > .7 && t > 28.9 ? p : 0);
-    m.position.copy(m.userData.home); m.position.z = pop * .5;
-    m.rotation.set(0, flipping ? Math.max(0, (1 - ph * 6)) * Math.PI : 0, 0);
-    m.scale.setScalar(1 + pop * .06);
+    const flipN = nb + (i % 2); const flipping = t > 29.2 && (i + nb) % 3 === 0;
+    const showWord = t > 29.2 && (i + nb) % 4 === 1;
+    tileDraw(m, showWord ? (i + nb) : (i + nb * 2) % GRID.length, showWord ? WORDS[(i + nb) % WORDS.length] : null, t);
+    const ph = cl((t - BT[b]) / .22);
+    const pop = ((i + nb) % 3 === 2 && t > 28.9 ? p : 0);
+    m.position.copy(m.userData.home); m.position.z = pop * .45;
+    m.rotation.set(0, flipping ? (1 - eo(ph)) * Math.PI : 0, 0);
+    m.scale.setScalar(1 + pop * .05);
   });
   const intro = eo(seg(t, 28.4, 29.5)), push = ei(seg(t, 31.55, 32.35));
-  sGrid.rotation.set(lerp(-.05, .12, seg(t, 28.4, 31.6)), lerp(.18, -.14, seg(t, 28.4, 31.6)), 0);
-  const zc = lerp(1.6, 8.4, intro) - p * .25;
-  cam.position.set(lerp(-1.06, 0, intro), lerp(2.08, 0, intro), lerp(zc, -6, push)); cam.lookAt(lerp(-1.06, 0, intro), lerp(2.08, 0, intro), -20);
+  sGrid.rotation.set(lerp(-.04, .08, seg(t, 28.4, 31.6)), lerp(.12, -.1, seg(t, 28.4, 31.6)), 0);
+  const zc = lerp(1.6, 6.6, intro) - p * .2;
+  cam.position.set(lerp(-.53, 0, intro), lerp(1.39, 0, intro), lerp(zc, -6, push)); cam.lookAt(lerp(-.53, 0, intro), lerp(1.39, 0, intro), -20);
   cam.fov = lerp(40, 75, push); cam.updateProjectionMatrix();
   R.render(sGrid, cam); cam.fov = 38; cam.updateProjectionMatrix();
   g.clearRect(0, 0, W, H);
@@ -476,29 +466,44 @@ function s12(t) { // 35.55–39.0  telão gigante GUDEV + "...FAÇA SER VISTO."
   g.clearRect(0, 0, W, H);
   // luz do telão espalhando (volumétrica fake)
   g.save(); g.globalCompositeOperation = 'lighter'; const lg = g.createLinearGradient(0, H * .2, 0, H); lg.addColorStop(0, 'rgba(240,97,45,.0)'); lg.addColorStop(.6, `rgba(240,97,45,${.08 * u})`); lg.addColorStop(1, 'rgba(240,97,45,0)'); g.fillStyle = lg; g.fillRect(0, 0, W, H); g.restore();
+  { const dg = g.createLinearGradient(0, H - 1000, 0, H); dg.addColorStop(0, 'rgba(0,0,0,0)'); dg.addColorStop(.45, 'rgba(0,0,0,.8)'); dg.addColorStop(1, 'rgba(0,0,0,.9)'); g.fillStyle = dg; g.fillRect(0, H - 1000, W, 1000); }
   if (t > 36.18 && t < 38.2) { const v = eo(seg(t, 36.18, 36.36)), o = 1 - seg(t, 37.9, 38.2);
-    T(g, '...FAÇA SER', { f: 'PF', s: 130, y: H - 430, c: WHITE, sc: lerp(1.3, 1, v), a: o, maxW: 980 });
-    const v2 = eo(seg(t, 36.5, 36.68)); T(g, 'VISTO.', { f: 'PF', s: 270, y: H - 250, c: RED, sc: lerp(1.6, 1, v2) * (1 + pulse(t, 8) * .03), a: o * cl(v2 * 3), ab: (1 - v2) * 16 }); }
-  if (t > 37.48) mono(g, 'NO TELÃO. NA BUSCA. NO CELULAR.', W / 2, 200, 28, WHITE, seg(t, 37.55, 37.7) * (1 - seg(t, 38.6, 38.75)));
+    T(g, '...FAÇA SER', { f: 'PF', s: 130, y: H - 680, c: WHITE, sc: lerp(1.3, 1, v), a: o, maxW: 980 });
+    const v2 = eo(seg(t, 36.5, 36.68)); T(g, 'VISTO.', { f: 'PF', s: 270, y: H - 500, c: RED, sc: lerp(1.6, 1, v2) * (1 + pulse(t, 8) * .03), a: o * cl(v2 * 3), ab: (1 - v2) * 16 }); }
+  if (t > 37.48) mono(g, 'NO TELÃO. NA BUSCA. NO CELULAR.', W / 2, 240, 38, WHITE, seg(t, 37.55, 37.7) * (1 - seg(t, 38.6, 38.75)));
   flash(g, 1 - seg(t, 35.55, 35.75)); flash(g, push * push, '#fff');
   grain(g, t, .06); vignette(g, .5);
 }
 
-function s13(t) { // 39.0–41.98  FINAL
-  // fundo sofisticado: grafite, faixa de luz cromada atravessando devagar
+const CTAS = {
+  wa: { pill: 'CHAMA NO WHATSAPP', big: '(11) 96465-0141', sub: 'manda: QUERO MEU SITE' },
+  bio: { pill: 'LINK NA BIO', big: '@gudev.ofc', sub: 'orçamento direto no WhatsApp' },
+  coment: { pill: 'COMENTA “SITE”', big: 'a gente te chama', sub: '@gudev.ofc' },
+};
+function s13(t) { // 39.0–42.8  FINAL: marca → frase → chamada (cai na batida 40,05 e fica 2,7 s parada pra ler)
   const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#141416'); gr.addColorStop(.5, '#0b0b0c'); gr.addColorStop(1, '#19191b'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  g.save(); g.globalCompositeOperation = 'lighter'; const x = lerp(-500, W + 500, seg(t, 39.0, 42)); const band = g.createLinearGradient(x - 400, 0, x + 400, H * .4); band.addColorStop(0, 'rgba(255,255,255,0)'); band.addColorStop(.5, 'rgba(210,214,222,.10)'); band.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = band; g.fillRect(0, 0, W, H); g.restore();
+  g.save(); g.globalCompositeOperation = 'lighter'; const x = lerp(-500, W + 500, seg(t, 39.0, 42.8)); const band = g.createLinearGradient(x - 400, 0, x + 400, H * .4); band.addColorStop(0, 'rgba(255,255,255,0)'); band.addColorStop(.5, 'rgba(210,214,222,.10)'); band.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = band; g.fillRect(0, 0, W, H); g.restore();
   g.strokeStyle = 'rgba(242,240,236,.08)'; g.lineWidth = 2; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(k * W / 6, 0); g.lineTo(k * W / 6, H); g.stroke(); }
-  const u = eo(seg(t, 39.0, 39.35)); const [sx, sy] = shake(t, 39.0, 16);
-  g.save(); g.translate(sx, sy); logo(g, W / 2, H / 2 - 230 - eo(seg(t, 39.95, 40.3)) * 120, lerp(1100, 820, u), 1, seg(t, 39.1, 39.9)); g.restore();
-  if (t > 40.05) { const v = eo(seg(t, 40.05, 40.25)); T(g, 'SEU NEGÓCIO', { f: 'PF', s: 120, y: H / 2 + 20, c: WHITE, sc: lerp(1.25, 1, v), maxW: 940 }); }
-  if (t > 40.68) { const v = eo(seg(t, 40.68, 40.88)); T(g, 'MERECE', { f: 'PF', s: 120, x: W / 2 - 20, y: H / 2 + 170, c: WHITE, sc: lerp(1.25, 1, v), al: 'right' }); T(g, 'MAIS.', { f: 'PFI', s: 150, x: W / 2 + 10, y: H / 2 + 165, c: RED, sc: lerp(1.6, 1, v) * (1 + pulse(t, 9) * .03), al: 'left' }); }
-  if (t > 41.2) { const n = Math.floor(cl((t - 41.2) / .025, 0, URL_PORTF.length)); mono(g, URL_PORTF.slice(0, n), W / 2, H - 380, 48, WHITE, 1); mono(g, '@gudev.ofc', W / 2, H - 300, 34, '#8b8985', seg(t, 41.5, 41.65)); }
+  const u = eo(seg(t, 39.0, 39.3)); const [sx, sy] = shake(t, 39.0, 14);
+  g.save(); g.translate(sx, sy); logo(g, W / 2, 470, lerp(1000, 760, u), 1, seg(t, 39.05, 39.8)); g.restore();
+  if (t > 39.43) { const v = eo(seg(t, 39.43, 39.6)); T(g, 'SEU NEGÓCIO', { f: 'PF', s: 104, y: 700, c: WHITE, sc: lerp(1.2, 1, v), maxW: 900 });
+    T(g, 'MERECE', { f: 'PF', s: 104, x: W / 2 - 16, y: 830, c: WHITE, al: 'right', a: v }); T(g, 'MAIS.', { f: 'PFI', s: 132, x: W / 2 + 8, y: 826, c: RED, al: 'left', a: v, sc: 1 + pulse(t, 9) * .03 }); }
+  if (t > 40.05) { const C = CTAS[CTA] || CTAS.wa; const v = back(seg(t, 40.05, 40.3)), w = eo(seg(t, 40.05, 40.25));
+    g.save(); g.translate(W / 2, 1050); g.scale(v, v);
+    g.fillStyle = RED; roundRect(g, -420, -82, 840, 164, 82); g.fill();
+    // brilho correndo no botão
+    g.save(); roundRect(g, -420, -82, 840, 164, 82); g.clip(); const bx = lerp(-700, 700, (t - 40.3) % 1.3 / 1.3); const sh = g.createLinearGradient(bx - 120, 0, bx + 120, 0); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.5, 'rgba(255,255,255,.28)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(-420, -82, 840, 164); g.restore();
+    T(g, C.pill, { f: 'AN', s: 78, x: 0, y: 4, c: WHITE, tr: 3, maxW: 720 }); g.restore();
+    T(g, C.big, { f: CTA === 'coment' ? 'PFI' : 'MO', s: CTA === 'coment' ? 84 : 64, y: 1215, c: WHITE, a: seg(t, 40.25, 40.4), tr: CTA === 'coment' ? 0 : 2 });
+    mono(g, C.sub, W / 2, 1310, 38, '#a9a7a3', seg(t, 40.4, 40.55));
+    // dedo tocando no botão na última batida
+    if (t > 40.68) { const k = seg(t, 40.68, 41.0); g.save(); g.globalAlpha = .9 * (1 - seg(t, 41.6, 41.9)); g.fillStyle = WHITE; g.beginPath(); g.arc(W / 2 + 350, 1100 + (1 - eo(k)) * 160, 34 * (k > .9 && t < 41.2 ? .8 : 1), 0, 7); g.fill(); g.restore(); }
+  }
   flash(g, 1 - seg(t, 39.0, 39.18));
   grain(g, t, .07); vignette(g, .5);
 }
 
-const SCENES = [[4.06, s01, 0], [9.2, s02, 0], [12.04, s03, 0], [14.35, s04, 0], [15.63, s05, 0], [20.34, s06, 1], [23.1, s07, 1], [25.4, s08, 0], [28.4, s09, 0], [32.35, s10, 1], [35.55, s11, 1], [39.0, s12, 1], [99, s13, 0]];
+const SCENES = [[4.06, s01, 0], [9.2, s02, 0], [12.04, s03, 0], [14.35, s04, 0], [15.63, s05, 0], [20.34, s06, 0], [23.1, s07, 0], [25.4, s08, 0], [28.4, s09, 0], [32.35, s10, 1], [35.55, s11, 1], [39.0, s12, 1], [99, s13, 0]];
 function draw(t) {
   const sc = SCENES.find(s => t < s[0]); glc.style.visibility = sc[2] ? 'visible' : 'hidden';
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.restore();

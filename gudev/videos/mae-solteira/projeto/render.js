@@ -20,7 +20,7 @@ const [, , mode, a, b, fps] = process.argv;
   const pg = await br.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   pg.on('console', m => { if (['error', 'warning'].includes(m.type())) console.log(m.type().toUpperCase(), m.text().slice(0, 300)); });
   pg.on('pageerror', e => console.log('PAGEERR', e.message));
-  await pg.goto(`http://127.0.0.1:${port}/film.html?w=${W}&h=${H}`);
+  await pg.goto(`http://127.0.0.1:${port}/film.html?w=${W}&h=${H}&cta=${process.env.CTA || "wa"}`);
   await pg.evaluate(() => window.ready);
   const tag = `${W}x${H}`;
   if (mode === 'events') {
