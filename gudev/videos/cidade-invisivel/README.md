@@ -1,4 +1,27 @@
-# GUDEV — THE INVISIBLE CITY
+# GUDEV — THE INVISIBLE CITY · DIRECTOR'S CUT 2.0
+
+## Director's Cut 2.0 (03/12/2026) · versão principal
+`gudev-cidade-invisivel-2.mp4`: 1080×1920, **51,6 s**, 30 q/s, −14 LUFS. Reedição do filme abaixo pelo briefing "Director's Cut 2.0" do Davi: **tudo em português**, narrativa em 4 atos e **os sites como protagonistas, funcionando em aparelhos de verdade**. Os melhores planos da 1.0 ficaram (cidade, negócios, monitores, SEM SINAL, o pulso vermelho, o logo 3D); saíram o túnel e as frases em inglês.
+
+| Tempo | Ato | Na tela |
+|---|---|---|
+| 0–21,7 s | **1 · O mundo real** | GUDEV APRESENTA → MILHARES DE NEGÓCIOS FAZEM A CIDADE FUNCIONAR → barbearia, oficina, serralheria: GENTE QUE ABRE CEDO E FECHA TARDE → MAS A CIDADE PASSA RETO → câmeras perdendo o sinal: NA INTERNET, NINGUÉM ENCONTRA → SEM SINAL |
+| 21,7–25,6 s | **2 · O sinal** | o ponto da TV fica vermelho e acende a cidade: **TODO GRANDE NEGÓCIO MERECE SER VISTO.** |
+| 25,6–42,5 s | **3 · Os sites** (um por 2 compassos) | Cada negócio real vira o site dele, no mesmo enquadramento: o mundo acende → a linha vermelha varre e revela a tela → a tela recua até virar a tela de um **iPhone/MacBook de verdade** → close em 3D com foco raso. **Katraka:** o farol da moto acende → o interruptor do farol do Fusca no site (desligado → lanterna → baixo → alto, um por tempo) → close no "Pedir orçamento no WhatsApp". **Andrade:** a solda acende → MacBook com "Do vergalhão à armação pronta" (corte, dobra, armação, entrega, um por tempo) → close na armação com a etiqueta. **Péçaí:** a câmera vai até a vitrine → "Monte o pedido": uma caixa no palete por tempo (toques com anel), total 10 → 32 L → close na mensagem que vai pro WhatsApp com o próprio pedido |
+| 42,5–45,3 s | **4 · A assinatura** | Os três aparelhos acesos num salão escuro, fachadas apagadas ao fundo: **SEU NEGÓCIO NÃO PRECISA SER MAIS UM. / SUA PRESENÇA DIGITAL TAMBÉM NÃO.** |
+| 45,3–51,6 s | | Logo GuDev em 3D (macro → plano herói, o "_" acende no tempo) + **Criação de experiências digitais.** + @gudev.ofc · (11) 96465-0141. A música para seco em 49,5 s |
+
+**Como os sites entram (honesto, sem inventar nada):** cada site do repositório foi gravado funcionando de verdade (`projeto/capturar-sites2.js`: relógio da página controlado, cada interação cai no tempo da música; nada de página, texto ou botão inventado). Os aparelhos são os vídeos de iPhone e MacBook em fundo verde do Davi (`projeto/aparelhos2.py`: Real-ESRGAN, sem verde, cantos da tela medidos em cada quadro) e o site é encaixado na tela dentro do render (homografia, cantos arredondados, ilha, reflexo do vidro). Nos aparelhos e closes a cor do site fica fiel (sem tone map, quase sem aberração).
+
+**Som:** a mesma música, agora até 49,5 s; efeitos novos sincronizados (chave do farol, vergalhão, toque + caixa assentando, varredura) e **vento em toda aproximação e afastamento**. `gudev-cidade-invisivel-2-efeitos.m4a` = só os efeitos.
+
+**Pendências da 2.0:** (1) ouvir no celular (o Claude mede, não ouve); (2) música de terceiro: pra anúncio pago, trocar por licenciada mantendo o `-2-efeitos.m4a`; (3) ok dos donos de Katraka, Andrade e Péçaí antes de anúncio pago; (4) as fotos do farol da Katraka e dos potes da Péçaí são as "ilustrativas" que já estão nos sites.
+
+Refazer a 2.0 (depois dos passos da 1.0): `npm i` · `node capturar-sites2.js` · aparelhos (recorte → `nitidez_ia.py` → `python3 aparelhos2.py <upscale> celular assets/ap2/iph` e `notebook assets/ap2/mac`; iPhone quadros 72–160 recorte x 276–460 y 20–396, MacBook 110–180 x 216–520 y 104–330) · `python3 audio2.py && bash normalizar.sh audio2_bruto.wav audio2.wav` · `bash renderizar2.sh` · `FR=fr2_1080x1920 bash juntar.sh 1080x1920 ../gudev-cidade-invisivel-2.mp4 audio2.wav`. Quadros soltos: `FILM=film2.html STILLS=stills2 node render.js stills 27,33,39`.
+
+---
+
+## Versão 1.0 (em inglês): THE INVISIBLE CITY
 
 Filme de marca cinematográfico (03/12/2026), feito do prompt "THE INVISIBLE CITY" do Davi + a música de referência que ele mandou (visualizer do TikTok, ~92 s, versão remix de ~86 bpm).
 
