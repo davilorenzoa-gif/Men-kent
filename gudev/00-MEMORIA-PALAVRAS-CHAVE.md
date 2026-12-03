@@ -420,3 +420,8 @@ O Davi pediu pro Claude memorizar as referências do Originkit e escolher sozinh
 ## 03/12/2026: Site de carros "Poente" (teste do escolher efeito sozinho)
 Palavras: site de carros, Poente, clássicos esportivos, garagem fictícia, pôr do sol, estrada, relógio da rolagem, velocímetro, fastback, spider, perua, poça de chuva, reflexo, cromo líquido, Sunset Velocity, Rain Puddle, Liquid Chrome, Metal Text.
 O Davi pediu "um site de carros" pra testar se o Claude escolhe sozinho. Rodou `originkit_sugerir.py automotivo` + `--busca`, estudou as prévias ao vivo e recriou do zero em `sites/poente/` (prévia `poente-arquivo-unico.html`, 38 KB). WOWs e lições no `03`; efeitos marcados em `JA_TEMOS`.
+
+## 03/12/2026: Poente v2, carro de verdade
+Palavras: referências de carro, carro desenhado, cara de desenho, foto real recortada, rodas girando, 911 GT3 RS prata, Fusca bege, F8 Tributo, recortar fundo, recortar_fundo.py, ISNet, imgly, Hugging Face 403.
+O Davi reclamou que o carro do Poente parecia desenho ("olha que eu te mando direto fotos de carro"). Trocado por fotos reais de perfil já do repo, recortadas com `gudev/ferramentas/recortar_fundo.py`; rodas da própria foto giram. Lista de onde estão as fotos de carro no `05`.
+

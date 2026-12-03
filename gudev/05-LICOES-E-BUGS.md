@@ -277,3 +277,10 @@ Segundo bug no mesmo carrossel: no celular os slides eram `display:none`/`grid` 
 
 ## Recriar efeito pelo print: comparar lado a lado (02/12/2026)
 O 1º Orbe cósmico tinha anel arco-íris forte na borda; o Davi achou diferente. Ampliando o print, a borda real era névoa leitosa e a cor só aparecia nas estrelas da borda. **Regra:** ao recriar de print/vídeo, recortar e ampliar a referência e montar uma imagem lado a lado (referência | minha) a cada ajuste, antes de mandar. Olhar a miniatura engana.
+
+## Carro desenhado em código = cara de desenho animado (03/12/2026, Poente)
+- O Davi reprovou na hora: "precisa urgente melhorar suas referências de carro, e olha que eu te mando direto fotos de carro". O Poente v1 tinha carros feitos com `Path2D` (silhueta, gradiente e roda de 5 raios).
+- **Regra:** em site de carro, **o carro é sempre foto real ou modelo 3D de verdade**, nunca silhueta/vetor feito no código. Código é pra cena em volta (céu, estrada, luz, chuva).
+- Antes de começar, procurar nas fotos que o Davi já mandou: `sites/scuro/img`, `sites/apex-gt/public/img`, `sites/apex/public/img`, `sites/porsche-911/img`, `sites/faixa-vermelha/img`, `sites/skyline-motors` (R34 em 192 quadros recortados, mas a traseira sai cortada nos quadros de lado), `sites/katraka/img/raiox-lateral.jpg` (Fusca de perfil), `sites/fusca-itamar/modelo/fusca.glb` (3D). Perfis laterais limpos: `porsche-911/img/gt3rs-prata.jpg`, `katraka/img/raiox-lateral.jpg`, `scuro/img/d-f8-side.webp` (escura, só serve à noite).
+- Recorte de fundo aqui: `gudev/ferramentas/recortar_fundo.py` (modelo vem do npm; o Hugging Face dá 403).
+- Foto pequena (580 px) ainda é limite: pra site de verdade, pedir ao Davi perfil lateral grande (≥ 1600 px) e de frente/traseira.
