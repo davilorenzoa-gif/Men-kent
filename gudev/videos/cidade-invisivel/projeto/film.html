@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GUDEV · The Invisible City</title>
+<style>
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-300.ttf);font-weight:300}
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-400.ttf);font-weight:400}
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-500.ttf);font-weight:500}
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-600.ttf);font-weight:600}
+@font-face{font-family:JB;src:url(assets/fonts/JetBrainsMono-Regular.ttf);font-weight:400}
+@font-face{font-family:JB;src:url(assets/fonts/JetBrainsMono-Medium.ttf);font-weight:500}
+html,body{margin:0;background:#000;overflow:hidden;width:100%;height:100%}
+#c{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+#ov{position:fixed;inset:0;pointer-events:none;color:#efeeec;text-shadow:0 0 .5em rgba(0,0,0,.75),0 0 1.4em rgba(0,0,0,.5)}
+.tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1.08}
+.big{font-family:IT;font-weight:600;letter-spacing:-.005em;text-transform:uppercase}
+.mono{font-family:JB;font-weight:500;letter-spacing:.32em;text-transform:uppercase}
+.tx .ln{display:block}
+.tx .ln>span{display:inline-block}
+.lab{position:absolute;font-family:JB;font-weight:500;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap}
+.lab.bg{background:rgba(0,0,0,.55);padding:.55em .9em .55em .7em;border-radius:2px}
+.lab b{display:inline-block;width:1.6em;height:2px;background:#ff2b1c;vertical-align:middle;margin-right:.9em;transform-origin:left}
+.lb{position:absolute;left:0;right:0;background:#000}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ov"></div>
+<script type="module" src="film.js"></script>
+</body>
+</html>
