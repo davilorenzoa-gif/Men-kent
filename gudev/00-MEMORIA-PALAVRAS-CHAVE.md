@@ -412,3 +412,7 @@ Recriado do zero pela prévia ao vivo + painel do Originkit em `gudev/efeitos/az
 ## 03/12/2026: Wordmark vetorial (Vector Wordmark)
 Palavras: Vector Wordmark, wordmark vetorial, VECTOR, contorno pontilhado, pen tool, rig da caneta, alças, coordenadas, canvas 2D, destination-out.
 Recriado do zero pela prévia ao vivo + painel do Originkit em `gudev/efeitos/wordmark-vetorial.html`. Obs.: no Playwright o "mouse" começa em (0,0) e dispara pointermove; no celular de verdade não acontece. Detalhe no `03`.
+
+## 03/12/2026: Memorizar referências e escolher efeito sozinho
+Palavras: memorizar referências, catálogo do Originkit, 1023 efeitos, curadoria por nicho, originkit_sugerir.py, escolher efeito sozinho, JA_TEMOS.
+O Davi pediu pro Claude memorizar as referências do Originkit e escolher sozinho os efeitos de cada site. Feito: ferramenta `gudev/ferramentas/originkit_sugerir.py` (catálogo ao vivo, 38 nichos com sinônimos em português, marca o que já temos, `--leve`, `--busca`), curadoria por nicho no `10` e passo 2 do "Quando pedirem um site" no `CLAUDE.md`. O catálogo em si não vai pro repo (público; é deles).
