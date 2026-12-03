@@ -674,19 +674,19 @@ function buildTexts() {
   // ATO 4 · a assinatura
   txt({ t0: T.hall + .25, t1: T.logo - .1, lines: ['Seu negócio não precisa', 'ser mais um.'], size: 68, y: VERT ? .13 : .2 + lb, stag: .35, fi: .5, fo: .35 });
   txt({ t0: 43.87, t1: T.logo - .1, lines: ['Sua presença digital', 'também não.'], size: 68, y: VERT ? .245 : .36 + lb, stag: .35, fi: .5, fo: .35, color: '#ffffff' });
-  txt({ t0: T.tag, t1: T.fin, lines: ['Criação de experiências digitais.'], cls: 'big lite', size: VERT ? 40 : 36, y: VERT ? .69 : .74, fi: .7, fo: .5 });
-  txt({ t0: T.tag + .7, t1: T.fin, lines: ['@gudev.ofc  ·  (11) 96465-0141'], cls: 'mono', size: 24, y: VERT ? .79 : .86 - lb, fi: .7, fo: .5 });
+  txt({ t0: T.tag, t1: T.fin, lines: ['Criação de experiências digitais.'], cls: 'big lite', size: VERT ? 48 : 40, y: VERT ? .69 : .74, fi: .7, fo: .5 });
+  txt({ t0: T.tag + .7, t1: T.fin, lines: ['@gudev.ofc  ·  (11) 96465-0141'], cls: 'mono', size: 28, y: VERT ? .79 : .86 - lb, fi: .7, fo: .5 });
 }
 
 // ------------------------------------------------------------- os três sites: mundo real → varredura → aparelho → close
 // dev: aparelho; j: quadros do vídeo do aparelho (começo, fim); pose final (escala, centro); close: sequência, foco e movimento
 const SITES = [
   { k: 'katraka', clip: 'farol_liga', off: 0, w: T.w1, s: T.s1, d: T.d1, c: T.c1, e: T.w2, dev: 'iph', seq: 'katraka', j: [44, 82], sc: [1.0, 1.05], cy: 1000,
-    close: { seq: 'katraka_hero', anim: 1, f0: [.5, .5], f1: [.5, .64], d0: 2.25, d1: 1.85, ry: [.32, .18], rx: -.06, az: [.05, -.02], blur: .05 } },
+    close: { seq: 'katraka_hero', anim: 1, f0: [.5, .52], f1: [.5, .64], d0: 2.95, d1: 2.5, ry: [.32, .18], rx: -.06, az: [.05, -.02], blur: .05 } },
   { k: 'andrade', clip: 'solda', off: .30, w: T.w2, s: T.s2, d: T.d2, c: T.c2, e: T.w3, dev: 'mac', seq: 'andrade', j: [33, 60], sc: [.84, .87], cy: 960,
     close: { seq: 'andrade', anim: 0, f0: [.64, .52], f1: [.7, .55], d0: 1.55, d1: 1.2, ry: [-.36, -.22], rx: .08, az: [0, 0], blur: .045 } },
   { k: 'pecai', clip: 'rua2', off: 0, w: T.w3, s: T.s3, d: T.d3, c: T.c3, e: T.hall, dev: 'iph', seq: 'pecai', j: [44, 6], sc: [1.0, 1.05], cy: 1000,
-    close: { seq: 'pecai_msg', anim: 1, f0: [.5, .7], f1: [.5, .78], d0: 3.1, d1: 2.6, ry: [-.3, -.16], rx: -.06, az: [0, 0], blur: .05 } },
+    close: { seq: 'pecai_msg', anim: 1, f0: [.5, .7], f1: [.5, .76], d0: 3.9, d1: 3.35, ry: [-.3, -.16], rx: -.06, az: [0, 0], blur: .05 } },
 ];
 const STAP = [];   // toques da Péçaí (do meta da gravação)
 function tapAt(t) {

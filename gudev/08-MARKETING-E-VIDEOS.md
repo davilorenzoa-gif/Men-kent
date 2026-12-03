@@ -195,6 +195,14 @@ Ordem sugerida: 5, 1, 8, depois intercalar Google (2, 3, 6) com site (4, 7, 9).
 - Tema sensível da música: nada de caricatura; o "ela/ele" é sobre quem empreende.
 - Trecho com Originkit: Triangle Type Tunnel (túnel) e Appear Text (abertura), recriados do zero.
 
+## Director's Cut 2.0 da Cidade Invisível (03/12/2026, versão principal)
+`gudev/videos/cidade-invisivel/gudev-cidade-invisivel-2.mp4` (51,6 s). Roteiro e "refazer" no README da pasta.
+- **Site em vídeo = o site FUNCIONANDO, não passando.** Escolher uma função real de cada site e fazer cair no tempo da música: o interruptor do farol da Katraka (4 estágios em 4 tempos), o processo da Andrade (corte, dobra, armação, entrega), as caixas empilhando no palete da Péçaí (um toque por tempo). Fecha com close no que vende (botão/mensagem do WhatsApp).
+- **Gravar com o relógio da página controlado** (`projeto/capturar-sites2.js`): `page.clock.install()` segura timers/rAF (GSAP, rolagem, canvas) e as animações de CSS são pausadas e avançadas à mão (`document.getAnimations()`), 1/30 s por quadro. Lenis bloqueado (rolagem nativa). O GSAP da Péçaí vem do cdnjs, que é bloqueado aqui: servir a mesma versão do npm (o hash SRI confere).
+- **Aparelho real + site no render:** os vídeos em fundo verde do Davi viram quadros sem verde com os 4 cantos da tela medidos (`aparelhos2.py`); o shader encaixa o site por homografia (cantos arredondados, ilha, reflexo do vidro). Assim a tela cheia "recua" e vira a tela do celular sem corte, e o mesmo shader faz o close (site num plano 3D com foco raso). MacBook: na varredura a tela ocupa a largura (cobrir a altura corta o site).
+- **Ponte mundo real → site:** objeto parecido no mesmo lugar do quadro (farol de verdade → farol do Fusca no site); a linha vermelha da varredura revela a tela.
+- Nos aparelhos e closes: sem tone map, aberração quase zero, bloom só no muito claro (cor do site fiel).
+
 ## Filme de marca "THE INVISIBLE CITY" (03/12/2026, produzido)
 `gudev/videos/cidade-invisivel/gudev-cidade-invisivel.mp4` (41,4 s, vertical). Prompt do Davi (noir futurista, vigilância analógica, pulso vermelho, fachadas virando experiências digitais, túnel, logo metálico, "NOT ENOUGH TO EXIST. BE SEEN.") + música de referência. Roteiro e "por que cada plano existe" no README da pasta.
 - **Receita nova: vídeo real de banco + 3D no mesmo render.** Planos reais do Mixkit (cidade, barbearia, oficina, serralheria, rua, câmera de segurança) entram como sequência de quadros num shader (cor, pulso, varredura) e as cenas que não existem (parede de CRT, salão das telas, túnel, logo) são Three.js. O real dá a credibilidade; o código faz o que a câmera não filma.

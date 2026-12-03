@@ -15,6 +15,8 @@
 
 **Som:** a mesma música, agora até 49,5 s; efeitos novos sincronizados (chave do farol, vergalhão, toque + caixa assentando, varredura) e **vento em toda aproximação e afastamento**. `gudev-cidade-invisivel-2-efeitos.m4a` = só os efeitos.
 
+**Pendências da 2.0:** (1) ouvir no celular (o Claude mede, não ouve); (2) música de terceiro: pra anúncio pago, trocar por licenciada mantendo o `-2-efeitos.m4a`; (3) ok dos donos de Katraka, Andrade e Péçaí antes de anúncio pago; (4) as fotos do farol da Katraka e dos potes da Péçaí são as "ilustrativas" que já estão nos sites.
+
 Refazer a 2.0 (depois dos passos da 1.0): `npm i` · `node capturar-sites2.js` · aparelhos (recorte → `nitidez_ia.py` → `python3 aparelhos2.py <upscale> celular assets/ap2/iph` e `notebook assets/ap2/mac`; iPhone quadros 72–160 recorte x 276–460 y 20–396, MacBook 110–180 x 216–520 y 104–330) · `python3 audio2.py && bash normalizar.sh audio2_bruto.wav audio2.wav` · `bash renderizar2.sh` · `FR=fr2_1080x1920 bash juntar.sh 1080x1920 ../gudev-cidade-invisivel-2.mp4 audio2.wav`. Quadros soltos: `FILM=film2.html STILLS=stills2 node render.js stills 27,33,39`.
 
 ---
