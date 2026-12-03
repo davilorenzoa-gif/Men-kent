@@ -194,3 +194,9 @@ Ordem sugerida: 5, 1, 8, depois intercalar Google (2, 3, 6) com site (4, 7, 9).
 - **Receita que funcionou:** medir as batidas (librosa) e ler o tempo de cada palavra da letra no vídeo de referência (folha de quadros a 5 q/s com o tempo escrito). Os nossos textos entram nas batidas; as piadas vêm de palavras da letra no momento exato em que são cantadas (PREJUÍZO, DAVI), sem inventar letra.
 - Tema sensível da música: nada de caricatura; o "ela/ele" é sobre quem empreende.
 - Trecho com Originkit: Triangle Type Tunnel (túnel) e Appear Text (abertura), recriados do zero.
+
+## Filme de marca "THE INVISIBLE CITY" (03/12/2026, produzido)
+`gudev/videos/cidade-invisivel/gudev-cidade-invisivel.mp4` (41,4 s, vertical). Prompt do Davi (noir futurista, vigilância analógica, pulso vermelho, fachadas virando experiências digitais, túnel, logo metálico, "NOT ENOUGH TO EXIST. BE SEEN.") + música de referência. Roteiro e "por que cada plano existe" no README da pasta.
+- **Receita nova: vídeo real de banco + 3D no mesmo render.** Planos reais do Mixkit (cidade, barbearia, oficina, serralheria, rua, câmera de segurança) entram como sequência de quadros num shader (cor, pulso, varredura) e as cenas que não existem (parede de CRT, salão das telas, túnel, logo) são Three.js. O real dá a credibilidade; o código faz o que a câmera não filma.
+- **Montar a história na estrutura da música:** a parte só instrumental (0–21,7 s) é a cidade "invisível"; a voz entra junto com o pulso vermelho. Música abafada quando a cena pede distância (abertura, dentro da TV, final) e corte seco no silêncio da frase final.
+- **Match cut que funciona:** o ponto da TV desligando vira o pulso vermelho; a tela cheia do site vira uma tela num salão quando a câmera recua.
