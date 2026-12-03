@@ -20,13 +20,13 @@ const [, , mode, a, b, fps] = process.argv;
   const pg = await br.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   pg.on('console', m => { if (['error', 'warning'].includes(m.type())) console.log(m.type().toUpperCase(), m.text().slice(0, 300)); });
   pg.on('pageerror', e => console.log('PAGEERR', e.message));
-  await pg.goto(`http://127.0.0.1:${port}/film.html?w=${W}&h=${H}&lb=${process.env.LB||0}`);
+  await pg.goto(`http://127.0.0.1:${port}/${process.env.FILM||"film.html"}?w=${W}&h=${H}&lb=${process.env.LB||0}`);
   await pg.evaluate(() => window.ready);
   const tag = `${W}x${H}`;
   if (mode === 'events') {
     fs.writeFileSync('events.json', JSON.stringify(await pg.evaluate(() => window.EVENTS), null, 1)); console.log('events.json');
   } else if (mode === 'stills') {
-    const dir = `stills/${tag}`; fs.mkdirSync(dir, { recursive: true });
+    const dir = process.env.STILLS || `stills/${tag}`; fs.mkdirSync(dir, { recursive: true });
     for (const t of a.split(',')) {
       const t0 = Date.now(); await pg.evaluate(t => seek(t), +t);
       await pg.screenshot({ path: `${dir}/s${(+t).toFixed(2)}.jpg`, type: 'jpeg', quality: 88 });
