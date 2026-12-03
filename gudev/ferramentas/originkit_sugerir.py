@@ -31,6 +31,10 @@ JA_TEMOS = {
     "glimmer-vale": "sites/margarida (cena inteira)",
     "wax-seal": "sites/lacre",
     "liquid-burn-reveal": "sites/lacre",
+    "sunset-velocity": "sites/poente (estrada que vira o site)",
+    "rain-puddle": "sites/poente (poça que espelha o carro)",
+    "liquid-chrome": "sites/poente (cromo na cor do carro)",
+    "metal-text": "sites/poente (nome cromado, CSS)",
 }
 
 # Nicho (português) -> palavras em inglês que o catálogo usa. Peso 2 = muito ligado ao nicho.
