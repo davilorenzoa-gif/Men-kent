@@ -2,9 +2,19 @@
 
 Edição de marca da GuDev na faixa "Mãe Solteira" (03/12/2026), no estilo do vídeo de referência do Davi (palavra gigante por batida, serifa pesada, fundos alternando preto/branco/cinza) + vermelho e cromo.
 
+## 2.0 (03/12/2026): versão principal
+Feedback do Davi: legibilidade, CTA e aparelhos. Os detalhes de CTA, legibilidade e testes A/B estão no **`ESTRATEGIA.md`**.
+- **Aparelhos de verdade:** o celular e o notebook em código saíram. Entraram os vídeos de iPhone e MacBook em fundo verde que o Davi mandou (gratuitos, liberados pela Apple, segundo ele) em `projeto/assets/aparelhos/`. Passos: recorte em volta do aparelho → Real-ESRGAN 4× (`gudev/ferramentas/nitidez_ia.py`) → `projeto/aparelhos.py` (tira o verde, acha a tela preta, encaixa o site em perspectiva com ilha/entalhe e reflexo) → `assets/ap/<site>-cel|nb/*.webp` com alfa.
+- Grade 2×3 trocando na batida inteira, duplicação de texto mais fraca, texto fora da área da legenda do app, rótulos maiores.
+- **Final com CTA:** logo → SEU NEGÓCIO MERECE MAIS. → botão (40,05 s) + 0,8 s parado depois da música (42,8 s no total).
+
 | Arquivo | O que é |
 |---|---|
-| `gudev-mae-solteira.mp4` | **Principal.** 1080×1920, 30 q/s, 41,98 s, áudio da faixa original |
+| `gudev-mae-solteira-2.mp4` | **Principal.** 42,8 s, final "CHAMA NO WHATSAPP (11) 96465-0141 · manda: QUERO MEU SITE" |
+| `gudev-mae-solteira-2-bio.mp4` | Final "LINK NA BIO · @gudev.ofc" |
+| `gudev-mae-solteira-2-coment.mp4` | Final "COMENTA "SITE" · a gente te chama" (TikTok) |
+
+A 1.0 (41,98 s, sem CTA, aparelhos em código) fica no histórico do git.
 | `projeto/` | Código: `film.html` + `film.js` (2D + Three.js, quadro a quadro), `render.js`, `juntar.sh`, `capturar-sites.js` |
 
 ## Música
@@ -47,8 +57,16 @@ Edição de marca da GuDev na faixa "Mãe Solteira" (03/12/2026), no estilo do v
 cd projeto && npm i
 node capturar-sites.js                     # telas dos sites → assets/sites/
 # colocar a faixa em assets/musica-referencia.m4a (áudio do vídeo de referência, não fica no repo)
-for k in 0 1 2 3; do node render.js seq $((k*630)) $((k*630+630)) 60 & done; wait
-bash juntar.sh ../gudev-mae-solteira.mp4
+# aparelhos: extrair quadros dos vídeos verdes, recortar (iPhone x 270–466, y 16–400; MacBook x 210–526, y 100–336),
+# nitidez_ia.py quadros ... e então, por exemplo:
+python3 aparelhos.py <upscale_iphone> celular katraka-m 75 160 assets/ap/katraka-cel 0 70
+python3 aparelhos.py <upscale_iphone> celular pecai-m 300 378 assets/ap/pecai-cel 0 70
+python3 aparelhos.py <upscale_iphone> celular andrade-m 75 160 assets/ap/andrade-cel 0 60
+python3 aparelhos.py <upscale_iphone> celular pecai-m 75 160 assets/ap/pecai-cel2 10 80
+python3 aparelhos.py <upscale_macbook> notebook andrade-d 120 177 assets/ap/andrade-nb 0 44
+for k in 0 1 2 3; do node render.js seq $((k*642)) $((k*642+642)) 60 & done; wait
+bash juntar.sh ../gudev-mae-solteira-2.mp4
+for c in bio coment; do CTA=$c OUT=fr_$c node render.js seq 2340 2568 60; bash juntar.sh ../gudev-mae-solteira-2-$c.mp4 $c; done
 ```
 `node render.js stills 11.2,26.7` tira quadros soltos pra conferir.
 
