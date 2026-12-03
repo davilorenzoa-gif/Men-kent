@@ -404,3 +404,7 @@ Originkit liberado (03/12): site, CDN, login e Supabase abrem daqui; prévia ao 
 ## 03/12/2026: Tecla de vidro (Single Glass Keyboard)
 Palavras: teclado de vidro único, Single Glass Keyboard, tecla de vidro, keycap, ctrl, tecla oca, aperta sozinha, faixas de estúdio, prévia ao vivo, painel do Originkit.
 1º efeito feito com o site do Originkit liberado: prévia ao vivo + painel estudados no Playwright e recriado do zero em `gudev/efeitos/tecla-de-vidro.html`. Comparado lado a lado com a prévia a cada ajuste. Detalhe no `03`.
+
+## 03/12/2026: Azulejo de pelúcia (Plush Tile)
+Palavras: azulejo de pelúcia, Plush Tile, pelúcia, pelo, almofada, ícone de app peludo, redemoinho, logo em pelúcia, drawArraysInstanced sem buffer, gl_InstanceID.
+Recriado do zero pela prévia ao vivo + painel do Originkit em `gudev/efeitos/azulejo-de-pelucia.html`; testado com logo de teste (botão "Usar imagem"). Detalhe no `03`.
