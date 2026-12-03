@@ -136,3 +136,6 @@ O Davi quer que o Claude **escolha por conta própria** os efeitos e referência
 - **Tecnologia / app / software:** ascii-planet ⚡, ascii-rain ⚡, ascii-tunnel ▲, two-reaching-hands ⚡ (as mãos da Criação em caracteres), single-glass-keyboard ◆.
 - **Esotérico / tarô / astrologia:** cosmic-orb ◆ (**já temos: orbe-cosmico**), accretion-disc-02 ◆, bokeh-particle-galaxy ◆, glyph-meadow ◆, starlit-glyphfield ⚡.
 - **Serve pra qualquer comércio (fotos do cliente):** compare-slider ⚡, hover-image-reveal ⚡, dynamic-grid-gallery ⚡, frost-glass-card ⚡, blurcarousel ⚡, magazine-flip (cardápio que vira página). Loader quase nunca (atrasa o cliente).
+
+## Em vídeo (03/12/2026)
+- `triangle-type-tunnel` e `appear-text` recriados do zero no vídeo `gudev/videos/mae-solteira/` (túnel em Three.js, abertura em canvas 2D). Lição: o túnel some se a câmera fica bem na ponta das paredes; deixar as paredes passarem atrás da câmera. Névoa (`THREE.Fog`) apagou tudo no SwiftShader: escurecer o fundo do túnel no 2D.

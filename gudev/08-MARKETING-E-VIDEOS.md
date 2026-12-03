@@ -188,3 +188,9 @@ Ordem sugerida: 5, 1, 8, depois intercalar Google (2, 3, 6) com site (4, 7, 9).
 - **2.0 (01/12/2026, versão principal):** 33,6 s na música do Davi. Receita de comercial que vende: **logo no 1º tempo forte** (gancho de marca), metáfora curta (o digital não para), **prova** (3 projetos reais com um destaque cada de uma função que o site tem de verdade), frase de valor, e **chamada que vira ação na tela** ("a um clique de distância" + cursor clicando o botão "Solicite seu projeto" + WhatsApp e @). Detalhes no README da pasta.
 - **3.0 (01/12/2026, versão principal):** 34 s, trilha original. O que elevou: **um momento WOW que amarra o portfólio** (salão escuro com as telas dos sites flutuando e uma luz laranja levando até o logo), **luz própria de cada cliente** (as cores da marca dele nos reflexos do aparelho), **transição com motivo** (feixe de luz cruzando a tela no chicote, o logo que se parte vira as camadas de interface) e cortar o que era bonito mas abstrato (o Möbius). Regra: cada frase com o seu momento e longe das telas (texto do salão no chão escuro ou no alto, depois que as telas passam).
 
+
+## Edição "GUDEV × MÃE SOLTEIRA" (03/12/2026, produzido)
+`gudev/videos/mae-solteira/gudev-mae-solteira.mp4` (42 s, vertical). Estilo do vídeo de letra que o Davi mandou: uma palavra gigante por batida, serifa pesada (Playfair Display Black), fundos alternando preto/branco/cinza, vermelho só nos golpes. Roteiro e tempos no README da pasta.
+- **Receita que funcionou:** medir as batidas (librosa) e ler o tempo de cada palavra da letra no vídeo de referência (folha de quadros a 5 q/s com o tempo escrito). Os nossos textos entram nas batidas; as piadas vêm de palavras da letra no momento exato em que são cantadas (PREJUÍZO, DAVI), sem inventar letra.
+- Tema sensível da música: nada de caricatura; o "ela/ele" é sobre quem empreende.
+- Trecho com Originkit: Triangle Type Tunnel (túnel) e Appear Text (abertura), recriados do zero.
