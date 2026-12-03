@@ -96,3 +96,8 @@ Ideias de nicho (usar só se o cliente combinar):
 - `GET /v1/me`: confere a chave, não gasta cota.
 - `GET /v1/components/<nome>`: o código. **Gasta cota (3/dia no grátis).**
 - Prévias (`preview.mp4` e `preview.poster`, 898 itens) ficam em `cdn.originkit.dev`, **bloqueado na rede deste ambiente**. Liberando esse host, dá pra ver o vídeo de qualquer efeito e recriar do zero sem gastar cota (como o Glass Icon e o Cosmic Orb, em `gudev/efeitos/`).
+
+## Opções de cada componente no site (03/12/2026, gravação de tela do Davi)
+O botão "Obter este componente" abre: variante (ex.: "Variante 1") e método de instalação **CLI, Código, Framer, MCP e Prompt de IA**. Segundo o Davi, em vários componentes alguma dessas opções é grátis. O **Prompt de IA** é o caminho pra recriar sem gastar cota: o Davi copia o texto + manda print ou vídeo do efeito, e o Claude faz do zero (como o Glass Icon e o Orbe cósmico).
+- Daqui o Claude **não abre o originkit.dev** (bloqueado na rede do ambiente) e o CLI/API não tem rota de prompt (conferido no pacote `originkit` 0.2.27: só `/v1/registry`, `/v1/me` e `/v1/components/<nome>`). Pra abrir o site direto, liberar `originkit.dev` e `cdn.originkit.dev` no ambiente.
+- Texto do prompt vale como referência; código original copiado do site continua fora do repo (público).
