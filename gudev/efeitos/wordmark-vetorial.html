@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wordmark vetorial · efeito GuDev</title>
+<!--
+  Wordmark vetorial (GuDev, 03/12/2026). Feito do zero olhando a prévia ao vivo e o painel do
+  "Vector Wordmark" do Originkit (nada do código deles). Canvas 2D, sem biblioteca: leve no celular.
+  - Palavra grande com degradê. Num círculo que segue o cursor (com amortecimento), o preenchimento
+    some e a letra vira o contorno pontilhado do vetor, como se a gente "abrisse" o arquivo da marca.
+  - Por cima, o rig da caneta: ponto âncora, alças tracejadas e 3 caixas com coordenadas que flutuam.
+  - Sem mouse, o círculo passeia sozinho.
+  TROQUE AQUI: bloco CONFIG.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden}
+body{touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<h1 id="titulo">VECTOR</h1>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+// ── TROQUE AQUI ──────────────────────────────────────────────
+const CONFIG = {
+  texto: "VECTOR",
+  fonte: '800 {px}px Inter, "Helvetica Neue", Arial, sans-serif',
+  largura: 0.9,          // quanto da largura da tela a palavra ocupa
+  fundo: "#000000",
+  corTexto: "#ffffff",   // topo do degradê
+  sombra: "#ffffff",     // base do degradê (escurecida)
+  destaque: "#ffffff",   // pontilhado, alças e legendas
+  alcance: 290,          // raio do círculo (px de tela, no celular 70%)
+  velocidade: 50,        // 0 a 100: passeio sozinho e flutuação das caixas
+  amortecimento: 60,     // 0 a 100: quanto o círculo "atrasa" atrás do cursor
+  caixa: [109, 27],      // [lado das caixas do rig, tamanho da legenda]
+  legendas: true,        // coordenadas nas caixas
+};
+// ────────────────────────────────────────────────────────────
+
+document.getElementById("titulo").textContent = CONFIG.texto;
+const cv = document.getElementById("c");
+const ctx = cv.getContext("2d");
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// camadas prontas: palavra cheia e palavra em vetor (pontilhado)
+const cheia = document.createElement("canvas"), vetor = document.createElement("canvas"), tmp = document.createElement("canvas");
+let W = 0, H = 0, dpr = 1, fontPx = 100, base = 0;
+
+function hexA(h, a){ const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; }
+function mixHex(a, b, t){
+  const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16);
+  const c = [16, 8, 0].map(s => Math.round(((A >> s) & 255) * (1 - t) + ((B >> s) & 255) * t));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+function prepara(){
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  for (const c of [cv, cheia, vetor, tmp]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  // tamanho da fonte: a palavra ocupa "largura" da tela
+  const g = cheia.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.font = CONFIG.fonte.replace("{px}", 100);
+  const w100 = g.measureText(CONFIG.texto).width;
+  fontPx = Math.min(100 * W * CONFIG.largura / w100, H * 0.42);
+  const font = CONFIG.fonte.replace("{px}", fontPx.toFixed(1));
+  base = H / 2 + fontPx * 0.36;
+  const topo = base - fontPx * 0.73, pe = base;
+
+  // 1) cheia: degradê de cima pra baixo
+  g.clearRect(0, 0, W, H);
+  g.font = font; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  const gr = g.createLinearGradient(0, topo, 0, pe);
+  gr.addColorStop(0, CONFIG.corTexto);
+  gr.addColorStop(1, mixHex(CONFIG.sombra, "#000000", 0.5));
+  g.fillStyle = gr;
+  g.fillText(CONFIG.texto, W / 2, base);
+
+  // 2) vetor: miolo quase preto com um resto do degradê + contorno pontilhado
+  const v = vetor.getContext("2d");
+  v.setTransform(dpr, 0, 0, dpr, 0, 0);
+  v.clearRect(0, 0, W, H);
+  v.font = font; v.textAlign = "center"; v.textBaseline = "alphabetic";
+  const gv = v.createLinearGradient(W * 0.2, 0, W * 0.8, 0);
+  gv.addColorStop(0, "rgba(255,255,255,0.07)"); gv.addColorStop(0.5, "rgba(255,255,255,0.0)"); gv.addColorStop(1, "rgba(255,255,255,0.07)");
+  v.fillStyle = gv; v.fillText(CONFIG.texto, W / 2, base);
+  v.setLineDash([0.01, Math.max(2.6, fontPx * 0.021)]);
+  v.lineCap = "round";
+  v.lineWidth = Math.max(1.1, fontPx * 0.0085);
+  v.strokeStyle = hexA(CONFIG.destaque, 0.72);
+  v.strokeText(CONFIG.texto, W / 2, base);
+}
+
+// ── movimento ──
+let ax = innerWidth * 0.35, ay = innerHeight * 0.5, tx = ax, ty = ay, temMouse = false, ultimoMov = -9;
+cv.addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; temMouse = true; ultimoMov = time; });
+cv.addEventListener("pointerdown", e => { tx = e.clientX; ty = e.clientY; temMouse = true; ultimoMov = time; });
+cv.addEventListener("pointerleave", () => { temMouse = false; });
+addEventListener("resize", prepara);
+
+// 3 caixas do rig: cada uma com seu canto de ancoragem e sua órbita
+const CAIXAS = [
+  { ox: -0.95, oy: -0.85, f: 0.37, ph: 0.0, esc: 1.0 },
+  { ox: 0.35, oy: -1.25, f: 0.29, ph: 2.1, esc: 1.0 },
+  { ox: 0.1, oy: 0.25, f: 0.33, ph: 4.0, esc: 1.0 },
+];
+
+let time = 0, last = performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (document.hidden) return;
+  const vel = CONFIG.velocidade / 50;
+  time += dt * (reduz ? 0.25 : 1);
+  // sem mouse (ou parado há 4 s no celular): passeia pela palavra
+  if (!temMouse || time - ultimoMov > 4) {
+    tx = W / 2 + Math.sin(time * 0.31 * vel) * W * 0.32;
+    ty = H / 2 + Math.sin(time * 0.47 * vel + 1.0) * fontPx * 0.25;
+  }
+  const k = 1 - Math.pow(CONFIG.amortecimento / 100 * 0.985, dt * 60);
+  ax += (tx - ax) * k; ay += (ty - ay) * k;
+  const R = CONFIG.alcance * (W < 700 ? 0.7 : 1) * Math.min(1, fontPx / 160 + 0.35);
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = CONFIG.fundo; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(cheia, 0, 0);
+  // abre o círculo: apaga o cheio com borda macia...
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const rg = ctx.createRadialGradient(ax, ay, R * 0.55, ax, ay, R);
+  rg.addColorStop(0, "rgba(0,0,0,1)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(ax, ay, R, 0, Math.PI * 2); ctx.fill();
+  // ...e põe o vetor só dentro dele
+  const t = tmp.getContext("2d");
+  t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = "source-over";
+  t.clearRect(0, 0, tmp.width, tmp.height);
+  t.drawImage(vetor, 0, 0);
+  t.setTransform(dpr, 0, 0, dpr, 0, 0);
+  t.globalCompositeOperation = "destination-in";
+  const rg2 = t.createRadialGradient(ax, ay, R * 0.5, ax, ay, R);
+  rg2.addColorStop(0, "rgba(0,0,0,1)"); rg2.addColorStop(1, "rgba(0,0,0,0)");
+  t.fillStyle = rg2; t.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "destination-over";       // atrás do que sobrou do cheio
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(tmp, 0, 0);
+  ctx.fillStyle = CONFIG.fundo; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.globalCompositeOperation = "source-over";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // ── rig da caneta ──
+  const ac = CONFIG.destaque;
+  const [bw0, bh0] = CONFIG.caixa;
+  const esc = W < 700 ? 0.7 : 1;
+  const bw = bw0 * esc, bh = bw0 * esc;   // caixas quadradas (o 2º número fica pro tamanho da letra da legenda)
+  ctx.lineWidth = 1;
+  const pontos = CAIXAS.map((c, i) => {
+    const wob = reduz ? 0 : 1;
+    const x = ax + c.ox * R * 0.7 + Math.sin(time * c.f * vel + c.ph) * 26 * wob;
+    const y = ay + c.oy * R * 0.55 + Math.cos(time * c.f * 1.3 * vel + c.ph) * 18 * wob;
+    return { x, y };
+  });
+  // alças tracejadas: da âncora até o canto de cada caixa
+  ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = hexA(ac, 0.42);
+  for (const p of pontos) { ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+  // caixas (a de baixo some em degradê, como no original)
+  ctx.setLineDash([]);
+  pontos.forEach((p, i) => {
+    const x = p.x, y = p.y;
+    if (i === 2) {
+      const gb = ctx.createLinearGradient(0, y, 0, y + bh);
+      gb.addColorStop(0, hexA(ac, 0.42)); gb.addColorStop(1, hexA(ac, 0));
+      ctx.strokeStyle = gb;
+    } else ctx.strokeStyle = hexA(ac, 0.42);
+    ctx.strokeRect(Math.round(x) + 0.5, Math.round(y) + 0.5, bw, bh);
+    ctx.fillStyle = hexA(ac, 0.9);
+    ctx.fillRect(x - 2.5, y - 2.5, 5, 5);
+    if (CONFIG.legendas) {
+      ctx.font = `${Math.round(bh0 * 0.42 * (W < 700 ? 0.9 : 1))}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
+      ctx.fillStyle = hexA(ac, 0.62);
+      ctx.textBaseline = "top"; ctx.textAlign = "left";
+      const cx = Math.round((x / W) * 100), cy = Math.round((y / H) * 100);
+      ctx.fillText(`${cx}, ${cy}`, x + 1, y + 4);
+    }
+  });
+  // âncora
+  ctx.strokeStyle = hexA(ac, 0.8); ctx.fillStyle = CONFIG.fundo;
+  ctx.fillRect(ax - 4, ay - 4, 8, 8); ctx.strokeRect(ax - 4 + 0.5, ay - 4 + 0.5, 8, 8);
+}
+
+prepara();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(prepara);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
