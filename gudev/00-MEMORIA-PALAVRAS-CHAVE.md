@@ -408,3 +408,7 @@ Palavras: teclado de vidro único, Single Glass Keyboard, tecla de vidro, keycap
 ## 03/12/2026: Azulejo de pelúcia (Plush Tile)
 Palavras: azulejo de pelúcia, Plush Tile, pelúcia, pelo, almofada, ícone de app peludo, redemoinho, logo em pelúcia, drawArraysInstanced sem buffer, gl_InstanceID.
 Recriado do zero pela prévia ao vivo + painel do Originkit em `gudev/efeitos/azulejo-de-pelucia.html`; testado com logo de teste (botão "Usar imagem"). Detalhe no `03`.
+
+## 03/12/2026: Wordmark vetorial (Vector Wordmark)
+Palavras: Vector Wordmark, wordmark vetorial, VECTOR, contorno pontilhado, pen tool, rig da caneta, alças, coordenadas, canvas 2D, destination-out.
+Recriado do zero pela prévia ao vivo + painel do Originkit em `gudev/efeitos/wordmark-vetorial.html`. Obs.: no Playwright o "mouse" começa em (0,0) e dispara pointermove; no celular de verdade não acontece. Detalhe no `03`.
