@@ -101,3 +101,9 @@ Ideias de nicho (usar só se o cliente combinar):
 O botão "Obter este componente" abre: variante (ex.: "Variante 1") e método de instalação **CLI, Código, Framer, MCP e Prompt de IA**. Segundo o Davi, em vários componentes alguma dessas opções é grátis. O **Prompt de IA** é o caminho pra recriar sem gastar cota: o Davi copia o texto + manda print ou vídeo do efeito, e o Claude faz do zero (como o Glass Icon e o Orbe cósmico).
 - Daqui o Claude **não abre o originkit.dev** (bloqueado na rede do ambiente) e o CLI/API não tem rota de prompt (conferido no pacote `originkit` 0.2.27: só `/v1/registry`, `/v1/me` e `/v1/components/<nome>`). Pra abrir o site direto, liberar `originkit.dev` e `cdn.originkit.dev` no ambiente.
 - Texto do prompt vale como referência; código original copiado do site continua fora do repo (público).
+
+## Site liberado no ambiente (03/12/2026)
+Liberados no ambiente "GuDev sites (fotos livres)": `originkit.dev`, `www.originkit.dev`, `cdn.originkit.dev`, `auth.originkit.dev` e `hybpyucdpsudibzbcshj.supabase.co` (sem os dois últimos a página dá "Something went wrong": é de lá que vem a prévia ao vivo e o login).
+- Página de cada efeito: `https://www.originkit.dev/components/<nome>`. Abre no Playwright (SwiftShader) com a **prévia rodando** e o **painel de opções** (ex.: Cosmic Orb: Size, Galaxy, Palette 4 cores, Background, Stars, Speed, Spin, Lens on/off, Amount, Lens Color). Esse painel é a melhor referência grátis: diz quais controles o efeito tem.
+- "Get this Component" mostra CLI, Code ("Copy Code"), Framer, MCP e AI Prompt. Sem login, o AI Prompt cai no mesmo texto do MCP ("use o MCP, não recrie"), então não traz descrição do efeito.
+- Fluxo pra recriar sem cota: abrir a página, tirar prints/vídeo da prévia em vários momentos e com o painel mexido, e fazer do zero. O módulo da prévia que o site baixa é código deles: não copiar nem subir no repo.
