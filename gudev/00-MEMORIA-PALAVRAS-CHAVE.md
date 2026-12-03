@@ -416,3 +416,7 @@ Recriado do zero pela prévia ao vivo + painel do Originkit em `gudev/efeitos/wo
 ## 03/12/2026: Memorizar referências e escolher efeito sozinho
 Palavras: memorizar referências, catálogo do Originkit, 1023 efeitos, curadoria por nicho, originkit_sugerir.py, escolher efeito sozinho, JA_TEMOS.
 O Davi pediu pro Claude memorizar as referências do Originkit e escolher sozinho os efeitos de cada site. Feito: ferramenta `gudev/ferramentas/originkit_sugerir.py` (catálogo ao vivo, 38 nichos com sinônimos em português, marca o que já temos, `--leve`, `--busca`), curadoria por nicho no `10` e passo 2 do "Quando pedirem um site" no `CLAUDE.md`. O catálogo em si não vai pro repo (público; é deles).
+
+## 03/12/2026: Site de carros "Poente" (teste do escolher efeito sozinho)
+Palavras: site de carros, Poente, clássicos esportivos, garagem fictícia, pôr do sol, estrada, relógio da rolagem, velocímetro, fastback, spider, perua, poça de chuva, reflexo, cromo líquido, Sunset Velocity, Rain Puddle, Liquid Chrome, Metal Text.
+O Davi pediu "um site de carros" pra testar se o Claude escolhe sozinho. Rodou `originkit_sugerir.py automotivo` + `--busca`, estudou as prévias ao vivo e recriou do zero em `sites/poente/` (prévia `poente-arquivo-unico.html`, 38 KB). WOWs e lições no `03`; efeitos marcados em `JA_TEMOS`.
