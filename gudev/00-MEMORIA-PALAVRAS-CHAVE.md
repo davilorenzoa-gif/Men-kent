@@ -400,3 +400,7 @@ Palavras: Cosmic Orb, orbe cósmico, galáxia na esfera, bola de cristal, nebulo
 O Davi perguntou se dá pra ver código e referência do Originkit: o catálogo (nome, descrição, tags, dependências) é grátis e aberto; código só pela cota (3/dia); os vídeos de prévia ficam em `cdn.originkit.dev`, bloqueado na rede do ambiente (dá pra liberar). Ele mandou o print do Cosmic Orb e foi feito do zero em `gudev/efeitos/orbe-cosmico.html`. Detalhe no `03`.
 Orbe v2 (mesmo dia): o Davi achou as bordas diferentes; refeito comparando lado a lado com o print ampliado (névoa leitosa em vez de anel arco-íris, dispersão só nas estrelas da borda, nebulosa em faixas). Palavras: borda leitosa, comparar lado a lado.
 Originkit liberado (03/12): site, CDN, login e Supabase abrem daqui; prévia ao vivo + painel de opções viram a referência pra recriar. Palavras: liberar rede, auth.originkit.dev, supabase, painel de opções, Lens, Amount.
+
+## 03/12/2026: Tecla de vidro (Single Glass Keyboard)
+Palavras: teclado de vidro único, Single Glass Keyboard, tecla de vidro, keycap, ctrl, tecla oca, aperta sozinha, faixas de estúdio, prévia ao vivo, painel do Originkit.
+1º efeito feito com o site do Originkit liberado: prévia ao vivo + painel estudados no Playwright e recriado do zero em `gudev/efeitos/tecla-de-vidro.html`. Comparado lado a lado com a prévia a cada ajuste. Detalhe no `03`.

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tecla de vidro · efeito GuDev</title>
+<!--
+  Tecla de vidro (GuDev, 03/12/2026). Feita do zero olhando a prévia ao vivo e o painel do
+  "Single Glass Keyboard" do Originkit (nada do código deles). WebGL2 puro, sem biblioteca.
+  - Tecla oca de verdade (paredes com espessura, topo côncavo, haste por dentro) por ray marching.
+  - O raio atravessa o vidro várias vezes (entra, sai, entra na parede de trás...) e cada cor
+    refrata um pouco diferente: as bordas abrem em arco-íris.
+  - Luzes de estúdio coloridas (laranja, rosa, azul, branca) que passeiam no vidro conforme a tecla gira.
+  - Gira sozinha, flutua e se aperta a cada poucos segundos; o mouse inclina; tocar aperta; arrastar gira.
+  TROQUE AQUI: bloco CONFIG.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden}
+body{touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.sem{position:fixed;inset:0;display:none;place-items:center;color:#fff;font:500 18px system-ui}
+.sem-gl .sem{display:grid}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Tecla de vidro girando. Toque para apertar, arraste para girar."></canvas>
+<div class="sem">ctrl</div>
+<script>
+// ── TROQUE AQUI ──────────────────────────────────────────────
+const CONFIG = {
+  legenda: "ctrl",                 // texto em cima da tecla (curto: "ctrl", "esc", "G", "⌘")
+  fonte: '400 {px}px Inter, "Helvetica Neue", Arial, system-ui, sans-serif',
+  corLegenda: "#ffffff",
+  fundo: "#000000",
+  tamanho: 0.62,       // tamanho na tela (no celular fica 30% maior)
+  dispersao: 50,       // 0 a 100: força do arco-íris nas bordas
+  velocidade: 50,      // 0 a 100: giro e flutuação
+  hover: 26,           // 0 a 100: quanto inclina pro mouse
+  apertaACada: 3.2,    // segundos entre um aperto e outro (0 = nunca sozinha)
+  luzes: ["#ff8a3a", "#ff4fc8", "#4a78ff"],  // laranja, rosa, azul do estúdio
+};
+// ────────────────────────────────────────────────────────────
+
+const cv = document.getElementById("c");
+const gl = cv.getContext("webgl2", { antialias: false, alpha: false });
+if (!gl) document.documentElement.classList.add("sem-gl");
+
+const VS = `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+out vec4 o;
+uniform vec2 uRes;
+uniform float uTime, uK, uDisp, uPress;
+uniform mat3 uInv;          // mundo -> tecla
+uniform vec3 uOff;          // posição da tecla (flutuar/apertar)
+uniform vec3 uL1, uL2, uL3, uBg, uLeg;
+uniform sampler2D uTxt;
+
+// ── a tecla ──
+// tronco de pirâmide de cantos arredondados: base 0.9, topo 0.62 (meia largura), altura -0.5..0.45
+float smax(float a, float b, float k){ float h = clamp(0.5 - 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) + k * h * (1.0 - h); }
+const vec2 SN = vec2(0.9449, 0.3276);           // normal das laterais (inclinação 0.28 em 0.95)
+float corpo(vec3 p, float enc){
+  vec3 a = abs(p);
+  float sx = dot(vec2(a.x, p.y), SN) - dot(vec2(0.9, -0.45), SN) + enc;
+  float sz = dot(vec2(a.z, p.y), SN) - dot(vec2(0.9, -0.45), SN) + enc;
+  float lados = smax(sx, sz, 0.09);
+  // topo côncavo (concha cilíndrica, como tecla de verdade)
+  float topo = p.y - (0.3 - enc) - 0.2 * dot(p.xz, p.xz);
+  return smax(lados, topo, 0.07);
+}
+float mapL(vec3 p){
+  float fora = smax(corpo(p, 0.0), -0.45 - p.y, 0.03);          // fecha embaixo
+  float dentro = corpo(p, 0.11);                                // o oco (aberto embaixo)
+  float casca = smax(fora, -dentro, 0.02);
+  // haste em cruz por dentro, presa no teto
+  vec3 q = p - vec3(0.0, 0.05, 0.0);
+  float h1 = max(max(abs(q.x) - 0.17, abs(q.z) - 0.045), abs(q.y) - 0.3);
+  float h2 = max(max(abs(q.z) - 0.17, abs(q.x) - 0.045), abs(q.y) - 0.3);
+  float cil = max(length(q.xz) - 0.13, abs(q.y) - 0.3);
+  float haste = max(min(min(h1, h2), cil), -max(length(q.xz) - 0.075, abs(q.y) - 0.32) + 0.0);
+  return casca;
+}
+float map(vec3 p){ return mapL(uInv * (p - uOff)) ; }
+vec3 nrm(vec3 p){
+  vec2 e = vec2(0.0012, 0.0);
+  return normalize(vec3(map(p + e.xyy) - map(p - e.xyy), map(p + e.yxy) - map(p - e.yxy), map(p + e.yyx) - map(p - e.yyx)));
+}
+
+// ── estúdio: escuro, com faixas de luz colorida ──
+float box(float az, float a0, float w){ float d = abs(mod(az - a0 + 3.14159, 6.28318) - 3.14159); return smoothstep(w, w * 0.55, d); }
+// faixa de luz com miolo quente (o centro estoura pra quase branco, como softbox de verdade)
+vec3 luz(vec3 cor, float az, float a0, float w){ return cor * box(az, a0, w) + vec3(1.0, 0.95, 0.9) * box(az, a0, w * 0.28) * 0.7; }
+vec3 env(vec3 d){
+  float az = atan(d.x, -d.z);
+  float y = d.y;
+  float alto = smoothstep(1.0, 0.7, y) * (0.75 + 0.25 * smoothstep(-1.0, 0.0, y));
+  vec3 c = uBg * 0.5 + vec3(0.002);
+  vec3 roxo = mix(uL2, uL3, 0.5);
+  // faixas verticais estreitas e fortes em volta toda (o estúdio do original)
+  c += luz(uL1, az, 2.5, 0.28) * alto * 2.4;
+  c += luz(uL2, az, -2.3, 0.26) * alto * 3.0;
+  c += luz(roxo, az, -1.55, 0.2) * alto * 2.6;
+  c += luz(uL3, az, 0.95, 0.16) * alto * 2.6;
+  c += luz(uL1, az, -0.7, 0.18) * alto * 1.8;
+  c += luz(uL2, az, 1.75, 0.18) * alto * 2.4;
+  c += vec3(1.0, 0.93, 0.88) * box(az, 0.2, 0.06) * alto * 4.0;
+  // atrás da tecla (o que se vê através do topo): mais faixas, senão o topo fica preto
+  c += luz(uL1, az, 0.5, 0.12) * alto * 2.6;
+  c += luz(uL2, az, -0.32, 0.11) * alto * 2.6;
+  c += luz(roxo, az, -0.05, 0.05) * alto * 2.0;
+  c += vec3(1.0, 0.93, 0.88) * box(az, 3.05, 0.05) * alto * 3.5;
+  // no alto, só duas barras brancas (teto inteiro branco deixava o topo cinza chapado)
+  c += vec3(1.0) * smoothstep(0.6, 0.85, y) * (box(az, 0.6, 0.1) + box(az, -2.6, 0.1)) * 2.0;
+  return c;
+}
+
+// marcha usando |distância| (serve dentro e fora do vidro)
+float marchA(vec3 ro, vec3 rd, float tmax){
+  float t = 0.0;
+  for (int i = 0; i < 64; i++) {
+    float d = abs(map(ro + rd * t));
+    if (d < 0.0012) return t;
+    t += max(d * 0.9, 0.0015);
+    if (t > tmax) break;
+  }
+  return -1.0;
+}
+
+float legenda(vec3 pw){
+  vec3 p = uInv * (pw - uOff);
+  if (p.y < 0.18) return 0.0;
+  vec2 uv = vec2(p.x, -p.z) / 1.1 + 0.5;
+  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return 0.0;
+  return texture(uTxt, uv).r;
+}
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y) * 2.0;
+  vec3 ro = vec3(0.0, 0.0, 4.0);
+  vec3 rd = normalize(vec3(uv * uK, -1.0));
+  vec3 col = uBg;
+
+  // caixa de contorno (esfera) pra não gastar onde não tem tecla
+  vec3 oc = ro - uOff;
+  float b = dot(oc, rd), c = dot(oc, oc) - 1.45 * 1.45, h = b * b - c;
+  float minD = 9.0;
+  if (h > 0.0) {
+    float t = max(-b - sqrt(h), 0.0), tEnd = -b + sqrt(h);
+    bool hit = false;
+    for (int i = 0; i < 90; i++) {
+      float d = map(ro + rd * t);
+      minD = min(minD, d);
+      if (d < 0.001) { hit = true; break; }
+      t += d * 0.9;
+      if (t > tEnd) break;
+    }
+    if (hit) {
+      vec3 hp = ro + rd * t, n = nrm(hp);
+      float fres = 0.04 + 0.96 * pow(1.0 - max(dot(-rd, n), 0.0), 5.0);
+      vec3 refl = env(reflect(rd, n));
+      vec3 acc = vec3(0.0);
+      for (int ch = 0; ch < 3; ch++) {
+        float ior = 1.5 + (float(ch) - 1.0) * 0.026 * uDisp;
+        vec3 p = hp, dir = rd, nn = n;
+        float att = 1.0; vec3 got = vec3(0.0); bool done = false;
+        for (int k = 0; k < 5; k++) {
+          bool entra = dot(dir, nn) < 0.0;
+          vec3 ns = entra ? nn : -nn;
+          vec3 r = refract(dir, ns, entra ? 1.0 / ior : ior);
+          if (dot(r, r) < 1e-4) r = reflect(dir, ns);    // reflexão total: fica no vidro
+          dir = r;
+          att *= entra ? 0.97 : 0.9;
+          vec3 st = p + dir * 0.006;
+          float tt = marchA(st, dir, 3.2);
+          if (tt < 0.0) { got = env(dir) * att; done = true; break; }
+          p = st + dir * tt; nn = nrm(p);
+        }
+        if (!done) got = env(dir) * att * 0.5;
+        acc[ch] = got[ch];
+      }
+      col = mix(acc, refl, fres);
+      // a legenda impressa no topo (fosca, por cima do vidro)
+      float lg = legenda(hp);
+      col = mix(col, uLeg * 0.85, lg * 0.9);
+      // fio de luz branco nas quinas (o contorno brilhante do original)
+      col += vec3(1.0) * pow(fres, 2.0) * 0.35;
+    }
+  }
+  // brilho branco suave em volta da silhueta
+  col += vec3(0.9, 0.92, 1.0) * exp(-max(minD, 0.0) * 34.0) * 0.32 * step(0.001, minD);
+  col = 1.0 - exp(-col * 1.25);
+  o = vec4(pow(col, vec3(0.92)), 1.0);
+}`;
+
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+
+if (gl) {
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n);
+  const u = { res: U("uRes"), time: U("uTime"), k: U("uK"), disp: U("uDisp"), press: U("uPress"), inv: U("uInv"), off: U("uOff"), l1: U("uL1"), l2: U("uL2"), l3: U("uL3"), bg: U("uBg"), leg: U("uLeg"), txt: U("uTxt") };
+
+  // legenda num canvas
+  const tex = gl.createTexture();
+  function desenhaLegenda(){
+    const S = 512, c = document.createElement("canvas"); c.width = c.height = S;
+    const g = c.getContext("2d");
+    g.fillStyle = "#000"; g.fillRect(0, 0, S, S);
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+    let px = 70; g.font = CONFIG.fonte.replace("{px}", px);
+    const w = g.measureText(CONFIG.legenda).width;
+    if (w > S * 0.45) { px *= S * 0.45 / w; g.font = CONFIG.fonte.replace("{px}", px); }
+    g.fillText(CONFIG.legenda, S / 2, S / 2);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  }
+  desenhaLegenda();
+  document.fonts && document.fonts.ready.then(desenhaLegenda);
+
+  let W = 0, H = 0;
+  function resize(){
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.25 : 1.5);
+    W = Math.round(innerWidth * dpr); H = Math.round(innerHeight * dpr);
+    cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+  }
+  addEventListener("resize", resize); resize();
+
+  // giro, inclinação pro mouse, arrastar, tocar = apertar
+  let yaw = 0.6, vy = 0, mx = 0, my = 0, tx = 0, ty = 0, drag = null, moveu = 0;
+  let pressT = -10;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX }; moveu = 0; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => {
+    mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1;
+    if (!drag) return;
+    const dx = e.clientX - drag.x; drag.x = e.clientX; moveu += Math.abs(dx);
+    vy = dx * 0.006;
+  });
+  cv.addEventListener("pointerup", () => { if (drag && moveu < 6) pressT = time; drag = null; });
+  cv.addEventListener("pointercancel", () => { drag = null; });
+  cv.addEventListener("pointerleave", () => { if (!drag) { mx = 0; my = 0; } });
+  addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") pressT = time; });
+
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vel = CONFIG.velocidade / 50;
+  let time = 0, last = performance.now(), proxAperto = CONFIG.apertaACada;
+
+  // aperto: desce rápido, volta com mola
+  function aperto(t){
+    if (t < 0 || t > 1.2) return 0;
+    if (t < 0.09) return t / 0.09;
+    const s = t - 0.09;
+    return Math.exp(-s * 7) * Math.cos(s * 16);
+  }
+  function mat(yaw, tilt, roll){
+    // W = Rz(roll) * Rx(tilt) * Ry(yaw); passo W^T (mundo -> tecla), coluna a coluna
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(tilt), sx = Math.sin(tilt), cz = Math.cos(roll), sz = Math.sin(roll);
+    const Ry = [[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]];
+    const Rx = [[1, 0, 0], [0, cx, -sx], [0, sx, cx]];
+    const Rz = [[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]];
+    const mul = (A, B) => A.map((r, i) => B[0].map((_, j) => r.reduce((s, _, k) => s + A[i][k] * B[k][j], 0)));
+    const Wm = mul(Rz, mul(Rx, Ry));
+    // W^T em coluna-maior = W em linha-maior
+    return new Float32Array([Wm[0][0], Wm[0][1], Wm[0][2], Wm[1][0], Wm[1][1], Wm[1][2], Wm[2][0], Wm[2][1], Wm[2][2]]);
+  }
+  const TILT = 1.1;   // inclinação pra mostrar o topo
+  const L = CONFIG.luzes.map(hex), bg = hex(CONFIG.fundo), leg = hex(CONFIG.corLegenda);
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (document.hidden) return;
+    time += dt;
+    if (!drag) { vy *= Math.pow(0.06, dt); if (!reduz) yaw += dt * 0.45 * vel; }
+    yaw += vy;
+    if (CONFIG.apertaACada > 0 && !reduz && time > proxAperto) { pressT = time; proxAperto = time + CONFIG.apertaACada; }
+    const hv = CONFIG.hover / 100;
+    tx += (mx * hv - tx) * (1 - Math.exp(-5 * dt)); ty += (my * hv - ty) * (1 - Math.exp(-5 * dt));
+    const pz = aperto(time - pressT);
+    const bob = reduz ? 0 : Math.sin(time * 1.3 * vel) * 0.06;
+    gl.uniform2f(u.res, W, H);
+    gl.uniform1f(u.time, time);
+    gl.uniform1f(u.k, 1.32 / (4.0 * CONFIG.tamanho * (innerWidth < 700 ? 1.3 : 1)));
+    gl.uniform1f(u.disp, CONFIG.dispersao / 50);
+    gl.uniform1f(u.press, pz);
+    // inclinada ~35° pra mostrar o topo; o mouse inclina mais um pouco
+    gl.uniformMatrix3fv(u.inv, false, mat(yaw, TILT + ty * 0.6, -tx * 0.5));
+    gl.uniform3f(u.off, 0, -0.05 + bob - pz * 0.14, 0);
+    gl.uniform3fv(u.l1, L[0]); gl.uniform3fv(u.l2, L[1]); gl.uniform3fv(u.l3, L[2]);
+    gl.uniform3fv(u.bg, bg); gl.uniform3fv(u.leg, leg);
+    gl.uniform1i(u.txt, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
