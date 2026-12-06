@@ -301,3 +301,13 @@ O 1º Orbe cósmico tinha anel arco-íris forte na borda; o Davi achou diferente
 - **Feixes verticais que descem a tela inteira parecem chuva.** Letreiro de luz bom = raios que convergem num ponto acima do quadro e só existem onde tem letra; a letra acende quando o raio chega, da esquerda pra direita (revelar coluna aleatória parece texto embaralhado).
 - **Ficha de cliente em vídeo: não escrever "site no ar"** se o site não está publicado (nenhum dos 3 estava). "Feito pela GuDev" é verdade.
 - Plano de rua colado numa fachada escura à noite = borrão escuro. Rua à noite fica boa em teleobjetiva olhando ao longo dela (farol vindo, poças de luz dos postes).
+
+## Cidade 3D que parece cidade, não maquete de caixa (06/12/2026, PORTA ABERTA v2)
+O Davi reprovou a 1ª cidade ("tá horrível"): uma fileira de caixas lisas com grade de janelas, telhado chato, cor chapada, nada atrás. O que resolveu (refazer pesquisando referência primeiro: Miniatur Wunderland, timelapse tilt-shift, foto de bairro real):
+- **Profundidade:** nunca uma fileira só. Quintais e puxadinhos atrás, rua de trás, outra fileira, prédios médios e um horizonte de prédios com névoa de distância. De cima e no recuo é o que mais aparece.
+- **Telhado é metade da imagem** em plano aéreo: laje com platibanda, caixa d'água azul, varal, antena, parabólica; telha de duas águas com beiral; fibrocimento. Telhado chato liso entrega na hora.
+- **Tipologia e cor variadas** (sobrado, galpão, prédio, puxadinho de tijolo) com paleta de cal desbotada, e **sujeira** no shader (pé da parede, escorrido, mancha). Cor chapada limpa = brinquedo.
+- **Detalhe de rua da referência real** (poste de concreto com fios, portão de aço, bar com cadeira de plástico, orelhão, muro grafitado) vale mais que mais prédio.
+- Milhares de peças em render de CPU: juntar tudo que é estático numa malha por material (`lib/kit.js`, `Batch`) e pôr a textura no espaço do mundo (sem uv por peça).
+- Luz da lua vindo de trás + prédio alto = sombra cobrindo a rua inteira. Prédio de fundo não faz sombra.
+- Conferir cada plano-chave nos 2 formatos depois de encher a cena: fio de poste cruzando a fachada do evento, orelhão laranja desfocado na frente e ipê tampando o letreiro final apareceram só no QA. Fio de poste fica acima da linha de visão das fachadas.

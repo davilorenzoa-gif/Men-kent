@@ -139,8 +139,8 @@ async function init() {
   twin.node('car', V(0, 2.2, 2.2)); twin.node('loja', V(24, 3.6, ZF - .45));
   // luzes
   lights.hemi = new THREE.HemisphereLight(0x20304e, 0x07080a, 0); scene.add(lights.hemi);
-  const d = new THREE.DirectionalLight(0xffffff, 0); d.castShadow = true; d.shadow.mapSize.set(2048, 2048);
-  Object.assign(d.shadow.camera, { left: -75, right: 75, top: 55, bottom: -55, near: 1, far: 400 }); d.shadow.bias = -.0004; d.shadow.normalBias = .03; d.shadow.radius = 3;
+  const d = new THREE.DirectionalLight(0xffffff, 0); d.castShadow = true; d.shadow.mapSize.set(4096, 4096);
+  Object.assign(d.shadow.camera, { left: -82, right: 82, top: 70, bottom: -70, near: 1, far: 420 }); d.shadow.bias = -.0004; d.shadow.normalBias = .03; d.shadow.radius = 3;
   scene.add(d); scene.add(d.target); lights.dir = d;
   lights.pts = [];
   const ptPos = [[24, 6.2, 6.6], [-30, 9.25, -3.5], [-10, 9.25, -3.5], [10, 9.25, -3.5], [30, 9.25, -3.5], [-18.6, 2.6, 6.2], [-34, 1.9, 6.6], [24, 2.0, 6.6]];
@@ -164,6 +164,7 @@ async function init() {
     else if (tag === 'garage') on = T.kaShut + .15;
     else if (tag === 'andradeBay') on = T.anStrip + .2;
     else if (tag.startsWith('loja')) on = tag === 'lojaDoor' ? T.door : tag.startsWith('lojaVit') ? T.door + .25 : T.fly + BP * 2;
+    else if (tag === 'bar') on = T.fly + BP * 2;
     else if (tag === 'door') on = hash(i) < .5 ? T.fly + BP * Math.floor(hash(i + 2) * 6) : 99;
     else on = hash(i) < .6 ? T.fly + BP * Math.floor(hash(i + 5) * 9) : 99;
     winState.push({ on, off: hash(i + 11) < .8 ? T.dawn + 1 + hash(i + 13) * 4 : 99, dawnLit: hash(i + 17) < .12 ? .35 : 0 });
@@ -241,7 +242,7 @@ function updateCards(t) {
 const COL = {
   hemiSkyN: C('#2a3d63'), hemiGndN: C('#08090c'), hemiSkyD: C('#f2c9a5'), hemiGndD: C('#3d3127'),
   moon: C('#9cb4e0'), sun: C('#ffc48e'), cycTopN: C('#04070f'), cycHorN: C('#101b30'), cycTopD: C('#5d7ea8'), cycHorD: C('#f0c39a'), sunGlow: C('#ffcc99'),
-  lamp: new THREE.Color(1, .62, .3), warm: new THREE.Color(1, .72, .45),
+  lamp: new THREE.Color(1, .62, .3), warm: new THREE.Color(1, .72, .45), hazeN: C('#0b1324'), hazeD: C('#e6b48e'),
 };
 function nightAmt(t) { return sm(T.song, T.song + 4.8, t); }            // o "dimmer" do estúdio sobe quando a câmera recua
 function lampOn(i, t) { const tt = [T.lampM30, T.lampM10, T.lamp10, T.lamp10 + BP * 6, T.fly + BP * 2, T.fly + BP * 3][[1, 2, 3, 4, 0, 5][i]]; const u = t - tt; if (u < 0) return 0; return clamp(u / .12) * (u < .35 ? .55 + .45 * Math.abs(Math.sin(u * 55)) : 1); }
@@ -249,8 +250,8 @@ function setState(t, dawn) {
   const na = nightAmt(t), tl = clamp((t - T.lapse) / (T.dawn - T.lapse));
   const d = lights.dir, hm = lights.hemi;
   if (!dawn) {
-    hm.color.copy(COL.hemiSkyN); hm.groundColor.copy(COL.hemiGndN); hm.intensity = .26 * na;
-    d.color.copy(COL.moon); d.intensity = .55 * na; d.position.set(-55, 70, 85); d.target.position.set(0, 0, 5);
+    hm.color.copy(COL.hemiSkyN); hm.groundColor.copy(COL.hemiGndN); hm.intensity = .34 * na;
+    d.color.copy(COL.moon); d.intensity = .7 * na; d.position.set(-55, 70, 85); d.target.position.set(0, 0, 5);
     scene.environment = envN; scene.environmentIntensity = .16 * na + .015;
     city.cyc.uniforms.uTop.value.copy(COL.cycTopN); city.cyc.uniforms.uHor.value.copy(COL.cycHorN).multiplyScalar(.35 + .65 * na); city.cyc.uniforms.uSunAmt.value = 0;
   } else {
@@ -260,6 +261,9 @@ function setState(t, dawn) {
     city.cyc.uniforms.uTop.value.copy(COL.cycTopD); city.cyc.uniforms.uHor.value.copy(COL.cycHorD); city.cyc.uniforms.uSunAmt.value = 1; city.cyc.uniforms.uSunDir.value.set(1, .05, -.35).normalize();
   }
   lights.desk.intensity = dawn ? 2500 : 3800 * na;
+  // névoa de distância: separa a rua do horizonte de prédios (perspectiva aérea da maquete)
+  if (!scene.fog) scene.fog = new THREE.FogExp2(0x000000, .0045);
+  scene.fog.color.copy(dawn ? COL.hazeD : COL.hazeN).multiplyScalar(dawn ? 1 : .3 + .7 * na);
   // janelas
   const L = wins.userData.aLit, L2 = wins.userData.aLit2, wl = city.windows;
   const lapseRate = 2 + 14 * tl * tl;
@@ -296,7 +300,17 @@ function setState(t, dawn) {
   const sOn = (t0) => dawn ? 0 : clamp((t - t0) / .1) * na;
   city.anim.peSign.emissiveIntensity = 1.4 * sOn(T.lampM30 - BP); city.anim.kaSign.emissiveIntensity = .9 * sOn(T.kaShut); city.anim.anSign.emissiveIntensity = 1.1 * sOn(T.anStrip);
   city.anim.clock.dialM.emissiveIntensity = dawn ? 0 : .2 * na;
-  // decals de luz das lojas
+  city.anim.barSign.emissiveIntensity = 1.2 * sOn(T.fly + BP * 2);
+  // skyline do fundo: um brilho baixo desde o começo e cada grupo de prédios acende numa batida do trecho 2
+  city.towerMats.forEach((m, i) => {
+    const on = T.lamp10 + BP * (1 + (i % 7)), off = T.dawn + 1 + hash(i + 5) * 4;
+    m.emissiveIntensity = dawn ? .05 * hash(i) : na * (.22 + 1.1 * clamp((t - on) / .1)) * (1 - .8 * clamp((t - off) / .3));
+  });
+  // rua de trás e luz das vitrines na calçada
+  city.backLamps.forEach((lp, k) => { const v = dawn ? .02 : clamp((t - (T.lamp10 + BP * (2 + k))) / .12) * na; lp.bulbM.color.setRGB(6 * v, 3.6 * v, 1.6 * v); lp.pool.material.color.setRGB(.8 * v, .46 * v, .2 * v); });
+  const pool = (d, t0, a, c) => { const v = dawn ? .15 * a : clamp((t - t0) / .1) * a; d.material.color.copy(d.userData.col).multiplyScalar(v); };
+  const sp = city.shopPools;
+  pool(sp.pecai, T.lampM30 - BP, .45); pool(sp.katraka, T.kaShut + .2, .55); pool(sp.loja, T.door + .1, .6); pool(sp.bar, T.fly + BP * 2, .5);
   // carros
   carsAt(t, dawn);
   // camada digital

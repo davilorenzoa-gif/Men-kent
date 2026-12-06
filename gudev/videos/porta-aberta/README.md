@@ -50,7 +50,16 @@ Das 3 referências (1 · MALA, 2 · Borderline, 3 · Wake Up in the Sky), a esco
 - **Synchronized Architecture:** cada evento físico tem a resposta digital no mesmo instante e no tempo da música: porta → ficha do site, porta de aço → ficha, LED → ficha, postes nos tempos fortes, trem na colcheia.
 
 ## Direção de arte
-- Maquete HO 1:87 de verdade, em centímetros: fachadas extrudadas com vãos reais, peitoris, toldos, postes de metal escovado com fios, trilhos com dormentes e brita, árvores de espuma, bonequinhos, base de MDF com moldura, mesa, régua e estilete (pistas de escala).
+- Maquete HO 1:87 de verdade, em centímetros: fachadas extrudadas com vãos reais, peitoris, toldos, trilhos com dormentes e brita, árvores de espuma, bonequinhos, base de MDF com moldura, mesa, régua e estilete (pistas de escala).
+
+### Cidade v2 (06/12/2026)
+O Davi viu a 1ª versão e disse "essa cidade tá horrível": era uma fileira de caixas lisas com grade de janelas, telhado chato, cor chapada e nada atrás. A cidade foi refeita depois de pesquisar referência:
+- **Miniatur Wunderland** (Hamburgo, a seção do Rio): densidade, rua povoada, "telhado vivo" (caixa d'água, varal, antena, fiação).
+- **Timelapses tilt-shift** (The Sandpit, Keith Loutit): a cidade vista de cima, sol marcado e cor forte.
+- **Bairro da Zona Leste ao longo do trem**: sobrado colorido, tijolo baiano no puxadinho, telha, laje com caixa d'água azul, portão de aço, poste de concreto com o emaranhado de fios, bar com cadeira de plástico, muro grafitado na linha do trem.
+
+O que mudou: a base vai até z 100 com **3 fileiras atrás** (quintais com puxadinho, rua de trás com sobrados de recuo, muro e portão, uma fileira de meia altura e o horizonte de prédios que acendem na batida); **telhados de verdade** (laje com platibanda, caixa d'água e varal; telha de duas águas com beiral; fibrocimento atrás da platibanda; dente de serra na Andrade); **sujeira de maquete** no shader (pé da parede, escorrido, tinta desbotada) com textura no espaço do mundo; moldura, verga, veneziana, grade e ar-condicionado nas janelas; **postes de concreto** com cruzeta, transformador e fios; Fusca, Kombi, sedã e hatch com perfil próprio, motos, ponto de ônibus, orelhão, bar com mesas na calçada, ipê amarelo; névoa de distância e sombra 4096. A câmera, os tempos e o som não mudaram (mesmos `events.json` e `campath.json`).
+- Técnica: tudo que é estático vira **uma malha por material** (`lib/kit.js`, `Batch`): são milhares de peças e o render é em CPU. Os prédios do fundo têm janela como textura (cor + emissivo) e não fazem sombra (a lua vem de trás e cobriria a rua).
 - **Tilt-shift físico, não filtro:** lente fina com círculo de confusão calculado pela distância real (bokeh hexagonal de 72 amostras), foquista que segue o assunto, rack focus no trem.
 - Interior das janelas por "interior mapping" (cômodo com paredes, quadro, móveis e silhuetas: sofá, casal, planta, TV, estante, loja, oficina com Fusca, balcão da Péçaí, o dono na mesa).
 - Desfoque de movimento por obturador de 180° (2 a 6 subquadros por quadro, mais nos movimentos rápidos e no trem), bloom, ACES, vinheta, grão leve.
@@ -90,4 +99,4 @@ bash juntar.sh frV ../gudev-porta-aberta-vertical.mp4 audio.wav
 ```
 Depuração: `QS="nodof=1"` (sem desfoque), `QS="dbg=1"` (foco no console), `PRE="<js>"` (roda antes de renderizar, ex. esconder objetos via `__dbg()`), `node render.js eval "<js>"`.
 
-Código: `film.js` (roteiro, câmera, estados), `lib/city.js` (a maquete), `lib/windows.js` (interiores), `lib/twin.js` (gêmeo digital), `lib/post.js` (lente, máscara líquida, bloom, letreiro de raios), `lib/tex.js` (texturas procedurais).
+Código: `film.js` (roteiro, câmera, estados), `lib/city.js` (a maquete v2), `lib/kit.js` (material com textura no espaço do mundo + sujeira, lotes estáticos), `lib/windows.js` (interiores), `lib/twin.js` (gêmeo digital), `lib/post.js` (lente, máscara líquida, bloom, letreiro de raios), `lib/tex.js` (texturas procedurais).
