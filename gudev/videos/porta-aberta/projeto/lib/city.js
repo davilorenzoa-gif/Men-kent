@@ -521,16 +521,40 @@ export function buildCity(scene) {
 
   // ------------------------------------------------ árvores de espuma (aglomerado de tufos, cor por tufo)
   const FOAM = [['#3f5a2c', '#52703a', '#2f4723', '#61803f'], ['#4a6a35', '#5d7f3f', '#3a5229', '#6f8f47']];
+  // árvore de espuma de maquete: tronco que abre em galhos e copa feita de dezenas de tufos pequenos
+  // (o tufo grande facetado parecia brócolis de jogo). Sorteio próprio por árvore: o R() da cidade é
+  // consumido igual ao da v2, então o resto da cidade não muda.
   function treeAt(x, z, s = 1, kind = 0) {
     cy('foam', C('#4a3828'), x, 1.6 * s, z, .14 * s, 3.2 * s, cyl6);
     const pal = kind === 2 ? ['#e8b923', '#f2cf3a', '#d9a41c', '#f5d95c'] : kind === 3 ? ['#a86bb3', '#c084c9', '#8f5a9b', '#d1a0d6'] : FOAM[kind];
-    const n = 16;
-    for (let k = 0; k < n; k++) {
-      const a = R() * PI * 2, rr = Math.sqrt(R()) * 1.5 * s, yy = (3.3 + R() * 2.4) * s, r = (.55 + R() * .5) * s;
-      const g = new THREE.IcosahedronGeometry(1, 1), pa = g.attributes.position;
-      for (let v = 0; v < pa.count; v++) { const f = .75 + R() * .45; pa.setXYZ(v, pa.getX(v) * f, pa.getY(v) * f, pa.getZ(v) * f); }
-      const shade = .75 + .35 * (yy / (5.7 * s));
-      B.add('foam', g, T(x + Math.cos(a) * rr, yy, z + Math.sin(a) * rr, 0, 0, 0, r, r * .85, r), C(pick(pal)).multiplyScalar(shade));
+    for (let k = 0; k < 16; k++) { R(); R(); R(); R(); for (let v = 0; v < 240; v++) R(); pick(pal); }   // mesmo consumo da v2
+    const r = TX.rng(Math.floor((x + 100) * 131 + (z + 100) * 7919));
+    const bark = C('#4a3828'), cy0 = 4.3 * s;
+    const lobes = 4 + Math.floor(r() * 2), L = [];
+    for (let i = 0; i < lobes; i++) {
+      const a = i / lobes * PI * 2 + r() * .9, rr = (.7 + r() * .5) * s, ly = cy0 + (r() - .3) * 1.3 * s;
+      const lx = x + Math.cos(a) * rr, lz = z + Math.sin(a) * rr; L.push([lx, ly, lz, (.95 + r() * .35) * s]);
+      // galho do tronco até o lóbulo
+      const y0 = 2.3 * s + r() * .5 * s, dx = lx - x, dy = ly - .4 * s - y0, dz = lz - z, len = Math.hypot(dx, dy, dz);
+      const g = new THREE.CylinderGeometry(.035 * s, .07 * s, len, 5); g.translate(0, len / 2, 0);
+      const m = new THREE.Matrix4().lookAt(new THREE.Vector3(), new THREE.Vector3(dx, dy, dz), new THREE.Vector3(0, 0, 1));
+      m.multiply(new THREE.Matrix4().makeRotationX(PI / 2)); m.setPosition(x, y0, z);
+      B.add('foam', g, m, bark);
+    }
+    L.push([x, cy0 + .9 * s, z, 1.05 * s]);
+    for (const [lx, ly, lz, lr] of L) {
+      const n = 13;
+      for (let k = 0; k < n; k++) {
+        // tufos na casca do lóbulo (copa "fechada" por fora, sem miolo desperdiçado)
+        const u = r() * 2 - 1, ph = r() * PI * 2, sq = Math.sqrt(1 - u * u), d = lr * (.55 + r() * .45);
+        const ox = Math.cos(ph) * sq * d, oy = u * d * .8, oz = Math.sin(ph) * sq * d, cr = (.3 + r() * .22) * s;
+        const g = new THREE.IcosahedronGeometry(1, 1), pa = g.attributes.position;
+        for (let v = 0; v < pa.count; v++) { const f = .8 + r() * .35; pa.setXYZ(v, pa.getX(v) * f, pa.getY(v) * f, pa.getZ(v) * f); }
+        // claro em cima e pra fora, escuro embaixo e por dentro (luz que a copa bloqueia)
+        const up = (ly + oy - (cy0 - 1.2 * s)) / (3.4 * s), out = d / lr;
+        const shade = .5 + .38 * Math.min(1, Math.max(0, up)) + .22 * out + (r() - .5) * .12;
+        B.add('foam', g, T(lx + ox, ly + oy, lz + oz, r() * 3, r() * 3, 0, cr, cr * .85, cr), C(pal[Math.floor(r() * pal.length)]).multiplyScalar(shade));
+      }
     }
   }
   [[-54, -21], [-44, -25], [-31, -22], [8, -24.5], [31, -28], [37, -24], [46, -22], [57, -26], [-60, -27]].forEach(([x, z], i) => treeAt(x, z, .9 + R() * .35, i % 2));

@@ -312,3 +312,13 @@ O Davi reprovou a 1ª cidade ("tá horrível"): uma fileira de caixas lisas com 
 - Luz da lua vindo de trás + prédio alto = sombra cobrindo a rua inteira. Prédio de fundo não faz sombra.
 - Conferir cada plano-chave nos 2 formatos depois de encher a cena: fio de poste cruzando a fachada do evento, orelhão laranja desfocado na frente e ipê tampando o letreiro final apareceram só no QA. Fio de poste fica acima da linha de visão das fachadas.
 - Fio grosso perto da câmera vira faixa preta borrada (a lente desfoca e alarga). Onde a câmera passa por entre os postes, sem feixe de fios. E ao mudar a cena no meio de um render, **manter os sorteios** (`R()`) na mesma ordem: pular um sorteio muda árvore, roupa e cor de carro de todo o resto e o filme fica com duas cidades.
+
+### O que deixa a maquete 3D com cara de "jogo" (06/12/2026, PORTA ABERTA v3)
+Depois da v2 o Davi perguntou "os elementos não estão muito irreais?". Estavam. O que mais entrega e o que resolveu:
+- **Sol de frente, do lado da câmera, achata tudo.** Luz rasante de lado (sol baixo, quase perpendicular à fachada) mostra textura, faz o prédio projetar sombra no vizinho e dá volume. É a mudança que mais pesa.
+- **Sombra colorida:** amanhecer = sol quente + céu azul enchendo a sombra. Luz ambiente da mesma cor do sol deixa tudo chapado e "laranja de filtro".
+- **Oclusão de ambiente (sombra de contato):** sem ela as peças flutuam (pé da parede, debaixo do carro, canto da janela, beiral). Feita na pós pela profundidade (`lib/post.js`, `qAO`), meia resolução, desfoque que respeita borda. Pra conferir: `QS="dbgao=1&nodof=1"` no `render.js`.
+- **Árvore de maquete não é tufo grande facetado** (vira brócolis de jogo): tronco que abre em 4 ou 5 galhos e copa de dezenas de tufos pequenos, claro em cima e por fora, escuro embaixo e por dentro.
+- **Desfoque de maquete forte nos planos abertos** (abertura baixa, foco na rua): é o que faz o olho ler "miniatura de verdade". Plano aberto com tudo nítido parece render de jogo.
+- Menos véu leitoso no grade (preto preto). Névoa só pra separar o horizonte.
+- Pra trocar a árvore sem mudar o resto da cidade: rodar o sorteio antigo (mesma quantidade de `R()`) e desenhar a árvore nova com um sorteio próprio por posição.
