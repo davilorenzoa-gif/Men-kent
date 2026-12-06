@@ -1,0 +1,93 @@
+# PORTA ABERTA: a cidade que acorda
+
+Filme de marca da GuDev (06/12/2026), feito do briefing "PORTA ABERTA — A CITY THAT COMES ALIVE" que o Davi colou (versão longa do `PROMPT.md` desta pasta) e da música que o Claude escolheu entre as 3 de referência. É tudo 3D em código (Three.js), renderizado quadro a quadro: nada de vídeo de IA nem de banco de imagens.
+
+| Arquivo | O que é |
+|---|---|
+| `gudev-porta-aberta.mp4` | **Master 16:9**, 1920×1080, 24 q/s, 40,6 s |
+| `gudev-porta-aberta-vertical.mp4` | **9:16 pro Reels/TikTok**, 1080×1920, 24 q/s, 40,6 s. Não é corte do 16:9: a câmera do recuo final é outra e o letreiro e o texto têm outro tamanho e lugar |
+| `gudev-porta-aberta-efeitos.m4a` | Só os efeitos (o foley), no mesmo nível do mix, pra trocar a música |
+| `PROMPT.md` | O prompt original (turno 1) |
+| `projeto/` | Código pra refazer (ver "Refazer") |
+
+## A música: a 2, "Borderline"
+Das 3 referências (1 · MALA, 2 · Borderline, 3 · Wake Up in the Sky), a escolhida é a **2**:
+- A letra é o filme: "then I saw the time... watched it speeding by" cai no relógio da torre e no time-lapse; "like a train" cai no trem da maquete, que é a cortina da noite pro dia.
+- 98 bpm, Dó menor, groove solto: dá tempo pra cada coisa da cidade acontecer num tempo forte, sem virar clipe corrido. Maquete pede calma.
+- A faixa decai sozinha em ~30,2 s do tempo dela (33,1 s do filme). O final (letreiro de luz + clique da porta) fica só com o som da cidade e um acorde original, que é o que o briefing pede: terminar num clique mecânico, não num drop.
+- A 1 é agressiva demais pra miniatura; a 3 é etérea e longa (65 s) e não tem batida marcada pra sincronizar a arquitetura.
+
+## Roteiro (tempo do filme; a música entra em 3,0 s; 1 tempo = 0,612 s)
+| Tempo | Na tela | Som |
+|---|---|---|
+| 0–1,3 s | Preto, silêncio de sala | tom de sala, cidade ao longe |
+| 1,27 s | **Clique**: acende a janela do dono da lojinha (1º andar, terracota) | interruptor + zumbido da luminária |
+| 2,50 s | 2º clique: a tela do computador dele mostra um site (barra, título, botão laranja, foto, cursor) | clique de mouse + "plim" da tela |
+| 3,0–7,7 s | A música entra. A câmera sai da janela e recua até revelar que é uma **maquete**: base de madeira, placa "PORTA ABERTA · ESC. 1:87", régua de aço e estilete na mesa | vento no recuo |
+| 7,7–10 s | Mergulho na rua. 8,62 s (tempo forte): 1º poste acende; 9,23 s: porta da Andrade; 9,85 s: 2º poste | relé + zumbido de vapor de sódio, trinco e rangido, vento |
+| 10–13,9 s | Plano de rua em teleobjetiva: um carro vem com farol aceso pela rua, poças de luz dos postes, fachadas da Katraka e da Péçaí. 12,9 s: 3º poste | motor e pneu com doppler e pan |
+| 13,5–16 s | A câmera encosta na vitrine da Péçaí: **chuva no vidro (Rain Pane)**. 14,13 s: uma borda de luz varre o vidro e deixa a grade do desenho atrás dela | gotas no vidro (mais alto perto), varredura que sobe |
+| 15,97 s | **O gêmeo digital nasce no vidro**: as linhas do desenho saem da vitrine e voam em arco até assentar nas arestas de cada fachada. 16,6/17,2/17,8 s: três janelas acendem no desenho | swoosh + faíscas na pentatônica de Dó menor, três notas |
+| 18,42 s | **Arquitetura sincronizada:** a porta de vidro da Péçaí abre → ficha do site dela | sininho de loja |
+| 19,64 s | A porta de aço da Katraka sobe em semicolcheias, a garagem acende → ficha | chacoalho metálico + baque no topo |
+| 20,87 s | A fita de LED da Andrade corre de ponta a ponta → ficha | zíper elétrico da esquerda pra direita |
+| 21,5–23,3 s | Carro com rastro de luz, postes piscam no tempo, rede de luz no meio-fio | |
+| 23,3 s | O relógio da torre em close | tique-taque na colcheia |
+| 23,9–25,8 s | **O tempo dispara:** ponteiros girando, janelas acendendo e apagando (time-lapse) | o tique acelera até virar zumbido + rajada subindo |
+| 25,77 s | **Máscara líquida noite → manhã** começa a varrer a cidade (borda orgânica, no mundo 3D) | a aurora "floresce", pássaros |
+| 28,2–33,2 s | O trem entra; **rack focus** pro trem quando ele passa na frente (30,06 s) e volta pra cidade, que do outro lado já é manhã | buzina ao longe, trilho em colcheias, ronco e vento da passagem |
+| 33,1 s | A música acaba; a câmera recua até a maquete inteira de manhã | grave que floresce + pad (Dó menor com nona) |
+| 34,1 s | **Light Shaft Text:** raios de luz descem de cima e convergem; as letras de PORTA ABERTA acendem da esquerda pra direita | brilho de sinos nas notas do acorde, seguindo as letras |
+| 36,7 s | "Uma cidade. Mil histórias. Infinitas conexões." | pad vai pra Lá♭ maior com nona (termina "aberto") |
+| 38,0 s | Logo GuDev + "sites que vendem · @gudev.ofc" | |
+| 39,31 s | **O clique final:** o trinco da porta abre | trinco metálico + sininho |
+| 40,6 s | Fim | |
+
+## Os 4 módulos do briefing, onde estão
+- **Rain Pane:** a vitrine da Péçaí (gotas paradas e gotas que escorrem com rastro, refratando o interior; brilho nas gotas à noite).
+- **Liquid Mask (noite → aurora):** a cidade é renderizada duas vezes (noite e manhã) e misturada por uma frente orgânica no espaço do mundo (x + 2,2·y + ruído), com borda brilhante. Não é transição de tela: o dia "escorre" pelas fachadas.
+- **Light Shaft Text:** raios volumétricos que descem de um ponto acima do quadro e só existem onde há letra (amostragem radial da máscara do texto), estrias angulares; as letras acendem quando o raio chega.
+- **Synchronized Architecture:** cada evento físico tem a resposta digital no mesmo instante e no tempo da música: porta → ficha do site, porta de aço → ficha, LED → ficha, postes nos tempos fortes, trem na colcheia.
+
+## Direção de arte
+- Maquete HO 1:87 de verdade, em centímetros: fachadas extrudadas com vãos reais, peitoris, toldos, postes de metal escovado com fios, trilhos com dormentes e brita, árvores de espuma, bonequinhos, base de MDF com moldura, mesa, régua e estilete (pistas de escala).
+- **Tilt-shift físico, não filtro:** lente fina com círculo de confusão calculado pela distância real (bokeh hexagonal de 72 amostras), foquista que segue o assunto, rack focus no trem.
+- Interior das janelas por "interior mapping" (cômodo com paredes, quadro, móveis e silhuetas: sofá, casal, planta, TV, estante, loja, oficina com Fusca, balcão da Péçaí, o dono na mesa).
+- Desfoque de movimento por obturador de 180° (2 a 6 subquadros por quadro, mais nos movimentos rápidos e no trem), bloom, ACES, vinheta, grão leve.
+- Os únicos trabalhos mostrados são **Katraka, Andrade e Péçaí** (regra do `08`), com miniatura do próprio site do repositório nas fichas.
+
+## O que é real e o que é dramatização
+- **Real:** nome, bairro e frase de cada ficha saem do `04-HISTORICO-CLIENTES.md` e dos sites do repositório (Péçaí: "Açaí no atacado · Guarulhos", "Monte o pedido. Ele chega pronto no WhatsApp."; Katraka: "VW a ar · Tatuapé", "Orçamento direto no WhatsApp."; Andrade: "Jardim Helena · Zona Leste", "Do vergalhão à armação pronta."). As miniaturas são prints dos sites.
+- **Dramatização:** a cidade, as fachadas (estilizadas, não são as reais), os carros, o trem, as pessoas. As fichas dizem **"feito pela GuDev"**, não "site no ar": nenhum dos três está confirmado no ar ainda.
+- Nenhum número, avaliação ou depoimento.
+
+## Som
+- Música: "Borderline", do vídeo de referência, sem cortes internos, de 3,0 a 33,3 s (cortada antes de um estouro grave que vem depois no áudio do vídeo e não é música). Baixa 2 dB de leve em 3 momentos pros efeitos-chave passarem (porta de aço, sininho, trem).
+- Foley 100% sintetizado por código (`projeto/som.py`), no tempo exato dos eventos (`events.json`) e do trajeto da câmera (`campath.json`): o **vento segue a velocidade da câmera** (toda aproximação e todo afastamento; mais agudo aproximando, mais grave afastando, pan contrário ao movimento); carros e trem com distância, pan e doppler calculados da câmera; reverb de sala sintético.
+- Mix a −14 LUFS. **O Claude não ouve:** foi medido (espectrograma e nível por evento). Ouvir no celular.
+
+### ⚠️ Direitos da música
+"Borderline" é de terceiros e não tem licença. Post orgânico: pode ser silenciado ou reivindicado; o mais seguro é subir com `gudev-porta-aberta-efeitos.m4a` e escolher a música pela biblioteca do app, alinhando o começo em 3,0 s. **Anúncio pago: só com música licenciada** (~98 bpm, entrando em 3,0 s e decaindo até ~33 s).
+
+## Pendências (o Davi confirma)
+1. Ouvir no celular (o mix foi medido, não ouvido).
+2. Música pra anúncio pago (ver acima).
+3. Ok dos donos de Katraka, Andrade e Péçaí antes de anúncio pago.
+4. O briefing pede master 4K. O render saiu em 1920×1080 (4K aqui leva ~4× o tempo, umas 5 h). O código já faz 4K: `W=3840 H=2160` no `render.js` (ver "Refazer").
+
+## Refazer
+```
+cd projeto && npm i                                   # three 0.170 (o playwright é o global do ambiente)
+W=1920 H=1080 STILLS=st node render.js stills 1.5,15.5,35   # conferir quadros soltos
+W=320 H=180 node render.js events                     # events.json (tempos que o som usa)
+W=320 H=180 node render.js campath                    # campath.json (trajeto da câmera; confere altura mínima e velocidade)
+python3 som.py <borderline.wav 48 kHz> saida/         # musica.wav, efeitos.wav, mix.wav
+bash normalizar.sh saida/mix.wav audio.wav            # −14 LUFS
+OUT=frH W=1920 H=1080 node render.js seq 0 975 24     # quadros (dá pra dividir em vários processos: 0 488 / 488 975)
+OUT=frV W=1080 H=1920 node render.js seq 0 975 24
+bash juntar.sh frH ../gudev-porta-aberta.mp4 audio.wav
+bash juntar.sh frV ../gudev-porta-aberta-vertical.mp4 audio.wav
+```
+Depuração: `QS="nodof=1"` (sem desfoque), `QS="dbg=1"` (foco no console), `PRE="<js>"` (roda antes de renderizar, ex. esconder objetos via `__dbg()`), `node render.js eval "<js>"`.
+
+Código: `film.js` (roteiro, câmera, estados), `lib/city.js` (a maquete), `lib/windows.js` (interiores), `lib/twin.js` (gêmeo digital), `lib/post.js` (lente, máscara líquida, bloom, letreiro de raios), `lib/tex.js` (texturas procedurais).
