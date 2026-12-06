@@ -65,6 +65,14 @@ O que mudou: a base vai até z 100 com **3 fileiras atrás** (quintais com puxad
 - Desfoque de movimento por obturador de 180° (2 a 6 subquadros por quadro, mais nos movimentos rápidos e no trem), bloom, ACES, vinheta, grão leve.
 - Os únicos trabalhos mostrados são **Katraka, Andrade e Péçaí** (regra do `08`), com miniatura do próprio site do repositório nas fichas.
 
+### Realismo v3 (06/12/2026)
+O Davi perguntou se os elementos não estavam irreais e pediu pra melhorar. Mudou só luz, pós e árvores (câmera, tempos e som iguais):
+- **Sol do amanhecer rasante, de lado** (antes vinha do lado da câmera e achatava as fachadas), céu azul enchendo a sombra, menos luz ambiente, menos névoa, grade sem véu leitoso e exposição da manhã um pouco acima.
+- **Oclusão de ambiente** na pós (`lib/post.js`, `qAO` + desfoque bilateral): sombra de contato no pé das paredes, debaixo dos carros, janelas e beirais. Força em `AO` no `film.js` (`?aon=` / `?aod=`); `?dbgao=1` mostra só a oclusão.
+- **Árvores de espuma novas:** tronco com galhos e copa de ~60 tufos pequenos com sombra interna (sorteio próprio, a cidade continua idêntica).
+- **Desfoque de maquete mais forte** nos planos abertos (abertura menor nos KEYS de 7,7 / 26,7 / 28,4 / 34,2 s).
+- Comparativo antes × agora: `porta-aberta-v3-antes-depois.jpg` nesta pasta.
+
 ## O que é real e o que é dramatização
 - **Real:** nome, bairro e frase de cada ficha saem do `04-HISTORICO-CLIENTES.md` e dos sites do repositório (Péçaí: "Açaí no atacado · Guarulhos", "Monte o pedido. Ele chega pronto no WhatsApp."; Katraka: "VW a ar · Tatuapé", "Orçamento direto no WhatsApp."; Andrade: "Jardim Helena · Zona Leste", "Do vergalhão à armação pronta."). As miniaturas são prints dos sites.
 - **Dramatização:** a cidade, as fachadas (estilizadas, não são as reais), os carros, o trem, as pessoas. As fichas dizem **"feito pela GuDev"**, não "site no ar": nenhum dos três está confirmado no ar ainda.

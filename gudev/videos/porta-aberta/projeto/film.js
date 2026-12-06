@@ -59,7 +59,7 @@ const KEYS = [
   { t: 0.0, p: [24.02, 6.16, 3.45], q: [24.0, 6.1, 8.4], fov: 25, N: 5.6 },
   { t: 2.9, p: [24.05, 6.2, 2.75], q: [24.0, 6.1, 8.4], fov: 25, N: 5.6 },
   { t: 5.3, p: [25.0, 7.4, -9], q: [24.0, 5.6, 8.2], fov: 28, N: 5.6 },
-  { t: 7.7, p: [44, 26, -78], q: [16, 0, -14], fov: 32, N: 7, fp: [16, 3, 4] },
+  { t: 7.7, p: [44, 26, -78], q: [16, 0, -14], fov: 32, N: 4.5, fp: [16, 3, 4] },
   { t: 10.0, p: [22, 6.5, -1.2], q: [-20, 3.0, 5.5], fov: 24, N: 8, fp: [2, 3, 7] },
   { t: 12.1, p: [4, 5.8, -1.2], q: [-36, 2.8, 5.5], fov: 24, N: 8, fp: [-16, 3, 7] },
   { t: 13.9, p: [-22, 4.6, -2.2], q: [-36, 2.2, 7], fov: 27, N: 5 },
@@ -72,11 +72,11 @@ const KEYS = [
   { t: 22.5, p: [24, 11.5, -16], q: [31, 12, 8], fov: 31, N: 5.6 },
   { t: 23.55, p: [36.9, 19.7, .6], q: [37, 20.1, 10], fov: 30, N: 5.6 },
   { t: 24.6, p: [37.1, 20.0, 1.6], q: [37, 20.1, 10], fov: 30, N: 5.6 },
-  { t: 26.7, p: [30, 36, -34], q: [8, 6, 10], fov: 31, N: 9 },
-  { t: 28.4, p: [2, 22, -46], q: [-6, 4, 8], fov: 31, N: 8 },
+  { t: 26.7, p: [30, 36, -34], q: [8, 6, 10], fov: 31, N: 5.6 },
+  { t: 28.4, p: [2, 22, -46], q: [-6, 4, 8], fov: 31, N: 5 },
   { t: 29.9, p: [-8, 2.3, -36], q: [-5, 4.4, 8], fov: 26, N: 5.6, ease: 1 },
   { t: 32.0, p: [-6, 2.5, -37], q: [-3, 4.6, 8], fov: 26, N: 5.6, ease: 1 },
-  { t: 34.2, vp: [7, 24, -55], p: [8, 21, -92], q: [6, 2, 0], fov: 30, N: 9, fp: [6, 4, 6] },
+  { t: 34.2, vp: [7, 24, -55], p: [8, 21, -92], q: [6, 2, 0], fov: 30, N: 4.5, fp: [6, 4, 6] },
   { t: 37.4, p: [14.6, 5.0, -44], q: [16.5, 13.5, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
   { t: 40.7, p: [15.2, 4.5, -40], q: [16.6, 13.8, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
 ];
@@ -240,7 +240,7 @@ function updateCards(t) {
 
 // ---------------------------------------------------------------- estados (noite = A, amanhecer = B)
 const COL = {
-  hemiSkyN: C('#2a3d63'), hemiGndN: C('#08090c'), hemiSkyD: C('#f2c9a5'), hemiGndD: C('#3d3127'),
+  hemiSkyN: C('#2a3d63'), hemiGndN: C('#08090c'), hemiSkyD: C('#9db4d6'), hemiGndD: C('#4a3a2c'),
   moon: C('#9cb4e0'), sun: C('#ffc48e'), cycTopN: C('#04070f'), cycHorN: C('#101b30'), cycTopD: C('#5d7ea8'), cycHorD: C('#f0c39a'), sunGlow: C('#ffcc99'),
   lamp: new THREE.Color(1, .62, .3), warm: new THREE.Color(1, .72, .45), hazeN: C('#0b1324'), hazeD: C('#e6b48e'),
 };
@@ -255,14 +255,15 @@ function setState(t, dawn) {
     scene.environment = envN; scene.environmentIntensity = .16 * na + .015;
     city.cyc.uniforms.uTop.value.copy(COL.cycTopN); city.cyc.uniforms.uHor.value.copy(COL.cycHorN).multiplyScalar(.35 + .65 * na); city.cyc.uniforms.uSunAmt.value = 0;
   } else {
-    hm.color.copy(COL.hemiSkyD); hm.groundColor.copy(COL.hemiGndD); hm.intensity = .75;
-    d.color.copy(COL.sun); d.intensity = 3.4; d.position.set(130, 30, -55); d.target.position.set(0, 0, 8);
-    scene.environment = envD; scene.environmentIntensity = .7;
-    city.cyc.uniforms.uTop.value.copy(COL.cycTopD); city.cyc.uniforms.uHor.value.copy(COL.cycHorD); city.cyc.uniforms.uSunAmt.value = 1; city.cyc.uniforms.uSunDir.value.set(1, .05, -.35).normalize();
+    hm.color.copy(COL.hemiSkyD); hm.groundColor.copy(COL.hemiGndD); hm.intensity = +(Q.get('hd') ?? .55);
+    d.color.copy(COL.sun); d.intensity = +(Q.get('sd') ?? 4.6); d.position.set(140, 34, -26); d.target.position.set(0, 0, 8);
+    scene.environment = envD; scene.environmentIntensity = +(Q.get('ed') ?? .42);
+    city.cyc.uniforms.uTop.value.copy(COL.cycTopD); city.cyc.uniforms.uHor.value.copy(COL.cycHorD); city.cyc.uniforms.uSunAmt.value = 1; city.cyc.uniforms.uSunDir.value.set(1, .06, -.19).normalize();
   }
   lights.desk.intensity = dawn ? 2500 : 3800 * na;
   // névoa de distância: separa a rua do horizonte de prédios (perspectiva aérea da maquete)
   if (!scene.fog) scene.fog = new THREE.FogExp2(0x000000, .0045);
+  scene.fog.density = dawn ? .0036 : .0045;
   scene.fog.color.copy(dawn ? COL.hazeD : COL.hazeN).multiplyScalar(dawn ? 1 : .3 + .7 * na);
   // janelas
   const L = wins.userData.aLit, L2 = wins.userData.aLit2, wl = city.windows;
@@ -373,10 +374,10 @@ function carsAt(t, dawn) {
 // ---------------------------------------------------------------- grade de cor
 function grade(t) {
   const u = sm(T.dawn - .5, T.trainOut + .5, t), o = post.qOut.material.uniforms;
-  o.uLift.value.set(lerp(.004, .016, u), lerp(.008, .01, u), lerp(.02, .004, u));
+  o.uLift.value.set(lerp(.004, .007, u), lerp(.008, .005, u), lerp(.02, .006, u));
   o.uGain.value.set(lerp(1.0, 1.05, u), lerp(1.0, 1.0, u), lerp(1.05, .93, u));
   o.uGamma.value.set(1, 1, 1); o.uSat.value = lerp(.93, 1.04, u);
-  o.uExp.value = lerp(1.6, 1.05, u); o.uVig.value = .42; o.uGrain.value = .03;
+  o.uExp.value = lerp(1.6, 1.14, u); o.uVig.value = .42; o.uGrain.value = .03;
   o.uBlack.value = 0;
   o.tText.value = titleTex; o.tGlow.value = glowTex; o.uTextBox.value.copy(titleBox);
   o.uShaft.value = clamp((t - T.shaft) / 2.2); o.uTextOn.value = sm(T.shaft - .1, T.shaft + .2, t); o.uSolid.value = .4 * sm(T.shaft + 2.0, T.shaft + 3.2, t); o.uTime.value = t;
@@ -396,6 +397,7 @@ function subCount(t) {
   if ((t > T.car1 - .1 && t < T.car1 + 3.0) || (t > T.lapse && t < T.dawn + 3.5)) return 4;
   return 2;
 }
+const AO = { night: +(Q.get('aon') ?? .75), dawn: +(Q.get('aod') ?? .9) };   // força da oclusão de ambiente
 window.camAt = camAt;
 window.seek = (t) => {
   const n = subCount(t);
@@ -405,6 +407,7 @@ window.seek = (t) => {
     post.setCamera(camera);
     const mi = mixInfo(ts);
     const full = mi && mi.mix >= .999;
+    const qu = post.qMix.material.uniforms; qu.uAO.value = full ? AO.dawn : AO.night; qu.uAOB.value = AO.dawn;
     post.sub(scene, camera, () => setState(ts, full), () => setState(ts, true), full ? null : mi, 1 / n, k === 0, Math.floor(t * 24) * 7 + k);
   }
   grade(t);

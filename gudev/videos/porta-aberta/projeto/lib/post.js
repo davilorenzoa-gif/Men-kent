@@ -19,16 +19,71 @@ export function makePost(renderer, W, H) {
   const pre = new THREE.WebGLRenderTarget(hw, hh, hf), blur = new THREE.WebGLRenderTarget(hw, hh, hf), blur2 = new THREE.WebGLRenderTarget(hw, hh, hf);
   const acc = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
   const graded = new THREE.WebGLRenderTarget(W, H, hf);
+  const aoA = new THREE.WebGLRenderTarget(hw, hh, hf), aoB = new THREE.WebGLRenderTarget(hw, hh, hf);
 
   const lens = { uFocus: { value: 30 }, uK: { value: 1 }, uTilt: { value: 0 }, uMaxR: { value: 22 * H / 1080 } };
   const camU = { tDepth: { value: A.depthTexture }, uNear: { value: .1 }, uFar: { value: 2000 }, uProjInv: { value: new THREE.Matrix4() }, uViewInv: { value: new THREE.Matrix4() } };
 
-  // 1) mistura noite/amanhecer: frente líquida que anda no espaço do mundo (desce dos telhados pra rua)
-  const qMix = new FullScreenQuad(new THREE.ShaderMaterial({
-    uniforms: { ...camU, tA: { value: A.texture }, tB: { value: B.texture }, uFront: { value: 0 }, uDir: { value: new THREE.Vector3(-1, 0, 0) }, uMix: { value: 0 }, uTime: { value: 0 } },
+  // 0) oclusão de ambiente pela profundidade (meia resolução): sombra de contato no pé das paredes, debaixo dos carros,
+  //    nos cantos e entre as peças. Sem ela tudo "flutua" (cara de jogo). Raio no mundo, em cm de maquete.
+  const aoU = { uViewProj: { value: new THREE.Matrix4() }, uPx: { value: new THREE.Vector2(2 / W, 2 / H) }, uR: { value: 2.0 }, uSeed: { value: 0 } };
+  const linD = /* glsl */`float linD(float d){ float z = d * 2. - 1.; return (2. * uNear * uFar) / (uFar + uNear - z * (uFar - uNear)); }`;
+  const qAO = new FullScreenQuad(new THREE.ShaderMaterial({
+    uniforms: { ...camU, ...aoU },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: common + linD + /* glsl */`
+      uniform mat4 uViewProj; uniform vec2 uPx; uniform float uR, uSeed; varying vec2 vUv;
+      float h1(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      void main(){
+        float d0 = texture2D(tDepth, vUv).x;
+        if (d0 > .99995) { gl_FragColor = vec4(1.); return; }
+        vec3 p = worldPos(vUv);
+        vec3 pr = worldPos(vUv + vec2(uPx.x, 0.)), pl = worldPos(vUv - vec2(uPx.x, 0.)), pu = worldPos(vUv + vec2(0., uPx.y)), pd = worldPos(vUv - vec2(0., uPx.y));
+        vec3 dx = length(pr - p) < length(p - pl) ? pr - p : p - pl;
+        vec3 dy = length(pu - p) < length(p - pd) ? pu - p : p - pd;
+        vec3 n = normalize(cross(dx, dy));
+        vec3 cam = (uViewInv * vec4(0., 0., 0., 1.)).xyz;
+        if (dot(n, cam - p) < 0.) n = -n;
+        if (any(isnan(n))) { gl_FragColor = vec4(1.); return; }
+        float a = h1(gl_FragCoord.xy + uSeed) * 6.2831853;
+        vec3 t = normalize(abs(n.y) < .99 ? cross(n, vec3(0., 1., 0.)) : cross(n, vec3(1., 0., 0.))), b = cross(n, t);
+        float z0 = linD(d0), occ = 0.;
+        for (int i = 0; i < 16; i++) {
+          float fi = float(i), u = (fi + .5) / 16., ang = fi * 2.39996 + a, r = sqrt(u);
+          vec3 dir = t * (cos(ang) * r) + b * (sin(ang) * r) + n * sqrt(max(0., 1. - u));
+          vec3 sp = p + dir * uR * mix(.12, 1., u * u) + n * (.015 + z0 * .0004);
+          vec4 c = uViewProj * vec4(sp, 1.);
+          if (c.w <= 0.) continue;
+          vec2 suv = c.xy / c.w * .5 + .5;
+          if (suv.x < 0. || suv.y < 0. || suv.x > 1. || suv.y > 1.) continue;
+          float zs = linD(c.z / c.w * .5 + .5), zsc = linD(texture2D(tDepth, suv).x);
+          float range = smoothstep(0., 1., uR / max(abs(z0 - zsc), 1e-4));
+          occ += step(zsc, zs - max(.012, zs * .0015)) * range;
+        }
+        gl_FragColor = vec4(vec3(clamp(1. - occ / 16., 0., 1.)), 1.);
+      }`,
+  }));
+  // desfoque bilateral (respeita borda de profundidade) em 2 passadas
+  const mkAOBlur = (dir) => new FullScreenQuad(new THREE.ShaderMaterial({
+    uniforms: { ...camU, tAO: { value: null }, uDir: { value: dir } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
     fragmentShader: common + /* glsl */`
-      uniform sampler2D tA, tB; uniform float uFront, uMix, uTime; uniform vec3 uDir; varying vec2 vUv;
+      uniform sampler2D tAO; uniform vec2 uDir; varying vec2 vUv;
+      void main(){ float z0 = linZ(vUv), s = 0., w = 0.;
+        for (int i = -4; i <= 4; i++) { vec2 uv = vUv + uDir * float(i); float z = linZ(uv);
+          float k = exp(-abs(z - z0) / (z0 * .015 + .01)) * (1. - abs(float(i)) / 5.); s += texture2D(tAO, uv).r * k; w += k; }
+        gl_FragColor = vec4(vec3(s / max(w, 1e-4)), 1.); }`,
+  }));
+  const qAOh = mkAOBlur(new THREE.Vector2(2 / W, 0)), qAOv = mkAOBlur(new THREE.Vector2(0, 2 / H));
+
+  // 1) mistura noite/amanhecer: frente líquida que anda no espaço do mundo (desce dos telhados pra rua)
+  const qMix = new FullScreenQuad(new THREE.ShaderMaterial({
+    uniforms: { ...camU, tA: { value: A.texture }, tB: { value: B.texture }, tAO: { value: aoB.texture }, uAO: { value: .85 }, uAOB: { value: .85 }, uAODbg: { value: +(new URLSearchParams(location.search).get('dbgao') || 0) }, uFront: { value: 0 }, uDir: { value: new THREE.Vector3(-1, 0, 0) }, uMix: { value: 0 }, uTime: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: common + /* glsl */`
+      uniform sampler2D tA, tB, tAO; uniform float uFront, uMix, uTime, uAO, uAOB, uAODbg; uniform vec3 uDir; varying vec2 vUv;
+      // a oclusão só tira luz ambiente: o que brilha (janela acesa, lâmpada, letreiro) fica intacto
+      vec3 occl(vec3 c, float ao, float k){ float L = dot(c, vec3(.3, .59, .11)); return c * mix(1., ao, k * (1. - smoothstep(.8, 3., L))); }
       float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hsh(i), hsh(i + vec2(1, 0)), f.x), mix(hsh(i + vec2(0, 1)), hsh(i + vec2(1, 1)), f.x), f.y); }
       float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++){ s += a * vn(p); p *= 2.07; a *= .5; } return s; }
@@ -36,6 +91,8 @@ export function makePost(renderer, W, H) {
       vec3 san(vec3 v){ if (any(isnan(v)) || any(isinf(v))) return vec3(0.); return clamp(v, 0., 500.); }
       void main(){
         vec3 a = san(texture2D(tA, vUv).rgb), b = san(texture2D(tB, vUv).rgb);
+        float ao = pow(texture2D(tAO, vUv).r, 2.4); a = occl(a, ao, uAO); b = occl(b, ao, uAOB);
+        if (uAODbg > 0.) { gl_FragColor = vec4(vec3(pow(ao, 6.)), 1.); return; }
         vec3 wp = worldPos(vUv);
         float far = step(.9999, texture2D(tDepth, vUv).x);
         // posição ao longo da frente + altura (luz pega o alto primeiro) + bordas líquidas
@@ -180,8 +237,8 @@ export function makePost(renderer, W, H) {
   }));
 
   return {
-    A, B, mix, comp, acc, lens, camU, bloom, qOut, qMix,
-    setCamera(cam) { camU.uNear.value = cam.near; camU.uFar.value = cam.far; camU.uProjInv.value.copy(cam.projectionMatrixInverse); camU.uViewInv.value.copy(cam.matrixWorld); },
+    A, B, mix, comp, acc, lens, camU, bloom, qOut, qMix, aoU,
+    setCamera(cam) { camU.uNear.value = cam.near; camU.uFar.value = cam.far; camU.uProjInv.value.copy(cam.projectionMatrixInverse); camU.uViewInv.value.copy(cam.matrixWorld); aoU.uViewProj.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); },
     // renderiza um subquadro: cena(s) → mistura → DOF → bloom → soma no acumulador
     sub(scene, cam, setStateA, setStateB, mixInfo, wgt, first, frameSeed) {
       setStateA(); renderer.setRenderTarget(A); renderer.clear(); renderer.render(scene, cam);
@@ -191,6 +248,11 @@ export function makePost(renderer, W, H) {
       camU.tDepth.value = A.depthTexture;
       if (useB) { mu.uFront.value = mixInfo.front; mu.uMix.value = mixInfo.mix; mu.uTime.value = mixInfo.time; mu.uDir.value.copy(mixInfo.dir); }
       else { mu.uFront.value = 1e6; mu.uMix.value = 0; }
+      aoU.uSeed.value = frameSeed * 17.31;
+      renderer.setRenderTarget(aoA); qAO.render(renderer);
+      qAOh.material.uniforms.tAO.value = aoA.texture; renderer.setRenderTarget(aoB); qAOh.render(renderer);
+      qAOv.material.uniforms.tAO.value = aoB.texture; renderer.setRenderTarget(aoA); qAOv.render(renderer);
+      qMix.material.uniforms.tAO.value = aoA.texture;
       renderer.setRenderTarget(mix); qMix.render(renderer);
       renderer.setRenderTarget(pre); qPre.render(renderer);
       qBlur.material.uniforms.uRot.value = frameSeed * 2.4;
