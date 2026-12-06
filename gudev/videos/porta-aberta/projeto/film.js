@@ -111,7 +111,7 @@ const KEYS = [
   { t: 28.4, p: [2, 22, -46], q: [-6, 4, 8], fov: 31, N: 6.2 },
   { t: 29.9, p: [-8, 2.3, -36], q: [-5, 4.4, 8], fov: 26, N: 5.6, ease: 1 },
   // o trem passa e a câmera desliza junto do último vagão; quando ele sai, ela sobe por cima do muro até a Péçaí
-  { t: 31.5, p: [-19, 3.6, -29], q: [-14, 4.5, 8], fov: 27, N: 5.6, tk: .8 },
+  { t: 31.5, p: [-19, 8.5, -29], q: [-14, 4.5, 8], fov: 27, N: 5.6, tk: .8 },   // revisão: sobe por cima do ipê roxo (antes atravessava a copa)
   { t: 32.8, p: [-36, 7.4, -15.5], q: [-34, 2.6, 7], fov: 32, N: 6.7, fp: [-34, 2.5, 6] },
   dk(34.1, CAMD.pe, 'a'),
   dk(T.legs[0][0], CAMD.pe, 'b'),
