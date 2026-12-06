@@ -4,8 +4,8 @@ Filme de marca da GuDev (06/12/2026), feito do briefing "PORTA ABERTA — A CITY
 
 | Arquivo | O que é |
 |---|---|
-| `gudev-porta-aberta.mp4` | **Master 16:9**, 1920×1080, 24 q/s, 40,6 s |
-| `gudev-porta-aberta-vertical.mp4` | **9:16 pro Reels/TikTok**, 1080×1920, 24 q/s, 40,6 s. Não é corte do 16:9: a câmera do recuo final é outra e o letreiro e o texto têm outro tamanho e lugar |
+| `gudev-porta-aberta.mp4` | **Master 16:9**, 1920×1080, 24 q/s, 55,3 s (versão 4: música inteira + demonstrações das 3 lojas) |
+| `gudev-porta-aberta-vertical.mp4` | **9:16 pro Reels/TikTok**, 1080×1920, 24 q/s, 55,3 s. Não é corte do 16:9: as demonstrações têm câmera e lugar do celular próprios (celular embaixo, loja em cima), e o recuo final, o letreiro e o texto também mudam |
 | `gudev-porta-aberta-efeitos.m4a` | Só os efeitos (o foley), no mesmo nível do mix, pra trocar a música |
 | `PROMPT.md` | O prompt original (turno 1) |
 | `projeto/` | Código pra refazer (ver "Refazer") |
@@ -14,7 +14,7 @@ Filme de marca da GuDev (06/12/2026), feito do briefing "PORTA ABERTA — A CITY
 Das 3 referências (1 · MALA, 2 · Borderline, 3 · Wake Up in the Sky), a escolhida é a **2**:
 - A letra é o filme: "then I saw the time... watched it speeding by" cai no relógio da torre e no time-lapse; "like a train" cai no trem da maquete, que é a cortina da noite pro dia.
 - 98 bpm, Dó menor, groove solto: dá tempo pra cada coisa da cidade acontecer num tempo forte, sem virar clipe corrido. Maquete pede calma.
-- A faixa decai sozinha em ~30,2 s do tempo dela (33,1 s do filme). O final (letreiro de luz + clique da porta) fica só com o som da cidade e um acorde original, que é o que o briefing pede: terminar num clique mecânico, não num drop.
+- **Versão 4 (06/12/2026): a música inteira.** O Davi mandou a faixa completa e pediu uma demonstração das empresas. A música segue até 47,8 s do filme (o trecho depois do trem vira as demonstrações das 3 lojas, no tempo dela) e sai em fade até ~52 s, cortada antes da vinheta do TikTok que vem no fim do áudio. O final (letreiro de luz + clique da porta) fica só com o som da cidade e um acorde original, que é o que o briefing pede: terminar num clique mecânico, não num drop.
 - A 1 é agressiva demais pra miniatura; a 3 é etérea e longa (65 s) e não tem batida marcada pra sincronizar a arquitetura.
 
 ## Roteiro (tempo do filme; a música entra em 3,0 s; 1 tempo = 0,612 s)
@@ -35,13 +35,16 @@ Das 3 referências (1 · MALA, 2 · Borderline, 3 · Wake Up in the Sky), a esco
 | 23,3 s | O relógio da torre em close | tique-taque na colcheia |
 | 23,9–25,8 s | **O tempo dispara:** ponteiros girando, janelas acendendo e apagando (time-lapse) | o tique acelera até virar zumbido + rajada subindo |
 | 25,77 s | **Máscara líquida noite → manhã** começa a varrer a cidade (borda orgânica, no mundo 3D) | a aurora "floresce", pássaros |
-| 28,2–33,2 s | O trem entra; **rack focus** pro trem quando ele passa na frente (30,06 s) e volta pra cidade, que do outro lado já é manhã | buzina ao longe, trilho em colcheias, ronco e vento da passagem |
-| 33,1 s | A música acaba; a câmera recua até a maquete inteira de manhã | grave que floresce + pad (Dó menor com nona) |
-| 34,1 s | **Light Shaft Text:** raios de luz descem de cima e convergem; as letras de PORTA ABERTA acendem da esquerda pra direita | brilho de sinos nas notas do acorde, seguindo as letras |
-| 36,7 s | "Uma cidade. Mil histórias. Infinitas conexões." | pad vai pra Lá♭ maior com nona (termina "aberto") |
-| 38,0 s | Logo GuDev + "sites que vendem · @gudev.ofc" | |
-| 39,31 s | **O clique final:** o trinco da porta abre | trinco metálico + sininho |
-| 40,6 s | Fim | |
+| 28,2–32 s | O trem entra; **rack focus** pro trem quando ele passa na frente e volta pra cidade, que do outro lado já é manhã | buzina ao longe, trilho em colcheias, ronco e vento da passagem |
+| 33,1–38,0 s | **Demonstração 1, Péçaí:** um celular 3D cai do alto e para em pé na calçada, com o site de verdade na tela. A cada toque no "+" (4 toques no tempo), a caixa de 10 L sai da tela, voa em arco com rastro laranja e cai no palete na porta da loja (açaí, açaí, cupuaçu e o pote de 1 L com o rótulo real) | toque no vidro + nota que sobe, sopro do voo, baque de papelão no palete |
+| 38,0–42,9 s | **Demonstração 2, Katraka:** o celular salta pra porta da oficina; um Fusca 3D sai da garagem. Cada toque na chave do farol do site manda duas luzes da tela pros faróis: lanterna → farol baixo → farol alto, com facho no asfalto | relé, zumbido quente, o facho "abre" no alto |
+| 42,9–47,8 s | **Demonstração 3, Andrade:** no 1º toque o desenho do site se descola da tela, voa e vira o feixe de vergalhão nos caibros; depois estribos, a armação montada e a etiqueta "ANDRADE 30x55 L 3,00 m" (a do site) | vergalhão chacoalhando, baque da armação, papel e tique |
+| 47,8 s | A música acaba; o celular sobe e a câmera recua até a maquete inteira de manhã | grave que floresce + pad (Dó menor com nona) |
+| 48,8 s | **Light Shaft Text:** raios de luz descem de cima e convergem; as letras de PORTA ABERTA acendem da esquerda pra direita | brilho de sinos nas notas do acorde, seguindo as letras |
+| 51,4 s | "Uma cidade. Mil histórias. Infinitas conexões." | pad vai pra Lá♭ maior com nona (termina "aberto") |
+| 52,7 s | Logo GuDev + "sites que vendem · @gudev.ofc" | |
+| 54,0 s | **O clique final:** o trinco da porta abre | trinco metálico + sininho |
+| 55,3 s | Fim | |
 
 ## Os 4 módulos do briefing, onde estão
 - **Rain Pane:** a vitrine da Péçaí (gotas paradas e gotas que escorrem com rastro, refratando o interior; brilho nas gotas à noite).
@@ -73,24 +76,37 @@ O Davi perguntou se os elementos não estavam irreais e pediu pra melhorar. Mudo
 - **Desfoque de maquete mais forte** nos planos abertos (abertura menor nos KEYS de 7,7 / 26,7 / 28,4 / 34,2 s).
 - Comparativo antes × agora: `porta-aberta-v3-antes-depois.jpg` nesta pasta.
 
+### Demonstrações v4 (06/12/2026)
+A 1ª prévia das demonstrações mostrava um celular de vidro na tela com o site rolando e, ao mesmo tempo, coisas aparecendo na maquete. O Davi achou a ideia legal, mas **não dava pra ver o que acontecia quando a tela rolava** e as caixas no palete não chamavam atenção. Pediu mais sentido e que eu usasse o repertório de objetos 3D. O que mudou:
+- **O celular agora é um objeto 3D na rua** (o aparelho de titânio do BEYOND DIGITAL, em escala de prédio), em pé na calçada de cada loja, com luz de estúdio própria (HDRI `studio`). Cai do alto e quica na 1ª loja, salta pra próxima e sai subindo no fim.
+- **Sem rolagem:** cada site foi gravado parado numa tela só e com toques (`capturar-demos.js`); o toque aparece como ponto e onda na tela.
+- **A ação sai da tela e vai pra maquete:** o que foi tocado vira objeto, voa em arco com rastro laranja até o lugar certo, quica e deixa um anel no chão. Toque → voo → pouso, sempre no tempo da música (o toque vem 0,45 s antes do tempo forte e o pouso cai nele).
+- **Repertório usado:** caixas e o pote de 1 L com o rótulo real (do comercial Black Friday da Péçaí), o Fusca do Fusca Lab (modelo CC BY, crédito abaixo) com faróis que acendem como no site da Katraka, e o vergalhão/estribo/armação com a etiqueta do site da Andrade.
+- **Vertical com composição própria:** câmera mais alta, celular embaixo e a loja com os objetos em cima, e o desfoque mais leve pro texto do site ler no celular.
+- Código: `projeto/lib/demo3d.js` (celular, voos, objetos de cada loja), câmeras em `CAMD` no `film.js`.
+
+### Crédito do modelo do Fusca (CC BY 4.0, obrigatório)
+"Beetle/Fusca (Version 1)" by soujagah (https://sketchfab.com/soujagah) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Alterado (escala, materiais, faróis). Arquivo completo em `projeto/assets/repertorio/fusca-CREDITS.txt`. **Na legenda do post, pôr:** "Modelo do Fusca: soujagah (Sketchfab), CC BY 4.0".
+
 ## O que é real e o que é dramatização
 - **Real:** nome, bairro e frase de cada ficha saem do `04-HISTORICO-CLIENTES.md` e dos sites do repositório (Péçaí: "Açaí no atacado · Guarulhos", "Monte o pedido. Ele chega pronto no WhatsApp."; Katraka: "VW a ar · Tatuapé", "Orçamento direto no WhatsApp."; Andrade: "Jardim Helena · Zona Leste", "Do vergalhão à armação pronta."). As miniaturas são prints dos sites.
 - **Dramatização:** a cidade, as fachadas (estilizadas, não são as reais), os carros, o trem, as pessoas. As fichas dizem **"feito pela GuDev"**, não "site no ar": nenhum dos três está confirmado no ar ainda.
 - Nenhum número, avaliação ou depoimento.
 
 ## Som
-- Música: "Borderline", do vídeo de referência, sem cortes internos, de 3,0 a 33,3 s (cortada antes de um estouro grave que vem depois no áudio do vídeo e não é música). Baixa 2 dB de leve em 3 momentos pros efeitos-chave passarem (porta de aço, sininho, trem).
+- Música: "Borderline", a faixa inteira que o Davi mandou, sem cortes internos, de 3,0 s até o fade em ~49–52 s (cortada antes da vinheta do TikTok que vem no fim do áudio). Baixa 2 dB de leve em 3 momentos pros efeitos-chave passarem (porta de aço, sininho, trem).
 - Foley 100% sintetizado por código (`projeto/som.py`), no tempo exato dos eventos (`events.json`) e do trajeto da câmera (`campath.json`): o **vento segue a velocidade da câmera** (toda aproximação e todo afastamento; mais agudo aproximando, mais grave afastando, pan contrário ao movimento); carros e trem com distância, pan e doppler calculados da câmera; reverb de sala sintético.
 - Mix a −14 LUFS. **O Claude não ouve:** foi medido (espectrograma e nível por evento). Ouvir no celular.
 
 ### ⚠️ Direitos da música
-"Borderline" é de terceiros e não tem licença. Post orgânico: pode ser silenciado ou reivindicado; o mais seguro é subir com `gudev-porta-aberta-efeitos.m4a` e escolher a música pela biblioteca do app, alinhando o começo em 3,0 s. **Anúncio pago: só com música licenciada** (~98 bpm, entrando em 3,0 s e decaindo até ~33 s).
+"Borderline" é de terceiros e não tem licença. Post orgânico: pode ser silenciado ou reivindicado; o mais seguro é subir com `gudev-porta-aberta-efeitos.m4a` e escolher a música pela biblioteca do app, alinhando o começo em 3,0 s. **Anúncio pago: só com música licenciada** (~98 bpm, entrando em 3,0 s e indo até ~48 s).
 
 ## Pendências (o Davi confirma)
 1. Ouvir no celular (o mix foi medido, não ouvido).
 2. Música pra anúncio pago (ver acima).
 3. Ok dos donos de Katraka, Andrade e Péçaí antes de anúncio pago.
-4. O briefing pede master 4K. O render saiu em 1920×1080 (4K aqui leva ~4× o tempo, umas 5 h). O código já faz 4K: `W=3840 H=2160` no `render.js` (ver "Refazer").
+4. O briefing pede master 4K. O render saiu em 1920×1080 (4K aqui leva ~4× o tempo, umas 7 h). O código já faz 4K: `W=3840 H=2160` no `render.js` (ver "Refazer").
+5. Pôr o crédito do Fusca (CC BY) na legenda.
 
 ## Refazer
 ```
@@ -98,13 +114,14 @@ cd projeto && npm i                                   # three 0.170 (o playwrigh
 W=1920 H=1080 STILLS=st node render.js stills 1.5,15.5,35   # conferir quadros soltos
 W=320 H=180 node render.js events                     # events.json (tempos que o som usa)
 W=320 H=180 node render.js campath                    # campath.json (trajeto da câmera; confere altura mínima e velocidade)
-python3 som.py <borderline.wav 48 kHz> saida/         # musica.wav, efeitos.wav, mix.wav
+node capturar-demos.js                                # grava os 3 sites com toques (assets/demo/, fora do git)
+python3 som.py <borderline inteira, 48 kHz, a partir do instante que entra no filme> saida/   # musica.wav, efeitos.wav, mix.wav
 bash normalizar.sh saida/mix.wav audio.wav            # −14 LUFS
-OUT=frH W=1920 H=1080 node render.js seq 0 975 24     # quadros (dá pra dividir em vários processos: 0 488 / 488 975)
-OUT=frV W=1080 H=1920 node render.js seq 0 975 24
+OUT=frH W=1920 H=1080 node render.js seq 0 1328 24    # quadros (dá pra dividir em vários processos: 0 664 / 664 1328)
+OUT=frV W=1080 H=1920 node render.js seq 0 1328 24
 bash juntar.sh frH ../gudev-porta-aberta.mp4 audio.wav
 bash juntar.sh frV ../gudev-porta-aberta-vertical.mp4 audio.wav
 ```
 Depuração: `QS="nodof=1"` (sem desfoque), `QS="dbg=1"` (foco no console), `PRE="<js>"` (roda antes de renderizar, ex. esconder objetos via `__dbg()`), `node render.js eval "<js>"`.
 
-Código: `film.js` (roteiro, câmera, estados), `lib/city.js` (a maquete v2), `lib/kit.js` (material com textura no espaço do mundo + sujeira, lotes estáticos), `lib/windows.js` (interiores), `lib/twin.js` (gêmeo digital), `lib/post.js` (lente, máscara líquida, bloom, letreiro de raios), `lib/tex.js` (texturas procedurais).
+Código: `film.js` (roteiro, câmera, estados), `lib/demo3d.js` (as demonstrações), `lib/city.js` (a maquete v2), `lib/kit.js` (material com textura no espaço do mundo + sujeira, lotes estáticos), `lib/windows.js` (interiores), `lib/twin.js` (gêmeo digital), `lib/post.js` (lente, máscara líquida, bloom, letreiro de raios), `lib/tex.js` (texturas procedurais).

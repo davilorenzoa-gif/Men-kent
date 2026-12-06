@@ -322,3 +322,12 @@ Depois da v2 o Davi perguntou "os elementos não estão muito irreais?". Estavam
 - **Desfoque de maquete forte nos planos abertos** (abertura baixa, foco na rua): é o que faz o olho ler "miniatura de verdade". Plano aberto com tudo nítido parece render de jogo.
 - Menos véu leitoso no grade (preto preto). Névoa só pra separar o horizonte.
 - Pra trocar a árvore sem mudar o resto da cidade: rodar o sorteio antigo (mesma quantidade de `R()`) e desenhar a árvore nova com um sorteio próprio por posição.
+
+### Demonstração de site dentro de vídeo (06/12/2026, PORTA ABERTA v4)
+A 1ª versão pôs um celular 2D no canto com o site **rolando** e, ao mesmo tempo, coisas aparecendo na maquete. O Davi: "não estou conseguindo ver o que está acontecendo quando rola" e "as caixas não chamaram atenção". O que resolveu:
+- **Rolagem não se lê em vídeo** (ainda mais no celular, em 1 ou 2 s). Grave o site **parado numa tela só** e mostre **toques** (ponto + onda). Se precisa mudar de seção, é corte seco, não rolagem.
+- **Causa e efeito no mesmo quadro:** o que foi tocado **sai da tela e voa** até o objeto na cena (arco com rastro, quique e anel no chão no pouso). Sem esse elo o olho não liga o site ao que mudou.
+- **Ritmo:** toque ~0,45 s antes do tempo forte, pouso no tempo forte. Um toque por tempo, 3 ou 4 por loja.
+- **Objeto grande e reconhecível** (repertório: pote com rótulo real, Fusca 3D, vergalhão) vale mais que um ícone pequeno. Celular como objeto 3D na rua (com luz de estúdio própria) lê melhor que um celular 2D colado na tela.
+- **Vertical tem composição própria:** celular embaixo, loja e objetos em cima, câmera mais alta; e foco no celular (desfoque leve), senão o texto do site some no 9:16. Câmera alta passando perto de poste mostra braço de luminária no quadro: conferir o trajeto entre lojas.
+- Modelo 3D baixado (Fusca): conferir qual ponta é a frente antes de pôr farol (a 1ª tentativa acendeu a lanterna traseira) e se não está em cima de outro objeto da cena (motos estáticas).
