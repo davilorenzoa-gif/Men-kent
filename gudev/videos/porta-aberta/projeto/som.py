@@ -315,13 +315,14 @@ def train_near(ts):
     nx = np.clip(p[:, 0], xr, xf)
     P = np.stack([nx, np.full_like(nx, 3.), np.full_like(nx, -16.)], -1)
     return ear(ts, P)
-ts = np.arange(int(T['train'] * SR), int((T['songEnd'] + 1.2) * SR)) / SR
+TR_END = T['demo'][0]                                                      # o trem sai de cena antes das demonstrações
+ts = np.arange(int(T['train'] * SR), int((TR_END + 1.2) * SR)) / SR
 d, pan = train_near(ts)
 a = 1 / (1 + (d / 14) ** 2)
 rum = filt(rng.standard_normal(len(ts)), 'lowpass', 220) * 1.6 + filt(rng.standard_normal(len(ts)), 'bandpass', [300, 1400]) * .4
 put(panlr(rum * a, pan * .7), T['train'], db(-14))
 t0 = T['train'] + BP
-while t0 < T['songEnd'] + 1.0:                                             # clack-clack nas colcheias
+while t0 < TR_END + 1.0:                                                   # clack-clack nas colcheias
     i = int((t0 - T['train']) * SR)
     if 0 <= i < len(ts):
         for dt in (0, .075):
@@ -331,10 +332,99 @@ m = int(1.6 * SR); t = np.arange(m) / SR                                   # o v
 pw = filt(noise(m, 2), 'bandpass', [300, 3000]) * (np.exp(-((t - .5) / .3) ** 2))[:, None]
 put(pw, T['trainHit'] - .7, db(-18))
 
+# ------------------------------------------------------------------ 11b) as demonstrações: o celular entra, os sites funcionam, a maquete responde
+ACT = ev['ACT']; D1, D2, D3 = T['demo']
+def whoosh(n, f0, f1, up=True):
+    m = int(n * SR); t = np.arange(m) / SR; u = t / n
+    x = noise(m, 2); out = np.zeros((m, 2))
+    for i0 in range(0, m, 1200):
+        fc = f0 * (f1 / f0) ** u[i0]
+        out[i0:i0 + 1200] = filt(x[i0:i0 + 1200], 'bandpass', [fc * .6, min(fc * 1.7, 20000)])
+    env = np.sin(np.pi * np.clip(u, 0, 1)) ** (1.2 if up else 2)
+    return out * env[:, None]
+def glass_tap(f=3400):
+    m = int(.08 * SR); t = np.arange(m) / SR
+    return (np.sin(2 * np.pi * f * t) * np.exp(-t / .006) + .6 * np.sin(2 * np.pi * f * 1.37 * t) * np.exp(-t / .004) + filt(noise(m) * np.exp(-t / .0015), 'highpass', 2500) * .5) * .5
+def thud(f=95, n=.18, wood=0.):
+    m = int(n * SR); t = np.arange(m) / SR
+    s = np.sin(2 * np.pi * f * t * (1 + .4 * np.exp(-t / .01))) * np.exp(-t / .035)
+    s += filt(noise(m) * np.exp(-t / .006), 'lowpass', 1400) * .5
+    if wood: s += wood * (np.sin(2 * np.pi * 520 * t) * np.exp(-t / .012) + .5 * np.sin(2 * np.pi * 870 * t) * np.exp(-t / .008))
+    return s
+def rattle(k, f0=1., spread=.05):
+    m = int((spread * k + .25) * SR); s = np.zeros(m)
+    for j in range(k):
+        h = metal_hit(.14, f0 * (1 + .08 * (rng.random() - .5))); i = int(rng.random() * spread * k * SR); s[i:i + len(h)] += h[:m - i] * rng.uniform(.4, 1)
+    return s
+def at(P, t0):
+    d, pan = ear(np.array([t0]), np.array([P])); return 1 / (1 + (d[0] / 22) ** 2) ** .5, float(pan[0]) * .8
+PHX = .45                                                                  # o celular fica à direita (H) / no centro (V)
+META = {k: json.load(open(f'assets/demo/{k}/meta.json')) for k in ('pecai', 'katraka', 'andrade')}
+def fly(t0, t1, pan1, g=db(-27), f0=700, f1=3400):
+    """o objeto sai da tela e voa até a maquete: sopro que acompanha (pan do celular até o destino)"""
+    w = whoosh(t1 - t0 + .12, f0, f1); n = len(w); pp = np.linspace(PHX, pan1, n)
+    w[:, 0] *= np.sqrt((1 - pp) / 2) * 1.41; w[:, 1] *= np.sqrt((1 + pp) / 2) * 1.41
+    put(w, t0 - .02, g, 0, rev=.3)
+def land(t0, f, P, g, wood=0.):
+    gg, pan = at(P, t0)
+    put(thud(f, .2, wood), t0, g * gg, pan, rev=.2)
+    put(thud(f * 1.2, .07, wood * .6), t0 + .26, g * gg * .3, pan)
+    return gg, pan
+# o celular cai do alto e quica no asfalto; nas trocas de loja ele salta (vento que acompanha a câmera) e assenta; sai subindo
+put(whoosh(.55, 2600, 600, up=False), D1 - .42, db(-26), PHX, rev=.3)
+put(thud(150, .14), D1 + .15, db(-22), PHX, rev=.15); put(glass_tap(2200), D1 + .15, db(-33), PHX, rev=.2)
+put(thud(170, .06), D1 + .15 + .26, db(-32), PHX)
+for a_, b_ in ((37.2, 38.8), (42.1, 43.7)):
+    w = whoosh(b_ - a_ + .2, 320, 1400); w[:, 0] *= np.linspace(1.2, .6, len(w)); w[:, 1] *= np.linspace(.6, 1.2, len(w))
+    put(w, a_ - .05, db(-24), 0, rev=.3)                                                 # vento do salto
+    put(thud(140, .12), b_, db(-23), PHX, rev=.15); put(glass_tap(2300), b_, db(-34), PHX, rev=.2)
+    put(ui_blip(2637), b_ + .1, db(-33), PHX, rev=.3)                                     # o site novo acende
+put(whoosh(.75, 500, 2800), T['songEnd'] - .2, db(-27), PHX, rev=.3)
+# toque no vidro (o dedo invisível): blip que sobe na pentatônica em cada site
+for nm, scale in (('pecai', ['C6', 'Eb6', 'F6', 'G6']), ('katraka', ['G5', 'Bb5', 'D6']), ('andrade', ['C6', 'D6', 'Eb6', 'G6'])):
+    for k, tp in enumerate(META[nm]['taps']):
+        put(glass_tap(), tp['t'] - .02, db(-26), PHX, rev=.15)
+        put(ui_blip(note(scale[k % len(scale)])), tp['t'] + .02, db(-29), PHX, rev=.3)
+# Péçaí: a caixa (e o pote) sai da tela, voa e cai no palete
+PE = [-33.6, .5, 5.6]
+for k, a0 in enumerate(ACT['pecai']):
+    tp = META['pecai']['taps'][k]['t']; _, pan = at(PE, a0)
+    fly(tp, a0, pan, db(-26))
+    land(a0, 110 - 8 * k, PE, db(-15), wood=.35)
+# Katraka: duas luzes saem da tela e entram nos faróis do Fusca (lanterna -> baixo -> alto)
+KAP = [-17.2, .8, 3.4]
+for k, a0 in enumerate(ACT['katraka']):
+    tp = META['katraka']['taps'][k]['t']; g, pan = at(KAP, a0)
+    fly(tp, a0, pan, db(-28), 1200, 5200)
+    put(click(.9 + .15 * k, 140, .07), a0, db(-18) * g, pan, rev=.25)                  # relé do farol
+    m = int(1.2 * SR); t = np.arange(m) / SR                                        # zumbido quente que acende
+    hm = sum(np.sin(2 * np.pi * 60 * (k + 1) * h * t) / h for h in (1, 2, 3)) * np.minimum(t / .04, 1) * np.exp(-t / (.25 + .2 * k))
+    put(filt(hm, 'lowpass', 1400), a0 + .01, db(-32 + 3 * k) * g, pan, rev=.3)
+    if k == 2:
+        m = int(.9 * SR); t = np.arange(m) / SR                                     # farol alto: o facho "abre"
+        put(np.sin(2 * np.pi * note('G2') * t) * np.minimum(t / .02, 1) * np.exp(-t / .3), a0, db(-23), pan, rev=.3)
+        put(whoosh(.5, 900, 5000), a0 - .05, db(-32), pan, rev=.3)
+# Andrade: o desenho do site sai da tela e vira o vergalhão (corte), depois estribos, armação e a etiqueta de entrega
+AN = [4.6, .4, 5.7]
+s0, s1, s2, s3 = ACT['andrade']
+for k, a0 in enumerate(ACT['andrade']):
+    tp = META['andrade']['taps'][k]['t']; _, pan = at(AN, a0)
+    fly(tp, a0, pan, db(-25 if k == 0 else -28), 600 if k == 0 else 1000, 3000 if k == 0 else 4200)
+g, pan = at(AN, s0)
+put(thud(120, .16, wood=.6), s0 - .06 + .09, db(-19) * g, pan, rev=.2)                  # caibros
+put(rattle(9, .8, .012), s0 + .09, db(-16) * g, pan, rev=.3)                            # feixe de vergalhão
+put(thud(70, .25), s0 + .09, db(-18) * g, pan)
+put(rattle(6, 1.5, .02), s1 + .09, db(-22) * g, pan, rev=.3)                            # estribos (leves)
+put(rattle(12, .9, .01), s2 + .09, db(-15) * g, pan, rev=.35)                           # a armação montada
+put(thud(80, .3), s2 + .09, db(-17) * g, pan)
+m = int(.12 * SR); t = np.arange(m) / SR                                                # etiqueta: papel + tique de entrega
+put(filt(noise(m), 'bandpass', [1500, 5000]) * np.exp(-t / .03), s3 + .09, db(-26) * g, pan)
+put(ui_blip(2093), s3 + .15, db(-29), PHX, rev=.3); put(ui_blip(3136), s3 + .23, db(-32), PHX, rev=.3)
+
 # ------------------------------------------------------------------ 12) a música acaba: grave que floresce, pad e o letreiro de luz
 m = int(4.0 * SR); t = np.arange(m) / SR
 sub = np.sin(2 * np.pi * note('C2') * t + 3 * np.exp(-t / .2)) * np.minimum(t / .4, 1) * np.exp(-t / 1.3)
-put(sub, T['songEnd'] - .05, db(-17), rev=.2)
+put(sub, T['songEnd'] - .05, db(-21), rev=.2)
 
 def pad(notes, t0, t1, g):
     m = int((t1 - t0) * SR); t = np.arange(m) / SR
@@ -348,7 +438,7 @@ def pad(notes, t0, t1, g):
     s = filt(s, 'lowpass', 2200) / len(notes)
     env = np.minimum(t / 1.6, 1) * np.minimum((t1 - t0 - t) / 1.2, 1)
     put(s * env[:, None], t0, g, rev=.4)
-pad(['C3', 'G3', 'Bb3', 'D4', 'Eb4'], T['songEnd'] - .2, T['sub'] + 1.0, db(-27))       # Dó menor com nona
+pad(['C3', 'G3', 'Bb3', 'D4', 'Eb4'], T['songEnd'] + 1.3, T['sub'] + 1.0, db(-27))       # Dó menor com nona (entra quando a música cai)
 pad(['Ab2', 'Eb3', 'G3', 'Bb3', 'C4'], T['sub'] - .2, T['end'] + .1, db(-26))           # Lá bemol maior com nona: termina aberto
 
 chime = [note(n) for n in ('C6', 'Eb6', 'G6', 'Bb6', 'D7', 'G7')]
@@ -385,9 +475,9 @@ out = sys.argv[2] if len(sys.argv) > 2 else '.'
 os.makedirs(out, exist_ok=True)
 song, sr = sf.read(sys.argv[1], always_2d=True)
 assert sr == SR, sr
-cut = 30.32                                    # a faixa já decaiu aqui (depois vem um estouro que não é música)
+cut = float(os.environ.get('CUT', 49.30))      # música inteira: entra no ref 10,65 s e para no 59,95 s (depois vem a vinheta do app, que não é música)
 song = song[: int(cut * SR)].copy()
-fo = int(.35 * SR); song[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 2
+fo = int(.45 * SR); song[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 2
 MUS = np.zeros((N, 2)); i = int(O * SR); MUS[i:i + len(song)] = song[: N - i]
 MUS *= db(-1.5) / (np.abs(MUS).max() + 1e-9)
 

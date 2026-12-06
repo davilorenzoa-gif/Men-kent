@@ -10,6 +10,7 @@ import { buildCity, ZF, TRACK_Z } from './lib/city.js';
 import { makeWindows } from './lib/windows.js';
 import { makeTwin } from './lib/twin.js';
 import { makePost } from './lib/post.js';
+import { makeDemo3D } from './lib/demo3d.js';
 
 const Q = new URLSearchParams(location.search);
 const W = +(Q.get('w') || 1920), H = +(Q.get('h') || 1080), ASP = W / H, VERT = ASP < 1;
@@ -24,8 +25,15 @@ const T = {
   lamp10: DB(2), andDoor: DB(2) + BP, car1: DB(2) + 2 * BP, lampM10: DB(2) + 2 * BP, lampM30: DB(3) + 3 * BP,
   push: DB(3) + 4 * BP, border: DB(4) + BP, fly: DB(5), win3: [DB(5) + BP, DB(5) + 2 * BP, DB(5) + 3 * BP],
   peDoor: DB(6), kaShut: DB(6) + 2 * BP, anStrip: DB(7), car2: DB(7) + BP, lampPing: [DB(7) + 2 * BP, DB(7) + 3 * BP],
-  time: DB(8), lapse: DB(8) + BP, dawn: DB(9), train: DB(10), trainHit: DB(11), trainOut: DB(11) + 2 * BP, songEnd: DB(12),
-  fade: DB(12) + .2, shaft: DB(12) + 1.0, sub: DB(12) + 3.6, sign: DB(12) + 4.9, door: DB(12) + 6.2, end: DB(12) + 7.5,
+  time: DB(8), lapse: DB(8) + BP, dawn: DB(9), train: DB(10), trainHit: DB(11), trainOut: DB(11) + 2 * BP,
+  demo: [DB(12), DB(14), DB(16)], songEnd: DB(18),   // demonstrações: um celular, três lojas, 2 compassos cada (música inteira)
+  fade: DB(18) + .2, shaft: DB(18) + 1.0, sub: DB(18) + 3.6, sign: DB(18) + 4.9, door: DB(18) + 6.2, end: DB(18) + 7.5,
+};
+// o que o dedo faz em cada site (os mesmos tempos do capturar-demos.js) e o que a maquete faz junto
+const ACT = {
+  pecai: [2, 3, 4, 5].map(n => T.demo[0] + n * BP),        // toques: açaí 10 L, açaí 10 L, cupuaçu 10 L, açaí 2 L → caixa no palete
+  katraka: [2, 3.5, 5].map(n => T.demo[1] + n * BP),       // interruptor: lanterna, farol baixo, farol alto → o Fusca da porta acende
+  andrade: [2, 3, 4, 5].map(n => T.demo[2] + n * BP),      // corte, dobra, armação, entrega → vergalhão vira armação na calçada
 };
 window.T = T; window.DUR = T.end;
 
@@ -55,6 +63,20 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 
 // ---------------------------------------------------------------- câmera (um plano só: Hermite com tangentes de Catmull-Rom)
 // t, posição, alvo, fov vertical (do 16:9), f-stop. f: foco fixo (cm) opcional.
+// demonstrações (depois do trem): câmera de cada loja (chega em a, empurra devagar até b) e onde o celular
+// fica em pé na rua, virado pra ela. H e V têm composição própria (no V o celular fica embaixo, a loja em cima).
+const CAMD = {
+  pe: { a: [-31.6, 5.4, -5.0], qa: [-35.4, 2.85, 4.6], b: [-32.1, 5.0, -4.1], qb: [-35.5, 2.75, 4.6], fp: [-36.2, 1.8, 3.6],
+        va: [-34.6, 9.0, 0.0], vqa: [-33.9, -1.0, 6.0], vb: [-34.9, 8.6, .5], vqb: [-34.0, -.9, 6.0], vfp: [-34.5, 2.1, 1.75] },
+  ka: { a: [-14.6, 5.4, -5.0], qa: [-19.2, 2.6, 4.6], b: [-15.1, 5.0, -4.1], qb: [-19.3, 2.5, 4.6], fp: [-19.8, 1.6, 3.6],
+        va: [-16.4, 11.5, -2.0], vqa: [-16.6, .5, 6.0], vb: [-16.7, 11.0, -1.5], vqb: [-16.7, .6, 6.0], vfp: [-16.2, 2.1, .9] },
+  an: { a: [7.8, 5.8, -5.2], qa: [2.8, 3.45, 4.6], b: [7.3, 5.4, -4.3], qb: [2.7, 3.3, 4.6], fp: [2.6, 1.8, 3.8],
+        va: [5.2, 11.0, -2.0], vqa: [4.8, 1.5, 6.0], vb: [4.9, 10.5, -1.5], vqb: [4.7, 1.6, 6.0], vfp: [5.1, 2.1, 1.8] },
+};
+const STH = { pecai: [-38.4, 2.2, CAMD.pe.a, .1], katraka: [-23.6, 2.2, CAMD.ka.a, .1], andrade: [-1.8, 2.2, CAMD.an.a, .1] };
+const STV = { pecai: [-34.5, .35, CAMD.pe.va, .5], katraka: [-16.2, -.5, CAMD.ka.va, .5], andrade: [5.1, .5, CAMD.an.va, .45] };
+const dk = (t, c, k) => ({ t, p: c[k], q: c['q' + k], fov: 44, N: 9, vN: 26, fp: c.fp, vp: c['v' + k], vq: c['vq' + k], vfp: c.vfp, ease: 1 });
+
 const KEYS = [
   { t: 0.0, p: [24.02, 6.16, 3.45], q: [24.0, 6.1, 8.4], fov: 25, N: 5.6 },
   { t: 2.9, p: [24.05, 6.2, 2.75], q: [24.0, 6.1, 8.4], fov: 25, N: 5.6 },
@@ -76,9 +98,18 @@ const KEYS = [
   { t: 28.4, p: [2, 22, -46], q: [-6, 4, 8], fov: 31, N: 5 },
   { t: 29.9, p: [-8, 2.3, -36], q: [-5, 4.4, 8], fov: 26, N: 5.6, ease: 1 },
   { t: 32.0, p: [-6, 2.5, -37], q: [-3, 4.6, 8], fov: 26, N: 5.6, ease: 1 },
-  { t: 34.2, vp: [7, 24, -55], p: [8, 21, -92], q: [6, 2, 0], fov: 30, N: 4.5, fp: [6, 4, 6] },
-  { t: 37.4, p: [14.6, 5.0, -44], q: [16.5, 13.5, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
-  { t: 40.7, p: [15.2, 4.5, -40], q: [16.6, 13.8, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
+  // demonstrações: a câmera passa por cima do muro e para em cada loja, baixa, na altura da calçada (o celular fica à direita)
+  { t: 33.0, p: [-17, 5.6, -13], q: [-29, 2.8, 8], fov: 32, N: 4.5, fp: [-30, 2.5, 7] },
+  dk(34.0, CAMD.pe, 'a'),
+  dk(37.2, CAMD.pe, 'b'),
+  dk(38.8, CAMD.ka, 'a'),
+  dk(42.1, CAMD.ka, 'b'),
+  dk(43.7, CAMD.an, 'a'),
+  dk(47.0, CAMD.an, 'b'),
+  // recuo final (antes em 34,2 / 37,4 / 40,7 s: tudo 6 compassos depois)
+  { t: 48.9, vp: [7, 24, -55], p: [8, 21, -92], q: [6, 2, 0], fov: 30, N: 4.5, fp: [6, 4, 6] },
+  { t: 52.1, p: [14.6, 5.0, -44], q: [16.5, 13.5, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
+  { t: 55.4, p: [15.2, 4.5, -40], q: [16.6, 13.8, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
 ];
 function herm(t, get) {
   let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
@@ -91,12 +122,12 @@ function herm(t, get) {
   return v1.map((_, j) => (2 * u3 - 3 * u2 + 1) * v1[j] + (u3 - 2 * u2 + u) * m1[j] + (-2 * u3 + 3 * u2) * v2[j] + (u3 - u2) * m2[j]);
 }
 function camAt(t) {
-  const p = herm(t, k => (VERT && k.vp) || k.p); p[1] = Math.max(p[1], 1.1); const _q0 = 0, q = herm(t, k => k.q), [fov, N] = herm(t, k => [k.fov, k.N]);
+  const p = herm(t, k => (VERT && k.vp) || k.p); p[1] = Math.max(p[1], 1.1); const _q0 = 0, q = herm(t, k => (VERT && k.vq) || k.q), [fov, N] = herm(t, k => [k.fov, (VERT && k.vN) || k.N]);
   // foco: distância até o alvo, ou fixo quando a chave pede (trem passa desfocado na frente)
   // foquista: o assunto anda entre os alvos das chaves sem passar do ponto; foco = profundidade dele no eixo da lente
   let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
   const uu = eio(clamp((t - KEYS[i].t) / (KEYS[i + 1].t - KEYS[i].t)));
-  const fa = KEYS[i].fp || KEYS[i].q, fb = KEYS[i + 1].fp || KEYS[i + 1].q;
+  const fa = (VERT && KEYS[i].vfp) || KEYS[i].fp || (VERT && KEYS[i].vq) || KEYS[i].q, fb = (VERT && KEYS[i + 1].vfp) || KEYS[i + 1].fp || (VERT && KEYS[i + 1].vq) || KEYS[i + 1].q;
   const fpos = [0, 1, 2].map(j => lerp(fa[j], fb[j], uu));
   const dir = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], dl = Math.hypot(...dir);
   let focus = Math.max(.5, ((fpos[0] - p[0]) * dir[0] + (fpos[1] - p[1]) * dir[1] + (fpos[2] - p[2]) * dir[2]) / dl);
@@ -121,7 +152,7 @@ function placeCamera(t) {
 }
 
 // ---------------------------------------------------------------- cena
-let city, wins, twin, post, envN, envD, lights = {}, mats = {};
+let city, wins, twin, post, envN, envD, lights = {}, mats = {}, demo3d = null;
 const winState = [];
 async function init() {
   await document.fonts.ready;
@@ -171,6 +202,12 @@ async function init() {
   });
   // cards dos sites (HTML por cima, ancorados nos nós)
   buildCards();
+  await buildPhone();
+  // demonstrações em 3D: o celular fica em pé na rua, virado pra câmera da loja
+  const face = (x, z, c, tilt) => ({ x, z, yaw: Math.atan2(c[0] - x, c[2] - z), tilt });
+  demo3d = await makeDemo3D({ scene, pmrem, loadEXR, T, BP, VERT, DEMO, radial: city.tex.radial, camera,
+    stationsH: [face(...STH.pecai), face(...STH.katraka), face(...STH.andrade)], stationsV: [face(...STV.pecai), face(...STV.katraka), face(...STV.andrade)],
+    fuscaYaw: +(Q.get('fy') ?? 3.6), fuscaFront: +(Q.get('ff') ?? -1) });
   window.EVENTS = events();
 }
 
@@ -213,6 +250,47 @@ function buildCards() {
   fin.innerHTML = `<div class="sub">Uma cidade. Mil histórias. Infinitas conexões.</div><div class="sig"><img src="assets/logo.png"><span>sites que vendem · @gudev.ofc</span></div>`;
   ov.appendChild(fin);
 }
+// ---------------------------------------------------------------- celular das demonstrações
+const DEMO = [
+  { id: 'pecai', name: 'Péçaí', meta: 'AÇAÍ NO ATACADO · GUARULHOS', line: 'Monte o pedido. Ele chega pronto no WhatsApp.' },
+  { id: 'katraka', name: 'Katraka', meta: 'VW A AR · TATUAPÉ', line: 'Orçamento direto no WhatsApp.' },
+  { id: 'andrade', name: 'Andrade Ferro e Aço', meta: 'JARDIM HELENA · ZONA LESTE', line: 'Do vergalhão à armação pronta.' },
+];
+let PH = null;
+async function buildPhone() {
+  const scrH = Math.round((VERT ? .47 : .735) * H), scrW = Math.round(scrH * 390 / 844), bz = Math.round(11 * SC);
+  const el = document.createElement('div'); el.id = 'phone';
+  el.innerHTML = `<div class="bz"><canvas width="${scrW}" height="${scrH}" style="width:${scrW}px;height:${scrH}px"></canvas><div class="isl"></div><div class="gl"></div><div class="btn"></div></div>`;
+  ov.appendChild(el);
+  const lab = document.createElement('div'); lab.id = 'plab';
+  lab.innerHTML = DEMO.map(d => `<div class="it"><div class="meta">${d.meta}</div><div class="nm">${d.name}</div><div class="ln">${d.line}</div><div class="url"><i></i>feito pela GuDev</div></div>`).join('');
+  ov.appendChild(lab);
+  const pw = scrW + 2 * bz, ph = scrH + 2 * bz;
+  const left = VERT ? W - Math.round(58 * SC) - pw : W - Math.round(150 * SC) - pw, top = VERT ? H - Math.round(150 * SC) - ph : Math.round((H - ph) / 2);
+  const lw = Math.round((VERT ? 460 : 440) * SC);
+  lab.style.width = lw + 'px';
+  for (const d of DEMO) {
+    d.meta2 = await (await fetch(`assets/demo/${d.id}/meta.json`)).json();
+    d.img = await Promise.all(Array.from({ length: d.meta2.n }, (_, i) => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = `assets/demo/${d.id}/${String(i).padStart(3, '0')}.jpg`; })));
+  }
+  PH = { el, cv: el.querySelector('canvas'), x: el.querySelector('canvas').getContext('2d'), lab, items: [...lab.children], scrW, scrH, pw, ph, left, top, lw };
+}
+function frameOf(d, t) { const m = d.meta2, i = Math.max(0, Math.min(m.n - 1, Math.round((t - m.t0) * m.fps))); return d.img[i]; }
+function updatePhone(t) {
+  // o celular agora é 3D, na rua (lib/demo3d.js); aqui só a legenda da loja
+  if (!PH) return;
+  PH.el.style.opacity = 0;
+  const [d1, d2, d3] = T.demo, tin = d1 - .3, tout = T.songEnd;
+  const cur = t < d2 - .15 ? 0 : t < d3 - .15 ? 1 : 2, ts = [0, d2, d3][cur];
+  const la = sm(tin + .45, tin + .8, t) * (1 - sm(tout - .2, tout + .2, t));
+  PH.lab.style.opacity = la;
+  if (la <= .001) return;
+  PH.items.forEach((it, i) => { const v = i === cur ? (cur === 0 ? 1 : sm(ts - .15, ts + .2, t)) : i === cur - 1 ? 1 - sm(ts - .35, ts - .05, t) : 0; it.style.opacity = v; it.style.transform = `translateY(${(1 - v) * 8 * SC}px)`; });
+  const lh = PH.items[cur].offsetHeight + 32 * SC, lx = Math.round((VERT ? 46 : 64) * SC);
+  const ly = VERT ? Math.round(H * LABV) - lh : H - Math.round(96 * SC) - lh;
+  PH.lab.style.height = lh + 'px'; PH.lab.style.transform = `translate(${lx}px, ${ly}px)`;
+}
+const LABV = +(Q.get('labv') ?? .37);
 const proj = (v) => { const p = v.clone().project(camera); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H, p.z]; };
 function updateCards(t) {
   for (const id in cards) {
@@ -331,6 +409,14 @@ function setState(t, dawn) {
   };
   if (dawn) for (const k in nodes) nodes[k] *= .6;
   const ping = { pecai: (t - T.peDoor) / 1.2, katraka: (t - T.kaShut) / 1.2, andrade: (t - T.anStrip) / 1.2, 'lamp-30': (t - T.lampPing[0]) / 1, lamp10: (t - T.lampPing[0]) / 1, 'lamp-10': (t - T.lampPing[1]) / 1, lamp30: (t - T.lampPing[1]) / 1, loja: (t - T.door) / 1.4 };
+  // demonstrações: o nó da loja acende enquanto o site dela está no celular e pulsa a cada ação do dedo
+  ['pecai', 'katraka', 'andrade'].forEach((id, i) => {
+    const d0 = T.demo[i], d1 = d0 + 8 * BP, on = sm(d0 - .2, d0 + .3, t) * (1 - sm(d1 - .1, d1 + .4, t));
+    if (on <= 0) return;
+    nodes[id] = Math.max(nodes[id], .9 * on);
+    const last = ACT[id].filter(a => a <= t).pop();
+    if (last !== undefined && t - last < 1.2) { ping[id] = (t - last) / 1.2; nodes[id] += .6 * pulse(t, last, 3); hi[id] = 1.1 * pulse(t, last, 1.6); }
+  });
   const carX = carPos(t);
   twin.nodes.car.sp.position.set(carX + 1.2, 2.3, 1.3);
   const pulses = [];
@@ -348,6 +434,7 @@ function setState(t, dawn) {
   const door = (id, t0, ang, dur = .55) => { const u = clamp((t - t0) / dur); city.doors[id].piv.rotation.y = -ang * (u < 1 ? eo(u) * (1 + .08 * Math.sin(u * 9) * (1 - u)) : 1); };
   door('pecaiDoor', T.peDoor, 1.45); door('andradeDoor', T.andDoor, 1.2); door('lojaDoor', T.door, 1.25, .7);
   city.anim.fan.rotation.y = t * 2.4;
+  if (demo3d) demo3d.update(t);
   // relógio: 22:10 → acelera no "then I saw the time" → 06:05 no amanhecer
   const h0 = 22 + 10 / 60, uc = clamp((t - T.time) / (T.dawn + 2 - T.time)), hrs = h0 + (t / 60) * .5 + 8 * Math.pow(uc, 2.2);
   city.anim.clock.hands.h.rotation.z = (hrs % 12) / 12 * Math.PI * 2; city.anim.clock.hands.m.rotation.z = (hrs % 1) * Math.PI * 2;
@@ -355,6 +442,31 @@ function setState(t, dawn) {
   const tr = city.anim.train, ut = (t - T.train) / (T.trainOut + 1.5 - T.train);
   tr.g.position.x = t < T.train - .5 ? -260 : -7 + (t - (T.trainHit - .6)) * 18;
   tr.winM.color.setRGB(dawn ? .5 : 2.6, dawn ? .45 : 2.0, dawn ? .4 : 1.3);
+}
+// ---------------------------------------------------------------- demonstrações na maquete
+const bounce = (x) => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; };
+function drop(o, t0, t, h = 1.1, y0 = o.userData.y0 ?? 0) {   // cai do alto e assenta com quique (peça de maquete posta pela mão)
+  if (o.userData.y0 === undefined) o.userData.y0 = y0 = o.position.y;
+  const u = (t - t0 + .06) / .34; o.visible = u >= 0; if (u < 0) return;
+  o.position.y = y0 + (1 - bounce(Math.min(1, u))) * h;
+}
+function demoProps(t, dawn) {
+  const D = city.demo, win = (i, a = 1.2, b = 1.0) => t > T.demo[i] - a && t < T.songEnd + 6;
+  // Péçaí: palete aparece antes da câmera chegar; uma caixa por toque
+  D.pallet.g.visible = win(0, 1.0);
+  D.pallet.boxes.forEach((b, k) => { drop(b, ACT.pecai[k], t); b.material.emissiveIntensity = .5 * pulse(t, ACT.pecai[k], 5); });
+  // Katraka: lanterna → farol baixo → farol alto, com um repique de luz em cada troca
+  const F = D.fusca; F.g.visible = win(1, 2.0);
+  const a = ACT.katraka, st = t < a[0] ? 0 : t < a[1] ? 1 : t < a[2] ? 2 : 3, kick = 1 + .35 * pulse(t, a[Math.max(0, st - 1)], 9) * (st > 0 ? 1 : 0);
+  const lv = [0, .35, 2.6, 4.2][st] * kick, lan = st >= 1 ? 2.2 * kick : 0;
+  F.hl.color.setRGB(1.6 * lv, 1.45 * lv, 1.15 * lv); F.la.color.setRGB(lan, lan * .62, lan * .2);
+  F.bm.color.setRGB(.42, .36, .27).multiplyScalar([0, 0, .55, 1][st] * kick); F.beam.scale.set(st === 3 ? 1.45 : 1, 1, st === 3 ? 1.1 : 1); F.beam.position.x = st === 3 ? 8.2 : 6.3;
+  F.halo.color.setRGB(.5, .44, .34).multiplyScalar([0, .25, .8, 1.2][st] * kick);
+  // Andrade: corte (vergalhão), dobra (estribos), armação (os estribos viram a gaiola), entrega (etiqueta)
+  const Rb = D.rebar, s = ACT.andrade; Rb.g.visible = win(2, 1.0);
+  drop(Rb.sleepers, s[0] - .12, t, .6); drop(Rb.bundle, s[0], t); drop(Rb.stirrups, s[1], t);
+  drop(Rb.cage, s[2], t, .9); if (t >= s[2]) Rb.stirrups.visible = false;
+  drop(Rb.tag, s[3], t, .5); Rb.tagM.emissiveIntensity = .9 * pulse(t, s[3], 3) + .15;
 }
 // carros: 1 cruza no trecho 2, 1 com o rastro digital no trecho 4, vários no time-lapse
 function carPos(t) { return lerp(-34, 46, eio(clamp((t - T.car2) / (T.time - T.car2 + .6)))); }
@@ -393,6 +505,7 @@ function mixInfo(t) {
 // ---------------------------------------------------------------- quadro
 function subCount(t) {
   if (t > T.trainHit - 1.4 && t < T.trainOut + .6) return 6;
+  if (t > 32.0 && t < 49.0) return 4;   // demonstrações: voos da tela pra loja e viagens entre as lojas
   if (t > T.fly - .2 && t < T.time + .2) return 4;   // linhas finas do desenho: 2 subquadros duplicam a linha
   if ((t > T.car1 - .1 && t < T.car1 + 3.0) || (t > T.lapse && t < T.dawn + 3.5)) return 4;
   return 2;
@@ -413,11 +526,11 @@ window.seek = (t) => {
   grade(t);
   post.qOut.material.uniforms.uSeed.value = (t * 24) % 97;
   post.out();
-  placeCamera(t); updateCards(t);
+  placeCamera(t); updateCards(t); updatePhone(t);
 };
 window.__dbg = () => ({ renderer, post, THREE, camera, city, scene });
 window.ready = init().then(() => new Promise(r => { const imgs = [...document.images]; Promise.all(imgs.map(i => i.complete ? 1 : new Promise(z => { i.onload = i.onerror = z; }))).then(r); }));
 
 function events() {
-  return { T, BP, O, beats: Array.from({ length: 80 }, (_, n) => B(n - 5)).filter(x => x > 0) };
+  return { T, BP, O, ACT, beats: Array.from({ length: 100 }, (_, n) => B(n - 5)).filter(x => x > 0 && x < T.end) };
 }
