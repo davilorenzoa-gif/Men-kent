@@ -674,6 +674,52 @@ export function buildCity(scene) {
   // luz das vitrines na calçada (acende com a loja)
   out.shopPools = { pecai: decal(-35.5, 6.4, 9, 4, [.8, .85, 1]), loja: decal(24, 6.4, 11, 4, [1, .7, .4]), bar: decal(48, 6.4, 8, 4, [1, .6, .35]), katraka: decal(-17, 5.2, 10, 6, [1, .85, .66]) };
 
+  // ------------------------------------------------ demonstrações (trecho do celular): o que acontece na maquete junto com o site
+  // tudo começa invisível e sem sorteio (R()), então a cidade e os quadros antes do trecho não mudam
+  out.demo = {};
+  {
+    // Péçaí: palete na calçada; cada toque no site põe uma caixa nele
+    const g = new THREE.Group(); g.position.set(-33.4, .18, 5.75); g.visible = false; scene.add(g);
+    const wood = M({ color: 0xa77b4f, roughness: .85 }), woodD = M({ color: 0x7d5a38, roughness: .9 });
+    for (const z of [-.42, 0, .42]) add(new THREE.BoxGeometry(1.5, .05, .22), wood, 0, .17, z, g);
+    for (const x of [-.62, 0, .62]) for (const z of [-.42, .42]) add(new THREE.BoxGeometry(.16, .12, .16), woodD, x, .07, z, g);
+    for (const x of [-.62, 0, .62]) add(new THREE.BoxGeometry(.18, .04, 1.06), wood, x, .02, 0, g);
+    const boxM = (c, e) => M({ color: c, roughness: .55, emissive: e, emissiveIntensity: .0 });
+    const ac = boxM(0x5d2178, 0x8a3fb0), cu = boxM(0xe6d29a, 0xf3e2b0), ac2 = boxM(0x9a48bb, 0xb56ad6);
+    // ordem dos toques: açaí 10 L, açaí 10 L, cupuaçu 10 L, açaí 2 L (mesma do site)
+    const spec = [[ac, -.5, .5, .42, .5], [ac, .05, .5, .42, .5], [cu, .52, .5, .42, .5], [ac2, .05, .32, .26, .32]];
+    const boxes = spec.map(([m, x, w, h, d], i) => { const b = add(new THREE.BoxGeometry(w, h, d), m, x, .19 + h / 2 + (i === 3 ? .42 : 0), i === 3 ? 0 : 0, g); b.userData.y0 = b.position.y; b.visible = false; return b; });
+    out.demo.pallet = { g, boxes };
+  }
+  {
+    // Katraka: o Fusca da porta acende lanterna, farol baixo e farol alto junto com o interruptor do site
+    const g = new THREE.Group(); g.position.set(-11.2, .05, 3.0); g.rotation.y = PI; g.visible = false; scene.add(g);
+    const hl = new THREE.MeshBasicMaterial({ color: 0x000000 }), la = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    for (const z of [-.58, .58]) { add(new THREE.SphereGeometry(.16, 14, 10), hl, 2.1, .9, z, g, false); add(new THREE.SphereGeometry(.07, 10, 8), la, 1.98, 1.2, z * 1.32, g, false); }
+    const bm = new THREE.MeshBasicMaterial({ map: tex.radial, color: 0x000000, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    const beam = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.2), bm); beam.rotation.x = -PI / 2; beam.position.set(6.3, .17, 0); beam.renderOrder = 2; g.add(beam);
+    const halo = new THREE.MeshBasicMaterial({ map: tex.radial, color: 0x000000, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    for (const z of [-.58, .58]) { const h = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), halo); h.position.set(2.25, .9, z); h.rotation.y = -PI / 2; h.renderOrder = 3; g.add(h); }
+    out.demo.fusca = { g, hl, la, bm, beam, halo };
+  }
+  {
+    // Andrade: na calçada, o vergalhão chega cortado, os estribos dobrados, a armação montada e a etiqueta de entrega
+    const g = new THREE.Group(); g.position.set(4.8, .18, 6.0); g.visible = false; scene.add(g);   // embaixo do letreiro, na frente da baia
+    const steel = M({ color: 0x6a625a, metalness: .65, roughness: .5 }), woodD = M({ color: 0x7d5a38, roughness: .9 });
+    const part = (fn) => { const o = new THREE.Group(); g.add(o); fn(o); o.visible = false; return o; };
+    const sleepers = part(o => { for (const x of [-1.3, 1.3]) add(new THREE.BoxGeometry(.16, .14, 1.9), woodD, x, .07, 0, o); });
+    const bar = (o, x, y, z, len, r = .028) => { const m = add(new THREE.CylinderGeometry(r, r, len, 6), steel, x, y, z, o); m.rotation.z = PI / 2; return m; };
+    const bundle = part(o => { for (let i = 0; i < 9; i++) bar(o, 0, .17 + Math.floor(i / 3) * .055, -.62 + (i % 3) * .055, 3.6); });
+    const loop = (o, x, y, z, w, h) => { for (const [dy, dz, ww, hh] of [[h / 2, 0, .025, w], [-h / 2, 0, .025, w], [0, w / 2, h, .025], [0, -w / 2, h, .025]]) add(new THREE.BoxGeometry(.025, ww, hh), steel, x, y + dy, z + dz, o); };
+    const stirrups = part(o => { for (let i = 0; i < 6; i++) { const q = new THREE.Group(); q.position.set(.2 + i * .02, .2 + i * .028, -.05); q.rotation.z = PI / 2; o.add(q); loop(q, 0, 0, 0, .42, .58); } });
+    const cage = part(o => { const w = .42, h = .58, y0 = .17 + h / 2;
+      for (const [dy, dz] of [[-h / 2, -w / 2], [-h / 2, w / 2], [h / 2, -w / 2], [h / 2, w / 2]]) bar(o, 0, y0 + dy, .45 + dz, 3.4);
+      for (let i = 0; i < 9; i++) loop(o, -1.5 + i * .375, y0, .45, w, h); });
+    const tagM = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: .6, emissive: 0xffffff, emissiveIntensity: 0 });
+    const tag = part(o => { const m = add(new THREE.PlaneGeometry(.34, .24), tagM, .3, .17 + .58 + .05, .45 - .21 - .02, o, false); m.rotation.y = PI; add(new THREE.BoxGeometry(.36, .26, .01), M({ color: 0x0356c5, roughness: .6 }), .3, .17 + .58 + .05, .45 - .2, o, false); });
+    out.demo.rebar = { g, sleepers, bundle, stirrups, cage, tag, tagM };
+  }
+
   // ------------------------------------------------ fecha os lotes
   mats.tWall = mats.wall; mats.tTrim = mats.trim; mats.tMetal = mats.metal;
   out.batch = B.build(scene, mats, ['wire', 'cloth', 'fig', 'tWall', 'tTrim', 'tMetal']);
