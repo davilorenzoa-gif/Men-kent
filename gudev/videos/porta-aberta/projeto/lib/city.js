@@ -18,7 +18,7 @@ export function buildCity(scene) {
   const R = TX.rng(42);
   const out = { windows: [], doors: {}, lamps: [], decals: [], twin: [], nodes: {}, cars: [], anim: {}, mats: {}, towerMats: [], backLamps: [] };
   const tex = {
-    plaster: TX.plaster(3), brushed: TX.brushed(5), wood: TX.wood(7), mdf: TX.wood(8, [120, 96, 70], [92, 70, 50]),
+    plaster: TX.plaster(3), brushed: TX.brushed(5), wood: TX.wood(7), oak: TX.wood(9, [140, 108, 80], [92, 68, 48]), mdf: TX.wood(8, [120, 96, 70], [92, 70, 50]),
     sleeper: TX.wood(9, [70, 52, 40], [40, 30, 24], 256), asphalt: TX.asphalt(11), side: TX.sidewalk(13), flock: TX.flock(17), ballast: TX.ballast(19),
     corr: TX.corrugated(18), slats: TX.slats(28), radial: TX.radial(256, 2.0), ruler: TX.ruler(),
     brick: TX.brick(41), tile: TX.roofTile(43), conc: TX.concrete(47),
@@ -55,9 +55,9 @@ export function buildCity(scene) {
     ballast: M({ color: 0xffffff, map: rep(tex.ballast.map, 1 / 7), normalMap: rep(tex.ballast.normal, 1 / 7), roughness: 1 }),
     sleeper: M({ color: 0xffffff, map: rep(tex.sleeper.map, 1 / 3), roughness: .9 }),
     rail: M({ color: 0x7d746c, metalness: .85, roughness: .38, roughnessMap: rep(tex.brushed, 1 / 6) }),
-    table: M({ color: 0xffffff, map: rep(tex.wood.map, 1 / 90), normalMap: rep(tex.wood.normal, 1 / 90), roughness: .55 }),
+    table: M({ color: 0xffffff, map: rep(tex.oak.map, 1 / 90), normalMap: rep(tex.oak.normal, 1 / 90), roughness: .5 }),   // revisão: carvalho claro (a nogueira sumia no escuro)
     mdf: M({ color: 0xffffff, map: rep(tex.mdf.map, 1 / 40), normalMap: rep(tex.mdf.normal, 1 / 40), roughness: .8 }),
-    frame: M({ color: 0x5a3a24, map: rep(tex.wood.map, 1 / 30), roughness: .45 }),
+    frame: M({ color: 0xd8c0a8, map: rep(tex.wood.map, 1 / 30), roughness: .4 }),
   };
   out.mats = mats;
   const B = new Batch();
@@ -86,9 +86,9 @@ export function buildCity(scene) {
   box(124, 5, BD, mats.mdf, 0, -2.5, BZC);
   box(126.4, 5.6, 1.2, mats.frame, 0, -2.2, BZ0 - .6, scene, .25); box(126.4, 5.6, 1.2, mats.frame, 0, -2.2, BASE_Z1 + .6, scene, .25);
   box(1.2, 5.6, BD + 2.4, mats.frame, -62.6, -2.2, BZC, scene, .25); box(1.2, 5.6, BD + 2.4, mats.frame, 62.6, -2.2, BZC, scene, .25);
-  const brass = M({ color: 0xb8913f, metalness: .9, roughness: .3, map: TX.signTex('PORTA ABERTA  ·  ESC. 1:87', { w: 1024, h: 160, fg: '#2a2112', bg: '#c9a14e', font: 'JB', weight: 500, size: 58, ls: 6 }) });
+  const brass = M({ color: 0xb8913f, metalness: .6, roughness: .42, map: TX.signTex('PORTA ABERTA  ·  ESC. 1:87', { w: 1024, h: 160, fg: '#2a2112', bg: '#c9a14e', font: 'JB', weight: 500, size: 58, ls: 6 }) });
   box(14, 1.6, .12, brass, 44, -2.4, BZ0 - 1.25, scene, .05);
-  const rul = add(new THREE.BoxGeometry(62, .12, 3.2), M({ map: tex.ruler, metalness: .7, roughness: .38, color: 0xbfc3c7 }), 30, -4.92, -36.5); rul.rotation.y = -.07;
+  const rul = add(new THREE.BoxGeometry(62, .12, 3.2), M({ map: tex.ruler, metalness: .55, roughness: .52, color: 0xbfc3c7 }), 30, -4.92, -36.5); rul.rotation.y = -.07;
   const knife = new THREE.Group(); knife.position.set(-14, -4.6, -38.5); knife.rotation.y = .3; scene.add(knife);
   add(new THREE.CylinderGeometry(.55, .55, 13, 16), M({ color: 0xe0b11a, roughness: .45 }), 0, 0, 0, knife).rotation.z = PI / 2;
   add(new THREE.CylinderGeometry(.58, .58, 2.2, 16), mats.metal, -7.4, 0, 0, knife).rotation.z = PI / 2;
@@ -345,7 +345,7 @@ export function buildCity(scene) {
   peSign.emissiveMap = peSign.map; peSign.emissiveIntensity = 0;
   box(10.5, 1.15, .25, peSign, -34, 3.85, ZF - .2); out.anim.peSign = peSign;
   const awn = add(new THREE.PlaneGeometry(11.2, 2.2), M({ color: 0x3b0f4a, roughness: .8, side: THREE.DoubleSide }), -34, 3.45, ZF - .95); awn.rotation.x = -PI / 2 + .55;
-  bx('paint', C('#3daa48'), -34, 2.95, ZF - 1.9, 11.2, .25, .05);
+  bx('paint', C('#439850'), -34, 2.95, ZF - 1.9, 11.2, .25, .05);
   // 3) Katraka: galpão com platibanda e telhado de fibrocimento atrás, porta de aço grande
   building({ name: 'katraka', x0: -26, x1: -8, d: 14, color: '#efe6d3', floors: 0, gh: 7.6, parapet: 1.3, roof: 'galpao', meterX: 12.4,
     ground: [P(3.2, 8.4, { type: 'garage', h: 5.3, y: .2 }), P(13.2, 1.6, { type: 'door', h: 3, kind: 5, tint: 'warm', id: 'katrakaDoor', leaf: '#9C5228' }), P(15.4, 1.8, { type: 'win', h: 1.8, y: 3.4, kind: 5, grade: true })] });
@@ -391,14 +391,35 @@ export function buildCity(scene) {
   for (const [sx, sz] of [[-3.02, -3.02], [3.02, -3.02], [-3.02, 3.02], [3.02, 3.02]]) box(.35, 12, .35, trimM, sx, 6, sz, tw);
   const roofT = add(new THREE.ConeGeometry(4.6, 5.5, 4, 1), M({ color: 0x4f5a5e, roughness: .55, metalness: .3 }), 0, 15, 0, tw); roofT.rotation.y = PI / 4;
   add(new THREE.CylinderGeometry(.06, .06, 2.4, 8), mats.metal, 0, 18.7, 0, tw);
-  const dc = document.createElement('canvas'); dc.width = dc.height = 512; { const x = dc.getContext('2d'); x.fillStyle = '#f4efe2'; x.beginPath(); x.arc(256, 256, 250, 0, 7); x.fill(); x.strokeStyle = '#2a2520'; x.lineWidth = 10; x.stroke();
-    for (let i = 0; i < 60; i++) { const a = i / 60 * PI * 2, r0 = i % 5 ? 222 : 196; x.lineWidth = i % 5 ? 4 : 11; x.beginPath(); x.moveTo(256 + Math.sin(a) * r0, 256 - Math.cos(a) * r0); x.lineTo(256 + Math.sin(a) * 236, 256 - Math.cos(a) * 236); x.stroke(); } }
-  const dT = new THREE.CanvasTexture(dc); dT.colorSpace = THREE.SRGBColorSpace;
-  const dialM = M({ map: dT, emissive: 0xffffff, emissiveMap: dT, emissiveIntensity: 0, roughness: .5 });
-  const dial = add(new THREE.CircleGeometry(2.25, 48), dialM, 0, 7.6, -3.06, tw); dial.rotation.y = PI;
-  add(new THREE.TorusGeometry(2.3, .14, 8, 48), M({ color: 0x2b2d30, metalness: .7, roughness: .45 }), 0, 7.6, -3.05, tw);
+  // mostrador de verdade (revisão): papel esmaltado envelhecido, algarismos romanos, trilho de minutos,
+  // manchas e riscos; vidro abaulado na frente, ponteiros chanfrados de aço azulado e tampa de latão
+  const dc = document.createElement('canvas'); dc.width = dc.height = 1024; { const x = dc.getContext('2d'), c0 = 512, rr = TX.rng(7);
+    const g0 = x.createRadialGradient(c0 - 90, c0 - 120, 40, c0, c0, 510); g0.addColorStop(0, '#f6f0e1'); g0.addColorStop(.7, '#ece2cb'); g0.addColorStop(1, '#d9c9a6');
+    x.fillStyle = g0; x.beginPath(); x.arc(c0, c0, 508, 0, 7); x.fill();
+    for (let i = 0; i < 70; i++) { const a = rr() * 7, d = Math.sqrt(rr()) * 470, r = 4 + rr() * 26; const sp = x.createRadialGradient(c0 + Math.cos(a) * d, c0 + Math.sin(a) * d, 0, c0 + Math.cos(a) * d, c0 + Math.sin(a) * d, r);
+      sp.addColorStop(0, `rgba(140,104,60,${.05 + rr() * .09})`); sp.addColorStop(1, 'rgba(140,104,60,0)'); x.fillStyle = sp; x.fillRect(0, 0, 1024, 1024); }
+    x.strokeStyle = 'rgba(90,70,45,.10)'; x.lineWidth = 1; for (let i = 0; i < 40; i++) { const a = rr() * 7, d = rr() * 440, l = 20 + rr() * 90; x.beginPath(); x.moveTo(c0 + Math.cos(a) * d, c0 + Math.sin(a) * d); x.lineTo(c0 + Math.cos(a) * d + Math.cos(a + 1.3) * l, c0 + Math.sin(a) * d + Math.sin(a + 1.3) * l); x.stroke(); }
+    x.strokeStyle = '#26211b'; x.lineWidth = 3; for (const r of [452, 418]) { x.beginPath(); x.arc(c0, c0, r, 0, 7); x.stroke(); }
+    for (let i = 0; i < 60; i++) { const a = i / 60 * PI * 2, big = i % 5 === 0; x.lineWidth = big ? 7 : 2.5; x.beginPath(); x.moveTo(c0 + Math.sin(a) * (big ? 410 : 420), c0 - Math.cos(a) * (big ? 410 : 420)); x.lineTo(c0 + Math.sin(a) * 450, c0 - Math.cos(a) * 450); x.stroke(); }
+    x.fillStyle = '#211c17'; x.font = '600 92px Georgia, "Times New Roman", serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const RN = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+    for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; x.save(); x.translate(c0 + Math.sin(a) * 340, c0 - Math.cos(a) * 340); x.rotate(a); x.scale(i === 0 ? .82 : .9, 1); x.fillText(RN[i], 0, 4); x.restore(); }
+    x.strokeStyle = 'rgba(38,33,27,.55)'; x.lineWidth = 2; x.beginPath(); x.arc(c0, c0, 262, 0, 7); x.stroke();
+    const g1 = x.createRadialGradient(c0, c0, 380, c0, c0, 512); g1.addColorStop(0, 'rgba(60,45,25,0)'); g1.addColorStop(1, 'rgba(60,45,25,.28)'); x.fillStyle = g1; x.beginPath(); x.arc(c0, c0, 508, 0, 7); x.fill(); }
+  const dT = new THREE.CanvasTexture(dc); dT.colorSpace = THREE.SRGBColorSpace; dT.anisotropy = 8;
+  const dialM = M({ map: dT, emissive: 0xfff1d6, emissiveMap: dT, emissiveIntensity: 0, roughness: .62 });
+  const dial = add(new THREE.CircleGeometry(2.25, 64), dialM, 0, 7.6, -3.06, tw); dial.rotation.y = PI;
+  const bronzeM = M({ color: 0x5a4a34, metalness: .8, roughness: .38 });
+  add(new THREE.TorusGeometry(2.3, .14, 12, 64), bronzeM, 0, 7.6, -3.05, tw);
+  add(new THREE.TorusGeometry(2.42, .05, 8, 64), bronzeM, 0, 7.6, -3.02, tw);
   const hands = { h: new THREE.Group(), m: new THREE.Group() };
-  for (const [k, L, wdt] of [['h', 1.25, .16], ['m', 1.9, .1]]) { hands[k].position.set(0, 7.6, -3.14 - (k === 'm' ? .06 : 0)); tw.add(hands[k]); box(wdt, L, .04, M({ color: 0x0b0b0c, roughness: .6 }), 0, L / 2 - .2, 0, hands[k]); }
+  const handM = M({ color: 0x15171d, metalness: .65, roughness: .3 });
+  const handGeo = (L, w) => { const sh = new THREE.Shape(); sh.moveTo(-w * .45, -.32); sh.lineTo(w * .45, -.32); sh.lineTo(w * .5, L * .55); sh.lineTo(w * 1.1, L * .62); sh.lineTo(0, L); sh.lineTo(-w * 1.1, L * .62); sh.lineTo(-w * .5, L * .55); sh.closePath();
+    return new THREE.ExtrudeGeometry(sh, { depth: .03, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 1 }); };
+  for (const [k, L, wdt] of [['h', 1.3, .12], ['m', 1.95, .075]]) { hands[k].position.set(0, 7.6, -3.12 - (k === 'm' ? .07 : 0)); tw.add(hands[k]); const hm = add(handGeo(L, wdt), handM, 0, 0, 0, hands[k]); hm.rotation.y = PI; }
+  add(new THREE.CylinderGeometry(.11, .13, .1, 20).rotateX(PI / 2), M({ color: 0xb08a4a, metalness: .9, roughness: .28 }), 0, 7.6, -3.25, tw);
+  const glassC = add(new THREE.SphereGeometry(9.34, 48, 6, 0, PI * 2, 0, .2455), M({ color: 0xffffff, transparent: true, opacity: .12, roughness: .03, metalness: 1, envMapIntensity: 1.6, depthWrite: false }), 0, 7.6, 5.94, tw, false);
+  glassC.rotation.x = -PI / 2; glassC.receiveShadow = false;
   out.anim.clock = { hands, dialM, center: new THREE.Vector3(37, 20.1, ZF + 1.9) };
   const TT = ZF + 1.94; twin(34, 12.5, TT, 34, 24.5, TT, 'torre'); twin(40, 12.5, TT, 40, 24.5, TT, 'torre'); twin(34, 24.5, TT, 37, 30.2, TT, 'torre'); twin(37, 30.2, TT, 40, 24.5, TT, 'torre'); twin(34, 12.5, TT, 34, 12.5, TZ, 'torre'); twin(40, 12.5, TT, 40, 12.5, TZ, 'torre');
   for (let i = 0; i < 24; i++) { const a0 = i / 24 * PI * 2, a1 = (i + 1) / 24 * PI * 2; twin(37 + Math.sin(a0) * 2.3, 20.1 + Math.cos(a0) * 2.3, TT, 37 + Math.sin(a1) * 2.3, 20.1 + Math.cos(a1) * 2.3, TT, 'torre'); }
@@ -627,7 +648,8 @@ export function buildCity(scene) {
   out.cars[6].g.position.set(-49, .05, 2.9); out.cars[7].g.position.set(34, .05, 2.9); out.cars[7].g.rotation.y = PI;
   // estacionados (estáticos no lote): Fusca na porta da Katraka, Kombi, carros nas duas calçadas e na rua de trás, motos
   const parkedCar = (kind, x, z, ry, col) => carParts(kind, col, (key, gg, c) => B.add(key, gg, T(x, .05, z, 0, ry, 0), c || col));
-  parkedCar('fusca', -11.2, 3.0, PI, C('#d8a63a')); parkedCar('kombi', -56, 3.1, 0, C('#3d7ea6'));
+  // revisão: o Fusca amarelo de baixo polígono saiu daqui (ficava colado no Fusca 3D da Katraka e parecia outro carro)
+  parkedCar('kombi', -56, 3.1, 0, C('#3d7ea6'));
   parkedCar('sedan', 36.5, -2.9, PI, C('#7b2f4b')); parkedCar('hatch', -56, -3.0, PI, C('#5e7fa6'));
   for (const [x, z, k, r] of [[-44, 32.2, 'hatch', 0], [-14, 29.3, 'fusca', PI], [8, 32.2, 'sedan', 0], [33, 29.3, 'hatch', PI], [55, 32.2, 'kombi', 0]]) parkedCar(k, x, z, r, C(pick(CARC)));
   function moto(x, z, ry) {

@@ -4,7 +4,7 @@ Filme de marca da GuDev (06/12/2026), feito do briefing "PORTA ABERTA — A CITY
 
 | Arquivo | O que é |
 |---|---|
-| `gudev-porta-aberta.mp4` | **Master 16:9**, 1920×1080, 24 q/s, 55,3 s (versão 4: música inteira + demonstrações das 3 lojas) |
+| `gudev-porta-aberta.mp4` | **Master 16:9**, 1920×1080, 24 q/s, 55,3 s (versão 5 = v4 com a revisão de fotografia: câmera, luz, cor, relógio e mesa) |
 | `gudev-porta-aberta-vertical.mp4` | **9:16 pro Reels/TikTok**, 1080×1920, 24 q/s, 55,3 s. Não é corte do 16:9: as demonstrações têm câmera e lugar do celular próprios (celular embaixo, loja em cima), e o recuo final, o letreiro e o texto também mudam |
 | `gudev-porta-aberta-efeitos.m4a` | Só os efeitos (o foley), no mesmo nível do mix, pra trocar a música |
 | `PROMPT.md` | O prompt original (turno 1) |
@@ -23,8 +23,8 @@ Das 3 referências (1 · MALA, 2 · Borderline, 3 · Wake Up in the Sky), a esco
 | 0–1,3 s | Preto, silêncio de sala | tom de sala, cidade ao longe |
 | 1,27 s | **Clique**: acende a janela do dono da lojinha (1º andar, terracota) | interruptor + zumbido da luminária |
 | 2,50 s | 2º clique: a tela do computador dele mostra um site (barra, título, botão laranja, foto, cursor) | clique de mouse + "plim" da tela |
-| 3,0–7,7 s | A música entra. A câmera sai da janela e recua até revelar que é uma **maquete**: base de madeira, placa "PORTA ABERTA · ESC. 1:87", régua de aço e estilete na mesa | vento no recuo |
-| 7,7–10 s | Mergulho na rua. 8,62 s (tempo forte): 1º poste acende; 9,23 s: porta da Andrade; 9,85 s: 2º poste | relé + zumbido de vapor de sódio, trinco e rangido, vento |
+| 3,0–7,4 s | A música entra. A câmera sai da janela e recua até revelar que é uma **maquete** em cima de uma mesa de carvalho: borda da base, plaqueta de latão "PORTA ABERTA · ESC. 1:87" e régua de aço, com a janela acesa ainda no centro e a torre do relógio já no quadro | vento no recuo |
+| 7,4–10 s | Mergulho na rua. 8,62 s (tempo forte): 1º poste acende; 9,23 s: porta da Andrade; 9,85 s: 2º poste | relé + zumbido de vapor de sódio, trinco e rangido, vento |
 | 10–13,9 s | Plano de rua em teleobjetiva: um carro vem com farol aceso pela rua, poças de luz dos postes, fachadas da Katraka e da Péçaí. 12,9 s: 3º poste | motor e pneu com doppler e pan |
 | 13,5–16 s | A câmera encosta na vitrine da Péçaí: **chuva no vidro (Rain Pane)**. 14,13 s: uma borda de luz varre o vidro e deixa a grade do desenho atrás dela | gotas no vidro (mais alto perto), varredura que sobe |
 | 15,97 s | **O gêmeo digital nasce no vidro**: as linhas do desenho saem da vitrine e voam em arco até assentar nas arestas de cada fachada. 16,6/17,2/17,8 s: três janelas acendem no desenho | swoosh + faíscas na pentatônica de Dó menor, três notas |
@@ -37,8 +37,8 @@ Das 3 referências (1 · MALA, 2 · Borderline, 3 · Wake Up in the Sky), a esco
 | 25,77 s | **Máscara líquida noite → manhã** começa a varrer a cidade (borda orgânica, no mundo 3D) | a aurora "floresce", pássaros |
 | 28,2–32 s | O trem entra; **rack focus** pro trem quando ele passa na frente e volta pra cidade, que do outro lado já é manhã | buzina ao longe, trilho em colcheias, ronco e vento da passagem |
 | 33,1–38,0 s | **Demonstração 1, Péçaí:** um celular 3D cai do alto e para em pé na calçada, com o site de verdade na tela. A cada toque no "+" (4 toques no tempo), a caixa de 10 L sai da tela, voa em arco com rastro laranja e cai no palete na porta da loja (açaí, açaí, cupuaçu e o pote de 1 L com o rótulo real) | toque no vidro + nota que sobe, sopro do voo, baque de papelão no palete |
-| 38,0–42,9 s | **Demonstração 2, Katraka:** o celular salta pra porta da oficina; um Fusca 3D sai da garagem. Cada toque na chave do farol do site manda duas luzes da tela pros faróis: lanterna → farol baixo → farol alto, com facho no asfalto | relé, zumbido quente, o facho "abre" no alto |
-| 42,9–47,8 s | **Demonstração 3, Andrade:** no 1º toque o desenho do site se descola da tela, voa e vira o feixe de vergalhão nos caibros; depois estribos, a armação montada e a etiqueta "ANDRADE 30x55 L 3,00 m" (a do site) | vergalhão chacoalhando, baque da armação, papel e tique |
+| 38,0–42,9 s | **Demonstração 2, Katraka:** a câmera desliza pela calçada até a oficina com o celular junto (36,3–39,0 s); um Fusca 3D sai da garagem. Cada toque na chave do farol do site manda duas luzes da tela pros faróis: lanterna → farol baixo → farol alto, com facho no asfalto | relé, zumbido quente, o facho "abre" no alto |
+| 42,9–47,8 s | **Demonstração 3, Andrade:** mesmo travelling até a Andrade (41,3–43,9 s); no 1º toque o desenho do site se descola da tela, voa e vira o feixe de vergalhão nos caibros; depois estribos, a armação montada e a etiqueta "ANDRADE 30x55 L 3,00 m" (a do site) | vergalhão chacoalhando, baque da armação, papel e tique |
 | 47,8 s | A música acaba; o celular sobe e a câmera recua até a maquete inteira de manhã | grave que floresce + pad (Dó menor com nona) |
 | 48,8 s | **Light Shaft Text:** raios de luz descem de cima e convergem; as letras de PORTA ABERTA acendem da esquerda pra direita | brilho de sinos nas notas do acorde, seguindo as letras |
 | 51,4 s | "Uma cidade. Mil histórias. Infinitas conexões." | pad vai pra Lá♭ maior com nona (termina "aberto") |
@@ -84,6 +84,15 @@ A 1ª prévia das demonstrações mostrava um celular de vidro na tela com o sit
 - **Repertório usado:** caixas e o pote de 1 L com o rótulo real (do comercial Black Friday da Péçaí), o Fusca do Fusca Lab (modelo CC BY, crédito abaixo) com faróis que acendem como no site da Katraka, e o vergalhão/estribo/armação com a etiqueta do site da Andrade.
 - **Vertical com composição própria:** câmera mais alta, celular embaixo e a loja com os objetos em cima, e o desfoque mais leve pro texto do site ler no celular.
 - Código: `projeto/lib/demo3d.js` (celular, voos, objetos de cada loja), câmeras em `CAMD` no `film.js`.
+
+### Revisão de fotografia (06/12/2026, versão principal)
+O Davi pediu uma revisão completa de diretor de fotografia, montador e supervisor de efeitos, **sem refazer o filme**: mesmo roteiro, mesma música e tempos, mesma maquete, mesmas lojas, nomes, letreiros e fichas. O que mudou:
+- **Câmera, medida e não no olho:** calculei, quadro a quadro, quanto a imagem "corre" na tela (velocidade percebida, em °/s: movimento lateral dividido pela distância + metade do movimento pra frente + giro) e refiz as chaves onde passava de ~90. **Pico caiu de 167 para 86 °/s** (era a chegada na vitrine). As aproximações agora são de frente (a câmera anda pro assunto em vez de varrer de lado), cada chave tem um fator de tangente (`tk`) pra frear sem parar seco, e **a passagem de uma loja pra outra nas demonstrações virou um travelling contínuo pela calçada com o celular junto** (antes eram saltos). O trajeto não cruza fio, poste nem braço de luminária (conferido no `campath.json`), e na saída do trem a câmera sobe por cima do ipê-roxo da beira da maquete (antes atravessava a copa e virava uma mancha roxa na lente).
+- **O ambiente físico vem primeiro:** o recuo (7,35 s) agora vai até a mesa: borda da base, plaqueta de latão, régua, a janela acesa no centro e a torre do relógio no quadro (o close do relógio aos 23 s passa a ter contexto). Uma luminária de bancada, baixa e quente, ilumina só a mesa; a mesa virou carvalho claro e a moldura uma nogueira visível (antes tudo sumia no preto). No vertical, a mira desse plano sobe pra cidade ficar no centro.
+- **Foco:** o plano de rua em teleobjetiva (10–13,9 s) desfocava demais (carro e fachadas moles); a abertura fechou (f/8 → f/11) e agora carro, porta de aço da Katraka e fachada da Péçaí ficam nítidos, só o fundo da rua desfoca.
+- **Luz e cor:** noite com mais preenchimento (lua, céu e reflexo) e sombras levemente levantadas sem deixar o preto leitoso; **manhã sem magenta** (o HDRI do amanhecer é rosado: menos reflexo dele, mais preenchimento neutro e um pouco de verde no grade; medido: a parede creme da Péçaí saía R108 G87 B94 e agora sai R93 G77 B75); saturação um pouco menor; bloom mais contido nos postes e faróis; verde da faixa da Péçaí menos neon, equilibrado com o roxo.
+- **Maquete:** relógio da torre com mostrador impresso de verdade (esmalte envelhecido, algarismos romanos, trilho de minutos, manchas), vidro abaulado que pega reflexo, ponteiros chanfrados de aço azulado com sombra e tampa de latão. Saiu o Fusca amarelo de baixo polígono que ficava ao lado do Fusca 3D da Katraka (dois Fuscas no mesmo plano confundiam). Régua menos espelhada (o reflexo dela estourava).
+- **Som:** refeito só pra seguir a câmera nova (vento e voos); música, tempos e efeitos iguais.
 
 ### Crédito do modelo do Fusca (CC BY 4.0, obrigatório)
 "Beetle/Fusca (Version 1)" by soujagah (https://sketchfab.com/soujagah) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Alterado (escala, materiais, faróis). Arquivo completo em `projeto/assets/repertorio/fusca-CREDITS.txt`. **Na legenda do post, pôr:** "Modelo do Fusca: soujagah (Sketchfab), CC BY 4.0".

@@ -331,3 +331,13 @@ A 1ª versão pôs um celular 2D no canto com o site **rolando** e, ao mesmo tem
 - **Objeto grande e reconhecível** (repertório: pote com rótulo real, Fusca 3D, vergalhão) vale mais que um ícone pequeno. Celular como objeto 3D na rua (com luz de estúdio própria) lê melhor que um celular 2D colado na tela.
 - **Vertical tem composição própria:** celular embaixo, loja e objetos em cima, câmera mais alta; e foco no celular (desfoque leve), senão o texto do site some no 9:16. Câmera alta passando perto de poste mostra braço de luminária no quadro: conferir o trajeto entre lojas.
 - Modelo 3D baixado (Fusca): conferir qual ponta é a frente antes de pôr farol (a 1ª tentativa acendeu a lanterna traseira) e se não está em cima de outro objeto da cena (motos estáticas).
+
+### Revisão de fotografia de filme 3D (06/12/2026, PORTA ABERTA v5)
+O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e vale pra todo filme 3D:
+- **Medir a câmera antes de olhar:** exportar o trajeto (`campath.json`) e calcular a velocidade percebida (lateral ÷ distância + ½ do avanço + giro, em °/s). Acima de ~90 °/s a 24 q/s a imagem pula, mesmo com desfoque de movimento. Achou-se 167 °/s numa chegada que no olho "parecia ok".
+- **Aproximar de frente, não de lado:** avanço na direção do assunto quase não "corre" na tela; o mesmo deslocamento de lado é o que dá sensação de tranco. Pra frear numa chave sem parar seco, escalar a tangente (`tk` < 1) em vez de pôr `ease`.
+- **Chave nova = conferir obstáculo:** toda chave nova passa por poste, fio e braço de luminária? Calcular onde o trajeto cruza a linha de postes e a altura nesse ponto (a 1ª tentativa atravessou um poste e um braço de luz). Árvore também é obstáculo: a câmera baixa atravessou a copa do ipê-roxo e virou uma mancha roxa de meio segundo; só apareceu no render final, então conferir quadros soltos perto de toda árvore e objeto de primeiro plano no trajeto.
+- **Troca de lugar com o mesmo objeto em cena vira travelling**, não salto: a câmera desliza e o objeto (o celular) vai junto.
+- **Primeiro o mundo físico:** em filme de maquete, mostrar mesa, borda e régua cedo; o espectador só acredita na escala se vir o objeto que a define. Luz própria pra mesa (luminária baixa) e madeira clara o bastante pra ter textura no escuro.
+- **Dominante de cor se mede, não se chuta:** pegar uma superfície de cor conhecida (parede creme) e ler o RGB do quadro. Magenta = verde faltando. Causa comum: HDRI de amanhecer rosado refletindo em tudo; baixar o reflexo do HDRI e subir um preenchimento neutro resolve melhor que só o grade.
+- **Objeto de baixo polígono ao lado de um modelo bom** denuncia o falso; tirar o fraco (havia dois Fuscas no mesmo plano).

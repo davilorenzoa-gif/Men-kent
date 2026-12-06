@@ -164,7 +164,7 @@ export function makePost(renderer, W, H) {
       void main(){ if (uDbg > 0.){ gl_FragColor = vec4(coc(vUv), linZ(vUv), texture2D(tDepth, vUv).x, uFocus); return; } vec3 s = texture2D(tC, vUv).rgb; vec4 b = texture2D(tB, vUv); float k = max(abs(coc(vUv)), b.a * 2.);
         gl_FragColor = vec4(mix(s, b.rgb, smoothstep(.7, 2.2, k)), 1.); }`,
   }));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .35, .55, 1.6);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .28, .5, 1.75);
   // 5) acumulação (subquadros = desfoque de movimento do obturador 180°)
   const qAcc = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { tC: { value: comp.texture }, uW: { value: 1 } }, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation,
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
