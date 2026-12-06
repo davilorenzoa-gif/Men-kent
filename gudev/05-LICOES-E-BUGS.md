@@ -292,3 +292,11 @@ O 1º Orbe cósmico tinha anel arco-íris forte na borda; o Davi achou diferente
 - Na 1.0 da Cidade Invisível os sites apareciam 1,4 s cada, em tela cheia, rolando em 15 q/s: o Davi pediu "nada de sites passando rápido ou aleatórios". Na 2.0 cada site tem 2 compassos (5,6 s), aparece num aparelho real, mostra UMA função de verdade no tempo da música e termina no botão que vende.
 - Close de site: plano largo o bastante pro botão inteiro caber (o close que corta "WhatsAp" no meio parece erro). Desfoque (foco raso) fraco: forte demais vira borrão ilegível.
 - Captura de site daqui: o cdnjs dá 403 (o GSAP não carrega e a função some sem erro visível). Conferir a folha da captura antes de renderizar.
+
+## Filme 3D quadro a quadro: 4 bugs do PORTA ABERTA (06/12/2026)
+- **Diagonal e "ruído" dentro das janelas = z-fighting:** o corpo do prédio começava exatamente no plano das janelas (ZF + .38). Plano de janela e face de caixa nunca no mesmo z: recuar o corpo (ZF + .44). Pra achar: esconder grupos de objetos com `PRE="<js>"` até o defeito sumir.
+- **Hash de um varying "constante" chuvisca:** `h1(vSeed)` com o vSeed interpolado varia 1 ulp entre pixels e o hash pula (quadro duplicado em xadrez). Quantizar no fragment: `floor(vSeed * 8192. + .5) / 8192.`.
+- **Curva da câmera atravessou o chão** (quadro preto no meio do trem): a Hermite com tangente Catmull-Rom passa do ponto entre chaves muito diferentes. Chave de câmera parada = tangente zero (`ease: 1`), altura mínima no `camAt` e conferir o trajeto inteiro (`node render.js campath` lista altura mínima e velocidade).
+- **Feixes verticais que descem a tela inteira parecem chuva.** Letreiro de luz bom = raios que convergem num ponto acima do quadro e só existem onde tem letra; a letra acende quando o raio chega, da esquerda pra direita (revelar coluna aleatória parece texto embaralhado).
+- **Ficha de cliente em vídeo: não escrever "site no ar"** se o site não está publicado (nenhum dos 3 estava). "Feito pela GuDev" é verdade.
+- Plano de rua colado numa fachada escura à noite = borrão escuro. Rua à noite fica boa em teleobjetiva olhando ao longo dela (farol vindo, poças de luz dos postes).

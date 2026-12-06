@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PORTA ABERTA · GuDev</title>
+<style>
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-300.ttf);font-weight:300}
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-400.ttf);font-weight:400}
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-500.ttf);font-weight:500}
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-600.ttf);font-weight:600}
+@font-face{font-family:JB;src:url(assets/fonts/JetBrainsMono-Regular.ttf);font-weight:400}
+@font-face{font-family:JB;src:url(assets/fonts/JetBrainsMono-Medium.ttf);font-weight:500}
+@font-face{font-family:IS;src:url(assets/fonts/InstrumentSerif-Regular.ttf);font-style:normal}
+@font-face{font-family:IS;src:url(assets/fonts/InstrumentSerif-Italic.ttf);font-style:italic}
+html,body{margin:0;background:#000;overflow:hidden;width:100%;height:100%}
+#c{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#lines .lead{fill:none;stroke:rgba(255,238,214,.85);stroke-width:calc(var(--s)*1.3px)}
+#lines .dot{fill:#ff6a1a}
+#ov{position:fixed;inset:0;pointer-events:none;color:#f3ece2}
+.card{position:absolute;left:0;top:0;display:flex;gap:calc(var(--s)*16px);align-items:stretch;width:calc(var(--s)*430px);padding:calc(var(--s)*12px);
+  background:rgba(12,12,14,.58);backdrop-filter:blur(calc(var(--s)*14px));-webkit-backdrop-filter:blur(calc(var(--s)*14px));
+  border:1px solid rgba(255,236,210,.22);border-radius:calc(var(--s)*4px);opacity:0;box-sizing:border-box}
+.card img{width:calc(var(--s)*96px);height:calc(var(--s)*132px);object-fit:cover;object-position:top;border-radius:calc(var(--s)*3px);display:block;flex:none;border:1px solid rgba(255,255,255,.12)}
+.card .tx{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.card .meta{font-family:JB;font-weight:500;font-size:calc(var(--s)*11px);letter-spacing:.18em;color:rgba(243,236,226,.62)}
+.card .nm{font-family:IS;font-size:calc(var(--s)*34px);line-height:1.02;margin:calc(var(--s)*6px) 0 calc(var(--s)*7px);letter-spacing:-.005em}
+.card .ln{font-family:IT;font-weight:400;font-size:calc(var(--s)*15px);line-height:1.3;color:rgba(243,236,226,.9)}
+.card .url{margin-top:calc(var(--s)*10px);font-family:JB;font-size:calc(var(--s)*10.5px);letter-spacing:.2em;text-transform:uppercase;color:#ffb37a;display:flex;align-items:center;gap:calc(var(--s)*8px)}
+.card .url i{width:calc(var(--s)*6px);height:calc(var(--s)*6px);border-radius:50%;background:#ff6a1a;box-shadow:0 0 calc(var(--s)*8px) #ff6a1a;display:block}
+#fin{position:absolute;inset:0}
+#fin .sub{position:absolute;left:0;right:0;text-align:center;font-family:IS;font-style:italic;color:#fbf3e8;opacity:0;text-shadow:0 0 1.2em rgba(0,0,0,.45)}
+#fin .sig{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:calc(var(--s)*16px);opacity:0;font-family:JB;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(251,243,232,.86);text-shadow:0 0 1em rgba(0,0,0,.5)}
+#fin .sig img{height:calc(var(--s)*30px);display:block}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<svg id="lines"></svg>
+<div id="ov"></div>
+<script>
+const _q=new URLSearchParams(location.search),_w=+(_q.get('w')||1920),_h=+(_q.get('h')||1080),_s=Math.min(_w,_h)/1080,_v=_w<_h;
+document.documentElement.style.setProperty('--s',_s);
+document.head.insertAdjacentHTML('beforeend',`<style>
+#fin .sub{top:${_v?_h*.29:_h*.375}px;font-size:${(_v?40:34)*_s}px}
+#fin .sig{bottom:${(_v?360:64)*_s}px;font-size:${(_v?15:13)*_s}px}
+</style>`);
+</script>
+<script type="module" src="film.js"></script>
+</body>
+</html>
