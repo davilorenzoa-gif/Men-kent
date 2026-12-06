@@ -24,6 +24,18 @@ const [, , mode, a, b, fps] = process.argv;
   await pg.evaluate(() => window.ready);
   if (process.env.PRE) await pg.evaluate(process.env.PRE);   // depuração: JS antes de renderizar
   const tag = `${W}x${H}`;
+  // Com a CPU cheia, o print às vezes sai antes do navegador terminar de compor a tela (blocos pretos).
+  // A página é estática depois do seek(): tira prints até dois seguidos saírem idênticos.
+  async function shot(f) {
+    let prev = null;
+    for (let k = 0; k < 8; k++) {
+      await pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const buf = await pg.screenshot({ type: 'jpeg', quality: 95 });
+      if (prev && buf.equals(prev)) { fs.writeFileSync(f, buf); return; }
+      prev = buf;
+    }
+    console.log('AVISO quadro instável', f); fs.writeFileSync(f, prev);
+  }
   if (mode === 'events') {
     fs.writeFileSync('events.json', JSON.stringify(await pg.evaluate(() => window.EVENTS), null, 1)); console.log('events.json');
   } else if (mode === 'eval') {
@@ -39,8 +51,7 @@ const [, , mode, a, b, fps] = process.argv;
     const dir = process.env.STILLS || `stills/${tag}`; fs.mkdirSync(dir, { recursive: true });
     for (const t of a.split(',')) {
       const t0 = Date.now(); await pg.evaluate(t => seek(t), +t);
-      await pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-      await pg.screenshot({ path: `${dir}/s${(+t).toFixed(2)}.jpg`, type: 'jpeg', quality: 88 });
+      await shot(`${dir}/s${(+t).toFixed(2)}.jpg`);
       console.log(t, (Date.now() - t0) + 'ms');
     }
   } else {
@@ -50,8 +61,7 @@ const [, , mode, a, b, fps] = process.argv;
       const f = `${out}/${String(i).padStart(5, '0')}.jpg`;
       if (fs.existsSync(f) && fs.statSync(f).size > 1000) continue;
       await pg.evaluate(t => seek(t), i / F);
-      await pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));   // sem isso, com a CPU cheia, sai quadro com bloco preto
-      await pg.screenshot({ path: f, type: 'jpeg', quality: 95 }); n++;
+      await shot(f); n++;
       if (n % 50 === 0) console.log(`${a}-${b}: ${i} (${((Date.now() - t00) / n / 1000).toFixed(2)} s/quadro)`);
     }
   }

@@ -32,8 +32,10 @@ export function makePost(renderer, W, H) {
       float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hsh(i), hsh(i + vec2(1, 0)), f.x), mix(hsh(i + vec2(0, 1)), hsh(i + vec2(1, 1)), f.x), f.y); }
       float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++){ s += a * vn(p); p *= 2.07; a *= .5; } return s; }
+      // pixel inválido (NaN/Inf) vira preto aqui; se passar, o bloom espalha ele num retângulo preto enorme
+      vec3 san(vec3 v){ if (any(isnan(v)) || any(isinf(v))) return vec3(0.); return clamp(v, 0., 500.); }
       void main(){
-        vec3 a = texture2D(tA, vUv).rgb, b = texture2D(tB, vUv).rgb;
+        vec3 a = san(texture2D(tA, vUv).rgb), b = san(texture2D(tB, vUv).rgb);
         vec3 wp = worldPos(vUv);
         float far = step(.9999, texture2D(tDepth, vUv).x);
         // posição ao longo da frente + altura (luz pega o alto primeiro) + bordas líquidas
@@ -43,7 +45,7 @@ export function makePost(renderer, W, H) {
         m = clamp(m + uMix, 0., 1.);
         // franja quente na borda da frente
         float fr = exp(-pow((s - uFront) / 4., 2.)) * (1. - abs(uMix * 2. - 1.)) * .35;
-        gl_FragColor = vec4(mix(a, b, m) + b * fr * vec3(1., .7, .45), 1.);
+        gl_FragColor = vec4(san(mix(a, b, m) + b * fr * vec3(1., .7, .45)), 1.);
       }`,
   }));
   // 2) prefiltro em meia resolução: cor + CoC com sinal (perto < 0 < longe)
