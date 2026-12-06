@@ -374,7 +374,7 @@ def land(t0, f, P, g, wood=0.):
 put(whoosh(.55, 2600, 600, up=False), D1 - .42, db(-26), PHX, rev=.3)
 put(thud(150, .14), D1 + .15, db(-22), PHX, rev=.15); put(glass_tap(2200), D1 + .15, db(-33), PHX, rev=.2)
 put(thud(170, .06), D1 + .15 + .26, db(-32), PHX)
-for a_, b_ in ((37.2, 38.8), (42.1, 43.7)):
+for a_, b_ in T['legs']:
     w = whoosh(b_ - a_ + .2, 320, 1400); w[:, 0] *= np.linspace(1.2, .6, len(w)); w[:, 1] *= np.linspace(.6, 1.2, len(w))
     put(w, a_ - .05, db(-24), 0, rev=.3)                                                 # vento do salto
     put(thud(140, .12), b_, db(-23), PHX, rev=.15); put(glass_tap(2300), b_, db(-34), PHX, rev=.2)

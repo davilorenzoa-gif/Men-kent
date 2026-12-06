@@ -26,7 +26,7 @@ const T = {
   push: DB(3) + 4 * BP, border: DB(4) + BP, fly: DB(5), win3: [DB(5) + BP, DB(5) + 2 * BP, DB(5) + 3 * BP],
   peDoor: DB(6), kaShut: DB(6) + 2 * BP, anStrip: DB(7), car2: DB(7) + BP, lampPing: [DB(7) + 2 * BP, DB(7) + 3 * BP],
   time: DB(8), lapse: DB(8) + BP, dawn: DB(9), train: DB(10), trainHit: DB(11), trainOut: DB(11) + 2 * BP,
-  demo: [DB(12), DB(14), DB(16)], songEnd: DB(18),   // demonstrações: um celular, três lojas, 2 compassos cada (música inteira)
+  demo: [DB(12), DB(14), DB(16)], songEnd: DB(18), legs: [[36.3, 39.0], [41.3, 43.85]],   // demonstrações: um celular, três lojas, 2 compassos cada (música inteira)
   fade: DB(18) + .2, shaft: DB(18) + 1.0, sub: DB(18) + 3.6, sign: DB(18) + 4.9, door: DB(18) + 6.2, end: DB(18) + 7.5,
 };
 // o que o dedo faz em cada site (os mesmos tempos do capturar-demos.js) e o que a maquete faz junto
@@ -77,47 +77,62 @@ const STH = { pecai: [-38.4, 2.2, CAMD.pe.a, .1], katraka: [-23.6, 2.2, CAMD.ka.
 const STV = { pecai: [-34.5, .35, CAMD.pe.va, .5], katraka: [-16.2, -.5, CAMD.ka.va, .5], andrade: [5.1, .5, CAMD.an.va, .45] };
 const dk = (t, c, k) => ({ t, p: c[k], q: c['q' + k], fov: 44, N: 9, vN: 26, fp: c.fp, vp: c['v' + k], vq: c['vq' + k], vfp: c.vfp, ease: 1 });
 
+// revisão de fotografia (06/12/2026): nenhum trecho passa de ~45°/s de movimento percebido; a câmera desacelera
+// perto do assunto (tk), o recuo do relógio e a saída do trem viraram gruas contínuas, as viagens entre lojas sobem em arco
+const glideMid = (t, A, B, up, back) => {
+  const m = (a, b, dy, dz) => a.map((v, j) => (v + b[j]) / 2 + (j === 1 ? dy : j === 2 ? dz : 0));
+  return { t, p: m(A.b, B.a, up, -back), q: m(A.qb, B.qa, up * .4, 0), fov: 44, N: 9, vN: 26, fp: m(A.fp, B.fp, 0, 0),
+    vp: m(A.vb, B.va, up * .6, 0), vq: m(A.vqb, B.vqa, 0, 0), vfp: m(A.vfp, B.vfp, 0, 0) };
+};
 const KEYS = [
   { t: 0.0, p: [24.02, 6.16, 3.45], q: [24.0, 6.1, 8.4], fov: 25, N: 5.6 },
   { t: 2.9, p: [24.05, 6.2, 2.75], q: [24.0, 6.1, 8.4], fov: 25, N: 5.6 },
-  { t: 5.3, p: [25.0, 7.4, -9], q: [24.0, 5.6, 8.2], fov: 28, N: 5.6 },
-  { t: 7.7, p: [44, 26, -78], q: [16, 0, -14], fov: 32, N: 4.5, fp: [16, 3, 4] },
-  { t: 10.0, p: [22, 6.5, -1.2], q: [-20, 3.0, 5.5], fov: 24, N: 8, fp: [2, 3, 7] },
-  { t: 12.1, p: [4, 5.8, -1.2], q: [-36, 2.8, 5.5], fov: 24, N: 8, fp: [-16, 3, 7] },
-  { t: 13.9, p: [-22, 4.6, -2.2], q: [-36, 2.2, 7], fov: 27, N: 5 },
-  { t: 15.1, p: [-35.2, 1.98, 2.5], q: [-35.5, 1.95, 8.4], fov: 26, N: 5.6 },
-  { t: 15.95, p: [-35.25, 1.98, 1.9], q: [-35.5, 1.95, 8.4], fov: 26, N: 5.6 },
-  { t: 17.3, p: [-30, 6.5, -15], q: [-23, 4.5, 8], fov: 32, N: 5.6 },
-  { t: 18.6, p: [-24, 8.6, -23], q: [-22, 4.6, 8], fov: 32, N: 6.7 },
+  { t: 4.9, p: [25.0, 7.4, -9], q: [24.0, 5.6, 8.2], fov: 28, N: 5.6, tk: .6 },
+  // a maquete em cima da mesa (base, régua): a câmera "respira" no ponto mais longe e mergulha na rua numa curva só,
+  // já virando pra ela no recuo (o giro se espalha) e chegando devagar (tk)
+  { t: 7.35, p: [56, 14, -80], q: [24, 1.5, -10], vq: [24, 12, -10], fov: 32, N: 6.2, fp: [24, 1, -6], tk: .7 },   // revisão: recuo até a mesa (borda da base, régua e plaqueta = é uma maquete)
+  { t: 10.0, p: [22, 6.5, -1.2], q: [-20, 3.0, 5.5], fov: 24, N: 8, fp: [2, 3, 7], tk: .45 },
+  { t: 12.1, p: [-5, 5.6, -1.4], q: [-36, 2.6, 6.5], fov: 24, N: 8, fp: [-18, 3, 7] },
+  // vitrine: a câmera já vem virando pra ela (o giro se espalha em 3 s), encosta, assenta e só então recua
+  { t: 13.9, p: [-27.5, 3.8, -1.0], q: [-35.4, 2.0, 9.6], fov: 26, N: 6.2 },
+  { t: 15.3, p: [-35.2, 1.98, 2.5], q: [-35.5, 1.95, 8.4], fov: 26, N: 6.7, tk: .5 },
+  { t: 15.95, p: [-35.25, 1.98, 1.9], q: [-35.5, 1.95, 8.4], fov: 26, N: 6.7, ease: 1 },
+  { t: 17.5, p: [-33.5, 4.4, -8.0], q: [-28, 3.8, 8], fov: 32, N: 6.2 },
+  { t: 18.8, p: [-24, 8.6, -23], q: [-22, 4.6, 8], fov: 32, N: 6.7 },
   { t: 19.9, p: [-15, 8.2, -22], q: [-14, 4.4, 8], fov: 32, N: 6.7 },
   { t: 21.2, p: [2, 8.4, -22], q: [3, 4.6, 8], fov: 32, N: 6.7 },
-  { t: 22.5, p: [24, 11.5, -16], q: [31, 12, 8], fov: 31, N: 5.6 },
-  { t: 23.55, p: [36.9, 19.7, .6], q: [37, 20.1, 10], fov: 30, N: 5.6 },
-  { t: 24.6, p: [37.1, 20.0, 1.6], q: [37, 20.1, 10], fov: 30, N: 5.6 },
-  { t: 26.7, p: [30, 36, -34], q: [8, 6, 10], fov: 31, N: 5.6 },
-  { t: 28.4, p: [2, 22, -46], q: [-6, 4, 8], fov: 31, N: 5 },
+  // a fita de LED da Andrade corre pra direita e a câmera segue a luz até a torre do relógio
+  { t: 22.5, p: [27, 14.5, -14], q: [34, 17, 8], fov: 31, N: 5.6 },
+  { t: 23.55, p: [36.9, 19.6, -1.8], q: [37, 20.1, 10], fov: 30, N: 5.6 },
+  { t: 24.3, p: [37.02, 19.95, .6], q: [37, 20.1, 10], fov: 30, N: 5.6, tk: .5 },
+  // o tempo dispara: grua que sai do mostrador subindo e já inclinando pra cidade (sem giro brusco)
+  { t: 25.6, p: [36.2, 23.0, -10.5], q: [31.5, 16.5, 10], fov: 31, N: 6.2 },
+  { t: 26.9, p: [30, 36, -34], q: [8, 6, 10], fov: 31, N: 6.7 },
+  { t: 28.4, p: [2, 22, -46], q: [-6, 4, 8], fov: 31, N: 6.2 },
   { t: 29.9, p: [-8, 2.3, -36], q: [-5, 4.4, 8], fov: 26, N: 5.6, ease: 1 },
-  { t: 32.0, p: [-6, 2.5, -37], q: [-3, 4.6, 8], fov: 26, N: 5.6, ease: 1 },
-  // demonstrações: a câmera passa por cima do muro e para em cada loja, baixa, na altura da calçada (o celular fica à direita)
-  { t: 33.0, p: [-17, 5.6, -13], q: [-29, 2.8, 8], fov: 32, N: 4.5, fp: [-30, 2.5, 7] },
-  dk(34.0, CAMD.pe, 'a'),
-  dk(37.2, CAMD.pe, 'b'),
-  dk(38.8, CAMD.ka, 'a'),
-  dk(42.1, CAMD.ka, 'b'),
-  dk(43.7, CAMD.an, 'a'),
-  dk(47.0, CAMD.an, 'b'),
-  // recuo final (antes em 34,2 / 37,4 / 40,7 s: tudo 6 compassos depois)
-  { t: 48.9, vp: [7, 24, -55], p: [8, 21, -92], q: [6, 2, 0], fov: 30, N: 4.5, fp: [6, 4, 6] },
-  { t: 52.1, p: [14.6, 5.0, -44], q: [16.5, 13.5, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
-  { t: 55.4, p: [15.2, 4.5, -40], q: [16.6, 13.8, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
+  // o trem passa e a câmera desliza junto do último vagão; quando ele sai, ela sobe por cima do muro até a Péçaí
+  { t: 31.5, p: [-19, 3.6, -29], q: [-14, 4.5, 8], fov: 27, N: 5.6, tk: .8 },
+  { t: 32.8, p: [-36, 7.4, -15.5], q: [-34, 2.6, 7], fov: 32, N: 6.7, fp: [-34, 2.5, 6] },
+  dk(34.1, CAMD.pe, 'a'),
+  dk(T.legs[0][0], CAMD.pe, 'b'),
+  glideMid((T.legs[0][0] + T.legs[0][1]) / 2, CAMD.pe, CAMD.ka, 2.5, .6),
+  dk(T.legs[0][1], CAMD.ka, 'a'),
+  dk(T.legs[1][0], CAMD.ka, 'b'),
+  glideMid((T.legs[1][0] + T.legs[1][1]) / 2, CAMD.ka, CAMD.an, 2.5, .6),
+  dk(T.legs[1][1], CAMD.an, 'a'),
+  { ...dk(46.4, CAMD.an, 'b'), ease: 0, tk: .15 },
+  // recuo final: uma grua só, de volta à maquete inteira (rima com a abertura), e desce pro letreiro com céu limpo atrás
+  { t: 49.3, vp: [7, 22, -50], p: [9, 16, -60], q: [7, 3, 4], fov: 30, N: 5.6, fp: [6, 4, 6] },
+  { t: 52.1, p: [14.6, 5.0, -44], q: [16.5, 14.5, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
+  { t: 55.4, p: [15.2, 4.5, -40], q: [16.6, 14.8, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
 ];
 function herm(t, get) {
   let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
   const k0 = KEYS[Math.max(0, i - 1)], k1 = KEYS[i], k2 = KEYS[i + 1], k3 = KEYS[Math.min(KEYS.length - 1, i + 2)];
   const u = clamp((t - k1.t) / (k2.t - k1.t)), h = k2.t - k1.t;
   const v1 = get(k1), v2 = get(k2), v0 = get(k0), v3 = get(k3);
-  const m1 = v1.map((_, j) => k0 === k1 || k1.ease ? 0 : (v2[j] - v0[j]) / (k2.t - k0.t) * h);
-  const m2 = v2.map((_, j) => k3 === k2 || k2.ease ? 0 : (v3[j] - v1[j]) / (k3.t - k1.t) * h);
+  const m1 = v1.map((_, j) => k0 === k1 || k1.ease ? 0 : (v2[j] - v0[j]) / (k2.t - k0.t) * h * (k1.tk ?? 1));
+  const m2 = v2.map((_, j) => k3 === k2 || k2.ease ? 0 : (v3[j] - v1[j]) / (k3.t - k1.t) * h * (k2.tk ?? 1));
   const u2 = u * u, u3 = u2 * u;
   return v1.map((_, j) => (2 * u3 - 3 * u2 + 1) * v1[j] + (u3 - 2 * u2 + u) * m1[j] + (-2 * u3 + 3 * u2) * v2[j] + (u3 - u2) * m2[j]);
 }
@@ -178,6 +193,8 @@ async function init() {
   ptPos.forEach(p => { const l = new THREE.PointLight(0xffb070, 0, 0, 2); l.position.set(...p); scene.add(l); lights.pts.push(l); });
   const desk = new THREE.SpotLight(0xffd2a0, 0, 0, .55, .9, 2); desk.position.set(95, 55, -95); desk.target.position.set(18, -3, -32); desk.castShadow = true; desk.shadow.mapSize.set(1024, 1024); desk.shadow.bias = -.0005;
   scene.add(desk); scene.add(desk.target); lights.desk = desk;
+  // revisão: luminária da bancada, baixa e quente, só na mesa e na borda da base (a mesa precisa existir no recuo)
+  const tbl = new THREE.SpotLight(0xffd9b0, 0, 0, .62, 1, 2); tbl.position.set(30, 26, -72); tbl.target.position.set(28, -5, -36); scene.add(tbl); scene.add(tbl.target); lights.tbl = tbl;
   post = makePost(renderer, W, H);
   // texto do letreiro (máscara + brilho), na fonte da assinatura
   makeTitle();
@@ -318,9 +335,9 @@ function updateCards(t) {
 
 // ---------------------------------------------------------------- estados (noite = A, amanhecer = B)
 const COL = {
-  hemiSkyN: C('#2a3d63'), hemiGndN: C('#08090c'), hemiSkyD: C('#9db4d6'), hemiGndD: C('#4a3a2c'),
-  moon: C('#9cb4e0'), sun: C('#ffc48e'), cycTopN: C('#04070f'), cycHorN: C('#101b30'), cycTopD: C('#5d7ea8'), cycHorD: C('#f0c39a'), sunGlow: C('#ffcc99'),
-  lamp: new THREE.Color(1, .62, .3), warm: new THREE.Color(1, .72, .45), hazeN: C('#0b1324'), hazeD: C('#e6b48e'),
+  hemiSkyN: C('#2f4060'), hemiGndN: C('#0b0c10'), hemiSkyD: C('#aab8c8'), hemiGndD: C('#4a4034'),
+  moon: C('#a3b6d8'), sun: C('#ffd3a0'), cycTopN: C('#04070f'), cycHorN: C('#101b30'), cycTopD: C('#5d7ea8'), cycHorD: C('#eccfab'), sunGlow: C('#ffcc99'),
+  lamp: new THREE.Color(1, .62, .3), warm: new THREE.Color(1, .72, .45), hazeN: C('#0b1324'), hazeD: C('#d8c3a8'),
 };
 function nightAmt(t) { return sm(T.song, T.song + 4.8, t); }            // o "dimmer" do estúdio sobe quando a câmera recua
 function lampOn(i, t) { const tt = [T.lampM30, T.lampM10, T.lamp10, T.lamp10 + BP * 6, T.fly + BP * 2, T.fly + BP * 3][[1, 2, 3, 4, 0, 5][i]]; const u = t - tt; if (u < 0) return 0; return clamp(u / .12) * (u < .35 ? .55 + .45 * Math.abs(Math.sin(u * 55)) : 1); }
@@ -328,17 +345,18 @@ function setState(t, dawn) {
   const na = nightAmt(t), tl = clamp((t - T.lapse) / (T.dawn - T.lapse));
   const d = lights.dir, hm = lights.hemi;
   if (!dawn) {
-    hm.color.copy(COL.hemiSkyN); hm.groundColor.copy(COL.hemiGndN); hm.intensity = .34 * na;
-    d.color.copy(COL.moon); d.intensity = .7 * na; d.position.set(-55, 70, 85); d.target.position.set(0, 0, 5);
-    scene.environment = envN; scene.environmentIntensity = .16 * na + .015;
+    hm.color.copy(COL.hemiSkyN); hm.groundColor.copy(COL.hemiGndN); hm.intensity = .46 * na;
+    d.color.copy(COL.moon); d.intensity = .9 * na; d.position.set(-55, 70, 85); d.target.position.set(0, 0, 5);
+    scene.environment = envN; scene.environmentIntensity = .22 * na + .02;
     city.cyc.uniforms.uTop.value.copy(COL.cycTopN); city.cyc.uniforms.uHor.value.copy(COL.cycHorN).multiplyScalar(.35 + .65 * na); city.cyc.uniforms.uSunAmt.value = 0;
   } else {
-    hm.color.copy(COL.hemiSkyD); hm.groundColor.copy(COL.hemiGndD); hm.intensity = +(Q.get('hd') ?? .55);
+    hm.color.copy(COL.hemiSkyD); hm.groundColor.copy(COL.hemiGndD); hm.intensity = +(Q.get('hd') ?? .75);
     d.color.copy(COL.sun); d.intensity = +(Q.get('sd') ?? 4.6); d.position.set(140, 34, -26); d.target.position.set(0, 0, 8);
-    scene.environment = envD; scene.environmentIntensity = +(Q.get('ed') ?? .42);
+    scene.environment = envD; scene.environmentIntensity = +(Q.get('ed') ?? .28);
     city.cyc.uniforms.uTop.value.copy(COL.cycTopD); city.cyc.uniforms.uHor.value.copy(COL.cycHorD); city.cyc.uniforms.uSunAmt.value = 1; city.cyc.uniforms.uSunDir.value.set(1, .06, -.19).normalize();
   }
-  lights.desk.intensity = dawn ? 2500 : 3800 * na;
+  lights.desk.intensity = dawn ? 2500 : +(Q.get('dkn') ?? 9000) * na;
+  lights.tbl.intensity = dawn ? 900 : +(Q.get('tbn') ?? 4500) * (.25 + .75 * na);
   // névoa de distância: separa a rua do horizonte de prédios (perspectiva aérea da maquete)
   if (!scene.fog) scene.fog = new THREE.FogExp2(0x000000, .0045);
   scene.fog.density = dawn ? .0036 : .0045;
@@ -486,10 +504,10 @@ function carsAt(t, dawn) {
 // ---------------------------------------------------------------- grade de cor
 function grade(t) {
   const u = sm(T.dawn - .5, T.trainOut + .5, t), o = post.qOut.material.uniforms;
-  o.uLift.value.set(lerp(.004, .007, u), lerp(.008, .005, u), lerp(.02, .006, u));
-  o.uGain.value.set(lerp(1.0, 1.05, u), lerp(1.0, 1.0, u), lerp(1.05, .93, u));
-  o.uGamma.value.set(1, 1, 1); o.uSat.value = lerp(.93, 1.04, u);
-  o.uExp.value = lerp(1.6, 1.14, u); o.uVig.value = .42; o.uGrain.value = .03;
+  o.uLift.value.set(lerp(.010, .006, u), lerp(.013, .006, u), lerp(.022, .006, u));
+  o.uGain.value.set(lerp(1.0, 1.02, u), lerp(1.0, 1.035, u), lerp(1.03, .95, u));   // revisão: manhã sem magenta (o HDRI do amanhecer é rosado)
+  o.uGamma.value.set(1, 1, 1); o.uSat.value = lerp(.92, .97, u);
+  o.uExp.value = lerp(1.75, 1.1, u); o.uVig.value = .42; o.uGrain.value = .03;
   o.uBlack.value = 0;
   o.tText.value = titleTex; o.tGlow.value = glowTex; o.uTextBox.value.copy(titleBox);
   o.uShaft.value = clamp((t - T.shaft) / 2.2); o.uTextOn.value = sm(T.shaft - .1, T.shaft + .2, t); o.uSolid.value = .4 * sm(T.shaft + 2.0, T.shaft + 3.2, t); o.uTime.value = t;

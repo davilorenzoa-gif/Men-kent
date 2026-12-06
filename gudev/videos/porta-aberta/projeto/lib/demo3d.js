@@ -89,7 +89,7 @@ export async function makeDemo3D(o) {
   const ST = VERT ? o.stationsV : o.stationsH;
   function pose(t) {
     const tin = D1 - .35, land = tin + .5, tout = T.songEnd - .15;
-    const legs = [[37.2, 38.8, 0, 1], [42.1, 43.7, 1, 2]];
+    const legs = T.legs;                                                  // viagens entre as lojas (as mesmas da câmera e do som)
     let a = ST[0], b = ST[0], u = 0, hop = 0;
     if (t >= legs[1][0]) { a = ST[1]; b = ST[2]; u = clamp((t - legs[1][0]) / (legs[1][1] - legs[1][0])); }
     else if (t >= legs[0][0]) { a = ST[0]; b = ST[1]; u = clamp((t - legs[0][0]) / (legs[0][1] - legs[0][0])); }
