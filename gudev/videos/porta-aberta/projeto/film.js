@@ -10,6 +10,7 @@ import { buildCity, ZF, TRACK_Z } from './lib/city.js';
 import { makeWindows } from './lib/windows.js';
 import { makeTwin } from './lib/twin.js';
 import { makePost } from './lib/post.js';
+import { makeDemo3D } from './lib/demo3d.js';
 
 const Q = new URLSearchParams(location.search);
 const W = +(Q.get('w') || 1920), H = +(Q.get('h') || 1080), ASP = W / H, VERT = ASP < 1;
@@ -62,6 +63,20 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 
 // ---------------------------------------------------------------- câmera (um plano só: Hermite com tangentes de Catmull-Rom)
 // t, posição, alvo, fov vertical (do 16:9), f-stop. f: foco fixo (cm) opcional.
+// demonstrações (depois do trem): câmera de cada loja (chega em a, empurra devagar até b) e onde o celular
+// fica em pé na rua, virado pra ela. H e V têm composição própria (no V o celular fica embaixo, a loja em cima).
+const CAMD = {
+  pe: { a: [-31.6, 5.4, -5.0], qa: [-35.4, 2.85, 4.6], b: [-32.1, 5.0, -4.1], qb: [-35.5, 2.75, 4.6], fp: [-36.2, 1.8, 3.6],
+        va: [-34.6, 9.0, 0.0], vqa: [-33.9, -1.0, 6.0], vb: [-34.9, 8.6, .5], vqb: [-34.0, -.9, 6.0], vfp: [-34.5, 2.1, 1.75] },
+  ka: { a: [-14.6, 5.4, -5.0], qa: [-19.2, 2.6, 4.6], b: [-15.1, 5.0, -4.1], qb: [-19.3, 2.5, 4.6], fp: [-19.8, 1.6, 3.6],
+        va: [-16.4, 11.5, -2.0], vqa: [-16.6, .5, 6.0], vb: [-16.7, 11.0, -1.5], vqb: [-16.7, .6, 6.0], vfp: [-16.2, 2.1, .9] },
+  an: { a: [7.8, 5.8, -5.2], qa: [2.8, 3.45, 4.6], b: [7.3, 5.4, -4.3], qb: [2.7, 3.3, 4.6], fp: [2.6, 1.8, 3.8],
+        va: [5.2, 11.0, -2.0], vqa: [4.8, 1.5, 6.0], vb: [4.9, 10.5, -1.5], vqb: [4.7, 1.6, 6.0], vfp: [5.1, 2.1, 1.8] },
+};
+const STH = { pecai: [-38.4, 2.2, CAMD.pe.a, .1], katraka: [-23.6, 2.2, CAMD.ka.a, .1], andrade: [-1.8, 2.2, CAMD.an.a, .1] };
+const STV = { pecai: [-34.5, .35, CAMD.pe.va, .5], katraka: [-16.2, -.5, CAMD.ka.va, .5], andrade: [5.1, .5, CAMD.an.va, .45] };
+const dk = (t, c, k) => ({ t, p: c[k], q: c['q' + k], fov: 44, N: 9, vN: 26, fp: c.fp, vp: c['v' + k], vq: c['vq' + k], vfp: c.vfp, ease: 1 });
+
 const KEYS = [
   { t: 0.0, p: [24.02, 6.16, 3.45], q: [24.0, 6.1, 8.4], fov: 25, N: 5.6 },
   { t: 2.9, p: [24.05, 6.2, 2.75], q: [24.0, 6.1, 8.4], fov: 25, N: 5.6 },
@@ -85,12 +100,12 @@ const KEYS = [
   { t: 32.0, p: [-6, 2.5, -37], q: [-3, 4.6, 8], fov: 26, N: 5.6, ease: 1 },
   // demonstrações: a câmera passa por cima do muro e para em cada loja, baixa, na altura da calçada (o celular fica à direita)
   { t: 33.0, p: [-17, 5.6, -13], q: [-29, 2.8, 8], fov: 32, N: 4.5, fp: [-30, 2.5, 7] },
-  { t: 34.0, p: [-26.2, 8.2, -5.2], q: [-31.2, 1.4, 7.0], fov: 44, N: 9, fp: [-33.2, .6, 5.8], vp: [-30.6, 9.0, -5.4], vq: [-32.8, -3.5, 7.0] , ease: 1 },
-  { t: 37.2, p: [-27.4, 7.4, -3.8], q: [-31.4, 1.4, 7.0], fov: 44, N: 9, fp: [-33.2, .6, 5.8], vp: [-31.2, 8.2, -4.0], vq: [-33.0, -3.2, 7.0] , ease: 1 },
-  { t: 38.8, p: [-9.4, 8.2, -5.2], q: [-14.6, 1.2, 5.5], fov: 44, N: 9, fp: [-13.0, .9, 3.0], vp: [-12.4, 9.0, -7.2], vq: [-14.6, -1.0, 6.0] , ease: 1 },
-  { t: 42.1, p: [-10.6, 7.4, -3.8], q: [-15.0, 1.2, 5.5], fov: 44, N: 9, fp: [-13.0, .9, 3.0], vp: [-12.6, 8.8, -6.0], vq: [-14.8, -.6, 6.0] , ease: 1 },
-  { t: 43.7, p: [8.6, 6.0, -8.5], q: [3.6, 3.1, 7.0], fov: 44, N: 9, fp: [4.8, 1.5, 6.6], vp: [5.6, 7.6, -9.5], vq: [3.0, -.6, 7.0] , ease: 1 },
-  { t: 47.0, p: [7.4, 5.4, -6.6], q: [3.6, 3.1, 7.0], fov: 44, N: 9, fp: [4.8, 1.5, 6.6], vp: [5.2, 7.0, -7.6], vq: [3.0, -.4, 7.0] , ease: 1 },
+  dk(34.0, CAMD.pe, 'a'),
+  dk(37.2, CAMD.pe, 'b'),
+  dk(38.8, CAMD.ka, 'a'),
+  dk(42.1, CAMD.ka, 'b'),
+  dk(43.7, CAMD.an, 'a'),
+  dk(47.0, CAMD.an, 'b'),
   // recuo final (antes em 34,2 / 37,4 / 40,7 s: tudo 6 compassos depois)
   { t: 48.9, vp: [7, 24, -55], p: [8, 21, -92], q: [6, 2, 0], fov: 30, N: 4.5, fp: [6, 4, 6] },
   { t: 52.1, p: [14.6, 5.0, -44], q: [16.5, 13.5, 8], fov: 34, N: 6.7, fp: [20, 6, 8] },
@@ -107,12 +122,12 @@ function herm(t, get) {
   return v1.map((_, j) => (2 * u3 - 3 * u2 + 1) * v1[j] + (u3 - 2 * u2 + u) * m1[j] + (-2 * u3 + 3 * u2) * v2[j] + (u3 - u2) * m2[j]);
 }
 function camAt(t) {
-  const p = herm(t, k => (VERT && k.vp) || k.p); p[1] = Math.max(p[1], 1.1); const _q0 = 0, q = herm(t, k => (VERT && k.vq) || k.q), [fov, N] = herm(t, k => [k.fov, k.N]);
+  const p = herm(t, k => (VERT && k.vp) || k.p); p[1] = Math.max(p[1], 1.1); const _q0 = 0, q = herm(t, k => (VERT && k.vq) || k.q), [fov, N] = herm(t, k => [k.fov, (VERT && k.vN) || k.N]);
   // foco: distância até o alvo, ou fixo quando a chave pede (trem passa desfocado na frente)
   // foquista: o assunto anda entre os alvos das chaves sem passar do ponto; foco = profundidade dele no eixo da lente
   let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
   const uu = eio(clamp((t - KEYS[i].t) / (KEYS[i + 1].t - KEYS[i].t)));
-  const fa = KEYS[i].fp || (VERT && KEYS[i].vq) || KEYS[i].q, fb = KEYS[i + 1].fp || (VERT && KEYS[i + 1].vq) || KEYS[i + 1].q;
+  const fa = (VERT && KEYS[i].vfp) || KEYS[i].fp || (VERT && KEYS[i].vq) || KEYS[i].q, fb = (VERT && KEYS[i + 1].vfp) || KEYS[i + 1].fp || (VERT && KEYS[i + 1].vq) || KEYS[i + 1].q;
   const fpos = [0, 1, 2].map(j => lerp(fa[j], fb[j], uu));
   const dir = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], dl = Math.hypot(...dir);
   let focus = Math.max(.5, ((fpos[0] - p[0]) * dir[0] + (fpos[1] - p[1]) * dir[1] + (fpos[2] - p[2]) * dir[2]) / dl);
@@ -137,7 +152,7 @@ function placeCamera(t) {
 }
 
 // ---------------------------------------------------------------- cena
-let city, wins, twin, post, envN, envD, lights = {}, mats = {};
+let city, wins, twin, post, envN, envD, lights = {}, mats = {}, demo3d = null;
 const winState = [];
 async function init() {
   await document.fonts.ready;
@@ -188,6 +203,11 @@ async function init() {
   // cards dos sites (HTML por cima, ancorados nos nós)
   buildCards();
   await buildPhone();
+  // demonstrações em 3D: o celular fica em pé na rua, virado pra câmera da loja
+  const face = (x, z, c, tilt) => ({ x, z, yaw: Math.atan2(c[0] - x, c[2] - z), tilt });
+  demo3d = await makeDemo3D({ scene, pmrem, loadEXR, T, BP, VERT, DEMO, radial: city.tex.radial, camera,
+    stationsH: [face(...STH.pecai), face(...STH.katraka), face(...STH.andrade)], stationsV: [face(...STV.pecai), face(...STV.katraka), face(...STV.andrade)],
+    fuscaYaw: +(Q.get('fy') ?? 3.6), fuscaFront: +(Q.get('ff') ?? -1) });
   window.EVENTS = events();
 }
 
@@ -257,37 +277,20 @@ async function buildPhone() {
 }
 function frameOf(d, t) { const m = d.meta2, i = Math.max(0, Math.min(m.n - 1, Math.round((t - m.t0) * m.fps))); return d.img[i]; }
 function updatePhone(t) {
+  // o celular agora é 3D, na rua (lib/demo3d.js); aqui só a legenda da loja
   if (!PH) return;
+  PH.el.style.opacity = 0;
   const [d1, d2, d3] = T.demo, tin = d1 - .3, tout = T.songEnd;
-  const a = sm(tin - .05, tin + .2, t) * (1 - sm(tout + .25, tout + .55, t));
-  if (a <= .001) { PH.el.style.opacity = 0; PH.lab.style.opacity = 0; return; }
-  // entra de baixo com um leve giro e assenta; sai caindo pra baixo quando a câmera recua
-  const ui = eo(clamp((t - tin) / .6)), uo = eio(clamp((t - tout) / .55));
-  const dy = (1 - ui) * (H - PH.top + 60 * SC) + uo * (H - PH.top + 60 * SC), rot = (1 - ui) * 6 - uo * 4;
-  PH.el.style.opacity = a; PH.el.style.transform = `translate(${PH.left}px, ${PH.top + dy}px) rotate(${rot}deg)`;
-  // tela: troca de loja = o site desliza pro lado (como trocar de app), no tempo da troca de compasso
-  const x = PH.x, w = PH.scrW, h = PH.scrH; x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
-  const cur = t < d2 - .15 ? 0 : t < d3 - .15 ? 1 : 2, ts = [0, d2, d3][cur], sw = cur > 0 ? eio(clamp((t - (ts - .3)) / .42)) : 1;
-  if (sw < 1) { const o = frameOf(DEMO[cur - 1], t); if (o) x.drawImage(o, -sw * w * 1.04, 0, w, h); }
-  const im = frameOf(DEMO[cur], t); if (im) x.drawImage(im, (1 - sw) * w * 1.04, 0, w, h);
-  // dedo: toque (Péçaí) ou arrasto pra cima (rolagem da Katraka e da Andrade), um pouco antes de cada ação
-  const fing = (fx, fy, al, r) => { x.save(); x.globalAlpha = al; x.fillStyle = 'rgba(255,255,255,.38)'; x.beginPath(); x.arc(fx, fy, r, 0, 7); x.fill(); x.lineWidth = 2.2 * SC; x.strokeStyle = 'rgba(255,255,255,.9)'; x.stroke(); x.restore(); };
-  if (cur === 0) for (const tp of DEMO[0].meta2.taps) {
-    const u = (t - tp.t + .12) / .55; if (u < 0 || u > 1) continue;
-    const press = u < .22 ? u / .22 : 1, fade = 1 - sm(.35, 1, u);
-    fing(tp.x * w, tp.y * h, fade, (16 + 22 * eo(clamp((u - .2) / .8))) * SC * (.8 + .2 * press));
-  } else for (const at of ACT[DEMO[cur].id]) {
-    const u = (t - at + .42) / .55; if (u < 0 || u > 1) continue;
-    const k = eio(clamp(u / .75)); fing(w * .62, h * (.78 - .3 * k), Math.sin(Math.PI * clamp(u)) * .95, 17 * SC);
-  }
-  // legenda da loja (troca junto com a tela)
-  const la = sm(tin + .25, tin + .6, t) * (1 - sm(tout - .2, tout + .2, t));
+  const cur = t < d2 - .15 ? 0 : t < d3 - .15 ? 1 : 2, ts = [0, d2, d3][cur];
+  const la = sm(tin + .45, tin + .8, t) * (1 - sm(tout - .2, tout + .2, t));
   PH.lab.style.opacity = la;
+  if (la <= .001) return;
   PH.items.forEach((it, i) => { const v = i === cur ? (cur === 0 ? 1 : sm(ts - .15, ts + .2, t)) : i === cur - 1 ? 1 - sm(ts - .35, ts - .05, t) : 0; it.style.opacity = v; it.style.transform = `translateY(${(1 - v) * 8 * SC}px)`; });
   const lh = PH.items[cur].offsetHeight + 32 * SC, lx = Math.round((VERT ? 46 : 64) * SC);
-  const ly = VERT ? PH.top + dy + PH.ph * .62 - lh : PH.top + dy + PH.ph - lh;
+  const ly = VERT ? Math.round(H * LABV) - lh : H - Math.round(96 * SC) - lh;
   PH.lab.style.height = lh + 'px'; PH.lab.style.transform = `translate(${lx}px, ${ly}px)`;
 }
+const LABV = +(Q.get('labv') ?? .37);
 const proj = (v) => { const p = v.clone().project(camera); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H, p.z]; };
 function updateCards(t) {
   for (const id in cards) {
@@ -431,7 +434,7 @@ function setState(t, dawn) {
   const door = (id, t0, ang, dur = .55) => { const u = clamp((t - t0) / dur); city.doors[id].piv.rotation.y = -ang * (u < 1 ? eo(u) * (1 + .08 * Math.sin(u * 9) * (1 - u)) : 1); };
   door('pecaiDoor', T.peDoor, 1.45); door('andradeDoor', T.andDoor, 1.2); door('lojaDoor', T.door, 1.25, .7);
   city.anim.fan.rotation.y = t * 2.4;
-  demoProps(t, dawn);
+  if (demo3d) demo3d.update(t);
   // relógio: 22:10 → acelera no "then I saw the time" → 06:05 no amanhecer
   const h0 = 22 + 10 / 60, uc = clamp((t - T.time) / (T.dawn + 2 - T.time)), hrs = h0 + (t / 60) * .5 + 8 * Math.pow(uc, 2.2);
   city.anim.clock.hands.h.rotation.z = (hrs % 12) / 12 * Math.PI * 2; city.anim.clock.hands.m.rotation.z = (hrs % 1) * Math.PI * 2;
@@ -502,7 +505,7 @@ function mixInfo(t) {
 // ---------------------------------------------------------------- quadro
 function subCount(t) {
   if (t > T.trainHit - 1.4 && t < T.trainOut + .6) return 6;
-  if ((t > 32.0 && t < 34.1) || (t > 37.1 && t < 38.9) || (t > 42.0 && t < 43.8) || (t > 46.9 && t < 49.0)) return 4;   // viagens entre as lojas
+  if (t > 32.0 && t < 49.0) return 4;   // demonstrações: voos da tela pra loja e viagens entre as lojas
   if (t > T.fly - .2 && t < T.time + .2) return 4;   // linhas finas do desenho: 2 subquadros duplicam a linha
   if ((t > T.car1 - .1 && t < T.car1 + 3.0) || (t > T.lapse && t < T.dawn + 3.5)) return 4;
   return 2;

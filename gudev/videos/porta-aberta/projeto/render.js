@@ -42,7 +42,7 @@ const [, , mode, a, b, fps] = process.argv;
     console.log(JSON.stringify(await pg.evaluate(a), null, 0));
   } else if (mode === 'campath') {
     // confere o trajeto da câmera: altura mínima e velocidade máxima
-    const r = await pg.evaluate(() => { const o = []; for (let t = 0; t < 40.7; t += .01) { const c = camAt(t), A = v => Array.isArray(v) ? v : [v.x, v.y, v.z]; o.push([+t.toFixed(2), ...A(c.p).map(v => +v.toFixed(3)), ...A(c.q).map(v => +v.toFixed(2))]); } return o; });
+    const r = await pg.evaluate(() => { const o = []; for (let t = 0; t < 55.5; t += .01) { const c = camAt(t), A = v => Array.isArray(v) ? v : [v.x, v.y, v.z]; o.push([+t.toFixed(2), ...A(c.p).map(v => +v.toFixed(3)), ...A(c.q).map(v => +v.toFixed(2))]); } return o; });
     fs.writeFileSync('campath.json', JSON.stringify(r));   // o som usa: vento acompanha a velocidade da câmera
     console.log('baixo:', JSON.stringify(r.filter(x => x[2] < 2.0).filter((_, i) => i % 15 == 0)));
     let mx = 0, at = 0; for (let i = 1; i < r.length; i++) { const d = Math.hypot(r[i][1] - r[i - 1][1], r[i][2] - r[i - 1][2], r[i][3] - r[i - 1][3]) / .01; if (d > mx) { mx = d; at = r[i][0]; } }

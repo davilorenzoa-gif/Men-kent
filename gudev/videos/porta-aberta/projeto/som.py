@@ -351,9 +351,6 @@ def thud(f=95, n=.18, wood=0.):
     s += filt(noise(m) * np.exp(-t / .006), 'lowpass', 1400) * .5
     if wood: s += wood * (np.sin(2 * np.pi * 520 * t) * np.exp(-t / .012) + .5 * np.sin(2 * np.pi * 870 * t) * np.exp(-t / .008))
     return s
-def swipe(n=.32):
-    m = int(n * SR); t = np.arange(m) / SR
-    return filt(noise(m), 'bandpass', [1800, 6500]) * np.sin(np.pi * t / n) ** 2 * .5
 def rattle(k, f0=1., spread=.05):
     m = int((spread * k + .25) * SR); s = np.zeros(m)
     for j in range(k):
@@ -361,49 +358,68 @@ def rattle(k, f0=1., spread=.05):
     return s
 def at(P, t0):
     d, pan = ear(np.array([t0]), np.array([P])); return 1 / (1 + (d[0] / 22) ** 2) ** .5, float(pan[0]) * .8
-PHX = .55                                                                  # o celular fica à direita da tela
-# o celular sobe e assenta; sai caindo quando a câmera recua
-put(whoosh(.6, 500, 2600), D1 - .3, db(-27), PHX, rev=.3)
-put(glass_tap(2600), D1 + .27, db(-31), PHX, rev=.2)
-put(whoosh(.55, 2400, 500, up=False), T['songEnd'], db(-29), PHX, rev=.3)
-# troca de loja: o site desliza pro lado (como trocar de app)
-for ts_ in (D2, D3):
-    sw = whoosh(.42, 1200, 4200); sw[:, 0] *= np.linspace(.4, 1, len(sw)); sw[:, 1] *= np.linspace(1, .4, len(sw))
-    put(sw, ts_ - .3, db(-29), rev=.2); put(ui_blip(2637), ts_ + .05, db(-33), PHX, rev=.3)
-# Péçaí: cada toque no + (blip que sobe na pentatônica) e a caixa cai no palete da maquete
-taps = json.load(open('assets/demo/pecai/meta.json'))['taps']
-for k, tp in enumerate(taps):
-    put(glass_tap(), tp['t'] - .02, db(-27), PHX, rev=.15)
-    put(ui_blip(note(['C6', 'Eb6', 'F6', 'G6'][k % 4])), tp['t'] + .02, db(-29), PHX, rev=.3)
+PHX = .45                                                                  # o celular fica à direita (H) / no centro (V)
+META = {k: json.load(open(f'assets/demo/{k}/meta.json')) for k in ('pecai', 'katraka', 'andrade')}
+def fly(t0, t1, pan1, g=db(-27), f0=700, f1=3400):
+    """o objeto sai da tela e voa até a maquete: sopro que acompanha (pan do celular até o destino)"""
+    w = whoosh(t1 - t0 + .12, f0, f1); n = len(w); pp = np.linspace(PHX, pan1, n)
+    w[:, 0] *= np.sqrt((1 - pp) / 2) * 1.41; w[:, 1] *= np.sqrt((1 + pp) / 2) * 1.41
+    put(w, t0 - .02, g, 0, rev=.3)
+def land(t0, f, P, g, wood=0.):
+    gg, pan = at(P, t0)
+    put(thud(f, .2, wood), t0, g * gg, pan, rev=.2)
+    put(thud(f * 1.2, .07, wood * .6), t0 + .26, g * gg * .3, pan)
+    return gg, pan
+# o celular cai do alto e quica no asfalto; nas trocas de loja ele salta (vento que acompanha a câmera) e assenta; sai subindo
+put(whoosh(.55, 2600, 600, up=False), D1 - .42, db(-26), PHX, rev=.3)
+put(thud(150, .14), D1 + .15, db(-22), PHX, rev=.15); put(glass_tap(2200), D1 + .15, db(-33), PHX, rev=.2)
+put(thud(170, .06), D1 + .15 + .26, db(-32), PHX)
+for a_, b_ in ((37.2, 38.8), (42.1, 43.7)):
+    w = whoosh(b_ - a_ + .2, 320, 1400); w[:, 0] *= np.linspace(1.2, .6, len(w)); w[:, 1] *= np.linspace(.6, 1.2, len(w))
+    put(w, a_ - .05, db(-24), 0, rev=.3)                                                 # vento do salto
+    put(thud(140, .12), b_, db(-23), PHX, rev=.15); put(glass_tap(2300), b_, db(-34), PHX, rev=.2)
+    put(ui_blip(2637), b_ + .1, db(-33), PHX, rev=.3)                                     # o site novo acende
+put(whoosh(.75, 500, 2800), T['songEnd'] - .2, db(-27), PHX, rev=.3)
+# toque no vidro (o dedo invisível): blip que sobe na pentatônica em cada site
+for nm, scale in (('pecai', ['C6', 'Eb6', 'F6', 'G6']), ('katraka', ['G5', 'Bb5', 'D6']), ('andrade', ['C6', 'D6', 'Eb6', 'G6'])):
+    for k, tp in enumerate(META[nm]['taps']):
+        put(glass_tap(), tp['t'] - .02, db(-26), PHX, rev=.15)
+        put(ui_blip(note(scale[k % len(scale)])), tp['t'] + .02, db(-29), PHX, rev=.3)
+# Péçaí: a caixa (e o pote) sai da tela, voa e cai no palete
+PE = [-33.6, .5, 5.6]
 for k, a0 in enumerate(ACT['pecai']):
-    g, pan = at([-33.4, .4, 5.75], a0)
-    put(thud(110 - 8 * k, .2, wood=.35), a0 + .064, db(-16) * g, pan, rev=.2)          # caixa de papelão no palete
-    put(thud(130, .08, wood=.2), a0 + .187, db(-27) * g, pan); put(thud(140, .05, wood=.15), a0 + .249, db(-33) * g, pan)
-# Katraka: o dedo rola o site; em cada parada o farol do Fusca muda (lanterna -> baixo -> alto)
+    tp = META['pecai']['taps'][k]['t']; _, pan = at(PE, a0)
+    fly(tp, a0, pan, db(-26))
+    land(a0, 110 - 8 * k, PE, db(-15), wood=.35)
+# Katraka: duas luzes saem da tela e entram nos faróis do Fusca (lanterna -> baixo -> alto)
+KAP = [-17.2, .8, 3.4]
 for k, a0 in enumerate(ACT['katraka']):
-    put(swipe(), a0 - .42, db(-31), PHX)
-    g, pan = at([-13.3, .95, 3.0], a0)
-    put(click(.9 + .15 * k, 140, .07), a0, db(-19) * g, pan, rev=.25)                 # relé do farol
+    tp = META['katraka']['taps'][k]['t']; g, pan = at(KAP, a0)
+    fly(tp, a0, pan, db(-28), 1200, 5200)
+    put(click(.9 + .15 * k, 140, .07), a0, db(-18) * g, pan, rev=.25)                  # relé do farol
     m = int(1.2 * SR); t = np.arange(m) / SR                                        # zumbido quente que acende
     hm = sum(np.sin(2 * np.pi * 60 * (k + 1) * h * t) / h for h in (1, 2, 3)) * np.minimum(t / .04, 1) * np.exp(-t / (.25 + .2 * k))
-    put(filt(hm, 'lowpass', 1400), a0 + .01, db(-33 + 3 * k) * g, pan, rev=.3)
+    put(filt(hm, 'lowpass', 1400), a0 + .01, db(-32 + 3 * k) * g, pan, rev=.3)
     if k == 2:
         m = int(.9 * SR); t = np.arange(m) / SR                                     # farol alto: o facho "abre"
-        put(np.sin(2 * np.pi * note('G2') * t) * np.minimum(t / .02, 1) * np.exp(-t / .3), a0, db(-24), pan, rev=.3)
-        put(whoosh(.5, 900, 5000), a0 - .05, db(-33), pan, rev=.3)
-# Andrade: corte (o feixe de vergalhão cai nos caibros), dobra (estribos), armação (a gaiola), entrega (etiqueta)
+        put(np.sin(2 * np.pi * note('G2') * t) * np.minimum(t / .02, 1) * np.exp(-t / .3), a0, db(-23), pan, rev=.3)
+        put(whoosh(.5, 900, 5000), a0 - .05, db(-32), pan, rev=.3)
+# Andrade: o desenho do site sai da tela e vira o vergalhão (corte), depois estribos, armação e a etiqueta de entrega
+AN = [4.6, .4, 5.7]
 s0, s1, s2, s3 = ACT['andrade']
-for a0 in ACT['andrade']: put(swipe(), a0 - .42, db(-31), PHX)
-g, pan = at([4.8, .4, 6.0], s0)
-put(thud(120, .16, wood=.6), s0 - .12 + .064, db(-19) * g, pan, rev=.2)                 # caibros
-put(rattle(9, .8, .012), s0 + .064, db(-17) * g, pan, rev=.3)                           # feixe de vergalhão
-put(thud(70, .25), s0 + .064, db(-19) * g, pan)
-put(rattle(6, 1.5, .02), s1 + .064, db(-23) * g, pan, rev=.3)                           # estribos (leves)
-put(rattle(12, .9, .01), s2 + .064, db(-16) * g, pan, rev=.35)                          # a armação montada
-put(thud(80, .3), s2 + .064, db(-18) * g, pan)
+for k, a0 in enumerate(ACT['andrade']):
+    tp = META['andrade']['taps'][k]['t']; _, pan = at(AN, a0)
+    fly(tp, a0, pan, db(-25 if k == 0 else -28), 600 if k == 0 else 1000, 3000 if k == 0 else 4200)
+g, pan = at(AN, s0)
+put(thud(120, .16, wood=.6), s0 - .06 + .09, db(-19) * g, pan, rev=.2)                  # caibros
+put(rattle(9, .8, .012), s0 + .09, db(-16) * g, pan, rev=.3)                            # feixe de vergalhão
+put(thud(70, .25), s0 + .09, db(-18) * g, pan)
+put(rattle(6, 1.5, .02), s1 + .09, db(-22) * g, pan, rev=.3)                            # estribos (leves)
+put(rattle(12, .9, .01), s2 + .09, db(-15) * g, pan, rev=.35)                           # a armação montada
+put(thud(80, .3), s2 + .09, db(-17) * g, pan)
 m = int(.12 * SR); t = np.arange(m) / SR                                                # etiqueta: papel + tique de entrega
-put(filt(noise(m), 'bandpass', [1500, 5000]) * np.exp(-t / .03), s3 + .04, db(-27) * g, pan)
-put(ui_blip(2093), s3 + .1, db(-29), PHX, rev=.3); put(ui_blip(3136), s3 + .18, db(-32), PHX, rev=.3)
+put(filt(noise(m), 'bandpass', [1500, 5000]) * np.exp(-t / .03), s3 + .09, db(-26) * g, pan)
+put(ui_blip(2093), s3 + .15, db(-29), PHX, rev=.3); put(ui_blip(3136), s3 + .23, db(-32), PHX, rev=.3)
 
 # ------------------------------------------------------------------ 12) a música acaba: grave que floresce, pad e o letreiro de luz
 m = int(4.0 * SR); t = np.arange(m) / SR

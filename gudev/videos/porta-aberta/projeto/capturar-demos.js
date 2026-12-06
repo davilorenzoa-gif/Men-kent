@@ -15,27 +15,36 @@ const degraus = (t, st, P, ease = .35) => {   // rolagem que muda de degrau no t
   for (let i = 1; i < st.length; i++) { const [tt, pp] = st[i], pa = st[i - 1][1]; if (t >= tt) p = pp; else if (t > tt - ease) { p = pa + (pp - pa) * eio((t - (tt - ease)) / ease); break; } else break; }
   return P.top + p * P.len;
 };
+// toque = TAP s antes da ação (o que sai da tela leva TAP s pra chegar na maquete e pousa no tempo forte)
+const TAP = .45;
 const SEQ = {
-  // Péçaí: monte o pedido, uma caixa no palete por tempo
+  // Péçaí: monte o pedido sem rolar a tela: 10 L, 10 L, cupuaçu 10 L e o pote de 1 L
   pecai: {
     page: 'pecai/index.html', t0: D1,
-    // começa com o açaí de 10 L no alto (os toques aparecem na tela) e, depois do último toque, desce até o total
-    async prep(pg) { return pg.evaluate(() => { const a = document.querySelector('.mais[data-k="acai-10"]').getBoundingClientRect(), r = document.querySelector('.total').getBoundingClientRect();
-      return { top: a.top + scrollY - 44, len: (r.bottom + scrollY - innerHeight + 30) - (a.top + scrollY - 44) }; }); },
-    scroll(t, P) { return degraus(t, [[0, 0], [D1 + 6 * BP, 1]], P, .55); },
-    taps: [[D1 + 2 * BP, 'acai-10'], [D1 + 3 * BP, 'acai-10'], [D1 + 4 * BP, 'cupuacu-10'], [D1 + 5 * BP, 'acai-2']],
+    async prep(pg) { return pg.evaluate(() => { const a = document.querySelector('.mais[data-k="acai-10"]').getBoundingClientRect(); return { top: a.top + scrollY - 44, len: 0 }; }); },
+    scroll(t, P) { return P.top; },
+    taps: [2, 3, 4, 5].map((n, k) => [D1 + n * BP - TAP, ['acai-10', 'acai-10', 'cupuacu-10', 'acai-1'][k]]),
+    async tap(pg, k) { return pg.evaluate(k => { const b = document.querySelector(`.mais[data-k="${k}"]`); const q = b.getBoundingClientRect(); b.click(); return { x: (q.left + q.width / 2) / innerWidth, y: (q.top + q.height / 2) / innerHeight }; }, k); },
+    async extra(pg) { return pg.evaluate(() => ({ pilha: [...document.querySelectorAll('#pilha > *')].map(e => { const q = e.getBoundingClientRect(); return { x: (q.left + q.width / 2) / innerWidth, y: (q.top + q.height / 2) / innerHeight }; }) })); },
   },
-  // Katraka: o interruptor do farol do Fusca (desligado → lanterna → farol baixo → farol alto), um estágio por tempo
+  // Katraka: o interruptor do farol; cada toque num estágio (a seção fica presa na tela, nada rola)
   katraka: {
     page: 'katraka/index.html', t0: D2,
     async prep(pg) { return pg.evaluate(() => { const s = document.querySelector('#farol'); const top = s.getBoundingClientRect().top + scrollY; return { top, len: s.offsetHeight - innerHeight }; }); },
-    scroll(t, P) { const a = D2; return degraus(t, [[0, .04], [a + 2 * BP, .26], [a + 3.5 * BP, .50], [a + 5 * BP, .80]], P, .001); },
+    scroll(t, P) { const a = D2; return degraus(t, [[0, .04], [a + 2 * BP - TAP, .26], [a + 3.5 * BP - TAP, .50], [a + 5 * BP - TAP, .80]], P, .001); },
+    taps: [2, 3.5, 5].map((n, k) => [D2 + n * BP - TAP + .01, k + 1]),
+    async tap(pg, k) { return pg.evaluate(k => { const e = document.querySelectorAll('#chave li')[k]; const q = e.getBoundingClientRect(); return { x: (q.left + 14) / innerWidth, y: (q.top + q.height / 2) / innerHeight }; }, k); },
+    async extra(pg) { return pg.evaluate(() => ({ halos: [...document.querySelectorAll('.fa-foto .halo')].map(e => { const q = e.getBoundingClientRect(); return { x: (q.left + q.width / 2) / innerWidth, y: (q.top + q.height / 2) / innerHeight, w: q.width / innerWidth }; }) })); },
   },
-  // Andrade: do vergalhão à armação pronta (corte, dobra, armação), a rolagem chega em cada passo no tempo
+  // Andrade: do vergalhão à armação pronta; cada toque num passo, o desenho anda até ele (a seção fica presa)
   andrade: {
     page: 'andrade-ferro-e-aco/index.html', t0: D3,
     async prep(pg) { return pg.evaluate(() => { const s = document.querySelector('#processo'); const top = s.getBoundingClientRect().top + scrollY; return { top, len: s.offsetHeight - innerHeight }; }); },
-    scroll(t, P) { const a = D3; return degraus(t, [[0, .06], [a + 2 * BP, .10], [a + 3 * BP, .36], [a + 4 * BP, .62], [a + 5 * BP, .90]], P); },
+    // o passo começa no toque e o desenho leva ~0,4 s pra chegar nele
+    scroll(t, P) { const a = D3, q = n => a + n * BP - TAP + .4; return degraus(t, [[0, .02], [q(2), .25], [q(3), .44], [q(4), .70], [q(5), .93]], P, .4); },
+    taps: [2, 3, 4, 5].map((n, k) => [D3 + n * BP - TAP, k]),
+    async tap(pg, k) { return pg.evaluate(k => { const e = document.querySelectorAll('#passos li .n')[k]; const q = e.getBoundingClientRect(); return { x: (q.left + q.width / 2) / innerWidth, y: (q.top + q.height / 2) / innerHeight }; }, k); },
+    async extra(pg) { return pg.evaluate(() => { const q = document.querySelector('#procVis svg').getBoundingClientRect(); return { vis: { x0: q.left / innerWidth, y0: q.top / innerHeight, x1: q.right / innerWidth, y1: q.bottom / innerHeight } }; }); },
   },
 };
 
@@ -63,13 +72,13 @@ async function grava(pg, name, S, vp) {
     await pg.evaluate(y => window.scrollTo(0, Math.round(y)), S.scroll(t, P));
     while (pend.length && t >= pend[0][0] - .001) {
       const [tt, k] = pend.shift();
-      const r = await pg.evaluate(k => { const b = document.querySelector(`.mais[data-k="${k}"]`); const q = b.getBoundingClientRect(); b.click(); return { x: (q.left + q.width / 2) / innerWidth, y: (q.top + q.height / 2) / innerHeight }; }, k);
-      taps.push({ t: tt, ...r });
+      taps.push({ t: tt, k, ...(await S.tap(pg, k)) });
     }
     await advance(pg);
     await pg.screenshot({ path: `${dir}/${String(i).padStart(3, '0')}.jpg`, quality: 86, type: 'jpeg' });
   }
-  fs.writeFileSync(dir + '/meta.json', JSON.stringify({ t0: T0, fps: FPS, n, w: vp.width, h: vp.height, taps }, null, 1));
+  const ex = S.extra ? await S.extra(pg) : {};
+  fs.writeFileSync(dir + '/meta.json', JSON.stringify({ t0: T0, fps: FPS, n, w: vp.width, h: vp.height, tapLead: TAP, taps, ...ex }, null, 1));
   console.log(name, n, 'quadros', taps.length ? taps.length + ' toques' : '');
 }
 
