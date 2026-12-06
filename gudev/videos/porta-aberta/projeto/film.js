@@ -91,8 +91,8 @@ const KEYS = [
   // a maquete em cima da mesa (base, régua): a câmera "respira" no ponto mais longe e mergulha na rua numa curva só,
   // já virando pra ela no recuo (o giro se espalha) e chegando devagar (tk)
   { t: 7.35, p: [56, 14, -80], q: [24, 1.5, -10], vq: [24, 12, -10], fov: 32, N: 6.2, fp: [24, 1, -6], tk: .7 },   // revisão: recuo até a mesa (borda da base, régua e plaqueta = é uma maquete)
-  { t: 10.0, p: [22, 6.5, -1.2], q: [-20, 3.0, 5.5], fov: 24, N: 8, fp: [2, 3, 7], tk: .45 },
-  { t: 12.1, p: [-5, 5.6, -1.4], q: [-36, 2.6, 6.5], fov: 24, N: 8, fp: [-18, 3, 7] },
+  { t: 10.0, p: [22, 6.5, -1.2], q: [-20, 3.0, 5.5], fov: 24, N: 11, fp: [2, 3, 7], tk: .45 },
+  { t: 12.1, p: [-5, 5.6, -1.4], q: [-36, 2.6, 6.5], fov: 24, N: 11, fp: [-18, 3, 7] },
   // vitrine: a câmera já vem virando pra ela (o giro se espalha em 3 s), encosta, assenta e só então recua
   { t: 13.9, p: [-27.5, 3.8, -1.0], q: [-35.4, 2.0, 9.6], fov: 26, N: 6.2 },
   { t: 15.3, p: [-35.2, 1.98, 2.5], q: [-35.5, 1.95, 8.4], fov: 26, N: 6.7, tk: .5 },
