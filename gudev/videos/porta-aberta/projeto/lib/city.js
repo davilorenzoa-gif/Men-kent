@@ -511,10 +511,11 @@ export function buildCity(scene) {
   for (let i = 0; i < lampXs.length - 1; i++) {
     const a = lampXs[i], b = lampXs[i + 1], z = -6.9;
     for (const dz of [-1, 0, 1]) wire(new THREE.Vector3(a, 11.15, z + dz), new THREE.Vector3(b, 11.15, z + dz), .45, .02);
+    if (i >= 3) { for (let k = 0; k < 6; k++) R(); continue; }   // (consome o sorteio igual, pro resto da cidade não mudar) de x 10 a 50 a câmera sobe pro relógio por entre os postes: o feixe de fios viraria faixa preta borrada
     for (let k = 0; k < 6; k++) wire(new THREE.Vector3(a, 9.95 + k * .1, z + (k - 2.5) * .05), new THREE.Vector3(b, 9.95 + k * .1, z + (k - 2.5) * .05), .35 + k * .05 + R() * .1, .028);
     if (i % 2 === 1) { const cxl = (a + b) / 2 + 3, L = new THREE.TorusGeometry(.45, .03, 4, 20); B.add('wire', L, T(cxl, 9.4, z, 0, 0, 0), C('#111')); }   // rolo de cabo
   }
-  for (const [x0, x1, y1] of [[-50, -47, 20], [-50, -54, 14], [50, 47, 15.5], [50, 55, 12], [30, 34, 11.6], [-30, -36, 8.6]]) wire(new THREE.Vector3(x0, 10.1, -6.9), new THREE.Vector3(x1, y1, ZF - .1), .45, .018);
+  for (const [x0, x1, y1] of [[-50, -47, 20], [-50, -54, 14], [50, 47, 15.5], [50, 55, 12], [-30, -36, 8.6]]) wire(new THREE.Vector3(x0, 10.1, -6.9), new THREE.Vector3(x1, y1, ZF - .1), .45, .018);
   // fios da rua de trás
   for (let x = -48; x < 48; x += 24) for (let k = 0; k < 3; k++) wire(new THREE.Vector3(x, 8.4 + k * .15, 27.3), new THREE.Vector3(x + 24, 8.4 + k * .15, 27.3), .6 + k * .1, .022);
 

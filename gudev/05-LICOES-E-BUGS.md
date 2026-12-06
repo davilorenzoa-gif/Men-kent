@@ -311,3 +311,4 @@ O Davi reprovou a 1ª cidade ("tá horrível"): uma fileira de caixas lisas com 
 - Milhares de peças em render de CPU: juntar tudo que é estático numa malha por material (`lib/kit.js`, `Batch`) e pôr a textura no espaço do mundo (sem uv por peça).
 - Luz da lua vindo de trás + prédio alto = sombra cobrindo a rua inteira. Prédio de fundo não faz sombra.
 - Conferir cada plano-chave nos 2 formatos depois de encher a cena: fio de poste cruzando a fachada do evento, orelhão laranja desfocado na frente e ipê tampando o letreiro final apareceram só no QA. Fio de poste fica acima da linha de visão das fachadas.
+- Fio grosso perto da câmera vira faixa preta borrada (a lente desfoca e alarga). Onde a câmera passa por entre os postes, sem feixe de fios. E ao mudar a cena no meio de um render, **manter os sorteios** (`R()`) na mesma ordem: pular um sorteio muda árvore, roupa e cor de carro de todo o resto e o filme fica com duas cidades.
