@@ -119,6 +119,23 @@ def t_local():
     check("local: monta comando oficial do 5B", r.returncode == 0 and
           "--task ti2v-5B" in cmd and "--frame_num 121" in cmd and "--t5_cpu" in cmd
           and "--base_seed 7" in cmd, cmd)
+    plan = Path(tempfile.mkdtemp()) / "p"
+    run(["scripts/wan_plan.py", "examples/roteiro-automotivo.json", "--backend", "local",
+         "--out", str(plan)])
+    r = run(["scripts/wan_local.py", "--from-plan", str(plan / "plano.json"),
+             "--models-dir", "/m"])
+    lines = r.stdout.strip().splitlines()
+    check("local --from-plan: 3 comandos, imagem passada no I2V", r.returncode == 0 and
+          len(lines) == 3 and all("--image" in l for l in lines[1:]), r.stdout + r.stderr)
+    check("local --from-plan: pesos certos por task (T2V x I2V)",
+          "/m/Wan2.2-T2V-A14B" in lines[0] and "/m/Wan2.2-I2V-A14B" in lines[1], r.stdout)
+    pj = json.loads((plan / "plano.json").read_text())
+    check("plano avisa foto de entrada que nao existe",
+          any("ainda nao existe" in w for w in pj["clips"][1]["avisos"]))
+    r = run(["scripts/wan_local.py", "--from-plan", str(plan / "plano.json"),
+             "--models-dir", "/m", "--run", "--repo", "/naoexiste"])
+    check("local --run: lista imagem que falta", r.returncode == 3 and
+          "imagem de entrada nao existe" in r.stderr, r.stderr)
     r = run(["scripts/wan_local.py", "--task", "ti2v-5B", "--size", "1280*720",
              "--ckpt-dir", "/m"])
     check("local: recusa tamanho invalido", r.returncode == 2)

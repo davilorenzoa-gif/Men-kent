@@ -52,7 +52,9 @@ Todas as flags do `generate.py`: `--task --size --frame_num --ckpt_dir --offload
 python3 scripts/wan_local.py --task ti2v-5B --size 704*1280 --ckpt-dir ~/Wan2.2-TI2V-5B \
   --seconds 5 --seed 42 --prompt "..." --save-file c01.mp4            # mostra
 python3 scripts/wan_local.py ... --repo ~/Wan2.2 --run                  # roda
-python3 scripts/wan_local.py --from-plan plano/x/plano.json --ckpt-dir ~/Wan2.2-T2V-A14B --repo ~/Wan2.2 --run
+python3 scripts/wan_local.py --from-plan plano/x/plano.json --models-dir ~/modelos --repo ~/Wan2.2 --run
+# --models-dir = pasta com as pastas baixadas (Wan2.2-T2V-A14B/, Wan2.2-I2V-A14B/, Wan2.2-TI2V-5B/):
+# cada clipe usa os pesos da sua task. Antes de rodar confere GPU, repo, pesos e fotos de entrada.
 ```
 
 Perfis de memória (`--profile`): `single` (o do README pra 1 GPU), `fast` (sem offload, GPU com folga), `lowvram` (soma `--t5_cpu`). `--gpus 8` monta o `torchrun`.

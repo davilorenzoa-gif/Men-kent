@@ -39,7 +39,7 @@ Direto no terminal:
 ```bash
 cd .claude/skills/wan-2-2-video-generation
 python3 scripts/wan_plan.py examples/roteiro-automotivo.json --out /tmp/plano    # planejar
-python3 scripts/wan_local.py --from-plan /tmp/plano/plano.json --ckpt-dir ~/Wan2.2-T2V-A14B --repo ~/Wan2.2 --run
+python3 scripts/wan_local.py --from-plan /tmp/plano/plano.json --models-dir ~/modelos --repo ~/Wan2.2 --run
 python3 scripts/comfy_queue.py --workflow wan22_t2v_api.json --list            # ComfyUI
 python3 scripts/wan_api.py t2v --model wan2.2-t2v-plus --prompt "..."         # API (seco)
 python3 scripts/wan_qa.py clipe.mp4 --sheet --last-frame                       # avaliar

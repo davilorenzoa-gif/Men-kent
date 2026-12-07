@@ -12,8 +12,10 @@ Exemplos:
   # roda de verdade (precisa de GPU NVIDIA, repo clonado e pesos baixados)
   python3 wan_local.py ... --repo ~/Wan2.2 --run
 
-  # varios clipes de um plano (saida do wan_plan.py)
-  python3 wan_local.py --from-plan plano.json --repo ~/Wan2.2 --ckpt-dir ...
+  # varios clipes de um plano (saida do wan_plan.py). --models-dir e a pasta que
+  # tem Wan2.2-T2V-A14B/, Wan2.2-I2V-A14B/... (nomes do README oficial): cada
+  # clipe pega os pesos da sua task (T2V e I2V sao modelos diferentes)
+  python3 wan_local.py --from-plan plano.json --repo ~/Wan2.2 --models-dir ~/modelos
 """
 
 from __future__ import annotations
@@ -89,6 +91,15 @@ def build_command(task, size, ckpt_dir, prompt=None, image=None, audio=None,
     return cmd
 
 
+def ckpt_for(task, ckpt_dir=None, models_dir=None):
+    """--models-dir/<nome do repo oficial>, ou --ckpt-dir se for uma task so."""
+    if models_dir:
+        repo = S.TASKS.get(task, {}).get("hf_repo")
+        if repo:
+            return Path(models_dir) / repo.split("/")[1]
+    return Path(ckpt_dir) if ckpt_dir else Path(models_dir or ".")
+
+
 def preflight(repo: Path, ckpt_dir: Path) -> list[str]:
     problems = []
     if not (repo / "generate.py").exists():
@@ -112,7 +123,10 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--task", choices=list(S.TASKS))
     ap.add_argument("--size")
-    ap.add_argument("--ckpt-dir", required=True)
+    ap.add_argument("--ckpt-dir", help="pesos de UMA task (ex. ~/Wan2.2-TI2V-5B)")
+    ap.add_argument("--models-dir",
+                    help="pasta com Wan2.2-T2V-A14B/, Wan2.2-I2V-A14B/, Wan2.2-TI2V-5B/...: "
+                         "escolhe os pesos certos por clipe (use com --from-plan)")
     ap.add_argument("--prompt")
     ap.add_argument("--image")
     ap.add_argument("--audio")
@@ -139,7 +153,7 @@ def main():
         plan = json.loads(Path(a.from_plan).read_text())
         for c in plan["clips"]:
             jobs.append(dict(task=c["task"], size=c["size"], prompt=c["prompt"],
-                             image=c.get("image"), frame_num=c["frame_num"],
+                             image=c.get("imagem"), frame_num=c["frame_num"],
                              seed=c.get("seed"), save_file=c["output"]))
     else:
         if not (a.task and a.size):
@@ -150,11 +164,16 @@ def main():
         jobs.append(dict(task=a.task, size=a.size, prompt=a.prompt, image=a.image,
                          frame_num=fn, seed=a.seed, save_file=a.save_file))
 
+    if not (a.ckpt_dir or a.models_dir):
+        ap.error("informe --ckpt-dir ou --models-dir")
+    for j in jobs:
+        j["ckpt"] = ckpt_for(j["task"], a.ckpt_dir, a.models_dir)
+
     cmds = []
     for j in jobs:
         try:
             cmds.append(build_command(
-                j["task"], j["size"], a.ckpt_dir, prompt=j["prompt"], image=j["image"],
+                j["task"], j["size"], j["ckpt"], prompt=j["prompt"], image=j["image"],
                 audio=a.audio, frame_num=j["frame_num"], seed=j["seed"], steps=a.steps,
                 guide=a.guide, shift=a.shift, solver=a.solver, save_file=j["save_file"],
                 profile=a.profile, gpus=a.gpus, prompt_extend=a.prompt_extend,
@@ -170,7 +189,14 @@ def main():
         print("\n# Modo seco: nada foi gerado. Use --run numa maquina com GPU.",
               file=sys.stderr)
         return
-    problems = preflight(Path(a.repo).expanduser(), Path(a.ckpt_dir).expanduser())
+    problems = []
+    for ck in sorted({str(j["ckpt"]) for j in jobs}):
+        problems += preflight(Path(a.repo).expanduser(), Path(ck).expanduser())
+    problems = list(dict.fromkeys(problems))
+    for j in jobs:
+        if j["image"] and not Path(j["image"]).expanduser().exists():
+            problems.append(f"imagem de entrada nao existe: {j['image']} (gere o "
+                            "quadro anterior com wan_qa.py --last-frame ou ponha a foto)")
     if problems:
         print("Nao da pra rodar aqui:\n- " + "\n- ".join(problems), file=sys.stderr)
         sys.exit(3)

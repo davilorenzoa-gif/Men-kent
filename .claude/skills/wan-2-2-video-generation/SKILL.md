@@ -48,7 +48,7 @@ Regras de prompt (resumo de `references/prompts-wan.md`, que vem do prompt exten
 Direção de publicidade (comercial premium, arquitetura, produto, automotivo, transições): `references/direcao-cinematografica.md`.
 
 ### 4. Orientar a geração
-- Local: `references/execucao-local.md` + `scripts/wan_local.py --from-plan plano/x/plano.json ... --run`.
+- Local: `references/execucao-local.md` + `scripts/wan_local.py --from-plan plano/x/plano.json --models-dir <pasta dos pesos> --repo <clone> --run`.
 - ComfyUI: `references/comfyui.md` (arquivos, pastas, nós, valores padrão dos templates) + `scripts/comfy_queue.py`.
 - API: `references/api-alibaba.md` + `scripts/wan_api.py` (modo seco por padrão; `--submit` gasta crédito, então só com ok do usuário).
 - Ordem: rascunho barato → escolher seed → final. Gere um clipe, avalie, só então os outros.
