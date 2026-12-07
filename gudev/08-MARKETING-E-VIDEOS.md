@@ -223,3 +223,10 @@ Alternativa aberta ao Google Flow/Veo e ao Higgsfield pros clipes de IA (comerci
 - **Fluxo:** `wan_plan.py` (roteiro → plano) → gerar → `wan_qa.py --sheet --last-frame` (o último quadro emenda o próximo clipe) → edição.
 - Licença Apache 2.0 (uso comercial ok); a música e as imagens de entrada continuam precisando de direito de uso.
 
+## Reels "PASSA RETO?" (07/12/2026, 1º com o HyperFrames)
+
+`gudev/videos/passa-reto/gudev-passa-reto.mp4` (30 s, vertical). Gancho "SEU CLIENTE PASSA RETO. / ATÉ O SITE FAZER ALGO." numa porta de aço laranja → Katraka, Andrade e Péçaí **funcionando** (gravados com o relógio da página controlado), uma palavra por batida numa faixa de lâmina → "SITE QUE FAZ O CLIENTE PARAR." → vitrine com os 3 → "SITES QUE VENDEM." → logo + @gudev.ofc. Trilha original (pode anúncio), efeitos Pixabay.
+- **Como o HyperFrames entra no fluxo:** cada cena é um HTML com timeline GSAP pausada; `check` acha erro de contrato e texto fora da área segura do Reels; `snapshot` dá a folha de contato pra revisar antes do render. Tudo gerado por um `build.py` com textos e tempos no topo (mudar texto = editar 1 linha e rodar de novo).
+- **Pegadinha:** vídeo dentro de um elemento que também tem `data-start` sai com o quadro errado (o `check` acusa); a porta não pode ser "clip", quem dá o tempo é a cena.
+- Sem voz por enquanto (regra do vídeo da GuDev pede voz): o Davi grava pela tabela do README da pasta.
+

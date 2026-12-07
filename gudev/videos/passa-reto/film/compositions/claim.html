@@ -1,0 +1,70 @@
+<template>
+<style>
+
+@font-face{font-family:'Bricolage';src:url('assets/fonts/bricolage.woff2') format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:'Instrument';src:url('assets/fonts/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:block}
+
+#root{position:absolute;inset:0;overflow:hidden}
+
+.porta{position:absolute;left:0;top:0;width:1080px;height:1960px;background:repeating-linear-gradient(180deg,#FF8240 0 4px,#FF5B0A 4px 30px,#EC5003 30px 46px,#B23B00 46px 50px,#FF6C21 50px 56px);overflow:hidden}
+.porta .tinta{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.porta .sulcos{position:absolute;left:0;top:0;width:1080px;height:1960px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.10) 0 4px,transparent 4px 30px,rgba(0,0,0,.10) 30px 46px,rgba(0,0,0,.30) 46px 50px,transparent 50px 56px)}
+.porta .sombra{position:absolute;left:0;top:0;width:1080px;height:1960px;background:radial-gradient(120% 70% at 50% 42%,rgba(0,0,0,0) 40%,rgba(40,10,0,.45) 100%)}
+.porta .trilho{position:absolute;left:0;bottom:0;width:1080px;height:48px;background:linear-gradient(180deg,#7a2a00,#3a1300 60%,#1b0900)}
+.porta .puxador{position:absolute;left:450px;bottom:14px;width:180px;height:18px;border-radius:9px;background:linear-gradient(180deg,#d9d4cc,#77716a)}
+.porta .linha{position:absolute;left:0;width:1080px;text-align:center;font-family:'Bricolage';font-weight:800;color:#15110e;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+
+</style>
+<div id="root" data-composition-id="claim" data-width="1080" data-height="1920">
+
+<div id="c-porta" class="porta" data-layout-allow-overflow>
+  <div id="c-zoom" class="tinta">
+    <div id="c-g1" class="tinta" style="top:406px"><div id="c-a0" class="linha" style="top:0px;font-size:148px">SITE QUE</div>
+<div id="c-a1" class="linha" style="top:142px;font-size:200px">FAZ O</div>
+<div id="c-a2" class="linha" style="top:334px;font-size:169px">CLIENTE</div>
+<div id="c-a3" class="linha" style="top:496px;font-size:197px">PARAR.</div></div>
+    <div id="c-g2" class="tinta" style="top:605px"><div id="c-b0" class="linha" style="top:0px;font-size:131px">SITES QUE</div>
+<div id="c-b1" class="linha" style="top:125px;font-size:169px">VENDEM.</div>
+      <div id="c-risco" style="position:absolute;left:220px;top:293px;width:640px;height:26px;background:#15110e"></div>
+    </div>
+  </div>
+  <div class="sulcos"></div><div class="sombra"></div>
+  <div id="c-vitrine" style="position:absolute;left:243px;top:330px;width:594px;height:1056px;border-radius:30px;overflow:hidden;background:#0D0D0D;box-shadow:0 0 0 14px #15110e,0 30px 80px rgba(0,0,0,.5)"><video id="c-m0" class="clip" src="assets/sites/katraka_topo.mp4" data-start="2.40" data-duration="0.5" data-media-start="0.0" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:594px;height:1056px;object-fit:cover"></video>
+<video id="c-m1" class="clip" src="assets/sites/andrade_topo.mp4" data-start="2.90" data-duration="0.5" data-media-start="0.0" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:594px;height:1056px;object-fit:cover"></video>
+<video id="c-m2" class="clip" src="assets/sites/pecai_topo.mp4" data-start="3.40" data-duration="0.5" data-media-start="0.0" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:594px;height:1056px;object-fit:cover"></video>
+<video id="c-m3" class="clip" src="assets/sites/katraka.mp4" data-start="3.90" data-duration="0.5" data-media-start="3.7" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:594px;height:1056px;object-fit:cover"></video></div>
+  <div class="trilho"></div><div class="puxador"></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+
+gsap.set("#c-porta",{y:-2000});
+gsap.set("#c-zoom",{scale:1,transformOrigin:"50% 40%"});
+gsap.set("#c-g1 .linha, #c-g2 .linha",{opacity:0,scale:1.5});
+gsap.set("#c-risco",{scaleX:0,transformOrigin:"0% 50%"});
+gsap.set("#c-vitrine",{scale:0,opacity:0});
+// a porta desce por cima da Péçaí
+tl.to("#c-porta",{y:0,duration:.4,ease:"power2.in"},.1).to("#c-porta",{y:-22,duration:.07,ease:"power1.out"},.5).to("#c-porta",{y:0,duration:.09,ease:"power1.in"},.57);
+tl.to("#c-a0",{opacity:1,scale:1,duration:.16,ease:"power4.out"},.9);
+tl.to("#c-a1",{opacity:1,scale:1,duration:.16,ease:"power4.out"},1.15);
+tl.to("#c-a2",{opacity:1,scale:1,duration:.16,ease:"power4.out"},1.4);
+tl.to("#c-a3",{opacity:1,scale:1,duration:.16,ease:"power4.out"},1.9);
+// abre uma vitrine na porta: os três sites, um por batida
+tl.to("#c-g1",{y:-1400,duration:.24,ease:"power3.in"},2.2);
+tl.to("#c-vitrine",{scale:1,opacity:1,duration:.22,ease:"back.out(1.4)"},2.36);
+tl.to("#c-vitrine",{scale:0,opacity:0,duration:.18,ease:"power3.in"},4.22);
+// SITES QUE VENDEM.
+tl.to("#c-b0",{opacity:1,scale:1,duration:.16,ease:"power4.out"},4.4);
+tl.to("#c-b1",{opacity:1,scale:1,duration:.16,ease:"power4.out"},4.9);
+tl.to("#c-risco",{scaleX:1,duration:.24,ease:"power3.out"},5.4);
+tl.to("#c-zoom",{scale:1.06,duration:1.0,ease:"power1.in"},5.4);
+tl.to("#c-porta",{y:-8,duration:.05},5.9).to("#c-porta",{y:0,duration:.05},5.95).to("#c-porta",{y:-14,duration:.05},6.15).to("#c-porta",{y:0,duration:.05},6.2);
+// a porta sobe pro logo
+tl.to("#c-porta",{y:-2000,duration:.45,ease:"power2.in"},6.38);
+
+window.__timelines["claim"] = tl;
+})();
+</script>
+</template>

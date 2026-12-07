@@ -1,0 +1,65 @@
+<template>
+<style>
+
+@font-face{font-family:'Bricolage';src:url('assets/fonts/bricolage.woff2') format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:'Instrument';src:url('assets/fonts/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:block}
+
+#root{position:absolute;inset:0;overflow:hidden}
+
+.porta{position:absolute;left:0;top:0;width:1080px;height:1960px;background:repeating-linear-gradient(180deg,#FF8240 0 4px,#FF5B0A 4px 30px,#EC5003 30px 46px,#B23B00 46px 50px,#FF6C21 50px 56px);overflow:hidden}
+.porta .tinta{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.porta .sulcos{position:absolute;left:0;top:0;width:1080px;height:1960px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.10) 0 4px,transparent 4px 30px,rgba(0,0,0,.10) 30px 46px,rgba(0,0,0,.30) 46px 50px,transparent 50px 56px)}
+.porta .sombra{position:absolute;left:0;top:0;width:1080px;height:1960px;background:radial-gradient(120% 70% at 50% 42%,rgba(0,0,0,0) 40%,rgba(40,10,0,.45) 100%)}
+.porta .trilho{position:absolute;left:0;bottom:0;width:1080px;height:48px;background:linear-gradient(180deg,#7a2a00,#3a1300 60%,#1b0900)}
+.porta .puxador{position:absolute;left:450px;bottom:14px;width:180px;height:18px;border-radius:9px;background:linear-gradient(180deg,#d9d4cc,#77716a)}
+.porta .linha{position:absolute;left:0;width:1080px;text-align:center;font-family:'Bricolage';font-weight:800;color:#15110e;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+
+</style>
+<div id="root" data-composition-id="porta" data-width="1080" data-height="1920">
+
+<div id="p-porta" class="porta">
+  <div id="p-zoom" class="tinta">
+    <div id="p-g1" class="tinta" style="top:379px"><div id="p-a0" class="linha" style="top:0px;font-size:200px">SEU</div>
+<div id="p-a1" class="linha" style="top:192px;font-size:169px">CLIENTE</div>
+<div id="p-a2" class="linha" style="top:354px;font-size:200px">PASSA</div>
+<div id="p-a3" class="linha" style="top:546px;font-size:200px">RETO.</div></div>
+    <div id="p-g2" class="tinta" style="top:491px"><div id="p-b0" class="linha" style="top:0px;font-size:118px">ATÉ O SITE</div>
+<div id="p-b1" class="linha" style="top:113px;font-size:210px">FAZER</div>
+<div id="p-b2" class="linha" style="top:314px;font-size:210px">ALGO.</div>
+      <div id="p-risco" style="position:absolute;left:310px;top:519px;width:460px;height:22px;background:#15110e"></div>
+    </div>
+  </div>
+  <div class="sulcos"></div><div class="sombra"></div>
+  <div id="p-farol" style="position:absolute;left:0;top:0;width:520px;height:1960px;background:linear-gradient(90deg,rgba(255,236,210,0),rgba(255,236,210,.55) 50%,rgba(255,236,210,0));mix-blend-mode:screen"></div>
+  <div class="trilho"></div><div class="puxador"></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+
+gsap.set("#p-zoom",{scale:1,transformOrigin:"50% 40%"});
+gsap.set("#p-farol",{x:-560,opacity:0});
+gsap.set("#p-g2 .linha",{opacity:0,scale:1.5});
+gsap.set("#p-risco",{scaleX:0,transformOrigin:"0% 50%"});
+gsap.set("#p-porta",{y:0});
+// leve aproximação: a rua parada
+tl.to("#p-zoom",{scale:1.045,duration:1.25,ease:"none"},0);
+// o farol de um carro passa na porta (o cliente passando reto)
+tl.to("#p-farol",{opacity:1,duration:.08},.42).to("#p-farol",{x:1120,duration:.62,ease:"power1.in"},.42);
+// "passa reto": as palavras vão embora pra direita
+tl.to("#p-g1 .linha",{x:1250,skewX:-18,duration:.26,ease:"power3.in",stagger:.035},1.12);
+// a resposta, uma palavra por batida
+tl.to("#p-zoom",{scale:1,duration:.01},1.49);
+tl.to("#p-b0",{opacity:1,scale:1,duration:.16,ease:"power4.out"},1.5);
+tl.to("#p-b1",{opacity:1,scale:1,duration:.16,ease:"power4.out"},2.0);
+tl.to("#p-b2",{opacity:1,scale:1,duration:.16,ease:"power4.out"},2.5);
+tl.to("#p-risco",{scaleX:1,duration:.22,ease:"power3.out"},3.0);
+// a porta treme e sobe de uma vez
+tl.to("#p-porta",{y:-10,duration:.06,ease:"power1.out"},3.2).to("#p-porta",{y:0,duration:.08,ease:"power1.in"},3.26);
+tl.to("#p-porta",{y:-2000,duration:.5,ease:"power2.in"},3.45);
+
+window.__timelines["porta"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,59 @@
+<template>
+<style>
+
+@font-face{font-family:'Bricolage';src:url('assets/fonts/bricolage.woff2') format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:'Instrument';src:url('assets/fonts/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:block}
+
+#root{position:absolute;inset:0;overflow:hidden}
+
+.faixa{position:absolute;left:0;top:296px;width:1080px;height:164px;background:repeating-linear-gradient(180deg,#FF8240 0 4px,#FF5B0A 4px 30px,#EC5003 30px 46px,#B23B00 46px 50px,#FF6C21 50px 56px);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.faixa .sulcos{position:absolute;left:0;top:0;width:1080px;height:164px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.10) 0 4px,transparent 4px 30px,rgba(0,0,0,.10) 30px 46px,rgba(0,0,0,.30) 46px 50px,transparent 50px 56px)}
+.faixa .palavra{position:absolute;left:0;top:14px;width:1080px;height:100px;line-height:100px;text-align:center;font-family:'Bricolage';font-weight:800;color:#15110e;letter-spacing:-.02em;white-space:nowrap}
+.faixa .credito{position:absolute;left:0;top:116px;width:1080px;text-align:center;font-family:'Instrument';font-weight:600;font-size:30px;color:#15110e;letter-spacing:.02em}
+.cartao{position:absolute;left:216px;top:476px;width:648px;height:1152px;border-radius:40px;overflow:hidden;background:#000;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 40px 90px rgba(0,0,0,.6)}
+.cartao video{position:absolute;left:0;top:0;width:648px;height:1152px;object-fit:cover}
+.toque{position:absolute;width:120px;height:120px;border-radius:60px;border:5px solid #fff;box-shadow:0 0 18px rgba(255,255,255,.6)}
+.dedo{position:absolute;width:56px;height:56px;border-radius:28px;background:rgba(255,255,255,.55)}
+
+</style>
+<div id="root" data-composition-id="pecai" data-width="1080" data-height="1920">
+
+<div id="pe-cartao" class="cartao"><video id="pe-v1" class="clip" src="assets/sites/pecai.mp4" data-start="0.0" data-duration="2.5" data-track-index="1" muted playsinline></video><video id="pe-v2" class="clip" src="assets/sites/pecai_msg.mp4" data-start="2.5" data-duration="1.5" data-track-index="1" muted playsinline></video></div>
+<div id="pe-r0" class="toque" style="left:707px;top:555px"></div><div id="pe-d0" class="dedo" style="left:739px;top:587px"></div>
+<div id="pe-r1" class="toque" style="left:707px;top:555px"></div><div id="pe-d1" class="dedo" style="left:739px;top:587px"></div>
+<div id="pe-r2" class="toque" style="left:707px;top:716px"></div><div id="pe-d2" class="dedo" style="left:739px;top:748px"></div>
+<div id="pe-r3" class="toque" style="left:707px;top:877px"></div><div id="pe-d3" class="dedo" style="left:739px;top:909px"></div>
+
+<div id="pe-faixa" class="faixa"><div id="pe-w0" class="palavra" style="font-size:77px">MONTA O PEDIDO.</div>
+<div id="pe-w1" class="palavra" style="font-size:68px">VAI PRO WHATSAPP.</div><div class="sulcos"></div><div id="pe-cred" class="credito">PÉÇAÍ · site feito pela GuDev</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+gsap.set("#pe-faixa .palavra",{rotationX:-90,transformOrigin:"50% 50% -50px",opacity:0});
+gsap.set("#pe-cartao",{y:0,x:0,scale:1,opacity:1,transformOrigin:"50% 40%"});
+gsap.set("#pe-faixa",{x:0});
+gsap.set("#pe-cred",{opacity:0});
+gsap.set("#pe-cartao",{scale:1.14});
+tl.to("#pe-cartao",{scale:1,duration:.3,ease:"power3.out"},0);
+tl.to("#pe-cartao",{scale:"+=0.035",duration:3.50,ease:"none"},0.30);
+tl.to("#pe-w0",{rotationX:0,opacity:1,duration:.2,ease:"back.out(1.6)"},0.15);
+tl.to("#pe-w0",{rotationX:90,opacity:0,duration:.16,ease:"power2.in"},2.36);
+tl.to("#pe-w1",{rotationX:0,opacity:1,duration:.2,ease:"back.out(1.6)"},2.5);
+tl.to("#pe-cred",{opacity:.85,duration:.2},0.30);
+gsap.set("#pe-r0",{scale:.3,opacity:0}); gsap.set("#pe-d0",{scale:.6,opacity:0});
+tl.to("#pe-d0",{scale:1,opacity:1,duration:.08},0.38).to("#pe-d0",{scale:.7,opacity:0,duration:.18},0.56);
+tl.to("#pe-r0",{opacity:1,duration:.04},0.50).to("#pe-r0",{scale:1.5,opacity:0,duration:.42,ease:"power2.out"},0.55);
+gsap.set("#pe-r1",{scale:.3,opacity:0}); gsap.set("#pe-d1",{scale:.6,opacity:0});
+tl.to("#pe-d1",{scale:1,opacity:1,duration:.08},0.88).to("#pe-d1",{scale:.7,opacity:0,duration:.18},1.06);
+tl.to("#pe-r1",{opacity:1,duration:.04},1.00).to("#pe-r1",{scale:1.5,opacity:0,duration:.42,ease:"power2.out"},1.05);
+gsap.set("#pe-r2",{scale:.3,opacity:0}); gsap.set("#pe-d2",{scale:.6,opacity:0});
+tl.to("#pe-d2",{scale:1,opacity:1,duration:.08},1.38).to("#pe-d2",{scale:.7,opacity:0,duration:.18},1.56);
+tl.to("#pe-r2",{opacity:1,duration:.04},1.50).to("#pe-r2",{scale:1.5,opacity:0,duration:.42,ease:"power2.out"},1.55);
+gsap.set("#pe-r3",{scale:.3,opacity:0}); gsap.set("#pe-d3",{scale:.6,opacity:0});
+tl.to("#pe-d3",{scale:1,opacity:1,duration:.08},1.88).to("#pe-d3",{scale:.7,opacity:0,duration:.18},2.06);
+tl.to("#pe-r3",{opacity:1,duration:.04},2.00).to("#pe-r3",{scale:1.5,opacity:0,duration:.42,ease:"power2.out"},2.05);
+window.__timelines["pecai"] = tl;
+})();
+</script>
+</template>
