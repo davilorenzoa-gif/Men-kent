@@ -161,7 +161,7 @@ class Clip:
             self.quadros.setdefault(ia + k, np.frombuffer(raw[k * sz:(k + 1) * sz], np.uint8).reshape(self.h, self.w, 3))
 
     def q(self, i):
-        i = int(i)
+        i = max(0, int(i))
         if i not in self.quadros:
             self.carregar(i / FPS, i / FPS + 1.0)
         if i not in self.quadros:   # fim do arquivo: repete o último
@@ -177,7 +177,7 @@ class Clip:
 
     def amostra(self, t, modo='mistura'):
         """Quadro no tempo t (segundos da fonte), float32 0..1. 'fluxo' = interpolação por fluxo óptico (câmera lenta)."""
-        x = t * FPS
+        x = max(0.0, t) * FPS
         i = int(math.floor(x)); a = x - i
         A = self.q(i).astype(np.float32) / 255
         if a < 0.02:
@@ -223,6 +223,16 @@ def enquadrar(img, zoom, cx, cy, rot=0.0, interp=cv2.INTER_CUBIC):
     return cv2.warpAffine(img, M, (W, H), flags=interp, borderMode=cv2.BORDER_REFLECT)
 
 
+def enquadrar_em(img, zoom, cx, cy, w_out, h_out):
+    """Como enquadrar(), mas para um retângulo w_out x h_out (painéis, texturas de foto impressa)."""
+    h, w = img.shape[:2]
+    s = max(w_out / w, h_out / h) * zoom
+    mx, my = w_out / (2 * s * w), h_out / (2 * s * h)
+    cx = clamp(cx, mx, 1 - mx); cy = clamp(cy, my, 1 - my)
+    M = np.float32([[s, 0, w_out / 2 - s * cx * w], [0, s, h_out / 2 - s * cy * h]])
+    return cv2.warpAffine(img, M, (w_out, h_out), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+
 def nitidez(img, k=0.35, r=1.2):
     b = cv2.GaussianBlur(img, (0, 0), r)
     return np.clip(img + (img - b) * k, 0, 1)
@@ -246,8 +256,9 @@ class Foto:
             cls.cache[nome] = Foto(nome)
         return cls.cache[nome]
 
-    def render(self, zoom, cx, cy, par=(0, 0), foco=0.5, dof=0.0, extra=None):
+    def render(self, zoom, cx, cy, par=(0, 0), foco=0.5, dof=0.0, extra=None, vert=0.0):
         """par = deslocamento (px na saída) por unidade de profundidade em relação ao foco.
+        vert = efeito vertigem (dolly zoom): o plano do foco fica do mesmo tamanho e o fundo cresce.
         extra = lista de mapas (mesmo tamanho da foto) que passam pela mesma deformação."""
         s = max(W / self.w, H / self.h) * zoom
         mx, my = W / (2 * s * self.w), H / (2 * s * self.h)
@@ -255,11 +266,12 @@ class Foto:
         gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
         sx = cx * self.w + (gx - W / 2) / s
         sy = cy * self.h + (gy - H / 2) / s
-        for _ in range(2):   # ponto fixo: a profundidade é lida onde o raio cai
+        for _ in range(3 if vert > 0 else 2):   # ponto fixo: a profundidade é lida onde o raio cai
             dd = cv2.remap(self.d, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            sx2 = cx * self.w + (gx - W / 2 - par[0] * (dd - foco)) / s
-            sy2 = cy * self.h + (gy - H / 2 - par[1] * (dd - foco)) / s
-        sx, sy = sx2, sy2
+            k = (1 + vert * foco) / (1 + vert * dd) if vert > 0 else 1.0
+            sx2 = cx * self.w + (gx - W / 2 - par[0] * (dd - foco)) / (s * k)
+            sy2 = cy * self.h + (gy - H / 2 - par[1] * (dd - foco)) / (s * k)
+            sx, sy = sx2, sy2
         out = cv2.remap(self.img, sx, sy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
         if dof > 0:
             bl = cv2.remap(self.borr, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -362,8 +374,94 @@ def ceu_nd(img, ate=0.42, forca=0.35):
     return img * (1 - k * forca)
 
 
+# ------------------------------------------------------------------ foto impressa (cartão com borda em 3D)
+ZOOM_FOTO = (H / W) / 1.5   # a foto impressa é 2:3: quando ela enche a tela, o vídeo aparece com este zoom
+PAPEL = np.array([0.955, 0.945, 0.915], np.float32)
+_rng_papel = np.random.default_rng(11)
+_grao_papel = {}
+
+
+def cartao(face, borda=46):
+    """Face (h, w, 3) vira uma foto impressa: borda de papel + 2 px transparentes (borda lisa ao entortar). RGBA premultiplicado."""
+    h, w = face.shape[:2]
+    th, tw = h + 2 * borda + 4, w + 2 * borda + 4
+    if (th, tw) not in _grao_papel:
+        g = cv2.resize(_rng_papel.normal(0, 1, (th // 3, tw // 3)).astype(np.float32), (tw, th))
+        _grao_papel[(th, tw)] = g[..., None] * 0.012
+    tex = np.zeros((th, tw, 4), np.float32)
+    tex[2:-2, 2:-2, :3] = PAPEL + _grao_papel[(th, tw)][2:-2, 2:-2]
+    tex[2 + borda:2 + borda + h, 2 + borda:2 + borda + w, :3] = face
+    tex[2:-2, 2:-2, 3] = 1.0
+    return tex
+
+
+def rot3(rx, ry, rz):
+    cx_, sx_ = math.cos(rx), math.sin(rx); cy_, sy_ = math.cos(ry), math.sin(ry); cz, sz = math.cos(rz), math.sin(rz)
+    Rx = np.array([[1, 0, 0], [0, cx_, -sx_], [0, sx_, cx_]]); Ry = np.array([[cy_, 0, sy_], [0, 1, 0], [-sy_, 0, cy_]])
+    Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Rz @ Ry @ Rx
+
+
+def pousar(tex, s, rx, ry, rz, tx, ty, D=2600.0, brilho=True):
+    """Projeta o cartão (centro em tx, ty; escala s; rotações em rad) com perspectiva. Devolve (rgb premult, alfa)."""
+    th, tw = tex.shape[:2]
+    R = rot3(rx, ry, rz)
+    src = np.float32([[0, 0], [tw, 0], [tw, th], [0, th]])
+    dst = []
+    for x, y in src:
+        P = R @ np.array([x - tw / 2, y - th / 2, 0.0]) * s
+        k = D / (D + P[2])
+        dst.append([tx + P[0] * k, ty + P[1] * k])
+    Hm = cv2.getPerspectiveTransform(src, np.float32(dst))
+    out = cv2.warpPerspective(tex, Hm, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    luz = 0.80 + 0.20 * abs(math.cos(ry)) * abs(math.cos(rx))
+    rgb = out[..., :3] * luz
+    if brilho:   # reflexo do papel fotográfico correndo conforme a foto gira
+        n = R @ np.array([0, 0, 1.0])
+        pos = 0.5 + n[0] * 2.2 + n[1] * 1.2
+        band = np.exp(-(((gxx / W) * 0.8 + (gyy / H) * 0.5 - pos) / 0.16) ** 2)[..., None]
+        rgb = rgb + band * out[..., 3:4] * 0.10
+    return rgb, out[..., 3:4]
+
+
+def sombra(alfa, dx, dy, raio=26, forca=0.55):
+    a = cv2.warpAffine(alfa[..., 0], np.float32([[1, 0, dx], [0, 1, dy]]), (W, H))
+    a = cv2.GaussianBlur(cv2.resize(a, (W // 4, H // 4)), (0, 0), raio / 4)
+    return 1 - cv2.resize(a, (W, H))[..., None] * forca
+
+
+# ------------------------------------------------------------------ ruído (fumaça)
+_fbm = None
+
+
+def fbm():
+    global _fbm
+    if _fbm is None:
+        rng = np.random.default_rng(5)
+        acc = np.zeros((480, 270), np.float32); amp = 1.0; tot = 0
+        for oc in range(5):
+            n = 3 * 2 ** oc
+            r = rng.random((n * 2 + 1, n + 1)).astype(np.float32)
+            acc += cv2.resize(r, (270, 480), interpolation=cv2.INTER_CUBIC) * amp
+            tot += amp; amp *= 0.55
+        acc /= tot
+        acc = (acc - acc.min()) / (acc.max() - acc.min())
+        _fbm = np.vstack([acc, acc[::-1]])   # repete sem costura vertical
+    return _fbm
+
+
+def campo_fumaca(sobe):
+    """Ruído 1080x1920 que sobe (sobe em px da saída)."""
+    F = fbm(); hF = F.shape[0]
+    off = int(sobe / 4) % (hF // 2)
+    a = F[off:off + 480]
+    if a.shape[0] < 480:
+        a = np.vstack([a, F[:480 - a.shape[0]]])
+    return cv2.resize(a, (W, H), interpolation=cv2.INTER_LINEAR)
+
+
 # ------------------------------------------------------------------ roteiro (tempos em batidas da música)
-FIM = 64.6
+FIM = 66.2
 T = []   # tomadas
 
 
@@ -381,55 +479,59 @@ tomada(tipo='intro', f0=0.0, f1=B(22))
 tomada(tipo='foto', foto='F089_aviao', f0=B(22), f1=B(30), do_branco=True,
        cam=lambda u, d: (mix(1.30, 1.06, eoc(clamp(u / d))), 0.45, mix(0.57, 0.59, u / d),
                          (mix(28, -22, clamp(u / d)), mix(12, -4, clamp(u / d))), 0.72, 0.55),
-       saida=('whip', -1))
+       saida=('impressa',))
 tomada(tipo='video', clip='WA0092', s0=0.0, vel=[(0, 1.0)], f0=B(30), f1=B(36), cam=cam_fixa(1.0, 1.08, 0.5, 0.5), alvo=0.47)
 tomada(tipo='video', clip='WA0090', s0=6.9, vel=[(0, 1.0), (3.0, 1.0), (3.6, 2.2)], f0=B(36), f1=B(44),
        cam=cam_fixa(1.0, 1.10, 0.5, 0.46), alvo=0.44, saida=('zoomflash', (540, 880)))
 tomada(tipo='foto', foto='F071_portal', f0=B(44), f1=B(56), titulo=True,
        cam=lambda u, d: (mix(1.24, 1.03, eoc(clamp(u / d))), 0.5, mix(0.56, 0.48, eio(clamp(u / d))),
                          (mix(-34, 26, clamp(u / d)), mix(14, -6, clamp(u / d))), 0.55, 0.0),
-       saida=('zoom', (540, 1180)))
+       saida=('profundidade',))
 tomada(tipo='video', clip='WA0084', s0=0.45, vel=[(0, 1.0)], f0=B(56), f1=B(62), cam=cam_fixa(1.02, 1.10, 0.5, 0.42), alvo=0.46)
 tomada(tipo='video', clip='WA0072', s0=4.15, vel=[(0, 1.0)], f0=B(62), f1=B(66), cam=cam_fixa(1.04, 1.10, 0.5, 0.56), alvo=0.47,
        saida=('whip', -1))
 tomada(tipo='video', clip='WA0079', s0=47.4, vel=[(0, 1.0), (0.45, 1.0), (0.75, 0.38), (2.55, 0.38), (2.85, 2.4), (3.8, 2.4)],
-       f0=B(66), f1=B(74), cam=cam_fixa(1.0, 1.07, 0.535, 0.52, 0.60, 0.52), alvo=0.44)
-tomada(tipo='video', clip='WA0076', s0=8.3, vel=[(0, 1.0)], f0=B(74), f1=B(80), cam=cam_fixa(1.04, 1.10, 0.5, 0.5), alvo=0.46)
-tomada(tipo='video', clip='WA0078', s0=0.2, vel=[(0, 1.0)], f0=B(80), f1=B(84), cam=cam_fixa(1.62, 1.70, 0.5, 0.36), alvo=0.46)
-tomada(tipo='video', clip='WA0077', s0=0.05, vel=[(0, 1.0)], f0=B(84), f1=B(86), cam=cam_fixa(1.08, 1.14, 0.5, 0.48), alvo=0.47)
+       f0=B(66), f1=B(74), cam=cam_fixa(1.0, 1.07, 0.535, 0.52, 0.60, 0.52), alvo=0.44, saida=('fumaca',))
+tomada(tipo='video', clip='WA0076', s0=8.3, vel=[(0, 1.0)], f0=B(74), f1=B(79.5), cam=cam_fixa(1.04, 1.12, 0.5, 0.5), alvo=0.46)
+# dois painéis: os meninos acenando (em cima, sem a moça que não é da família) e o dino (embaixo)
+tomada(tipo='paineis', f0=B(79.5), f1=B(86), fundo=8,
+       cima=dict(clip='WA0078', s0=0.2, vel=0.9, entra=B(79.5), z=(1.36, 1.44), cy=0.405, alvo=0.46),
+       baixo=dict(clip='WA0077', s0=0.03, vel=0.5, entra=B(81.5), z=(1.04, 1.12), cy=0.58, alvo=0.47))
 tomada(tipo='foto', foto='F067_arvorismo', f0=B(86), f1=B(90),
        cam=lambda u, d: (mix(1.04, 1.14, sm(clamp(u / d))), 0.5, 0.52, (mix(22, -18, clamp(u / d)), 0), 0.70, 0.45),
-       saida=('zoom', (950, 560)))
-tomada(tipo='video', clip='WA0081', s0=0.0, vel=[(0, 1.0), (1.3, 1.0), (2.0, 2.6), (4.0, 2.6)], f0=B(90), f1=B(98),
-       cam=cam_fixa(1.0, 1.05, 0.5, 0.5), alvo=0.45, saida=('whip', -1))
-tomada(tipo='video', clip='WA0075', s0=0.15, vel=[(0, 1.0)], f0=B(98), f1=B(100), cam=cam_fixa(1.05, 1.10, 0.5, 0.5), alvo=0.34,
-       saida=('flash',))
+       saida=('whipv',))
+tomada(tipo='video', clip='WA0081', s0=0.0, vel=[(0, 1.0), (1.3, 1.0), (2.0, 2.6), (4.0, 2.6)], f0=B(90), f1=B(96),
+       cam=cam_fixa(1.0, 1.05, 0.5, 0.5), alvo=0.45, saida=('agua',))
+tomada(tipo='video', clip='WA0075', s0=0.15, vel=[(0, 1.0)], f0=B(96), f1=B(100), cam=cam_fixa(1.05, 1.12, 0.5, 0.5), alvo=0.34,
+       saida=('luz',))
 tomada(tipo='foto', foto='F068_cavalo', f0=B(100), f1=B(104),
-       cam=lambda u, d: (mix(1.06, 1.16, sm(clamp(u / d))), 0.48, 0.45, (mix(-24, 18, clamp(u / d)), mix(8, -8, clamp(u / d))), 0.65, 0.35))
+       cam=lambda u, d: (mix(1.06, 1.16, sm(clamp(u / d))), 0.48, 0.45, (mix(-24, 18, clamp(u / d)), mix(8, -8, clamp(u / d))), 0.65, 0.35),
+       saida=('carta',))
 tomada(tipo='foto', foto='F070_cavaleiros', f0=B(104), f1=B(108),
        cam=lambda u, d: (mix(1.12, 1.20, sm(clamp(u / d))), 0.52, 0.42, (mix(20, -18, clamp(u / d)), 0), 0.60, 0.30))
 tomada(tipo='video', clip='WA0082', s0=7.9, vel=[(0, 1.0)], f0=B(108), f1=B(112), cam=cam_fixa(1.0, 1.06, 0.5, 0.45), alvo=0.40)
 tomada(tipo='video', clip='WA0074', s0=9.4, vel=[(0, 1.0)], f0=B(112), f1=B(116), cam=cam_fixa(1.0, 1.06, 0.5, 0.5), alvo=0.38,
-       saida=('flash',))
-tomada(tipo='video', clip='WA0073', s0=14.6, vel=[(0, 1.0)], f0=B(116), f1=B(120), cam=cam_fixa(1.0, 1.06, 0.5, 0.45), alvo=0.30,
-       noite=True)
-tomada(tipo='video', clip='WA0073', s0=38.4, vel=[(0, 1.0)], f0=B(120), f1=B(124), cam=cam_fixa(1.02, 1.08, 0.5, 0.5), alvo=0.30,
-       noite=True, saida=('dissolve', 0.45))
-tomada(tipo='video', clip='WA0090', s0=8.5, vel=[(0, 0.7)], f0=B(124), f1=B(126), cam=cam_fixa(1.06, 1.12, 0.5, 0.45), alvo=0.45,
-       memoria=True, saida=('dissolve', 0.4))
-tomada(tipo='video', clip='WA0076', s0=9.1, vel=[(0, 0.7)], f0=B(126), f1=B(128), cam=cam_fixa(1.06, 1.12, 0.5, 0.5), alvo=0.46,
-       memoria=True, saida=('dissolve', 0.6))
-tomada(tipo='video', clip='WA0091', s0=4.25, vel=[(0, 0.5)], f0=B(128), f1=FIM, cam=cam_fixa(1.0, 1.07, 0.5, 0.52), alvo=0.47,
-       final=True)
+       saida=('apagar',))
+# termina no quadro mais nítido do show (15,64 s): ele vira a foto impressa que cai na mesa
+tomada(tipo='video', clip='WA0073', s0=14.45, vel=[(0, 1.0), (0.8, 1.0), (1.1, 0.4)], f0=B(116), f1=B(120),
+       cam=cam_fixa(1.0, 1.06, 0.5, 0.45), alvo=0.30,
+       noite=True, saida=('foto',))
+tomada(tipo='mesa', f0=B(120), f1=B(134), saida=('entrar',))
+# a foto do avião ganha vida na mesa (0,5x) e continua aqui; volta a 1x a tempo do "tchau, tchau" com o som original
+tomada(tipo='video', clip='WA0091', s0=3.11 + (B(134) - B(128)) * 0.5, vel=[(0, 0.5), (62.2 - B(134), 0.5), (62.7 - B(134), 1.0)],
+       f0=B(134), f1=FIM, cam=cam_fixa(ZOOM_FOTO, ZOOM_FOTO * 1.05, 0.5, 0.5, curva=lambda x: x), alvo=0.47, final=True)
 
-JANELA = {'corte': (0, 0), 'whip': (0.14, 0.15), 'zoom': (0.32, 0.38), 'zoomflash': (0.30, 0.42), 'flash': (0.08, 0.32)}
+I_FINAL = len(T) - 1
+I_MESA = len(T) - 2
+I_PALCO = len(T) - 3
+
+JANELA = {'corte': (0, 0), 'whip': (0.14, 0.15), 'whipv': (0.17, 0.17), 'zoomflash': (0.30, 0.42), 'impressa': (0.75, 0.55), 'profundidade': (0.75, 0.40),
+          'fumaca': (0.45, 0.45), 'agua': (0.35, 0.45), 'luz': (0.30, 0.50), 'carta': (0.30, 0.30), 'apagar': (0.40, 0.55),
+          'foto': (0.32, 0.14), 'entrar': (0.20, 0.0)}
 
 
 def janela(tm):
-    s = tm['saida']
-    if s[0] == 'dissolve':
-        return s[1] / 2, s[1] / 2
-    return JANELA[s[0]]
+    return JANELA[tm['saida'][0]]
 
 
 # ------------------------------------------------------------------ títulos
@@ -474,6 +576,7 @@ def mascara_portal(foto):
 
 # ------------------------------------------------------------------ render de cada tomada
 _cor = {}
+_prof = {}   # profundidade deformada do último quadro de cada foto (para a dissolução por profundidade)
 
 
 def cor_da_tomada(i, tm):
@@ -487,7 +590,76 @@ def cor_da_tomada(i, tm):
     return _cor[i]
 
 
-_intro_cache = {}
+_cor_painel = {}
+
+
+def painel(p, f, w_out, h_out):
+    c = Clip.get(p['clip'])
+    s = p['s0'] + max(0.0, f - p['entra']) * p['vel']
+    if p['clip'] not in _cor_painel:
+        _cor_painel[p['clip']] = auto_cor([c.amostra(p['s0'] + k * 0.4) for k in range(3)], p['alvo'], 0.35)
+    ganho, wb = _cor_painel[p['clip']]
+    img = c.amostra(s, 'fluxo' if p['vel'] < 0.9 else 'mistura')
+    z = mix(p['z'][0], p['z'][1], sm(lin(f, p['entra'], p['entra'] + 2.6)))
+    img = enquadrar_em(img, z, 0.5, p['cy'], w_out, h_out)
+    img = nitidez(img, 0.40, 1.3)
+    return gradar(img, ganho, wb, 1.10)
+
+
+def render_paineis(tm, f):
+    GAP = 14; hp = (H - GAP) // 2
+    sai = lin(f, B(85.1), B(86))
+    if sai > 0:
+        fundo = render_tomada(T.index(tm) + 1, f)       # a foto da tirolesa já está atrás
+    else:
+        fundo = render_tomada(tm['fundo'], f)
+        fundo = fundo * (1 - 0.35 * lin(f, tm['cima']['entra'], tm['cima']['entra'] + 0.4))
+    img = fundo.copy()
+    for lado, p, y0, dirx in (('cima', tm['cima'], 0, 1), ('baixo', tm['baixo'], hp + GAP, -1)):
+        q = lin(f, p['entra'], p['entra'] + 0.42)
+        if q <= 0:
+            continue
+        e = eoc(q); e = e + 0.05 * math.sin(math.pi * clamp((q - 0.6) / 0.4)) * (q > 0.6)   # leve passada e volta
+        dx = dirx * W * (1 - e)
+        dy = (-1 if lado == 'cima' else 1) * (hp + GAP) * eic(sai)
+        pan = painel(p, f, W, hp)
+        vel = abs(dirx * W * 3 * (1 - q) ** 2 / (0.42 * FPS)) if q < 1 else 0
+        if vel > 3:
+            k = int(min(vel * 0.6, 60)) | 1
+            pan = cv2.blur(pan, (k, 1))
+        if sai > 0:
+            k = int(min(H * 3 * sai ** 2 / (0.9 * FPS) * 0.5, 50)) | 1
+            if k > 2:
+                pan = cv2.blur(pan, (1, k))
+        x0 = int(round(dx)); yy0 = int(round(y0 + dy))
+        # sombra do painel sobre o que está atrás
+        m = np.zeros((H, W, 1), np.float32)
+        xa, xb = max(0, x0), min(W, x0 + W); ya, yb = max(0, yy0), min(H, yy0 + hp)
+        if xb <= xa or yb <= ya:
+            continue
+        m[ya:yb, xa:xb] = 1
+        img = img * sombra(m, 0, 10 if lado == 'cima' else -10, 34, 0.45)
+        img[ya:yb, xa:xb] = pan[ya - yy0:yb - yy0, xa - x0:xb - x0]
+    return img
+
+
+def render_mesa(f):
+    n = int(round(f * FPS))
+    acc = None; cnt = 0
+    for k in range(3):
+        p = f'{BASE}/mesa/quadros/{n:05d}_{k}.jpg'
+        if os.path.exists(p):
+            im = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+            acc = im if acc is None else acc + im; cnt += 1
+    img = acc / cnt if cnt else np.zeros((H, W, 3), np.float32)
+    # frase, parte 1, sobre a mesa
+    t = textos()
+    img = ceu_nd(img, 0.36, 0.30 * sm(lin(f, B(124), B(125))) * (1 - sm(lin(f, B(130), B(131.5)))))
+    sai = sm(lin(f, B(130), B(131.4)))
+    for nome, t0 in (('f1', B(124.6)), ('f2', B(126.1))):
+        k, dy, bl = revelar(f, t0, 1.1)
+        t[nome].compor(img, k * (1 - sai), dy - sai * 36, bl + sai * 7, None, brilho=0.9)
+    return img
 
 
 def render_tomada(i, f):
@@ -499,6 +671,10 @@ def render_tomada(i, f):
             return np.zeros((H, W, 3), np.float32)
         p = f'{BASE}/intro/quadros/{min(n, 384):05d}.jpg'
         return cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+    if tm['tipo'] == 'paineis':
+        return render_paineis(tm, f)
+    if tm['tipo'] == 'mesa':
+        return render_mesa(f)
     ganho, wb = cor_da_tomada(i, tm)
     if tm['tipo'] == 'video':
         c = Clip.get(tm['clip'])
@@ -511,27 +687,27 @@ def render_tomada(i, f):
         z, cx, cy = tm['cam'](u, d)
         img = enquadrar(img, z, cx, cy)
         img = nitidez(img, 0.40, 1.3)
-        img = gradar(img, ganho, wb, 1.10 if not tm.get('memoria') else 0.95)
+        img = gradar(img, ganho, wb, 1.10)
         if tm.get('noite'):
             img = bloom(img, 0.62, 0.45, 26)
-        if tm.get('memoria'):
-            img = bloom(img, 0.70, 0.40, 40)
-            img = np.clip(img * 0.96 + np.array([0.035, 0.022, 0.0], np.float32), 0, 1)
         if tm.get('final'):
             img = final(img, f)
         return img
     # foto
     foto = Foto.get(tm['foto'])
-    z, cx, cy, par, foco, dof = tm['cam'](u, d)
-    extra = [mascara_portal(foto)] if tm.get('titulo') else None
-    img, ex = foto.render(z, cx, cy, par, foco, dof, extra)
+    cam = tm['cam'](u, d)
+    z, cx, cy, par, foco, dof = cam[:6]
+    vert = cam[6] if len(cam) > 6 else 0.0
+    extra = [foto.d] + ([mascara_portal(foto)] if tm.get('titulo') else [])
+    img, ex = foto.render(z, cx, cy, par, foco, dof, extra, vert)
+    _prof[i] = ex[0]
     img = nitidez(img, 0.30, 1.4)
     img = gradar(img, ganho, wb, 1.08)
     if tm.get('do_branco'):
         q = lin(f, tm['f0'], tm['f0'] + 0.9)
         img = img + (1 - img) * (1 - eoc(q))
     if tm.get('titulo'):
-        img = titulo(img, f, ex[0])
+        img = titulo(img, f, ex[1])
     return img
 
 
@@ -555,11 +731,10 @@ def titulo(img, f, frente):
 
 def final(img, f):
     t = textos()
-    img = ceu_nd(img, 0.40, 0.36 * sm(lin(f, B(128), B(130))))
-    for nome, t0 in (('f1', B(129)), ('f2', B(130.5)), ('f3', B(133))):
-        k, dy, bl = revelar(f, t0, 1.1)
-        t[nome].compor(img, k, dy, bl, None, brilho=0.9)
-    preto = sm(lin(f, 63.0, 64.45))
+    img = ceu_nd(img, 0.40, 0.34 * sm(lin(f, B(134), B(135.5))))
+    k, dy, bl = revelar(f, B(135), 1.3)
+    t['f3'].compor(img, k, dy, bl, None, brilho=0.9)
+    preto = sm(lin(f, 64.6, 66.0))
     return img * (1 - preto)
 
 
@@ -568,7 +743,6 @@ def quadro(f):
     for i, tm in enumerate(T):
         if tm['f0'] <= f < tm['f1'] or i == len(T) - 1:
             break
-    # transição de saída da tomada atual (fim) ou de entrada (começo)?
     if i + 1 < len(T):
         da, db = janela(T[i])
         Tc = T[i]['f1']
@@ -582,44 +756,171 @@ def quadro(f):
     return render_tomada(i, f)
 
 
+def lum(img):
+    return (img @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
+
+
 def transicao(i, f, Tc, da, db, lado):
     tipo = T[i]['saida']
     k = tipo[0]
-    if k == 'dissolve':
-        p = sm(lin(f, Tc - da, Tc + db))
-        A = render_tomada(i, f); Bm = render_tomada(i + 1, f)
-        return A * (1 - p) + Bm * p
+    p = lin(f, Tc - da, Tc + db)            # progresso na janela inteira
     if k == 'whip':
         dr = tipo[1]
         if lado == 'A':
-            p = lin(f, Tc - da, Tc); dx = dr * W * 0.9 * eic(p)
-            v = dr * W * 0.9 * 3 * p * p / (da * FPS)
+            q = lin(f, Tc - da, Tc); dx = dr * W * 0.9 * eic(q)
+            v = dr * W * 0.9 * 3 * q * q / (da * FPS)
             return deslocar(render_tomada(i, f), dx, 0, abs(v) * 0.6)
         q = lin(f, Tc, Tc + db); dx = -dr * W * 0.9 * (1 - eoc(q))
         v = W * 0.9 * 3 * (1 - q) ** 2 / (db * FPS)
         return deslocar(render_tomada(i + 1, f), dx, 0, abs(v) * 0.6)
-    if k in ('zoom', 'zoomflash'):
+
+    if k == 'whipv':
+        # chicote pra cima: sai da plataforma e cai na descida da tirolesa
+        if lado == 'A':
+            q = lin(f, Tc - da, Tc); dy = H * 0.9 * eic(q)
+            v = H * 0.9 * 3 * q * q / (da * FPS)
+            return deslocar(render_tomada(i, f), 0, dy, abs(v) * 0.5)
+        q = lin(f, Tc, Tc + db); dy = -H * 0.9 * (1 - eoc(q))
+        v = H * 0.9 * 3 * (1 - q) ** 2 / (db * FPS)
+        return deslocar(render_tomada(i + 1, f), 0, dy, abs(v) * 0.5)
+
+    if k == 'zoomflash':
         px, py = tipo[1]
         if lado == 'A':
-            p = lin(f, Tc - da, Tc)
+            q = lin(f, Tc - da, Tc)
             img = render_tomada(i, f)
-            img = escalar(img, 1 + 1.8 * eic(p), px, py)
-            img = zoom_radial(img, px, py, 0.55 * eic(p))
-            luz = 0.35 * eic(p) if k == 'zoom' else 0.9 * eic(p)
-            return np.clip(img + luz, 0, 1)
+            img = escalar(img, 1 + 1.8 * eic(q), px, py)
+            img = zoom_radial(img, px, py, 0.55 * eic(q))
+            return np.clip(img + 0.9 * eic(q), 0, 1)
         q = lin(f, Tc, Tc + db)
         img = render_tomada(i + 1, f)
         img = escalar(img, mix(1.9, 1.0, eoc(q)), W / 2, H / 2)
         img = zoom_radial(img, W / 2, H / 2, 0.45 * (1 - eoc(q)))
-        luz = (0.35 if k == 'zoom' else 1.0) * (1 - eoc(q))
-        return np.clip(img + luz, 0, 1)
-    if k == 'flash':
+        return np.clip(img + 1.0 * (1 - eoc(q)), 0, 1)
+
+    if k == 'impressa':
+        # a foto da porta do avião vira uma foto impressa e é jogada pra fora; o vídeo do aeroporto está embaixo
+        fundo = render_tomada(i + 1, max(f, Tc - 0.05))
+        q1 = sm(lin(f, Tc - da, Tc)); q2 = lin(f, Tc, Tc + db)
+        borr = 7 * (1 - q2) * min(1, q1 * 2) + 0.01
+        fundo = cv2.GaussianBlur(fundo, (0, 0), borr) * mix(0.62, 1.0, eoc(q2)) if borr > 0.3 else fundo
+        fundo = escalar(fundo, mix(1.08, 1.0, eoc(q2)), W / 2, H / 2)
+        if q2 >= 1:
+            return fundo
+        tex = cartao(render_tomada(i, min(f, Tc)), 46)
+        out = np.zeros((H, W, 3), np.float32); amask = np.zeros((H, W, 1), np.float32)
+        subs = (0.0,) if q2 <= 0 else (-0.33, 0.0, 0.33)
+        for sub in subs:
+            g2 = clamp(q2 + sub / (db * FPS)) if q2 > 0 else 0
+            e2 = eic(g2)
+            s = mix(1.0, 0.80, q1) * mix(1.0, 0.72, e2)
+            rz = math.radians(mix(0, -4, q1) + mix(0, -24, e2)); ry = math.radians(mix(0, 11, q1) + mix(0, 22, e2))
+            tx = W / 2 + mix(0, -1500, e2); ty = H / 2 + mix(0, -18, q1) + mix(0, -380, e2)
+            rgb, a = pousar(tex, s, math.radians(mix(0, 4, q1)), ry, rz, tx, ty)
+            out += rgb; amask += a
+        out /= len(subs); amask /= len(subs)
+        fundo = fundo * sombra(amask, 26, 44, 30, 0.6 * min(1, q1 * 3))
+        return np.clip(out + fundo * (1 - amask), 0, 1)
+
+    if k == 'profundidade':
+        # o fundo do portal (céu, ciprestes) se desfaz primeiro e a família por último, com uma luz quente na frente da onda
+        A = render_tomada(i, f); Bm = render_tomada(i + 1, f)
+        d = _prof.get(i)
+        if d is None:
+            return A
+        lo, hi = np.percentile(d[::8, ::8], 2), np.percentile(d[::8, ::8], 98)
+        longe = 1 - np.clip((d - lo) / max(hi - lo, 1e-3), 0, 1)
+        th = mix(1.08, -0.08, sm(p))
+        m = np.clip((longe - th) / 0.10 + 0.5, 0, 1)[..., None]
+        m = m * m * (3 - 2 * m)
+        borda = np.exp(-((longe - th) / 0.045) ** 2)[..., None] * math.sin(math.pi * p) * 0.42
+        img = A * (1 - m) + Bm * m
+        return np.clip(img + borda * np.array([1.0, 0.90, 0.74], np.float32), 0, 1)
+
+    if k == 'fumaca':
+        # a fumaça do drift cobre a tela e o próximo plano sai dela
+        A = render_tomada(i, f); Bm = render_tomada(i + 1, f)
+        N = campo_fumaca((f - (Tc - da)) * 900)
+        th = mix(1.12, -0.12, sm(p))
+        m = np.clip((N - th) / 0.16 + 0.5, 0, 1)[..., None]
+        dens = np.exp(-((N - th) / 0.11) ** 2)[..., None] * 0.75 * math.sin(math.pi * p) ** 0.7
+        env = math.sin(math.pi * p) ** 1.5
+        img = A * (1 - m) + Bm * m
+        img = img * (1 - dens) + dens * np.array([0.90, 0.91, 0.93], np.float32)
+        return np.clip(img + (0.86 - img) * 0.22 * env, 0, 1)
+
+    if k == 'agua':
+        # ondas na tela, como mergulhar: o aquário aparece através delas
+        env = math.sin(math.pi * p)
+        r = np.sqrt((gxx - W / 2) ** 2 + (gyy - H * 0.55) ** 2)
+        fase = r / 64 - (f - (Tc - da)) * 15
+        amp = 30 * env * np.exp(-r / 1400)
+        dx = (gxx - W / 2) / (r + 1) * np.sin(fase) * amp; dy = (gyy - H * 0.55) / (r + 1) * np.sin(fase) * amp
+        mx_, my_ = gxx + dx, gyy + dy
+        c = sm(lin(f, Tc - 0.14, Tc + 0.14))
+        img = 0
+        if c < 1:
+            img = img + cv2.remap(render_tomada(i, f), mx_, my_, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * (1 - c)
+        if c > 0:
+            img = img + cv2.remap(render_tomada(i + 1, f), mx_, my_, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * c
+        brilho = (np.maximum(np.sin(fase), 0) ** 10 * env * 0.10 * np.exp(-r / 1200))[..., None]
+        img = img * mix(np.ones(3, np.float32), np.array([0.90, 0.99, 1.08], np.float32), env * 0.7) + brilho
+        return np.clip(img, 0, 1)
+
+    if k == 'luz':
+        # vazamento de luz quente: sai do azul do aquário pro sol do Velho Oeste
+        c = sm(lin(f, Tc - 0.09, Tc + 0.09))
+        img = render_tomada(i, f) * (1 - c) if c < 1 else 0
+        if c > 0:
+            img = img + render_tomada(i + 1, f) * c
+        env = math.exp(-((f - Tc) / 0.20) ** 2)
+        x = mix(-500, W + 500, p)
+        leak = np.zeros((H, W, 3), np.float32)
+        for (ox, oy, sx_, sy_, cor) in ((0, 700, 520, 900, (1.0, 0.52, 0.18)), (-260, 1300, 420, 700, (1.0, 0.30, 0.12)),
+                                        (240, 300, 380, 520, (1.0, 0.86, 0.52))):
+            g = np.exp(-(((gxx - x - ox) / sx_) ** 2 + ((gyy - oy) / sy_) ** 2))[..., None]
+            leak += g * np.array(cor, np.float32)
+        leak = np.clip(leak * env * 1.15, 0, 1)
+        return np.clip(1 - (1 - img) * (1 - leak), 0, 1)
+
+    if k == 'carta':
+        # a foto do Velho Oeste vira como uma carta e no verso está o reino medieval
         if lado == 'A':
-            p = lin(f, Tc - da, Tc)
-            return np.clip(render_tomada(i, f) + 0.7 * p, 0, 1)
+            q = lin(f, Tc - da, Tc); face = render_tomada(i, f)
+            ang = 90 * eic(q); s = mix(1.0, 0.84, sm(min(1, q * 1.7)))
+        else:
+            q = lin(f, Tc, Tc + db); face = render_tomada(i + 1, f)
+            ang = -90 * (1 - eoc(q)); s = mix(0.84, 1.0, sm(clamp(q * 1.3)))
+        fundo = cv2.resize(cv2.GaussianBlur(cv2.resize(face, (135, 240)), (0, 0), 9), (W, H)) * 0.30
+        rgb, a = pousar(cartao(face, 46), s, 0.0, math.radians(ang), 0.0, W / 2, H / 2, D=2200)
+        fundo = fundo * sombra(a, 0, 34, 40, 0.5)
+        return np.clip(rgb + fundo * (1 - a), 0, 1)
+
+    if k == 'apagar':
+        # as luzes se apagam (blecaute de teatro) e o palco acende de dentro pra fora
+        if lado == 'A':
+            q = lin(f, Tc - da, Tc)
+            return render_tomada(i, f) * (1 - eic(q)) ** 1.6
         q = lin(f, Tc, Tc + db)
-        img = render_tomada(i + 1, f)
-        return np.clip(img + 0.85 * (1 - eoc(q)), 0, 1)
+        Bm = render_tomada(i + 1, f)
+        L = lum(Bm)
+        th = mix(0.95, 0.0, eoc(q))
+        m = np.clip((L - th) / 0.22 + 0.2, 0, 1)
+        img = Bm * mix(m, 1.0, eoc(q) ** 2)
+        return bloom(img, 0.60, 0.45 * (1 - q), 30)
+
+    if k == 'foto':
+        # o show congela como foto (flash) e a câmera recua: é uma foto impressa em cima da mesa
+        if lado == 'A':
+            q = lin(f, Tc - da, Tc)
+            img = escalar(render_tomada(i, f), mix(1.0, ZOOM_FOTO, eio(q)), W / 2, H / 2)
+            return np.clip(img + 0.9 * lin(f, Tc - 0.07, Tc), 0, 1)
+        q = lin(f, Tc, Tc + db)
+        return np.clip(render_tomada(i + 1, f) + 0.9 * (1 - q) ** 2, 0, 1)
+
+    if k == 'entrar':
+        c = sm(lin(f, Tc - da, Tc))
+        return render_tomada(i, f) * (1 - c) + render_tomada(i + 1, f) * c
     return render_tomada(i if lado == 'A' else i + 1, f)
 
 
