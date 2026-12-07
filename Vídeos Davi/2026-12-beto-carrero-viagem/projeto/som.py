@@ -120,6 +120,59 @@ def brilho(dur=1.4):
     return reverb(out, 2.0, 0.5)
 
 
+def banda(x, f0, f1):
+    return sosfilt(butter(2, [f0, f1], 'bandpass', fs=SR, output='sos'), x)
+
+
+def papel_desliza(dur=0.46):
+    """Foto deslizando na mesa: chiado de papel na madeira, cresce até o pouso."""
+    n = int(dur * SR); t = np.linspace(0, 1, n)
+    x = banda(ruido(n), 1500, 7500) * (0.65 + 0.35 * np.abs(filtro(ruido(n), 'lowpass', 70)) * 3)
+    x = x * (t ** 1.4) * np.minimum(1, (1 - t) * 40)
+    return (x / (np.abs(x).max() + 1e-9)).astype(np.float32)
+
+
+def toque():
+    """Pouso da foto: batidinha seca de papel."""
+    n = int(0.09 * SR); tt = np.arange(n) / SR
+    x = np.sin(2 * np.pi * 170 * tt) * np.exp(-tt * 70) * 0.7 + filtro(ruido(n), 'highpass', 2500) * np.exp(-tt * 260) * 0.5
+    return (x / np.abs(x).max()).astype(np.float32)
+
+
+def obturador():
+    """Clique de câmera: duas lâminas (abre e fecha)."""
+    n = int(0.12 * SR); out = np.zeros(n, np.float32); tt = np.arange(n) / SR
+    for t0, g in ((0.0, 1.0), (0.048, 0.7)):
+        m = tt >= t0; u = tt[m] - t0
+        out[m] += (banda(ruido(m.sum()), 1800, 9000) * np.exp(-u * 700) + np.sin(2 * np.pi * 3300 * u) * np.exp(-u * 260) * 0.4) * g
+    return (out / np.abs(out).max()).astype(np.float32)
+
+
+def bolhas(dur=0.9):
+    n = int(dur * SR); out = np.zeros(n, np.float32); tt = np.arange(n) / SR
+    for k in range(16):
+        t0 = rng.uniform(0, dur * 0.85); f0 = rng.uniform(320, 950)
+        m = (tt >= t0) & (tt < t0 + 0.06); u = tt[m] - t0
+        out[m] += np.sin(2 * np.pi * f0 * (u + 9 * u * u)) * np.exp(-u * 70) * rng.uniform(0.4, 1)
+    out += filtro(rosa(n), 'lowpass', 500) * 0.05 * env(n, 0.3, 0.5, 1.2)
+    return (out / np.abs(out).max()).astype(np.float32)
+
+
+def desliga(dur=0.5):
+    """Luzes apagando: zumbido que cai."""
+    n = int(dur * SR); tt = np.arange(n) / SR
+    f = 150 * np.exp(-tt * 3.2) + 30
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 3) + filtro(ruido(n), 'lowpass', 400) * 0.25 * np.exp(-tt * 6)
+    return (x / np.abs(x).max()).astype(np.float32)
+
+
+def aba():
+    """Carta virando: lufada curta de papel."""
+    n = int(0.12 * SR); tt = np.arange(n) / SR
+    x = banda(ruido(n), 700, 3500) * np.sin(np.pi * np.minimum(1, tt / 0.12)) ** 2
+    return (x / np.abs(x).max()).astype(np.float32)
+
+
 def audio_clip(nome, s0, dur):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0, s0):.3f}', '-t', f'{dur:.3f}', '-i', f'{F.BASE}/norm/{nome}.mp4',
                           '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
@@ -156,21 +209,59 @@ por(brilho(1.6), B(22) - 0.05, db(-25))
 for i, tm in enumerate(F.T[:-1]):
     tipo = tm['saida'][0]; Tc = tm['f1']
     if tipo == 'whip':
-        por(whoosh(0.42, 400, 3000, 0.55, 0.4), Tc - 0.24, db(-24), pan=0.0)
-    elif tipo == 'zoom':
-        por(whoosh(0.75, 250, 3500, 0.62, 0.45), Tc - 0.48, db(-24))
+        por(whoosh(0.42, 400, 3000, 0.55, 0.4), Tc - 0.24, db(-24))
+    elif tipo == 'whipv':
+        por(whoosh(0.50, 300, 4200, 0.55, 0.4), Tc - 0.28, db(-23))
     elif tipo == 'zoomflash':   # entrada da virada: subida + impacto
-        sub = whoosh(1.0, 200, 5000, 0.92, 0.5)
-        por(sub, Tc - 0.95, db(-21))
+        por(whoosh(1.0, 200, 5000, 0.92, 0.5), Tc - 0.95, db(-21))
         por(impacto(), Tc, db(-17))
-    elif tipo == 'flash':
-        por(whoosh(0.5, 2000, 6000, 0.3, 0.35), Tc - 0.1, db(-30))
+    elif tipo == 'impressa':    # a foto vira papel e é jogada
+        por(whoosh(0.7, 2500, 600, 0.6, 0.45), Tc - 0.75, db(-33))
+        por(papel_desliza(0.30)[::-1].copy(), Tc - 0.06, db(-27), pan=-0.4)
+        por(whoosh(0.5, 900, 4500, 0.35, 0.4), Tc - 0.02, db(-26), pan=-0.5)
+    elif tipo == 'profundidade':
+        por(brilho(1.4), Tc - 0.55, db(-31))
+        por(whoosh(1.1, 300, 1600, 0.6, 0.5), Tc - 0.75, db(-31))
+    elif tipo == 'fumaca':
+        x = filtro(rosa(int(1.1 * SR)), 'lowpass', 1300) * env(int(1.1 * SR), 0.45, 0.5, 1.4)
+        por(x / np.abs(x).max(), Tc - 0.55, db(-25))
+    elif tipo == 'agua':
+        por(bolhas(0.9), Tc - 0.30, db(-29))
+        por(whoosh(0.8, 1800, 250, 0.45, 0.5), Tc - 0.38, db(-28))
+    elif tipo == 'luz':
+        por(whoosh(0.8, 160, 700, 0.5, 0.5), Tc - 0.40, db(-28))
+        por(brilho(1.2), Tc - 0.12, db(-31))
+    elif tipo == 'carta':
+        por(aba(), Tc - 0.16, db(-25), pan=0.3); por(aba(), Tc + 0.04, db(-27), pan=-0.3)
+    elif tipo == 'apagar':
+        por(desliga(0.5), Tc - 0.42, db(-24))
+        por(impacto(1.2), Tc + 0.02, db(-24)); por(brilho(1.2), Tc + 0.05, db(-30))
+    elif tipo == 'foto':        # clique da câmera, flash e a câmera recuando da foto
+        por(obturador(), Tc - 0.04, db(-21))
+        por(whoosh(1.1, 3000, 300, 0.30, 0.45), Tc + 0.04, db(-27))
+    elif tipo == 'entrar':      # mergulho na foto
+        por(whoosh(1.6, 180, 3000, 0.88, 0.5), Tc - 1.45, db(-27))
+        por(brilho(1.4), Tc - 0.08, db(-31))
+
+# painéis: cada um entra deslizando e no fim se abrem
+for tm in F.T:
+    if tm['tipo'] == 'paineis':
+        por(whoosh(0.40, 700, 3500, 0.75, 0.4), tm['cima']['entra'] - 0.06, db(-27), pan=0.5)
+        por(whoosh(0.40, 700, 3500, 0.75, 0.4), tm['baixo']['entra'] - 0.06, db(-27), pan=-0.5)
+        por(whoosh(0.55, 400, 2600, 0.7, 0.45), B(85.1), db(-27))
+
+# mesa: as fotos chegam deslizando e pousam na batida; a do avião é erguida
+for (nome, chega, pan) in (('coroa', B(121), -0.5), ('cavaleiros', B(122), 0.5), ('tirolesa', B(123), -0.4), ('aviao', B(124), 0.45)):
+    por(papel_desliza(0.46), chega - 0.46, db(-29), pan=pan)
+    por(toque(), chega - 0.01, db(-30), pan=pan)
+por(whoosh(0.9, 500, 2200, 0.5, 0.45), B(128.2), db(-31))     # a foto sai da mesa
+por(papel_desliza(0.35)[::-1].copy(), B(128.1), db(-33))
 
 # ---------------------------------------------------------------- som original dos clipes (só onde a velocidade é 1x)
-GANHO = {'WA0092': -13, 'WA0090': -7, 'WA0084': -15, 'WA0072': -14, 'WA0079': -15, 'WA0076': -11, 'WA0078': -12,
-         'WA0077': -13, 'WA0081': -11, 'WA0075': -10, 'WA0082': -11, 'WA0074': -9, 'WA0073': -20}
+GANHO = {'WA0092': -13, 'WA0090': -7, 'WA0084': -17, 'WA0072': -14, 'WA0079': -15, 'WA0076': -11, 'WA0078': -12,
+         'WA0077': -13, 'WA0081': -11, 'WA0075': -18, 'WA0082': -11, 'WA0074': -11, 'WA0073': -20}
 for tm in F.T:
-    if tm['tipo'] != 'video' or tm.get('memoria') or tm.get('final'):
+    if tm['tipo'] != 'video' or tm.get('final'):
         continue
     v0 = tm['vel']
     # trecho em 1x: do começo até o primeiro ponto em que a velocidade muda
@@ -185,8 +276,15 @@ for tm in F.T:
     x = audio_clip(tm['clip'], tm['s0'] - pre, fim1x + pre + 0.08)
     por(x, tm['f0'] - pre, db(GANHO[tm['clip']]))
 
-# fim: o ar da cabine volta bem baixinho enquanto escurece (fecha o ciclo da viagem)
-cab2 = cabine(4.0); por(cab2 * env(len(cab2), 0.45, 0.45, 1.5), 60.6, db(-30))
+# fim: a foto volta a 1x e a gente ouve o "tchau, tchau" de verdade; o ar da cabine volta bem baixinho
+tf = F.T[F.I_FINAL]
+t1x = 62.7
+s1x = F.tempo_fonte(t1x - tf['f0'], tf['s0'], tf['vel'])[0]
+x = audio_clip('WA0091', s1x, F.FIM - t1x)
+fi = int(0.35 * SR); x[:fi] *= np.linspace(0, 1, fi)[:, None]
+fo = int(1.2 * SR); x[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
+por(x, t1x, db(-9))
+cab2 = cabine(3.2); por(cab2 * env(len(cab2), 0.45, 0.5, 1.5), 63.0, db(-33))
 
 # ---------------------------------------------------------------- mix: música por cima, som dos clipes por baixo
 voz = np.stack([mixL, mixR], 1)

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Mesa de fotos</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Mesa de fotos do filme "Beto Carrero World — Uma viagem para guardar".
+// O show congela como foto impressa, a câmera recua e revela a mesa; as fotos da viagem chegam deslizando na batida,
+// a câmera passa por cima delas, a foto do avião levanta da mesa, ganha vida e a câmera entra nela.
+// Tempo = segundos do filme (window.render(t)). Tudo em centímetros.
+import * as THREE from 'three';
+import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
+
+const W = 1080, H = 1920, FOV = 38;
+const B = k => 3.0 + 0.22426 + 0.434748 * k;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const sm = t => t * t * (3 - 2 * t);
+const eoc = t => 1 - Math.pow(1 - t, 3);
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+const cam = new THREE.PerspectiveCamera(FOV, W / H, 0.5, 400);
+const TANV = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+
+// ---------------------------------------------------------------- carregamento
+const tl = new THREE.TextureLoader();
+const carregar = url => new Promise((ok, erro) => tl.load(url, ok, undefined, () => erro(new Error('falhou ' + url))));
+const aniso = renderer.capabilities.getMaxAnisotropy();
+
+async function iniciar() {
+  const info = await (await fetch('assets/fotos.json')).json();
+  const [cor, rug, nrm, papel] = await Promise.all(['madeira_cor.jpg', 'madeira_rug.jpg', 'madeira_nrm.png', 'papel.jpg'].map(n => carregar('assets/' + n)));
+  cor.colorSpace = THREE.SRGBColorSpace;
+  for (const t of [cor, rug, nrm]) { t.anisotropy = aniso; }
+  papel.wrapS = papel.wrapT = THREE.RepeatWrapping;
+
+  const exr = await new Promise((ok, erro) => new EXRLoader().load('hdri/apartment.exr', ok, undefined, erro));
+  exr.mapping = THREE.EquirectangularReflectionMapping;
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromEquirectangular(exr).texture;
+  scene.environmentIntensity = 0.10;
+
+  // mesa
+  const mesa = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshStandardMaterial({
+    map: cor, roughnessMap: rug, roughness: 1.0, normalMap: nrm, normalScale: new THREE.Vector2(0.45, 0.45), metalness: 0 }));
+  mesa.rotation.x = -Math.PI / 2; mesa.rotation.z = 0.12; mesa.receiveShadow = true;
+  scene.add(mesa);
+
+  // luz de abajur, quente, vinda de cima à esquerda
+  const abajur = new THREE.SpotLight(0xffe4c4, 3.4, 0, 0.52, 1.0, 0);
+  abajur.position.set(-30, 78, -12); abajur.target.position.set(4, 0, 6);
+  abajur.castShadow = true; abajur.shadow.mapSize.set(2048, 2048);
+  abajur.shadow.camera.near = 20; abajur.shadow.camera.far = 160;
+  abajur.shadow.radius = 7; abajur.shadow.blurSamples = 16; abajur.shadow.bias = -0.0004;
+  scene.add(abajur, abajur.target);
+  scene.add(new THREE.HemisphereLight(0x8fa3c4, 0x2a160c, 0.10));
+
+  // fotos impressas
+  const texs = {};
+  await Promise.all(Object.keys(info).filter(n => !n.startsWith('_')).map(async n => {
+    const t = await carregar('assets/' + n + '.jpg'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; texs[n] = t;
+  }));
+  VIVO = info._vivo;
+  texs.aviao = await quadroVivo(VIVO[0]);
+  for (const L of LAYOUT) {
+    const nome = L[0];
+    const formato = nome === 'aviao' ? '2:3' : info[nome];
+    FOTOS[nome] = criarFoto(texs[nome], formato, papel, L);
+  }
+  window.pronto = true;
+}
+
+// ---------------------------------------------------------------- foto impressa (papel + imagem brilhante, com curvatura)
+const FOTOS = {};
+let VIVO = null;
+const cacheVivo = new Map();
+async function quadroVivo(n) {
+  n = Math.max(VIVO[0], Math.min(VIVO[1], n));
+  if (cacheVivo.has(n)) return cacheVivo.get(n);
+  const t = await carregar(`assets/vivo/${String(n).padStart(5, '0')}.jpg`);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
+  cacheVivo.set(n, t);
+  if (cacheVivo.size > 6) { const k = cacheVivo.keys().next().value; cacheVivo.get(k).dispose(); cacheVivo.delete(k); }
+  return t;
+}
+
+function planoCurvo(w, h, sx, sz) {
+  const g = new THREE.PlaneGeometry(w, h, sx, sz); g.rotateX(-Math.PI / 2);
+  g.userData.base = g.attributes.position.array.slice();
+  return g;
+}
+function curvar(g, w, h, curva, dobra, ox = 0, oz = 0) {
+  // curva: borda levantando nas laterais (papel que ficou guardado); dobra: arco ao longo do comprimento (foto segurada)
+  const p = g.attributes.position.array, b = g.userData.base;
+  for (let i = 0; i < p.length; i += 3) {
+    const x = (b[i] + ox) / (w / 2), z = (b[i + 2] + oz) / (h / 2);
+    p[i + 1] = b[i + 1] + curva * x * x + dobra * (1 - z * z);
+  }
+  g.attributes.position.needsUpdate = true; g.computeVertexNormals();
+}
+
+function criarFoto(tex, formato, papel, L) {
+  const d = formato === '2:3' ? { pw: 10.3, ph: 15.0, iw: 9.4, ih: 14.1, oz: 0 } : { pw: 8.8, ph: 10.7, iw: 7.9, ih: 7.9, oz: -0.95 };
+  const g = new THREE.Group();
+  const gp = planoCurvo(d.pw, d.ph, 16, 24);
+  const papelMat = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: 0.86, bumpMap: papel, bumpScale: 0.6, envMapIntensity: 0.6 });
+  const mp = new THREE.Mesh(gp, papelMat); mp.castShadow = true; mp.receiveShadow = true;
+  const gi = planoCurvo(d.iw, d.ih, 16, 24); gi.translate(0, 0.012, d.oz);
+  gi.userData.base = gi.attributes.position.array.slice();
+  const imgMat = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.48, clearcoat: 0.18, clearcoatRoughness: 0.32,
+    emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0, envMapIntensity: 0.5 });
+  const mi = new THREE.Mesh(gi, imgMat); mi.receiveShadow = true;
+  g.add(mp, mi);
+  scene.add(g);
+  const f = { g, gp, gi, d, imgMat, L, curva: L[0] === 'palco' ? 0 : 0.10 + 0.08 * Math.abs(Math.sin(L[1] * 3.1 + L[2])) };
+  curvar(gp, d.pw, d.ph, f.curva, 0); curvar(gi, d.pw, d.ph, f.curva, 0, 0, d.oz);
+  return f;
+}
+
+// ---------------------------------------------------------------- disposição (x, z, giro em graus, camada; chegada: tempo de pouso e de onde vem)
+const LAYOUT = [
+  ['tirolesa_familia', 1.0, -31.0, 4, 0],
+  ['aeroporto', -17.5, -27.0, 9, 1],
+  ['passamos', 17.0, -29.5, -13, 1],
+  ['portal', -10.5, -14.5, -12, 2],
+  ['porta_aviao', 11.5, -15.5, 10, 3],
+  ['sorriso', -14.5, 5.5, 8, 2],
+  ['mae', 13.5, 6.5, -7, 2],
+  ['palco', 0.0, 0.0, 0, 4],
+  ['drift', 1.5, 18.5, 5, 3],
+  ['aquario', -15.5, 25.0, -16, 2],
+  ['cavalo', 15.5, 28.0, 14, 3],
+  ['coroa', -6.5, -7.5, -17, 6, B(121), [-60, -25]],
+  ['cavaleiros', 8.5, -5.0, 19, 7, B(122), [62, -10]],
+  ['tirolesa', -7.0, 15.0, 11, 8, B(123), [-55, 30]],
+  ['aviao', 9.0, 21.0, -9, 9, B(124), [58, 34]],
+];
+const DESLIZA = 0.46;
+
+// a foto do avião é pega: sai da mesa e fica de frente pra câmera
+const SEGURA = { P: V(8.6, 12.0, 30.0), N: V(0, 0.75, 0.66).normalize() };
+SEGURA.U = V(0, 0.66, -0.75).normalize();   // topo da imagem
+const DIST_FINAL = 7.05 / TANV;            // a imagem (14,1 cm) enche a altura da tela
+
+function quatDeBase(N, U) {
+  // eixo local Y = normal da foto, eixo local -Z = topo da imagem
+  const Y = N.clone().normalize(), Z = U.clone().negate().normalize(), X = new THREE.Vector3().crossVectors(Y, Z).normalize();
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
+}
+
+function posarFotos(t) {
+  for (const L of LAYOUT) {
+    const f = FOTOS[L[0]]; const [nome, x, z, giro, camada, chega, de] = L;
+    const y0 = 0.03 + camada * 0.035;
+    let px = x, pz = z, py = y0, ang = giro;
+    if (chega !== undefined) {
+      const q = lin(t, chega - DESLIZA, chega + 0.18);
+      const e = eoc(lin(t, chega - DESLIZA, chega));
+      const pos = lin(t, chega, chega + 0.18);
+      px = x + de[0] * (1 - e) + Math.sin(pos * Math.PI) * 0.35 * Math.sign(-de[0]);
+      pz = z + de[1] * (1 - e);
+      py = y0 + 0.9 * (1 - e) + Math.sin(pos * Math.PI) * 0.12;
+      ang = giro + 38 * (1 - e) * Math.sign(de[0]);
+      f.g.visible = q > 0;
+    }
+    f.g.position.set(px, py, pz);
+    f.g.quaternion.setFromAxisAngle(V(0, 1, 0), THREE.MathUtils.degToRad(-ang));
+    if (nome === 'aviao') {
+      // levanta (B128 → B131), arqueando o papel, e fica de frente pra câmera
+      const p = eio(lin(t, B(128), B(131.2)));
+      if (p > 0) {
+        const q0 = f.g.quaternion.clone(), q1 = quatDeBase(SEGURA.N, SEGURA.U);
+        const P0 = f.g.position.clone(), P1 = SEGURA.P;
+        const sobe = Math.sin(Math.PI * Math.min(1, p * 1.25)) * 4.0;
+        f.g.position.lerpVectors(P0, P1, p).add(V(0, sobe * (1 - p), 0));
+        f.g.quaternion.slerpQuaternions(q0, q1, eio(lin(t, B(128.4), B(131.2))));
+        const dobra = Math.sin(Math.PI * p) * 0.55;
+        const curva = f.curva * (1 - p);
+        curvar(f.gp, f.d.pw, f.d.ph, curva, dobra); curvar(f.gi, f.d.pw, f.d.ph, curva, dobra, 0, f.d.oz);
+        // perto da câmera a imagem vale por si (sem a luz do abajur): emenda limpa com o vídeo
+        const e = sm(lin(t, B(131.4), B(133.8)));
+        f.imgMat.emissiveIntensity = e; f.imgMat.color.setScalar(1 - e);
+        f.imgMat.clearcoat = 0.18 * (1 - e); f.imgMat.roughness = 0.48 + 0.45 * e;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- câmera (Hermite por chaves: movimento contínuo)
+function chavesCamera() {
+  const Cf = SEGURA.P.clone().addScaledVector(SEGURA.N, DIST_FINAL);
+  return [
+    { t: B(120), p: V(0, 0.03 + 4 * 0.035 + DIST_FINAL, 0.0001), a: V(0, 0, 0), u: V(0, 0, -1) },
+    { t: B(121.4), p: V(-2.5, 64, 21), a: V(0, 0, -2), u: V(0, 0, -1) },
+    { t: B(124.2), p: V(-4.5, 71, 30), a: V(1, 0, 1), u: V(0, 0, -1) },
+    { t: B(127.2), p: V(3.5, 47, 45), a: V(7.5, 0, 16), u: V(0.05, 0, -1) },
+    { t: B(129.6), p: V(8.0, 36, 49), a: V(8.8, 6, 26), u: V(0, 0.4, -1) },
+    { t: B(134), p: Cf, a: SEGURA.P.clone(), u: SEGURA.U.clone() },
+  ];
+}
+let CH = null;
+function hermite(keys, t, campo) {
+  if (t <= keys[0].t) return keys[0][campo].clone();
+  if (t >= keys[keys.length - 1].t) return keys[keys.length - 1][campo].clone();
+  let i = 0; while (t > keys[i + 1].t) i++;
+  const k0 = keys[i], k1 = keys[i + 1], dt = k1.t - k0.t, s = (t - k0.t) / dt;
+  const tg = j => {
+    if (j === 0 || j === keys.length - 1) return V(0, 0, 0);
+    return keys[j + 1][campo].clone().sub(keys[j - 1][campo]).divideScalar(keys[j + 1].t - keys[j - 1].t);
+  };
+  const m0 = tg(i).multiplyScalar(dt), m1 = tg(i + 1).multiplyScalar(dt);
+  const s2 = s * s, s3 = s2 * s;
+  return k0[campo].clone().multiplyScalar(2 * s3 - 3 * s2 + 1).add(m0.multiplyScalar(s3 - 2 * s2 + s))
+    .add(k1[campo].clone().multiplyScalar(-2 * s3 + 3 * s2)).add(m1.multiplyScalar(s3 - s2));
+}
+
+// ---------------------------------------------------------------- profundidade de campo (pós-processo)
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+rt.depthTexture = new THREE.DepthTexture(W, H); rt.depthTexture.type = THREE.FloatType;
+const pos = new THREE.ShaderMaterial({
+  uniforms: { tCor: { value: rt.texture }, tProf: { value: rt.depthTexture }, perto: { value: cam.near }, longe: { value: cam.far },
+    foco: { value: 60 }, abertura: { value: 0 }, raioMax: { value: 24 }, res: { value: new THREE.Vector2(W, H) }, giro: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+  fragmentShader: `
+    uniform sampler2D tCor, tProf; uniform float perto, longe, foco, abertura, raioMax, giro; uniform vec2 res; varying vec2 vUv;
+    float linZ(float d){ float z = d * 2.0 - 1.0; return 2.0 * perto * longe / (longe + perto - z * (longe - perto)); }
+    float coc(float z){ return min(raioMax, abertura * abs(1.0 / foco - 1.0 / z)); }
+    void main(){
+      float zc = linZ(texture2D(tProf, vUv).x); float cc = coc(zc);
+      vec3 acc = texture2D(tCor, vUv).rgb; float ws = 1.0;
+      if (abertura > 0.0) {
+        for (int i = 1; i < 72; i++) {
+          float r = raioMax * sqrt(float(i) / 72.0); float a = float(i) * 2.39996323 + giro;
+          vec2 o = vec2(cos(a), sin(a)) * r / res;
+          float zs = linZ(texture2D(tProf, vUv + o).x); float cs = coc(zs);
+          float c = zs > zc ? min(cs, cc) : cs;
+          float w = smoothstep(r - 1.5, r + 1.5, c);
+          acc += texture2D(tCor, vUv + o).rgb * w; ws += w;
+        }
+      }
+      vec3 col = acc / ws;
+      vec3 om = 0.82 + 0.18 * (1.0 - exp(-(col - 0.82) / 0.18));   // ombro suave nos altos
+      col = mix(col, om, step(0.82, col));
+      gl_FragColor = vec4(col, 1.0);
+      #include <colorspace_fragment>
+    }`,
+  depthTest: false, depthWrite: false,
+});
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pos);
+const cenaPos = new THREE.Scene(); cenaPos.add(quad);
+const camPos = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+// ---------------------------------------------------------------- quadro
+window.rapido = t => (t < B(124.8)) || (t > B(127.6));
+window.render = async (t, sub = 0) => {
+  if (!CH) CH = chavesCamera();
+  posarFotos(t);
+  const n = Math.round(t * 30);
+  const fa = FOTOS.aviao;
+  const tex = await quadroVivo(n);
+  if (fa.imgMat.map !== tex) { fa.imgMat.map = tex; fa.imgMat.emissiveMap = tex; fa.imgMat.needsUpdate = true; }
+  cam.position.copy(hermite(CH, t, 'p'));
+  cam.up.copy(hermite(CH, t, 'u').normalize());
+  const alvo = hermite(CH, t, 'a');
+  cam.lookAt(alvo);
+  // foco: no ponto para onde a câmera olha; na foto erguida, nela
+  const pega = lin(t, B(128), B(130));
+  const pf = alvo.clone().lerp(fa.g.position, pega);
+  pos.uniforms.foco.value = cam.position.distanceTo(pf);
+  const ab = 2000 * sm(lin(t, B(120.15), B(121.2))) + 1400 * sm(lin(t, B(127.5), B(130))) ;
+  pos.uniforms.abertura.value = ab * (1 - sm(lin(t, B(132.2), B(133.7))));
+  pos.uniforms.giro.value = sub * 2.1;
+  renderer.setRenderTarget(rt); renderer.render(scene, cam);
+  renderer.setRenderTarget(null); renderer.render(cenaPos, camPos);
+};
+
+iniciar().catch(e => { window.erro = String(e && e.stack || e); });
+</script>
+</body></html>
