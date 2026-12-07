@@ -149,8 +149,14 @@ def main() -> None:
             responder(None, erro={"code": -32700, "message": "JSON inválido"})
             continue
         for item in msg if isinstance(msg, list) else [msg]:
-            if isinstance(item, dict):
+            if not isinstance(item, dict):
+                continue
+            try:
                 tratar(item)
+            except Exception as e:  # uma mensagem estranha não derruba o servidor
+                aviso(f"erro ao tratar mensagem: {type(e).__name__}")
+                if item.get("id") is not None:
+                    responder(item.get("id"), erro={"code": -32603, "message": "erro interno"})
 
 
 if __name__ == "__main__":
