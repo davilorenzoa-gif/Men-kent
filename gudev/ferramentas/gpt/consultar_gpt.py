@@ -65,6 +65,18 @@ NOMES_BLOQUEADOS = re.compile(
 PADRAO_CHAVE = re.compile(r"(sk-[A-Za-z0-9_\-*]{6,}|Bearer\s+[A-Za-z0-9_\-.]{8,})")
 
 
+# Preço do gpt-5.4-mini em US$ por 1 milhão de tokens (sites de terceiros em 12/2026;
+# conferir em developers.openai.com/pricing). Só pra estimativa do modo seco.
+PRECO_US_POR_MILHAO = {"gpt-5.4-mini": (0.75, 4.50), "gpt-5.4-nano": (0.20, 1.25)}
+
+
+class _SemRedirecionar(urllib.request.HTTPRedirectHandler):
+    """Nunca segue redirecionamento: o cabeçalho Authorization iria junto pra outro endereço."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ErroConsulta(f"a OpenAI pediu redirecionamento ({code}); recusado por segurança")
+
+
 class ErroConsulta(Exception):
     """Erro com mensagem já limpa (sem chave) pra mostrar ao usuário."""
 
@@ -134,25 +146,49 @@ def consultar(
     arquivos: list[str] | None = None,
     modelo: str | None = None,
     esforco: str | None = None,
+    max_saida: int = MAX_SAIDA_TOKENS,
+    seco: bool = False,
 ) -> dict:
-    """Faz a consulta e devolve {texto, modelo, tokens_entrada, tokens_saida, segundos}."""
+    """Faz a consulta e devolve {texto, modelo, tokens_entrada, tokens_saida, segundos}.
+
+    seco=True: não chama a rede; devolve o corpo da requisição (sem o cabeçalho da chave)
+    e o custo máximo estimado.
+    """
     if not pergunta or not pergunta.strip():
         raise ErroConsulta("a pergunta está vazia")
     if modo not in INSTRUCOES_MODO:
         raise ErroConsulta(f"modo '{modo}' não existe; use: {', '.join(INSTRUCOES_MODO)}")
     if esforco and esforco not in ESFORCOS:
         raise ErroConsulta(f"esforço '{esforco}' não existe; use: {', '.join(ESFORCOS)}")
+    if not 16 <= int(max_saida) <= MAX_SAIDA_TOKENS:
+        raise ErroConsulta(f"max_saida precisa estar entre 16 e {MAX_SAIDA_TOKENS}")
 
     modelo = (modelo or os.environ.get("OPENAI_MODEL") or MODELO_PADRAO).strip()
     corpo = {
         "model": modelo,
         "instructions": INSTRUCOES_BASE + "\n\n" + INSTRUCOES_MODO[modo],
         "input": montar_entrada(pergunta, trecho, arquivos),
-        "max_output_tokens": MAX_SAIDA_TOKENS,
+        "max_output_tokens": int(max_saida),
         "store": False,
     }
     if esforco:
         corpo["reasoning"] = {"effort": esforco}
+
+    if seco:
+        texto_total = corpo["instructions"] + corpo["input"]
+        tokens_entrada = len(texto_total) // 3 + 20  # estimativa folgada (~3 caracteres por token em PT)
+        preco = PRECO_US_POR_MILHAO.get(modelo)
+        custo = (
+            round((tokens_entrada * preco[0] + corpo["max_output_tokens"] * preco[1]) / 1e6, 5) if preco else None
+        )
+        return {
+            "texto": json.dumps({"url": API_URL, "corpo": corpo}, ensure_ascii=False, indent=2),
+            "modelo": modelo,
+            "tokens_entrada": f"~{tokens_entrada} (estimado)",
+            "tokens_saida": f"até {corpo['max_output_tokens']}",
+            "segundos": 0,
+            "custo_maximo_us": custo,
+        }
 
     # Na nuvem o proxy troca esse valor pela chave de verdade. Fora dela, usa OPENAI_API_KEY.
     chave = os.environ.get("OPENAI_API_KEY") or "proxy-injected"
@@ -167,7 +203,8 @@ def consultar(
 
     inicio = time.monotonic()
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_S, context=contexto) as r:
+        abridor = urllib.request.build_opener(urllib.request.HTTPSHandler(context=contexto), _SemRedirecionar)
+        with abridor.open(req, timeout=TIMEOUT_S) as r:
             resposta = json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         try:
@@ -222,15 +259,24 @@ def main() -> int:
     ap.add_argument("--arquivo", action="append", default=[], help="arquivo de texto do repo (pode repetir)")
     ap.add_argument("--modelo", default=None, help=f"padrão: $OPENAI_MODEL ou {MODELO_PADRAO}")
     ap.add_argument("--esforco", choices=ESFORCOS, default=None, help="esforço de raciocínio")
+    ap.add_argument("--max-saida", type=int, default=MAX_SAIDA_TOKENS, help="teto de tokens de saída")
+    ap.add_argument("--seco", action="store_true", help="não chama a rede: mostra a requisição e o custo máximo")
     a = ap.parse_args()
     trecho = sys.stdin.read() if a.trecho == "-" else a.trecho
     try:
-        r = consultar(a.pergunta, a.modo, trecho, a.arquivo, a.modelo, a.esforco)
+        r = consultar(a.pergunta, a.modo, trecho, a.arquivo, a.modelo, a.esforco, a.max_saida, a.seco)
     except ErroConsulta as e:
         print(f"erro: {e}", file=sys.stderr)
         return 1
     print(r["texto"])
     print("\n" + rodape(r), file=sys.stderr)
+    if a.seco:
+        custo = r.get("custo_maximo_us")
+        print(
+            "modo seco: nada foi enviado. Custo máximo estimado: "
+            + (f"US$ {custo}" if custo is not None else "sem preço cadastrado pra esse modelo"),
+            file=sys.stderr,
+        )
     return 0
 
 
