@@ -341,3 +341,10 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Primeiro o mundo físico:** em filme de maquete, mostrar mesa, borda e régua cedo; o espectador só acredita na escala se vir o objeto que a define. Luz própria pra mesa (luminária baixa) e madeira clara o bastante pra ter textura no escuro.
 - **Dominante de cor se mede, não se chuta:** pegar uma superfície de cor conhecida (parede creme) e ler o RGB do quadro. Magenta = verde faltando. Causa comum: HDRI de amanhecer rosado refletindo em tudo; baixar o reflexo do HDRI e subir um preenchimento neutro resolve melhor que só o grade.
 - **Objeto de baixo polígono ao lado de um modelo bom** denuncia o falso; tirar o fraco (havia dois Fuscas no mesmo plano).
+
+### Site WebGL com foto real: Dioptria (07/12/2026)
+- **Foto real sem banco de imagem:** a busca do Unsplash tem verificação de navegador (não tentar passar por ela). Caminho que funciona: achar o nome do arquivo do Commons pela busca na web e baixar a miniatura `upload.wikimedia.org/wikipedia/commons/thumb/<md5[0]>/<md5[:2]>/<Nome>/1280px-<Nome>` (md5 do nome com `_` no lugar de espaço), User-Agent próprio e 6 a 20 s entre pedidos. 1280 quase sempre passa; 1920 às vezes dá 429. Licença e autor: página `commons.wikimedia.org/wiki/File:<Nome>` (procurar ">Author<" e "CC"), crédito no rodapé.
+- **`smoothstep(a, b, x)` com a > b é indefinido no GLSL.** Funciona em umas GPUs e some em outras. Pra borda invertida, usar `1. - smoothstep(b, a, x)`.
+- **QA de shader pesado no Playwright:** o SwiftShader daqui roda a 2 quadros/s em 1440×900, e as transições ficam pela metade no print. Pôr um `?leve` no site (menos amostras, menos pixels) e esperar o estado assentar lendo as variáveis da página antes do print, em vez de `waitForTimeout` fixo.
+- **Título letra por letra:** cada letra em `inline-block` deixa o navegador quebrar a linha no meio da palavra ("do j / eito"). Agrupar as letras de cada palavra num `span` com `white-space:nowrap`.
+- **Botão flutuante do WhatsApp no celular** cobre o 2º botão do topo: esconder no topo e nos painéis interativos (eles têm CTA próprio).

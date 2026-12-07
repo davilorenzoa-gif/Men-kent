@@ -174,6 +174,7 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - **Lustro:** estética automotiva fictícia (`sites/lustro-estetica/`, v1 em `sites/estetica-lustro/`).
 - **Faixa Vermelha:** garagem de seminovos fictícia (`sites/faixa-vermelha/`).
 - **Poente:** garagem fictícia de clássicos esportivos (`sites/poente/`, 03/12/2026). Teste do "escolher efeito sozinho": estrada do pôr do sol até a noite, poça de chuva que espelha o carro, cromo líquido na cor do carro. v2: carros desenhados trocados por fotos reais recortadas (911 GT3 RS, Fusca, F8) com rodas girando. Conceito, nunca case.
+- **Dioptria:** ótica fictícia (`sites/dioptria/`, 07/12/2026), pedido "site de sua escolha com referências realistas". A rua de São Paulo (fotos reais do Wikimedia) é o site: lente de prova que foca a rua, "1 ou 2?" com régua TABO, antirreflexo/fotossensível/polarizado na própria cena. Conceito, nunca case; o agendar abre o WhatsApp sem número, o "Quero um site assim" vai pra GuDev.
 - **Fornalha:** padaria fictícia (`sites/fornalha/`, salva do artifact em 10/11).
 - **Lume:** joalheria de alianças fictícia, conceito pro Instagram com aliança em 3D (`sites/lume/`, 11/11/2026).
 - **Retícula:** estúdio de risografia fictício, conceito feito pelo Claude com liberdade total (`sites/reticula/`, 13/11/2026). Shader de retícula, cartaz em camadas e prova de cor. Falta o Davi ver no celular de verdade.
