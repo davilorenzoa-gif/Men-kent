@@ -214,3 +214,12 @@ Ordem sugerida: 5, 1, 8, depois intercalar Google (2, 3, 6) com site (4, 7, 9).
 
 ### Prompt original (06/12/2026)
 `gudev/videos/porta-aberta/PROMPT.md`. Ideia do Claude: quarteirão em maquete (tilt-shift) vive 24 h em 30 s num plano-sequência sem corte; as portas de aço descem, a rua dorme e os sites atendem ("Sua loja fecha. Seu site não."). Trilha original feita com os sons da rua (porta = bumbo, pingo = chimbal, toque = palma). Momento-chave: o mesmo objeto reage no site e na maquete no mesmo quadro. Pra produzir: "faz o vídeo do PROMPT da porta aberta".
+
+## Wan 2.2: vídeo de IA aberto, como Skill (07/12/2026)
+
+Alternativa aberta ao Google Flow/Veo e ao Higgsfield pros clipes de IA (comercial de cliente, Reels, planos de carro/obra/produto). Skill em `.claude/skills/wan-2-2-video-generation/`.
+- **Quando usar:** quando tiver GPU (RTX 4090 roda o modelo 5B), um ComfyUI ou crédito na API da Alibaba. Sem isso, a skill ainda faz o roteiro em clipes, os prompts e o QA, e os prompts servem de base pro Flow.
+- **Regra de ouro:** produto, carro e prédio do cliente entram como **foto (I2V)**, nunca descritos; texto e logo só na edição; 1 movimento de câmera por clipe; luz decidida uma vez e repetida.
+- **Fluxo:** `wan_plan.py` (roteiro → plano) → gerar → `wan_qa.py --sheet --last-frame` (o último quadro emenda o próximo clipe) → edição.
+- Licença Apache 2.0 (uso comercial ok); a música e as imagens de entrada continuam precisando de direito de uso.
+
