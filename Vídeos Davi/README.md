@@ -14,6 +14,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-11-gojo-distractions/` | Speed edit estilo tutorial de Photoshop no Gojo, mesma estrutura e música ("Distractions") da referência: letra escrita dentro das cenas (óculos, testa, braços abertos), Gojo saindo da tela do PC, pôster vermelho com card da música | v1 |
 | `2026-11-ferrari-speed-ramp/` | Edit 9:16 de uma LaFerrari no estilo do tutorial de CapCut: rampa de velocidade 6x→0,1x e volta de ré, carro recortado do próximo plano entrando por cima, cortes na batida, música do tutorial sem a narração (Spleeter) | v1 |
 | `2026-11-africa-documentario/` | Trabalho escolar: documentário "África: entre crises e transformações" (7 min 22 s, 16:9) a partir de 4 áudios do grupo: globo de satélite com zoom, mapas, fotos reais com paralaxe, manchetes e números checados, legendas, trilha sintetizada | v2 (com a parte do Paulin; faltam os nomes dos capítulos I e II) |
+| `2026-12-beto-carrero-viagem/` | Filme de viagem da família "Beto Carrero World — Uma viagem para guardar" (64,6 s, 9:16): mapa escuro com avião e rota até Penha-SC, janela do avião que leva às imagens reais, título no drop da música, paralaxe 2.5D nas fotos, câmera lenta por fluxo óptico, frase final "Os melhores momentos não ficam no destino. Ficam na memória." Música: "Viva La Vida" (referência do Davi). **Só o código no repo: os vídeos mostram crianças** | v1 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
@@ -42,6 +43,15 @@ Tudo roda numa pasta de trabalho temporária (`$T`), fora do repositório. No re
 - **Zoom com blur:** usar 6 cópias com passo pequeno. Com 3 cópias aparece imagem tripla.
 - **Tamanho do arquivo:** o granulado deixa o arquivo pesado. Pra mandar pro celular, `-crf 21`; pra guardar no repositório, `-crf 25`.
 - **Tempo de render:** 25 s em 1080p levam cerca de 2 min com 4 processos.
+
+## Filme de viagem com vídeos de família
+
+Motor em `2026-12-beto-carrero-viagem/projeto/` (ver o README de lá).
+- **Privacidade:** vídeo de família com crianças nunca entra no repositório (ele é público). Fica só o código; o filme vai direto na conversa.
+- **Vídeo do celular deitado:** quase todo vídeo do WhatsApp vem com metadado de rotação. Reencodar com a rotação aplicada antes de qualquer análise.
+- **Ordem da história:** transcrever a fala dos clipes (Whisper small pelo sherpa-onnx). A fala decide trecho e posição melhor que a imagem ("tchau tchau" virou o plano final).
+- **Música baixada do TikTok:** tem o jingle no fim. Cortar antes.
+- **Fotos paradas:** paralaxe 2.5D com o Depth Anything V2 small em ONNX (entrada fixa 518×518) e Ken Burns lento. Nunca zoom rápido em foto de família.
 
 ## Whiteboard animation (mão desenhando no quadro)
 
