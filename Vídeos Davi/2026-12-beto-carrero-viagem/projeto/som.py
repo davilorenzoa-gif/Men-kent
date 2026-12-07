@@ -196,11 +196,10 @@ a, b = int(B(36) * SR), int(B(43.6) * SR)
 duck[a:b] = db(-3)
 r = int(0.25 * SR); duck[a - r:a] = np.linspace(1, db(-3), r); duck[b:b + r] = np.linspace(db(-3), 1, r)
 saida = musica * duck[:, None] + voz
-saida = saida / max(1e-6, np.abs(saida).max()) * 0.9
+saida = saida / max(1e-6, np.abs(saida).max()) * 0.86   # pico em −1,3 dBFS: a mixagem já fica perto de −14 LUFS
 sys.stdout.write(f'pico {np.abs(saida).max():.2f}\n')
 import soundfile as sf
 sf.write(sys.argv[1] + '.pre.wav', saida, SR, subtype='FLOAT')
-# volume padrão de rede social e limitador
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1] + '.pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11', '-ar', str(SR),
-                '-c:a', 'pcm_s16le', sys.argv[1]], check=True)
+# só ganho fixo: o loudnorm de uma passada é dinâmico e achatava tudo (a tela preta ficava tão alta quanto o refrão)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1] + '.pre.wav', '-ar', str(SR), '-c:a', 'pcm_s16le', sys.argv[1]], check=True)
 print('ok', sys.argv[1])
