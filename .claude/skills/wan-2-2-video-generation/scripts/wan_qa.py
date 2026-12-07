@@ -98,8 +98,9 @@ def contact_sheet(path, meta, out, n=12, cols=4):
     rows = (n + cols - 1) // cols
     step = max(1, meta["frames"] // n) if meta["frames"] else 1
     w = 480 if meta["width"] >= meta["height"] else 270
-    vf = (f"select='not(mod(n\\,{step}))',scale={w}:-2,"
-          f"drawtext=text='%{{n}}':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6,"
+    # drawtext antes do select: o numero e o quadro real do clipe
+    vf = (f"drawtext=text='%{{n}}':x=8:y=8:fontsize=40:fontcolor=white:box=1:"
+          f"boxcolor=black@0.6,select='not(mod(n\\,{step}))',scale={w}:-2,"
           f"tile={cols}x{rows}")
     r = run(["ffmpeg", "-hide_banner", "-y", "-i", str(path), "-vf", vf,
              "-frames:v", "1", str(out)])
@@ -159,6 +160,10 @@ def main():
         meta = probe(p)
         frz, jumps = freezes(p), scene_jumps(p)
         flk = flicker(luma_series(p))
+        # salto de brilho no mesmo quadro de um corte ja contado: nao e cintilacao
+        cut_frames = {round(t * meta["fps"]) for t in jumps}
+        flk["saltos"] = [f for f in flk["saltos"]
+                         if not any(abs(f - c) <= 1 for c in cut_frames)]
         status, probs = verdict(meta, frz, jumps, flk,
                                 {"fps": a.expect_fps, "size": a.expect_size})
         item = {"arquivo": str(p), **meta, "congelamentos": frz, "saltos_de_cena_s": jumps,

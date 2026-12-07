@@ -137,7 +137,7 @@ def command_for(backend, c, plan_dir):
             return None, ("generate.py oficial nao tem primeiro+ultimo quadro. "
                           "Use ComfyUI (video_wan2_2_14B_flf2v) ou API (wan2.2-kf2v-flash).")
         cmd = ["python3", "scripts/wan_local.py", "--task", c["task"], "--size", c["size"],
-               "--ckpt-dir", "$WAN_CKPT", "--frame-num", str(c["frame_num"]),
+               "--models-dir", "$WAN_MODELS", "--frame-num", str(c["frame_num"]),
                "--prompt", c["prompt"], "--save-file", c["output"]]
         if c.get("imagem"):
             cmd += ["--image", c["imagem"]]
@@ -145,7 +145,7 @@ def command_for(backend, c, plan_dir):
             cmd += ["--seed", str(c["seed"])]
         note = ("generate.py oficial nao tem flag de negativo: usa o negativo padrao "
                 "da Wan. O 'negativo_extra' so vale em ComfyUI, API ou Diffusers.")
-        return shlex.join(cmd).replace("'$WAN_CKPT'", "$WAN_CKPT"), note
+        return shlex.join(cmd).replace("'$WAN_MODELS'", "$WAN_MODELS"), note
     if backend == "api":
         if c["task"] == "flf2v":
             cmd = ["python3", "scripts/wan_api.py", "kf2v", "--model", "wan2.2-kf2v-flash",
@@ -177,7 +177,22 @@ def command_for(backend, c, plan_dir):
     raise ValueError(backend)
 
 
-def build(plan_src: dict, backend: str, outdir: Path):
+def missing_inputs(clip, base_dir):
+    """Fotos de entrada que ainda nao existem (o quadro do continua_de e gerado depois)."""
+    if base_dir is None:
+        return []
+    out = []
+    for key in ("imagem", "imagem_final"):
+        v = clip.get(key)
+        if v and not v.startswith(("http://", "https://")):
+            p = Path(v).expanduser()
+            if not (p if p.is_absolute() else base_dir / p).exists():
+                out.append(f"{key} '{v}' ainda nao existe (relativo ao roteiro): "
+                           "providenciar a foto real antes de gerar este clipe.")
+    return out
+
+
+def build(plan_src: dict, backend: str, outdir: Path, base_dir: Path | None = None):
     style = plan_src.get("estilo", {})
     default_model = plan_src.get("modelo", "A14B")
     fmt = plan_src.get("formato", "16:9")
@@ -217,7 +232,7 @@ def build(plan_src: dict, backend: str, outdir: Path):
                                "i2v-A14B": "video_wan2_2_14B_i2v",
                                "ti2v-5B": "video_wan2_2_5B_ti2v",
                                "flf2v": "video_wan2_2_14B_flf2v"}[task],
-            "avisos": lint(clip, prompt, bad, is_i2v),
+            "avisos": lint(clip, prompt, bad, is_i2v) + missing_inputs(clip, base_dir),
         }
         cmd, note = command_for(backend, c, outdir)
         c["comando"], c["nota_backend"] = cmd, note
@@ -271,7 +286,7 @@ def main():
     backend = a.backend or src.get("backend", "comfyui")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    plan, errors = build(src, backend, out)
+    plan, errors = build(src, backend, out, Path(a.roteiro).resolve().parent)
     (out / "plano.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2))
     (out / "plano.md").write_text(to_markdown(plan, errors))
     nwarn = sum(len(c["avisos"]) for c in plan["clips"])
