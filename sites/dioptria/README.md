@@ -2,7 +2,7 @@
 
 Pedido do Davi (07/12/2026): "faz um site de sua escolha com referências realistas, efeitos legais e etc pra eu ver como está".
 
-**Prévia pro celular:** `dioptria-arquivo-unico.html` (1,5 MB, abre offline). Gerar de novo depois de mexer: `python3 sites/dioptria/montar.py`.
+**Prévia pro celular:** `dioptria-arquivo-unico.html` (2.0, 1,6 MB, abre offline). A 1ª versão ficou em `dioptria-v1-arquivo-unico.html`. Gerar de novo depois de mexer: `python3 sites/dioptria/montar.py`.
 
 ## Ideia
 Uma ótica de bairro onde **a rua é o site**: uma foto real de São Paulo fica fixa em tela cheia, desfocada como a visão de quem precisa de óculos, e cada seção muda o que a lente faz com ela. WebGL2 puro, sem biblioteca, 1 HTML.
@@ -17,8 +17,18 @@ Uma ótica de bairro onde **a rua é o site**: uma foto real de São Paulo fica 
 
 Apoio: armações com uma foto real de óculos (marca apagada da haste) sobre a rua desfocada, e pelas lentes dos óculos a rua fica nítida (máscara das lentes tirada da própria foto).
 
+## 2.0 (07/12/2026, "ficou incrível, faz uma 2.0 ainda melhor")
+- **Abrir os olhos:** pálpebras em CSS piscam e a rua vai do borrão total até o foco; a lente de prova cai do alto com um quique e um clique.
+- **Desfoque de foto de verdade:** 2 passes (meia resolução + composição), até 64 amostras, olho de gato na borda da tela, borda do disco mais acesa, franja de cor.
+- **Rack focus:** toda troca de cena desfoca, troca a foto no pico e volta ao foco (a lente e os óculos também desfocam junto).
+- **Refrator:** o 1 ou 2 acontece dentro do aparelho (SVG do tamanho da tela): disco gira 15° a cada 0,25 D, visor com o grau, indicador do eixo. Cliques sintetizados (WebAudio) ao alternar, escolher e girar a régua; botão de mudo no topo.
+- **Capítulo novo "À noite, o grau aparece":** Marginal Pinheiros à noite. Sem óculos (bolas de luz e riscos de astigmatismo), óculos comum (fantasmas das luzes refletidos na lente + borda da armação no canto do olho), com antirreflexo (limpo). O antirreflexo saiu das Lentes e veio pra cá, onde ele faz sentido.
+- **Multifocal** no lugar do AR nas Lentes: em cima longe, embaixo perto (+adição), corredor que estreita com a adição, distorção nos cantos de baixo, mapa da lente opcional, LONGE/MEIO/PERTO no aro.
+- **Óculos que seguem o mouse** com mola e inclinação (no toque ficam parados).
+- Tablet em pé ganhou o layout do celular (abertura em cima, ficha embaixo).
+
 ## Técnica (pra reaproveitar)
-- Desfoque com espiral de ouro (44 amostras no PC, 28 no celular, cai sozinho se ficar pesado) + `textureLod` no mipmap do tamanho certo do passo: desfoque grande e barato. Peso extra pra pixel claro = bokeh.
+- Desfoque com espiral de ouro (2.0: 64 amostras no PC, 40 no celular, em meia resolução, cai sozinho se ficar pesado) + `textureLod` no mipmap do tamanho certo do passo: desfoque grande e barato. Peso extra pra pixel claro = bokeh.
 - Astigmatismo = o mesmo disco esticado numa direção (gira, escala, desgira).
 - Foto "cobre" a tela com sobra de 7% pra andar com o ponteiro.
 - Aro de metal e cabo em SVG por cima (nítido em qualquer tela); o vidro é do shader. Os dois andam pela mesma mola.
@@ -30,6 +40,7 @@ Apoio: armações com uma foto real de óculos (marca apagada da haste) sobre a 
 |---|---|---|
 | `img/rua-santana.webp` | Candy store in Santana, São Paulo (Wilfredor) | CC BY-SA 4.0 |
 | `img/rua-liberdade.webp` | Liberdade of Sao Paulo | CC0 |
+| `img/noite-marginal.webp` | Traffic jam Marginal Pinheiros 6122 SAO 07 2009 (Mario Roberto Duran Ortiz, Mariordo) | CC BY-SA 3.0 |
 | `img/lago.webp` | Mallnitz Stappitzer See Wasseroberfläche 02 (Uoaei1) | CC BY-SA 4.0 |
 | `img/oculos.webp`, `img/oculos-lentes.png` | Reading-Glasses (Evan-Amos), logo da marca apagado | Domínio público |
 

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dioptria · Ótica e exame de vista (conceito GuDev)</title>
-<meta name="description" content="Ótica de bairro com exame de vista, lentes e armações. Passe a lente pela rua, faça o 1 ou 2 e veja como cada lente funciona. Conceito da GuDev.">
+<meta name="description" content="Ótica de bairro com exame de vista, lentes e armações. Passe a lente pela rua, faça o 1 ou 2 no refrator, veja a noite com e sem antirreflexo. Conceito da GuDev.">
 <meta name="theme-color" content="#121212">
 <meta property="og:title" content="Dioptria · Veja a rua do jeito que ela é">
-<meta property="og:description" content="Passe a lente pela rua, faça o 1 ou 2 e veja como cada lente funciona.">
+<meta property="og:description" content="Passe a lente pela rua, faça o 1 ou 2 no refrator e veja como cada lente funciona.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23121212' stroke-width='4'/%3E%3Cpath d='M23 23l6 6' stroke='%23121212' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230B7A4B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
 :root{
   --papel:#F3F0E8; --papel-2:#E7E2D6; --tinta:#121212; --tinta-2:#4a4740;
   --vermelho:#C8102E; --verde:#0B7A4B; --verde-2:#09653E;
-  --metal:#9aa0a6; --linha:rgba(18,18,18,.14);
+  --linha:rgba(18,18,18,.14);
   --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --raio:14px;
@@ -35,20 +35,35 @@ a{color:inherit}
 #cena-reserva{object-fit:cover;filter:blur(10px);transform:scale(1.06);display:none}
 .sem-webgl #cena{display:none}
 .sem-webgl #cena-reserva{display:block}
-#aro{position:fixed;left:0;top:0;z-index:1;pointer-events:none;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity .5s}
-#aro.on{opacity:1}
+#aro,#foropter{position:fixed;left:0;top:0;z-index:1;pointer-events:none}
+#aro{transform-origin:0 0;will-change:transform;opacity:0}
+#foropter{width:100vw;height:100vh;opacity:0;transform-origin:var(--fx,50%) var(--fy,50%);will-change:opacity,transform}
+#foropter .dial{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .sem-webgl #aro{display:none}
+
+/* abrir os olhos */
+#palpebras{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#palpebras i{position:absolute;left:-25vw;width:150vw;height:56vh;background:#070707;filter:blur(14px)}
+#palpebras i:first-child{top:-4vh;border-radius:0 0 50% 50%/0 0 100% 100%;animation:sobe 1.7s cubic-bezier(.5,0,.2,1) forwards}
+#palpebras i:last-child{bottom:-4vh;border-radius:50% 50% 0 0/100% 100% 0 0;animation:desce 1.7s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes sobe{0%{transform:translateY(0)}28%{transform:translateY(-34%)}40%{transform:translateY(-8%)}100%{transform:translateY(-104%)}}
+@keyframes desce{0%{transform:translateY(0)}28%{transform:translateY(30%)}40%{transform:translateY(6%)}100%{transform:translateY(104%)}}
 
 /* ===== topo ===== */
 header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,36px);padding-top:max(14px,env(safe-area-inset-top))}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.25rem;letter-spacing:-.02em;font-variation-settings:"wdth" 88;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .marca svg{width:28px;height:28px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+.direita{display:flex;gap:8px;align-items:center}
 nav{display:flex;gap:4px;align-items:center;background:rgba(18,18,18,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px}
 nav a{text-decoration:none;font-size:.9rem;padding:9px 14px;border-radius:999px;color:rgba(255,255,255,.86);transition:background .2s,color .2s}
 nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 nav a.cta{background:var(--verde);color:#fff;font-weight:600}
 nav a.cta:hover{background:var(--verde-2)}
-@media (max-width:760px){nav a:not(.cta){display:none}}
+#som{width:44px;height:44px;border-radius:50%;background:rgba(18,18,18,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+#som svg{width:18px;height:18px}
+#som[aria-pressed="false"] .onda{display:none}
+#som[aria-pressed="true"] .x{display:none}
+@media (max-width:860px){nav a:not(.cta){display:none}}
 
 /* ===== seções ===== */
 main{position:relative;z-index:2}
@@ -60,7 +75,6 @@ h2{font-size:clamp(2rem,5vw,4.1rem);font-variation-settings:"wdth" 84;max-width:
 h3{font-size:1.15rem;letter-spacing:-.01em;line-height:1.15}
 p{text-wrap:pretty}
 
-/* abertura */
 #topo{justify-content:flex-end;padding-bottom:max(40px,env(safe-area-inset-bottom))}
 #topo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 46%,rgba(0,0,0,.62) 100%);pointer-events:none;z-index:-1}
 .abertura{max-width:760px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
@@ -68,7 +82,7 @@ p{text-wrap:pretty}
 .abertura p.lead{font-size:clamp(1.02rem,1.5vw,1.22rem);max-width:44ch;margin-top:18px;color:rgba(255,255,255,.92)}
 .foco .palavra{display:inline-block;white-space:nowrap}
 .foco .palavra span{display:inline-block}
-.foco.anima .palavra span{animation:foco 1.1s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--i)*38ms + .25s)}
+.foco.anima .palavra span{animation:foco 1.1s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--i)*38ms + var(--d,.25s))}
 @keyframes foco{from{opacity:0;filter:blur(14px);transform:scale(1.18)}60%{opacity:1}to{opacity:1;filter:blur(0);transform:none}}
 .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:620;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s;font-size:1rem}
@@ -92,9 +106,12 @@ p{text-wrap:pretty}
 .ficha p{color:var(--tinta-2);font-size:.98rem;margin-top:8px}
 .ficha .aviso{font-size:.8rem;color:#6d685d;margin-top:14px;border-top:1px solid var(--linha);padding-top:10px}
 .painel-lado{align-items:flex-start;justify-content:center}
+@media (max-width:1100px) and (orientation:portrait){.painel-lado{justify-content:flex-end}#armacoes{justify-content:flex-end;padding-top:calc(40vh + 40px)}}
 @media (max-width:760px){
   .painel-lado{justify-content:flex-end;padding-bottom:max(18px,env(safe-area-inset-bottom))}
   .ficha{padding:18px;width:100%}
+  .ficha h2{font-size:1.5rem}
+  .so-desk{display:none}
 }
 
 /* exame */
@@ -117,30 +134,31 @@ p{text-wrap:pretty}
 .passos i.agora{background:var(--vermelho)}
 #tabo{width:100%;max-width:380px;margin:10px auto 0;display:block;touch-action:none;cursor:grab}
 #tabo:active{cursor:grabbing}
-.resultado{display:none}
 .resultado .receita{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--tinta);border-radius:10px;margin-top:12px;overflow:hidden}
 .resultado .receita div{padding:10px 8px;text-align:center;font-family:var(--mono)}
 .resultado .receita div+div{border-left:1px solid var(--linha)}
 .resultado .receita small{display:block;font-size:.62rem;letter-spacing:.12em;color:var(--tinta-2)}
 .resultado .receita b{font-weight:500;font-size:1.2rem}
-.etapa{display:none}
+.etapa,.resultado{display:none}
 .etapa.ativa,.resultado.ativa{display:block}
 
-/* lentes */
+/* controles */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--linha);background:#fff;font-size:.9rem;font-weight:600;transition:all .2s}
 .chip[aria-pressed="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
 .controle{margin-top:16px}
-.controle label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);margin-bottom:8px}
+.controle label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);margin-bottom:2px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--tinta) var(--p,0%),var(--papel-2) var(--p,0%))}
 input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--tinta) var(--p,0%),var(--papel-2) var(--p,0%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--tinta);margin-top:-10px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--tinta)}
-.alterna{display:inline-flex;border:1.5px solid var(--tinta);border-radius:999px;padding:3px;gap:3px}
-.alterna button{min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:.9rem}
+.alterna{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--tinta);border-radius:14px;padding:3px;gap:3px}
+.alterna button{min-height:44px;padding:4px 6px;border-radius:10px;font-weight:600;font-size:.86rem;line-height:1.1}
 .alterna button[aria-pressed="true"]{background:var(--tinta);color:#fff}
-.medidor{font-family:var(--mono);font-size:.8rem;color:var(--tinta-2);margin-top:8px;font-variant-numeric:tabular-nums}
+.medidor{font-family:var(--mono);font-size:.8rem;color:var(--tinta-2);margin-top:6px;font-variant-numeric:tabular-nums}
+.marcar{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.92rem;cursor:pointer;margin-top:4px}
+.marcar input{width:20px;height:20px;accent-color:var(--tinta)}
 
 /* armações */
 #armacoes{justify-content:center}
@@ -152,7 +170,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .armacoes-txt{max-width:560px;text-shadow:0 2px 20px rgba(0,0,0,.5)}
 .armacoes-txt p{color:rgba(255,255,255,.88);margin-top:12px;font-size:1.05rem;max-width:44ch}
 @media (max-width:860px){.como{grid-template-columns:1fr}}
-@media (max-width:760px){#armacoes{justify-content:flex-end;padding-top:calc(46vh + 40px)}.so-desk{display:none}#lentes .ficha h2{font-size:1.45rem}}
+@media (max-width:760px){#armacoes{justify-content:flex-end;padding-top:calc(46vh + 40px)}}
 
 /* perguntas + contato */
 #perguntas{justify-content:center;align-items:center}
@@ -173,21 +191,18 @@ footer{position:relative;z-index:2;background:#121212;color:rgba(255,255,255,.72
 footer a{color:#fff}
 .gudev{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
 
-/* aviso de envio (obrigado) */
 #toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:40;background:var(--papel);color:var(--tinta);padding:14px 18px;border-radius:12px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);font-size:.92rem;max-width:min(92vw,440px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #toast.on{transform:translate(-50%,0)}
 #toast b{display:block;margin-bottom:2px}
-
-/* botão fixo no celular */
 #fixo{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:none;width:56px;height:56px;border-radius:50%;background:var(--verde);box-shadow:0 12px 30px -8px rgba(0,0,0,.6);align-items:center;justify-content:center;transition:transform .3s,opacity .3s}
 #fixo svg{width:26px;height:26px}
 #fixo.some{transform:scale(.6);opacity:0;pointer-events:none}
 @media (max-width:760px){#fixo{display:flex}}
 
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .foco.anima .palavra span{animation:none}
+  #palpebras{display:none}
   *{transition-duration:.01ms!important}
 }
 </style>
@@ -196,8 +211,12 @@ footer a{color:#fff}
 
 <canvas id="cena" aria-hidden="true"></canvas>
 <img id="cena-reserva" alt="" aria-hidden="true">
+<div id="palpebras" aria-hidden="true"><i></i><i></i></div>
 
-<!-- aro da lente de prova (o vidro é desenhado no WebGL; o metal é SVG pra ficar nítido) -->
+<!-- refrator (1 ou 2): o corpo do aparelho em volta da abertura; montado pelo JS no tamanho da tela -->
+<svg id="foropter" aria-hidden="true"></svg>
+
+<!-- aro da lente de prova (o vidro é do WebGL; o metal é SVG pra ficar nítido) -->
 <svg id="aro" viewBox="-130 -130 260 260" aria-hidden="true">
   <defs>
     <linearGradient id="gMetal" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox">
@@ -217,6 +236,9 @@ footer a{color:#fff}
     <circle r="80.3" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>
     <circle r="87.8" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/>
   </g>
+  <g id="zonas" opacity="0" font-family="Geist Mono, monospace" font-size="8.5" fill="#fff" text-anchor="middle" letter-spacing="1.2" style="paint-order:stroke" stroke="rgba(0,0,0,.55)" stroke-width="2.4">
+    <text x="0" y="-52">LONGE</text><text x="0" y="6">MEIO</text><text x="0" y="60">PERTO</text>
+  </g>
 </svg>
 
 <header>
@@ -224,13 +246,18 @@ footer a{color:#fff}
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#fff" stroke-width="3"/><path d="M23.5 23.5l5 5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="16" r="5" fill="#0B7A4B"/></svg>
     dioptria
   </a>
-  <nav aria-label="Menu">
-    <a href="#exame">1 ou 2</a>
-    <a href="#lentes">Lentes</a>
-    <a href="#armacoes">Armações</a>
-    <a href="#perguntas">Dúvidas</a>
-    <a class="cta" href="#" data-whats="topo">Agendar exame</a>
-  </nav>
+  <div class="direita">
+    <button id="som" aria-pressed="true" aria-label="Sons dos cliques do aparelho">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path class="onda" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <nav aria-label="Menu">
+      <a href="#exame">1 ou 2</a>
+      <a href="#noite">Noite</a>
+      <a href="#lentes">Lentes</a>
+      <a href="#armacoes">Armações</a>
+      <a class="cta" href="#" data-whats="topo">Agendar exame</a>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -238,7 +265,7 @@ footer a{color:#fff}
 <section id="topo" data-cena="topo" aria-label="Abertura">
   <div class="abertura">
     <p class="kicker">Ótica e exame de vista · conceito</p>
-    <h1 class="foco" data-foco>Veja a rua do jeito que ela é.</h1>
+    <h1 class="foco" data-foco style="--d:1.1s">Veja a rua do jeito que ela é.</h1>
     <p class="lead">Passe a lente pela rua. É assim que a gente trabalha: medindo, um quarto de grau por vez, até ficar nítido.</p>
     <div class="botoes">
       <a class="btn btn-verde" href="#" data-whats="topo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Agendar exame</a>
@@ -248,14 +275,14 @@ footer a{color:#fff}
   <p class="dica" aria-hidden="true"><i></i>passe o mouse na rua</p>
 </section>
 
-<section id="exame" class="painel-lado" data-cena="exame" aria-label="Exame 1 ou 2">
-  <div class="ficha" id="ficha-exame">
-    <div class="topo-ficha"><span>Ficha de refração</span><span id="ex-contador">0 escolhas</span></div>
+<section id="exame" class="painel-lado" data-cena="exame" aria-label="Exame 1 ou 2 no refrator">
+  <div class="ficha">
+    <div class="topo-ficha"><span>Refrator · olho direito</span><span id="ex-contador">0 escolhas</span></div>
     <div class="passos" aria-hidden="true"><i id="p1" class="agora"></i><i id="p2"></i></div>
 
     <div class="etapa ativa" id="etapa-esf">
       <h2 style="margin-top:14px">Você é o optometrista.</h2>
-      <p>A rua está fora de foco. A gente mostra a lente 1, depois a 2. Toque na que deixa as placas mais nítidas.</p>
+      <p>A rua está fora de foco. O aparelho mostra a lente 1, depois a 2. Toque na que deixa as placas mais nítidas.</p>
       <div class="leitura" aria-live="polite"><small>Esférico</small><b id="ex-esf">0,00</b></div>
       <div class="escolha" role="group" aria-label="Escolha a lente mais nítida">
         <button class="opcao" id="op1" data-op="1" data-rotulo="lente 1">1</button>
@@ -263,7 +290,7 @@ footer a{color:#fff}
       </div>
       <div class="linha-acoes">
         <button class="link-btn" id="iguais">Ficaram iguais</button>
-        <span id="ex-dica">Etapa 1 de 2</span>
+        <span>Etapa 1 de 2</span>
       </div>
     </div>
 
@@ -276,7 +303,7 @@ footer a{color:#fff}
     </div>
 
     <div class="resultado" id="resultado">
-      <h2 style="margin-top:14px" class="foco" id="agora-sim">Agora sim.</h2>
+      <h2 style="margin-top:14px;--d:0s" class="foco" id="agora-sim">Agora sim.</h2>
       <p id="res-txt">Você achou o grau da rua.</p>
       <div class="receita" aria-label="Grau encontrado">
         <div><small>ESF</small><b id="r-esf">−2,50</b></div>
@@ -292,28 +319,41 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section id="noite" class="painel-lado" data-cena="noite" aria-label="Dirigir à noite">
+  <div class="ficha">
+    <div class="topo-ficha"><span>Marginal Pinheiros · 18h</span><span id="nt-num">1 de 3</span></div>
+    <h2>À noite, o grau aparece.</h2>
+    <p id="tx-noite">Sem correção, cada farol vira uma bola e o astigmatismo puxa a luz em riscos. O painel de lentidão ninguém lê.</p>
+    <div style="margin-top:14px" class="alterna" role="group" aria-label="Como você vê a noite">
+      <button data-nt="0" aria-pressed="true">Sem óculos</button>
+      <button data-nt="1" aria-pressed="false">Óculos comum</button>
+      <button data-nt="2" aria-pressed="false">Com antirreflexo</button>
+    </div>
+  </div>
+</section>
+
 <section id="lentes" class="painel-lado" data-cena="lentes" aria-label="Tipos de lente">
   <div class="ficha">
-    <div class="topo-ficha"><span>Tratamentos de lente</span><span id="tr-num">1 de 3</span></div>
+    <div class="topo-ficha"><span>Lentes</span><span id="tr-num">1 de 3</span></div>
     <h2>Toda lente parece igual na vitrine.</h2>
-    <p class="so-desk">Na rua, não. Escolha um tratamento e veja a diferença pela lente.</p>
-    <div class="chips" role="group" aria-label="Tratamento">
-      <button class="chip" data-tr="ar" aria-pressed="true">Antirreflexo</button>
+    <p class="so-desk">Na rua, não. Escolha uma e veja a diferença pela lente.</p>
+    <div class="chips" role="group" aria-label="Tipo de lente">
+      <button class="chip" data-tr="multi" aria-pressed="true">Multifocal</button>
       <button class="chip" data-tr="foto" aria-pressed="false">Fotossensível</button>
       <button class="chip" data-tr="pol" aria-pressed="false">Polarizado</button>
     </div>
 
-    <div class="controle" data-ctl="ar">
-      <p id="tx-ar">Sem tratamento, a lente vira espelho: reflete a luz de cima e esconde o que está atrás (e os seus olhos, pra quem te vê).</p>
-      <div style="margin-top:12px" class="alterna" role="group" aria-label="Antirreflexo">
-        <button data-ar="0" aria-pressed="true">Sem</button>
-        <button data-ar="1" aria-pressed="false">Com antirreflexo</button>
-      </div>
+    <div class="controle" data-ctl="multi">
+      <p>Uma lente pra longe, meio e perto. Em cima você vê longe; embaixo é pra ler, por isso a rua borra ali. Nos cantos de baixo a imagem distorce.</p>
+      <div style="margin-top:8px"><label for="adicao"><span>Adição (perto)</span><span id="add-v">+2,00</span></label>
+      <input id="adicao" type="range" min="1" max="3" step=".25" value="2" aria-label="Adição da lente multifocal"></div>
+      <label class="marcar"><input type="checkbox" id="mapa"> Mostrar o mapa da lente</label>
+      <p class="medidor">Quanto maior a adição, mais estreito o corredor do meio.</p>
     </div>
 
     <div class="controle" data-ctl="foto" hidden>
       <p>Escurece com o sol (raio UV) e clareia na sombra. Arraste o sol.</p>
-      <div style="margin-top:12px"><label for="sol"><span>Sombra</span><span>Sol forte</span></label>
+      <div style="margin-top:8px"><label for="sol"><span>Sombra</span><span>Sol forte</span></label>
       <input id="sol" type="range" min="0" max="100" value="0" aria-label="Quantidade de sol"></div>
       <p class="medidor" id="med-foto">Lente: 0% escura</p>
       <p class="medidor">Na vida real ela escurece em menos de um minuto e clareia mais devagar. Aqui está acelerado.</p>
@@ -321,7 +361,7 @@ footer a{color:#fff}
 
     <div class="controle" data-ctl="pol" hidden>
       <p>O brilho da água vem "deitado". O filtro polarizado barra essa luz e deixa ver o fundo. Gire a lente.</p>
-      <div style="margin-top:12px"><label for="giro"><span>Giro da lente</span><span id="giro-v">0°</span></label>
+      <div style="margin-top:8px"><label for="giro"><span>Giro da lente</span><span id="giro-v">0°</span></label>
       <input id="giro" type="range" min="0" max="90" value="0" aria-label="Giro da lente polarizada"></div>
       <p class="medidor" id="med-pol">Reflexo barrado: 0%</p>
     </div>
@@ -332,12 +372,12 @@ footer a{color:#fff}
   <div class="armacoes-txt">
     <p class="kicker">Armações</p>
     <h2>A armação é o que todo mundo vê. A lente é o que você vê.</h2>
-    <p>Por isso a gente cuida das duas: ajuste no rosto, altura da lente medida no centro da pupila, e você testa antes de levar.</p>
+    <p>Por isso a gente cuida das duas: ajuste no rosto, altura da lente medida no centro da pupila, e você testa antes de levar. <span class="so-desk">Leve os óculos pela rua com o mouse.</span></p>
   </div>
   <div class="como">
     <div class="passo"><p class="n">01 · EXAME</p><h3>Você faz o exame de vista</h3><p>Com profissional, com calma. Sai com o seu grau de verdade, não o da rua.</p></div>
     <div class="passo"><p class="n">02 · ARMAÇÃO</p><h3>Escolhe no espelho</h3><p>A gente mostra o que combina com o seu grau: tem lente que pede armação maior, tem que pede menor.</p></div>
-    <div class="passo"><p class="n">03 · LENTE</p><h3>Decide o tratamento</h3><p>Antirreflexo, fotossensível, polarizado: só o que faz sentido pro seu dia. O prazo a gente fala antes de você pagar.</p></div>
+    <div class="passo"><p class="n">03 · LENTE</p><h3>Decide a lente</h3><p>Antirreflexo, multifocal, fotossensível, polarizado: só o que faz sentido pro seu dia. O prazo a gente fala antes de você pagar.</p></div>
   </div>
 </section>
 
@@ -347,6 +387,7 @@ footer a{color:#fff}
     <h2>Perguntas que todo mundo faz no balcão</h2>
     <details><summary>Preciso de receita pra fazer óculos de grau?</summary><p>Precisa. As lentes são feitas a partir do grau do seu exame. Se a sua receita for antiga, vale refazer antes: o grau muda com o tempo.</p></details>
     <details><summary>Antirreflexo vale a pena?</summary><p>Pra quem usa o dia todo, quase sempre. Ele tira o espelhado da lente: à noite os faróis incomodam menos, a tela do computador fica mais limpa e quem conversa com você vê os seus olhos.</p></details>
+    <details><summary>Multifocal demora pra acostumar?</summary><p>Costuma levar uns dias: o olho aprende a olhar pelo corredor certo pra cada distância. Uma boa medida da altura da pupila na armação ajuda muito.</p></details>
     <details><summary>A lente fotossensível escurece dentro do carro?</summary><p>Pouco ou nada. Ela escurece com o raio UV, e o para-brisa barra a maior parte dele. Pra dirigir no sol, um óculos de sol (de grau ou não) resolve melhor.</p></details>
     <details><summary>Dá pra ter lente polarizada com grau?</summary><p>Dá. É ótima pra quem pega muita estrada, praia ou pesca, porque tira o brilho de água e asfalto molhado.</p></details>
     <details><summary>Posso usar a minha armação?</summary><p>Pode, se ela estiver firme e sem trinca. A gente avalia no balcão antes de fazer a lente.</p></details>
@@ -366,7 +407,7 @@ footer a{color:#fff}
 
 <footer>
   <p><b>Dioptria</b> é uma ótica fictícia, criada pela GuDev pra mostrar o que um site pode fazer. Nada aqui é oferta real.</p>
-  <p>Fotos reais do Wikimedia Commons: Rua em Santana, São Paulo, por <a href="https://commons.wikimedia.org/wiki/File:Candy_store_in_Santana,_S%C3%A3o_Paulo.jpg" target="_blank" rel="noopener">Wilfredor</a> (CC BY-SA 4.0); Liberdade, São Paulo (<a href="https://commons.wikimedia.org/wiki/File:Liberdade_of_Sao_Paulo.jpg" target="_blank" rel="noopener">CC0</a>); água do lago Stappitzer, por <a href="https://commons.wikimedia.org/wiki/File:Mallnitz_Stappitzer_See_Wasseroberfl%C3%A4che_02.jpg" target="_blank" rel="noopener">Uoaei1</a> (CC BY-SA 4.0); óculos por <a href="https://commons.wikimedia.org/wiki/File:Reading-Glasses.jpg" target="_blank" rel="noopener">Evan-Amos</a> (domínio público, marca removida). Fotos editadas: desfoque, cor e recorte.</p>
+  <p>Fotos reais do Wikimedia Commons: Rua em Santana, São Paulo, por <a href="https://commons.wikimedia.org/wiki/File:Candy_store_in_Santana,_S%C3%A3o_Paulo.jpg" target="_blank" rel="noopener">Wilfredor</a> (CC BY-SA 4.0); Liberdade, São Paulo (<a href="https://commons.wikimedia.org/wiki/File:Liberdade_of_Sao_Paulo.jpg" target="_blank" rel="noopener">CC0</a>); Marginal Pinheiros à noite, por <a href="https://commons.wikimedia.org/wiki/File:Traffic_jam_Marginal_Pinheiros_6122_SAO_07_2009.jpg" target="_blank" rel="noopener">Mario Roberto Duran Ortiz</a> (CC BY-SA 3.0); água do lago Stappitzer, por <a href="https://commons.wikimedia.org/wiki/File:Mallnitz_Stappitzer_See_Wasseroberfl%C3%A4che_02.jpg" target="_blank" rel="noopener">Uoaei1</a> (CC BY-SA 4.0); óculos por <a href="https://commons.wikimedia.org/wiki/File:Reading-Glasses.jpg" target="_blank" rel="noopener">Evan-Amos</a> (domínio público, marca removida). Fotos editadas: desfoque, cor e recorte.</p>
   <div class="gudev"><span>Site conceito · GuDev, sites que vendem.</span><a href="https://wa.me/5511964650141?text=Oi%2C%20vi%20o%20conceito%20Dioptria%20e%20quero%20um%20site%20assim" target="_blank" rel="noopener">Quero um site assim →</a></div>
 </footer>
 
@@ -384,6 +425,7 @@ const CONFIG = {
 const FOTOS = {
   santana: 'img/rua-santana.webp',
   liberdade: 'img/rua-liberdade.webp',
+  noite: 'img/noite-marginal.webp',
   lago: 'img/lago.webp',
   oculos: 'img/oculos.webp',
   lentes: 'img/oculos-lentes.png',
@@ -396,12 +438,15 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmtD = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace('.', ',');
+const T0 = performance.now();
 
-/* ---------- título que entra em foco ---------- */
+/* ---------- abrir os olhos: tira as pálpebras do DOM no fim ---------- */
+setTimeout(() => $('#palpebras')?.remove(), reduz ? 0 : 1800);
+
+/* ---------- títulos que entram em foco (palavra não quebra) ---------- */
 function preparaFoco(el) {
   const txt = el.textContent; el.textContent = ''; el.setAttribute('aria-label', txt);
   let i = 0;
-  // cada palavra num bloco que não quebra; as letras entram em foco uma a uma
   txt.split(' ').forEach((p, k, arr) => {
     const w = document.createElement('span'); w.className = 'palavra'; w.setAttribute('aria-hidden', 'true');
     [...p].forEach(c => { const s = document.createElement('span'); s.textContent = c; s.style.setProperty('--i', i++); w.appendChild(s); });
@@ -411,57 +456,90 @@ function preparaFoco(el) {
 $$('.foco').forEach(preparaFoco);
 requestAnimationFrame(() => $('[data-foco]').classList.add('anima'));
 
+/* ---------- sons do aparelho (sintetizados, só depois de um toque) ---------- */
+const Som = {
+  on: localStorage.getItem('dioptria-som') !== '0', ctx: null,
+  acorda() {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  tic(vol = .1, freq = 3000) {
+    if (!this.on || !this.ctx || this.ctx.state !== 'running') return;
+    const c = this.ctx, t = c.currentTime, n = Math.floor(.035 * c.sampleRate);
+    const b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 7);
+    const s = c.createBufferSource(); s.buffer = b;
+    const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 5;
+    const g = c.createGain(); g.gain.value = vol;
+    s.connect(f).connect(g).connect(c.destination); s.start(t);
+    const o = c.createOscillator(), g2 = c.createGain(); o.frequency.value = freq * 1.63;
+    g2.gain.setValueAtTime(vol * .22, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .07);
+    o.connect(g2).connect(c.destination); o.start(t); o.stop(t + .08);
+  },
+  clac() { this.tic(.16, 1500); setTimeout(() => this.tic(.08, 2900), 38); },
+};
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => Som.acorda(), { passive: true }));
+const btnSom = $('#som');
+btnSom.setAttribute('aria-pressed', Som.on);
+btnSom.addEventListener('click', () => { Som.on = !Som.on; btnSom.setAttribute('aria-pressed', Som.on); localStorage.setItem('dioptria-som', Som.on ? '1' : '0'); Som.tic(); });
+
 /* ---------- WhatsApp ---------- */
 let notaExame = '';
 function abreWhats(e) {
   e.preventDefault();
-  const msg = CONFIG.mensagem + notaExame;
-  const url = 'https://wa.me/' + (CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(msg);
+  const url = 'https://wa.me/' + (CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(CONFIG.mensagem + notaExame);
   window.open(url, '_blank', 'noopener');
   const t = $('#toast'); t.classList.add('on'); clearTimeout(abreWhats.t); abreWhats.t = setTimeout(() => t.classList.remove('on'), 4200);
 }
 $$('[data-whats]').forEach(a => a.addEventListener('click', abreWhats));
 
 /* ================= estado da cena ================= */
-// valores que o render lê; cada seção define um alvo e a cena desliza até ele
+// S = o que está na tela; A = alvo da seção. Tudo desliza de S até A.
 const S = {
-  foto: 'santana', mix: 1, fotoAnt: 'santana',
-  borrao: 3.2,          // dioptrias de erro fora da lente
-  astig: 0, astAng: 0,  // dioptrias de cilindro sobrando e o ângulo
-  lente: 0, lenteBorrao: 0, minif: 1.05,
-  lx: 0, ly: 0, lr: 120,
-  reflexo: 0, camada: 0, foto2: 0, solv: 0, pol: 0, polT: 1, brilho: 0,
-  oculos: 0, escurece: 0, pan: [0, 0],
+  foto: 'santana', fotoAnt: 'santana', mix: 1, trans: 1, pulso: 0,
+  borrao: 7, astig: 0, astAng: 0,
+  lente: 0, lr: 120, multi: 0, add: 2, mapa: 0,
+  pol: 0, polT: 1, brilho: 0, solv: 0, sol: 0,
+  oculos: 0, escurece: 0, fantasma: 0, pov: 0, foropter: 0,
 };
-const A = { ...S, pan: [0, 0] };  // alvo
-let secao = 'topo', W = innerWidth, H = innerHeight, celular = W < 761;
-let ponteiro = { x: W * .62, y: H * .42, toque: 0, mexeu: -1e9 };
-let tratamento = 'ar', arLigado = 0, solAlvo = 0, giro = 0;
+const A = { ...S, borrao: 2.6 };
+let secao = 'topo', W = innerWidth, H = innerHeight, celular = W < 761, retrato = celular || H > W * 1.1;
+let ponteiro = { x: W * .62, y: H * .42, mexeu: -1e9, mouse: -1e9 };
+let tratamento = 'multi', solAlvo = 0, giro = 0, adicao = 2, mapaOn = 0, noite = 0;
 
 const K = () => 0.006 * Math.min(W, H) + 1.4;   // px de borrão por dioptria
 
+// posições (em px CSS) que dependem do tamanho da tela
+const L = {
+  lenteTopo: () => celular ? W * .30 : Math.min(W, H) * .21,
+  lenteLentes: () => retrato ? { r: Math.min(W * .32, H * .15), x: W * .5, y: 64 + Math.min(W * .32, H * .15) * 1.08 } : { r: Math.min(W, H) * .29, x: W * .66, y: H * .5 },
+  abertura: () => retrato ? { r: Math.min(W * .27, H * .14), x: W * .5, y: 150 + Math.min(W * .27, H * .14) } : { r: Math.min(W, H) * .31, x: W * .64, y: H * .52 },
+};
+
 function alvoDaSecao(t) {
-  const lr0 = celular ? W * .30 : Math.min(W, H) * .21;
-  Object.assign(A, { lente: 0, oculos: 0, escurece: 0, reflexo: 0, camada: 0, solv: 0, pol: 0, brilho: 0, astig: 0, lenteBorrao: 0, minif: 1.05 });
+  Object.assign(A, { lente: 0, oculos: 0, escurece: 0, pol: 0, brilho: 0, astig: 0, multi: 0, mapa: 0, fantasma: 0, pov: 0, foropter: 0, sol: 0 });
+  const mexeuAgora = t - ponteiro.mexeu < 2600;
   if (secao === 'topo') {
-    A.foto = 'santana'; A.borrao = 2.6; A.lente = 1; A.lr = lr0;
-    const parado = t - ponteiro.mexeu > 2600;
-    if (parado || reduz) {
+    A.foto = 'santana'; A.borrao = 2.6; A.lente = 1; A.lr = L.lenteTopo();
+    if (!mexeuAgora || reduz) {
       A.lx = reduz ? W * (celular ? .5 : .62) : W * (celular ? .5 + .16 * Math.sin(t * .00042) : .58 + .2 * Math.sin(t * .00042));
       A.ly = reduz ? H * .4 : H * (.38 + .1 * Math.sin(t * .00071 + 1));
     } else { A.lx = ponteiro.x; A.ly = ponteiro.y; }
   } else if (secao === 'exame') {
-    A.foto = 'liberdade'; A.borrao = Ex.borraoMostrado(); A.astig = Ex.astigMostrado(); A.astAng = Ex.angMostrado();
+    A.foto = 'liberdade'; A.borrao = Ex.borraoMostrado(); A.astig = Ex.residuoCil(); A.astAng = Ex.angMostrado();
+    A.foropter = Ex.feito ? 0 : 1;
+  } else if (secao === 'noite') {
+    A.foto = 'noite';
+    if (noite === 0) { A.borrao = 2.2; A.astig = 1.3; A.astAng = .55; }
+    else { A.borrao = 0; A.pov = 1; A.fantasma = noite === 1 ? 1 : 0; }
   } else if (secao === 'lentes') {
-    A.lente = 1; A.borrao = .7;
-    A.lr = celular ? Math.min(W * .32, H * .15) : Math.min(W, H) * .29;
-    A.lx = celular ? W * .5 : W * .66; A.ly = celular ? 64 + A.lr * 1.08 : H * .5;
-    if (!celular && t - ponteiro.mexeu < 2600 && ponteiro.x > W * .45) { A.lx = lerp(A.lx, ponteiro.x, .35); A.ly = lerp(A.ly, ponteiro.y, .35); }
-    if (tratamento === 'ar') { A.foto = 'liberdade'; A.reflexo = 1; A.camada = arLigado; }
-    if (tratamento === 'foto') { A.foto = 'santana'; A.solv = solAlvo; }
-    if (tratamento === 'pol') { A.foto = 'lago'; A.pol = 1; A.brilho = 1; const r = giro * Math.PI / 180; A.polT = Math.cos(r) ** 2; }
+    const g = L.lenteLentes(); A.lente = 1; A.borrao = .7; A.lr = g.r; A.lx = g.x; A.ly = g.y;
+    if (!retrato && t - ponteiro.mouse < 2600 && ponteiro.x > W * .45) { A.lx = lerp(A.lx, ponteiro.x, .35); A.ly = lerp(A.ly, ponteiro.y, .35); }
+    if (tratamento === 'multi') { A.foto = 'santana'; A.multi = 1; A.add = adicao; A.mapa = mapaOn; }
+    if (tratamento === 'foto') { A.foto = 'santana'; A.sol = solAlvo; }
+    if (tratamento === 'pol') { A.foto = 'lago'; A.pol = 1; A.brilho = 1; A.polT = Math.cos(giro * Math.PI / 180) ** 2; }
   } else if (secao === 'armacoes') {
-    A.foto = 'santana'; A.borrao = 2.4; A.oculos = 1; A.escurece = .25;
+    A.foto = 'santana'; A.borrao = 2.4; A.oculos = 1; A.escurece = .2;
   } else {
     A.foto = 'santana'; A.borrao = 3.4; A.escurece = .45;
   }
@@ -472,37 +550,35 @@ const Ex = {
   esf: 0, passo: 1, ultimaDir: 0, escolhas: 0, fase: 'esf', mostra: 1, trava: 0, eixo: 90, feito: false, t0: 0,
   opcao(n) { return n === 1 ? this.esf - this.passo : this.esf + this.passo; },
   erroEsf(v) { return Math.abs(v - CONFIG.grauDaRua.esf); },
-  borraoMostrado() {
-    if (this.feito) return 0;
-    if (this.fase === 'esf') return this.erroEsf(this.opcao(this.trava || this.mostra));
-    return this.erroEsf(this.esf);
-  },
+  valorMostrado() { return this.fase === 'esf' ? this.opcao(this.trava || this.mostra) : this.esf; },
+  borraoMostrado() { return this.feito ? 0 : this.erroEsf(this.valorMostrado()); },
   residuoCil() {
     if (this.feito) return 0;
     const d = (this.eixo - CONFIG.grauDaRua.eixo) * Math.PI / 180;
-    // cilindro na direção errada deixa um resto de 2·C·sen(Δ); antes da etapa, o cilindro todo
+    // cilindro no eixo errado deixa um resto de 2·C·sen(Δ); antes da etapa, o cilindro todo
     return this.fase === 'esf' ? Math.abs(CONFIG.grauDaRua.cil) : 2 * Math.abs(CONFIG.grauDaRua.cil) * Math.abs(Math.sin(d));
   },
-  astigMostrado() { return this.residuoCil(); },
-  // o borrão estica na direção da régua (eixo em graus TABO, anti-horário; na tela o y desce)
+  // o borrão estica na direção da régua (TABO é anti-horário; na tela o y desce)
   angMostrado() { return -(this.fase === 'eixo' ? this.eixo : CONFIG.grauDaRua.eixo) * Math.PI / 180; },
   atualiza() {
-    $('#ex-esf').textContent = fmtD(this.fase === 'esf' ? this.opcao(this.trava || this.mostra) : this.esf);
+    $('#ex-esf').textContent = fmtD(this.valorMostrado());
     $('#ex-contador').textContent = this.escolhas + (this.escolhas === 1 ? ' escolha' : ' escolhas');
     $('#op1').classList.toggle('mostrando', (this.trava || this.mostra) === 1);
     $('#op2').classList.toggle('mostrando', (this.trava || this.mostra) === 2);
     $('#op1').dataset.rotulo = fmtD(this.opcao(1)); $('#op2').dataset.rotulo = fmtD(this.opcao(2));
+    Foro.mostra(this.valorMostrado(), this.eixo);
   },
   escolhe(n) {
     const novo = this.opcao(n), dir = Math.sign(novo - this.esf);
     if (this.ultimaDir && dir !== this.ultimaDir) this.passo = Math.max(.25, this.passo / 2);
     this.ultimaDir = dir; this.esf = novo; this.escolhas++;
     this.mostra = 1; this.t0 = performance.now(); this.trava = 0;
+    Som.clac();
     if (this.erroEsf(this.esf) < .13 || this.escolhas >= 12) this.fimEsf();
     this.atualiza();
   },
   iguais() {
-    this.escolhas++;
+    this.escolhas++; Som.clac();
     if (this.passo <= .25 || this.erroEsf(this.esf) < .4) { this.esf = CONFIG.grauDaRua.esf; this.fimEsf(); }
     else this.passo = Math.max(.25, this.passo / 2);
     this.atualiza();
@@ -515,33 +591,33 @@ const Ex = {
   },
   fimEixo() {
     this.feito = true; this.fase = 'fim';
-    $('#etapa-eixo').classList.remove('ativa');
-    const r = $('#resultado'); r.classList.add('ativa');
+    $('#etapa-eixo').classList.remove('ativa'); $('#resultado').classList.add('ativa');
     $('#p2').className = 'feito';
     $('#r-esf').textContent = fmtD(CONFIG.grauDaRua.esf); $('#r-eixo').textContent = CONFIG.grauDaRua.eixo + '°';
     $('#res-txt').textContent = 'Você achou o grau da rua em ' + this.escolhas + ' escolhas. É o mesmo caminho que o exame de verdade faz com você.';
     const h = $('#agora-sim'); h.classList.remove('anima'); void h.offsetWidth; h.classList.add('anima');
     notaExame = ' (Fiz o 1 ou 2 do site e achei o grau da rua em ' + this.escolhas + ' escolhas.)';
+    Som.clac(); setTimeout(() => Som.tic(.12, 2200), 160);
   },
   refaz() {
     Object.assign(this, { esf: 0, passo: 1, ultimaDir: 0, escolhas: 0, fase: 'esf', mostra: 1, trava: 0, eixo: 90, feito: false, t0: performance.now() });
     $('#resultado').classList.remove('ativa'); $('#etapa-eixo').classList.remove('ativa'); $('#etapa-esf').classList.add('ativa');
     $('#p1').className = 'agora'; $('#p2').className = '';
-    this.atualiza();
+    desenhaTabo(); this.atualiza();
   },
   tick(t) {
-    if (this.fase !== 'esf' || this.trava) return;
-    // o optometrista alterna: lente 1... lente 2...
+    if (this.fase !== 'esf' || this.trava || secao !== 'exame') return;
+    // o optometrista alterna: lente 1... lente 2... (e o disco do aparelho estala)
     const m = Math.floor((t - this.t0) / 1500) % 2 === 0 ? 1 : 2;
-    if (m !== this.mostra) { this.mostra = m; this.atualiza(); }
+    if (m !== this.mostra) { this.mostra = m; this.atualiza(); Som.tic(.07, 3400); }
   },
 };
 $$('.opcao').forEach(b => {
   const n = +b.dataset.op;
   b.addEventListener('click', () => Ex.escolhe(n));
-  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { Ex.trava = n; Ex.atualiza(); } });
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && Ex.fase === 'esf') { Ex.trava = n; Ex.atualiza(); } });
   b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { Ex.trava = 0; Ex.atualiza(); } });
-  b.addEventListener('focus', () => { Ex.trava = n; Ex.atualiza(); });
+  b.addEventListener('focus', () => { if (Ex.fase === 'esf') { Ex.trava = n; Ex.atualiza(); } });
   b.addEventListener('blur', () => { Ex.trava = 0; Ex.atualiza(); });
 });
 $('#iguais').addEventListener('click', () => Ex.iguais());
@@ -553,24 +629,28 @@ function desenhaTabo() {
   const cx = 150, cy = 150, r = 128;
   let s = '<path d="M22 150 A128 128 0 0 1 278 150" fill="none" stroke="#121212" stroke-width="1.5"/>';
   for (let g = 0; g <= 180; g += 5) {
-    const l = g % 30 === 0 ? 14 : g % 10 === 0 ? 9 : 5;
-    const ux = Math.cos(g * Math.PI / 180), uy = Math.sin(g * Math.PI / 180);
+    const l = g % 30 === 0 ? 14 : g % 10 === 0 ? 9 : 5, ux = Math.cos(g * Math.PI / 180), uy = Math.sin(g * Math.PI / 180);
     s += `<line x1="${cx + ux * r}" y1="${cy - uy * r}" x2="${cx + ux * (r - l)}" y2="${cy - uy * (r - l)}" stroke="#121212" stroke-width="${g % 30 ? 1 : 1.6}"/>`;
     if (g % 30 === 0) s += `<text x="${cx + ux * (r - 26)}" y="${cy - uy * (r - 26) + 4}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="#4a4740">${g}</text>`;
   }
   const a = Ex.eixo * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
   s += `<line x1="${cx - ux * 118}" y1="${cy + uy * 118}" x2="${cx + ux * 118}" y2="${cy - uy * 118}" stroke="#C8102E" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>`;
-  s += `<circle cx="${cx + ux * 118}" cy="${cy - uy * 118}" r="11" fill="#C8102E"/><circle cx="${cx + ux * 118}" cy="${cy - uy * 118}" r="4" fill="#fff"/>`;
-  s += `<circle cx="${cx}" cy="${cy}" r="6" fill="#121212"/>`;
+  s += `<circle cx="${cx + ux * 118}" cy="${cy - uy * 118}" r="11" fill="#C8102E"/><circle cx="${cx + ux * 118}" cy="${cy - uy * 118}" r="4" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="6" fill="#121212"/>`;
   tabo.innerHTML = s;
   tabo.setAttribute('aria-valuenow', Math.round(Ex.eixo));
   $('#ex-eixo').textContent = Math.round(Ex.eixo) + '°';
+  Foro.mostra(Ex.valorMostrado(), Ex.eixo);
 }
-let arrastaTabo = false, perto = 0;
+let arrastaTabo = false, perto = 0, ultimoTic = 90;
+function mudaEixo(g) {
+  Ex.eixo = clamp(g, 0, 180);
+  if (Math.abs(Ex.eixo - ultimoTic) >= 5) { ultimoTic = Math.round(Ex.eixo / 5) * 5; Som.tic(.05, 3800); }
+  desenhaTabo(); confereEixo();
+}
 function eixoDoPonto(e) {
   const b = tabo.getBoundingClientRect();
   const x = (e.clientX - b.left) / b.width * 300 - 150, y = 150 - (e.clientY - b.top) / b.height * 168;
-  let g = Math.atan2(Math.max(y, 0), x) * 180 / Math.PI; Ex.eixo = clamp(g, 0, 180); desenhaTabo(); confereEixo();
+  mudaEixo(Math.atan2(Math.max(y, 0), x) * 180 / Math.PI);
 }
 function confereEixo() {
   if (Ex.fase !== 'eixo') return;
@@ -583,29 +663,90 @@ tabo.addEventListener('pointerup', () => arrastaTabo = false);
 tabo.addEventListener('pointercancel', () => arrastaTabo = false);
 tabo.addEventListener('keydown', e => {
   const d = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[e.key];
-  if (d) { e.preventDefault(); Ex.eixo = clamp(Math.round(Ex.eixo) + d * (e.shiftKey ? 10 : 1), 0, 180); desenhaTabo(); confereEixo(); }
+  if (d) { e.preventDefault(); mudaEixo(Math.round(Ex.eixo) + d * (e.shiftKey ? 10 : 1)); }
 });
-desenhaTabo(); Ex.atualiza();
 
-/* ================= tratamentos ================= */
+/* ================= o refrator (SVG em volta da abertura) ================= */
+const Foro = {
+  el: $('#foropter'), dial: null, eixoG: null, val: null, g: null,
+  monta() {
+    const g = this.g = L.abertura(), { x, y, r } = g, R = r + 26;
+    const furo = `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+    let tic = '';
+    for (let i = 0; i < 48; i++) {
+      const a = i / 48 * Math.PI * 2, l = i % 4 === 0 ? 11 : 5, r1 = R + 16, r2 = R + 16 + l;
+      tic += `<line x1="${x + Math.cos(a) * r1}" y1="${y + Math.sin(a) * r1}" x2="${x + Math.cos(a) * r2}" y2="${y + Math.sin(a) * r2}" stroke="rgba(230,226,215,${i % 4 ? .35 : .8})" stroke-width="${i % 4 ? 1 : 1.6}"/>`;
+    }
+    let num = '';
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * Math.PI * 2 - Math.PI / 2, v = ((i < 4 ? -i : 8 - i) * 1.5);
+      num += `<text x="${x + Math.cos(a) * (R + 40)}" y="${y + Math.sin(a) * (R + 40) + 4}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="rgba(230,226,215,.7)">${fmtD(-v).replace(',00', '')}</text>`;
+    }
+    let serr = '';
+    for (const [ang, d] of [[-.35, 1], [Math.PI + .35, 1], [Math.PI / 2 + .9, .8]]) {
+      const kx = x + Math.cos(ang) * (R + 92 * d), ky = y + Math.sin(ang) * (R + 92 * d), kr = 26 * d;
+      serr += `<circle cx="${kx}" cy="${ky}" r="${kr + 6}" fill="#16171a" stroke="rgba(255,255,255,.08)"/><circle cx="${kx}" cy="${ky}" r="${kr}" fill="url(#fBotao)" stroke="#0c0c0d" stroke-width="2"/>`;
+      for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; serr += `<line x1="${kx + Math.cos(a) * (kr - 6)}" y1="${ky + Math.sin(a) * (kr - 6)}" x2="${kx + Math.cos(a) * kr}" y2="${ky + Math.sin(a) * kr}" stroke="rgba(0,0,0,.5)" stroke-width="1.4"/>`; }
+    }
+    this.el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    this.el.style.setProperty('--fx', x + 'px'); this.el.style.setProperty('--fy', y + 'px');
+    this.el.innerHTML = `
+      <defs>
+        <radialGradient id="fCorpo" cx="${x}" cy="${y}" r="${Math.max(W, H)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a3c40"/><stop offset=".25" stop-color="#26282b"/><stop offset="1" stop-color="#0d0e10"/></radialGradient>
+        <linearGradient id="fAnel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eaea"/><stop offset=".3" stop-color="#8d9196"/><stop offset=".55" stop-color="#d4d6d8"/><stop offset=".85" stop-color="#5b5f63"/><stop offset="1" stop-color="#b8bbbe"/></linearGradient>
+        <radialGradient id="fBotao" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#55585d"/><stop offset="1" stop-color="#1c1d20"/></radialGradient>
+        <radialGradient id="fSombra" cx="${x}" cy="${y}" r="${r}" gradientUnits="userSpaceOnUse"><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+      </defs>
+      <path d="M0 0H${W}V${H}H0Z${furo}" fill="url(#fCorpo)" fill-rule="evenodd"/>
+      <circle cx="${x}" cy="${y}" r="${r}" fill="url(#fSombra)"/>
+      <circle cx="${x}" cy="${y}" r="${r + 9}" fill="none" stroke="url(#fAnel)" stroke-width="18"/>
+      <circle cx="${x}" cy="${y}" r="${r + 1}" fill="none" stroke="#050505" stroke-width="3"/>
+      <circle cx="${x}" cy="${y}" r="${R + 30}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="44"/>
+      <g class="dial" style="transform-origin:${x}px ${y}px">${tic}${num}</g>
+      <path d="M${x} ${y - R - 2}l-7 -12h14z" fill="#C8102E"/>
+      <g class="eixo" style="transform-origin:${x}px ${y}px"><path d="M${x + r + 22} ${y}l12 -6v12z" fill="#e9e6dd"/><path d="M${x - r - 22} ${y}l-12 -6v12z" fill="#e9e6dd" opacity=".5"/></g>
+      <rect x="${x - 46}" y="${y - R - 58}" width="92" height="30" rx="7" fill="#0b0b0c" stroke="url(#fAnel)" stroke-width="2"/>
+      <text class="val" x="${x}" y="${y - R - 37}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="15" fill="#f3f0e8">0,00</text>
+      <text x="${x - R - 30}" y="${y + R + 34}" font-family="Geist Mono, monospace" font-size="12" letter-spacing="2" fill="rgba(230,226,215,.55)">OD</text>
+      ${serr}`;
+    this.dial = this.el.querySelector('.dial'); this.eixoG = this.el.querySelector('.eixo'); this.val = this.el.querySelector('.val');
+    this.mostra(Ex.valorMostrado(), Ex.eixo);
+  },
+  mostra(v, eixo) {
+    if (!this.dial) return;
+    this.dial.style.transform = `rotate(${v * 60}deg)`;          // 0,25 D = 15° = um clique do disco
+    this.eixoG.style.transform = `rotate(${-eixo}deg)`;
+    this.val.textContent = fmtD(v);
+  },
+};
+
+/* ================= noite e lentes ================= */
+const TX_NOITE = [
+  'Sem correção, cada farol vira uma bola e o astigmatismo puxa a luz em riscos. O painel de lentidão ninguém lê.',
+  'Com óculos sem tratamento a rua entra em foco, mas cada luz ganha um fantasma: o reflexo dentro da própria lente.',
+  'Com antirreflexo os fantasmas somem e a noite fica limpa. É onde ele mais aparece: dirigindo.',
+];
+$$('[data-nt]').forEach(b => b.addEventListener('click', () => {
+  noite = +b.dataset.nt; Som.clac();
+  $$('[data-nt]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#tx-noite').textContent = TX_NOITE[noite]; $('#nt-num').textContent = (noite + 1) + ' de 3';
+}));
 $$('.chip').forEach((c, i) => c.addEventListener('click', () => {
-  tratamento = c.dataset.tr;
+  tratamento = c.dataset.tr; Som.tic(.09, 2600);
   $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
   $$('[data-ctl]').forEach(x => x.hidden = x.dataset.ctl !== tratamento);
   $('#tr-num').textContent = (i + 1) + ' de 3';
 }));
-$$('[data-ar]').forEach(b => b.addEventListener('click', () => {
-  arLigado = +b.dataset.ar;
-  $$('[data-ar]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#tx-ar').textContent = arLigado
-    ? 'Com antirreflexo, quase toda a luz atravessa: sobra só um brilho esverdeado bem fraco, que é a assinatura do tratamento.'
-    : 'Sem tratamento, a lente vira espelho: reflete a luz de cima e esconde o que está atrás (e os seus olhos, pra quem te vê).';
-}));
 function pintaRange(r) { r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%'); }
-const sol = $('#sol'), giroEl = $('#giro');
+const sol = $('#sol'), giroEl = $('#giro'), addEl = $('#adicao');
 sol.addEventListener('input', () => { solAlvo = sol.value / 100; pintaRange(sol); });
-giroEl.addEventListener('input', () => { giro = +giroEl.value; $('#giro-v').textContent = giro + '°'; pintaRange(giroEl); $('#med-pol').textContent = 'Reflexo barrado: ' + Math.round(Math.sin(giro * Math.PI / 180) ** 2 * 100) + '%'; });
-pintaRange(sol); pintaRange(giroEl);
+giroEl.addEventListener('input', () => {
+  giro = +giroEl.value; $('#giro-v').textContent = giro + '°'; pintaRange(giroEl);
+  $('#med-pol').textContent = 'Reflexo barrado: ' + Math.round(Math.sin(giro * Math.PI / 180) ** 2 * 100) + '%';
+});
+addEl.addEventListener('input', () => { adicao = +addEl.value; $('#add-v').textContent = fmtD(adicao); pintaRange(addEl); Som.tic(.05, 3600); });
+$('#mapa').addEventListener('change', e => { mapaOn = e.target.checked ? 1 : 0; Som.tic(.08, 2400); });
+[sol, giroEl, addEl].forEach(pintaRange);
 
 /* ================= seção ativa ================= */
 const secoes = $$('[data-cena]');
@@ -614,186 +755,235 @@ function qualSecao() {
   for (const el of secoes) { const b = el.getBoundingClientRect(); if (b.top <= meio && b.bottom > meio) s = el.dataset.cena; }
   if (s !== secao) {
     secao = s;
-    $('#fixo').classList.toggle('some', s === 'topo' || s === 'exame' || s === 'lentes');
-    if (s === 'exame' && Ex.fase === 'esf') { Ex.t0 = performance.now(); }
+    $('#fixo').classList.toggle('some', s === 'topo' || s === 'exame' || s === 'noite' || s === 'lentes');
+    if (s === 'exame' && Ex.fase === 'esf') Ex.t0 = performance.now();
   }
 }
 addEventListener('scroll', qualSecao, { passive: true });
-
-/* ponteiro (passivo: nunca trava a rolagem do celular) */
-addEventListener('pointermove', e => { ponteiro.x = e.clientX; ponteiro.y = e.clientY; ponteiro.mexeu = performance.now(); }, { passive: true });
+addEventListener('pointermove', e => { ponteiro.x = e.clientX; ponteiro.y = e.clientY; ponteiro.mexeu = performance.now(); if (e.pointerType === 'mouse') ponteiro.mouse = ponteiro.mexeu; }, { passive: true });
 addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { ponteiro.x = e.clientX; ponteiro.y = e.clientY; ponteiro.mexeu = performance.now(); } }, { passive: true });
 
 /* ================= WebGL2 ================= */
 const cv = $('#cena');
-const gl = cv.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
-const aro = $('#aro'), aroTxt = $('#aro-txt'), cabo = $('#cabo'), medFoto = $('#med-foto');
+const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+const aro = $('#aro'), aroTxt = $('#aro-txt'), cabo = $('#cabo'), zonas = $('#zonas'), medFoto = $('#med-foto'), foroEl = $('#foropter');
+const leve = /[?&]leve/.test(location.search);
+
+function tamanho() { W = innerWidth; H = innerHeight; celular = W < 761; retrato = celular || H > W * 1.1; Foro.monta(); }
+addEventListener('resize', tamanho); tamanho();
+desenhaTabo(); Ex.atualiza();
 
 if (!gl) {
   document.documentElement.classList.add('sem-webgl');
   const img = $('#cena-reserva'); img.src = FOTOS.santana;
-  (function loopReserva() {
-    alvoDaSecao(performance.now());
-    const f = { topo: 'santana', exame: 'liberdade', lentes: tratamento === 'pol' ? 'lago' : tratamento === 'ar' ? 'liberdade' : 'santana' }[secao] || 'santana';
-    if (!img.src.endsWith(FOTOS[f])) img.src = FOTOS[f];
+  (function loopReserva(t) {
+    qualSecao(); Ex.tick(t); alvoDaSecao(t);
+    if (!img.src.endsWith(FOTOS[A.foto])) img.src = FOTOS[A.foto];
     img.style.filter = 'blur(' + (A.borrao + A.astig) * K() * .5 + 'px) brightness(' + (1 - A.escurece) + ')';
+    foroEl.style.opacity = A.foropter;
     requestAnimationFrame(loopReserva);
-  })();
+  })(0);
 } else iniciaGL();
 
 function iniciaGL() {
   const VS = `#version 300 es
   in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
-  const FS = `#version 300 es
+  const COMUM = `#version 300 es
   precision highp float;
-  uniform sampler2D uA, uB, uG, uM;
-  uniform vec2 uRes, uSA, uSB, uSG, uPan;
-  uniform float uMix, uBlur, uAst, uAstAng, uLensOn, uLensBlur, uMin, uTime, uRefl, uCoat, uPhoto, uSun, uPol, uPolT, uGlare, uGlasses, uDim;
-  uniform vec3 uLens;
-  uniform vec4 uGRect;
-  uniform int uN;
-  out vec4 o;
-
+  uniform sampler2D uA, uB;
+  uniform vec2 uRes, uSA, uSB, uPan, uFA, uFB;
+  uniform float uMix, uGlare;
   float lum(vec3 c){ return dot(c, vec3(.2126,.7152,.0722)); }
-  float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
-
-  // cobre a tela inteira com a foto (com sobra pro movimento)
-  vec2 cobre(vec2 p, vec2 img, out float esc){
+  // a foto cobre a tela inteira (com 7% de sobra pra andar com o ponteiro)
+  vec2 cobre(vec2 p, vec2 img, vec2 f, out float esc){
     esc = max(uRes.x / img.x, uRes.y / img.y) * 1.07;
     vec2 tam = img * esc;
-    vec2 off = (uRes - tam) * .5 + uPan * (tam - uRes) * .5;
+    vec2 off = (uRes - tam) * f + uPan * (tam - uRes) * .5;
     return (p - off) / tam;
-  }
+  }`;
 
-  // desfoque de lente de verdade: disco (círculo de confusão), espiral de ouro,
-  // elipse quando tem astigmatismo, e luz forte vira "bolinha" (bokeh)
-  vec3 foca(sampler2D t, vec2 img, vec2 p, float rad, float ast, float ang){
-    float esc; vec2 uv0 = cobre(p, img, esc);
-    if (rad + ast < .35) return texture(t, uv0).rgb;
+  // PASSO 1 (meia resolução): o desfoque de lente de verdade
+  const FS_BORRAO = COMUM + `
+  uniform vec2 uBRes;
+  uniform float uBlur, uAst, uAstAng, uGlareF;
+  uniform int uN;
+  out vec4 o;
+  vec3 foca(sampler2D t, vec2 img, vec2 f, vec2 p){
+    float esc; vec2 uv0 = cobre(p, img, f, esc);
+    float passo = uRes.x / uBRes.x;
+    if (uBlur + uAst < .5) return textureLod(t, uv0, log2(max(1., passo / esc))).rgb;
     vec2 tam = img * esc;
-    int N = uN;
-    float espaco = (rad + ast) / sqrt(float(N));
-    float lod = log2(max(1., espaco / esc * .85));
+    float espaco = (uBlur + uAst) / sqrt(float(uN));
+    float lod = log2(max(1., max(espaco, passo) / esc * .8));
+    // "olho de gato": perto da borda da tela o disco é cortado pela borda da lente
+    vec2 ce = (p / uRes - .5) * vec2(uRes.x / uRes.y, 1.);
+    vec2 gato = ce * .55;
+    float c = cos(uAstAng), s = sin(uAstAng);
+    vec3 acc = vec3(0.), ws = vec3(0.);
+    for (int i = 0; i < 96; i++) {
+      if (i >= uN) break;
+      float fi = float(i) + .5, rr = sqrt(fi / float(uN)), a = fi * 2.39996323;
+      vec2 d = vec2(cos(a), sin(a)) * rr;
+      float vis = 1. - smoothstep(.92, 1.08, length(d + gato));
+      if (vis < .01) continue;
+      vec2 e = vec2(c*d.x + s*d.y, -s*d.x + c*d.y) * vec2(uBlur + uAst, uBlur);
+      vec2 q = vec2(c*e.x - s*e.y, s*e.x + c*e.y);
+      vec3 col = textureLod(t, uv0 + q / tam, lod).rgb;
+      float hi = smoothstep(.6, .97, lum(col));
+      // luz forte domina (bokeh), borda do disco mais acesa (bolha), franja de cor (aberração longitudinal)
+      float w = vis * (1. + 14. * hi * hi) * mix(.75, 1.35, rr * rr * rr);
+      vec3 wc = w * vec3(.86 + .32 * rr * rr, 1., 1.14 - .3 * rr * rr);
+      acc += col * wc; ws += wc;
+    }
+    return acc / max(ws, vec3(1e-4));
+  }
+  void main(){
+    vec2 p = vec2(gl_FragCoord.x / uBRes.x, 1. - gl_FragCoord.y / uBRes.y) * uRes;
+    vec3 col = foca(uA, uSA, uFA, p);
+    if (uMix < .999) col = mix(foca(uB, uSB, uFB, p), col, uMix);
+    col += col * smoothstep(.5, .92, lum(col)) * uGlare * (uGlareF - 1.);
+    o = vec4(col, 1.);
+  }`;
+
+  // PASSO 2 (resolução cheia): lente de prova, óculos, noite, sol, grão
+  const FS_FINAL = COMUM + `
+  uniform sampler2D uG, uM, uT;
+  uniform float uBlurPx, uLensOn, uTime, uPhoto, uSun, uPol, uPolT, uGlasses, uDim, uPulso, uMulti, uAdd, uMapa, uFantasma, uPov, uKpx, uGRot;
+  uniform vec3 uLens;
+  uniform vec4 uGRect;
+  out vec4 o;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+  vec3 nitida(vec2 p, float bf){
+    float e; vec3 a = texture(uA, cobre(p, uSA, uFA, e)).rgb;
+    if (uMix < .999) a = mix(texture(uB, cobre(p, uSB, uFB, e)).rgb, a, uMix);
+    a += a * smoothstep(.5, .92, lum(a)) * uGlare * (bf - 1.);
+    return a;
+  }
+  // desfoque barato só dentro da lente (multifocal)
+  vec3 focaLente(vec2 p, float rad, float ast, float ang){
+    float esc; vec2 uv0 = cobre(p, uSA, uFA, esc);
+    if (rad + ast < .4) return texture(uA, uv0).rgb;
+    vec2 tam = uSA * esc;
+    float lod = log2(max(1., (rad + ast) / 4.5 / esc * .85));
     float c = cos(ang), s = sin(ang);
     vec3 acc = vec3(0.); float ws = 0.;
-    for (int i = 0; i < 64; i++) {
-      if (i >= N) break;
-      float fi = float(i) + .5;
-      float rr = sqrt(fi / float(N));
-      float a = fi * 2.39996323;
+    for (int i = 0; i < 20; i++) {
+      float fi = float(i) + .5, rr = sqrt(fi / 20.), a = fi * 2.39996323;
       vec2 d = vec2(cos(a), sin(a)) * rr;
-      // eixo do astigmatismo: estica o disco numa direção
-      vec2 e = vec2(c*d.x + s*d.y, -s*d.x + c*d.y);
-      e *= vec2(rad + ast, rad);
-      d = vec2(c*e.x - s*e.y, s*e.x + c*e.y);
-      vec3 col = textureLod(t, uv0 + d / tam, lod).rgb;
-      float l = lum(col);
-      float w = 1. + 7. * pow(max(l - .72, 0.) * 3.6, 2.);
+      vec2 e = vec2(c*d.x + s*d.y, -s*d.x + c*d.y) * vec2(rad + ast, rad);
+      vec3 col = textureLod(uA, uv0 + vec2(c*e.x - s*e.y, s*e.x + c*e.y) / tam, lod).rgb;
+      float w = 1. + 6. * pow(max(lum(col) - .72, 0.) * 3.6, 2.);
       acc += col * w; ws += w;
     }
     return acc / ws;
   }
-
-  vec3 cena(vec2 p, float rad, float ast, float ang, float brilhoFator){
-    vec3 a = foca(uA, uSA, p, rad, ast, ang);
-    vec3 c = a;
-    if (uMix < .999) { vec3 b = foca(uB, uSB, p, rad, ast, ang); c = mix(b, a, uMix); }
-    // brilho na água (luz refletida, polarizada na horizontal)
-    float l = lum(c);
-    vec3 g = c * smoothstep(.5, .92, l) * uGlare;
-    c = c + g * (brilhoFator - 1.);
-    return c;
-  }
-
   void main(){
     vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
-    vec3 col;
-    float sol = uSun;
-    // ---------- óculos (seção armações) ----------
-    float lenteOculos = 0.; vec4 arm = vec4(0.);
+    vec2 uv = gl_FragCoord.xy / uRes;
+    vec3 borr = texture(uT, uv).rgb;
+    float bfFora = 1. + .7 * uPol;
+    // quase sem desfoque: a meia resolução amoleceria a foto, então lê a foto direto
+    vec3 col = uBlurPx < 2.5 ? mix(nitida(p, bfFora), borr, smoothstep(.5, 2.5, uBlurPx)) : borr;
+
+    // óculos da seção armações (inclinam com o movimento)
     if (uGlasses > .001) {
-      vec2 gp = (p - uGRect.xy) / uGRect.zw;
+      vec2 cg = uGRect.xy + uGRect.zw * .5;
+      vec2 d = p - cg; float c = cos(-uGRot), s = sin(-uGRot);
+      vec2 gp = vec2(c*d.x - s*d.y, s*d.x + c*d.y) / uGRect.zw + .5;
       if (all(greaterThan(gp, vec2(0.))) && all(lessThan(gp, vec2(1.)))) {
-        lenteOculos = texture(uM, gp).r * uGlasses;
-        arm = texture(uG, gp); arm.a *= uGlasses;
+        float m = texture(uM, gp).r * uGlasses;
+        vec4 arm = texture(uG, gp);
+        vec3 nit = mix(nitida(cg + d * 1.02, 1.), borr, uPulso);
+        col = mix(col, nit + .04, m);
+        col = mix(col, arm.rgb, arm.a * uGlasses);
       }
     }
-    // ---------- lente de prova ----------
-    float d = length(p - uLens.xy), r = uLens.z;
-    float dentro = (1. - smoothstep(r - 1.2, r + .6, d)) * uLensOn;
-    vec3 fora = vec3(0.);
-    if (dentro < .999) fora = cena(p, uBlur, uAst, uAstAng, 1. + .7 * uPol);
-    if (lenteOculos > .001) {
-      vec2 cg = uGRect.xy + uGRect.zw * .5;
-      vec3 nitido = cena(cg + (p - cg) * 1.02, 0., 0., 0., 1.);
-      fora = mix(fora, nitido, lenteOculos);
-      fora += lenteOculos * .05 * vec3(.85, .95, 1.);
-    }
-    col = fora;
+
+    // lente de prova
+    float dl = length(p - uLens.xy), r = uLens.z;
+    float dentro = (1. - smoothstep(r - 1.2, r + .6, dl)) * uLensOn;
     if (dentro > .001) {
-      float k = d / r;
-      vec2 dir = (p - uLens.xy) / max(d, 1.);
-      vec2 q = uLens.xy + (p - uLens.xy) * uMin;       // lente negativa: a imagem fica um pouco menor
+      float k = dl / r;
+      vec2 dir = (p - uLens.xy) / max(dl, 1.);
+      vec2 q = uLens.xy + (p - uLens.xy) * 1.05;       // lente negativa: a imagem fica um pouco menor
       float prisma = pow(k, 6.) * r * .045;            // a borda desvia mais e separa as cores
-      float bf = mix(1. + .7*uPol, uPolT, uPol);
+      float bf = mix(bfFora, uPolT, uPol);
       vec3 vidro;
-      if (prisma > .6) {
-        vidro.r = cena(q + dir * prisma * 1.25, uLensBlur, 0., 0., bf).r;
-        vidro.g = cena(q + dir * prisma, uLensBlur, 0., 0., bf).g;
-        vidro.b = cena(q + dir * prisma * .75, uLensBlur, 0., 0., bf).b;
-      } else vidro = cena(q, uLensBlur, 0., 0., bf);
-      // polarizado: lente cinza + contraste de quem enxerga o fundo
+      if (uMulti > .001) {
+        // multifocal: em cima longe, corredor que estreita, embaixo perto (+adição), laterais distorcem
+        vec2 lp = (p - uLens.xy) / r;
+        float pot = uAdd * smoothstep(-.05, .4, lp.y);
+        float meia = .34 / uAdd;
+        float lat = smoothstep(meia, meia + .45, abs(lp.x)) * smoothstep(-.2, .35, lp.y);
+        float ast = uAdd * .9 * lat;
+        vec2 nada = vec2(sin(lp.y * 13.), cos(lp.x * 11.)) * lat * r * .014;
+        vidro = focaLente(q + nada, pot * uKpx * .8, ast * uKpx * .8, sign(lp.x) * .785);
+        if (uMapa > .001) {
+          vec3 cor = mix(vec3(.1, .78, .42), vec3(.98, .8, .12), smoothstep(.2, .9, ast));
+          cor = mix(cor, vec3(.95, .2, .18), smoothstep(1., 1.8, ast));
+          cor = mix(cor, vec3(.2, .55, .98), smoothstep(.5, 1., pot) * (1. - smoothstep(.3, .8, ast)));
+          float linha = (1. - smoothstep(0., .07, abs(fract(ast * 2. + .5) - .5))) * step(.25, ast);
+          vidro = mix(vidro, vidro * .55 + cor * .45, uMapa * .7);
+          vidro = mix(vidro, vec3(1.), linha * uMapa * .55);
+        }
+        vidro = mix(nitida(q, bf), vidro, uMulti);
+      } else if (prisma > .6) {
+        vidro.r = nitida(q + dir * prisma * 1.25, bf).r;
+        vidro.g = nitida(q + dir * prisma, bf).g;
+        vidro.b = nitida(q + dir * prisma * .75, bf).b;
+      } else vidro = nitida(q, bf);
       if (uPol > .001) { float lv = lum(vidro); vidro = mix(vidro, mix(vec3(lv), vidro, 1.35) * .78, uPol); }
-      // fotossensível: escurece cinza-marrom
       vidro *= mix(vec3(1.), vec3(.30, .27, .24), uPhoto);
-      // reflexo: o céu e uma janela no vidro (fresnel cresce na borda)
-      float fres = .05 + .55 * pow(k, 3.);
-      vec2 rq = vec2(2. * uLens.x - p.x, p.y - r * .4);
-      float e2; vec2 ruv = cobre(rq, uSA, e2);
-      vec3 ceu = textureLod(uA, vec2(ruv.x, 1. - ruv.y), 2.5).rgb * 1.15;   // a rua de trás de você, espelhada
-      vec2 lp = (p - uLens.xy) / r;
-      // janela refletida no vidro curvo: abaulada pra fora, com o caixilho em cruz
-      vec2 wp = lp * (1. + .45 * dot(lp, lp));
-      float jan = 1. - smoothstep(0., .07, max(abs(wp.x + .12) - .3, 0.) + max(abs(wp.y + .12) - .22, 0.));
-      jan *= 1. - .85 * (1. - smoothstep(0., .02, abs(wp.x + .12))) - .85 * (1. - smoothstep(0., .02, abs(wp.y + .12)));
-      jan *= .6 + .4 * smoothstep(-.34, .1, wp.y);
-      float faixa = (1. - smoothstep(0., .1, abs(wp.x - wp.y * .35 - .42) - .03)) * (1. - smoothstep(.4, .95, length(wp)));
-      vec3 espelho = ceu * .85 + vec3(1.) * (jan * .95 + faixa * .35);
-      float qtdRefl = mix(.06, 1., uRefl) * mix(1., .08, uCoat);
-      float alfaRefl = clamp((fres + .3 * uRefl) * qtdRefl + (jan * .75 + faixa * .3) * uRefl * (1. - uCoat * .95), 0., .9);
-      vidro = mix(vidro, espelho, alfaRefl);
-      vidro += vec3(.12, .55, .3) * uCoat * uRefl * (.04 + .16 * pow(k, 2.));   // o verdinho do antirreflexo
-      // espessura da borda do vidro
+      // reflexo fraco do céu (toda lente tem) e a espessura da borda
+      vec2 rq = vec2(2. * uLens.x - p.x, p.y - r * .4); float e2; vec2 ruv = cobre(rq, uSA, uFA, e2);
+      vidro = mix(vidro, textureLod(uA, vec2(ruv.x, 1. - ruv.y), 4.).rgb, .05 + .3 * pow(k, 3.));
       vidro += .22 * smoothstep(.9, .985, k) * (1. - smoothstep(.985, 1., k));
+      vidro = mix(vidro, borr, uPulso * .85);
       col = mix(col, vidro, dentro);
     }
-    // sol forte: estoura fora da lente
-    // sol forte: fora da lente a luz estoura (brilho quente que vaza), dentro fica confortável
+
+    // noite: fantasmas das luzes refletidos dentro da lente sem antirreflexo
+    if (uFantasma > .001) {
+      vec2 gu = .5 + (.5 - uv) * .94;
+      vec3 g = max(texture(uT, gu).rgb - .42, 0.) * 2.;
+      vec2 gu2 = .5 + (uv - .5) * .82 + vec2(.0, .04);
+      vec3 g2 = max(texture(uT, gu2).rgb - .5, 0.) * 1.2;
+      col += (g * .6 + g2 * .35) * uFantasma;
+      col += vec3(.02, .025, .03) * uFantasma;
+    }
+    // de óculos: a borda da armação aparece desfocada no canto do olho
+    if (uPov > .001) {
+      vec2 q2 = abs(uv - .5) * 2.;
+      float bx = max(q2.x - .82, 0.) / .18, by = max(q2.y - .78, 0.) / .22;
+      float aroPov = smoothstep(.15, 1., length(vec2(bx, by)));
+      col = mix(col, col * .12 + vec3(.01), aroPov * uPov);
+    }
+    // sol forte: fora da lente a luz estoura, dentro fica confortável
     vec3 quente = col * vec3(1.12, 1.04, .9);
-    col = mix(col, quente * (1. + sol * 1.05) + pow(max(lum(col) - .45, 0.), 1.5) * sol * vec3(1.1, .9, .6), sol * (1. - dentro));
-    col = mix(col, col * (1. + sol * .9), sol * dentro);
-    // armação por cima
-    col = mix(col, arm.rgb, arm.a);
-    // sombra da armação na rua
-    // escurecer pro texto, vinheta e grão de filme
-    vec2 uvv = p / uRes - .5;
+    col = mix(col, quente * (1. + uSun * 1.05) + pow(max(lum(col) - .45, 0.), 1.5) * uSun * vec3(1.1, .9, .6), uSun * (1. - dentro));
+    col = mix(col, col * (1. + uSun * .9), uSun * dentro);
+    // escurecer pro texto, vinheta, grão de filme e curva de saída
+    vec2 uvv = uv - .5;
     col *= 1. - uDim;
     col *= 1. - .38 * dot(uvv, uvv) * 1.6;
     col += (hash(p + fract(uTime) * 91.7) - .5) * .028;
-    // curva de saída suave
     col = col / (1. + max(col - .9, 0.) * 1.4);
     o = vec4(clamp(col, 0., 1.), 1.);
   }`;
 
   function sh(tipo, src) { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
-  const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  gl.useProgram(pr);
+  function prog(fs, nomes) {
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    const u = {}; nomes.forEach(n => u[n] = gl.getUniformLocation(pr, n)); return { pr, u };
+  }
+  const base = ['uA', 'uB', 'uRes', 'uSA', 'uSB', 'uPan', 'uFA', 'uFB', 'uMix', 'uGlare'];
+  const P1 = prog(FS_BORRAO, [...base, 'uBRes', 'uBlur', 'uAst', 'uAstAng', 'uGlareF', 'uN']);
+  const P2 = prog(FS_FINAL, [...base, 'uG', 'uM', 'uT', 'uBlurPx', 'uLensOn', 'uTime', 'uPhoto', 'uSun', 'uPol', 'uPolT', 'uGlasses', 'uDim', 'uPulso', 'uMulti', 'uAdd', 'uMapa', 'uFantasma', 'uPov', 'uKpx', 'uGRot', 'uLens', 'uGRect']);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['uA','uB','uG','uM','uRes','uSA','uSB','uSG','uPan','uMix','uBlur','uAst','uAstAng','uLensOn','uLensBlur','uMin','uTime','uRefl','uCoat','uPhoto','uSun','uPol','uPolT','uGlare','uGlasses','uDim','uLens','uGRect','uN'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
   const tex = {}, tam = {};
   function carrega(nome, mip) {
@@ -801,88 +991,124 @@ function iniciaGL() {
       const im = new Image(); im.decoding = 'async';
       im.onload = () => {
         const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
+        const wrap = mip ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE;
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         if (mip) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
-        else { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
+        else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         tex[nome] = t; tam[nome] = [im.naturalWidth, im.naturalHeight]; res();
       };
       im.onerror = () => res();
       im.src = FOTOS[nome];
     });
   }
-  // 1º a rua da abertura; o resto chega depois
-  carrega('santana', true).then(() => { pronto = true; aro.classList.add('on'); });
-  Promise.all([carrega('liberdade', true), carrega('lago', true), carrega('oculos', true), carrega('lentes', false)]);
   let pronto = false;
+  carrega('santana', true).then(() => { pronto = true; });
+  Promise.all(['liberdade', 'noite', 'lago', 'oculos'].map(n => carrega(n, true)).concat(carrega('lentes', false)));
 
-  let pr2 = 1;
+  // alvo do passo 1 (meia resolução)
+  const fbo = gl.createFramebuffer(), ftex = gl.createTexture();
+  let pr2 = 1, bw = 1, bh = 1;
   function redimensiona() {
-    W = innerWidth; H = innerHeight; celular = W < 761;
     const b = cv.getBoundingClientRect();
-    pr2 = /[?&]leve/.test(location.search) ? .6 : Math.min(devicePixelRatio || 1, 1.5);
+    pr2 = leve ? .6 : Math.min(devicePixelRatio || 1, 1.5);
     cv.width = Math.round(b.width * pr2); cv.height = Math.round(b.height * pr2);
-    gl.viewport(0, 0, cv.width, cv.height);
+    bw = Math.max(1, Math.round(cv.width / 2)); bh = Math.max(1, Math.round(cv.height / 2));
+    gl.bindTexture(gl.TEXTURE_2D, ftex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, bw, bh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, ftex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   addEventListener('resize', redimensiona); redimensiona();
 
-  // mola criticamente amortecida pra lente
-  const mola = { x: W * 1.2, y: H * .45, vx: 0, vy: 0 };
-  // ?leve: menos amostras e menos pixels (pra teste em máquina sem GPU)
-  const leve = /[?&]leve/.test(location.search);
-  let tAnt = performance.now(), fpsBaixo = 0, N = leve ? 12 : celular ? 28 : 44;
+  // lente e óculos andam com mola; a lente da abertura cai do alto
+  const mola = { x: W * (celular ? .5 : .6), y: -H * .35, vx: 0, vy: 0, caiu: false };
+  const molaG = { x: W * .68, y: H * .4, vx: 0, vy: 0 };
+  let tAnt = performance.now(), fpsBaixo = 0, N = leve ? 12 : celular ? 40 : 64;
   const pan = [0, 0];
+  // ponto da foto que fica no meio da tela (no celular a noite puxa pro painel de LED)
+  const foco = n => retrato && n === 'noite' ? [.3, .42] : [.5, .5];
+  const ANIMA = ['astig', 'lente', 'lr', 'multi', 'add', 'mapa', 'pol', 'polT', 'brilho', 'oculos', 'escurece', 'fantasma', 'pov', 'foropter', 'sol'];
 
   function quadro(t) {
     requestAnimationFrame(quadro);
     const dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
     // se ficar pesado, menos amostras no desfoque
-    if (dt > .028) { if (++fpsBaixo > 40 && N > 18) { N -= 6; fpsBaixo = 0; } } else fpsBaixo = Math.max(0, fpsBaixo - 1);
+    if (dt > .028) { if (++fpsBaixo > 40 && N > 20) { N -= 8; fpsBaixo = 0; } } else fpsBaixo = Math.max(0, fpsBaixo - 1);
     qualSecao(); Ex.tick(t); alvoDaSecao(t);
     const f = 1 - Math.exp(-dt * (reduz ? 30 : 5.5));
-    for (const k of ['borrao', 'astig', 'lente', 'lr', 'reflexo', 'camada', 'pol', 'polT', 'brilho', 'oculos', 'escurece']) S[k] = lerp(S[k], A[k], f);
+    for (const k of ANIMA) S[k] = lerp(S[k], A[k], f);
+    // ao abrir, a vista vai acordando devagar
+    const fb = t - T0 < 2600 && !reduz ? 1 - Math.exp(-dt * 1.4) : f;
+    S.borrao = lerp(S.borrao, A.borrao, fb);
     S.astAng = A.astAng;
-    // fotossensível: escurece rápido, clareia devagar (como na vida real, só que acelerado)
-    const tau = A.solv > S.solv ? .9 : 2.4; S.solv = lerp(S.solv, A.solv, 1 - Math.exp(-dt / tau));
-    S.foto2 = lerp(S.foto2, solAlvo * (tratamento === 'foto' && secao === 'lentes' ? 1 : 0), 1 - Math.exp(-dt * 6));
-    // troca de foto com fusão
-    if (A.foto !== S.foto && tex[A.foto]) { S.fotoAnt = S.foto; S.foto = A.foto; S.mix = 0; }
-    S.mix = Math.min(1, S.mix + dt / .7);
-    // lente: mola
-    const kx = 90, kd = 2 * Math.sqrt(kx);
+    // fotossensível: escurece rápido, clareia devagar (acelerado)
+    const solAtivo = secao === 'lentes' && tratamento === 'foto' ? solAlvo : 0;
+    const tau = solAtivo > S.solv ? .9 : 2.4; S.solv = lerp(S.solv, solAtivo, 1 - Math.exp(-dt / tau));
+    // troca de foto = foco que vai e volta (rack focus), a foto troca no pico do desfoque
+    if (A.foto !== S.foto && tex[A.foto]) { S.fotoAnt = S.foto; S.foto = A.foto; S.trans = reduz ? 1 : 0; }
+    S.trans = Math.min(1, S.trans + dt / .95);
+    S.mix = S.trans >= 1 ? 1 : clamp((S.trans - .32) / .36, 0, 1);
+    S.pulso = Math.sin(Math.PI * S.trans);
+    // lente: mola (cai do alto com um quique na abertura)
+    const kx = 90, kd = mola.caiu ? 2 * Math.sqrt(kx) : 1.15 * Math.sqrt(kx);
     mola.vx += ((A.lx - mola.x) * kx - mola.vx * kd) * dt; mola.vy += ((A.ly - mola.y) * kx - mola.vy * kd) * dt;
     mola.x += mola.vx * dt; mola.y += mola.vy * dt;
-    // a rua acompanha um pouco o ponteiro
+    if (!mola.caiu && Math.abs(mola.y - A.ly) < 4 && Math.abs(mola.vy) < 40) { mola.caiu = true; Som.clac(); }
+    // óculos seguem o ponteiro na seção armações
+    const segue = secao === 'armacoes' && t - ponteiro.mouse < 2600;
+    const gAlvoX = segue ? ponteiro.x : (retrato ? W * .5 : W * .68);
+    const gAlvoY = segue ? ponteiro.y : (retrato ? H * .26 : H * .4);
+    const kg = 60, dg = 1.6 * Math.sqrt(kg);
+    molaG.vx += ((gAlvoX - molaG.x) * kg - molaG.vx * dg) * dt; molaG.vy += ((gAlvoY - molaG.y) * kg - molaG.vy * dg) * dt;
+    molaG.x += molaG.vx * dt; molaG.y += molaG.vy * dt;
     pan[0] = lerp(pan[0], (ponteiro.x / W - .5) * -.5, f * .4); pan[1] = lerp(pan[1], (ponteiro.y / H - .5) * -.4, f * .4);
+
+    // refrator
+    const fo = S.foropter;
+    foroEl.style.opacity = fo < .01 ? 0 : fo;
+    foroEl.style.transform = `scale(${1 + (1 - fo) * .25})`;
 
     if (!pronto) return;
     const kpx = K() * pr2;
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[S.foto]); gl.uniform1i(U.uA, 0);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[S.fotoAnt] || tex[S.foto]); gl.uniform1i(U.uB, 1);
-    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex.oculos || tex.santana); gl.uniform1i(U.uG, 2);
-    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tex.lentes || tex.santana); gl.uniform1i(U.uM, 3);
-    gl.uniform2f(U.uRes, cv.width, cv.height);
-    gl.uniform2fv(U.uSA, tam[S.foto]); gl.uniform2fv(U.uSB, tam[S.fotoAnt] || tam[S.foto]);
-    gl.uniform2f(U.uPan, pan[0], pan[1]);
-    gl.uniform1f(U.uMix, S.mix);
-    gl.uniform1f(U.uBlur, S.borrao * kpx);
-    gl.uniform1f(U.uAst, S.astig * kpx); gl.uniform1f(U.uAstAng, S.astAng);
-    gl.uniform1f(U.uLensOn, S.lente); gl.uniform1f(U.uLensBlur, 0); gl.uniform1f(U.uMin, 1.05);
-    gl.uniform3f(U.uLens, mola.x * pr2, mola.y * pr2, S.lr * pr2);
-    gl.uniform1f(U.uTime, t / 1000);
-    gl.uniform1f(U.uRefl, S.reflexo); gl.uniform1f(U.uCoat, S.camada);
-    gl.uniform1f(U.uPhoto, S.solv * (secao === 'lentes' && tratamento === 'foto' ? 1 : 0));
-    gl.uniform1f(U.uSun, S.foto2);
-    gl.uniform1f(U.uPol, S.pol); gl.uniform1f(U.uPolT, S.polT); gl.uniform1f(U.uGlare, S.brilho);
-    gl.uniform1f(U.uGlasses, tex.oculos ? S.oculos : 0); gl.uniform1f(U.uDim, S.escurece);
-    // retângulo dos óculos
-    const gw = celular ? W * .96 : Math.min(W * .5, 780), gh = gw * (tam.oculos ? tam.oculos[1] / tam.oculos[0] : .43);
-    const gcx = (celular ? W * .5 : W * .68) + (ponteiro.x / W - .5) * 14, gcy = (celular ? H * .26 : H * .4) + (ponteiro.y / H - .5) * 10;
-    gl.uniform4f(U.uGRect, (gcx - gw / 2) * pr2, (gcy - gh / 2) * pr2, gw * pr2, gh * pr2);
-    gl.uniform1i(U.uN, N);
+    const blurPx = (S.borrao + S.pulso * 3.2) * kpx;
+    const texA = tex[S.foto] || tex.santana, texB = tex[S.fotoAnt] || texA;
+    const sA = tam[S.foto] || tam.santana, sB = tam[S.fotoAnt] || sA;
+    function comuns(u) {
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA); gl.uniform1i(u.uA, 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texB); gl.uniform1i(u.uB, 1);
+      gl.uniform2f(u.uRes, cv.width, cv.height); gl.uniform2fv(u.uSA, sA); gl.uniform2fv(u.uSB, sB);
+      gl.uniform2f(u.uPan, pan[0], pan[1]); gl.uniform2fv(u.uFA, foco(S.foto)); gl.uniform2fv(u.uFB, foco(S.fotoAnt)); gl.uniform1f(u.uMix, S.mix); gl.uniform1f(u.uGlare, S.brilho);
+    }
+    // passo 1
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, bw, bh);
+    gl.useProgram(P1.pr); comuns(P1.u);
+    gl.uniform2f(P1.u.uBRes, bw, bh);
+    gl.uniform1f(P1.u.uBlur, blurPx); gl.uniform1f(P1.u.uAst, (S.astig + S.pulso * .2) * kpx); gl.uniform1f(P1.u.uAstAng, S.astAng);
+    gl.uniform1f(P1.u.uGlareF, 1 + .7 * S.pol); gl.uniform1i(P1.u.uN, N);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // passo 2
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+    const u = P2.u; gl.useProgram(P2.pr); comuns(u);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex.oculos || texA); gl.uniform1i(u.uG, 2);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tex.lentes || texA); gl.uniform1i(u.uM, 3);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, ftex); gl.uniform1i(u.uT, 4);
+    gl.uniform1f(u.uBlurPx, blurPx + S.astig * kpx);
+    gl.uniform1f(u.uLensOn, S.lente);
+    gl.uniform3f(u.uLens, mola.x * pr2, mola.y * pr2, S.lr * pr2);
+    gl.uniform1f(u.uTime, t / 1000);
+    gl.uniform1f(u.uPhoto, S.solv); gl.uniform1f(u.uSun, S.sol);
+    gl.uniform1f(u.uPol, S.pol); gl.uniform1f(u.uPolT, S.polT);
+    gl.uniform1f(u.uGlasses, tex.oculos ? S.oculos : 0); gl.uniform1f(u.uDim, S.escurece);
+    gl.uniform1f(u.uPulso, S.pulso); gl.uniform1f(u.uMulti, S.multi); gl.uniform1f(u.uAdd, S.add); gl.uniform1f(u.uMapa, S.mapa);
+    gl.uniform1f(u.uFantasma, S.fantasma); gl.uniform1f(u.uPov, S.pov); gl.uniform1f(u.uKpx, kpx);
+    const gw = retrato ? Math.min(W * .96, 640) : Math.min(W * .5, 780), gh = gw * (tam.oculos ? tam.oculos[1] / tam.oculos[0] : .43);
+    gl.uniform4f(u.uGRect, (molaG.x - gw / 2) * pr2, (molaG.y - gh / 2) * pr2, gw * pr2, gh * pr2);
+    gl.uniform1f(u.uGRot, clamp(molaG.vx * .0009, -.12, .12));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     // aro de metal acompanha o vidro
@@ -891,9 +1117,10 @@ function iniciaGL() {
     aro.style.transform = `translate(${mola.x - lado / 2}px,${mola.y - lado / 2}px)`;
     aro.style.opacity = S.lente > .05 ? S.lente : 0;
     cabo.setAttribute('transform', `rotate(${38 + clamp(mola.vx * .02, -14, 14)})`);
-    const rot = secao === 'lentes' ? { ar: arLigado ? 'AR' : 'CR-39', foto: 'FOTO', pol: 'POL' }[tratamento] : '−2,50';
+    zonas.setAttribute('opacity', (S.multi * .9).toFixed(2));
+    const rot = secao === 'lentes' ? { multi: fmtD(adicao) + ' AD', foto: 'FOTO', pol: 'POL' }[tratamento] : '−2,50';
     if (aroTxt.textContent !== rot) aroTxt.textContent = rot;
-    if (secao === 'lentes' && tratamento === 'foto') { const m = 'Lente: ' + Math.round(S.solv * 100) + '% escura'; if (medFoto.textContent !== m) medFoto.textContent = m; }
+    if (solAtivo || S.solv > .01) { const m = 'Lente: ' + Math.round(S.solv * 100) + '% escura'; if (medFoto.textContent !== m) medFoto.textContent = m; }
   }
   requestAnimationFrame(quadro);
 }
