@@ -10,6 +10,7 @@
 
 | Palavra-chave | O que é | Onde |
 |---|---|---|
+| **skills, repertório, HyperFrames, Remotion, GSAP oficial, shader-dev, MiniMax, Three.js skill, ElevenLabs skills, Lottie, Rive, Spline, Blender MCP, ffmpeg skill, Nano Banana, fal.ai, TRELLIS, Pixal3D, Hunyuan3D, TripoSR, imagem para 3D, Kenney, Quaternius, ambientCG, Poly Pizza, Sketchfab, CC0, awesome-claude-video-skills** | Pesquisa de skills e bancos de assets pra vídeo, 3D e imagem (07/12), com top 10 e regras antes de instalar | `gudev/14-SKILLS-E-REPERTORIO.md` |
 | **GPT, OpenAI, consultar_gpt, segunda opinião, MCP, servidor MCP, .mcp.json, segredo de rede, network secret, api.openai.com, gpt-5.4-mini, revisão pelo GPT, chave da OpenAI, créditos, limite de gasto** | Ferramenta MCP que manda pergunta/código/revisão pro GPT e devolve pro Claude analisar (07/12); chave só no ambiente | `gudev/13-INTEGRACAO-GPT.md`, `gudev/ferramentas/gpt/` |
 | **Wan 2.2, Wan, Alibaba, vídeo de IA aberto, text-to-video, image-to-video, I2V, T2V, FLF2V, primeiro e último quadro, ComfyUI, Diffusers, DashScope, Model Studio, skill de vídeo, roteiro em clipes, shot list, prompt de vídeo, QA de clipe, folha de contato** | Skill `wan-2-2-video-generation` (07/12): orientação + execução real da Wan 2.2 (repo oficial, ComfyUI ou API da Alibaba), planejador de clipes, linter de prompt, QA. Aqui na nuvem não gera (sem GPU/chave) | `.claude/skills/wan-2-2-video-generation/`, `08` |
 | **Beyond Digital 3.0, Ultimate Cinematic Commercial, salão escuro, telas flutuando, luz laranja no chão, Digital Experiences, logo que se parte, luz de cada marca, feixe na transição** | Versão principal do filme de marca (01/12): 34 s, trilha original 120 bpm, momento WOW no salão com os 3 sites, final "a um clique de distância" | `gudev/videos/beyond-digital/` (README 3.0), `projeto3/` |
@@ -497,4 +498,8 @@ O Davi pediu diagnóstico, plano e depois a implementação. Chave salva como se
 ## 07/12/2026: consultar_gpt, revisão de segurança e teste de nuvem
 Palavras: revisão de segurança, redirecionamento, modo seco, --seco, --max-saida, teste mínimo, US$ 0,0015, sessão de nuvem de teste, Pending approval, ferramenta deferida, repo público, .gitignore .env.
 Antes de gastar API: endurecido o código (sem redirecionamento, servidor resiliente), criado o modo seco, 18 testes offline ok. Uma sessão de nuvem nova confirmou que `mcp__gpt__consultar_gpt` carrega sozinha; o "Pending approval" é só do comando `claude mcp list`. Teste mínimo pronto no `13`, esperando crédito e o ok do Davi.
+
+## 07/12/2026: Pesquisa de skills e repertório (vídeo, 3D, imagem)
+Palavras: pesquisa skills, guarda na memória pra sempre, Skill find, HyperFrames, reverse-any-video, hyperframes-registry, Remotion skills, GSAP oficial, gsap-skills, shader-dev, threejs-skills, ElevenLabs skills, LottieFiles, visual-skills, ffmpeg-skill, Blender MCP, TRELLIS.2, Pixal3D, awesome-claude-video-skills, Kenney, Quaternius, ambientCG, catálogos bloqueados.
+O Davi pediu "Skill find" (sem link; pedi o link) e depois uma pesquisa ampla de skills e repertórios. Buscas na web + clone dos repos oficiais pra ler SKILL.md e licença (GitHub e npm funcionam daqui; skills.sh e outros catálogos não). Tudo em `gudev/14`. Nada instalado; sugestão: HyperFrames + GSAP oficial + shader-dev.
 

@@ -1,0 +1,109 @@
+# 14 · Skills e repertório pra vídeo, 3D e imagem
+
+Pesquisa de 07/12/2026, pedido do Davi: "pesquisa skills e repertórios na internet pro que a gente mexe (vídeo, objetos 3D, imagens) e guarda na memória pra sempre".
+**Nada daqui está instalado ainda.** É o mapa pra escolher. Antes de instalar qualquer uma: seguir as regras abaixo.
+
+Legenda: ✅ conferido na fonte (clonei o repo e li os `SKILL.md` e a licença) · 🔎 só por busca/agregador (conferir antes) · 🖥️ roda aqui na nuvem · 🔑 precisa de chave · 🎮 precisa de GPU ou programa no computador.
+
+---
+
+## Regras antes de instalar uma skill
+
+1. **Ler o código inteiro antes** (SKILL.md + scripts). Skill é instrução que o Claude obedece e script que roda aqui. Skill de terceiro pode ter instrução maliciosa.
+2. **Licença:** MIT, Apache 2.0 e CC0 tranquilo. CC BY: dar crédito. CC BY-SA: o que derivar herda a licença. "Community license" (Hunyuan3D) e "source-available" (Remotion): ler as condições.
+3. **O repo da GuDev é público:** nada de chave ou código proprietário (ex.: código original do Originkit) dentro de skill commitada.
+4. **Chave de API** (ElevenLabs, fal.ai, Gemini, MiniMax...): sempre como **segredo de rede** do ambiente, nunca em arquivo (mesmo esquema do GPT, `gudev/13`).
+5. **O que dá pra fazer daqui:** clonar do GitHub e instalar do npm funcionam (testado 07/12). Os catálogos (skills.sh, claudemarketplaces, smithery, tessl, codenote) **não abrem daqui**; achar pela busca e baixar do GitHub. **Não tem GPU aqui**: gerar 3D por IA, vídeo por IA e Blender rodam no computador do Davi ou por API paga.
+6. Onde instalar: `.claude/skills/<nome>/` no repo (vale em toda sessão). Registrar no `CLAUDE.md` e no `06` como as outras.
+
+---
+
+## Top 10 pra GuDev (ordem de prioridade)
+
+| # | Skill | Por que serve | Licença | Aqui? |
+|---|---|---|---|---|
+| 1 | **HyperFrames** (HeyGen) ✅ | Vídeo feito de HTML/CSS/GSAP renderizado em MP4: **é exatamente o nosso jeito** (HTML + Playwright + ffmpeg), só que pronto. ~450 blocos (transições, títulos, legendas, gráficos), "reverse-any-video" (recriar vídeo de referência), doutrina de motion e cortes | Apache 2.0 | 🖥️ |
+| 2 | **GSAP oficial** (GreenSock) ✅ | 8 skills oficiais (core, timeline, ScrollTrigger, plugins, performance, React, frameworks, utils). Base de todos os nossos sites; complementa a `motion-gudev` | MIT | 🖥️ |
+| 3 | **shader-dev** (MiniMax) ✅ | 36 técnicas GLSL (ray marching, SDF, fluido, partículas, procedural) com regras de WebGL2 em HTML único: nossos WOWs de shader | MIT | 🖥️ |
+| 4 | **Three.js skills** (CloudAI-X) 🔎 | Cena, materiais, shaders, R3F; nossos 3D (Âncora, Fio, Poente) | ver repo | 🖥️ |
+| 5 | **ElevenLabs oficial** ✅ | Voz (TTS), efeitos sonoros, música, legenda (speech-to-text), isolar voz, dublagem. O Davi já usa ElevenLabs (voz Adam) | MIT | 🖥️🔑 |
+| 6 | **Anthropic oficiais** ✅ | `algorithmic-art` (arte generativa p5.js), `canvas-design` (pôster PNG/PDF), `slack-gif-creator` (GIF animado), `theme-factory`, `frontend-design`, `webapp-testing` (QA no Playwright) | Apache 2.0 (essas 6) | 🖥️ |
+| 7 | **Remotion oficial** ✅ | 14 skills (criar, legenda animada, mapas, elementos prontos, render). Alternativa ao HyperFrames, em React | source-available: grátis até 3 funcionários (conferir em remotion.dev) | 🖥️ |
+| 8 | **LottieFiles motion-design** ✅ | Animação Lottie/dotLottie (ícones e micro-animações leves pro site) | MIT | 🖥️ |
+| 9 | **visual-skills** (smixs) 🔎 | Prompts de vídeo/imagem pra Seedance, Kling e Veo (Google Flow, Canva): melhora o que a gente já faz | CC BY 4.0 | 🖥️ |
+| 10 | **ffmpeg-skill** (kajisho5) 🔎 | Cortar, encaixar, exportar e **medir** o vídeo final (checa o que saiu) com ffmpeg local, sem chave | ver repo | 🖥️ |
+
+**Recomendação:** instalar primeiro **HyperFrames + GSAP oficial + shader-dev** (grátis, rodam aqui, licença limpa, encaixam no que já fazemos). ElevenLabs quando o Davi quiser voz/efeito pelo Claude (precisa de chave).
+
+---
+
+## Por categoria
+
+### Vídeo por código (motion graphics, comerciais, Reels)
+- ✅ **heygen-com/hyperframes** (Apache 2.0): skills `hyperframes`, `hyperframes-cli`, `hyperframes-registry` (~450 blocos), `media-use` (música, efeitos, imagem, voz, recorte), `reverse-any-video`, `remotion-to-hyperframes`, `style-sampling` (estilos prontos: Collage Explainer, 3D Brand Explainer...), `motion-doctrine`, `cut-the-curve` (5 cortes casados na velocidade: zoom-through, rack-focus...), `seam-craft`, `captions-overlay`, `oversized-cursor`, `figma`. CLI: `npx hyperframes` (npm, versão 0.10.21 em 07/12). Instalar: `npx skills add heygen-com/hyperframes`.
+- ✅ **remotion-dev/skills**: `remotion-best-practices` (roteador), `create`, `captions`, `elements`, `maps`, `markup`, `multimedia`, `render`, `studio`, `interactivity`, `docs`, `license`, `saas`, `upgrade`. Plugin: `claude plugin marketplace add remotion-dev/claude-code-plugin`.
+- 🔎 Da lista **awesome-claude-video-skills** (estrelas e notas são da lista, não auditadas; nota de segurança é só do README):
+  - `nexu-io/openmotion`: vídeo de referência → motion graphics editável (o que o Davi pede sempre).
+  - `feitangyuan/onetake`: filme em plano-sequência (tipo PORTA ABERTA).
+  - `howseen-ai/claude-motion-design`: motion em HTML + Playwright + ffmpeg (nosso método; nota CAUTION).
+  - `voyager-so/vork`: motor de 3D, VFX e motion pra agente.
+  - `cumalibilgic/cinematic-3d-video`: vídeo 3D com Three.js + Chrome headless + ffmpeg.
+  - `op7418/guizang-product-video-skill`, `aaitor/skill-video-studio`, `tugrawork-creator/saas-motion-kit`: vídeo de produto.
+  - `artemnovitckii/claude-animation-skills`: 11 estilos (low-poly, voxel, cartoon 3D).
+  - `0xpratzyy/subtle`: legenda animada e lyric video. `JimLiu/baocut`: legenda, tradução e dublagem.
+  - `diffusionstudio/lottie`: Lottie com Claude.
+  - `soundza/soundkit` (250 sons pra Remotion), `kmilo93sd/agent-video-editor` (128 sons CC0).
+
+### Vídeo por IA (prompts e geração)
+- Nossa skill **wan-2-2-video-generation** já cobre Wan 2.2 (`.claude/skills/`).
+- 🔎 `smixs/visual-skills` (Seedance 1.0–2.5, Kling 1.6–3.0, Veo 3/3.1; prompt final em inglês), `inferen-sh` video-prompting-guide (Veo, Runway, Sora, Kling, Wan, Pika), `rediumvex/ai-video-generator-claude` (Seedance 2.0 no **Higgsfield**), `michaelboeding/skills` video-generation (Veo 3.1 + Sora, com extensão de clipe). Geração precisa de chave (fal.ai, Gemini) 🔑.
+
+### Edição (ffmpeg)
+- 🔎 `kajisho5/ffmpeg-skill` (sonda, corta, encaixa, exporta e mede; `npx ffmpeg-skill doctor`), `ychoi-kr/claude-ffmpeg-skill` (simples), `heygen-com/skills` video-edit, `erichowens` video-processing-editing. Cuidado conhecido: corte com `-ss/-to` + cópia de stream cai no quadro-chave, não no quadro exato.
+
+### 3D e WebGL
+- ✅ **MiniMax-AI/skills → `shader-dev`** (MIT, 36 técnicas, WebGL2 em HTML único).
+- 🔎 `CloudAI-X/threejs-skills` (várias skills de Three.js), `kndoshn/threejs-skill-plugin` (Vanilla, R3F, Vue, Svelte, Next), `zebbern` r3f-best-practices (drei, postprocessing, rapier), `bfollington/terma` shadertoy (**CC BY-SA**), `ckorhonen/claude-skills` shadertoy.
+- 🔎 **Blender MCP** (`ahujasid/blender-mcp`, MIT): o Claude controla o Blender (Poly Haven, Sketchfab, Hunyuan3D, Rodin integrados). 🎮 Precisa do Blender aberto no computador do Davi + addon; **não roda aqui**. Aviso de quem testou: modelar personagem do zero sai ruim; serve pra posicionar, iluminar e renderizar asset pronto.
+
+### Imagem por IA (gerar, editar)
+- 🔎 Nano Banana (Gemini): `feiskyer/claude-code-settings` nanobanana-skill, `ckorhonen/claude-skills` nano-banana. Via fal.ai: `artwist-polyakov` fal-ai-image (nano-banana-pro, também GPT Image 2), `ilkerzg/agent-skills` fal-generate. Todas 🔑.
+- 🔎 Recorte de fundo: `michaelboeding/skills` background-remove (rembg local). Upscale: `inference-sh` image-upscaling (Real-ESRGAN, hospedado 🔑). **Nós já temos local e grátis:** `gudev/ferramentas/recortar_fundo.py` e `nitidez_ia.py` (Real-ESRGAN sem torch).
+- ✅ Anthropic `canvas-design` e `algorithmic-art` (arte e pôster por código, sem chave).
+
+### Imagem → modelo 3D (foto do produto vira GLB)
+- 🔎 Abertos: **TRELLIS.2** (Microsoft, MIT, apontado como o melhor aberto), **Pixal3D** (TencentARC, SIGGRAPH 2026, gera GLB de 1 imagem, modo de pouca VRAM), **TripoSR** (rápido e leve, menos detalhe), **Hunyuan3D** (Tencent, ótimo mas licença "community", ler antes de vender). Todos 🎮 (GPU, ~16 GB).
+- 🔎 Por API paga: fal.ai tem Hunyuan3D v3 e Tripo v2.5 image-to-3D devolvendo GLB 🔑. ComfyUI já roda TRELLIS2 e Pixal3D nativo.
+- Regra da GuDev continua: **comida e produto de cliente = foto real ou 3D real do produto**, nunca 3D genérico no lugar.
+
+### Áudio
+- ✅ **elevenlabs/skills** (MIT): `text-to-speech`, `sound-effects` (com loop e duração), `music`, `speech-to-text` (legenda), `voice-isolator`, `voice-changer`, `dubbing`. 🔑 chave ElevenLabs.
+- ✅ MiniMax `minimax-music-gen` (🔑 MiniMax).
+
+### Animação de interface (site)
+- ✅ GSAP oficial (8 skills). ✅ LottieFiles `motion-design`. 🔎 freshtechbro: `lottie-animations`, `rive-interactive` (Rive com state machine), Spline interactive.
+
+---
+
+## Repertório (não é skill): bancos de assets
+
+| Fonte | O que tem | Licença | Observação |
+|---|---|---|---|
+| **Poly Haven** | HDRI, texturas, modelos | CC0 | Já é nossa fonte padrão (18 HDRIs em `gudev/efeitos/hdri/`); site dá 403 daqui |
+| **Kenney** (kenney.nl) | 270+ pacotes, GLB/GLTF/OBJ/FBX | CC0 | Estilo low-poly/jogo |
+| **Quaternius** | ~80 pacotes, 1.100+ modelos GLTF/GLB | CC0 | Low-poly bonito |
+| **ambientCG** | Texturas PBR (normal, rugosidade, metal) | CC0 | Pra chão, parede, madeira, metal |
+| **Poly Pizza** | 10.600+ modelos (inclui o antigo Google Poly) | maioria **CC BY** (crédito), parte CC0 | Ver licença de cada um |
+| **Sketchfab** | O maior acervo, glTF | **varia por modelo** | Conferir licença sempre (o Fusca do PORTA ABERTA era CC BY) |
+| **awesome-cc0** (github.com/madjin/awesome-cc0) | Lista de tudo que é CC0 | — | Ponto de partida |
+| Mixkit, Pexels, Pixabay | Vídeo e foto | licenças próprias, livres pra uso comercial | Já liberados na rede daqui |
+
+## Listas pra voltar a pesquisar
+- github.com/zhuyansen/awesome-claude-video-skills: 634 repos de vídeo em 10 categorias, com nota de segurança (da agentskillshub; avalia o README, não o código).
+- github.com/BehiSecc/awesome-claude-skills: lista geral com seção de mídia.
+- github.com/anthropics/skills: as oficiais (20 pastas em 07/12).
+- Catálogos (não abrem daqui, usar busca): skills.sh, claudemarketplaces.com, smithery.ai/skills, tessl.io/registry, mcpservers.org/claude-skills, agentskillshub.top.
+
+## Pendente
+- Escolher e instalar (sugestão: HyperFrames + GSAP oficial + shader-dev). Antes: ler o código, rodar um teste e registrar no `06` e no `CLAUDE.md`.
+- Conferir a licença do Remotion pra empresa de 2 pessoas e a licença de cada skill 🔎 antes de usar.
