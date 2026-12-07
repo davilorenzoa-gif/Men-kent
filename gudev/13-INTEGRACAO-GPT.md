@@ -24,6 +24,19 @@ python3 gudev/ferramentas/gpt/consultar_gpt.py "o que pode travar no celular aqu
 git diff | python3 gudev/ferramentas/gpt/consultar_gpt.py "revisa esse diff" --modo revisao --trecho -
 ```
 
+**Modo seco (custo zero):** `--seco` monta a requisição e mostra o corpo e o custo máximo **sem chamar a rede** (o cabeçalho da chave nunca aparece). `--max-saida N` limita os tokens de saída.
+
+## Teste mínimo (só rodar com o ok do Davi: é a 1ª chamada paga)
+
+```bash
+# 1) conferir sem custo
+python3 gudev/ferramentas/gpt/consultar_gpt.py "Teste de conexão. Responda só: OK" --max-saida 300 --seco
+# 2) chamada real (custo máximo ~US$ 0,0015)
+python3 gudev/ferramentas/gpt/consultar_gpt.py "Teste de conexão. Responda só: OK" --max-saida 300
+```
+
+Esperado: `OK` e o rodapé com `gpt-5.4-mini` e os tokens. Se vier `credit_balance_exhausted`, falta saldo; `project_spend_limit_exceeded`, bateu o teto; texto vazio com `max_output_tokens`, o raciocínio comeu o limite (subir pra 1000).
+
 ## Onde está
 
 - `gudev/ferramentas/gpt/consultar_gpt.py`: chamada à OpenAI (API Responses, `store: false`) + modo terminal. Só biblioteca padrão.
@@ -37,6 +50,8 @@ git diff | python3 gudev/ferramentas/gpt/consultar_gpt.py "revisa esse diff" --m
 - O proxy abre o TLS pra injetar a chave: o conteúdo passa pela infraestrutura da Anthropic antes de chegar na OpenAI.
 - **Só existe nesse ambiente.** Sessão no "Default" ou no "Menó Kent" não chama o GPT (dá 403).
 - Fora da nuvem (no computador), funciona se `OPENAI_API_KEY` estiver definida. Nunca commitar `.env`.
+- **O repo é público:** nada de chave, `.env` ou dado de cliente em commit. `.gitignore` já barra `.env`, `.env.*` e `.claude/settings.local.json`.
+- O código **nunca segue redirecionamento** (o cabeçalho com a chave não vai pra outro endereço).
 - Mensagens de erro passam por um filtro que esconde qualquer `sk-...` ou `Bearer ...`.
 - Arquivos recusados: fora do repo, `.git/`, `.env*`, `settings.local.json`, `*.pem/*.key/*.p12`, nomes com credential/secret/senha/password, binários.
 
