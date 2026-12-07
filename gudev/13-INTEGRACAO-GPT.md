@@ -78,4 +78,6 @@ Esperado: `OK` e o rodapé com `gpt-5.4-mini` e os tokens. Se vier `credit_balan
 - Protocolo MCP: cliente oficial do SDK (`mcp` 2.3) → `initialize`, `tools/list`, `tools/call` ok; recusas de `.env`, fora do repo, modo errado e pergunta vazia ok.
 - Claude Code headless (`claude -p`) carregou `mcp__gpt__consultar_gpt` e chamou de ponta a ponta.
 - **Resposta de verdade do GPT ainda não testada:** a conta estava sem créditos (`credit_balance_exhausted`). Depois de pôr saldo, rodar o exemplo do terminal uma vez.
-- `claude mcp get gpt` mostra "Pending approval" fora de sessão; não impediu o carregamento no modo headless. Se numa sessão a ferramenta não aparecer, usar o terminal (plano B).
+- **Sessão de nuvem nova de verdade (07/12, branch padrão, mesmo ambiente):** `mcp__gpt__consultar_gpt` apareceu sozinha (como ferramenta "deferida", carregada sob demanda), sem chamada paga.
+- **"Pending approval":** é o que o comando `claude mcp list/get` mostra (ele roda fora da sessão, sem a confiança da pasta). Não impede nada na nuvem, que roda sem tela de aprovação. Só no Claude Code **interativo no computador** aparece uma vez a pergunta pra aprovar o servidor `gpt` do `.mcp.json`. Se um dia a ferramenta não aparecer, usar o terminal (plano B).
+- **Segurança revisada (07/12):** 18 testes offline ok (recusa de `.env`, `.git`, chaves, fora do repo, atalho pra fora, binário, arquivo grande; filtro de `sk-`/`Bearer`; redirecionamento recusado sem reenviar o cabeçalho; modo seco sem rede); servidor não cai com JSON malformado; nenhuma chave no repo nem no histórico.
