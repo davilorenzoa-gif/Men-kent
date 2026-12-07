@@ -1,7 +1,7 @@
 # 14 · Skills e repertório pra vídeo, 3D e imagem
 
 Pesquisa de 07/12/2026, pedido do Davi: "pesquisa skills e repertórios na internet pro que a gente mexe (vídeo, objetos 3D, imagens) e guarda na memória pra sempre".
-**Nada daqui está instalado ainda.** É o mapa pra escolher. Antes de instalar qualquer uma: seguir as regras abaixo.
+**Instaladas em 07/12/2026:** HyperFrames (9 skills), GSAP oficial (8) e shader-dev, em `.claude/skills/` (origem, commit e regras no `.claude/skills/README.md`). O resto é o mapa pra escolher. Antes de instalar qualquer uma: seguir as regras abaixo.
 
 Legenda: ✅ conferido na fonte (clonei o repo e li os `SKILL.md` e a licença) · 🔎 só por busca/agregador (conferir antes) · 🖥️ roda aqui na nuvem · 🔑 precisa de chave · 🎮 precisa de GPU ou programa no computador.
 
@@ -105,5 +105,5 @@ Legenda: ✅ conferido na fonte (clonei o repo e li os `SKILL.md` e a licença) 
 - Catálogos (não abrem daqui, usar busca): skills.sh, claudemarketplaces.com, smithery.ai/skills, tessl.io/registry, mcpservers.org/claude-skills, agentskillshub.top.
 
 ## Pendente
-- Escolher e instalar (sugestão: HyperFrames + GSAP oficial + shader-dev). Antes: ler o código, rodar um teste e registrar no `06` e no `CLAUDE.md`.
+- ~~Instalar HyperFrames + GSAP oficial + shader-dev~~ feito em 07/12 (render de teste ok aqui). Próximas candidatas: ElevenLabs (precisa de chave), Anthropic criativas, LottieFiles.
 - Conferir a licença do Remotion pra empresa de 2 pessoas e a licença de cada skill 🔎 antes de usar.
