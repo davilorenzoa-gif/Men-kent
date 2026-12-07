@@ -68,6 +68,10 @@ Rodar no Playwright (já instalado no ambiente na nuvem):
 | `design-taste-frontend` (2.5.0) | Leonxlnx/taste-skill, MIT | Automático ao criar ou reformular página. Já inclui o antigo `redesign-existing-projects` |
 | `design-taste-frontend-v1`, `gpt-taste`, `high-end-visual-design`, `minimalist-ui`, `industrial-brutalist-ui`, `stitch-design-taste` | Leonxlnx/taste-skill-classics, MIT | Só chamando pelo nome |
 
+| `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance`, `gsap-react`, `gsap-frameworks`, `gsap-utils` | greensock/gsap-skills (oficial), MIT | Automático ao animar com GSAP (sites e vídeos). Em conflito, vale o `03` |
+| `shader-dev` | MiniMax-AI/skills, MIT | Automático em shader/WebGL (fluido, partículas, ray marching, procedural) |
+| `hyperframes` (+ `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `remotion-to-hyperframes`, `figma`, `slideshow`) | heygen-com/hyperframes (oficial), Apache 2.0 | Vídeo feito de HTML/GSAP renderizado em MP4 (Reels, comerciais, recriar vídeo de referência). **Nunca mandar feedback/nota de uso pra HeyGen** |
+
 Detalhes, versões e como atualizar: `.claude/skills/README.md`.
 
 ### Não instaladas, e por quê
