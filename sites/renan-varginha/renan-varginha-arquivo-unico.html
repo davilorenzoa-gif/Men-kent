@@ -75,7 +75,7 @@
   --larg:1240px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--cab) + 12px)}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--cab) + 12px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
@@ -89,6 +89,7 @@ figure{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius:6px}
 .escuro :focus-visible,.rodape :focus-visible{outline-color:#8FD1C4}
+[hidden]{display:none!important}
 .so-leitor{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pular{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600;transition:top .2s}
 .pular:focus{top:12px}
@@ -562,6 +563,253 @@ dialog.abrindo::backdrop{opacity:1}
   .painel.abrindo{opacity:1}
   .js:not(.embed) [data-o].on .org,.js:not(.embed) [data-o].on .tf,.js:not(.embed) [data-o].on .ti{animation:none;stroke-dasharray:none}
 }
+/* =====================================================================
+   2.0: mais interação, menos texto
+   ===================================================================== */
+.leitura{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--teal);transform-origin:left;transform:scaleX(var(--lp,0));opacity:0;transition:opacity .3s;pointer-events:none}
+.cab.rolou .leitura{opacity:1}
+.btn{transition:background-color .25s,color .25s,box-shadow .25s,transform .15s var(--mola),translate .5s var(--mola)}
+.cursor-tag{position:fixed;left:0;top:0;z-index:90;pointer-events:none;padding:8px 13px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;scale:.6;transition:opacity .2s,scale .3s var(--mola);will-change:transform}
+.cursor-tag.on{opacity:1;scale:1}
+.cursor-tag.claro{background:#8FD1C4;color:var(--escuro)}
+@media (min-width:1080px){.flutua{transition:transform .5s var(--mola),gap .35s var(--mola),background-color .2s,translate .5s var(--mola)}}
+
+/* títulos que sobem palavra por palavra */
+.titulo-secao .pal{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.titulo-secao .pal>span{display:inline-block}
+.js:not(.embed) .titulo-secao.dividido[data-entra]{opacity:1;transform:none}
+.js:not(.embed) .titulo-secao.dividido .pal>span{transform:translateY(108%);transition:transform 1s cubic-bezier(.16,.9,.2,1);transition-delay:calc(var(--i)*60ms)}
+.js:not(.embed) .titulo-secao.dividido.visivel .pal>span{transform:none}
+
+/* foto do médico: abre em círculo e o ponto orbita */
+.js:not(.embed) .medico-foto .circulo{clip-path:circle(0% at 50% 50%);transition:clip-path 1.4s cubic-bezier(.16,.9,.2,1) .1s}
+.js:not(.embed) .medico-foto.visivel .circulo{clip-path:circle(50% at 50% 50%)}
+.medico-foto img{transition:transform 1.8s cubic-bezier(.16,.9,.2,1)}
+.js:not(.embed) .medico-foto:not(.visivel) img{transform:scale(1.3)}
+.medico-foto .anel{animation:orbita 28s linear infinite}
+@keyframes orbita{to{transform:rotate(360deg)}}
+
+/* cartão de registros (vira e inclina) */
+.registro-box{position:relative;width:min(100%,440px);perspective:1100px;margin-top:4px}
+.registro{position:relative;aspect-ratio:1.586;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--vira,0deg)))}
+.reg-face{position:absolute;inset:0;border-radius:18px;padding:clamp(18px,5.4%,26px);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;color:var(--sobre-escuro);background:linear-gradient(135deg,#1B4C46 0%,#0F2624 58%,#14403A 100%);box-shadow:0 34px 60px -30px rgba(15,38,36,.75),inset 0 0 0 1px rgba(233,239,236,.14)}
+.reg-face::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 92% 118%,transparent 0 10px,rgba(143,209,196,.075) 10px 11px),repeating-radial-gradient(circle at -10% -20%,transparent 0 14px,rgba(233,239,236,.04) 14px 15px)}
+.reg-verso{transform:rotateY(180deg)}
+.reg-topo{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reg-topo svg{width:36px;height:36px;flex:none}
+.reg-face small.r{font-size:12px;font-weight:600;color:#8FD1C4}
+.reg-nome{position:relative;font-family:var(--serif);font-size:clamp(19px,5.2vw,25px);line-height:1.08;letter-spacing:-.01em;margin-top:auto}
+.reg-linhas{position:relative;display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-variant-numeric:tabular-nums}
+.reg-linhas small{display:block;font-size:11px;color:var(--sobre-escuro-2);font-weight:600}
+.reg-linhas b{font-weight:600;font-size:clamp(14px,3.8vw,16px);letter-spacing:.03em}
+.reg-pe{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px}
+.reg-esp{position:relative;font-size:12.5px;color:var(--sobre-escuro-2)}
+.reg-dica{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:rgba(233,239,236,.75)}
+.reg-dica svg{width:14px;height:14px}
+.reg-verso h4{position:relative;font:400 clamp(21px,5.4vw,26px)/1.1 var(--serif);margin-top:10px}
+.reg-verso ol{position:relative;display:grid;gap:8px;margin-top:12px;font-size:clamp(13.5px,3.6vw,15px);counter-reset:p}
+.reg-verso li{counter-increment:p;display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center}
+.reg-verso li::before{content:counter(p);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(143,209,196,.18);color:#8FD1C4}
+.reg-verso .reg-dica{margin-top:auto}
+.reg-brilho{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--sx,28%) var(--sy,18%),rgba(255,255,255,.2),transparent 40%),linear-gradient(112deg,transparent 30%,rgba(143,209,196,.16) calc(var(--sx,28%) + 4%),rgba(214,196,170,.14) calc(var(--sx,28%) + 13%),transparent calc(var(--sx,28%) + 30%))}
+.virar{position:absolute;inset:0;z-index:3;border:0;background:transparent;border-radius:18px;padding:0;-webkit-tap-highlight-color:transparent}
+.virar:focus-visible{outline-offset:4px}
+.registro-box .conferir{margin-top:14px}
+
+/* prancha: órgão que responde ao toque */
+.prancha [data-o]{cursor:pointer}
+.prancha.tem-ativo [data-o].foco{opacity:1}
+[data-o].foco .org{fill:#fff;stroke:var(--teal);stroke-width:2}
+[data-o].foco .tf{stroke:var(--teal)}
+[data-o].foco .ti{stroke:#fff}
+.org-tag{position:absolute;left:0;top:0;z-index:4;pointer-events:none;width:max-content;max-width:min(230px,70vw);padding:10px 13px;border-radius:14px;background:var(--ink);color:#fff;font-size:13.5px;line-height:1.35;box-shadow:0 14px 30px -14px rgba(20,34,32,.6);opacity:0;transform:translate(-50%,calc(-100% - 10px)) scale(.92);transform-origin:50% 100%;transition:opacity .2s,transform .3s var(--mola)}
+.org-tag b{display:block;font-weight:600;font-size:14.5px}
+.org-tag span{color:#C9D6D2}
+.org-tag.on{opacity:1;transform:translate(-50%,calc(-100% - 10px))}
+
+/* ============ Câmera de videolaparoscopia ============ */
+.camera .cam-topo{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,44px)}
+.cam-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.monitor{position:relative;border-radius:var(--r2);background:#060D0C;padding:8px;box-shadow:0 0 0 1px rgba(233,239,236,.1),0 40px 80px -40px rgba(0,0,0,.85);user-select:none;-webkit-user-select:none}
+.tela{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#7A4A40 0,#4A2A24 42%,#21110F 72%,#0B0605 100%);cursor:crosshair}
+.tela>svg{position:absolute;inset:0;width:100%;height:100%}
+.tela::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 26% 16% at 40% 32%,rgba(255,236,226,.14),transparent 70%),radial-gradient(circle at 50% 50%,transparent 0 40%,rgba(6,4,3,.38) 54%,rgba(3,2,2,.95) 71%)}
+.mon-hud{position:absolute;left:20px;right:20px;top:18px;z-index:2;display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--sans);color:rgba(233,239,236,.78);pointer-events:none;font-variant-numeric:tabular-nums}
+.mon-hud .pt{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8FD1C4;margin-right:8px;vertical-align:1px;animation:pisca 1.8s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.25}}
+.mon-info{position:absolute;left:20px;right:76px;bottom:18px;z-index:2;display:grid;gap:4px;pointer-events:none}
+.mon-info b{font:400 clamp(24px,3.2vw,36px)/1.02 var(--serif);color:#fff;letter-spacing:-.01em}
+.mon-info span{font-size:clamp(13.5px,1.3vw,15px);line-height:1.4;color:rgba(233,239,236,.82);max-width:32ch}
+.mon-info.troca b,.mon-info.troca span{animation:sobe .5s var(--mola) both}
+.mon-info.troca span{animation-delay:.06s}
+.mon-zoom{position:absolute;right:18px;bottom:18px;z-index:3;display:grid;gap:8px}
+.mon-zoom button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(233,239,236,.14);color:#fff;display:grid;place-items:center;transition:background-color .2s}
+.mon-zoom button:hover{background:rgba(233,239,236,.24)}
+.mon-zoom button[disabled]{opacity:.35;cursor:default}
+.mon-zoom svg{width:16px;height:16px}
+.cam-ctrl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.cam-mapa{position:relative;border-radius:var(--r2);background:rgba(233,239,236,.04);box-shadow:inset 0 0 0 1px rgba(233,239,236,.1);padding:8px;touch-action:manipulation}
+.cam-mapa svg{display:block;width:100%;height:auto;aspect-ratio:260/430}
+.cam-mapa .corpo{stroke:rgba(233,239,236,.28)}
+.cam-mapa .org{fill:rgba(233,239,236,.05);stroke:rgba(233,239,236,.42)}
+.cam-mapa .tf{stroke:rgba(233,239,236,.42)}
+.cam-mapa .ti{stroke:#122C29}
+.cam-mapa .haustra{stroke:rgba(233,239,236,.3)}
+.cam-mapa .mesent{fill:rgba(233,239,236,.03)}
+.cam-mapa [data-o]{transition:opacity .3s}
+.cam-mapa [data-o].visto .org{fill:rgba(143,209,196,.24);stroke:#8FD1C4}
+.cam-mapa [data-o].visto .tf{stroke:#8FD1C4}
+.cam-mapa [data-o].visto .ti{stroke:#2A5A52}
+.cam-linha{fill:none;stroke:#8FD1C4;stroke-width:1.6;stroke-dasharray:4 4}
+.cam-campo{fill:rgba(143,209,196,.12);stroke:#8FD1C4;stroke-width:1.3}
+.cam-pinca{stroke:rgba(233,239,236,.55);stroke-width:1.6;stroke-linecap:round}
+.cam-porto{fill:#0F2624;stroke:#8FD1C4;stroke-width:1.8}
+.cam-alca{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:0;padding:0;background:transparent;touch-action:none;cursor:grab;z-index:2}
+.cam-alca::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#8FD1C4;box-shadow:0 0 0 6px rgba(143,209,196,.22),0 6px 16px rgba(0,0,0,.4)}
+.cam-alca:active{cursor:grabbing}
+.cam-alca::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(143,209,196,.6);animation:onda 2.2s ease-out infinite}
+@keyframes onda{from{transform:scale(.55);opacity:1}to{transform:scale(1.25);opacity:0}}
+.cam-lado{display:grid;gap:12px;align-content:start}
+.cam-lado p{font-size:14.5px;color:var(--sobre-escuro-2);line-height:1.45}
+.cam-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cam-chips button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(233,239,236,.07);color:var(--sobre-escuro);font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1px rgba(233,239,236,.16);transition:background-color .25s,color .25s,box-shadow .25s}
+.cam-chips button:hover{box-shadow:inset 0 0 0 1px rgba(233,239,236,.4)}
+.cam-chips button[aria-pressed="true"]{background:#8FD1C4;color:var(--escuro);box-shadow:none}
+.cam-nota{font-size:12.5px;color:var(--sobre-escuro-2);margin-top:4px}
+.tecido .corpo{display:none}
+.tecido .org{stroke-width:1.3}
+.tecido [data-o="figado"] .org{fill:#7E3D32;stroke:#4A1D16}
+.tecido [data-o="vesicula"] .org{fill:#6E8A4C;stroke:#3C5226}
+.tecido [data-o="estomago"] .org{fill:#CF968A;stroke:#874C42}
+.tecido [data-o="pancreas"] .org{fill:#DDB585;stroke:#946A3E}
+.tecido [data-o="vias"] .tf{stroke:#4F6131}.tecido [data-o="vias"] .ti{stroke:#93A866}
+.tecido [data-o="esofago"] .tf{stroke:#7C4438}.tecido [data-o="esofago"] .ti{stroke:#C68B7C}
+.tecido [data-o="duodeno"] .tf{stroke:#87503F}.tecido [data-o="duodeno"] .ti{stroke:#D6A08D}
+.tecido [data-o="delgado"] .tf{stroke:#94594B}.tecido [data-o="delgado"] .ti{stroke:#E2AC9B}
+.tecido [data-o="delgado"] .mesent{fill:#B06F5F}
+.tecido [data-o="colon"] .tf{stroke:#8B5446}.tecido [data-o="colon"] .ti{stroke:#D49D8B}
+.tecido [data-o="colon"] .haustra{stroke:#8B5446;opacity:.75}
+.pinca .haste{stroke:#2F3536;stroke-linecap:round}
+.pinca .haste-l{stroke:#C7D0D1;stroke-linecap:round}
+.pinca .garra{fill:none;stroke:#D5DCDD;stroke-linecap:round}
+@media (min-width:1024px){
+  .cam-grade{grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:24px;align-items:start}
+  .cam-ctrl{order:-1;grid-template-columns:minmax(0,1fr);gap:18px}
+  .cam-mapa{width:min(100%,300px)}
+  .tela{aspect-ratio:16/10}
+}
+
+/* diferenciais seguem a câmera, no mesmo fundo */
+.escuro.cont{border-radius:0;margin-top:0;padding-top:clamp(20px,4vw,48px)}
+.camera+.cont .titulo-secao{font-size:clamp(30px,3.8vw,46px)}
+.dif{position:relative;isolation:isolate;border-radius:var(--r1)}
+.dif::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;border-radius:inherit;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(143,209,196,.13),transparent 65%)}
+.difs:hover .dif::before{opacity:1}
+.js:not(.embed) .dif svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--mola) .15s}
+.js:not(.embed) .dif.visivel svg [pathLength]{stroke-dashoffset:0}
+.js:not(.embed) .dif svg [stroke-dasharray],.js:not(.embed) .dif svg text{opacity:0;transition:opacity .8s .9s}
+.js:not(.embed) .dif.visivel svg [stroke-dasharray],.js:not(.embed) .dif.visivel svg text{opacity:1}
+
+@media (min-width:600px) and (max-width:1023px){.tela{aspect-ratio:4/3}}
+/* ============ Mito ou verdade ============ */
+.mitos{background:var(--bg);overflow:hidden;overflow:clip}
+.mitos .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.mitos-topo{display:grid;gap:16px;align-content:start}
+.placar{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums}
+.placar i{display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linha-2);transition:background-color .3s,box-shadow .3s}
+.placar i.certo{background:var(--teal);box-shadow:none}
+.placar i.errado{background:var(--linha-2);box-shadow:none}
+.baralho-box{display:grid;gap:30px;justify-items:center}
+.baralho{position:relative;width:min(100%,420px);margin:0}
+.carta{list-style:none}
+.carta-in{position:relative}
+.carta-frente,.carta-verso{background:var(--card);border-radius:var(--r3);box-shadow:var(--sombra);padding:clamp(22px,6vw,32px);display:flex;flex-direction:column;gap:14px}
+.carta-topo{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.carta-fig{width:min(56%,190px);aspect-ratio:1;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;overflow:hidden;align-self:center;margin:auto 0}
+.carta-fig svg{width:72%;height:72%}
+.carta-fig .org{fill:url(#hach);stroke:var(--teal);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.carta-fig .tf{stroke:var(--teal)}.carta-fig .ti{stroke:#CFE3DD}
+.carta-frase{font-family:var(--serif);font-size:clamp(27px,7.2vw,36px);line-height:1.12;letter-spacing:-.012em}
+.carta-dica{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.carta-dica span{display:inline-flex;align-items:center;gap:6px}
+.carta-dica svg{width:16px;height:16px}
+.veredito{font-family:var(--serif);font-size:clamp(34px,9vw,46px);line-height:1;color:var(--teal)}
+.veredito.mito{color:#8A4A3E}
+.acertou{align-self:flex-start;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--teal-claro);color:#0E3632}
+.acertou.nao{background:#F1E4E1;color:#7A3A2F}
+.explica{color:var(--ink-2);font-size:16.5px}
+.selo-carta,.baralho-bts,.carta-dica{display:none!important}
+.js .selo-carta{display:block!important}.js .baralho-bts{display:flex!important}.js .carta-dica{display:flex!important}
+.carta+.carta{margin-top:14px}.js .carta+.carta{margin-top:0}
+.selo-carta{position:absolute;top:26px;z-index:2;padding:6px 14px;border-radius:10px;font:600 20px/1 var(--serif);border:2px solid currentColor;pointer-events:none;opacity:0}
+.selo-carta.m{right:24px;color:#8A4A3E;transform:rotate(12deg)}
+.selo-carta.v{left:24px;color:var(--teal);transform:rotate(-12deg)}
+.baralho-bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.baralho-bts .btn{min-width:140px}
+.mitos-fim{display:none;width:min(100%,420px);background:var(--escuro);color:var(--sobre-escuro);border-radius:var(--r3);padding:clamp(24px,6vw,36px);gap:14px}
+.mitos-fim h3{font:400 clamp(30px,7vw,40px)/1.05 var(--serif)}
+.mitos-fim p{color:var(--sobre-escuro-2)}
+.mitos-fim .acoes{display:grid;gap:10px;margin-top:6px}
+.mitos-fim .acoes .btn{width:100%}
+.mitos.acabou .baralho,.mitos.acabou .baralho-bts{display:none!important}
+.mitos.acabou .mitos-fim{display:grid;animation:sobe .6s var(--mola) both}
+/* com JS: vira pilha de cartas */
+.js .baralho{height:clamp(400px,112vw,470px);perspective:1400px}
+.js .carta{position:absolute;inset:0;touch-action:pan-y;transform:translate3d(0,calc(var(--d,0)*14px),0) scale(calc(1 - var(--d,0)*.05)) rotate(calc(var(--d,0)*var(--rot,0deg)));transition:transform .55s var(--mola),opacity .4s;will-change:transform}
+.js .carta.fora{opacity:0;pointer-events:none}
+.js .carta:not(.topo){pointer-events:none}
+.js .carta.topo{cursor:grab}
+.js .carta.arrastando{transition:none;cursor:grabbing}
+.js .carta-in{height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.25,.4,1)}
+.js .carta.virada .carta-in{transform:rotateY(180deg)}
+.js .carta-frente,.js .carta-verso{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.js .carta-verso{transform:rotateY(180deg)}
+.js .carta:not(.topo) .carta-frente{box-shadow:0 1px 2px rgba(20,34,32,.05),0 8px 20px -14px rgba(20,34,32,.25)}
+.js .carta:not(.topo) .carta-frente>*{opacity:.35}
+@media (min-width:1024px){
+  .mitos .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .baralho-box{justify-items:center}
+}
+
+/* ============ Central: digitando e enviado ============ */
+.previa-topo .digitando-ind{display:inline-flex;align-items:center;gap:3px;font-weight:500;color:#1FA855;opacity:0;transition:opacity .2s}
+.previa.escrevendo .digitando-ind{opacity:1}
+.digitando-ind i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:pula 1s infinite}
+.digitando-ind i:nth-child(2){animation-delay:.15s}.digitando-ind i:nth-child(3){animation-delay:.3s}
+@keyframes pula{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+.balao-box{position:relative}
+.balao::after{right:34px}
+.ticks{position:absolute;right:11px;bottom:5px;width:17px;height:12px;color:#9AA6A2;transition:color .3s}
+.previa.enviada .ticks{color:#34B7F1}
+.previa.enviada .balao{animation:enviado .6s var(--mola)}
+@keyframes enviado{40%{transform:translateY(-6px)}100%{transform:none}}
+.progresso-box{display:inline-flex;align-items:center;gap:10px}
+.anel-prog{width:30px;height:30px;transform:rotate(-90deg);flex:none}
+.anel-prog circle{fill:none;stroke:var(--linha);stroke-width:3.4}
+.anel-prog .anel-p{stroke:var(--teal);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--falta,1);transition:stroke-dashoffset .6s var(--mola)}
+.check input:checked{animation:pop .4s var(--mola)}
+@keyframes pop{40%{transform:scale(1.18)}}
+
+/* ============ FAQ: busca ============ */
+.busca{position:relative;margin-bottom:14px}
+.busca svg{position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--ink-2);pointer-events:none}
+.busca input{width:100%;min-height:56px;padding:0 18px 0 50px;border:0;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--linha);font-size:16px;transition:box-shadow .2s}
+.busca input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--teal)}
+.busca input::-webkit-search-cancel-button{cursor:pointer}
+.faq-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.faq-chips button{min-height:40px;padding:0 15px;border-radius:999px;border:0;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--linha);font-size:14px;font-weight:600;color:var(--ink-2);transition:box-shadow .2s,background-color .2s,color .2s}
+.faq-chips button:hover{box-shadow:inset 0 0 0 1.5px var(--linha-2);color:var(--ink)}
+.faq-chips button[aria-pressed="true"]{background:var(--teal);color:#fff;box-shadow:none}
+.perguntas mark{background:#CFE5DE;color:inherit;border-radius:4px;padding:0 2px}
+.faq-vazio{padding:22px 0;color:var(--ink-2);font-size:15.5px}
+.perguntas details{animation:sobe .4s var(--mola) both}
+
+@media (prefers-reduced-motion:reduce){
+  .medico-foto .anel,.cam-alca::after,.mon-hud .pt{animation:none}
+  .js:not(.embed) .titulo-secao.dividido .pal>span{transform:none;transition:none}
+  .js:not(.embed) .medico-foto .circulo{clip-path:none}
+  .js .carta-in{transition:transform .01s}
+}
 </style>
 </head>
 <body>
@@ -587,6 +835,7 @@ dialog.abrindo::backdrop{opacity:1}
     <a class="btn btn-p" href="#atendimento" data-motivo="Agendar consulta">Agendar consulta</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span></button>
   </div>
+  <i class="leitura" aria-hidden="true"></i>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
@@ -660,40 +909,60 @@ dialog.abrindo::backdrop{opacity:1}
 
     <div class="medico-texto">
       <h2 class="titulo-secao" id="t-medico" data-entra>Conheça o Dr. Renan</h2>
-      <p class="abre" data-entra>Cirurgião do aparelho digestivo, com título de especialista na área e atuação em cirurgia oncológica e em cirurgia do fígado, das vias biliares e do pâncreas.</p>
-      <p>Tem especialização em videolaparoscopia, a cirurgia feita por pequenas incisões com o auxílio de uma câmera. É registrado nos Conselhos de Medicina de São Paulo e do Rio de Janeiro e atende em Resende, no Sul Fluminense.</p>
-      <p class="redes">No Instagram, explica em linguagem simples o que cada área da cirurgia trata. Também já participou de reportagem do RJ1. <a class="link" href="https://www.instagram.com/dr.renanvarginha/" target="_blank" rel="noopener">Ver @dr.renanvarginha</a></p>
+      <p class="abre" data-entra>Cirurgião do aparelho digestivo, com especialização em videolaparoscopia. Atende em Resende, no Sul Fluminense.</p>
+
+      <div data-entra>
+        <div class="registro-box" id="registro-box" data-cursor="Toque para virar">
+          <div class="registro" id="registro">
+            <div class="reg-face reg-frente" id="reg-frente">
+              <div class="reg-topo"><small class="r">Registros médicos</small><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.6" fill="none" stroke="#8FD1C4" stroke-opacity=".55" stroke-width="1"/><path transform="translate(9.26 25.6)" fill="#E9EFEC" d="M5.11 -6.1Q6.21 -6.1 6.91 -6.68Q7.6 -7.27 7.6 -8.4Q7.6 -9.1 7.29 -9.6Q6.98 -10.1 6.26 -10.37Q5.55 -10.64 4.35 -10.64H2.26L2.28 -11.3H5.09Q6.56 -11.3 7.44 -10.93Q8.32 -10.55 8.71 -9.92Q9.11 -9.28 9.11 -8.49Q9.11 -7.77 8.76 -7.19Q8.42 -6.6 7.74 -6.22Q7.06 -5.83 6.07 -5.72V-5.76Q6.69 -5.74 7.08 -5.57Q7.47 -5.39 7.74 -5.02Q8.02 -4.65 8.27 -4.02L9.24 -1.68Q9.49 -1.08 9.7 -0.81Q9.9 -0.54 10.15 -0.47Q10.41 -0.4 10.79 -0.4V0Q10.01 0.06 9.52 0.05Q9.04 0.03 8.73 -0.11Q8.43 -0.25 8.23 -0.55Q8.02 -0.85 7.82 -1.36L6.81 -3.8Q6.56 -4.45 6.34 -4.8Q6.13 -5.15 5.86 -5.3Q5.59 -5.44 5.15 -5.44H2.28L2.26 -6.1ZM3.46 -11.3V-0.7L4.82 -0.29V0H0.65V-0.29L2.02 -0.7V-10.61L0.65 -11.01V-11.3Z M11.27 -10.59 10.03 -11.01V-11.3H14.25V-11.01L12.8 -10.61L16.67 -1.42H16.23L19.6 -10.59L18.18 -11.01V-11.3H21.58V-11.01L20.32 -10.58L16.24 0.17H15.88Z"/></svg></div>
+              <p class="reg-nome">Dr. Renan Sacramento Varginha</p>
+              <div class="reg-linhas"><span><small>CRM-RJ</small><b>934925</b></span><span><small>CRM-SP</small><b>154214</b></span><span><small>RQE</small><b>31528</b></span></div>
+              <div class="reg-pe"><p class="reg-esp">Cirurgia do aparelho digestivo</p><span class="reg-dica" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>Virar</span></div>
+              <i class="reg-brilho" aria-hidden="true"></i>
+            </div>
+            <div class="reg-face reg-verso" id="reg-verso">
+              <small class="r">Confira você mesmo</small>
+              <h4>No site do Conselho Federal de Medicina</h4>
+              <ol><li>Abra a busca de médicos.</li><li>Procure pelo nome ou pelo CRM.</li><li>Veja a especialidade e o RQE.</li></ol>
+              <span class="reg-dica" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>Voltar</span>
+              <i class="reg-brilho" aria-hidden="true"></i>
+            </div>
+          </div>
+          <button class="virar" type="button" id="virar" aria-pressed="false" aria-label="Virar o cartão de registros e ver como conferir"></button>
+        </div>
+        <a class="link conferir" href="https://portal.cfm.org.br/busca-medicos/" target="_blank" rel="noopener">Abrir a busca de médicos do CFM</a>
+      </div>
 
       <div class="trajetoria" id="trajetoria">
         <h3>Formação e registros</h3>
-        <p class="sub">Toque em cada etapa para ver o que ela significa.</p>
+        <p class="sub">Toque numa etapa para abrir.</p>
         <ol>
           <li class="etapa">
-            <button type="button" aria-expanded="false" aria-controls="et1"><span class="nome">Medicina</span><span class="resumo">Registro no Conselho Regional de Medicina de São Paulo.</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+            <button type="button" aria-expanded="false" aria-controls="et1"><span class="nome">Medicina</span><span class="resumo">CRM-SP 154214</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
             <div class="detalhe" id="et1"><div><p>CRM-SP 154214. Todo médico precisa estar registrado no CRM do estado em que atende.</p></div></div>
           </li>
           <li class="etapa">
-            <button type="button" aria-expanded="false" aria-controls="et2"><span class="nome">Cirurgia geral</span><span class="resumo">A formação que vem antes de toda especialidade cirúrgica.</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+            <button type="button" aria-expanded="false" aria-controls="et2"><span class="nome">Cirurgia geral</span><span class="resumo">A base de toda especialidade cirúrgica</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
             <div class="detalhe" id="et2"><div><p>É a base para a cirurgia do aparelho digestivo e para a cirurgia oncológica: diagnóstico, técnica operatória e cuidado antes e depois da operação.</p></div></div>
           </li>
           <li class="etapa">
-            <button type="button" aria-expanded="false" aria-controls="et3"><span class="nome">Cirurgia do aparelho digestivo</span><span class="resumo">Título de especialista em cirurgia digestiva.</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+            <button type="button" aria-expanded="false" aria-controls="et3"><span class="nome">Cirurgia do aparelho digestivo</span><span class="resumo">Título de especialista, RQE 31528</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
             <div class="detalhe" id="et3"><div><p>RQE 31528. O Registro de Qualificação de Especialista mostra, no Conselho de Medicina, que a especialidade foi reconhecida.</p></div></div>
           </li>
           <li class="etapa">
-            <button type="button" aria-expanded="false" aria-controls="et4"><span class="nome">Fígado, vias biliares e pâncreas</span><span class="resumo">Atuação em cirurgia hepatobiliopancreática e oncológica.</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+            <button type="button" aria-expanded="false" aria-controls="et4"><span class="nome">Fígado, vias biliares e pâncreas</span><span class="resumo">Cirurgia hepatobiliopancreática e oncológica</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
             <div class="detalhe" id="et4"><div><p>Parte da cirurgia digestiva dedicada às doenças e aos tumores desses órgãos, que trabalham juntos na digestão.</p></div></div>
           </li>
           <li class="etapa">
-            <button type="button" aria-expanded="false" aria-controls="et5"><span class="nome">Videolaparoscopia</span><span class="resumo">Especialização em cirurgia por vídeo.</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+            <button type="button" aria-expanded="false" aria-controls="et5"><span class="nome">Videolaparoscopia</span><span class="resumo">Especialização em cirurgia por vídeo</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
             <div class="detalhe" id="et5"><div><p>Técnica com pequenas incisões e uma câmera que mostra o interior do abdome. É usada quando o caso permite.</p></div></div>
           </li>
           <li class="etapa">
-            <button type="button" aria-expanded="false" aria-controls="et6"><span class="nome">Resende, RJ</span><span class="resumo">Registro no CRM do Rio de Janeiro e atendimento no Núcleo IMC.</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+            <button type="button" aria-expanded="false" aria-controls="et6"><span class="nome">Resende, RJ</span><span class="resumo">CRM-RJ 934925, no Núcleo IMC</span><span class="mais" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
             <div class="detalhe" id="et6"><div><p>CRM-RJ 934925. Consultas no Núcleo IMC, na Av. Marcílio Dias, 551, Jardim Jalisco.</p></div></div>
           </li>
         </ol>
-        <a class="link conferir" href="https://portal.cfm.org.br/busca-medicos/" target="_blank" rel="noopener">Conferir os registros no portal do CFM</a>
       </div>
     </div>
   </div>
@@ -704,7 +973,7 @@ dialog.abrindo::backdrop{opacity:1}
   <div class="wrap">
     <div class="areas-topo">
       <h2 class="titulo-secao" id="t-areas" data-entra>Áreas de atuação</h2>
-      <p class="lead" data-entra>Cada área acende no mapa os órgãos que ela envolve. Em “Saiba mais”, você lê o que ela trata e como é a avaliação.</p>
+      <p class="lead" data-entra>Escolha uma área e veja os órgãos que ela envolve. Toque num órgão para saber o que ele faz.</p>
     </div>
 
     <div class="areas-corpo">
@@ -760,6 +1029,7 @@ dialog.abrindo::backdrop{opacity:1}
             <g class="guias" aria-hidden="true"></g>
           </svg>
           <div class="rotulos" aria-hidden="true"></div>
+          <p class="org-tag" id="org-tag" aria-hidden="true"><b></b><span></span></p>
         </div>
         <p class="prancha-legenda" id="prancha-legenda" aria-live="polite"></p>
         <p class="prancha-nota">Desenho esquemático, fora de escala.</p>
@@ -849,32 +1119,169 @@ dialog.abrindo::backdrop{opacity:1}
   </div>
 </section>
 
-<!-- ======================= 04 Diferenciais ======================= -->
-<section class="escuro secao" id="diferenciais" aria-labelledby="t-dif">
+<!-- ======================= 04 Câmera da videolaparoscopia ======================= -->
+<section class="escuro secao camera" id="camera" aria-labelledby="t-cam">
+  <div class="wrap">
+    <div class="cam-topo">
+      <h2 class="titulo-secao" id="t-cam" data-entra>Por dentro da videolaparoscopia</h2>
+      <p class="lead" data-entra>Mova a câmera. O monitor mostra o que o cirurgião vê.</p>
+    </div>
+    <div class="cam-grade">
+      <div class="monitor" data-entra>
+        <div class="tela" id="tela" data-cursor="Toque para usar a pinça">
+          <svg id="mon-svg" viewBox="131 207 94 94" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="mon-hud" aria-hidden="true"><span><i class="pt"></i>Câmera</span><span id="mon-z">3×</span></div>
+          <div class="mon-info" id="mon-info"><b id="mon-nome">Vesícula biliar</b><span id="mon-fato">Guarda a bile entre as refeições.</span></div>
+          <div class="mon-zoom">
+            <button type="button" data-zoom="1" aria-label="Aproximar a câmera"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></button>
+            <button type="button" data-zoom="-1" aria-label="Afastar a câmera"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 8h11"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="cam-ctrl">
+        <div class="cam-mapa" id="cam-mapa" data-cursor="Mova a câmera">
+          <svg id="cam-svg" viewBox="70 60 260 430" role="img" aria-label="Mapa do abdome com a posição da câmera e das pinças"></svg>
+          <button class="cam-alca" id="cam-alca" type="button" aria-label="Câmera: arraste para mover"></button>
+        </div>
+        <div class="cam-lado">
+          <p>Leve a câmera até:</p>
+          <div class="cam-chips" id="cam-chips" role="group" aria-label="Levar a câmera até um órgão">
+            <button type="button" data-org="vesicula" aria-pressed="true">Vesícula</button>
+            <button type="button" data-org="figado" aria-pressed="false">Fígado</button>
+            <button type="button" data-org="estomago" aria-pressed="false">Estômago</button>
+            <button type="button" data-org="pancreas" aria-pressed="false">Pâncreas</button>
+            <button type="button" data-org="delgado" aria-pressed="false">Intestino</button>
+          </div>
+          <p class="cam-nota">Desenho esquemático, fora de escala. A câmera entra pelo umbigo e as pinças, por duas incisões pequenas.</p>
+          <p class="so-leitor" id="cam-anuncio" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 04b Diferenciais ======================= -->
+<section class="escuro cont secao" id="diferenciais" aria-labelledby="t-dif">
   <div class="wrap">
     <h2 class="titulo-secao" id="t-dif" data-entra>Formação que você pode conferir</h2>
-    <p class="lead" data-entra style="margin-top:16px">Os títulos e registros do Dr. Renan estão no Conselho de Medicina. Qualquer pessoa pode consultar.</p>
     <div class="difs">
       <article class="dif" data-entra>
         <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="22" r="15.5" stroke-dasharray="1.5 3"/><text x="22" y="26" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="11" fill="currentColor" stroke="none">RQE</text></svg>
         <h3>Título de especialista</h3>
-        <p>Cirurgia do aparelho digestivo, com RQE 31528 registrado no Conselho de Medicina.</p>
+        <p>Cirurgia do aparelho digestivo, RQE 31528.</p>
       </article>
       <article class="dif" data-entra>
         <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M22 34L10 12l20-2z" stroke-dasharray="2.5 2.5"/><circle cx="22" cy="34" r="5"/><circle cx="22" cy="34" r="1.6" fill="currentColor"/><circle cx="10" cy="12" r="3.4"/><circle cx="30" cy="10" r="3.4"/></svg>
         <h3>Cirurgia por vídeo</h3>
-        <p>Especialização em videolaparoscopia, para operar por pequenas incisões quando o caso permite.</p>
+        <p>Especialização em videolaparoscopia.</p>
       </article>
       <article class="dif" data-entra>
         <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20C3 12 9 7 18 6c9-1 16 1 21 3 2 1 2 3 0 4-4 2-9 4-13 7-3 2-6 5-10 6-5 1-10-1-12-6z"/><path d="M15 22c-2 3-2 7 0 9 2 2 5 1 5-2 0-3-1-5-3-7"/><path d="M24 9c0 5-1 10-2 15" stroke-dasharray="1.5 2.5"/></svg>
         <h3>Fígado, vias biliares e pâncreas</h3>
-        <p>Atuação em cirurgia hepatobiliopancreática e oncológica, áreas de alta complexidade da cirurgia digestiva.</p>
+        <p>Atuação em cirurgia hepatobiliopancreática e oncológica.</p>
       </article>
       <article class="dif" data-entra>
         <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="9" width="34" height="24" rx="5"/><path d="M14 33l-3 6 9-6"/><path d="M12 18h20M12 24h13" stroke-linecap="round"/></svg>
         <h3>Informação clara</h3>
-        <p>Conteúdo educativo no Instagram e participação em reportagem do RJ1, explicando a cirurgia em linguagem simples.</p>
+        <p>Conteúdo educativo no Instagram e reportagem no RJ1.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= Mito ou verdade ======================= -->
+<section class="mitos secao" id="mitos" aria-labelledby="t-mitos">
+  <div class="wrap">
+    <div class="mitos-topo">
+      <h2 class="titulo-secao" id="t-mitos" data-entra>Mito ou verdade?</h2>
+      <p class="lead" data-entra>Arraste o cartão para a esquerda se acha que é mito, para a direita se acha que é verdade.</p>
+      <p class="placar" id="placar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
+      <p class="so-leitor" id="mitos-anuncio" aria-live="polite"></p>
+    </div>
+    <div class="baralho-box">
+      <ol class="baralho" id="baralho" data-cursor="Arraste">
+        <li class="carta" data-resp="verdade" data-org="vesicula">
+          <div class="carta-in">
+            <div class="carta-frente">
+              <div class="carta-topo"><span>1 de 5</span></div><span class="carta-fig" aria-hidden="true"></span>
+              <p class="carta-frase">Dá para viver sem a vesícula.</p>
+              <div class="carta-dica" aria-hidden="true"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>Mito</span><span>Verdade<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></div>
+            </div>
+            <div class="carta-verso">
+              <p class="veredito">Verdade</p>
+              <p class="explica">O fígado continua produzindo a bile, que passa a ir direto para o intestino.</p>
+            </div>
+          </div>
+          <span class="selo-carta m" aria-hidden="true">Mito</span><span class="selo-carta v" aria-hidden="true">Verdade</span>
+        </li>
+        <li class="carta" data-resp="mito" data-org="vesicula">
+          <div class="carta-in">
+            <div class="carta-frente">
+              <div class="carta-topo"><span>2 de 5</span></div><span class="carta-fig" aria-hidden="true"></span>
+              <p class="carta-frase">Pedra na vesícula sempre causa dor.</p>
+              <div class="carta-dica" aria-hidden="true"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>Mito</span><span>Verdade<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></div>
+            </div>
+            <div class="carta-verso">
+              <p class="veredito mito">Mito</p>
+              <p class="explica">Muita gente descobre os cálculos num exame de rotina, sem sintomas. O médico avalia se é preciso tratar.</p>
+            </div>
+          </div>
+          <span class="selo-carta m" aria-hidden="true">Mito</span><span class="selo-carta v" aria-hidden="true">Verdade</span>
+        </li>
+        <li class="carta" data-resp="verdade" data-org="figado">
+          <div class="carta-in">
+            <div class="carta-frente">
+              <div class="carta-topo"><span>3 de 5</span></div><span class="carta-fig" aria-hidden="true"></span>
+              <p class="carta-frase">O fígado consegue se regenerar.</p>
+              <div class="carta-dica" aria-hidden="true"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>Mito</span><span>Verdade<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></div>
+            </div>
+            <div class="carta-verso">
+              <p class="veredito">Verdade</p>
+              <p class="explica">Depois de retirada uma parte, o que fica volta a crescer. Isso torna possíveis algumas cirurgias no fígado.</p>
+            </div>
+          </div>
+          <span class="selo-carta m" aria-hidden="true">Mito</span><span class="selo-carta v" aria-hidden="true">Verdade</span>
+        </li>
+        <li class="carta" data-resp="mito" data-org="pancreas">
+          <div class="carta-in">
+            <div class="carta-frente">
+              <div class="carta-topo"><span>4 de 5</span></div><span class="carta-fig" aria-hidden="true"></span>
+              <p class="carta-frase">O pâncreas só produz insulina.</p>
+              <div class="carta-dica" aria-hidden="true"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>Mito</span><span>Verdade<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></div>
+            </div>
+            <div class="carta-verso">
+              <p class="veredito mito">Mito</p>
+              <p class="explica">Ele também produz enzimas que ajudam a digerir os alimentos.</p>
+            </div>
+          </div>
+          <span class="selo-carta m" aria-hidden="true">Mito</span><span class="selo-carta v" aria-hidden="true">Verdade</span>
+        </li>
+        <li class="carta" data-resp="mito" data-org="portais">
+          <div class="carta-in">
+            <div class="carta-frente">
+              <div class="carta-topo"><span>5 de 5</span></div><span class="carta-fig" aria-hidden="true"></span>
+              <p class="carta-frase">Toda cirurgia do abdome pode ser feita por vídeo.</p>
+              <div class="carta-dica" aria-hidden="true"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>Mito</span><span>Verdade<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></div>
+            </div>
+            <div class="carta-verso">
+              <p class="veredito mito">Mito</p>
+              <p class="explica">Depende da doença, de cirurgias anteriores e da sua saúde. A técnica é definida na consulta.</p>
+            </div>
+          </div>
+          <span class="selo-carta m" aria-hidden="true">Mito</span><span class="selo-carta v" aria-hidden="true">Verdade</span>
+        </li>
+      </ol>
+      <div class="baralho-bts" id="baralho-bts">
+        <button class="btn btn-s" type="button" data-resp="mito"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>Mito</button>
+        <button class="btn btn-p" type="button" data-resp="verdade">Verdade<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+        <button class="btn btn-p" type="button" id="bt-proxima" hidden>Próxima</button>
+      </div>
+      <div class="mitos-fim" id="mitos-fim">
+        <h3 id="fim-titulo" tabindex="-1">Fim das perguntas.</h3>
+        <p>As respostas são gerais. O que vale para o seu caso, o médico explica na consulta.</p>
+        <div class="acoes"><a class="btn btn-claro" href="#atendimento" data-motivo="Agendar consulta">Agendar consulta</a><button class="btn btn-s" type="button" id="bt-denovo">Jogar de novo</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -884,14 +1291,14 @@ dialog.abrindo::backdrop{opacity:1}
   <div class="wrap">
     <div class="central-topo">
       <h2 class="titulo-secao" id="t-central" data-entra>Central de atendimento</h2>
-      <p class="lead" data-entra>Marque sua consulta ou mande uma mensagem sem sair desta página.</p>
+      <p class="lead" data-entra>Marque sua consulta sem sair da página.</p>
     </div>
 
     <div class="central-grade">
       <div class="cartao form-cartao" id="form-cartao">
         <div class="cab-form">
           <h3>Solicite seu atendimento</h3>
-          <p class="intro">Preencha em menos de um minuto. A mensagem sai pronta, e você vê exatamente o que será enviado.</p>
+          <p class="intro">Você vê a mensagem antes de enviar.</p>
         </div>
 
         <form id="form-contato" name="contato" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -932,9 +1339,9 @@ dialog.abrindo::backdrop{opacity:1}
           </div>
 
           <div class="coluna-b enviar">
-            <div class="previa">
-              <div class="previa-topo"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span id="previa-rotulo">Mensagem que vai para o WhatsApp</span></span></div>
-              <p class="balao" id="previa" data-hora="agora" aria-live="polite"></p>
+            <div class="previa" id="previa-box">
+              <div class="previa-topo"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span id="previa-rotulo">Mensagem que vai para o WhatsApp</span></span><span class="digitando-ind" aria-hidden="true">digitando<i></i><i></i><i></i></span></div>
+              <div class="balao-box"><p class="balao" id="previa" data-hora="agora" aria-live="polite"></p><svg class="ticks" viewBox="0 0 17 12" aria-hidden="true"><path d="M1 6.5l3 3L10.5 2M6.5 9.5l1 1L16 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             </div>
             <button class="btn btn-p" type="submit" id="f-enviar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8z"/></svg><span id="f-enviar-txt">Enviar pelo WhatsApp</span></button>
             <p class="ou">Prefere ligar? <a class="link" href="tel:+552433552532">(24) 3355-2532</a></p>
@@ -966,7 +1373,7 @@ dialog.abrindo::backdrop{opacity:1}
 
         <div class="cartao lista" data-entra>
           <h3>Primeira consulta: o que levar</h3>
-          <p class="intro">Marque o que já separou. A lista não sai do seu aparelho.</p>
+          <p class="intro">Marque o que já separou.</p>
           <div class="checks" id="checks">
             <label class="check"><input type="checkbox"><span>Documento com foto</span></label>
             <label class="check"><input type="checkbox"><span>Carteirinha do plano, se for usar<small>Confirme no agendamento se o plano é aceito.</small></span></label>
@@ -975,7 +1382,7 @@ dialog.abrindo::backdrop{opacity:1}
             <label class="check"><input type="checkbox"><span>Pedido ou encaminhamento de outro médico, se tiver</span></label>
           </div>
           <div class="lista-rodape">
-            <span class="progresso" id="progresso" aria-live="polite">0 de 5 separados</span>
+            <span class="progresso-box" id="progresso-box"><svg class="anel-prog" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="anel-p" cx="18" cy="18" r="15" pathLength="1"/></svg><span class="progresso" id="progresso" aria-live="polite">0 de 5 separados</span></span>
             <a class="btn btn-s" id="lista-mim" href="https://wa.me/" target="_blank" rel="noopener">Mandar a lista para mim</a>
           </div>
         </div>
@@ -989,9 +1396,12 @@ dialog.abrindo::backdrop{opacity:1}
   <div class="wrap">
     <div class="faq-topo">
       <h2 class="titulo-secao" id="t-faq" data-entra>Perguntas frequentes</h2>
-      <p class="lead" data-entra>Respostas gerais, que não substituem a consulta. Dúvidas sobre o seu caso, o médico responde pessoalmente.</p>
+      <p class="lead" data-entra>Respostas gerais. O seu caso, o médico explica na consulta.</p>
       <p data-entra><a class="btn btn-s" href="https://wa.me/5524999972532" data-wa="Olá! Vim pelo site do Dr. Renan Varginha e tenho uma dúvida geral sobre o atendimento." target="_blank" rel="noopener">Perguntar pelo WhatsApp</a></p>
     </div>
+    <div class="faq-lista">
+    <div class="busca"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><label class="so-leitor" for="faq-busca">Procurar nas perguntas</label><input id="faq-busca" type="search" placeholder="Procure sua dúvida" autocomplete="off" enterkeyhint="search"></div>
+    <div class="faq-chips" id="faq-chips" role="group" aria-label="Assuntos"><button type="button" data-q="plano" aria-pressed="false">Plano de saúde</button><button type="button" data-q="video" aria-pressed="false">Cirurgia por vídeo</button><button type="button" data-q="onde" aria-pressed="false">Endereço</button><button type="button" data-q="consulta" aria-pressed="false">Consulta</button></div>
     <div class="perguntas">
       <details><summary>Como agendar uma consulta?<i aria-hidden="true"></i></summary><div class="resposta"><p>Pelo telefone de agendamento, (24) 3355-2532, pelo WhatsApp, (24) 99997-2532, ou pela <a class="link" href="#atendimento">central de atendimento</a> desta página, que monta a mensagem para você.</p></div></details>
       <details><summary>Onde o Dr. Renan atende?<i aria-hidden="true"></i></summary><div class="resposta"><p>No Núcleo IMC: Av. Marcílio Dias, 551, Jardim Jalisco, Resende, RJ, CEP 27510-080. A rota está no <a class="link" href="#local">mapa logo abaixo</a>.</p></div></details>
@@ -1001,6 +1411,8 @@ dialog.abrindo::backdrop{opacity:1}
       <details><summary>Como obter informações sobre os procedimentos?<i aria-hidden="true"></i></summary><div class="resposta"><p>Em <a class="link" href="#areas">Áreas de atuação</a>, cada área tem um “Saiba mais” com o que ela trata e perguntas para levar à consulta. Os detalhes do seu caso são conversados pessoalmente.</p></div></details>
       <details><summary>Toda cirurgia pode ser feita por vídeo?<i aria-hidden="true"></i></summary><div class="resposta"><p>Não. A videolaparoscopia depende do tipo de doença, de cirurgias anteriores e da sua saúde. A técnica mais segura para o seu caso é definida na consulta.</p></div></details>
       <details><summary>Posso tirar dúvidas sobre o meu caso por aqui?<i aria-hidden="true"></i></summary><div class="resposta"><p>Por aqui você agenda e tira dúvidas gerais. Sintomas, exames e tratamento precisam de avaliação em consulta. Por isso o formulário não pede dados de saúde.</p></div></details>
+    </div>
+    <p class="faq-vazio" id="faq-vazio" hidden>Nenhuma pergunta com essa palavra. <a class="link" href="https://wa.me/5524999972532" data-wa="Olá! Vim pelo site do Dr. Renan Varginha e tenho uma dúvida geral sobre o atendimento." target="_blank" rel="noopener">Pergunte pelo WhatsApp</a>.</p>
     </div>
   </div>
 </section>
@@ -1051,6 +1463,8 @@ dialog.abrindo::backdrop{opacity:1}
     </div>
   </div>
 </footer>
+
+<div class="cursor-tag" id="cursor-tag" aria-hidden="true"></div>
 
 <!-- Contato fixo -->
 <nav class="barra" aria-label="Contato rápido">
@@ -1177,6 +1591,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var y = window.scrollY || window.pageYOffset;
     cab.classList.toggle('rolou', y > 8);
     flutua.classList.toggle('mostra', y > heroi.offsetHeight * 0.7);
+    cab.style.setProperty('--lp', clamp(y / Math.max(1, raiz.scrollHeight - window.innerHeight), 0, 1).toFixed(4));
+    if (y < heroi.offsetHeight * 1.2) ligaHeroi();
     trajetoria();
     if (!largo.matches) return;
   }
@@ -1197,12 +1613,32 @@ document.addEventListener('DOMContentLoaded', function () {
     else indicador.style.opacity = 0;
   }
   if ('IntersectionObserver' in window) {
-    var mapaNav = { topo: '', medico: 'medico', areas: 'areas', diferenciais: 'areas', atendimento: 'atendimento', duvidas: 'duvidas', local: 'local' };
+    var mapaNav = { topo: '', medico: 'medico', areas: 'areas', camera: 'areas', diferenciais: 'areas', mitos: '', atendimento: 'atendimento', duvidas: 'duvidas', local: 'local' };
     var ioNav = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) marcaNav(mapaNav[en.target.id]); });
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(mapaNav).forEach(function (id) { var s = document.getElementById(id); s && ioNav.observe(s); });
   }
+
+  /* ---------- 2.0: preparo (antes das entradas) ---------- */
+  var fino = matchMedia('(pointer: fine)').matches;
+  var anima = !embed && !reduz;
+  var ligaHeroi = function () {};
+  // títulos que sobem palavra por palavra
+  if (anima) $$('.titulo-secao').forEach(function (h) {
+    if (h.children.length) return;
+    var pal = h.textContent.trim().split(/\s+/); h.textContent = '';
+    pal.forEach(function (w, k) {
+      var o = document.createElement('span'), i = document.createElement('span');
+      o.className = 'pal'; i.textContent = w; i.style.setProperty('--i', k); o.appendChild(i); h.appendChild(o);
+      if (k < pal.length - 1) h.appendChild(document.createTextNode(' '));
+    });
+    h.classList.add('dividido');
+  });
+  // ícones dos diferenciais que se desenham
+  $$('.dif svg').forEach(function (sv) {
+    $$('path, circle, rect', sv).forEach(function (el) { if (!el.hasAttribute('stroke-dasharray') && el.getAttribute('fill') !== 'currentColor') el.setAttribute('pathLength', '1'); });
+  });
 
   /* ---------- Entradas suaves ---------- */
   var entram = $$('[data-entra]');
@@ -1511,7 +1947,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var url = wa(ultimaMsg);
       var w = null;
       try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch (er) { w = null; }
-      confirma(primeiroNome, true, !w);
+      $('#previa-box').classList.add('enviada');
+      setTimeout(function () { confirma(primeiroNome, true, !w); }, (embed || reduz) ? 0 : 750);
     }
   });
   function confirma(nome, viaWa, bloqueado) {
@@ -1539,7 +1976,7 @@ document.addEventListener('DOMContentLoaded', function () {
   $('#conf-novo').addEventListener('click', function () {
     form.reset(); [fNome, fTel, fEmail, fAceite].forEach(function (c) { c.removeAttribute('aria-invalid'); });
     $$('.erro', form).forEach(function (p) { p.textContent = ''; });
-    cartao.classList.remove('enviado'); atualizaPrevia(); fNome.focus();
+    cartao.classList.remove('enviado'); $('#previa-box').classList.remove('enviada'); atualizaPrevia(); fNome.focus();
   });
 
   /* Lista da primeira consulta */
@@ -1547,6 +1984,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function atualizaLista() {
     var n = checks.filter(function (c) { return c.checked; }).length;
     progresso.textContent = n === checks.length ? 'Tudo separado' : n + ' de ' + checks.length + ' separados';
+    $('#progresso-box').style.setProperty('--falta', (1 - n / checks.length).toFixed(3));
     var itens = checks.map(function (c) { return (c.checked ? '[x] ' : '[  ] ') + c.nextElementSibling.firstChild.textContent.trim(); });
     listaMim.href = wa('Primeira consulta com o ' + DADOS.nomeCurto + ': o que levar\n' + itens.join('\n') + '\n\nNúcleo IMC, Av. Marcílio Dias, 551, Jardim Jalisco, Resende. Agendamento: (24) 3355-2532', '');
   }
@@ -1584,6 +2022,455 @@ document.addEventListener('DOMContentLoaded', function () {
       $('#copiado').textContent = ok ? 'Endereço copiado.' : 'Não deu para copiar. O endereço está acima.';
       setTimeout(function () { $('#copiado').textContent = ''; }, 2600);
     });
+  });
+
+  /* =====================================================================
+     2.0: interações
+     ===================================================================== */
+  var FATOS = {
+    esofago: 'Leva o alimento da boca até o estômago.',
+    estomago: 'Começa a digestão dos alimentos.',
+    figado: 'Produz a bile e filtra o sangue.',
+    vesicula: 'Guarda a bile entre as refeições.',
+    vias: 'Levam a bile do fígado até o intestino.',
+    pancreas: 'Produz enzimas da digestão e insulina.',
+    duodeno: 'Primeira parte do intestino. Recebe a bile e o suco do pâncreas.',
+    delgado: 'Onde a maior parte dos nutrientes é absorvida.',
+    colon: 'Absorve água e forma as fezes.'
+  };
+  var mk = function (tag, at, pai) { var el = document.createElementNS(NS, tag); for (var k in at) el.setAttribute(k, at[k]); if (pai) pai.appendChild(el); return el; };
+
+  /* etiqueta que acompanha o mouse nas partes interativas */
+  (function etiqueta() {
+    var tag = $('#cursor-tag');
+    if (!tag || !fino || embed) return;
+    var x = -300, y = -300, tx = -300, ty = -300, rod = false, atual = null;
+    function loop() {
+      x += (tx - x) * 0.24; y += (ty - y) * 0.24;
+      tag.style.transform = 'translate3d(' + (x + 16).toFixed(1) + 'px,' + (y + 18).toFixed(1) + 'px,0)';
+      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.3) requestAnimationFrame(loop); else rod = false;
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY;
+      var alvo = e.target.closest ? e.target.closest('[data-cursor]') : null;
+      if (alvo && e.target.closest('button:not(.virar):not(.cam-alca), a')) alvo = null;
+      if (alvo !== atual) {
+        atual = alvo;
+        if (alvo) { tag.textContent = alvo.getAttribute('data-cursor'); tag.classList.toggle('claro', !!alvo.closest('.escuro')); if (!tag.classList.contains('on')) { x = tx; y = ty; } }
+        tag.classList.toggle('on', !!alvo);
+      }
+      if (!rod) { rod = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) { atual = null; tag.classList.remove('on'); } });
+  })();
+
+  /* botões que puxam para o mouse */
+  if (fino && anima) $$('.btn-p, .btn-claro, .flutua').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = b.getBoundingClientRect();
+      b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px';
+    });
+    b.addEventListener('pointerleave', function () { b.style.translate = ''; });
+  });
+
+  /* retrato: inclina com o mouse e desce devagar na rolagem */
+  (function heroiVivo() {
+    var ret = $('#retrato');
+    if (!ret || !anima) return;
+    var alvo = { x: 0, y: 0 }, at = { x: 0, y: 0 }, rod = false;
+    function quadro() {
+      at.x += (alvo.x - at.x) * 0.08; at.y += (alvo.y - at.y) * 0.08;
+      var sy = largo.matches ? clamp((window.scrollY || 0) / heroi.offsetHeight, 0, 1) * 70 : 0;
+      ret.style.transform = 'translate3d(0,' + sy.toFixed(1) + 'px,0) perspective(1400px) rotateY(' + (at.x * 5).toFixed(2) + 'deg) rotateX(' + (-at.y * 4).toFixed(2) + 'deg)';
+      if (Math.abs(alvo.x - at.x) + Math.abs(alvo.y - at.y) > 0.002) requestAnimationFrame(quadro); else rod = false;
+    }
+    ligaHeroi = function () { if (!rod) { rod = true; requestAnimationFrame(quadro); } };
+    if (fino) {
+      heroi.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || !largo.matches) return;
+        var r = ret.getBoundingClientRect();
+        alvo.x = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+        alvo.y = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+        ligaHeroi();
+      });
+      heroi.addEventListener('pointerleave', function () { alvo.x = alvo.y = 0; ligaHeroi(); });
+    }
+  })();
+
+  /* cartão de registros: inclina, brilha e vira */
+  (function registro() {
+    var box = $('#registro-box'), card = $('#registro'), bt = $('#virar'), frente = $('#reg-frente'), verso = $('#reg-verso');
+    if (!box) return;
+    verso.setAttribute('aria-hidden', 'true');
+    var virado = false, ang = 0, angAlvo = 0, vel = 0, alvo = { x: 0, y: 0 }, at = { x: 0, y: 0 }, mexeu = -1e9, visivel = false, rod = false, t0 = performance.now();
+    function pinta() {
+      card.style.setProperty('--ry', (at.x * 11).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-at.y * 9).toFixed(2) + 'deg');
+      card.style.setProperty('--vira', ang.toFixed(2) + 'deg');
+      card.style.setProperty('--sx', (50 + at.x * 48).toFixed(1) + '%');
+      card.style.setProperty('--sy', (40 + at.y * 55).toFixed(1) + '%');
+    }
+    function quadro(now) {
+      if (now - mexeu > 2200 && anima) { var s = (now - t0) / 1000; alvo.x = Math.sin(s * 0.8) * 0.32; alvo.y = Math.cos(s * 0.6) * 0.22; }
+      at.x += (alvo.x - at.x) * 0.1; at.y += (alvo.y - at.y) * 0.1;
+      if (reduz) { ang = angAlvo; vel = 0; } else { vel += (angAlvo - ang) * 0.075; vel *= 0.8; ang += vel; }
+      pinta();
+      if (visivel || Math.abs(vel) > 0.05 || Math.abs(angAlvo - ang) > 0.1) requestAnimationFrame(quadro); else rod = false;
+    }
+    function liga() { if (!rod) { rod = true; requestAnimationFrame(quadro); } }
+    if (fino) {
+      box.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = box.getBoundingClientRect(); mexeu = performance.now();
+        alvo.x = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1); alvo.y = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+        liga();
+      });
+      box.addEventListener('pointerleave', function () { alvo.x = alvo.y = 0; liga(); });
+    }
+    bt.addEventListener('click', function () {
+      virado = !virado; angAlvo = virado ? 180 : 0;
+      bt.setAttribute('aria-pressed', virado ? 'true' : 'false');
+      frente.setAttribute('aria-hidden', virado ? 'true' : 'false'); verso.setAttribute('aria-hidden', virado ? 'false' : 'true');
+      if (!reduz) vel += virado ? 9 : -9;
+      liga();
+    });
+    if ('IntersectionObserver' in window && anima) new IntersectionObserver(function (en) { visivel = en[0].isIntersecting; if (visivel) liga(); }).observe(box);
+    pinta();
+  })();
+
+  /* prancha: tocar num órgão mostra o nome e o que ele faz */
+  (function orgaosTocam() {
+    var tag = $('#org-tag');
+    if (!tag) return;
+    var tempo = 0;
+    function mostra(g) {
+      var id = g.getAttribute('data-o');
+      grupos.forEach(function (x) { x.classList.toggle('foco', x === g); });
+      $('b', tag).textContent = NOMES[id]; $('span', tag).textContent = FATOS[id];
+      var r = g.getBoundingClientRect(), pr = prancha.getBoundingClientRect();
+      var meio = Math.min(tag.offsetWidth / 2 + 4, pr.width / 2);
+      tag.style.left = clamp(r.left + r.width / 2 - pr.left, meio, pr.width - meio) + 'px';
+      tag.style.top = Math.max(r.top + Math.min(r.height * 0.35, 40) - pr.top, tag.offsetHeight + 14) + 'px';
+      tag.classList.add('on');
+    }
+    function esconde() { grupos.forEach(function (x) { x.classList.remove('foco'); }); tag.classList.remove('on'); }
+    grupos.forEach(function (g) {
+      g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') mostra(g); });
+      g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') esconde(); });
+      g.addEventListener('click', function () { mostra(g); clearTimeout(tempo); tempo = setTimeout(esconde, 3000); });
+    });
+  })();
+
+  /* WOW 4: câmera da videolaparoscopia */
+  (function camera() {
+    var msvg = $('#cam-svg'), tsvg = $('#mon-svg');
+    if (!msvg || !tsvg) return;
+    var sec = $('#camera'), tela = $('#tela'), mapa = $('#cam-mapa'), alca = $('#cam-alca'), info = $('#mon-info');
+    var base = $('.desenho', psvg);
+    function clona(tecido) {
+      var c = base.cloneNode(true);
+      $$('.extra', c).forEach(function (n) { n.remove(); });
+      $$('[data-o]', c).forEach(function (g) { g.classList.remove('on', 'foco'); if (tecido) g.setAttribute('filter', 'url(#sombra-org)'); });
+      if (tecido) c.setAttribute('class', 'desenho tecido');
+      return c;
+    }
+    var defs = mk('defs', {}, tsvg);
+    var f = mk('filter', { id: 'sombra-org', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    mk('feDropShadow', { dx: '0', dy: '1.4', stdDeviation: '1.5', 'flood-color': '#120706', 'flood-opacity': '.55' }, f);
+    tsvg.appendChild(clona(true));
+    var PORTOS = { cam: [200, 404], a: [232, 234], b: [128, 300] };
+    function pinca(pai) {
+      var g = mk('g', { class: 'pinca' }, pai);
+      return { h1: mk('line', { class: 'haste', 'stroke-width': '4' }, g), h2: mk('line', { class: 'haste-l', 'stroke-width': '2.6' }, g), j1: mk('path', { class: 'garra', 'stroke-width': '1.5' }, g), j2: mk('path', { class: 'garra', 'stroke-width': '1.5' }, g) };
+    }
+    var PA = pinca(tsvg), PB = pinca(tsvg);
+    var mc = clona(false); msvg.appendChild(mc);
+    var mPA = mk('line', { class: 'cam-pinca' }, msvg), mPB = mk('line', { class: 'cam-pinca' }, msvg);
+    var mCam = mk('line', { class: 'cam-linha', x1: PORTOS.cam[0], y1: PORTOS.cam[1] }, msvg);
+    var mCampo = mk('circle', { class: 'cam-campo' }, msvg);
+    [PORTOS.cam, PORTOS.a, PORTOS.b].forEach(function (p, i) { mk('circle', { class: 'cam-porto', cx: p[0], cy: p[1], r: i ? 4.5 : 6 }, msvg); });
+    mPA.setAttribute('x1', PORTOS.a[0]); mPA.setAttribute('y1', PORTOS.a[1]);
+    mPB.setAttribute('x1', PORTOS.b[0]); mPB.setAttribute('y1', PORTOS.b[1]);
+
+    var CENTROS = { vesicula: [177, 254], figado: [136, 182], estomago: [274, 206], pancreas: [270, 293], duodeno: [182, 304], delgado: [212, 412], colon: [306, 404], esofago: [206, 98], vias: [197, 262] };
+    var TOUR = ['vesicula', 'figado', 'estomago', 'pancreas', 'delgado', 'colon'];
+    var ZOOMS = [2.2, 3.2, 4.6], zi = 1;
+    var G = { x: CENTROS.vesicula[0], y: CENTROS.vesicula[1] }, T = { x: G.x, y: G.y };
+    var WG = 300 / ZOOMS[zi], W = WG;
+    var tipA = { x: T.x + W * 0.17, y: T.y - W * 0.06 }, tipB = { x: T.x - W * 0.18, y: T.y + W * 0.08 };
+    var garra = 1, garraAlvo = 1, atual = '', ultimoToque = -1e9, tourI = 0, proxTour = 0, visivel = false, rod = false, tAnt = 0, ultimaChecagem = { x: -1, y: -1 };
+    var gruposM = $$('[data-o]', mc).reverse(), pt = msvg.createSVGPoint();
+
+    function orgaoEm(x, y) {
+      pt.x = x; pt.y = y;
+      try {
+        for (var i = 0; i < gruposM.length; i++) {
+          var els = $$('.org, .tf, .mesent', gruposM[i]);
+          for (var j = 0; j < els.length; j++) {
+            if (els[j].classList.contains('tf') ? els[j].isPointInStroke(pt) : els[j].isPointInFill(pt)) return gruposM[i].getAttribute('data-o');
+          }
+        }
+        return '';
+      } catch (er) {
+        var melhor = '', d = 30;
+        Object.keys(CENTROS).forEach(function (k) { var dd = Math.hypot(CENTROS[k][0] - x, CENTROS[k][1] - y); if (dd < d) { d = dd; melhor = k; } });
+        return melhor;
+      }
+    }
+    function mostraInfo(id) {
+      atual = id;
+      $('#mon-nome').textContent = id ? NOMES[id] : 'Abdome por dentro';
+      $('#mon-fato').textContent = id ? FATOS[id] : 'Na cirurgia, o abdome é inflado com gás para abrir espaço para a câmera.';
+      info.classList.remove('troca'); void info.offsetWidth; if (anima) info.classList.add('troca');
+      $$('[data-o]', mc).forEach(function (g) { g.classList.toggle('visto', g.getAttribute('data-o') === id); });
+      $$('#cam-chips button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-org') === id ? 'true' : 'false'); });
+    }
+    function setaLinha(l, x1, y1, x2, y2) { l.setAttribute('x1', x1.toFixed(2)); l.setAttribute('y1', y1.toFixed(2)); l.setAttribute('x2', x2.toFixed(2)); l.setAttribute('y2', y2.toFixed(2)); }
+    function instrumento(P, o, tp) {
+      var dx = tp.x - o[0], dy = tp.y - o[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+      var sx = tp.x - ux * 400, sy = tp.y - uy * 400, bx = tp.x - ux * 1.6, by = tp.y - uy * 1.6;
+      setaLinha(P.h1, sx, sy, bx, by); setaLinha(P.h2, sx, sy, bx, by);
+      var a = Math.atan2(uy, ux), ab = (5 + garra * 21) * Math.PI / 180, Lj = 5;
+      P.j1.setAttribute('d', 'M' + bx.toFixed(2) + ' ' + by.toFixed(2) + 'L' + (bx + Math.cos(a + ab) * Lj).toFixed(2) + ' ' + (by + Math.sin(a + ab) * Lj).toFixed(2));
+      P.j2.setAttribute('d', 'M' + bx.toFixed(2) + ' ' + by.toFixed(2) + 'L' + (bx + Math.cos(a - ab) * Lj).toFixed(2) + ' ' + (by + Math.sin(a - ab) * Lj).toFixed(2));
+    }
+    function desenha() {
+      tsvg.setAttribute('viewBox', (T.x - W / 2).toFixed(2) + ' ' + (T.y - W / 2).toFixed(2) + ' ' + W.toFixed(2) + ' ' + W.toFixed(2));
+      instrumento(PA, PORTOS.a, tipA); instrumento(PB, PORTOS.b, tipB);
+      mCam.setAttribute('x2', T.x.toFixed(2)); mCam.setAttribute('y2', T.y.toFixed(2));
+      mCampo.setAttribute('cx', T.x.toFixed(2)); mCampo.setAttribute('cy', T.y.toFixed(2)); mCampo.setAttribute('r', (W / 2).toFixed(2));
+      mPA.setAttribute('x2', tipA.x.toFixed(2)); mPA.setAttribute('y2', tipA.y.toFixed(2));
+      mPB.setAttribute('x2', tipB.x.toFixed(2)); mPB.setAttribute('y2', tipB.y.toFixed(2));
+      var m = msvg.getScreenCTM(), r = mapa.getBoundingClientRect();
+      if (m) alca.style.transform = 'translate(' + (m.a * T.x + m.c * T.y + m.e - r.left).toFixed(1) + 'px,' + (m.b * T.x + m.d * T.y + m.f - r.top).toFixed(1) + 'px)';
+      if (Math.abs(T.x - ultimaChecagem.x) + Math.abs(T.y - ultimaChecagem.y) > 0.8) {
+        ultimaChecagem.x = T.x; ultimaChecagem.y = T.y;
+        var o = orgaoEm(T.x, T.y);
+        if (o !== atual) mostraInfo(o);
+      }
+    }
+    function quadro(now) {
+      var dt = Math.min(64, tAnt ? now - tAnt : 16); tAnt = now;
+      if (anima && visivel && now - ultimoToque > 5200 && now > proxTour) {
+        tourI = (tourI + 1) % TOUR.length; var c = CENTROS[TOUR[tourI]]; G.x = c[0]; G.y = c[1]; proxTour = now + 3600;
+      }
+      var k = reduz ? 1 : 1 - Math.exp(-dt / 150), k2 = reduz ? 1 : 1 - Math.exp(-dt / 280);
+      T.x += (G.x - T.x) * k; T.y += (G.y - T.y) * k; W += (WG - W) * k;
+      tipA.x += (T.x + W * 0.17 - tipA.x) * k2; tipA.y += (T.y - W * 0.06 - tipA.y) * k2;
+      tipB.x += (T.x - W * 0.18 - tipB.x) * k2; tipB.y += (T.y + W * 0.08 - tipB.y) * k2;
+      garra += (garraAlvo - garra) * (reduz ? 1 : 1 - Math.exp(-dt / 60));
+      var mexe = Math.abs(G.x - T.x) + Math.abs(G.y - T.y) + Math.abs(WG - W) + Math.abs(tipA.x - T.x - W * 0.17) + Math.abs(garraAlvo - garra) > 0.03;
+      if (mexe) desenha();
+      if (visivel && (mexe || anima)) requestAnimationFrame(quadro); else { rod = false; tAnt = 0; desenha(); }
+    }
+    function liga() { if (!rod) { rod = true; requestAnimationFrame(quadro); } }
+    function mundo(cx, cy) { var m = msvg.getScreenCTM(); if (!m) return null; m = m.inverse(); return { x: m.a * cx + m.c * cy + m.e, y: m.b * cx + m.d * cy + m.f }; }
+    function vai(x, y) { G.x = clamp(x, 96, 306); G.y = clamp(y, 76, 492); ultimoToque = performance.now(); liga(); }
+
+    mapa.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || arrasta) return; var p = mundo(e.clientX, e.clientY); if (p) vai(p.x, p.y); });
+    mapa.addEventListener('click', function (e) { if (e.target === alca || e.detail === 0) return; var p = mundo(e.clientX, e.clientY); if (p) vai(p.x, p.y); });
+    var arrasta = false;
+    alca.addEventListener('pointerdown', function (e) { arrasta = true; alca.setPointerCapture(e.pointerId); e.preventDefault(); });
+    alca.addEventListener('pointermove', function (e) { if (!arrasta) return; var p = mundo(e.clientX, e.clientY); if (p) vai(p.x, p.y); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { alca.addEventListener(t, function () { arrasta = false; }); });
+    alca.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+      if (!d) return; e.preventDefault(); vai(G.x + d[0], G.y + d[1]);
+      $('#cam-anuncio').textContent = atual ? NOMES[atual] : 'Abdome por dentro';
+    });
+    // arrastar a imagem do monitor (mouse) e tocar para usar a pinça
+    var pan = null;
+    tela.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.target.closest('button')) return; pan = { x: e.clientX, y: e.clientY, gx: G.x, gy: G.y, moveu: false }; tela.setPointerCapture(e.pointerId); });
+    tela.addEventListener('pointermove', function (e) {
+      if (!pan) return; var dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) pan.moveu = true;
+      var s = W / tela.clientWidth; vai(pan.gx - dx * s, pan.gy - dy * s);
+    });
+    tela.addEventListener('pointerup', function () { if (pan && !pan.moveu) pega(); pan = null; });
+    tela.addEventListener('click', function (e) { if (e.pointerType === 'mouse' || e.target.closest('button')) return; if (e.detail !== 0 || e.pointerType) pega(); });
+    function pega() { garraAlvo = 0; ultimoToque = performance.now(); liga(); setTimeout(function () { garraAlvo = 1; liga(); }, 420); }
+    $$('.mon-zoom button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        zi = clamp(zi + (+b.getAttribute('data-zoom')), 0, ZOOMS.length - 1); WG = 300 / ZOOMS[zi];
+        $('#mon-z').textContent = String(ZOOMS[zi]).replace('.', ',') + '×';
+        $$('.mon-zoom button').forEach(function (x) { var dz = +x.getAttribute('data-zoom'); x.disabled = (dz > 0 && zi === ZOOMS.length - 1) || (dz < 0 && zi === 0); });
+        ultimoToque = performance.now(); liga();
+      });
+    });
+    $$('#cam-chips button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-org'), c = CENTROS[id]; vai(c[0], c[1]);
+        $('#cam-anuncio').textContent = 'Câmera no ' + NOMES[id].toLowerCase() + '. ' + FATOS[id];
+      });
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visivel = en[0].isIntersecting; if (visivel) { proxTour = performance.now() + 2600; liga(); } }, { rootMargin: '0px 0px -10% 0px' }).observe(sec);
+    window.addEventListener('resize', function () { desenha(); });
+    mostraInfo('vesicula'); desenha();
+  })();
+
+  /* WOW 5: Mito ou verdade */
+  (function mitos() {
+    var sec = $('#mitos'), deck = $('#baralho');
+    if (!deck) return;
+    var cartas = $$('.carta', deck), N = cartas.length, i = 0, acertos = 0, respondida = false;
+    var bts = $('#baralho-bts'), btM = $('[data-resp="mito"]', bts), btV = $('[data-resp="verdade"]', bts), btP = $('#bt-proxima'), anuncio = $('#mitos-anuncio'), pontos = $$('#placar i');
+    cartas.forEach(function (c, k) {
+      c.style.setProperty('--rot', (k % 2 ? 2.4 : -2.8) + 'deg');
+      var org = c.getAttribute('data-org'), box = $('.carta-fig', c);
+      var fonte = org === 'portais' ? $('[data-x="portais"]', psvg) : $('[data-o="' + org + '"]', psvg);
+      if (!fonte || !box) return;
+      var bb = fonte.getBBox(), lado = Math.max(bb.width, bb.height) + 16;
+      var sv = mk('svg', { viewBox: [bb.x + bb.width / 2 - lado / 2, bb.y + bb.height / 2 - lado / 2, lado, lado].map(function (n) { return n.toFixed(1); }).join(' '), 'aria-hidden': 'true' });
+      var cl = fonte.cloneNode(true); cl.classList.remove('foco'); cl.classList.toggle('on', org === 'portais');
+      sv.appendChild(cl); box.appendChild(sv);
+    });
+    function arruma() {
+      cartas.forEach(function (c, k) {
+        var d = k - i;
+        c.classList.toggle('topo', d === 0); c.classList.toggle('fora', d < 0);
+        c.style.zIndex = N - k;
+        if (d >= 0) c.style.setProperty('--d', Math.min(d, 3));
+        c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      });
+    }
+    function selos(c, dx) { $('.selo-carta.m', c).style.opacity = clamp(-dx / 110, 0, 1); $('.selo-carta.v', c).style.opacity = clamp(dx / 110, 0, 1); }
+    function responde(r) {
+      if (respondida || i >= N) return;
+      var c = cartas[i], certo = c.getAttribute('data-resp') === r;
+      respondida = true; if (certo) acertos++;
+      c.style.transform = ''; selos(c, 0);
+      var verso = $('.carta-verso', c), pill = $('.acertou', verso);
+      if (!pill) { pill = document.createElement('p'); verso.insertBefore(pill, verso.firstChild); }
+      pill.className = 'acertou' + (certo ? '' : ' nao'); pill.textContent = certo ? 'Você acertou' : 'Não foi dessa vez';
+      c.classList.add('virada');
+      if (pontos[i]) pontos[i].classList.add(certo ? 'certo' : 'errado');
+      btM.hidden = true; btV.hidden = true; btP.hidden = false; btP.textContent = i === N - 1 ? 'Ver resultado' : 'Próxima';
+      anuncio.textContent = (certo ? 'Você acertou. ' : 'Não foi dessa vez. ') + $('.veredito', c).textContent + '. ' + $('.explica', c).textContent;
+      if (bts.contains(document.activeElement)) btP.focus({ preventScroll: true });
+    }
+    function proxima(dir) {
+      if (!respondida) return;
+      var c = cartas[i]; dir = dir || 1;
+      c.style.transform = 'translate3d(' + (dir * 125) + '%,-4%,0) rotate(' + (dir * 16) + 'deg)';
+      i++; respondida = false;
+      arruma();
+      if (i >= N) { setTimeout(fim, reduz ? 0 : 380); return; }
+      btP.hidden = true; btM.hidden = false; btV.hidden = false;
+      if (bts.contains(document.activeElement) || document.activeElement === btP) btV.focus({ preventScroll: true });
+    }
+    function fim() {
+      sec.classList.add('acabou');
+      var t = $('#fim-titulo');
+      t.textContent = 'Você acertou ' + acertos + ' de ' + N + '.';
+      anuncio.textContent = t.textContent;
+      t.focus({ preventScroll: true });
+    }
+    function empurra(r) {
+      if (respondida) return;
+      var c = cartas[i], s = r === 'mito' ? -1 : 1;
+      if (anima) { c.style.transform = 'translate3d(' + (s * 46) + 'px,0,0) rotate(' + (s * 4) + 'deg)'; selos(c, s * 80); setTimeout(function () { responde(r); }, 200); }
+      else responde(r);
+    }
+    btM.addEventListener('click', function () { empurra('mito'); });
+    btV.addEventListener('click', function () { empurra('verdade'); });
+    btP.addEventListener('click', function () { proxima(1); });
+    $('#bt-denovo').addEventListener('click', function () {
+      i = 0; acertos = 0; respondida = false;
+      cartas.forEach(function (c) { c.classList.remove('virada'); c.style.transform = ''; selos(c, 0); });
+      pontos.forEach(function (p) { p.classList.remove('certo', 'errado'); });
+      sec.classList.remove('acabou'); arruma();
+      btP.hidden = true; btM.hidden = false; btV.hidden = false; btV.focus({ preventScroll: true });
+    });
+    sec.addEventListener('keydown', function (e) {
+      if (!e.target.closest('.baralho-box') || sec.classList.contains('acabou')) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); var d = e.key === 'ArrowLeft' ? -1 : 1; if (respondida) proxima(d); else empurra(d < 0 ? 'mito' : 'verdade'); }
+    });
+    var arr = null;
+    deck.addEventListener('pointerdown', function (e) {
+      var c = e.target.closest('.carta.topo');
+      if (!c || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      arr = { c: c, id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, v: 0, t: performance.now(), lx: e.clientX, decidiu: false };
+    });
+    deck.addEventListener('pointermove', function (e) {
+      if (!arr || e.pointerId !== arr.id) return;
+      var dx = e.clientX - arr.x0, dy = e.clientY - arr.y0;
+      if (!arr.decidiu) {
+        if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+        if (Math.abs(dy) > Math.abs(dx)) { arr = null; return; }
+        arr.decidiu = true; try { arr.c.setPointerCapture(e.pointerId); } catch (er) {}
+        arr.c.classList.add('arrastando');
+      }
+      var now = performance.now(); arr.v = (e.clientX - arr.lx) / Math.max(1, now - arr.t); arr.lx = e.clientX; arr.t = now; arr.dx = dx;
+      arr.c.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + (dy * 0.12).toFixed(1) + 'px,0) rotate(' + (dx * 0.055).toFixed(2) + 'deg)';
+      if (!respondida) selos(arr.c, dx);
+    });
+    function solta(e) {
+      if (!arr || e.pointerId !== arr.id) return;
+      var a = arr; arr = null; a.c.classList.remove('arrastando');
+      if (!a.decidiu) {
+        if (e.type === 'pointerup') {
+          if (respondida) a.c.classList.toggle('virada');
+          else if (anima && a.c.animate) a.c.animate([{ translate: '0' }, { translate: '-14px' }, { translate: '12px' }, { translate: '-6px' }, { translate: '0' }], { duration: 520, easing: 'ease-out' });
+        }
+        return;
+      }
+      var w = deck.offsetWidth, passou = Math.abs(a.dx) > w * 0.26 || Math.abs(a.v) > 0.55;
+      if (passou) {
+        var dir = (Math.abs(a.dx) > w * 0.26 ? a.dx : a.v) < 0 ? -1 : 1;
+        if (respondida) proxima(dir); else responde(dir < 0 ? 'mito' : 'verdade');
+      } else { a.c.style.transform = ''; selos(a.c, 0); }
+    }
+    deck.addEventListener('pointerup', solta); deck.addEventListener('pointercancel', solta);
+    arruma();
+  })();
+
+  /* Central: "digitando…" e o balão que sai */
+  var previaBox = $('#previa-box'), tDig = 0;
+  [fNome, fTel, fEmail].forEach(function (c) {
+    c.addEventListener('input', function () {
+      previaBox.classList.add('escrevendo'); clearTimeout(tDig);
+      tDig = setTimeout(function () { previaBox.classList.remove('escrevendo'); }, 900);
+    });
+  });
+  $$('input[name="motivo"]').forEach(function (r) {
+    r.addEventListener('change', function () { if (anima && previa.animate) previa.animate([{ transform: 'scale(.97)', opacity: 0.55 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+  });
+
+  /* FAQ: busca */
+  (function buscaFaq() {
+    var inp = $('#faq-busca');
+    if (!inp) return;
+    var itens = $$('.perguntas details'), vazio = $('#faq-vazio'), chips = $$('#faq-chips button');
+    var norm = function (t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+    itens.forEach(function (d) {
+      var s = $('summary', d), txt = s.firstChild, sp = document.createElement('span');
+      sp.textContent = txt.textContent; s.replaceChild(sp, txt);
+      d._q = sp; d._t = sp.textContent; d._n = norm(d.textContent);
+    });
+    function filtra() {
+      var q = norm(inp.value.trim()), termos = q ? q.split(/\s+/) : [], n = 0, ultimo = null;
+      itens.forEach(function (d) {
+        var ok = termos.every(function (t) { return d._n.indexOf(t) > -1; });
+        d.hidden = !ok; if (ok) { n++; ultimo = d; }
+        var k = termos[0] ? norm(d._t).indexOf(termos[0]) : -1;
+        d._q.textContent = '';
+        if (k > -1) { var m = document.createElement('mark'); m.textContent = d._t.slice(k, k + termos[0].length); d._q.append(d._t.slice(0, k), m, d._t.slice(k + termos[0].length)); }
+        else d._q.textContent = d._t;
+      });
+      vazio.hidden = n > 0;
+      if (n === 1 && q.length > 2 && !ultimo.open) ultimo.open = true;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', norm(c.getAttribute('data-q')) === q ? 'true' : 'false'); });
+    }
+    inp.addEventListener('input', filtra);
+    chips.forEach(function (c) { c.addEventListener('click', function () { inp.value = c.getAttribute('aria-pressed') === 'true' ? '' : c.getAttribute('data-q'); filtra(); }); });
+  })();
+
+  /* diferenciais: luz que segue o mouse */
+  var difsBox = $('.difs');
+  if (difsBox && fino) difsBox.addEventListener('pointermove', function (e) {
+    $$('.dif', difsBox).forEach(function (d) { var r = d.getBoundingClientRect(); d.style.setProperty('--x', (e.clientX - r.left).toFixed(0) + 'px'); d.style.setProperty('--y', (e.clientY - r.top).toFixed(0) + 'px'); });
   });
 
   quadroRolar();
