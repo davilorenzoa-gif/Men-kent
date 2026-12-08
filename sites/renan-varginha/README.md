@@ -1,8 +1,8 @@
-# Dr. Renan S. Varginha: central de atendimento (prévia, 08/12/2026)
+# Dr. Renan S. Varginha: central de atendimento (prévia 2.0, 08/12/2026)
 
 Cirurgião em Resende, RJ. Dados tirados do print do Instagram que o Davi mandou (@dr.renanvarginha) e de diretórios públicos (Doctoralia, Santa Casa de Resende, listas do Núcleo IMC). **Nada enviado ao médico ainda.**
 
-- Prévia pra abrir no celular: `renan-varginha-arquivo-unico.html` (452 KB, abre sem internet; o mapa do Google só aparece no site no ar).
+- Prévia pra abrir no celular: `renan-varginha-arquivo-unico.html` (515 KB, abre sem internet; o mapa do Google só aparece no site no ar).
 - Site pro Netlify: a pasta inteira (`index.html`, `404.html`, `img/`, `fonts/`, ícones, `_headers`, `netlify.toml`, `robots.txt`, `sitemap.xml`). Base directory = `sites/renan-varginha`. Endereço previsto: `proposta-renan-varginha.netlify.app`.
 
 ## Direção
@@ -12,6 +12,11 @@ Cirurgião em Resende, RJ. Dados tirados do print do Instagram que o Davi mandou
   1. **Retrato que se revela pelas incisões** (topo): a foto aparece por 3 círculos que nascem nos pontos de entrada da videolaparoscopia (umbigo e 2 pinças) e se fundem (máscara SVG com filtro goo). A especialização dele é o próprio efeito.
   2. **Prancha anatômica que responde** (Áreas de atuação): ilustração em SVG traçada no código (fígado, vesícula, vias biliares, pâncreas, estômago, esôfago, duodeno, intestinos). Cada área acende os órgãos que ela envolve, com linhas de legenda e hachura de prancha antiga. No PC muda com a rolagem; no celular, carrossel com bolinhas. O "Saiba mais" abre um painel com a prancha recortada na região.
   3. **Central de atendimento que mostra a mensagem antes de enviar:** o formulário (nome, telefone, e-mail opcional e motivo) monta a mensagem ao vivo num balão de WhatsApp; enviar abre o WhatsApp do consultório com tudo escrito. Junto, a lista "Primeira consulta: o que levar" com progresso e "mandar a lista para mim".
+- **2.0 (mesmo dia, pedido do Davi: "muita fala e pouca interação"):** menos texto em todas as seções e mais coisa pra mexer:
+  4. **Simulador da câmera de videolaparoscopia** (seção nova "Por dentro da videolaparoscopia"): mapa do abdome com os 3 portais; arrastar a alça (ou tocar no mapa, ou setas do teclado) move a câmera e o monitor mostra a cena "por dentro" com as 2 pinças saindo dos portais. Zoom 2,2× a 4,6×, atalhos por órgão, tocar no monitor fecha a pinça. Parado, faz um passeio sozinho. Nome e 1 frase do órgão embaixo.
+  5. **"Mito ou verdade?"** (seção nova): baralho de 5 cartas pra arrastar (esquerda mito, direita verdade) ou responder pelos botões/setas; a carta vira e mostra a explicação, placar em bolinhas e "Você acertou X de 5" no fim.
+  - Também: **cartão do registro** (CRM-RJ, CRM-SP, RQE) que inclina com o mouse, tem brilho holográfico e **vira** pra mostrar como conferir no CFM; títulos que sobem palavra por palavra; prancha com etiqueta ao tocar num órgão; diferenciais em fundo escuro com luz que segue o mouse e ícones que se desenham; balão do WhatsApp com "digitando..." e tiques azuis ao enviar; anel de progresso na lista do que levar; busca e temas no FAQ (destaca o termo, abre sozinho quando sobra 1); etiqueta que segue o cursor nas áreas interativas; botões magnéticos; barra de leitura no topo.
+  - Referências do Originkit (estudadas na prévia e recriadas do zero): Swipe Stack (baralho), Tilt Card / Holographic (cartão do registro), Blur Reveal (títulos).
 - Referências do briefing (deniserezende.com, hertz.digital, santofimiagraphic.com, bykatss.com): **não abriram daqui** (hosts fora da rede liberada). A direção veio do briefing e das descrições na busca, sem copiar nada.
 
 ## Funciona
@@ -30,6 +35,14 @@ Cirurgião em Resende, RJ. Dados tirados do print do Instagram que o Davi mandou
 - Prévia em arquivo único aberta com a internet cortada: fontes, fotos, Lenis e ícones carregam, zero pedido externo.
 - **Não verificado:** o mapa do Google (bloqueado aqui; no site no ar ele carrega, e há plano B com o endereço), envio pelo Netlify Forms (só funciona publicado), celular de verdade.
 
+## Verificado na 2.0 (Playwright, 08/12/2026)
+- 390, 768, 1024 e 1440: sem erro no console, documento com a largura da tela em todas as seções.
+- Câmera: os 5 atalhos levam ao órgão certo, zoom, arrastar a alça no PC, tocar no mapa no celular, setas do teclado, pinça, passeio automático.
+- Mito ou verdade: botões, arrastar com o dedo (toque simulado) e com o mouse, tela final e "Jogar de novo". Rodado 3 vezes seguidas sem falha.
+- Cartão que vira, etiqueta do órgão, busca do FAQ (filtra, marca, aviso de nada encontrado, temas), "digitando...", anel da lista.
+- Prévia em arquivo único: mesmos testes passando, zero pedido externo (fora o mapa do Google).
+- **Não verificado:** celular de verdade (toque real e desempenho do monitor em aparelho fraco).
+
 ## Confirmar com o médico antes de publicar
 1. **RQE e especialidades (regra do CFM):** só aparece "RQE 31528" no Instagram. O site trata como **Cirurgia do aparelho digestivo** e fala de cirurgia oncológica, fígado/vias biliares/pâncreas e videolaparoscopia como **atuação**. Se ele tiver RQE de Cirurgia Oncológica ou outra, pôr o número; se não tiver, ele aprova o texto como está.
 2. O (24) 99997-2532 é WhatsApp? É ele ou a secretária que responde?
@@ -41,8 +54,9 @@ Cirurgião em Resende, RJ. Dados tirados do print do Instagram que o Davi mandou
 8. Qual foi a reportagem do RJ1 (tema e data), pra pôr o link.
 9. **Fotos:** as duas atuais saíram do print do Instagram e foram ampliadas com IA (Real-ESRGAN). Pedir fotos originais ou um ensaio rápido no consultório.
 10. Aprovação dos textos educativos (as 5 áreas, os "Saiba mais" e as respostas do FAQ) e da frase "Entender o diagnóstico é o primeiro passo do tratamento." Publicidade médica é responsabilidade dele perante o CRM.
-11. Nome completo "Renan Sacramento Varginha" (dos diretórios) e o CRM-RJ 934925 conferem?
-12. Quer receber o formulário no WhatsApp (padrão) ou por e-mail (Netlify Forms)?
+11. **Textos da 2.0:** as 5 cartas do "Mito ou verdade" (afirmação e explicação) e as frases curtas de cada órgão no monitor da câmera. São gerais e sem promessa, mas ele precisa aprovar.
+12. Nome completo "Renan Sacramento Varginha" (dos diretórios) e o CRM-RJ 934925 conferem?
+13. Quer receber o formulário no WhatsApp (padrão) ou por e-mail (Netlify Forms)?
 
 ## Arquivos
 - `img/retrato.webp` (topo), `img/perfil.webp` (Conheça o médico), `img/og.jpg` (imagem de compartilhamento 1200×630).
