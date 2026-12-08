@@ -14,7 +14,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-11-gojo-distractions/` | Speed edit estilo tutorial de Photoshop no Gojo, mesma estrutura e música ("Distractions") da referência: letra escrita dentro das cenas (óculos, testa, braços abertos), Gojo saindo da tela do PC, pôster vermelho com card da música | v1 |
 | `2026-11-ferrari-speed-ramp/` | Edit 9:16 de uma LaFerrari no estilo do tutorial de CapCut: rampa de velocidade 6x→0,1x e volta de ré, carro recortado do próximo plano entrando por cima, cortes na batida, música do tutorial sem a narração (Spleeter) | v1 |
 | `2026-11-africa-documentario/` | Trabalho escolar: documentário "África: entre crises e transformações" (7 min 22 s, 16:9) a partir de 4 áudios do grupo: globo de satélite com zoom, mapas, fotos reais com paralaxe, manchetes e números checados, legendas, trilha sintetizada | v2 (com a parte do Paulin; faltam os nomes dos capítulos I e II) |
-| `2026-12-beto-carrero-viagem/` | Filme de viagem da família "Beto Carrero World — Uma viagem para guardar" (v2: 66,2 s, 9:16, cada transição diferente e **mesa de fotos em 3D** no fim, em que a foto do avião levanta, ganha vida e a câmera entra nela; v1: 64,6 s): mapa escuro com avião e rota até Penha-SC, janela do avião que leva às imagens reais, título no drop da música, paralaxe 2.5D nas fotos, câmera lenta por fluxo óptico, frase final "Os melhores momentos não ficam no destino. Ficam na memória." Música: "Viva La Vida" (referência do Davi). **Só o código no repo: os vídeos mostram crianças** | v2 |
+| `2026-12-beto-carrero-viagem/` | Filme de viagem da família "Beto Carrero World — Uma viagem para guardar" (v3: 80,8 s, abertura curta de 6,5 s, +14 fotos e 3 vídeos, fogos como clímax, música esticada repetindo trechos de 16 batidas; v2: 66,2 s, 9:16, cada transição diferente e **mesa de fotos em 3D** no fim, em que a foto do avião levanta, ganha vida e a câmera entra nela; v1: 64,6 s): mapa escuro com avião e rota até Penha-SC, janela do avião que leva às imagens reais, título no drop da música, paralaxe 2.5D nas fotos, câmera lenta por fluxo óptico, frase final "Os melhores momentos não ficam no destino. Ficam na memória." Música: "Viva La Vida" (referência do Davi). **Só o código no repo: os vídeos mostram crianças** | v3 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
@@ -55,6 +55,9 @@ Motor em `2026-12-beto-carrero-viagem/projeto/` (ver o README de lá).
 - **"Ficou repetitivo":** whip, zoom e flash dão a mesma sensação. Cada transição de um tipo e vinda do conteúdo (fumaça do drift, água do aquário, luz apagando no show, foto virando papel, carta virando).
 - **Mesa de fotos em 3D:** Three.js renderizado quadro a quadro no Playwright (SwiftShader, ~2,6 s por quadro), madeira gerada em código, fotos impressas tiradas do próprio filme. Pra entrar na foto sem emenda, a foto fica só emissiva nos últimos quadros e o vídeo continua com o zoom do recorte 2:3 (1,185).
 - **Dolly zoom em foto de gente:** o remap pela profundidade duplica rostos. Não usar.
+- **Encurtar a abertura sem refazer:** remapear o tempo (cada quadro novo aponta pra um tempo da animação antiga, curva crescente) e manter 1:1 só a parte que tem que cair na batida.
+- **Mais fotos do que música:** repetir trechos inteiros de 16 batidas (4 compassos) escolhidos por semelhança de croma/timbre, emendando logo antes da batida. Acelerar a música ou cortar plano pra caber fica pior.
+- **Transição vinda da foto:** a foto nova sugere a transição (chuva → gotas, T-rex → tremor, túnel → atravessar o arco, xícara → giro, livro → página virando). Cada uma usada uma vez.
 
 ## Whiteboard animation (mão desenhando no quadro)
 

@@ -13,7 +13,10 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 
 const W = 1080, H = 1920, FOV = 38;
-const B = k => 3.0 + 0.22426 + 0.434748 * k;
+// batidas da música como no filme.py: v3 = a música entra na batida 8 (f = 0,45 s) e 48 batidas a mais antes da mesa.
+// Aqui os números continuam os da música (mesa = batidas 120 a 134).
+const P_FILME = 0.45 - 0.22426 - 8 * 0.434748, M_FILME = 48;
+const B = k => P_FILME + 0.22426 + 0.434748 * (k + M_FILME);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lin = (t, a, b) => clamp((t - a) / (b - a));
 const sm = t => t * t * (3 - 2 * t);
@@ -131,15 +134,15 @@ function criarFoto(tex, formato, papel, L) {
 // ---------------------------------------------------------------- disposição (x, z, giro em graus, camada; chegada: tempo de pouso e de onde vem)
 const LAYOUT = [
   ['tirolesa_familia', 1.0, -31.0, 4, 0],
-  ['aeroporto', -17.5, -27.0, 9, 1],
-  ['passamos', 17.0, -29.5, -13, 1],
+  ['castelo', -17.5, -27.0, 9, 1],
+  ['madagascar', 17.0, -29.5, -13, 1],
   ['portal', -10.5, -14.5, -12, 2],
   ['porta_aviao', 11.5, -15.5, 10, 3],
   ['sorriso', -14.5, 5.5, 8, 2],
   ['mae', 13.5, 6.5, -7, 2],
   ['palco', 0.0, 0.0, 0, 4],
-  ['drift', 1.5, 18.5, 5, 3],
-  ['aquario', -15.5, 25.0, -16, 2],
+  ['montanha', 1.5, 18.5, 5, 3],
+  ['tunel', -15.5, 25.0, -16, 2],
   ['cavalo', 15.5, 28.0, 14, 3],
   ['coroa', -6.5, -7.5, -17, 6, B(121), [-60, -25]],
   ['cavaleiros', 8.5, -5.0, 19, 7, B(122), [62, -10]],

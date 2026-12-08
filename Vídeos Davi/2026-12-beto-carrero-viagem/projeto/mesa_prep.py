@@ -37,20 +37,20 @@ def salvar(nome, img, larg):
 
 # (nome, tomada, tempo do filme, formato, centro vertical do recorte)
 FOTOS = [
-    ('palco', F.I_PALCO, B(120) - 1e-3, '2:3', 0.5),
+    ('palco', F.I_PALCO, B(F.M + 120) - 1e-3, '2:3', 0.5),          # o estouro dos fogos que congelou
     ('porta_aviao', idx(foto='F089_aviao'), B(26), '2:3', 0.52),
     ('portal', idx(foto='F071_portal'), B(44), '2:3', 0.56),
-    ('aeroporto', idx(clip='WA0092'), B(33), '2:3', 0.5),
-    ('sorriso', idx(clip='WA0090'), B(39), 'q', 0.40),
-    ('passamos', idx(clip='WA0084'), B(58), '2:3', 0.45),
-    ('drift', idx(clip='WA0079'), B(69), 'q', 0.50),
-    ('mae', idx(clip='WA0076'), B(76), '2:3', 0.5),
-    ('tirolesa_familia', idx(foto='F067_arvorismo'), B(87), '2:3', 0.52),
-    ('tirolesa', idx(clip='WA0081'), B(91.5), 'q', 0.45),
-    ('aquario', idx(clip='WA0075'), B(97.5), '2:3', 0.5),
-    ('cavalo', idx(foto='F068_cavalo'), B(101), '2:3', 0.48),
-    ('cavaleiros', idx(foto='F070_cavaleiros'), B(105), '2:3', 0.50),
-    ('coroa', idx(clip='WA0082'), B(109), 'q', 0.42),
+    ('castelo', idx(foto='P10_castelo'), B(64.8), '2:3', 0.5),
+    ('sorriso', idx(foto='P02_aquario_sorriso'), B(123.3), 'q', 0.42),
+    ('madagascar', idx(foto='P05_madagascar'), B(127.5), '2:3', 0.5),
+    ('montanha', idx(foto='P12_montanha_russa'), B(137.6), 'q', 0.5),
+    ('mae', idx(clip='WA0076'), B(82), '2:3', 0.5),
+    ('tirolesa_familia', idx(foto='F067_arvorismo'), B(107), '2:3', 0.52),
+    ('tirolesa', idx(clip='WA0081'), B(111.5), 'q', 0.45),
+    ('tunel', idx(foto='P03_tunel_oceanico'), B(116), '2:3', 0.5),
+    ('cavalo', idx(foto='F068_cavalo'), B(140), '2:3', 0.48),
+    ('cavaleiros', idx(foto='F070_cavaleiros'), B(144), '2:3', 0.50),
+    ('coroa', idx(clip='WA0082'), B(148), 'q', 0.42),
 ]
 info = {}
 for nome, i, f, formato, cy in FOTOS:
@@ -65,11 +65,11 @@ for nome, i, f, formato, cy in FOTOS:
 tf = F.T[F.I_FINAL]
 cam_orig = tf['cam']
 tf['cam'] = lambda u, d: (1.0, 0.5, 0.5)
-n0, n1 = int(round(B(124) * F.FPS)) - 2, int(round(B(134) * F.FPS)) + 2
+n0, n1 = int(round(B(F.M + 124) * F.FPS)) - 2, int(round(B(F.M + 134) * F.FPS)) + 2
 for n in range(n0, n1 + 1):
     f = n / F.FPS
-    if f < B(128):       # parada até começar a se mexer
-        f = B(128)
+    if f < B(F.M + 128):       # parada até começar a se mexer
+        f = B(F.M + 128)
     img = F.render_tomada(F.I_FINAL, f)
     salvar(f'vivo/{n:05d}', recorte(img, '2:3', 0.5), 1280)
 tf['cam'] = cam_orig

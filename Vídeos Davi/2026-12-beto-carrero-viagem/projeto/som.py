@@ -173,6 +173,24 @@ def aba():
     return (x / np.abs(x).max()).astype(np.float32)
 
 
+def gota():
+    """Pingo batendo no vidro: estalo curto com um 'plink' agudo."""
+    n = int(0.12 * SR); tt = np.arange(n) / SR
+    f = rng.uniform(1400, 2600)
+    x = np.sin(2 * np.pi * f * (tt + 30 * tt * tt)) * np.exp(-tt * 55) * 0.6 + banda(ruido(n), 2000, 8000) * np.exp(-tt * 300) * 0.5
+    return (x / np.abs(x).max()).astype(np.float32)
+
+
+def projetor(dur=0.55):
+    """Cliques do projetor de filme (24 por segundo) com o zumbido do motor."""
+    n = int(dur * SR); tt = np.arange(n) / SR; out = filtro(rosa(n), 'lowpass', 500) * 0.15
+    for t0 in np.arange(0, dur, 1 / 24):
+        m = (tt >= t0) & (tt < t0 + 0.012); u = tt[m] - t0
+        out[m] += banda(ruido(m.sum()), 1500, 6000) * np.exp(-u * 500)
+    out *= env(n, 0.2, 0.35, 1.2)
+    return (out / np.abs(out).max()).astype(np.float32)
+
+
 def audio_clip(nome, s0, dur):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0, s0):.3f}', '-t', f'{dur:.3f}', '-i', f'{F.BASE}/norm/{nome}.mp4',
                           '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
@@ -190,17 +208,36 @@ raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{F.BASE}/musica.wav', '-t
 mus = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
 m = int(0.2 * SR); mus[-m:] *= np.linspace(1, 0, m)[:, None]   # corta antes do "jingle" do TikTok (60,0 s)
 musica = np.zeros((N, 2), np.float32)
-i0 = int(F.P * SR); musica[i0:i0 + len(mus)] = mus[:N - i0]
+# v3: a música é montada por trechos (F.MUSICA): começa na batida 8 e repete 3 trechos de 16 batidas.
+# Cada emenda fica 35 ms antes da batida (o ataque da batida seguinte fica inteiro) e cruza em 25 ms.
+ANTES, CRUZA = 0.035, 0.025
+for k, (fb0, fb1, sb0) in enumerate(F.MUSICA):
+    ultimo = k == len(F.MUSICA) - 1
+    a = F.OFF + F.BEAT * sb0 - ANTES - (0.30 if k == 0 else 0)          # o 1º trecho entra 0,3 s antes, em fade
+    b = len(mus) / SR if ultimo else F.OFF + F.BEAT * (sb0 + fb1 - fb0) - ANTES + CRUZA
+    x = mus[int(a * SR):int(b * SR)].copy()
+    c = int(CRUZA * SR)
+    if k == 0:
+        fi = int(0.30 * SR); x[:fi] *= np.sin(np.linspace(0, np.pi / 2, fi))[:, None] ** 2
+    else:
+        x[:c] *= np.sin(np.linspace(0, np.pi / 2, c))[:, None]
+    if not ultimo:
+        x[-c:] *= np.cos(np.linspace(0, np.pi / 2, c))[:, None]
+    i0 = int((F.B(fb0) - ANTES - (0.30 if k == 0 else 0)) * SR)
+    n = min(len(x), N - i0)
+    musica[i0:i0 + n] += x[:n]
 
 # ---------------------------------------------------------------- ambiência e efeitos da abertura
-cab = cabine(14.2)
-e = env(len(cab), 0.09, 0.18, 1.5); e[int(12.6 * SR):] *= np.linspace(1, 0, len(e) - int(12.6 * SR)) ** 2
+# v3: abertura curta (6,5 s): os mesmos sons, nos tempos novos
+cab = cabine(7.4)
+e = env(len(cab), 0.04, 0.10, 1.5); fim_cab = int((F.B(22) + 0.1) * SR)
+e[fim_cab:] *= 0; e[fim_cab - int(0.9 * SR):fim_cab] *= np.linspace(1, 0, int(0.9 * SR)) ** 2
 por(cab * e, 0.0, db(-27))
-por(sino([(0, 880.0), (0.42, 659.3)]), 1.05, db(-28))
-por(whoosh(2.6, 180, 900, 0.55, 0.5), 3.1, db(-29), pan=-0.3)          # o avião entra no mapa
-por(whoosh(1.6, 300, 2400, 0.65, 0.45), 9.6, db(-25))                  # nuvens
-vento = filtro(rosa(int(2.2 * SR)), 'lowpass', 1400) * env(int(2.2 * SR), 0.5, 0.4, 1.4)
-por(vento / np.abs(vento).max(), 9.4, db(-24))
+por(sino([(0, 880.0), (0.42, 659.3)]), 0.05, db(-28))
+por(whoosh(1.6, 180, 900, 0.5, 0.5), 0.25, db(-29), pan=-0.3)          # o avião entra no mapa
+por(whoosh(1.3, 300, 2400, 0.65, 0.45), F.B(14) + 0.75, db(-25))       # nuvens
+vento = filtro(rosa(int(1.8 * SR)), 'lowpass', 1400) * env(int(1.8 * SR), 0.5, 0.4, 1.4)
+por(vento / np.abs(vento).max(), F.B(14) + 0.6, db(-24))
 por(whoosh(0.9, 2500, 250, 0.35, 0.4), B(18) - 0.15, db(-27))           # recua até a janela
 por(whoosh(1.0, 220, 3800, 0.85, 0.45), B(20) + 0.05, db(-22))           # mergulho pela janela
 por(brilho(1.6), B(22) - 0.05, db(-25))
@@ -239,6 +276,29 @@ for i, tm in enumerate(F.T[:-1]):
     elif tipo == 'foto':        # clique da câmera, flash e a câmera recuando da foto
         por(obturador(), Tc - 0.04, db(-21))
         por(whoosh(1.1, 3000, 300, 0.30, 0.45), Tc + 0.04, db(-27))
+    elif tipo == 'gotas':       # chuva: gotas batendo e escorrendo
+        for k in range(7):
+            por(gota(), Tc - 0.40 + k * 0.07 + rng.uniform(-0.02, 0.02), db(-30 - rng.uniform(0, 4)), pan=rng.uniform(-0.6, 0.6))
+        por(whoosh(0.7, 1200, 300, 0.6, 0.5), Tc - 0.45, db(-31))
+    elif tipo == 'tremor':      # o rugido: impacto grave e a terra tremendo
+        por(impacto(1.4), Tc - 0.01, db(-18))
+        x = filtro(rosa(int(1.0 * SR)), 'lowpass', 160) * env(int(1.0 * SR), 0.05, 0.8, 1.6)
+        por(x / np.abs(x).max(), Tc, db(-22))
+    elif tipo == 'foco':        # anel do foco girando
+        por(whoosh(0.7, 900, 260, 0.5, 0.5), Tc - 0.34, db(-32))
+    elif tipo == 'tunel':       # passando pelo túnel do aquário
+        por(whoosh(1.0, 200, 2600, 0.75, 0.5), Tc - 0.55, db(-26))
+        por(bolhas(0.7), Tc - 0.10, db(-32))
+    elif tipo == 'arco':
+        por(brilho(1.1), Tc - 0.25, db(-33))
+    elif tipo == 'giro':        # a xícara girando: o vento passa de um lado pro outro
+        por(whoosh(0.32, 500, 3200, 0.7, 0.4), Tc - 0.24, db(-26), pan=-0.6)
+        por(whoosh(0.34, 3200, 600, 0.3, 0.4), Tc - 0.02, db(-27), pan=0.6)
+    elif tipo == 'filme':       # o rolo de filme passando no projetor
+        por(projetor(0.55), Tc - 0.27, db(-28))
+    elif tipo == 'pagina':      # página grossa virando
+        por(papel_desliza(0.40), Tc - 0.52, db(-29), pan=0.4)
+        por(aba(), Tc - 0.20, db(-25), pan=-0.3)
     elif tipo == 'entrar':      # mergulho na foto
         por(whoosh(1.6, 180, 3000, 0.88, 0.5), Tc - 1.45, db(-27))
         por(brilho(1.4), Tc - 0.08, db(-31))
@@ -248,18 +308,27 @@ for tm in F.T:
     if tm['tipo'] == 'paineis':
         por(whoosh(0.40, 700, 3500, 0.75, 0.4), tm['cima']['entra'] - 0.06, db(-27), pan=0.5)
         por(whoosh(0.40, 700, 3500, 0.75, 0.4), tm['baixo']['entra'] - 0.06, db(-27), pan=-0.5)
-        por(whoosh(0.55, 400, 2600, 0.7, 0.45), B(85.1), db(-27))
+        por(whoosh(0.55, 400, 2600, 0.7, 0.45), tm['f1'] - 0.9 * F.BEAT, db(-27))
+
+# chuva no Hot Wheels: chiado fino de chuva enquanto a foto aparece
+for tm in F.T:
+    if tm.get('chuva'):
+        d = tm['f1'] - tm['f0'] + 0.5; n = int(d * SR)
+        x = filtro(filtro(rosa(n), 'highpass', 1500), 'lowpass', 9000) * env(n, 0.25, 0.35, 1.3)
+        por(x / np.abs(x).max(), tm['f0'] - 0.1, db(-31))
 
 # mesa: as fotos chegam deslizando e pousam na batida; a do avião é erguida
-for (nome, chega, pan) in (('coroa', B(121), -0.5), ('cavaleiros', B(122), 0.5), ('tirolesa', B(123), -0.4), ('aviao', B(124), 0.45)):
+M = F.M
+for (nome, chega, pan) in (('coroa', B(M + 121), -0.5), ('cavaleiros', B(M + 122), 0.5), ('tirolesa', B(M + 123), -0.4), ('aviao', B(M + 124), 0.45)):
     por(papel_desliza(0.46), chega - 0.46, db(-29), pan=pan)
     por(toque(), chega - 0.01, db(-30), pan=pan)
-por(whoosh(0.9, 500, 2200, 0.5, 0.45), B(128.2), db(-31))     # a foto sai da mesa
-por(papel_desliza(0.35)[::-1].copy(), B(128.1), db(-33))
+por(whoosh(0.9, 500, 2200, 0.5, 0.45), B(M + 128.2), db(-31))     # a foto sai da mesa
+por(papel_desliza(0.35)[::-1].copy(), B(M + 128.1), db(-33))
 
 # ---------------------------------------------------------------- som original dos clipes (só onde a velocidade é 1x)
 GANHO = {'WA0092': -13, 'WA0090': -7, 'WA0084': -17, 'WA0072': -14, 'WA0079': -15, 'WA0076': -11, 'WA0078': -12,
-         'WA0077': -13, 'WA0081': -11, 'WA0075': -18, 'WA0082': -11, 'WA0074': -11, 'WA0073': -20}
+         'WA0077': -13, 'WA0081': -11, 'WA0075': -18, 'WA0082': -11, 'WA0074': -11, 'WA0073': -20,
+         'V2217': -14, 'V2253': -14, 'V2214': -12, ('V2214', 47.95): -10}   # V2214: fogos (estouros) e a família olhando
 for tm in F.T:
     if tm['tipo'] != 'video' or tm.get('final'):
         continue
@@ -274,17 +343,17 @@ for tm in F.T:
         continue
     pre = 0.06
     x = audio_clip(tm['clip'], tm['s0'] - pre, fim1x + pre + 0.08)
-    por(x, tm['f0'] - pre, db(GANHO[tm['clip']]))
+    por(x, tm['f0'] - pre, db(GANHO.get((tm['clip'], tm['s0']), GANHO[tm['clip']])))
 
 # fim: a foto volta a 1x e a gente ouve o "tchau, tchau" de verdade; o ar da cabine volta bem baixinho
 tf = F.T[F.I_FINAL]
-t1x = 62.7
+t1x = F.MUS_FIM - 0.1
 s1x = F.tempo_fonte(t1x - tf['f0'], tf['s0'], tf['vel'])[0]
 x = audio_clip('WA0091', s1x, F.FIM - t1x)
 fi = int(0.35 * SR); x[:fi] *= np.linspace(0, 1, fi)[:, None]
 fo = int(1.2 * SR); x[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
 por(x, t1x, db(-9))
-cab2 = cabine(3.2); por(cab2 * env(len(cab2), 0.45, 0.5, 1.5), 63.0, db(-33))
+cab2 = cabine(3.2); por(cab2 * env(len(cab2), 0.45, 0.5, 1.5), F.MUS_FIM + 0.2, db(-33))
 
 # ---------------------------------------------------------------- mix: música por cima, som dos clipes por baixo
 voz = np.stack([mixL, mixR], 1)

@@ -15,11 +15,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 BASE = os.environ.get('BETO', os.path.expanduser('~/beto-trabalho'))   # pasta de trabalho, fora do repositório
 W, H, FPS = 1080, 1920, 30
-P, BEAT, OFF = 3.0, 0.434748, 0.22426          # a música entra em f = 3,0 s; 138 BPM
+BEAT, OFF = 0.434748, 0.22426                  # 138 BPM; a batida k da música cai em OFF + BEAT*k (s da música)
+P = 0.45 - OFF - 8 * BEAT                      # v3: a música entra direto na batida 8 (f = 0,45 s): abertura mais curta
+M = 48                                         # batidas a mais: 3 trechos de 16 repetidos (fotos novas); fim do filme = música + 48
+# montagem da música, em batidas: (batida do filme ini, fim, batida da música onde começa). Repetições casadas pela harmonia
+# (ciclo de 16 batidas; emendas medidas por croma e timbre).
+MUSICA = [(8, 64, 8), (64, 80, 48), (80, 108, 64), (108, 124, 76), (124, 140, 92), (140, 156, 92), (156, 200, 108)]
 
 
 def B(k):
     return P + OFF + BEAT * k
+
+
+MUS_FIM = P + M * BEAT + 59.80                 # a música (cortada antes do jingle, 59,8 s) acaba aqui
 
 
 def clamp(v, a=0.0, b=1.0):
@@ -461,7 +469,7 @@ def campo_fumaca(sobe):
 
 
 # ------------------------------------------------------------------ roteiro (tempos em batidas da música)
-FIM = 66.2
+FIM = MUS_FIM + 3.4      # o "tchau, tchau" de verdade depois da música
 T = []   # tomadas
 
 
@@ -487,39 +495,94 @@ tomada(tipo='foto', foto='F071_portal', f0=B(44), f1=B(56), titulo=True,
        cam=lambda u, d: (mix(1.24, 1.03, eoc(clamp(u / d))), 0.5, mix(0.56, 0.48, eio(clamp(u / d))),
                          (mix(-34, 26, clamp(u / d)), mix(14, -6, clamp(u / d))), 0.55, 0.0),
        saida=('profundidade',))
-tomada(tipo='video', clip='WA0084', s0=0.45, vel=[(0, 1.0)], f0=B(56), f1=B(62), cam=cam_fixa(1.02, 1.10, 0.5, 0.42), alvo=0.46)
-tomada(tipo='video', clip='WA0072', s0=4.15, vel=[(0, 1.0)], f0=B(62), f1=B(66), cam=cam_fixa(1.04, 1.10, 0.5, 0.56), alvo=0.47,
+tomada(tipo='video', clip='WA0084', s0=0.45, vel=[(0, 1.0)], f0=B(56), f1=B(61), cam=cam_fixa(1.02, 1.10, 0.5, 0.42), alvo=0.46)
+# o castelo: começa na turma e abre até as torres
+tomada(tipo='foto', foto='P10_castelo', f0=B(61), f1=B(65),
+       cam=lambda u, d: (mix(1.55, 1.02, sm(clamp(u / d))), 0.5, mix(0.66, 0.5, sm(clamp(u / d))),
+                         (0, mix(26, -8, clamp(u / d))), 0.62, 0.25))
+tomada(tipo='video', clip='WA0072', s0=4.15, vel=[(0, 1.0)], f0=B(65), f1=B(69), cam=cam_fixa(1.04, 1.10, 0.5, 0.56), alvo=0.47,
        saida=('whip', -1))
-tomada(tipo='video', clip='WA0079', s0=47.4, vel=[(0, 1.0), (0.45, 1.0), (0.75, 0.38), (2.55, 0.38), (2.85, 2.4), (3.8, 2.4)],
-       f0=B(66), f1=B(74), cam=cam_fixa(1.0, 1.07, 0.535, 0.52, 0.60, 0.52), alvo=0.44, saida=('fumaca',))
-tomada(tipo='video', clip='WA0076', s0=8.3, vel=[(0, 1.0)], f0=B(74), f1=B(79.5), cam=cam_fixa(1.04, 1.12, 0.5, 0.5), alvo=0.46)
+tomada(tipo='video', clip='WA0079', s0=47.4, vel=[(0, 1.0), (0.45, 1.0), (0.75, 0.38), (2.45, 0.38), (2.75, 2.4), (3.6, 2.4)],
+       f0=B(69), f1=B(76.5), cam=cam_fixa(1.0, 1.07, 0.535, 0.52, 0.60, 0.52), alvo=0.44, saida=('fumaca',))
+# Hot Wheels na chuva: gotas na lente, e elas crescem até virar o próximo plano
+tomada(tipo='foto', foto='P09_hotwheels_chuva', f0=B(76.5), f1=B(80), chuva=True,
+       cam=lambda u, d: (mix(1.04, 1.12, sm(clamp(u / d))), 0.5, 0.56, (mix(-14, 12, clamp(u / d)), 0), 0.66, 0.3),
+       saida=('gotas',))
+tomada(tipo='video', clip='WA0076', s0=8.3, vel=[(0, 1.0)], f0=B(80), f1=B(85.5), cam=cam_fixa(1.04, 1.12, 0.5, 0.5), alvo=0.46)
 # dois painéis: os meninos acenando (em cima, sem a moça que não é da família) e o dino (embaixo)
-tomada(tipo='paineis', f0=B(79.5), f1=B(86), fundo=8,
-       cima=dict(clip='WA0078', s0=0.2, vel=0.9, entra=B(79.5), z=(1.36, 1.44), cy=0.405, alvo=0.46),
-       baixo=dict(clip='WA0077', s0=0.03, vel=0.5, entra=B(81.5), z=(1.04, 1.12), cy=0.58, alvo=0.47))
-tomada(tipo='foto', foto='F067_arvorismo', f0=B(86), f1=B(90),
+tomada(tipo='paineis', f0=B(85.5), f1=B(92),
+       cima=dict(clip='WA0078', s0=0.2, vel=0.9, entra=B(85.5), z=(1.36, 1.44), cy=0.405, alvo=0.46),
+       baixo=dict(clip='WA0077', s0=0.03, vel=0.5, entra=B(87.5), z=(1.04, 1.12), cy=0.58, alvo=0.47))
+# Aventura Jurássica: do sorriso da selfie sobe até o T-rex no vulcão; o "rugido" sacode a tela
+tomada(tipo='foto', foto='P07_jurassica_selfie', f0=B(92), f1=B(95.5),
+       cam=lambda u, d: (mix(1.42, 1.30, sm(clamp(u / d))), mix(0.40, 0.52, sm(clamp(u / d))), mix(0.64, 0.36, eio(clamp(u / d))),
+                         (mix(10, -10, clamp(u / d)), mix(18, -12, clamp(u / d))), 0.55, 0.2),
+       saida=('tremor',))
+# a foto com os dinossauros é deitada: a câmera passeia pela turma
+tomada(tipo='foto', foto='P06_dinos_grupo', f0=B(95.5), f1=B(99.5),
+       cam=lambda u, d: (1.0, mix(0.30, 0.72, sm(clamp(u / d))), 0.5, (8, 0), 0.6, 0.0))
+tomada(tipo='foto', foto='P01_dino_pirulito', f0=B(99.5), f1=B(102),
+       cam=lambda u, d: (mix(1.05, 1.15, sm(clamp(u / d))), 0.56, 0.56, (mix(-12, 10, clamp(u / d)), 0), 0.75, 0.45))
+tomada(tipo='video', clip='V2253', s0=0.3, vel=[(0, 0.8)], f0=B(102), f1=B(106), cam=cam_fixa(1.0, 1.06, 0.5, 0.5), alvo=0.47,
+       saida=('foco',))
+tomada(tipo='foto', foto='F067_arvorismo', f0=B(106), f1=B(110),
        cam=lambda u, d: (mix(1.04, 1.14, sm(clamp(u / d))), 0.5, 0.52, (mix(22, -18, clamp(u / d)), 0), 0.70, 0.45),
        saida=('whipv',))
-tomada(tipo='video', clip='WA0081', s0=0.0, vel=[(0, 1.0), (1.3, 1.0), (2.0, 2.6), (4.0, 2.6)], f0=B(90), f1=B(96),
+tomada(tipo='video', clip='WA0081', s0=0.0, vel=[(0, 1.0), (1.3, 1.0), (2.0, 2.6), (4.0, 2.6)], f0=B(110), f1=B(115),
        cam=cam_fixa(1.0, 1.05, 0.5, 0.5), alvo=0.45, saida=('agua',))
-tomada(tipo='video', clip='WA0075', s0=0.15, vel=[(0, 1.0)], f0=B(96), f1=B(100), cam=cam_fixa(1.05, 1.12, 0.5, 0.5), alvo=0.34,
+# Túnel Oceânico: a câmera entra pelo arco e do outro lado está o aquário
+tomada(tipo='foto', foto='P03_tunel_oceanico', f0=B(115), f1=B(118),
+       cam=lambda u, d: (mix(1.03, 1.12, sm(clamp(u / d))), 0.52, 0.53, (mix(-10, 8, clamp(u / d)), 0), 0.7, 0.25),
+       saida=('tunel', (0.275, 0.833, 0.29, 0.555, 0.77)))   # arco na foto: x esq, x dir, topo, nascente, chão (0..1)
+tomada(tipo='video', clip='WA0075', s0=0.15, vel=[(0, 1.0)], f0=B(118), f1=B(121.5), cam=cam_fixa(1.05, 1.12, 0.5, 0.5), alvo=0.34)
+tomada(tipo='foto', foto='P02_aquario_sorriso', f0=B(121.5), f1=B(123.5),
+       cam=lambda u, d: (mix(1.10, 1.01, eoc(clamp(u / d))), 0.56, 0.45, (mix(10, -6, clamp(u / d)), 0), 0.8, 0.5))
+tomada(tipo='foto', foto='P04_aquario_criancas', f0=B(123.5), f1=B(126.5),
+       cam=lambda u, d: (1.06, mix(0.39, 0.61, sm(clamp(u / d))), 0.6, (mix(-8, 8, clamp(u / d)), 0), 0.6, 0.2),
        saida=('luz',))
-tomada(tipo='foto', foto='F068_cavalo', f0=B(100), f1=B(104),
+tomada(tipo='foto', foto='P05_madagascar', f0=B(126.5), f1=B(129.5),
+       cam=lambda u, d: (mix(1.02, 1.12, sm(clamp(u / d))), 0.5, 0.48, (0, mix(14, -6, clamp(u / d))), 0.62, 0.25),
+       saida=('arco',))
+tomada(tipo='foto', foto='P08_crazy_river', f0=B(129.5), f1=B(132),
+       cam=lambda u, d: (mix(1.12, 1.03, eoc(clamp(u / d))), 0.5, 0.48, (0, mix(-8, 8, clamp(u / d))), 0.6, 0.2))
+# xícara maluca: gira e o giro leva pra montanha-russa
+tomada(tipo='video', clip='V2217', s0=12.15, vel=[(0, 1.0)], f0=B(132), f1=B(136), cam=cam_fixa(1.0, 1.05, 0.5, 0.48), alvo=0.47,
+       saida=('giro',))
+tomada(tipo='foto', foto='P12_montanha_russa', f0=B(136), f1=B(139),
+       cam=lambda u, d: (1.0, mix(0.33, 0.62, sm(clamp(u / d))), 0.5, (6, 0), 0.6, 0.0),
+       saida=('filme',))
+tomada(tipo='foto', foto='F068_cavalo', f0=B(139), f1=B(143),
        cam=lambda u, d: (mix(1.06, 1.16, sm(clamp(u / d))), 0.48, 0.45, (mix(-24, 18, clamp(u / d)), mix(8, -8, clamp(u / d))), 0.65, 0.35),
        saida=('carta',))
-tomada(tipo='foto', foto='F070_cavaleiros', f0=B(104), f1=B(108),
+tomada(tipo='foto', foto='F070_cavaleiros', f0=B(143), f1=B(147),
        cam=lambda u, d: (mix(1.12, 1.20, sm(clamp(u / d))), 0.52, 0.42, (mix(20, -18, clamp(u / d)), 0), 0.60, 0.30))
-tomada(tipo='video', clip='WA0082', s0=7.9, vel=[(0, 1.0)], f0=B(108), f1=B(112), cam=cam_fixa(1.0, 1.06, 0.5, 0.45), alvo=0.40)
-tomada(tipo='video', clip='WA0074', s0=9.4, vel=[(0, 1.0)], f0=B(112), f1=B(116), cam=cam_fixa(1.0, 1.06, 0.5, 0.5), alvo=0.38,
+tomada(tipo='video', clip='WA0082', s0=7.9, vel=[(0, 1.0)], f0=B(147), f1=B(149.5), cam=cam_fixa(1.0, 1.06, 0.5, 0.45), alvo=0.40)
+tomada(tipo='foto', foto='P13_carruagem', f0=B(149.5), f1=B(152),
+       cam=lambda u, d: (mix(1.0, 1.08, sm(clamp(u / d))), 0.5, 0.56, (mix(-12, 10, clamp(u / d)), 0), 0.6, 0.3))
+# o livro gigante: a página vira e do outro lado já é fim de tarde
+tomada(tipo='foto', foto='P14_livro', f0=B(152), f1=B(155),
+       cam=lambda u, d: (mix(1.07, 1.0, eoc(clamp(u / d))), 0.5, 0.55, (mix(10, -8, clamp(u / d)), 0), 0.66, 0.3),
+       saida=('pagina',))
+tomada(tipo='foto', foto='P11_nerf', f0=B(155), f1=B(158),
+       cam=lambda u, d: (mix(1.0, 1.07, sm(clamp(u / d))), 0.5, 0.55, (mix(-8, 8, clamp(u / d)), 0), 0.6, 0.25),
        saida=('apagar',))
-# termina no quadro mais nítido do show (15,64 s): ele vira a foto impressa que cai na mesa
-tomada(tipo='video', clip='WA0073', s0=14.45, vel=[(0, 1.0), (0.8, 1.0), (1.1, 0.4)], f0=B(116), f1=B(120),
-       cam=cam_fixa(1.0, 1.06, 0.5, 0.45), alvo=0.30,
-       noite=True, saida=('foto',))
-tomada(tipo='mesa', f0=B(120), f1=B(134), saida=('entrar',))
+tomada(tipo='video', clip='WA0073', s0=14.3, vel=[(0, 1.0)], f0=B(158), f1=B(161), cam=cam_fixa(1.0, 1.06, 0.5, 0.45), alvo=0.30,
+       noite=True)
+# fogos: os foguetes sobem, a família olhando pro céu, e o estouro congela como foto
+tomada(tipo='video', clip='V2214', s0=25.1, vel=[(0, 1.0)], f0=B(161), f1=B(163.5), cam=cam_fixa(1.0, 1.05, 0.5, 0.42), alvo=0.36,
+       noite=True)
+tomada(tipo='video', clip='V2214', s0=47.95, vel=[(0, 1.0)], f0=B(163.5), f1=B(165.5), cam=cam_fixa(1.06, 1.10, 0.42, 0.62), alvo=0.36,
+       noite=True)
+_v_estouro = [(0, 1.0), (0.6, 1.0), (0.9, 0.4)]
+tomada(tipo='video', clip='V2214', s0=31.0 - tempo_fonte(B(168) - B(165.5), 0.0, _v_estouro)[0], vel=_v_estouro,
+       f0=B(165.5), f1=B(168), cam=cam_fixa(1.0, 1.05, 0.5, 0.42), alvo=0.36, noite=True, saida=('foto',))
+tomada(tipo='mesa', f0=B(M + 120), f1=B(M + 134), saida=('entrar',))
 # a foto do avião ganha vida na mesa (0,5x) e continua aqui; volta a 1x a tempo do "tchau, tchau" com o som original
-tomada(tipo='video', clip='WA0091', s0=3.11 + (B(134) - B(128)) * 0.5, vel=[(0, 0.5), (62.2 - B(134), 0.5), (62.7 - B(134), 1.0)],
-       f0=B(134), f1=FIM, cam=cam_fixa(ZOOM_FOTO, ZOOM_FOTO * 1.05, 0.5, 0.5, curva=lambda x: x), alvo=0.47, final=True)
+tomada(tipo='video', clip='WA0091', s0=3.11 + (B(134) - B(128)) * 0.5, vel=[(0, 0.5), (MUS_FIM - 0.6 - B(M + 134), 0.5), (MUS_FIM - 0.1 - B(M + 134), 1.0)],
+       f0=B(M + 134), f1=FIM, cam=cam_fixa(ZOOM_FOTO, ZOOM_FOTO * 1.05, 0.5, 0.5, curva=lambda x: x), alvo=0.47, final=True)
+
+for _a, _b in zip(T, T[1:]):
+    assert abs(_a['f1'] - _b['f0']) < 1e-9, (_a, _b)
 
 I_FINAL = len(T) - 1
 I_MESA = len(T) - 2
@@ -527,7 +590,9 @@ I_PALCO = len(T) - 3
 
 JANELA = {'corte': (0, 0), 'whip': (0.14, 0.15), 'whipv': (0.17, 0.17), 'zoomflash': (0.30, 0.42), 'impressa': (0.75, 0.55), 'profundidade': (0.75, 0.40),
           'fumaca': (0.45, 0.45), 'agua': (0.35, 0.45), 'luz': (0.30, 0.50), 'carta': (0.30, 0.30), 'apagar': (0.40, 0.55),
-          'foto': (0.32, 0.14), 'entrar': (0.20, 0.0)}
+          'foto': (0.32, 0.14), 'entrar': (0.20, 0.0),
+          'gotas': (0.40, 0.30), 'tremor': (0.10, 0.42), 'foco': (0.32, 0.32), 'tunel': (0.50, 0.30), 'arco': (0.28, 0.28),
+          'giro': (0.22, 0.26), 'filme': (0.24, 0.24), 'pagina': (0.58, 0.10)}
 
 
 def janela(tm):
@@ -608,11 +673,11 @@ def painel(p, f, w_out, h_out):
 
 def render_paineis(tm, f):
     GAP = 14; hp = (H - GAP) // 2
-    sai = lin(f, B(85.1), B(86))
+    sai = lin(f, tm['f1'] - 0.9 * BEAT, tm['f1'])
     if sai > 0:
-        fundo = render_tomada(T.index(tm) + 1, f)       # a foto da tirolesa já está atrás
+        fundo = render_tomada(T.index(tm) + 1, f)       # o próximo plano já está atrás
     else:
-        fundo = render_tomada(tm['fundo'], f)
+        fundo = render_tomada(T.index(tm) - 1, f)       # o plano anterior continua atrás
         fundo = fundo * (1 - 0.35 * lin(f, tm['cima']['entra'], tm['cima']['entra'] + 0.4))
     img = fundo.copy()
     for lado, p, y0, dirx in (('cima', tm['cima'], 0, 1), ('baixo', tm['baixo'], hp + GAP, -1)):
@@ -654,12 +719,15 @@ def render_mesa(f):
     img = acc / cnt if cnt else np.zeros((H, W, 3), np.float32)
     # frase, parte 1, sobre a mesa
     t = textos()
-    img = ceu_nd(img, 0.36, 0.30 * sm(lin(f, B(124), B(125))) * (1 - sm(lin(f, B(130), B(131.5)))))
-    sai = sm(lin(f, B(130), B(131.4)))
-    for nome, t0 in (('f1', B(124.6)), ('f2', B(126.1))):
+    img = ceu_nd(img, 0.36, 0.30 * sm(lin(f, B(M + 124), B(M + 125))) * (1 - sm(lin(f, B(M + 130), B(M + 131.5)))))
+    sai = sm(lin(f, B(M + 130), B(M + 131.4)))
+    for nome, t0 in (('f1', B(M + 124.6)), ('f2', B(M + 126.1))):
         k, dy, bl = revelar(f, t0, 1.1)
         t[nome].compor(img, k * (1 - sai), dy - sai * 36, bl + sai * 7, None, brilho=0.9)
     return img
+
+
+N_INTRO = int(math.ceil(B(22) * FPS)) + 2
 
 
 def render_tomada(i, f):
@@ -667,9 +735,7 @@ def render_tomada(i, f):
     u = f - tm['f0']; d = tm['f1'] - tm['f0']
     if tm['tipo'] == 'intro':
         n = int(round(f * FPS))
-        if n < 60:
-            return np.zeros((H, W, 3), np.float32)
-        p = f'{BASE}/intro/quadros/{min(n, 384):05d}.jpg'
+        p = f'{BASE}/intro/quadros3/{min(n, N_INTRO - 1):05d}.jpg'
         return cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
     if tm['tipo'] == 'paineis':
         return render_paineis(tm, f)
@@ -708,6 +774,8 @@ def render_tomada(i, f):
         img = img + (1 - img) * (1 - eoc(q))
     if tm.get('titulo'):
         img = titulo(img, f, ex[1])
+    if tm.get('chuva'):
+        img = chuva(img, f - tm['f0'])
     return img
 
 
@@ -731,11 +799,155 @@ def titulo(img, f, frente):
 
 def final(img, f):
     t = textos()
-    img = ceu_nd(img, 0.40, 0.34 * sm(lin(f, B(134), B(135.5))))
-    k, dy, bl = revelar(f, B(135), 1.3)
+    img = ceu_nd(img, 0.40, 0.34 * sm(lin(f, B(M + 134), B(M + 135.5))))
+    k, dy, bl = revelar(f, B(M + 135), 1.3)
     t['f3'].compor(img, k, dy, bl, None, brilho=0.9)
-    preto = sm(lin(f, 64.6, 66.0))
+    preto = sm(lin(f, MUS_FIM + 1.8, MUS_FIM + 3.2))
     return img * (1 - preto)
+
+
+# ------------------------------------------------------------------ v3: chuva, gotas, lente, giro, fita de filme, página
+_chuva = {}
+
+
+def _riscos(seed, n, comp, larg, alfa):
+    r = np.random.default_rng(seed)
+    tela = np.zeros((2 * H, W), np.float32)
+    for _ in range(n):
+        x = r.uniform(-100, W + 100); y = r.uniform(0, 2 * H); L = r.uniform(*comp)
+        dx = L * 0.18
+        cv2.line(tela, (int(x), int(y)), (int(x + dx), int(y + L)), float(r.uniform(*alfa)), larg, cv2.LINE_AA)
+    return cv2.GaussianBlur(tela, (0, 0), 0.8)
+
+
+def _gotas():
+    if 'g' not in _chuva:
+        r = np.random.default_rng(7)
+        n = 46
+        xs = r.uniform(-20, W + 20, n); ys = r.uniform(-20, H + 20, n)
+        rs = r.uniform(9, 30, n) * r.choice([1.0, 1.0, 1.0, 1.7], n)
+        vs = np.where(r.random(n) < 0.3, r.uniform(30, 120, n), 0.0)        # algumas escorrem
+        atraso = np.sort(r.uniform(0, 0.5, n))[r.permutation(n)]
+        _chuva['g'] = (xs, ys, rs, vs, atraso)
+    return _chuva['g']
+
+
+def campo_gotas(t, cresce=0.0):
+    """Gotas na lente (metaballs): devolve máscara, deslocamento de refração (dx, dy) e brilho, em tamanho cheio."""
+    xs, ys, rs, vs, atraso = _gotas()
+    q = 4
+    gy, gx = np.mgrid[0:H // q, 0:W // q].astype(np.float32) * q
+    Fd = np.zeros_like(gx)
+    for x, y, r, v, a in zip(xs, ys, rs, vs, atraso):
+        g = clamp((cresce - a) / (1 - a)) if cresce > 0 else 0.0
+        rr = r * (1 + 22 * g ** 1.7)
+        yy = y + v * t * (1 + 3 * g)
+        Fd += rr * rr / ((gx - x) ** 2 + (gy - yy) ** 2 + 4.0)
+    h = np.sqrt(np.clip(1 - 1 / np.maximum(Fd, 1e-6), 0, 1))           # altura da gota (0 na borda, 1 no meio)
+    hx = cv2.Sobel(h, cv2.CV_32F, 1, 0, ksize=3) / 8; hy = cv2.Sobel(h, cv2.CV_32F, 0, 1, ksize=3) / 8
+    m = np.clip((Fd - 0.92) / 0.16, 0, 1)
+    up = lambda a: cv2.resize(a, (W, H), interpolation=cv2.INTER_LINEAR)
+    m, hx, hy, h = up(m), up(hx), up(hy), up(h)
+    luz = (np.clip(-(hx * 0.6 + hy * 0.8) * 9, 0, 1) ** 6                 # reflexo pequeno do lado da luz (em cima, à esquerda)
+           + np.clip((hx * 0.2 + hy * 0.98) * 7, 0, 1) ** 3 * 0.30) * m        # luz que atravessa a gota e acende a borda de baixo
+    return m[..., None], hx, hy, h, luz[..., None]
+
+
+def chuva(img, t):
+    """Chuva fina passando e gotas na lente (com refração da própria cena)."""
+    if 'r1' not in _chuva:
+        _chuva['r1'] = _riscos(3, 900, (40, 110), 1, (0.05, 0.16))
+        _chuva['r2'] = _riscos(5, 160, (120, 260), 2, (0.05, 0.12))
+    out = img.copy()
+    for k, vel in (('r1', 1900), ('r2', 2600)):
+        o = int(t * vel) % H
+        risco = _chuva[k][H - o:2 * H - o][..., None]
+        out = 1 - (1 - out) * (1 - risco * np.array([0.85, 0.88, 0.92], np.float32))
+    m, hx, hy, h, luz = campo_gotas(t)
+    k = 260
+    ref = cv2.remap(cv2.GaussianBlur(out, (0, 0), 1.2), gxx + hx * k, gyy + hy * k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    borda = (np.clip(1 - h * 2.2, 0, 1) ** 2)[..., None] * m * 0.55           # contorno escuro da gota
+    out = out * (1 - m) + (ref * (1 - borda)) * m
+    return np.clip(out + luz * 0.65, 0, 1)
+
+
+def lente(img, r):
+    """Desfoque de lente: os pontos de luz viram bolinhas (bokeh) em vez de sumirem."""
+    if r < 0.5:
+        return img
+    alto = np.maximum(img - 0.78, 0) * 2.2
+    b = cv2.GaussianBlur(img + alto, (0, 0), r)
+    return np.clip(b / (1 + np.maximum(b - 1, 0)), 0, 1)
+
+
+def rot_borrada(img, ang, vel, s=1.0):
+    """Gira a imagem (graus) em volta do centro, com desfoque de rotação proporcional à velocidade (graus/quadro)."""
+    n = int(clamp(abs(vel) / 1.2, 0, 14)) + 1
+    acc = np.zeros_like(img)
+    for j in range(n):
+        a = ang + (vel * (j / (n - 1) - 0.5) if n > 1 else 0)
+        Mr = cv2.getRotationMatrix2D((W / 2, H / 2), a, s)
+        acc += cv2.warpAffine(img, Mr, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return acc / n
+
+
+def fita(A, Bm, p):
+    """Rolo de filme vertical: as duas fotos passam como quadros vizinhos, com perfurações nas bordas."""
+    e = eio(p)
+    sc = 1 - 0.24 * math.sin(math.pi * p) ** 0.7
+    fw, fh = int(W * sc), int(H * sc)
+    gap = int(46 * sc); pitch = fh + gap
+    fundo = cv2.GaussianBlur(cv2.resize(A * (1 - e) + Bm * e, (W // 8, H // 8)), (0, 0), 4)
+    canvas = cv2.resize(fundo, (W, H)) * 0.22
+    largura = int(fw * 1.17); x0 = (W - largura) // 2
+    canvas[:, max(0, x0):min(W, x0 + largura)] = np.array([0.05, 0.04, 0.035], np.float32)
+    ya = H / 2 - fh / 2 - pitch * e
+    furo = int(pitch / 7)
+    for lado in (x0 + int(largura * 0.028), x0 + largura - int(largura * 0.028) - int(fw * 0.045)):
+        y = ya - pitch
+        while y < H + pitch:
+            for k in range(7):
+                yy = int(y + k * furo + furo * 0.3)
+                if -40 < yy < H:
+                    cv2.rectangle(canvas, (lado, yy), (lado + int(fw * 0.045), yy + int(furo * 0.42)), (0.80, 0.76, 0.68), -1, cv2.LINE_AA)
+            y += pitch
+    xa = (W - fw) // 2
+    for img, y in ((A, ya), (Bm, ya + pitch)):
+        q = cv2.resize(img, (fw, fh), interpolation=cv2.INTER_AREA)
+        y0 = int(round(y)); a, b = max(0, y0), min(H, y0 + fh)
+        if b > a:
+            canvas[a:b, xa:xa + fw] = q[a - y0:b - y0]
+    v = abs(pitch * (eio(clamp(p + 0.5 / (0.48 * FPS))) - eio(clamp(p - 0.5 / (0.48 * FPS)))))
+    if v > 4:
+        k = int(min(v * 0.30, 40)) | 1
+        canvas = cv2.blur(canvas, (1, k))
+    return canvas
+
+
+def pagina(A, Bm, phi):
+    """Página do livro virando em volta da borda esquerda (phi em graus, 0..180); Bm é a página de baixo."""
+    D = 4200.0
+    c, s_ = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    def pt(X, Y, Z):
+        k = D / (D + Z)
+        return [W / 2 + X * k, H / 2 + Y * k]
+    xr, zr = -W / 2 + W * c, -W * 0.5 * s_
+    dst = np.float32([pt(-W / 2, -H / 2, 0), pt(xr, -H / 2, zr), pt(xr, H / 2, zr), pt(-W / 2, H / 2, 0)])
+    if c >= 0:
+        tex = A * (0.62 + 0.38 * c)
+        faixa = np.exp(-((gxx / W - (1 - phi / 90) * 0.9) / 0.22) ** 2)[..., None]     # reflexo correndo na página
+        tex = np.clip(tex + faixa * 0.08 * s_, 0, 1)
+        src = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
+    else:
+        tex = np.ones_like(A) * np.array([0.92, 0.89, 0.83], np.float32) * (0.55 + 0.45 * -c)
+        tex = tex * 0.93 + cv2.flip(A, 1) * 0.07
+        src = np.float32([[W, 0], [0, 0], [0, H], [W, H]])
+    Hm = cv2.getPerspectiveTransform(src, dst)
+    rgba = np.dstack([tex, np.ones((H, W, 1), np.float32)])
+    out = cv2.warpPerspective(rgba, Hm, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    a = out[..., 3:4]
+    baixo = Bm * sombra(a, 40 * s_ + 10, 18, 46, 0.6 * s_ ** 0.6)
+    return np.clip(out[..., :3] + baixo * (1 - a), 0, 1)
 
 
 # ------------------------------------------------------------------ montagem do quadro (com transições)
@@ -917,6 +1129,108 @@ def transicao(i, f, Tc, da, db, lado):
             return np.clip(img + 0.9 * lin(f, Tc - 0.07, Tc), 0, 1)
         q = lin(f, Tc, Tc + db)
         return np.clip(render_tomada(i + 1, f) + 0.9 * (1 - q) ** 2, 0, 1)
+
+    if k == 'gotas':
+        # as gotas da chuva crescem, se juntam e dentro delas já está o próximo plano
+        t = f - T[i]['f0']
+        A = render_tomada(i, min(f, Tc - 1e-3)) if p < 0.995 else None
+        Bm = render_tomada(i + 1, f)
+        m, hx, hy, h, luz = campo_gotas(t, sm(p))
+        fim = sm(lin(p, 0.78, 1.0))
+        m = np.maximum(m, fim)
+        kk = 220 * (1 - fim)
+        refB = cv2.remap(Bm, gxx + hx * kk, gyy + hy * kk, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        borda = (np.clip(1 - h * 2.2, 0, 1) ** 2)[..., None] * m * 0.5 * (1 - fim)
+        img = refB * m * (1 - borda) + (A * (1 - m) if A is not None else 0)
+        return np.clip(img + luz * 0.6 * (1 - fim), 0, 1)
+
+    if k == 'tremor':
+        # o rugido do T-rex: soco de zoom e a tela tremendo, com as cores se separando
+        if lado == 'A':
+            q = lin(f, Tc - da, Tc)
+            return escalar(render_tomada(i, f), 1 + 0.12 * eic(q), W / 2, H * 0.35)
+        q = lin(f, Tc, Tc + db); amp = (1 - q) ** 2
+        img = render_tomada(i + 1, f)
+        ang = 1.4 * amp * math.sin(f * 83); dx = 38 * amp * math.sin(f * 97); dy = 28 * amp * math.sin(f * 131 + 1)
+        Mr = cv2.getRotationMatrix2D((W / 2, H / 2), ang, 1.05 + 0.08 * amp); Mr[0, 2] += dx; Mr[1, 2] += dy
+        img = cv2.warpAffine(img, Mr, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        ca = int(round(12 * amp))
+        if ca:
+            img = img.copy(); img[..., 0] = np.roll(img[..., 0], ca, 1); img[..., 2] = np.roll(img[..., 2], -ca, 1)
+        return np.clip(img * (1 + 0.18 * amp), 0, 1)
+
+    if k == 'foco':
+        # troca de foco: a ponte desfoca (bolinhas de luz) e o arvorismo entra em foco
+        c = sm(lin(f, Tc - 0.10, Tc + 0.10))
+        img = 0
+        if c < 1:
+            qa = lin(f, Tc - da, Tc)
+            img = img + escalar(lente(render_tomada(i, f), 26 * eic(qa)), 1 + 0.04 * sm(qa), W / 2, H / 2) * (1 - c)
+        if c > 0:
+            qb = lin(f, Tc, Tc + db)
+            img = img + escalar(lente(render_tomada(i + 1, f), 26 * (1 - eoc(qb))), 1 + 0.04 * (1 - sm(qb)), W / 2, H / 2) * c
+        return img
+
+    if k == 'tunel':
+        # a câmera passa pelo arco do Túnel Oceânico; a família passa por nós e do outro lado está o aquário
+        xL, xR, yT, yS, yF = tipo[1]
+        tm = T[i]; foto = Foto.get(tm['foto']); dd = tm['f1'] - tm['f0']
+        z, cx, cy = tm['cam'](dd, dd)[:3]
+        s = max(W / foto.w, H / foto.h) * z
+        mx, my = W / (2 * s * foto.w), H / (2 * s * foto.h)
+        cx = clamp(cx, mx + 0.012, 1 - mx - 0.012); cy = clamp(cy, my + 0.012, 1 - my - 0.012)
+        X = lambda xn: W / 2 + (xn - cx) * foto.w * s
+        Y = lambda yn: H / 2 + (yn - cy) * foto.h * s
+        ax0, ax1, ayT, ayS, ayF = X(xL), X(xR), Y(yT), Y(yS), Y(yF)
+        acx, acy = (ax0 + ax1) / 2, (ayS + ayF) / 2
+        e = eio(p)
+        A = render_tomada(i, min(f, Tc - 1e-3)); d = _prof[i]
+        zf = 1 + 2.8 * e ** 1.5; zn = 1 + 5.0 * e ** 1.3
+        Af = zoom_radial(escalar(A, zf, acx, acy), acx, acy, 0.10 * math.sin(math.pi * p))
+        An = escalar(A, zn, acx, acy)
+        dn = cv2.warpAffine(d, np.float32([[zn, 0, acx * (1 - zn)], [0, zn, acy * (1 - zn)]]), (W, H), borderMode=cv2.BORDER_REFLECT)
+        lo, hi = np.percentile(d[::8, ::8], 60), np.percentile(d[::8, ::8], 99)
+        nm = np.clip(((dn - lo) / max(hi - lo, 1e-3) - 0.55) / 0.15, 0, 1)
+        nm = cv2.GaussianBlur(nm, (0, 0), 2)[..., None] * (1 - sm(lin(e, 0.30, 0.70)))
+        # arco escalado: dentro dele já é o aquário
+        xs_ = acx + (gxx - acx) / zf; ys_ = acy + (gyy - acy) / zf
+        rx = (ax1 - ax0) / 2; ry = max(ayS - ayT, 1)
+        dentro = np.where(ys_ >= ayS, (np.abs(xs_ - acx) <= rx) & (ys_ <= ayF),
+                          ((xs_ - acx) / rx) ** 2 + ((ys_ - ayS) / ry) ** 2 <= 1).astype(np.float32)
+        am = cv2.GaussianBlur(dentro, (0, 0), 3 + 10 * e)[..., None]
+        am = np.maximum(am, sm(lin(e, 0.82, 1.0)))
+        Bm = escalar(render_tomada(i + 1, f), mix(0.62, 1.0, sm(lin(e, 0.0, 0.55))), acx, acy)
+        img = Af * (1 - am) + Bm * am
+        borda = np.clip(am * (1 - am) * 4, 0, 1) * math.sin(math.pi * clamp(e * 1.2))
+        img = img + borda * np.array([0.25, 0.55, 0.85], np.float32) * 0.35
+        img = img * (1 - nm) + An * nm
+        return np.clip(img, 0, 1)
+
+    if k == 'arco':
+        # um arco casa com o outro: Madagascar vira o Crazy River
+        c = sm(p)
+        A = escalar(render_tomada(i, f), 1 + 0.10 * c, W / 2, H * 0.42)
+        Bm = escalar(render_tomada(i + 1, f), 1 + 0.10 * (1 - c), W / 2, H * 0.42)
+        return np.clip(A * (1 - c) + Bm * c + 0.05 * math.sin(math.pi * p), 0, 1)
+
+    if k == 'giro':
+        # a xícara gira e o giro continua na montanha-russa
+        if lado == 'A':
+            q = lin(f, Tc - da, Tc)
+            return rot_borrada(render_tomada(i, f), 80 * eic(q), 80 * 3 * q * q / (da * FPS), 1 + 0.30 * eic(q))
+        q = lin(f, Tc, Tc + db)
+        return rot_borrada(render_tomada(i + 1, f), -80 * (1 - eoc(q)), 80 * 3 * (1 - q) ** 2 / (db * FPS), 1 + 0.30 * (1 - eoc(q)))
+
+    if k == 'filme':
+        # as duas fotos passam como quadros de um rolo de filme
+        return fita(render_tomada(i, min(f, Tc - 1e-3)), render_tomada(i + 1, max(f, Tc)), p)
+
+    if k == 'pagina':
+        # a página do livro gigante vira e embaixo já é fim de tarde
+        if lado == 'A':
+            q = lin(f, Tc - da, Tc)
+            return pagina(render_tomada(i, f), render_tomada(i + 1, f), 180 * sm(q) ** 1.15)
+        return render_tomada(i + 1, f)
 
     if k == 'entrar':
         c = sm(lin(f, Tc - da, Tc))
