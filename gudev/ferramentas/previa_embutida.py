@@ -5,7 +5,7 @@ Gera a prévia "num arquivo só" de um site da GuDev, pra abrir no celular
 
 O que faz:
   1. Embute as imagens locais (img/..., favicon.png, apple-touch-icon.png) e as fontes
-     do CSS (url(fonts/...woff2)) como data URI. Tira o <link rel="preload" as="image">.
+     do CSS (url(fonts/...woff2)) como data URI. Tira o <link rel="preload"> de imagem e de fonte local.
   2. Embute as bibliotecas de CDN (<script src="https://..." integrity="...">):
      baixa do próprio CDN; se o CDN estiver bloqueado, baixa o pacote do npm.
      Confere o hash SRI antes de embutir. Hash diferente = para com erro.
@@ -93,7 +93,9 @@ def main():
 
     # preload de imagem viraria uma 2ª cópia da foto dentro do arquivo: sai
     html = re.sub(r'<link rel="preload" as="image" href="[^"]+">\n?', '', html)
-    html = re.sub(r'((?:src|href)=")((?:img/)[^"]+|favicon\.png|apple-touch-icon\.png)(")', troca_img, html)
+    # preload de fonte local: a fonte já vai embutida no CSS; o preload vira pedido que falha (file://)
+    html = re.sub(r'<link rel="preload" as="font"[^>]*href="(?!https?:|data:)[^"]+"[^>]*>\n?', '', html)
+    html = re.sub(r'((?:src|href)=")((?:img/)[^"]+|favicon[\w-]*\.(?:png|svg|ico)|apple-touch-icon\.png)(")', troca_img, html)
     # imagens e fontes chamadas pelo CSS: url(img/...) e url(fonts/...woff2)
     html = re.sub(r'(url\(["\']?)((?:img|fonts)/[^"\')]+)(["\']?\))', troca_img, html)
 

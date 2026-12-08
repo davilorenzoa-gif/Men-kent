@@ -353,3 +353,14 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Seguir o ponteiro só com mouse:** no toque, o último toque (num botão lá embaixo) arrastava os óculos pra trás do texto. Guardar `pointerType === 'mouse'` e só seguir com ele; a lente da abertura segue o dedo de propósito.
 - **Visor do refrator atrás do cabeçalho no celular:** tudo que fica acima da abertura precisa de `y - R - altura ≥ altura do header`; no celular a abertura desce (`y = 150 + r`).
 - **Som em site:** só criar o `AudioContext` no 1º toque/tecla (navegador bloqueia antes), ter botão de mudo com `aria-pressed` e lembrar a escolha no `localStorage`.
+
+### Central médica: Dr. Renan Varginha (08/12/2026)
+- **`<dialog>` com `display:flex` no CSS fica sempre "aberto" pro teclado:** o `display` da classe passa por cima do `dialog:not([open]){display:none}` do navegador. Escondido só com `transform` fora da tela, o conteúdo continua no Tab e aparece em print de página inteira. Regra: `.painel:not([open]){display:none}` e abrir com `showModal()` + classe de animação 2 quadros depois.
+- **`window.open(url, '_blank', 'noopener')` sempre devolve `null`**, mesmo quando abre. Pra saber se o navegador bloqueou, abrir sem `noopener` e zerar na hora: `w = window.open(url, '_blank'); if (w) w.opener = null;`.
+- **Figura num grid com `aspect-ratio` invadiu o texto do painel:** em linha de grid, `aspect-ratio` + `max-height` brigam. Altura explícita (`clamp(210px, 34vh, 320px)`) resolve.
+- **Carrossel dentro de grid estoura a largura no celular** (scrollWidth 983 em 390): a trilha do grid mede o min-content do carrossel. `grid-template-columns: minmax(0, 1fr)` em todo grid do celular.
+- **Cartão escuro herda botão claro invisível:** botão secundário em fundo escuro precisa de regra própria (`.canais .btn-s`).
+- **Favicon em SVG com `<text>` sai em Georgia** (a fonte do site não vale no ícone). Converter as letras em curva com fontTools (`instantiateVariableFont` + `SVGPathPen`) e renderizar os PNG no Playwright.
+- **Prévia em arquivo único:** `<link rel="preload" as="font">` local virava pedido com erro no `file://` (a fonte já ia embutida no CSS). A `previa_embutida.py` agora tira esse preload e embute `favicon*.svg/png/ico`.
+- **Sites de referência do briefing** (deniserezende.com, hertz.digital, santofimiagraphic.com, bykatss.com) e Doctoralia não abrem daqui (fora da rede liberada). Se precisar estudar, o Davi manda print/vídeo ou libera o host no ambiente.
+
