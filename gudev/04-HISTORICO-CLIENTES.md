@@ -214,3 +214,10 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - Catálogo do WhatsApp (print): pizza meio a meio, pizza de calabresa (com azeitona e cebola), cupcake azul com cereja, dois doces enrolados com morango (um claro, um de chocolate com granulado) e uma página do cardápio impresso com a **Vegetariana** (mussarela, pimentão, cebola, molho, azeitona, ervilha, tomate, palmito, milho e orégano).
 - O Davi mandou o print + prompt "Projeto Oliveira, experiência digital de alto padrão". Prévia em `sites/oliveira` (medalha 3D do logo + topo dia/noite, a farinha soprada que revela a pizza em fatias, pedido pelo relógio do dia com meio a meio e sacola) + `oliveira-arquivo-unico.html` (2,0 MB). Pendências no README da pasta (cidade, endereço, horário da semana, cardápio e preços, entrega, fotos da casa, Instagram).
 - Status: prévia pronta, nada enviado.
+
+## Dr. Renan S. Varginha · lead (08/12/2026)
+- Cirurgião em Resende, RJ, Instagram **@dr.renanvarginha**. Bio: "Cirurgião geral e oncológico-hepatologista, título em cir. dig., esp. em videolaparoscopia", WhatsApp **(24) 99997-2532**, CRM-SP 154214, CRM-RJ 934925, **RQE 31528**. Destaques: Cirurgias, Atendimento (Núcleo IMC, agendamento **(24) 3355-2532**), Curiosidades, Reportagem (RJ1).
+- Atende no **Núcleo IMC**, Av. Marcílio Dias, 551, Jardim Jalisco, Resende, RJ (dos diretórios). Diretórios também citam Santa Casa de Resende e Samer, e um fixo (24) 3355-4414: confirmar.
+- O Davi mandou o print + briefing "Central digital de atendimento médico" (4 sites de médicos como referência, que não abriram daqui). Prévia em `sites/renan-varginha` + `renan-varginha-arquivo-unico.html` (452 KB): retrato revelado pelas incisões, prancha anatômica que acende os órgãos por área, central que mostra a mensagem antes de enviar. Pendências (RQE das outras áreas, horários, planos, formação, fotos originais, aprovação dos textos pelo médico) no README da pasta.
+- Status: prévia pronta, nada enviado.
+
