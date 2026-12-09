@@ -410,3 +410,12 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **`<dl>` com `<div>`:** dentro de cada `div`, `dt` antes de `dd` e nada além disso (o selo "Conferido no laudo" virou outro `dd`); a ordem visual muda com `order` no CSS.
 - **Arquivo único:** cada caminho `img/...` aparece uma vez só no código (mapa `ARQ` no JS; quem reaproveita usa `data-usa`). O `montar.py` da Vereda avisa se alguma foto entrou duas vezes.
 
+## Vereda 2.0 (09/12/2026)
+- **Nome de classe genérico colide.** A etapa ativa da estrada usava `.ativo`, que já era a pílula de filtro do estoque (fundo azul-claro, `display:flex`, `border-radius:999px`): virou um círculo claro atrás da foto. Antes de inventar classe de estado, `grep` no CSS; usar nome com o bloco (`.rota__etapa.atual`).
+- **`.rodape p{font-size:14px}` venceu o `.estrada__marca`** (o "VEREDA" gigante saiu minúsculo). Elemento novo dentro de bloco com regra por tag: subir a especificidade (`.rodape .estrada__marca`).
+- **Vinheta no box do vídeo deixou degrau** quando o vídeo só ocupa parte do topo (o degradê acabava na borda do box). Vinheta de seção vai na seção (`.hero::before`).
+- **Vídeo de 490 KB vira ~650 KB no arquivo único** (base64). Pra caber em ~2 MB: CRF 33 + AAC 40 kbps mono + corte do fim, e recomprimir as 3 fotos mais pesadas. Vídeo `<video src="img/...mp4">` entra no `montar.py` como `data:video/mp4`.
+- **`python3 -m http.server` não aceita Range:** o vídeo não pula pro meio (`currentTime` volta a 0). No arquivo único e no Netlify funciona; testar seek no arquivo único.
+- **Captura de tela do Chromium sem tela não repinta vídeo pausado depois de um seek** (mostra o 1º quadro). Conferir o quadro desenhando o vídeo num canvas. Em celular, pra garantir que o quadro final apareça: `currentTime` + `play()` e `pause()` logo em seguida.
+- **Contador animado engana o teste:** o `#conta` rola por 420 ms; o teste lê depois de ~700 ms. Animação concorrente do contador usa um "token" pra a mais nova vencer.
+
