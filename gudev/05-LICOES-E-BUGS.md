@@ -419,3 +419,12 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Captura de tela do Chromium sem tela não repinta vídeo pausado depois de um seek** (mostra o 1º quadro). Conferir o quadro desenhando o vídeo num canvas. Em celular, pra garantir que o quadro final apareça: `currentTime` + `play()` e `pause()` logo em seguida.
 - **Contador animado engana o teste:** o `#conta` rola por 420 ms; o teste lê depois de ~700 ms. Animação concorrente do contador usa um "token" pra a mais nova vencer.
 
+## Vereda 3.0 (09/12/2026)
+- **"GPU stall due to ReadPixels" no console do teste não é bug do site:** vem do driver de software (SwiftShader) do Chromium sem tela e aparece até numa página WebGL vazia. Mesmo assim, canvas 2D que sobe pra textura todo quadro vai com `getContext('2d', { willReadFrequently: true })`.
+- **Gota de chuva some em cena escura.** Refração pura de fundo escuro dá gota escura. Precisa clarear a gota (somar um pouco de luz), borda brilhante embaixo e reflexo forte em cima; e bastante gotinha fixa.
+- **Limpador que obedece a rolagem limpou antes de a pessoa ver o vidro molhado.** Rolagem só move o limpador com a seção já presa (`top <= 2`), e a 1ª passada automática espera ~1,7 s.
+- **Desfoque por "encolhe 10x e amplia" serrilha** (blocos visíveis em 1024). Usar `ctx.filter = 'blur(...)'` quando existe (testar se o valor "pega") e, onde não existe (Safari), encolher e ampliar pela metade, um passo de cada vez.
+- **Texto desenhado em canvas não quebra linha sozinho:** os 3 itens do para-brisa numa linha passaram da tela em 1024. Medir (`measureText`) e empilhar quando a soma passar de ~90% da largura.
+- **Velocímetro fixo cobre botão no canto de baixo** no celular: seção com botões embaixo à esquerda precisa de `padding-left` pra desviar.
+- **Teste de largura (`largura.js`) recebe `largura url`**, nessa ordem; elemento passando da tela que está dentro de bloco cortado (`overflow:clip`) não é rolagem lateral: conferir `scrollWidth`.
+
