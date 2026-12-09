@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AUREON MOTORS · Beyond the drive.</title>
+<meta name="description" content="AUREON MOTORS: esportivos e carros de luxo com procedência, atendimento com hora marcada e test-drive agendado. Porsche 911, Mercedes-AMG GT, BMW M4 Competition, Ferrari 296 GTB e Audi RS 6 Avant. Marca fictícia, demonstração da GuDev.">
+<!-- Marca fictícia (demonstração): fora do Google até virar projeto real -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070708">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AUREON MOTORS · Beyond the drive.">
+<meta property="og:description" content="Performance não é apenas velocidade. É identidade, engenharia e exclusividade.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070708'/%3E%3Cpath d='M14 48 32 14l18 34' fill='none' stroke='%23d9dde2' stroke-width='5'/%3E%3Cpath d='M22 38h20' stroke='%23d4111e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/gt3rs.webp" as="image" fetchpriority="high">
+<!--
+  ===================================================================
+  AUREON MOTORS · concessionária FICTÍCIA · demonstração da GuDev (09/12/2026)
+  Componentes do Profitize recriados do zero (nenhum código ou prompt deles):
+    Hero ........ Classe G (íris no farol) + M4 Competition (carro na frente da palavra) + Cromo (metal líquido) + Mercúrio (botão)
+    Coleção ..... Glassy Coverflow Carousel + Holo Card (inclinação com mola e brilho)
+    Estúdio 3D .. estrutura de Vulto/Tecla (objeto que gira com a rolagem); 3D em WebGL2 puro
+    Engenharia .. Stacked Work Cards
+    Experiência . Esteira (duas fileiras em sentidos opostos com a rolagem)
+    Contato ..... Moldura (luz com grão correndo pelas bordas)
+    Rodapé ...... Campo (marca em metal pousada no horizonte)
+  Dados do site: bloco AUREON no script (TROQUE AQUI).
+  ===================================================================
+-->
+<style>
+/* ---------- 0. fontes e tokens ---------- */
+@font-face{font-family:'Archivo';src:url(fonts/archivo-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{
+  --preto:#070708;--preto-2:#0b0b0c;--grafite:#131416;--grafite-2:#1b1c1f;--grafite-3:#26282c;
+  --prata:#b9bdc4;--prata-2:#8b9098;--gelo:#eef1f4;--vermelho:#d4111e;
+  --linha:rgba(238,241,244,.12);--linha-2:rgba(238,241,244,.22);
+  --f-texto:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --nav:68px;--borda:clamp(20px,4.4vw,64px);--raio:18px;
+  --ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--preto);color:var(--gelo);font-family:var(--f-texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gelo);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:fixed;left:16px;top:-60px;z-index:100;background:var(--gelo);color:var(--preto);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.pular:focus{top:12px}
+body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* tipografia */
+.rotulo{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--prata-2);margin:0}
+.rotulo b{color:var(--gelo);font-weight:500}
+.rotulo .vermelho{color:var(--vermelho)}
+.titulo{text-wrap:balance;font-stretch:125%;font-weight:300;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02;margin:0;font-size:clamp(30px,4.6vw,72px)}
+.titulo em{font-style:normal;color:var(--prata-2)}
+.lead{color:var(--prata);max-width:52ch;font-size:clamp(15px,1.15vw,17px)}
+.secao{position:relative;padding:clamp(88px,12vw,180px) var(--borda)}
+.secao__topo{display:grid;gap:22px;max-width:1180px;margin-bottom:clamp(40px,6vw,80px)}
+.demo-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--prata-2);border:1px solid var(--linha);border-radius:99px;padding:3px 9px}
+.demo-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--vermelho)}
+
+/* ---------- 1. botões (Mercúrio: anel de metal líquido + orbe) ---------- */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border-radius:99px;text-decoration:none;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer;transition:transform .5s var(--ease),background .3s,color .3s}
+.btn--merc{padding:0 6px 0 26px;background:#0c0d0f;color:var(--gelo);isolation:isolate}
+.btn--merc::before{content:'';position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;z-index:-1;
+  background:conic-gradient(from var(--ang),#fff 0deg,#5b5f66 50deg,#e9ecf0 95deg,#1e2024 150deg,#c9cdd3 205deg,#3b3e44 265deg,#f4f6f8 320deg,#fff 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:gira 7s linear infinite}
+.btn--merc::after{content:'';position:absolute;inset:-10px;border-radius:inherit;z-index:-2;opacity:0;transition:opacity .5s;
+  background:radial-gradient(60% 80% at 50% 50%,rgba(220,226,234,.22),transparent 70%)}
+.btn--merc:hover::after{opacity:1}
+.btn--merc:hover::before{animation-duration:2.2s}
+@keyframes gira{to{--ang:360deg}}
+.orbe{position:relative;width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;
+  background:radial-gradient(circle at 34% 28%,#fff 0,#dfe3e8 18%,#8d929a 55%,#2a2c30 100%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.45)}
+.orbe svg{position:absolute;inset:0;margin:auto;width:16px;height:16px;color:#0b0b0c;transition:transform .5s var(--ease)}
+.orbe svg+svg{transform:translateX(-200%)}
+.btn:hover .orbe svg:first-child{transform:translateX(200%)}
+.btn:hover .orbe svg+svg{transform:translateX(0)}
+.btn--linha{background:transparent;color:var(--gelo);box-shadow:inset 0 0 0 1px var(--linha-2)}
+.btn--linha:hover{background:rgba(238,241,244,.06)}
+.btn--claro{background:var(--gelo);color:var(--preto)}
+.btn--claro:hover{background:#fff}
+.btn:active{transform:scale(.97)}
+
+/* ---------- 2. navegação ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--borda);transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.rolou{background:rgba(7,7,8,.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom-color:var(--linha)}
+.marca{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;padding:12px 0}
+.marca b{font-stretch:125%;font-weight:700;letter-spacing:.34em;font-size:15px}
+.marca span{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.3em;color:var(--prata-2)}
+.nav ul{display:none;list-style:none;margin:0;padding:0;gap:30px}
+.nav ul a{text-decoration:none;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata);transition:color .25s}
+.nav ul a:hover{color:var(--gelo)}
+.nav__acoes{display:flex;align-items:center;gap:10px}
+.nav .btn{min-height:40px;padding:0 18px;font-size:11px}
+.nav__menu{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--linha-2);background:transparent;cursor:pointer}
+.nav__menu span{display:block;width:16px;height:1.5px;background:var(--gelo);box-shadow:0 5px 0 var(--gelo);transform:translateY(-2.5px)}
+.gaveta{position:fixed;inset:0;z-index:49;background:rgba(7,7,8,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;align-content:center;gap:8px;padding:var(--borda);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.gaveta.aberta{opacity:1;visibility:visible}
+.gaveta a{text-decoration:none;font-stretch:125%;font-weight:300;font-size:clamp(28px,8vw,44px);text-transform:uppercase;padding:6px 0;border-bottom:1px solid var(--linha)}
+@media (min-width:1000px){.nav ul{display:flex}.nav__menu{display:none}}
+@media (max-width:520px){.nav .btn{display:none}}
+
+/* ---------- 3. hero (Classe G + M4 Competition + Cromo) ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--preto)}
+.hero__palco{position:absolute;inset:0}
+.hero__fundo{position:absolute;inset:0;
+  background:
+    radial-gradient(70% 55% at 62% 18%,rgba(196,204,216,.17),transparent 70%),
+    radial-gradient(55% 30% at 60% 86%,rgba(190,196,206,.10),transparent 70%),
+    linear-gradient(180deg,#060607 0%,#0a0a0c 58%,#121316 74.6%,#0c0c0e 75%,#08080a 100%)}
+.hero__fundo::after{content:'';position:absolute;left:0;right:0;top:74.8%;height:1px;background:linear-gradient(90deg,transparent,rgba(238,241,244,.18) 30%,rgba(238,241,244,.18) 70%,transparent)}
+.hero__cromo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cromo-reserva{display:none}
+.semgl .cromo-reserva{display:block;position:absolute;left:0;right:0;top:27%;text-align:center;font-stretch:125%;font-weight:800;font-size:15.5vw;line-height:1;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff 0%,#c5cad1 45%,#5d6168 52%,#e6e9ed 70%,#8e939a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__motors{position:absolute;top:calc(var(--cromo-topo,30%) - 26px);right:calc(100% - var(--cromo-dir,92%));font-family:var(--f-mono);font-size:11px;letter-spacing:.5em;color:var(--prata);opacity:0;transition:opacity 1s .9s}
+.hero__carro{position:absolute;width:min(66vw,1240px);right:-1vw;bottom:12.5%;will-change:transform}
+.hero__carro img{width:100%}
+.hero__reflexo{position:absolute;left:0;top:100%;width:100%;transform:scaleY(-1);opacity:.2;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 34%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 34%)}
+.hero__farol{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 2px rgba(238,241,244,.9),0 0 24px 6px rgba(230,236,244,.7),0 0 90px 30px rgba(200,210,225,.25)}
+.hero__texto{position:absolute;left:var(--borda);bottom:clamp(28px,7vh,72px);width:min(520px,88vw);display:grid;gap:18px;z-index:3}
+.hero__texto h1{margin:0;font-stretch:125%;font-weight:300;text-transform:uppercase;font-size:clamp(28px,3.5vw,54px);line-height:1;letter-spacing:-.01em}
+.hero__texto p{margin:0;color:var(--prata);max-width:40ch}
+.hero__botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero__canto{position:absolute;right:var(--borda);bottom:clamp(28px,7vh,72px);display:grid;justify-items:end;gap:14px;z-index:3;text-align:right}
+.hero__legenda{position:absolute;right:var(--borda);top:calc(var(--nav) + 18px);z-index:3;margin:0;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata-2);text-align:right}
+.rolar{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--prata);text-decoration:none}
+.rolar i{position:relative;width:1px;height:38px;background:var(--linha-2);overflow:hidden}
+.rolar i::after{content:'';position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gelo);animation:desce 2.2s var(--ease-io) infinite}
+@keyframes desce{to{top:110%}}
+.hero__topo{position:absolute;left:var(--borda);top:calc(var(--nav) + 18px);z-index:3}
+/* linhas que sobem (só com JS) */
+.linha{display:block;overflow:hidden;padding-bottom:.06em}
+.linha>span{display:block}
+.js .hero .linha>span{transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.js .hero .surge{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .hero.pronto .linha>span{transform:none}
+.js .hero.pronto .surge{opacity:1;transform:none}
+.js .hero.pronto .hero__motors{opacity:1}
+.hero.pronto .d1{transition-delay:.1s!important}.hero.pronto .d2{transition-delay:.22s!important}.hero.pronto .d3{transition-delay:.4s!important}.hero.pronto .d4{transition-delay:.55s!important}.hero.pronto .d5{transition-delay:.7s!important}
+@media (max-width:760px),(max-aspect-ratio:6/7){
+  .hero{min-height:620px}
+  .hero__fundo{background:radial-gradient(90% 40% at 55% 22%,rgba(196,204,216,.16),transparent 70%),linear-gradient(180deg,#060607 0%,#0a0a0c 48%,#121316 57.8%,#0c0c0e 58%,#08080a 100%)}
+  .hero__fundo::after{top:58%}
+  .hero__carro{width:128vw;right:-22vw;bottom:auto;top:calc(58% - 128vw/1.8923*.93)}
+  .hero__texto{bottom:26px;gap:14px}
+  .hero__canto{display:none}
+  .hero__legenda{right:auto;left:var(--borda);top:calc(var(--nav) + 40px);text-align:left;font-size:9px}
+  .hero__botoes .btn{flex:1 1 auto}
+  .hero__motors{font-size:9px;letter-spacing:.42em;top:calc(var(--cromo-topo,30%) - 20px)}
+}
+@media (min-width:761px) and (max-aspect-ratio:6/7){
+  .hero__carro{width:88vw;right:-6vw;top:calc(61.5% - 88vw/1.8923*.93)}
+  .semgl .cromo-reserva{top:18%}
+}
+@media (min-width:761px) and (max-width:1180px) and (min-aspect-ratio:6/7){
+  .hero__carro{width:62vw;right:-3vw;bottom:16%}
+  .hero__texto{width:min(430px,46vw)}
+}
+
+/* ---------- 4. coleção (Glassy Coverflow + Holo Card) ---------- */
+.colecao{background:linear-gradient(180deg,var(--preto) 0%,#0c0d0f 50%,var(--preto) 100%);overflow:hidden}
+.cf{position:relative;height:clamp(280px,46vw,560px);perspective:1500px;perspective-origin:50% 45%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.cf.arrastando{cursor:grabbing}
+.cf__card{position:absolute;left:50%;top:50%;width:min(780px,72vw);aspect-ratio:16/10;margin:0;transform-style:preserve-3d;will-change:transform;transition:transform .7s var(--ease),opacity .5s;translate:-50% -50%}
+.cf.arrastando .cf__card,.cf.sem-transicao .cf__card{transition:none}
+.cf__inner{position:relative;width:100%;height:100%;border-radius:var(--raio);overflow:hidden;background:#111;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(238,241,244,.08);transform-style:preserve-3d;will-change:transform}
+.cf__inner img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cf__inner::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,7,8,0) 45%,rgba(7,7,8,.82) 100%)}
+.cf__brilho{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--brilho,0);mix-blend-mode:soft-light;transition:opacity .4s;
+  background:radial-gradient(40% 55% at var(--mx,50%) var(--my,40%),rgba(255,255,255,.75),transparent 70%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 48%,transparent 62%)}
+.cf__sombra{position:absolute;inset:0;z-index:3;background:#050506;opacity:var(--escuro,0);pointer-events:none;transition:opacity .5s}
+.cf__leg{position:absolute;left:clamp(14px,2.2vw,28px);right:clamp(14px,2.2vw,28px);bottom:clamp(12px,2vw,24px);z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cf__leg strong{font-stretch:125%;font-weight:400;text-transform:uppercase;font-size:clamp(15px,2vw,28px);line-height:1}
+.cf__leg span{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata)}
+.cf__doca{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(18px,3vw,34px) auto 0;width:max-content;padding:6px;border-radius:99px;background:rgba(238,241,244,.05);border:1px solid var(--linha);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cf__doca button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(238,241,244,.06);cursor:pointer;display:grid;place-items:center;transition:background .25s}
+.cf__doca button:hover{background:rgba(238,241,244,.14)}
+.cf__doca svg{width:16px;height:16px}
+.cf__conta{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;min-width:72px;text-align:center;color:var(--prata)}
+.cf__conta b{color:var(--gelo);font-weight:500}
+.ficha{display:grid;gap:28px;max-width:1180px;margin:clamp(34px,5vw,64px) auto 0;padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--linha)}
+.ficha__nome{display:grid;gap:10px}
+.ficha__nome h3{margin:0;font-stretch:125%;font-weight:300;text-transform:uppercase;font-size:clamp(28px,4.2vw,58px);line-height:1}
+.ficha__nome h3 small{display:block;font-size:.42em;color:var(--prata);margin-top:10px;letter-spacing:.02em}
+.ficha dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0}
+.ficha dt{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata-2)}
+.ficha dd{margin:4px 0 0;font-size:15px}
+.ficha__desc{color:var(--prata);margin:0;max-width:60ch}
+.ficha__lista{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ficha__lista li{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--linha);border-radius:99px;color:var(--prata)}
+.ficha__corpo{display:grid;gap:22px}
+.ficha [data-troca]{transition:opacity .35s,transform .45s var(--ease)}
+.ficha.trocando [data-troca]{opacity:0;transform:translateY(8px)}
+@media (min-width:900px){.ficha{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px}.ficha dl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.cf__card{width:84vw}.cf{height:62vw;min-height:240px}}
+
+/* ---------- 5. estúdio 3D ---------- */
+.estudio{position:relative;height:280vh;background:#0b0b0c;scroll-margin-top:calc(var(--nav) * -1)}
+.estudio__fixo{position:sticky;top:0;height:100svh;overflow:hidden}
+.estudio canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+.estudio canvas:active{cursor:grabbing}
+.estudio__ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--nav) + 22px) var(--borda) clamp(22px,4vh,44px)}
+.estudio__ui>*{pointer-events:auto}
+.estudio__txt{display:grid;gap:16px;max-width:430px;pointer-events:none}
+.estudio__txt .titulo{font-size:clamp(28px,3.6vw,56px)}
+.estudio__txt p{margin:0;color:var(--prata);max-width:38ch}
+.estudio__base{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;pointer-events:none}
+.estudio__base>*{pointer-events:auto}
+.controles{display:grid;gap:12px}
+.pilulas{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:99px;background:rgba(11,11,12,.6);border:1px solid var(--linha);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);width:max-content;max-width:100%}
+.pilulas button{min-height:40px;padding:0 16px;border-radius:99px;border:0;background:transparent;cursor:pointer;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--prata);transition:background .25s,color .25s}
+.pilulas button[aria-pressed="true"]{background:var(--gelo);color:var(--preto)}
+.tintas{display:flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata-2)}
+.tintas button{position:relative;width:40px;height:40px;border-radius:50%;cursor:pointer;border:0;padding:0;background:transparent}
+.tintas button::before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.45),inset 0 4px 8px rgba(255,255,255,.35)}
+.tintas button[aria-pressed="true"]::after{content:'';position:absolute;inset:1px;border-radius:50%;border:1.5px solid var(--gelo)}
+.estudio__nota{font-family:var(--f-mono);font-size:10px;line-height:1.6;letter-spacing:.08em;color:var(--prata-2);max-width:42ch;text-align:right;margin:0}
+.estudio__dica{display:inline-flex;align-items:center;gap:8px;color:var(--prata)}
+.estudio__carrega{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--prata-2);transition:opacity .6s;pointer-events:none}
+.estudio__carrega.foi{opacity:0}
+.estudio__reserva{display:none;position:absolute;inset:0}
+.estudio__reserva img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.sem3d .estudio__reserva{display:block}
+.estudio__reserva::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.94) 0%,rgba(11,11,12,.7) 38%,rgba(11,11,12,.1) 75%),linear-gradient(0deg,rgba(11,11,12,.85),transparent 35%)}
+.sem3d canvas,.sem3d .estudio__carrega,.sem3d .controles{display:none}
+@media (max-width:760px){
+  .estudio{height:220vh}
+  .estudio__txt .titulo{font-size:28px}
+  .estudio__txt p{display:none}
+  .estudio__nota{text-align:left}
+  .pilulas button{padding:0 12px;font-size:10px}
+}
+
+/* ---------- 6. engenharia (Stacked Work Cards) ---------- */
+.eng{background:var(--preto)}
+.eng__lista{position:relative;max-width:1320px;margin:0 auto}
+.eng__card{--p:0;position:sticky;top:calc(var(--nav) + 18px + var(--i)*14px);height:min(76vh,720px);min-height:520px;margin-bottom:26vh;border-radius:22px;overflow:hidden;background:var(--grafite);border:1px solid var(--linha);
+  display:grid;grid-template-rows:minmax(0,1.1fr) auto;transform-origin:50% 0;transform:scale(calc(1 - var(--p)*.07));will-change:transform}
+.eng__card:last-child{margin-bottom:0}
+.eng__card::after{content:'';position:absolute;inset:0;background:#030304;opacity:calc(var(--p)*.6);pointer-events:none;z-index:5}
+.eng__vis{position:relative;overflow:hidden;background:#0d0d0f}
+.eng__vis img{width:100%;height:100%;object-fit:cover}
+.js .eng__vis img{clip-path:inset(100% 0 0 0);transform:scale(1.18);transition:clip-path 1.3s var(--ease),transform 1.8s var(--ease)}
+.js .eng__card.visto .eng__vis img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.eng__vis figcaption{position:absolute;left:16px;bottom:14px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(238,241,244,.75);background:rgba(7,7,8,.55);padding:5px 9px;border-radius:6px;z-index:2}
+.eng__txt{padding:clamp(22px,3vw,44px);display:grid;gap:14px;align-content:start}
+.eng__num{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:var(--prata-2)}
+.eng__num b{color:var(--vermelho);font-weight:500}
+.eng__txt h3{margin:0;font-stretch:125%;font-weight:300;text-transform:uppercase;font-size:clamp(24px,3vw,44px);line-height:1.02}
+.eng__txt p{margin:0;color:var(--prata);max-width:46ch}
+.eng__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.eng__chips span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;padding:5px 11px;border-radius:99px;border:1px solid var(--linha);color:var(--prata)}
+@media (min-width:900px){.eng__card{grid-template-rows:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.eng__txt{padding-top:clamp(40px,6vh,72px)}}
+@media (min-width:900px) and (hover:hover){.eng__card{filter:blur(calc(var(--p)*2.2px))}}
+.tacometro{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 55%,#17181b,#0a0a0b 75%)}
+.tacometro svg{width:min(86%,440px);height:auto;overflow:visible}
+.carbono{position:absolute;inset:0}
+.carbono canvas{width:100%;height:100%;display:block}
+.carbono__reserva{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#111 0 6px,#1d1e21 6px 12px),#111;display:none}
+.semgl .carbono__reserva{display:block}
+.eng__chamada{position:sticky;bottom:18px;z-index:20;display:flex;justify-content:center;margin-top:-64px;pointer-events:none}
+.eng__chamada a{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:99px;background:rgba(11,11,12,.72);border:1px solid var(--linha-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;font-size:14px;box-shadow:0 20px 40px -20px #000}
+.eng__chamada a span:last-child{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gelo);color:var(--preto)}
+
+/* ---------- 7. experiência (Esteira) ---------- */
+.exp{background:linear-gradient(180deg,var(--preto),#0b0b0d)}
+.pilares{display:grid;gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;max-width:1320px;margin:0 auto}
+.pilar{background:#0b0b0d;padding:clamp(24px,3vw,40px);display:grid;gap:14px;align-content:start;min-height:260px;position:relative;transition:background .4s}
+.pilar:hover{background:#101114}
+.pilar span{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:var(--prata-2)}
+.pilar h3{margin:0;font-stretch:112%;font-weight:400;font-size:clamp(20px,1.8vw,26px);line-height:1.15}
+.pilar p{margin:0;color:var(--prata)}
+.pilar::before{content:'';position:absolute;left:0;top:0;height:2px;width:0;background:var(--vermelho);transition:width .8s var(--ease)}
+.pilar:hover::before{width:100%}
+@media (min-width:720px){.pilares{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.pilares{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nota-ficticia{max-width:1320px;margin:18px auto 0;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;color:var(--prata-2)}
+.esteira{display:grid;gap:10px;margin-top:clamp(70px,10vw,130px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.esteira__fila{display:flex;gap:0;white-space:nowrap;will-change:transform}
+.esteira__fila span{font-stretch:125%;font-weight:200;text-transform:uppercase;font-size:clamp(34px,6vw,96px);line-height:1.05;padding-right:.5em;color:var(--gelo)}
+.esteira__fila span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(238,241,244,.35)}
+.esteira__fila span i{font-style:normal;color:var(--vermelho)}
+
+/* ---------- 8. contato (Moldura) ---------- */
+.contato{background:#09090a;overflow:hidden}
+.moldura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.contato__grade{position:relative;display:grid;gap:clamp(36px,5vw,80px);max-width:1320px;margin:0 auto}
+@media (min-width:980px){.contato__grade{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.contato__info{display:grid;gap:22px;align-content:start}
+.contato__info dl{display:grid;gap:16px;margin:8px 0 0}
+.contato__info dt{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata-2)}
+.contato__info dd{margin:4px 0 0;color:var(--gelo)}
+.form{position:relative;display:grid;gap:16px;padding:clamp(22px,3vw,40px);border-radius:22px;background:rgba(19,20,22,.78);border:1px solid var(--linha);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.campo{display:grid;gap:7px}
+.campo label{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata)}
+.campo input,.campo select,.campo textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--linha-2);background:rgba(7,7,8,.6);color:var(--gelo);font-size:16px;transition:border-color .25s,background .25s}
+.campo textarea{min-height:104px;resize:vertical}
+.campo select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--prata) 50%),linear-gradient(135deg,var(--prata) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.campo select option{background:#131416;color:var(--gelo)}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--gelo);background:rgba(7,7,8,.85)}
+.campo [aria-invalid="true"]{border-color:var(--vermelho)}
+.campo .erro{font-size:13px;color:#ff7a82;min-height:0;margin:0}
+.form__duas{display:grid;gap:16px}
+@media (min-width:600px){.form__duas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.previa-msg{border-radius:14px;background:#0f1a14;border:1px solid rgba(37,211,102,.22);padding:14px 16px;font-size:14px;color:#dfe9e2;white-space:pre-wrap;word-break:break-word}
+.previa-msg b{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7fcf9b;margin-bottom:6px;font-weight:500}
+.form__aviso{margin:0;font-size:13px;color:var(--prata-2)}
+.form .btn{width:100%}
+.form__status{margin:0;font-size:14px;color:var(--prata);min-height:1.2em}
+
+/* ---------- 9. rodapé (Campo) ---------- */
+.rodape{position:relative;background:var(--preto);padding:0 var(--borda) 36px;overflow:hidden}
+.horizonte{position:relative;height:clamp(240px,36vw,520px);margin:0 calc(var(--borda)*-1)}
+.horizonte__ceu{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 100%,rgba(212,17,30,.18),transparent 60%),radial-gradient(90% 60% at 50% 105%,rgba(190,198,210,.16),transparent 70%),linear-gradient(180deg,var(--preto) 0%,#0d0e10 70%,#16171a 100%)}
+.horizonte canvas{position:absolute;inset:0;width:100%;height:100%}
+.horizonte__nevoa{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(7,7,8,0),rgba(7,7,8,.78) 42%,var(--preto) 92%);pointer-events:none}
+.horizonte .cromo-reserva{top:34%;font-size:20vw}
+.rodape__grade{display:grid;gap:34px;max-width:1320px;margin:0 auto;padding-top:24px;border-top:1px solid var(--linha)}
+@media (min-width:860px){.rodape__grade{grid-template-columns:1.4fr repeat(3,minmax(0,1fr))}}
+.rodape h2{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--prata-2);font-weight:500;margin:0 0 14px}
+.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.rodape a{text-decoration:none;color:var(--prata);transition:color .25s}
+.rodape a:hover{color:var(--gelo)}
+.rodape p{margin:0;color:var(--prata);font-size:14px}
+.rodape__inst{display:grid;gap:12px}
+.rodape__fim{max-width:1320px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--linha);display:grid;gap:14px;font-size:12.5px;color:var(--prata-2)}
+.rodape__fim details{border:1px solid var(--linha);border-radius:12px;padding:12px 16px}
+.rodape__fim summary{cursor:pointer;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata)}
+.rodape__fim ul{margin-top:12px;gap:8px}
+.rodape__fim li{line-height:1.5}
+.rodape__linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* ---------- 10. movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .eng__vis img{clip-path:none;transform:none}
+  .eng__card{transform:none!important;filter:none!important}
+  .eng__card::after{display:none}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav" id="nav">
+  <a class="marca" href="#topo" aria-label="AUREON MOTORS, início"><b>AUREON</b><span>MOTORS</span></a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#colecao">Coleção</a></li>
+      <li><a href="#estudio">Estúdio</a></li>
+      <li><a href="#engenharia">Engenharia</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+  <div class="nav__acoes">
+    <a class="btn btn--linha" href="#contato">Agendar visita</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+<div class="gaveta" id="gaveta" aria-label="Menu">
+  <a href="#colecao">Coleção</a><a href="#estudio">Estúdio</a><a href="#engenharia">Engenharia</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
+</div>
+
+<main id="conteudo">
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo" aria-labelledby="hero-titulo">
+  <div class="hero__palco" id="palco">
+    <div class="hero__fundo"></div>
+    <canvas class="hero__cromo" id="cromo-hero" aria-hidden="true"></canvas>
+    <div class="cromo-reserva" aria-hidden="true">AUREON</div>
+    <span class="hero__motors" aria-hidden="true">MOTORS</span>
+    <div class="hero__carro" id="carro-hero">
+      <img src="img/gt3rs.webp" width="1600" height="845" alt="Porsche 911 GT3 RS preto fosco, de frente, num estúdio escuro" fetchpriority="high" decoding="async" id="carro-img">
+      <img class="hero__reflexo" width="1600" height="845" alt="" aria-hidden="true" id="carro-reflexo">
+    </div>
+  </div>
+  <i class="hero__farol" id="farol" aria-hidden="true"></i>
+  <p class="rotulo hero__topo surge d1">Esportivos e luxo · <b>São Paulo</b></p>
+  <div class="hero__texto">
+    <h1 id="hero-titulo"><span class="sr">AUREON MOTORS. </span><span class="linha"><span class="d2">Beyond</span></span><span class="linha"><span class="d3">the drive.</span></span></h1>
+    <p class="surge d4">Performance não é apenas velocidade. É identidade, engenharia e exclusividade.</p>
+    <div class="hero__botoes surge d5">
+      <a class="btn btn--merc" href="#colecao">Explorar coleção
+        <span class="orbe" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a class="btn btn--linha" href="#experiencia">Conhecer a Aureon</a>
+    </div>
+  </div>
+  <p class="hero__legenda surge d1">Na foto: Porsche 911 GT3 RS (992)</p>
+  <div class="hero__canto surge d5">
+    <a class="rolar" href="#colecao"><i></i>Role</a>
+  </div>
+</section>
+
+<!-- ============ COLEÇÃO ============ -->
+<section class="secao colecao" id="colecao" aria-labelledby="col-titulo">
+  <div class="secao__topo">
+    <p class="rotulo"><b>01</b> — Coleção</p>
+    <h2 class="titulo" id="col-titulo">Cinco máquinas.<br><em>Nenhuma igual.</em></h2>
+    <p class="lead">Arraste, use as setas ou o teclado. A ficha embaixo acompanha o carro da frente.</p>
+  </div>
+  <div class="cf" id="cf" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Coleção de veículos. Use as setas do teclado para trocar."></div>
+  <div class="cf__doca">
+    <button type="button" id="cf-ant" aria-label="Carro anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8H3M7 4 3 8l4 4"/></svg></button>
+    <span class="cf__conta" id="cf-conta" aria-hidden="true"><b>01</b> / 05</span>
+    <button type="button" id="cf-prox" aria-label="Próximo carro"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+  </div>
+  <div class="ficha" id="ficha" aria-live="polite">
+    <div class="ficha__nome">
+      <p class="rotulo" data-troca id="f-marca">Porsche</p>
+      <h3 data-troca id="f-modelo">911<small>Turbo S</small></h3>
+      <span class="demo-tag">Ano e quilometragem: dados de demonstração</span>
+    </div>
+    <div class="ficha__corpo">
+      <dl data-troca>
+        <div><dt>Versão</dt><dd id="f-versao">—</dd></div>
+        <div><dt>Ano*</dt><dd id="f-ano">—</dd></div>
+        <div><dt>Quilometragem*</dt><dd id="f-km">—</dd></div>
+        <div><dt>Na foto</dt><dd id="f-foto">—</dd></div>
+      </dl>
+      <p class="ficha__desc" data-troca id="f-desc"></p>
+      <ul class="ficha__lista" data-troca id="f-lista"></ul>
+      <div><a class="btn btn--claro" href="#contato" id="f-interesse">Tenho interesse neste carro</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESTÚDIO 3D ============ -->
+<section class="estudio" id="estudio" aria-labelledby="est-titulo">
+  <div class="estudio__fixo">
+    <canvas id="estudio-canvas" aria-label="Carro em 3D. Arraste na horizontal para girar." role="img"></canvas>
+    <div class="estudio__carrega" id="estudio-carrega">Acendendo o estúdio…</div>
+    <div class="estudio__reserva"><img alt="Ferrari 296 GTB vermelha num salão (foto, no lugar do 3D)" decoding="async" id="estudio-foto"></div>
+    <div class="estudio__ui">
+      <div class="estudio__txt">
+        <p class="rotulo"><b>02</b> — Estúdio</p>
+        <h2 class="titulo" id="est-titulo">Gire. Aproxime.<br><em>Veja a luz correr.</em></h2>
+        <p id="estudio-texto">Um carro em 3D de verdade, iluminado como no estúdio. Role para mudar o ângulo, arraste para girar, passe o mouse para mover a luz.</p>
+      </div>
+      <div></div>
+      <div class="estudio__base">
+        <div class="controles">
+          <div class="pilulas" role="group" aria-label="Ângulo da câmera" id="angulos">
+            <button type="button" data-ang="0" aria-pressed="true">Frente</button>
+            <button type="button" data-ang="1" aria-pressed="false">Perfil</button>
+            <button type="button" data-ang="2" aria-pressed="false">Traseira</button>
+            <button type="button" data-ang="3" aria-pressed="false">Cima</button>
+          </div>
+          <div class="tintas" role="group" aria-label="Pintura" id="tintas">Pintura
+            <button type="button" style="--c:#c3c7cc" data-tinta="prata" aria-label="Prata GT" title="Prata GT" aria-pressed="true"></button>
+            <button type="button" style="--c:#121315" data-tinta="preto" aria-label="Preto Aureon" title="Preto Aureon" aria-pressed="false"></button>
+            <button type="button" style="--c:#e9ecef" data-tinta="gelo" aria-label="Branco gelo" title="Branco gelo" aria-pressed="false"></button>
+            <button type="button" style="--c:#b0101a" data-tinta="rosso" aria-label="Vermelho" title="Vermelho" aria-pressed="false"></button>
+          </div>
+        </div>
+        <p class="estudio__nota" id="estudio-nota"><span class="estudio__dica">↔ Arraste para girar</span><br>Modelo 3D em tempo real: Ferrari 458 Italia (modelo de vicent091036, dos exemplos do three.js). É uma peça de estúdio da demonstração: não faz parte da coleção.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENGENHARIA ============ -->
+<section class="secao eng" id="engenharia" aria-labelledby="eng-titulo">
+  <div class="secao__topo">
+    <p class="rotulo"><b>03</b> — Engenharia</p>
+    <h2 class="titulo" id="eng-titulo">O que não aparece no anúncio<br><em>é o que faz o carro.</em></h2>
+  </div>
+  <div class="eng__lista" id="eng-lista">
+    <article class="eng__card" style="--i:0">
+      <div class="eng__vis">
+        <div class="tacometro" aria-hidden="true"><svg viewBox="0 0 400 400" id="taco"></svg></div>
+        <p class="sr">Conta-giros que sobe até a faixa vermelha conforme a página rola.</p>
+      </div>
+      <div class="eng__txt">
+        <p class="eng__num"><b>01</b> / 06 · Motor</p>
+        <h3>Ouvir antes de ver.</h3>
+        <p>Todo carro da coleção é ligado na sua frente, ainda frio, antes do test-drive. Você ouve a partida, vê o conta-giros subir e conversa com quem preparou o carro.</p>
+        <div class="eng__chips"><span>Partida a frio</span><span>Leitura de falhas</span><span>Histórico de óleo</span></div>
+      </div>
+    </article>
+    <article class="eng__card" style="--i:1">
+      <figure class="eng__vis" style="margin:0"><img src="img/eng/freios.webp" width="960" height="960" alt="Roda de magnésio escura de um Porsche 911 GT3 RS, com o disco e a pinça de freio aparecendo entre os raios" loading="lazy" decoding="async"><figcaption>Na foto: Porsche 911 GT3 RS</figcaption></figure>
+      <div class="eng__txt">
+        <p class="eng__num"><b>02</b> / 06 · Freios</p>
+        <h3>Parar também é performance.</h3>
+        <p>Discos, pinças e pastilhas medidos antes do anúncio. Se não estiver dentro da tolerância do fabricante, o carro não entra na vitrine.</p>
+        <div class="eng__chips"><span>Espessura dos discos</span><span>Fluido trocado</span><span>Pneus datados</span></div>
+      </div>
+    </article>
+    <article class="eng__card" style="--i:2">
+      <figure class="eng__vis" style="margin:0"><img src="img/eng/interior.webp" width="1100" height="896" alt="Interior de um McLaren 750S: bancos concha pretos com detalhes amarelos e volante sem botões" loading="lazy" decoding="async"><figcaption>Na foto: McLaren 750S</figcaption></figure>
+      <div class="eng__txt">
+        <p class="eng__num"><b>03</b> / 06 · Interior</p>
+        <h3>O lugar onde você vai passar as horas.</h3>
+        <p>Couro, Alcantara e costuras revisados com luz de oficina. Bancos, cintos e comandos testados um por um.</p>
+        <div class="eng__chips"><span>Higienização técnica</span><span>Comandos testados</span></div>
+      </div>
+    </article>
+    <article class="eng__card" style="--i:3">
+      <div class="eng__vis carbono" id="carbono"><canvas aria-hidden="true"></canvas><div class="carbono__reserva"></div><p class="sr">Amostra de fibra de carbono em trama 2×2, com a luz seguindo o cursor.</p></div>
+      <div class="eng__txt">
+        <p class="eng__num"><b>04</b> / 06 · Carbono</p>
+        <h3>Trama 2×2 sob verniz.</h3>
+        <p>Fibra de carbono não é enfeite: é peso a menos onde ele mais pesa. Passe o mouse (ou o dedo) e veja a luz correr pelos fios.</p>
+        <div class="eng__chips"><span>Renderizado em tempo real</span></div>
+      </div>
+    </article>
+    <article class="eng__card" style="--i:4">
+      <figure class="eng__vis" style="margin:0"><img src="img/eng/acabamento.webp" width="1100" height="825" alt="Volante de couro perfurado de um Audi RS 6, com costura e comandos no aro" loading="lazy" decoding="async"><figcaption>Na foto: Audi RS 6 (C8)</figcaption></figure>
+      <div class="eng__txt">
+        <p class="eng__num"><b>05</b> / 06 · Acabamento</p>
+        <h3>O detalhe que você toca todo dia.</h3>
+        <p>Volante, borboletas, botões e o brilho das peças internas conferidos com o mesmo cuidado da mecânica.</p>
+        <div class="eng__chips"><span>Couro e costura</span><span>Peças originais</span></div>
+      </div>
+    </article>
+    <article class="eng__card" style="--i:5">
+      <figure class="eng__vis" style="margin:0"><img src="img/eng/carroceria.webp" width="1100" height="863" alt="Traseira de uma Ferrari 296 vermelha no escuro, com a lanterna acesa de ponta a ponta" loading="lazy" decoding="async"><figcaption>Na foto: Ferrari 296</figcaption></figure>
+      <div class="eng__txt">
+        <p class="eng__num"><b>06</b> / 06 · Carroceria</p>
+        <h3>Pintura medida, não adivinhada.</h3>
+        <p>Espessura de pintura medida em cada painel e fotos de todos os ângulos antes de o carro entrar na coleção. O que tiver reparo, você fica sabendo antes.</p>
+        <div class="eng__chips"><span>Medidor de pintura</span><span>Laudo cautelar</span></div>
+      </div>
+    </article>
+  </div>
+  <div class="eng__chamada"><a href="#contato"><span>Quer ver de perto? Agende uma visita</span><span aria-hidden="true">→</span></a></div>
+</section>
+
+<!-- ============ EXPERIÊNCIA ============ -->
+<section class="secao exp" id="experiencia" aria-labelledby="exp-titulo">
+  <div class="secao__topo">
+    <p class="rotulo"><b>04</b> — Experiência Aureon</p>
+    <h2 class="titulo" id="exp-titulo">Comprar um carro desses<br><em>deveria ser tão bom quanto dirigir.</em></h2>
+  </div>
+  <div class="pilares">
+    <article class="pilar"><span>01 · Filosofia</span><h3>Poucos carros. Todos escolhidos.</h3><p>A Aureon não é um pátio. São poucos carros por vez, escolhidos pela procedência e pelo estado, não pelo volume.</p></article>
+    <article class="pilar"><span>02 · Atendimento</span><h3>Um consultor, do primeiro café à entrega.</h3><p>Visita com hora marcada, sem pressa e sem vitrine lotada. Quem atende no primeiro dia é quem entrega a chave.</p></article>
+    <article class="pilar"><span>03 · Procedência</span><h3>Histórico antes do brilho.</h3><p>Laudo cautelar, histórico de revisões e documentação conferidos antes do anúncio, e entregues a você por escrito.</p></article>
+    <article class="pilar"><span>04 · Compra</span><h3>Do test-drive à garagem.</h3><p>Proposta clara, avaliação do seu carro na troca e entrega técnica com o carro preparado.</p></article>
+  </div>
+  <p class="nota-ficticia">Marca fictícia: os compromissos acima mostram o tipo de atendimento que um site como este comunica.</p>
+  <div class="esteira" aria-hidden="true">
+    <div class="esteira__fila" data-dir="1"><span>Procedência <i>·</i></span><span>Laudo cautelar <i>·</i></span><span>Histórico de revisões <i>·</i></span><span>Test-drive agendado <i>·</i></span><span>Procedência <i>·</i></span><span>Laudo cautelar <i>·</i></span><span>Histórico de revisões <i>·</i></span></div>
+    <div class="esteira__fila" data-dir="-1"><span>Entrega técnica <i>·</i></span><span>Avaliação na troca <i>·</i></span><span>Hora marcada <i>·</i></span><span>Consultor dedicado <i>·</i></span><span>Entrega técnica <i>·</i></span><span>Avaliação na troca <i>·</i></span><span>Hora marcada <i>·</i></span></div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="secao contato" id="contato" aria-labelledby="cont-titulo">
+  <canvas class="moldura" id="moldura" aria-hidden="true"></canvas>
+  <div class="contato__grade">
+    <div class="contato__info">
+      <p class="rotulo"><b>05</b> — Contato</p>
+      <h2 class="titulo" id="cont-titulo">Agende<br><em>sua visita.</em></h2>
+      <p class="lead">Diga qual carro chamou sua atenção. A gente responde pelo WhatsApp e marca a visita no horário que for melhor para você.</p>
+      <dl>
+        <div><dt>Atendimento</dt><dd>Com hora marcada · São Paulo</dd></div>
+        <div><dt>Resposta</dt><dd>Pelo WhatsApp, por um consultor</dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="form__duas">
+        <div class="campo"><label for="c-nome">Nome</label><input id="c-nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="erro" id="e-nome"></p></div>
+        <div class="campo"><label for="c-tel">Telefone (WhatsApp)</label><input id="c-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required aria-describedby="e-tel"><p class="erro" id="e-tel"></p></div>
+      </div>
+      <div class="campo"><label for="c-carro">Veículo de interesse</label><select id="c-carro" name="veiculo"></select></div>
+      <div class="campo"><label for="c-msg">Mensagem <span style="text-transform:none;letter-spacing:0;color:var(--prata-2)">(opcional)</span></label><textarea id="c-msg" name="mensagem" maxlength="600" placeholder="Ex.: quero agendar um test-drive no sábado de manhã."></textarea></div>
+      <div class="previa-msg" aria-live="polite"><b>Prévia da mensagem</b><span id="previa"></span></div>
+      <button class="btn btn--merc" type="submit">Enviar pelo WhatsApp
+        <span class="orbe" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></button>
+      <p class="form__status" id="status" role="status"></p>
+      <p class="form__aviso">Nada é enviado por este site: o botão abre o WhatsApp com a mensagem pronta, e você decide se manda. <b>Demonstração:</b> a Aureon é fictícia, então a mensagem vai para o WhatsApp da GuDev, que fez este site.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="rodape">
+  <div class="horizonte" id="horizonte">
+    <div class="horizonte__ceu"></div>
+    <canvas id="cromo-rodape" aria-hidden="true"></canvas>
+    <div class="cromo-reserva" aria-hidden="true">AUREON</div>
+    <div class="horizonte__nevoa"></div>
+  </div>
+  <div class="rodape__grade">
+    <div class="rodape__inst">
+      <a class="marca" href="#topo"><b>AUREON</b><span>MOTORS</span></a>
+      <p>Esportivos e carros de luxo com procedência. Beyond the drive.</p>
+      <p style="color:var(--prata-2);font-size:13px">AUREON MOTORS é uma marca fictícia, criada pela GuDev para demonstração. Não vende carros. Marcas e modelos citados pertencem aos seus fabricantes.</p>
+    </div>
+    <nav aria-label="Rodapé"><h2>Navegação</h2><ul><li><a href="#colecao">Coleção</a></li><li><a href="#estudio">Estúdio 3D</a></li><li><a href="#engenharia">Engenharia</a></li><li><a href="#experiencia">Experiência</a></li><li><a href="#contato">Contato</a></li></ul></nav>
+    <div><h2>Contato</h2><ul><li><a href="#contato">Agendar visita</a></li><li><a id="rod-whats" href="https://wa.me/5511964650141" target="_blank" rel="noopener">WhatsApp (demonstração)</a></li><li><p>Atendimento com hora marcada · São Paulo</p></li></ul></div>
+    <div><h2>Redes (fictícias)</h2><ul><li><p>Instagram · @aureonmotors <span style="color:var(--prata-2)">(perfil fictício)</span></p></li><li><p>YouTube · Aureon Motors <span style="color:var(--prata-2)">(canal fictício)</span></p></li></ul></div>
+  </div>
+  <div class="rodape__fim">
+    <details>
+      <summary>Créditos das fotos, do 3D e das fontes</summary>
+      <ul id="creditos"></ul>
+    </details>
+    <div class="rodape__linha"><span>© 2026 AUREON MOTORS · marca fictícia</span><a href="https://wa.me/5511964650141?text=Oi%2C%20GuDev!%20Vi%20o%20site%20da%20Aureon%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Site feito pela GuDev · Sites que vendem.</a></div>
+  </div>
+</footer>
+
+<script src="vendor/meshopt_decoder_js.js"></script>
+<script>
+/* =====================================================================
+   AUREON · dados (TROQUE AQUI)
+   ===================================================================== */
+const AUREON = {
+  whatsapp: '5511964650141', // demonstração: WhatsApp da GuDev (a Aureon é fictícia)
+  carros: [
+    { id:'911', marca:'Porsche', modelo:'911', versao:'Turbo S (992.2)', ano:2025, km:2900, foto:'img/carros/911.webp', w:1100, h:642,
+      alt:'Porsche 911 Turbo S cinza num salão de exposição', naFoto:'911 Turbo S (992.2)',
+      desc:'Motor boxer biturbo atrás do eixo traseiro e tração integral: o 911 que transforma qualquer estrada em reta e ainda leva bagagem para o fim de semana.',
+      ficha:['Boxer de 6 cilindros biturbo','Tração integral','2+2 lugares'] },
+    { id:'amg-gt', marca:'Mercedes-AMG', modelo:'AMG GT', versao:'63 4MATIC+ Coupé', ano:2024, km:8400, foto:'img/carros/amg-gt.webp', w:1100, h:767,
+      alt:'Mercedes-AMG GT 63 branco, de traseira, num salão', naFoto:'Mercedes-AMG GT 63',
+      desc:'O V8 biturbo de Affalterbach num gran turismo de verdade: tração integral, quatro lugares e uma traseira que fica na memória.',
+      ficha:['V8 4.0 biturbo','Tração integral 4MATIC+','2+2 lugares'] },
+    { id:'m4', marca:'BMW M', modelo:'M4', versao:'Competition Coupé (G82)', ano:2022, km:18700, foto:'img/carros/m4.webp', w:1100, h:529,
+      alt:'BMW M4 G82 verde-menta, de lado, num salão escuro', naFoto:'BMW M4 (G82) verde-menta',
+      desc:'Seis cilindros em linha biturbo, câmbio automático de oito marchas e a dirigibilidade que fez a fama da M, numa cor que ninguém esquece.',
+      ficha:['6 cilindros em linha biturbo','Câmbio de 8 marchas','4 lugares'] },
+    { id:'296', marca:'Ferrari', modelo:'296 GTB', versao:'V6 híbrida plug-in', ano:2023, km:6100, foto:'img/carros/296.webp', w:1100, h:537,
+      alt:'Ferrari 296 GTB vermelha, de frente e de lado, num salão', naFoto:'Ferrari 296 GTB',
+      desc:'A Ferrari que trouxe o V6 de volta: biturbo, híbrida plug-in e com motor central-traseiro. Silenciosa na saída da garagem, completamente outra no fim da reta.',
+      ficha:['V6 120° biturbo + motor elétrico','Híbrida plug-in','Motor central-traseiro'] },
+    { id:'rs6', marca:'Audi Sport', modelo:'RS 6 Avant', versao:'C8', ano:2021, km:24500, foto:'img/carros/rs6.webp', w:1100, h:722,
+      alt:'Audi RS 6 Avant C8 vermelha, de frente, num salão', naFoto:'Audi RS 6 Avant (C8)',
+      desc:'A perua que dispensa explicação: V8 biturbo, tração quattro e porta-malas de verdade. O carro de família mais rápido da garagem.',
+      ficha:['V8 4.0 TFSI biturbo','Tração quattro','5 lugares'] }
+  ],
+  creditos: [
+    ['Porsche 911 GT3 RS (topo e freios)','Matti Blume','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Porsche_911_GT3_RS,_Auto_2025,_Zurich_(20251029-P1073692).jpg','recortado do fundo, reflexo e luz'],
+    ['Porsche 911 GT3 RS, roda','Matti Blume','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Porsche_911_GT3_RS,_Auto_2025,_Zurich_(20251029-P1073693).jpg','corte'],
+    ['Porsche 911 Turbo S (992.2)','Alexander-93','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:2025_Porsche_992_Turbo_S_coupes_IAA_2025_DSC_1835.jpg','corte'],
+    ['Mercedes-AMG GT 63','Matti Blume','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_63,_Auto_2024,_Zurich_(PANA0088).jpg','corte'],
+    ['BMW M4 (G82)','Alexander Migl','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:BMW_M4_(G82)_Mint_Green_IAA_2021_1X7A0036.jpg','corte'],
+    ['Ferrari 296 GTB','Alexander-93','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Ferrari_296_GTB_Auto_Zuerich_2024_DSC_6403.jpg','corte'],
+    ['Audi RS 6 Avant (C8)','Alexander Migl','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Audi_RS6_Avant_C8_at_IAA_2019_IMG_0194.jpg','corte'],
+    ['Interior do McLaren 750S','Aos.1905','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Interior_of_a_McLaren_750S_(Japanese_specification).jpg','corte'],
+    ['Volante do Audi RS 6 (C8)','Johannes Maximilian','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Audi_RS6_C8_IAA_2019_JM_0588.jpg','corte'],
+    ['Traseira da Ferrari 296','Matti Blume','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Ferrari_296,_Auto_2024,_Zurich_(PANA0685).jpg','corte'],
+    ['Modelo 3D Ferrari 458 Italia','vicent091036 (via exemplos do three.js)','licença a confirmar antes de publicar','https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6','simplificado e comprimido'],
+    ['Luz de estúdio (HDRI)','Poly Haven','CC0','https://polyhaven.com',''],
+    ['Fontes Archivo e JetBrains Mono','Omnibus-Type · JetBrains','SIL OFL 1.1','',''],
+    ['Decodificador meshoptimizer','Arseny Kapoulkine','MIT','https://github.com/zeux/meshoptimizer','']
+  ]
+};
+/* arquivos que o JS carrega (o montar.py troca por data: no arquivo único) */
+const ARQ = { hdri:'img/estudio-hdri.jpg', carro:'modelo/carro.bin', sombra:'modelo/sombra.png' };
+
+/* =====================================================================
+   utilitários
+   ===================================================================== */
+(() => {
+'use strict';
+const doc = document.documentElement;
+doc.classList.add('js');
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOQUE = matchMedia('(hover: none), (pointer: coarse)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const temGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
+if (!temGL) doc.classList.add('semgl');
+
+function bytesDe(url) {
+  if (url.startsWith('data:')) { // sem fetch: o app bloqueia fetch de data: (lição do Fio)
+    const b = atob(url.slice(url.indexOf(',') + 1)), u = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return Promise.resolve(u);
+  }
+  return fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }).then(b => new Uint8Array(b));
+}
+async function gunzip(u8) {
+  const s = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+function imagem(url) { return new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = url; }); }
+const envImg = temGL ? imagem(ARQ.hdri) : Promise.reject();
+envImg.catch(() => {});
+
+function programa(gl, vs, fs) {
+  const p = gl.createProgram();
+  [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, src]) => {
+    const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  });
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+  return { p, u };
+}
+function texEnv(gl, img, mip) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  if (mip) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+  else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  return t;
+}
+/* roda só quando o elemento está na tela */
+function quandoVisivel(el, cb, margem = '120px') {
+  const io = new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting)), { rootMargin: margem });
+  io.observe(el); return io;
+}
+/* ponteiro global (posição em 0..1 da janela) */
+const mouse = { x: .5, y: .45, sx: .5, sy: .45 };
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth; mouse.y = e.clientY / innerHeight; }, { passive: true });
+
+/* =====================================================================
+   campo de distância de um texto (TinySDF: usa o alfa da borda)
+   ===================================================================== */
+const INF = 1e20;
+function edt1(f, n, d, v, z) {
+  let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+  for (let q = 1; q < n; q++) {
+    let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+    while (s <= z[k]) { k--; s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); }
+    k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+  }
+  k = 0; for (let q = 0; q < n; q++) { while (z[k + 1] < q) k++; d[q] = (q - v[k]) * (q - v[k]) + f[v[k]]; }
+}
+function edt2(g, w, h) {
+  const n = Math.max(w, h), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+  for (let x = 0; x < w; x++) { for (let y = 0; y < h; y++) f[y] = g[y * w + x]; edt1(f, h, d, v, z); for (let y = 0; y < h; y++) g[y * w + x] = d[y]; }
+  for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) f[x] = g[y * w + x]; edt1(f, w, d, v, z); for (let x = 0; x < w; x++) g[y * w + x] = d[x]; }
+}
+function campoTexto(texto, cw, ch, o) {
+  const S = Math.min(1, 1500 / cw);
+  const mw = Math.max(8, Math.round(cw * S)), mh = Math.max(8, Math.round(ch * S));
+  const c = document.createElement('canvas'); c.width = mw; c.height = mh;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  const fonte = px => { x.font = `${o.peso} expanded ${px}px Archivo, 'Arial Black', sans-serif`; if ('fontStretch' in x) x.fontStretch = 'expanded'; };
+  fonte(100); if ('letterSpacing' in x) x.letterSpacing = (o.espaco * 100) + 'px';
+  const m = x.measureText(texto); const cap100 = m.actualBoundingBoxAscent || 72;
+  const px = Math.min(100 * mw * o.largura / m.width, 100 * mh * o.altura / cap100);
+  fonte(px); if ('letterSpacing' in x) x.letterSpacing = (o.espaco * px) + 'px';
+  const cap = cap100 * px / 100, larg = m.width * px / 100;
+  const base = mh * o.centroY + cap / 2;
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.fillText(texto, mw / 2, base);
+  const img = x.getImageData(0, 0, mw, mh).data, N = mw * mh, a = new Float64Array(N), b = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const al = img[i * 4 + 3] / 255;
+    if (al >= 1) { a[i] = INF; b[i] = 0; } else if (al <= 0) { a[i] = 0; b[i] = INF; }
+    else { const q = al - .5; a[i] = q > 0 ? q * q : 0; b[i] = q < 0 ? q * q : 0; }
+  }
+  edt2(a, mw, mh); edt2(b, mw, mh);
+  const out = new Float32Array(N);
+  for (let i = 0; i < N; i++) out[i] = Math.max(-300, Math.min(300, Math.sqrt(b[i]) - Math.sqrt(a[i])));
+  return { out, mw, mh, k: 1 / S, cap: cap / S, larg: larg / S, topo: (base - cap) / S, base: base / S };
+}
+
+/* =====================================================================
+   CROMO · palavra em metal líquido (recriado do componente "Cromo")
+   ===================================================================== */
+const FS_CROMO = `#version 300 es
+precision highp float;
+uniform vec2 uRes; uniform sampler2D uSdf, uEnv;
+uniform float uK, uR, uT, uPx, uRot, uRevela, uFluxo;
+uniform vec2 uLuz, uFaixa;
+out vec4 o;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.02+7.1;a*=.5;}return s;}
+float S(vec2 uv){return texture(uSdf,uv).r*uK;}
+float H(vec2 uv){float d=max(-S(uv),0.);float x=min(d/uR,1.);return uR*sqrt(1.-(1.-x)*(1.-x));}
+vec3 hdri(vec3 r){float u=atan(r.x,-r.z)/6.2831853+.5+uRot, v=acos(clamp(r.y,-1.,1.))/3.14159265;
+  vec3 L=texture(uEnv,vec2(fract(u),v)).rgb;return L/max(1.-L,.03);}
+// ambiente de cromo: céu claro, horizonte nítido que ondula (o "líquido"), chão escuro, faixas de softbox
+vec3 amb(vec3 r,vec2 q){
+  float y=r.y+(fbm(q*.9+vec2(uT*.05*uFluxo,uT*.11*uFluxo))-.5)*.16;
+  vec3 ceu=mix(vec3(1.55,1.57,1.6),vec3(.5,.52,.57),smoothstep(.0,.6,y));
+  vec3 chao=mix(vec3(.012,.012,.014),vec3(.4,.41,.44),smoothstep(-.03,-.5,y));
+  vec3 c=mix(chao,ceu,smoothstep(-.008,.008,y));
+  float a=atan(r.x,r.z)/6.2831853+uRot*1.7;
+  float faixa=smoothstep(.05,.0,abs(fract(a*3.)-.5)-.36);
+  c+=vec3(1.1)*faixa*smoothstep(-.1,.3,y)*.7;
+  return c*.86+hdri(r)*.22;
+}
+void main(){
+  vec2 fc=gl_FragCoord.xy; vec2 uv=vec2(fc.x/uRes.x,1.-fc.y/uRes.y);
+  float s=S(uv); float a=smoothstep(uPx*.85,-uPx*.85,s);
+  if(a<=0.){o=vec4(0.);return;}
+  vec2 dx=vec2(1.5/uRes.x,0.),dy=vec2(0.,1.5/uRes.y);
+  float hx=(H(uv+dx)-H(uv-dx))/3., hy=(H(uv-dy)-H(uv+dy))/3.;
+  vec3 n=normalize(vec3(-hx,-hy,1.));
+  // metal escorrendo: ondas lentas e suaves nas faces (sem manchar)
+  vec2 q=fc/(uR*3.2);
+  float t=uT*uFluxo;
+  vec2 w=vec2(fbm(q*.7+vec2(0.,t*.35)),fbm(q*.7+vec2(4.7,t*.42)))-.5;
+  n=normalize(n+vec3(w*.16,0.));
+  // olhar levemente de baixo: o horizonte do reflexo corta as letras um pouco abaixo do meio
+  float ly=(uv.y-uFaixa.x)/max(uFaixa.y-uFaixa.x,1e-3);
+  vec3 I=normalize(vec3((uv.x-.5)*.3,(.44-ly)*1.15,-1.));
+  vec3 r=reflect(I,n);
+  // dispersão na borda: vermelho e azul saem um pouco do lugar
+  float borda=smoothstep(.2,.95,length(n.xy));
+  vec3 rr=reflect(I,normalize(n*vec3(1.+.22*borda,1.+.22*borda,1.)));
+  vec3 rb=reflect(I,normalize(n*vec3(1.-.18*borda,1.-.18*borda,1.)));
+  vec3 c=vec3(amb(rr,q).r,amb(r,q).g,amb(rb,q).b);
+  vec3 L=normalize(vec3(uLuz,1.));
+  c+=vec3(1.)*pow(max(dot(r,L),0.),60.)*1.6;
+  // faixa de luz da abertura
+  float varre=exp(-pow((uv.x-mix(-.3,1.3,uRevela))*5.,2.))*step(uRevela,.999);
+  c+=vec3(1.2)*varre;
+  c=1.-exp(-c*1.25);
+  c=pow(c,vec3(1./1.15));
+  o=vec4(c*a*smoothstep(0.,.25,uRevela+.0001),a*smoothstep(0.,.25,uRevela+.0001));
+}`;
+const VS_TELA = `#version 300 es
+in vec2 p; void main(){gl_Position=vec4(p,0.,1.);}`;
+
+class Cromo {
+  constructor(canvas, o) {
+    this.cv = canvas; this.o = o; this.vis = false; this.revela = REDUZ ? 1 : 0; this.t0 = performance.now();
+    const gl = this.gl = canvas.getContext('webgl2', { premultipliedAlpha: true, alpha: true, antialias: false });
+    if (!gl) return;
+    this.pr = programa(gl, VS_TELA, FS_CROMO);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    this.tSdf = gl.createTexture(); this.tEnv = null;
+    envImg.then(img => { gl.activeTexture(gl.TEXTURE1); this.tEnv = texEnv(gl, img, false); this.desenha(); });
+    quandoVisivel(canvas, v => { this.vis = v; if (v) { if (o.revelaAoVer && !this.tRevela) this.tRevela = performance.now(); this.loop(); } });
+    this.mede();
+  }
+  mede() {
+    const gl = this.gl; if (!gl) return;
+    const r = this.cv.getBoundingClientRect(); if (!r.width) return;
+    let dpr = Math.min(devicePixelRatio || 1, 1.5);
+    if (r.width * r.height * dpr * dpr > 3e6) dpr = Math.sqrt(3e6 / (r.width * r.height));
+    const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    this.cv.width = W; this.cv.height = H; gl.viewport(0, 0, W, H); this.dpr = dpr;
+    const m = (innerWidth < 760 || innerHeight > innerWidth * 7 / 6) ? this.o.celular : this.o.tela;
+    const f = campoTexto(this.o.texto, W, H, m);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tSdf);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, f.mw, f.mh, 0, gl.RED, gl.FLOAT, f.out);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    this.k = f.k; this.R = f.cap * .1; this.faixa = [f.topo / H, f.base / H];
+    if (this.o.aoMedir) this.o.aoMedir({ topo: f.topo / dpr, base: f.base / dpr, larg: f.larg / dpr, cssW: r.width });
+    this.desenha();
+  }
+  loop() {
+    if (this.rodando || !this.gl) return; this.rodando = true;
+    const f = () => { if (!this.vis) { this.rodando = false; return; } this.desenha(); if (!REDUZ || this.revela < 1) requestAnimationFrame(f); else this.rodando = false; };
+    requestAnimationFrame(f);
+  }
+  desenha() {
+    const gl = this.gl; if (!gl || !this.tEnv) return; const u = this.pr.u;
+    gl.useProgram(this.pr.p);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tSdf);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.tEnv);
+    gl.uniform1i(u.uSdf, 0); gl.uniform1i(u.uEnv, 1);
+    gl.uniform2f(u.uRes, this.cv.width, this.cv.height);
+    gl.uniform1f(u.uK, this.k); gl.uniform1f(u.uR, this.R); gl.uniform1f(u.uPx, this.dpr);
+    const t = REDUZ ? 8 : (performance.now() - this.t0) / 1000;
+    gl.uniform1f(u.uT, t); gl.uniform1f(u.uFluxo, this.o.fluxo || 1);
+    mouse.sx = lerp(mouse.sx, mouse.x, .06); mouse.sy = lerp(mouse.sy, mouse.y, .06);
+    gl.uniform1f(u.uRot, .1 + (mouse.sx - .5) * .22 + Math.sin(t * .12) * .04);
+    gl.uniform2f(u.uLuz, (mouse.sx - .5) * 1.6, -(mouse.sy - .4) * 1.4);
+    if (this.tRevela && this.revela < 1) this.revela = clamp((performance.now() - this.tRevela - 200) / 1800, 0, 1);
+    gl.uniform1f(u.uRevela, this.revela); gl.uniform2f(u.uFaixa, this.faixa[0], this.faixa[1]);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+}
+
+/* =====================================================================
+   NAV
+   ===================================================================== */
+const nav = $('#nav'), gaveta = $('#gaveta'), menuBtn = $('.nav__menu');
+const rolou = () => nav.classList.toggle('rolou', scrollY > 40);
+addEventListener('scroll', rolou, { passive: true }); rolou();
+function abreMenu(abre) {
+  gaveta.classList.toggle('aberta', abre); menuBtn.setAttribute('aria-expanded', abre);
+  menuBtn.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu'); document.body.style.overflow = abre ? 'hidden' : '';
+  if (abre) gaveta.querySelector('a').focus();
+}
+menuBtn.addEventListener('click', () => abreMenu(!gaveta.classList.contains('aberta')));
+gaveta.addEventListener('click', e => { if (e.target.closest('a')) abreMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && gaveta.classList.contains('aberta')) { abreMenu(false); menuBtn.focus(); } });
+
+/* =====================================================================
+   HERO · íris no farol (Classe G) + carro na frente da palavra (M4 Competition)
+   ===================================================================== */
+const hero = $('#topo'), palco = $('#palco'), carroHero = $('#carro-hero'), farol = $('#farol');
+const FAROL = [0.3538, 0.4341]; // centro do farol esquerdo no recorte (preparar_fotos.py)
+let cromoHero = null;
+if (temGL) {
+  cromoHero = new Cromo($('#cromo-hero'), {
+    texto: 'AUREON', fluxo: 1,
+    tela: { peso: 800, largura: .9, altura: .25, centroY: .37, espaco: .01 },
+    celular: { peso: 800, largura: .9, altura: .2, centroY: .265, espaco: .01 },
+    aoMedir: m => { hero.style.setProperty('--cromo-topo', m.topo + 'px'); hero.style.setProperty('--cromo-dir', ((m.cssW + m.larg) / 2 / m.cssW * 100) + '%'); }
+  });
+} else hero.style.setProperty('--cromo-topo', '27%');
+function posFarol() {
+  const r = carroHero.getBoundingClientRect(), h = hero.getBoundingClientRect();
+  return [r.left - h.left + r.width * FAROL[0], r.top - h.top + r.height * FAROL[1]];
+}
+function abertura() {
+  if (REDUZ) { hero.classList.add('pronto'); if (cromoHero) { cromoHero.revela = 1; cromoHero.desenha(); } return; }
+  const [fx, fy] = posFarol();
+  const diag = Math.hypot(Math.max(fx, innerWidth - fx), Math.max(fy, hero.offsetHeight - fy)) + 40;
+  farol.style.left = fx + 'px'; farol.style.top = fy + 'px';
+  palco.style.clipPath = `circle(0px at ${fx}px ${fy}px)`;
+  farol.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)', offset: .35 }, { opacity: 1, transform: 'scale(1.6)', offset: .6 }, { opacity: 0, transform: 'scale(3)' }], { duration: 1700, easing: 'ease-out', fill: 'forwards' });
+  const t0 = performance.now() + 520, dur = 1500;
+  const passo = agora => {
+    const p = clamp((agora - t0) / dur, 0, 1), e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+    palco.style.clipPath = `circle(${(e * diag).toFixed(1)}px at ${fx}px ${fy}px)`;
+    if (cromoHero) cromoHero.revela = clamp((agora - t0 - 300) / 1500, 0, 1);
+    if (p > .35) hero.classList.add('pronto');
+    if (p < 1 || (cromoHero && cromoHero.revela < 1)) requestAnimationFrame(passo); else palco.style.clipPath = '';
+  };
+  requestAnimationFrame(passo);
+}
+const carroImg = $('#carro-img');
+$('#carro-reflexo').src = carroImg.currentSrc || carroImg.src;
+const pronto = Promise.race([Promise.all([(document.fonts ? document.fonts.load("800 100px Archivo") : Promise.resolve()), carroImg.decode ? carroImg.decode().catch(() => {}) : Promise.resolve()]), new Promise(r => setTimeout(r, 1600))]);
+pronto.then(() => { if (cromoHero) cromoHero.mede(); abertura(); });
+
+/* parallax: carro e palavra em camadas (mouse e rolagem) */
+if (!REDUZ) {
+  const cromoCv = $('#cromo-hero'), txt = $('.hero__texto'); let px = 0, py = 0, heroVis = true, rodandoPar = false;
+  const par = () => {
+    if (!heroVis) { rodandoPar = false; return; }
+    const h = hero.offsetHeight, p = clamp(scrollY / h, 0, 1);
+    if (p < 1) {
+      px = lerp(px, mouse.x - .5, .06); py = lerp(py, mouse.y - .5, .06);
+      carroHero.style.transform = `translate3d(${(px * -18).toFixed(2)}px,${(py * -8 + p * -50).toFixed(2)}px,0) scale(${(1 + p * .07).toFixed(4)})`;
+      cromoCv.style.transform = `translate3d(${(px * 10).toFixed(2)}px,${(py * 5 + p * 90).toFixed(2)}px,0)`;
+      txt.style.transform = `translate3d(0,${(p * -40).toFixed(1)}px,0)`;
+      txt.style.opacity = (1 - p * 1.6).toFixed(3);
+    }
+    requestAnimationFrame(par);
+  };
+  quandoVisivel(hero, v => { heroVis = v; if (v && !rodandoPar) { rodandoPar = true; requestAnimationFrame(par); } }, '0px');
+}
+
+/* =====================================================================
+   COLEÇÃO · coverflow 3D (Glassy Coverflow) + inclinação com mola (Holo Card)
+   ===================================================================== */
+const cf = $('#cf'), N = AUREON.carros.length, fmtKm = n => n.toLocaleString('pt-BR') + ' km';
+const cards = AUREON.carros.map((c, i) => {
+  const fig = document.createElement('figure'); fig.className = 'cf__card';
+  fig.setAttribute('role', 'group'); fig.setAttribute('aria-roledescription', 'item'); fig.setAttribute('aria-label', `${i + 1} de ${N}: ${c.marca} ${c.modelo}`);
+  fig.innerHTML = `<div class="cf__inner"><img src="${c.foto}" width="${c.w}" height="${c.h}" alt="${c.alt}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" draggable="false">
+    <div class="cf__leg"><strong>${c.marca} ${c.modelo}</strong><span>${c.ano}* · ${fmtKm(c.km)}*</span></div><div class="cf__brilho"></div><div class="cf__sombra"></div></div>`;
+  cf.appendChild(fig); return fig;
+});
+let pos = 0, alvo = 0, vel = 0, arrastando = false, ativo = -1;
+function circ(d) { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; }
+function dispoe() {
+  const W = cards[0].offsetWidth;
+  cards.forEach((el, i) => {
+    const d = circ(i - pos), ad = Math.abs(d), s = Math.sign(d);
+    const x = s * (Math.min(ad, 1) * W * .6 + Math.max(ad - 1, 0) * W * .24);
+    const z = -Math.min(ad, 1) * W * .34 - Math.max(ad - 1, 0) * W * .16;
+    const ry = -s * Math.min(ad, 1) * 44;
+    el.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
+    el.style.zIndex = 100 - Math.round(ad * 10);
+    el.style.opacity = ad > 2.4 ? 0 : 1;
+    el.querySelector('.cf__sombra').style.setProperty('--escuro', Math.min(ad, 1.4) * .5);
+    el.setAttribute('aria-hidden', Math.round(ad) !== 0);
+  });
+  const i = ((Math.round(pos) % N) + N) % N;
+  if (i !== ativo) mostraFicha(i);
+}
+const ficha = $('#ficha');
+function mostraFicha(i) {
+  const primeira = ativo < 0; ativo = i; const c = AUREON.carros[i];
+  $('#cf-conta').innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${String(N).padStart(2, '0')}`;
+  const troca = () => {
+    $('#f-marca').textContent = c.marca;
+    $('#f-modelo').innerHTML = `${c.modelo}<small>${c.versao}</small>`;
+    $('#f-versao').textContent = c.versao; $('#f-ano').textContent = c.ano + ' (demonstração)';
+    $('#f-km').textContent = fmtKm(c.km) + ' (demonstração)'; $('#f-foto').textContent = c.naFoto;
+    $('#f-desc').textContent = c.desc; $('#f-lista').innerHTML = c.ficha.map(f => `<li>${f}</li>`).join('');
+    $('#f-interesse').dataset.carro = c.id;
+    ficha.classList.remove('trocando');
+  };
+  if (primeira || REDUZ) troca(); else { ficha.classList.add('trocando'); setTimeout(troca, 260); }
+}
+function vaiPara(i) { alvo = Math.round(i); anima(); }
+let animando = false;
+function anima() {
+  if (animando) return; animando = true;
+  const f = () => {
+    if (!arrastando) {
+      if (Math.abs(vel) > .002) { alvo = pos + vel * 8; vel *= .85; if (Math.abs(vel) < .01) { alvo = Math.round(alvo); vel = 0; } }
+      pos = REDUZ ? alvo : lerp(pos, alvo, .12);
+      if (Math.abs(alvo - pos) < .001) pos = alvo;
+    }
+    dispoe();
+    if (arrastando || Math.abs(alvo - pos) > .001 || Math.abs(vel) > .002) requestAnimationFrame(f); else animando = false;
+  };
+  requestAnimationFrame(f);
+}
+$('#cf-ant').addEventListener('click', () => vaiPara(Math.round(alvo) - 1));
+$('#cf-prox').addEventListener('click', () => vaiPara(Math.round(alvo) + 1));
+cf.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); vaiPara(Math.round(alvo) - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); vaiPara(Math.round(alvo) + 1); } });
+let x0 = 0, p0 = 0, ux = 0, ut = 0, moveu = false;
+cf.addEventListener('pointerdown', e => { arrastando = true; moveu = false; x0 = ux = e.clientX; ut = performance.now(); p0 = pos; vel = 0; cf.classList.add('arrastando'); cf.setPointerCapture(e.pointerId); anima(); });
+cf.addEventListener('pointermove', e => {
+  if (!arrastando) return; const W = cards[0].offsetWidth;
+  if (Math.abs(e.clientX - x0) > 6) moveu = true;
+  pos = p0 - (e.clientX - x0) / (W * .6);
+  const agora = performance.now(), dt = Math.max(agora - ut, 1); vel = clamp(-(e.clientX - ux) / (W * .6) / dt * 16, -.25, .25); ux = e.clientX; ut = agora;
+});
+const solta = e => {
+  if (!arrastando) return; arrastando = false; cf.classList.remove('arrastando');
+  if (!moveu) { const card = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cf__card'); if (card) { const i = cards.indexOf(card); vaiPara(Math.round(pos) + circ(i - pos)); return; } }
+  alvo = Math.round(pos + clamp(vel * 6, -1.5, 1.5)); vel = 0; anima();
+};
+cf.addEventListener('pointerup', solta); cf.addEventListener('pointercancel', solta);
+addEventListener('resize', () => { dispoe(); });
+dispoe();
+/* Holo Card: o carro da frente inclina numa mola que passa do ponto e volta; o brilho segue o ponteiro */
+if (!REDUZ && !TOQUE) {
+  const mola = { rx: 0, ry: 0, vx: 0, vy: 0, ax: 0, ay: 0, mx: 50, my: 40, b: 0, ab: 0 };
+  cf.addEventListener('pointermove', e => {
+    const el = cards[ativo]; if (!el || arrastando) return; const r = el.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+    const dentro = nx >= 0 && nx <= 1 && ny >= 0 && ny <= 1;
+    mola.ax = dentro ? (ny - .5) * -12 : 0; mola.ay = dentro ? (nx - .5) * 16 : 0; mola.ab = dentro ? 1 : 0; mola.mx = nx * 100; mola.my = ny * 100;
+  });
+  cf.addEventListener('pointerleave', () => { mola.ax = mola.ay = 0; mola.ab = 0; });
+  const tick = () => {
+    mola.vx += (mola.ax - mola.rx) * .09; mola.vy += (mola.ay - mola.ry) * .09; mola.vx *= .8; mola.vy *= .8; mola.rx += mola.vx; mola.ry += mola.vy;
+    mola.b = lerp(mola.b, mola.ab, .1);
+    cards.forEach((el, i) => {
+      const inn = el.firstElementChild;
+      if (i === ativo) { inn.style.transform = `rotateX(${mola.rx.toFixed(2)}deg) rotateY(${mola.ry.toFixed(2)}deg)`; inn.style.setProperty('--mx', mola.mx + '%'); inn.style.setProperty('--my', mola.my + '%'); inn.style.setProperty('--brilho', mola.b.toFixed(3)); inn.style.boxShadow = `${(-mola.ry * 2).toFixed(1)}px ${(40 + mola.rx * 2).toFixed(1)}px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(238,241,244,.08)`; }
+      else if (inn.style.transform) { inn.style.transform = ''; inn.style.setProperty('--brilho', 0); inn.style.boxShadow = ''; }
+    });
+    if (cfVis) requestAnimationFrame(tick); else rodandoHolo = false;
+  };
+  let cfVis = false, rodandoHolo = false;
+  quandoVisivel(cf, v => { cfVis = v; if (v && !rodandoHolo) { rodandoHolo = true; requestAnimationFrame(tick); } });
+}
+/* "tenho interesse" leva o carro pro formulário */
+$('#f-interesse').addEventListener('click', () => { const s = $('#c-carro'); s.value = $('#f-interesse').dataset.carro; s.dispatchEvent(new Event('change')); setTimeout(() => $('#c-nome').focus({ preventScroll: true }), 700); });
+
+/* =====================================================================
+   ESTÚDIO 3D · WebGL2 puro (o carro gira com a rolagem, como em Vulto/Tecla)
+   ===================================================================== */
+const M4 = {
+  persp(f, a, n, fa, sx) { const t = 1 / Math.tan(f / 2), nf = 1 / (n - fa); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, sx || 0, 0, (fa + n) * nf, -1, 0, 0, 2 * fa * n * nf, 0]); },
+  look(e, c) {
+    let z = [e[0] - c[0], e[1] - c[1], e[2] - c[2]]; let l = Math.hypot(...z); z = z.map(v => v / l);
+    let x = [z[2], 0, -z[0]]; l = Math.hypot(...x) || 1; x = x.map(v => v / l); // up = (0,1,0) × z
+    const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+    return { m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1]), x, y, z };
+  },
+  mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
+};
+const VS_CARRO = `#version 300 es
+layout(location=0) in vec4 aP; layout(location=1) in vec4 aN;
+uniform mat4 uVP; uniform vec3 uMin, uExt; uniform float uEsp;
+out vec3 vW; out vec3 vN;
+vec3 oct(vec2 e){vec3 v=vec3(e,1.-abs(e.x)-abs(e.y));if(v.z<0.){v.xy=(1.-abs(v.yx))*vec2(v.x>=0.?1.:-1.,v.y>=0.?1.:-1.);}return normalize(v);}
+void main(){vec3 p=uMin+aP.xyz*uExt;vec3 n=oct(aN.xy);p.y*=uEsp;n.y*=uEsp;vW=p;vN=n;gl_Position=uVP*vec4(p,1.);}`;
+const FS_CARRO = `#version 300 es
+precision highp float;
+in vec3 vW; in vec3 vN;
+uniform vec3 uCam, uCor, uLuz; uniform int uMat; uniform sampler2D uEnv; uniform float uRot, uEsp, uExpo, uMetal;
+out vec4 o;
+vec3 env(vec3 d,float lod){float u=atan(d.x,-d.z)/6.2831853+.5+uRot,v=acos(clamp(d.y,-1.,1.))/3.14159265;
+  vec3 L=textureLod(uEnv,vec2(u,v),lod).rgb;return L/max(1.-L,.02);}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){
+  vec3 V=normalize(uCam-vW); vec3 n=normalize(vN); if(dot(n,V)<0.) n=-n;
+  vec3 R=reflect(-V,n); float NV=clamp(dot(n,V),0.,1.); float F=.04+.96*pow(1.-NV,5.);
+  vec3 irr=env(n,6.)*.85+.015;
+  float key=max(dot(n,uLuz),0.); float sp=pow(max(dot(R,uLuz),0.),220.);
+  float ao=mix(.4,1.,smoothstep(.04,.5,abs(vW.y)));
+  vec3 c; float al=1.;
+  if(uMat==0){ // pintura com verniz
+    vec3 base=uCor;
+    vec3 dif=base*(irr*.95+key*.35)*(1.-uMetal*.6);
+    vec3 met=base*env(R,2.2)*uMetal;
+    c=(dif+met)*ao+env(R,0.)*F*1.1+vec3(sp)*3.;
+  } else if(uMat==1){ c=env(R,1.2)*vec3(.88,.9,.93)*ao+vec3(sp)*2.; }               // cromo / aros
+  else if(uMat==2){ c=env(R,3.)*vec3(.32)*ao+irr*.04; }                              // metal escuro
+  else if(uMat==3){ c=mix(vec3(.004,.005,.006),env(R,0.)*1.05,F)+vec3(sp)*2.; al=.5+.45*F; } // vidro
+  else if(uMat==4){ c=vec3(.022)*irr*ao+env(R,5.)*.04*F; }                           // pneu
+  else if(uMat==8){ c=uCor*(irr+.25)+env(R,.6)*F*.9+uCor*.15; }                      // lanterna
+  else if(uMat==9){ c=env(R,.4)*(.18+.8*F)+vec3(.015)+vec3(sp)*2.; al=.65+.3*F; }   // farol
+  else if(uMat==10){ c=uCor*irr*ao+env(R,.8)*F*1.2+vec3(sp)*1.5; }                  // carbono com verniz
+  else { c=uCor*(irr+key*.2)*ao+env(R,4.)*F*.25; }                                  // plástico, interior, couro, emblema
+  if(uEsp<0.){ c*=.28*exp(vW.y*2.); }
+  c=aces(c*uExpo);
+  o=vec4(pow(c,vec3(1./2.2)),al);
+}`;
+const VS_CHAO = `#version 300 es
+layout(location=0) in vec2 p; uniform mat4 uVP; out vec3 vW;
+void main(){vW=vec3(p.x*14.,0.,p.y*14.);gl_Position=uVP*vec4(vW,1.);}`;
+const FS_CHAO = `#version 300 es
+precision highp float;
+in vec3 vW; uniform sampler2D uSombra; uniform vec3 uFundo; out vec4 o;
+void main(){
+  float r=length(vW.xz*vec2(1.,.62));
+  vec3 c=mix(vec3(.068,.069,.074),uFundo,smoothstep(1.2,6.5,r));
+  c+=vec3(.05)*exp(-r*r*.22);
+  vec2 st=vec2(vW.x/2.62+.5,vW.z/5.2+.5);
+  float sh=1.;
+  if(st.x>0.&&st.x<1.&&st.y>0.&&st.y<1.) sh=texture(uSombra,st).r;
+  c*=mix(.18,1.,sh);
+  float a=mix(.74,1.,smoothstep(1.,5.,r));
+  o=vec4(c,a);
+}`;
+const PINTURAS = { prata: [[.56, .58, .62], .75], preto: [[.012, .012, .014], 0], gelo: [[.78, .8, .82], .15], rosso: [[.42, .006, .014], .2] };
+const COR_GRUPO = { plastico: [.035, .035, .038], interior: [.022, .022, .024], couro: [.2, .02, .02], lanterna: [.55, .01, .015], carbono: [.018, .018, .02], emblema: [.9, .62, .02], metal: [.3, .3, .3] };
+const MAT = { pintura: 0, cromo: 1, metal: 2, vidro: 3, pneu: 4, plastico: 5, interior: 6, couro: 7, lanterna: 8, farol: 9, carbono: 10, emblema: 11 };
+const ANGULOS = [[38, 11], [90, 5], [148, 12], [28, 58]]; // [giro, altura] em graus: Frente, Perfil, Traseira, Cima
+
+const estudio = $('#estudio'), est = { pronto: false };
+(async function iniciaEstudio() {
+  const cv = $('#estudio-canvas'), carrega = $('#estudio-carrega');
+  const falha = msg => { if (msg) console.warn('Estúdio 3D:', msg); $('#estudio-foto').src = AUREON.carros.find(c => c.id === '296').foto; estudio.classList.add('sem3d');
+    $('#estudio-texto').textContent = 'Neste navegador o estúdio 3D não abriu, então fica a foto. Num celular ou computador recente, o carro aparece em 3D para girar.';
+    $('#estudio-nota').textContent = 'Na foto: Ferrari 296 GTB, da coleção.'; };
+  if (!temGL || typeof DecompressionStream === 'undefined' || !window.MeshoptDecoder) return falha('sem WebGL2/DecompressionStream');
+  const gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) return falha('sem contexto');
+  let vis = false, carregou = false;
+  const comeca = async () => {
+    if (carregou) return; carregou = true;
+    try {
+      const [img, sombra, bin] = await Promise.all([envImg, imagem(ARQ.sombra), bytesDe(ARQ.carro).then(gunzip)]);
+      const pc = programa(gl, VS_CARRO, FS_CARRO), pf = programa(gl, VS_CHAO, FS_CHAO);
+      gl.activeTexture(gl.TEXTURE0); const tEnv = texEnv(gl, img, true);
+      gl.activeTexture(gl.TEXTURE1); const tSom = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tSom);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sombra);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      // modelo: cabeçalho JSON + blocos meshopt
+      const dv = new DataView(bin.buffer, bin.byteOffset, bin.byteLength), jl = dv.getUint32(0, true);
+      const cab = JSON.parse(new TextDecoder().decode(bin.subarray(4, 4 + jl))); let off = 4 + jl;
+      const grupos = cab.grupos.map(g => {
+        const sP = bin.subarray(off, off += g.bP), sN = bin.subarray(off, off += g.bN), sI = bin.subarray(off, off += g.bI);
+        const P = new Uint8Array(g.v * 8), Nn = new Uint8Array(g.v * 4), I = new Uint8Array(g.i * g.ui);
+        MeshoptDecoder.decodeVertexBuffer(P, g.v, 8, sP); MeshoptDecoder.decodeVertexBuffer(Nn, g.v, 4, sN); MeshoptDecoder.decodeIndexBuffer(I, g.i, g.ui, sI);
+        const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+        const b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, P, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.UNSIGNED_SHORT, true, 8, 0);
+        const b2 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b2); gl.bufferData(gl.ARRAY_BUFFER, Nn, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 4, 0);
+        const b3 = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b3); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
+        gl.bindVertexArray(null);
+        return { nome: g.nome, vao, n: g.i, tipo: g.ui === 4 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, mat: MAT[g.nome] ?? 5, transp: g.nome === 'vidro' || g.nome === 'farol' };
+      });
+      const chao = gl.createVertexArray(); gl.bindVertexArray(chao);
+      const bc = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bc); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
+      Object.assign(est, { gl, pc, pf, tEnv, tSom, grupos, chao, cab });
+      est.pronto = true; carrega.classList.add('foi'); desenhaEstudio(true);
+    } catch (e) { falha(e.message); }
+  };
+  quandoVisivel(estudio, v => { vis = v; if (v) { comeca(); loopEstudio(); } }, '400px');
+  // câmera
+  const cam = { g: ANGULOS[0][0], a: ANGULOS[0][1], gA: ANGULOS[0][0], aA: ANGULOS[0][1], offG: 0, offA: 0, luzX: .2, luzY: .3 };
+  let pintura = 'prata', cor = PINTURAS.prata[0].slice(), metal = PINTURAS.prata[1];
+  function progresso() { const r = estudio.getBoundingClientRect(); return clamp(-r.top / Math.max(r.height - innerHeight, 1), 0, 1); }
+  function angRolagem(p) { // 0..1 passa pelos 4 ângulos
+    const s = p * 3, i = Math.min(Math.floor(s), 2), f = s - i, e = f * f * (3 - 2 * f);
+    return [lerp(ANGULOS[i][0], ANGULOS[i + 1][0] + (i === 2 ? 360 : 0) * 0, e), lerp(ANGULOS[i][1], ANGULOS[i + 1][1], e)];
+  }
+  const botoesAng = $$('#angulos button');
+  botoesAng.forEach(b => b.addEventListener('click', () => {
+    const [g, a] = ANGULOS[+b.dataset.ang], [gr, ar] = angRolagem(progresso());
+    cam.offG = g - gr; cam.offA = a - ar; desenhaEstudio(true);
+  }));
+  $$('#tintas button').forEach(b => b.addEventListener('click', () => {
+    pintura = b.dataset.tinta; metal = PINTURAS[pintura][1];
+    $$('#tintas button').forEach(x => x.setAttribute('aria-pressed', x === b)); desenhaEstudio(true);
+  }));
+  // arrastar gira (horizontal); na vertical a página rola
+  let arr = null;
+  cv.addEventListener('pointerdown', e => { arr = { x: e.clientX, y: e.clientY, g: cam.offG, a: cam.offA, id: e.pointerId }; });
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(); cam.luzX = (e.clientX - r.left) / r.width - .5; cam.luzY = .5 - (e.clientY - r.top) / r.height;
+    if (arr) { cam.offG = arr.g - (e.clientX - arr.x) * .35; if (e.pointerType === 'mouse') cam.offA = clamp(arr.a + (e.clientY - arr.y) * .2, -20, 50); }
+    desenhaEstudio(true);
+  });
+  addEventListener('pointerup', () => { arr = null; }); addEventListener('pointercancel', () => { arr = null; });
+  let rodando = false, ultimo = 0;
+  function loopEstudio() {
+    if (rodando) return; rodando = true;
+    const f = () => { if (!vis) { rodando = false; return; } desenhaEstudio(); requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+  function desenhaEstudio(forca) {
+    if (!est.pronto) return;
+    const { gl, pc, pf, grupos, chao, cab } = est;
+    const r = cv.getBoundingClientRect();
+    let dpr = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 1.75);
+    if (r.width * r.height * dpr * dpr > 3.4e6) dpr = Math.sqrt(3.4e6 / (r.width * r.height));
+    const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    // ângulo: rolagem + o que a pessoa ajustou
+    const [gr, ar] = angRolagem(REDUZ ? 0 : progresso());
+    cam.gA = gr + cam.offG; cam.aA = clamp(ar + cam.offA, 2, 70);
+    const k = REDUZ ? 1 : .085; cam.g = lerp(cam.g, cam.gA, k); cam.a = lerp(cam.a, cam.aA, k);
+    const tc = PINTURAS[pintura][0]; for (let i = 0; i < 3; i++) cor[i] = lerp(cor[i], tc[i], REDUZ ? 1 : .08);
+    const asp = W / H, fov = 26 * Math.PI / 180, meiaH = Math.atan(Math.tan(fov / 2) * asp);
+    // o carro de perfil ou visto de cima ocupa mais largura: afasta a câmera nesses ângulos
+    const sg = Math.sin(cam.g * Math.PI / 180), sa = Math.sin(cam.a * Math.PI / 180);
+    const dist = clamp((asp > 1.25 ? 3.2 : 2.75) / Math.tan(Math.min(meiaH, fov / 2 * 1.6)) * (1 + .32 * sg * sg + .3 * sa * sa), 6.4, 44);
+    const g = cam.g * Math.PI / 180, a = cam.a * Math.PI / 180, alvoC = [0, .5, 0];
+    const eye = [Math.sin(g) * Math.cos(a) * dist, .5 + Math.sin(a) * dist, -Math.cos(g) * Math.cos(a) * dist];
+    const desloca = asp > 1.25 ? .26 : 0; // no computador o carro fica à direita do texto
+    const proj = M4.persp(fov, asp, .1, 60, -desloca), V = M4.look(eye, alvoC), VP = M4.mul(proj, V.m);
+    // luz (softbox) que segue o mouse, presa à câmera
+    const lx = cam.luzX * 1.6, ly = .9 + cam.luzY * .8;
+    let L = [V.x[0] * lx + V.z[0] * .7, ly + V.z[1] * .7, V.x[2] * lx + V.z[2] * .7]; const ll = Math.hypot(...L); L = L.map(v => v / ll);
+    gl.viewport(0, 0, W, H);
+    const fundo = [.043, .043, .047];
+    gl.clearColor(...fundo, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    gl.useProgram(pc.p); const u = pc.u;
+    gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform3fv(u.uMin, cab.min); gl.uniform3fv(u.uExt, cab.ext);
+    gl.uniform3fv(u.uCam, eye); gl.uniform3fv(u.uLuz, L); gl.uniform1i(u.uEnv, 0); gl.uniform1f(u.uRot, .32 + g / 6.2832 * .0);
+    gl.uniform1f(u.uExpo, 1.05);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, est.tEnv);
+    const passe = (esp, transp) => {
+      gl.uniform1f(u.uEsp, esp);
+      for (const gp of grupos) {
+        if (gp.transp !== transp) continue;
+        gl.uniform1i(u.uMat, gp.mat);
+        gl.uniform3fv(u.uCor, gp.mat === 0 ? cor : (COR_GRUPO[gp.nome] || [.05, .05, .05]));
+        gl.uniform1f(u.uMetal, gp.mat === 0 ? metal : 0);
+        gl.bindVertexArray(gp.vao); gl.drawElements(gl.TRIANGLES, gp.n, gp.tipo, 0);
+      }
+    };
+    // 1) reflexo no chão (carro espelhado), 2) chão translúcido, 3) carro, 4) vidros
+    passe(-1, false);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(pf.p); gl.uniformMatrix4fv(pf.u.uVP, false, VP); gl.uniform3fv(pf.u.uFundo, fundo);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, est.tSom); gl.uniform1i(pf.u.uSombra, 1);
+    gl.bindVertexArray(chao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disable(gl.BLEND);
+    gl.useProgram(pc.p); gl.activeTexture(gl.TEXTURE0);
+    passe(1, false);
+    gl.enable(gl.BLEND); gl.depthMask(false); passe(1, true); gl.depthMask(true); gl.disable(gl.BLEND);
+    gl.bindVertexArray(null);
+    // botão do ângulo mais perto
+    const dif = i => Math.abs(circ360(cam.g - ANGULOS[i][0])) + Math.abs(cam.a - ANGULOS[i][1]) * 1.4;
+    let mi = 0; for (let i = 1; i < 4; i++) if (dif(i) < dif(mi)) mi = i;
+    botoesAng.forEach((b, i) => { const v = String(i === mi); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
+  }
+  function circ360(d) { d = ((d % 360) + 540) % 360 - 180; return d; }
+  addEventListener('resize', () => desenhaEstudio(true));
+})();
+
+/* =====================================================================
+   ENGENHARIA · cartões que se empilham (Stacked Work Cards)
+   ===================================================================== */
+const engCards = $$('.eng__card');
+const ioEng = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visto'); }), { threshold: .25 });
+engCards.forEach(c => ioEng.observe(c));
+// conta-giros
+const taco = $('#taco');
+(function montaTaco() {
+  const cx = 200, cy = 210, R = 160, a0 = -225, a1 = 45, max = 9;
+  const ang = v => (a0 + (a1 - a0) * v / max) * Math.PI / 180;
+  const pt = (v, r) => [cx + Math.cos(ang(v)) * r, cy + Math.sin(ang(v)) * r];
+  const arco = (v0, v1, r) => { const [x0, y0] = pt(v0, r), [x1, y1] = pt(v1, r); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${(v1 - v0) / max * 270 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  let s = `<path d="${arco(0, 9, R)}" fill="none" stroke="rgba(238,241,244,.14)" stroke-width="2"/>`;
+  s += `<path d="${arco(7.5, 9, R - 8)}" fill="none" stroke="#d4111e" stroke-width="10"/>`;
+  for (let v = 0; v <= 9.001; v += .5) {
+    const inteiro = Math.abs(v - Math.round(v)) < .01, [x0, y0] = pt(v, R - (inteiro ? 22 : 14)), [x1, y1] = pt(v, R - 2);
+    s += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${v >= 7.5 ? '#d4111e' : 'rgba(238,241,244,.6)'}" stroke-width="${inteiro ? 2.5 : 1.2}"/>`;
+    if (inteiro) { const [tx, ty] = pt(v, R - 44); s += `<text x="${tx.toFixed(1)}" y="${(ty + 6).toFixed(1)}" text-anchor="middle" fill="${v >= 8 ? '#d4111e' : '#b9bdc4'}" font-family="JetBrains Mono, monospace" font-size="17">${v}</text>`; }
+  }
+  s += `<text x="${cx}" y="${cy + 62}" text-anchor="middle" fill="#8b9098" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">× 1000 RPM</text>`;
+  s += `<text id="taco-rpm" x="${cx}" y="${cy + 108}" text-anchor="middle" fill="#eef1f4" font-family="Archivo, sans-serif" font-size="40" font-weight="300" style="font-stretch:125%">800</text>`;
+  s += `<g id="taco-ponteiro" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx + R - 30}" y2="${cy}" stroke="#d4111e" stroke-width="3.5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx - 26}" y2="${cy}" stroke="#d4111e" stroke-width="5" stroke-linecap="round"/></g>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="11" fill="#1b1c1f" stroke="rgba(238,241,244,.35)"/>`;
+  taco.innerHTML = s;
+  taco.ang = v => a0 + (a1 - a0) * v / max;
+})();
+const ponteiro = $('#taco-ponteiro'), rpmTxt = $('#taco-rpm');
+let rpm = .8;
+function rolaEng() {
+  const vh = innerHeight;
+  engCards.forEach((c, i) => {
+    const nx = engCards[i + 1]; let p = 0;
+    if (nx && !REDUZ) {
+      const topo = parseFloat(getComputedStyle(c).top) || 0, h = c.offsetHeight, r = nx.getBoundingClientRect();
+      p = clamp((topo + h - r.top) / h, 0, 1);
+    }
+    c.style.setProperty('--p', p.toFixed(3));
+  });
+  // conta-giros sobe com a chegada do 1º cartão
+  const r0 = engCards[0].getBoundingClientRect(); const pin = clamp(1 - (r0.top - 80) / (vh * .7), 0, 1);
+  const alvoRpm = .8 + pin * 7.6; rpm = REDUZ ? alvoRpm : lerp(rpm, alvoRpm, .18);
+  ponteiro.style.transform = `rotate(${taco.ang(rpm)}deg)`;
+  rpmTxt.textContent = (Math.round(rpm * 10) * 100).toLocaleString('pt-BR');
+  rpmTxt.setAttribute('fill', rpm >= 7.5 ? '#d4111e' : '#eef1f4');
+}
+let engVis = false;
+quandoVisivel($('#engenharia'), v => { engVis = v; if (v) { const f = () => { rolaEng(); if (engVis) requestAnimationFrame(f); }; requestAnimationFrame(f); } }, '200px');
+
+/* carbono 2×2 com verniz (luz anisotrópica nos fios) */
+(function carbono() {
+  if (!temGL) return;
+  const box = $('#carbono'), cv = box.querySelector('canvas'); const gl = cv.getContext('webgl2', { antialias: false });
+  if (!gl) return;
+  const FS = `#version 300 es
+  precision highp float; uniform vec2 uRes, uLuz; uniform float uT; uniform sampler2D uEnv; out vec4 o;
+  vec3 env(vec3 r){float u=atan(r.x,-r.z)/6.2831853+.5+uT*.01, v=acos(clamp(r.y,-1.,1.))/3.14159265; vec3 L=texture(uEnv,vec2(u,v)).rgb; return L/max(1.-L,.03);}
+  void main(){
+    vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
+    // painel levemente curvo, como um capô
+    vec3 nP=normalize(vec3(uv.x*.35,uv.y*.2,1.));
+    vec2 g=uv*mat2(.7071,-.7071,.7071,.7071)*26.;
+    vec2 cel=floor(g), f=fract(g);
+    bool hor=mod(cel.x+cel.y,4.)<2.;
+    float across=hor?f.y:f.x;            // posição através do cabo de fibra
+    float along=hor?f.x:f.y;
+    vec2 T=hor?vec2(.7071,.7071):vec2(-.7071,.7071);
+    float bump=(across-.5)*1.6;
+    vec3 n=normalize(nP+vec3(hor?vec2(-.7071,.7071)*bump:vec2(.7071,.7071)*bump,0.)*.5);
+    vec3 V=vec3(0,0,1), L=normalize(vec3(uLuz,1.1)), H=normalize(L+V);
+    vec3 T3=normalize(vec3(T,0.));
+    float th=dot(T3,H); float aniso=pow(sqrt(max(1.-th*th,0.)),90.);
+    float fio=.75+.25*sin(across*60.+along*3.);
+    float sombraCruz=smoothstep(0.,.12,across)*smoothstep(1.,.88,across);
+    vec3 base=vec3(.012,.012,.014);
+    vec3 c=base+vec3(.55,.56,.6)*aniso*fio*sombraCruz;
+    // verniz: reflexo nítido do estúdio por cima
+    vec3 R=reflect(-V,nP); float F=.04+.96*pow(1.-max(dot(nP,V),0.),5.);
+    c+=env(R)*(.05+F*.6)*.5+vec3(1.)*pow(max(dot(R,L),0.),400.)*1.5;
+    c*=1.-.35*length(uv);
+    c=1.-exp(-c*1.4);
+    o=vec4(pow(c,vec3(1./2.2)),1.);
+  }`;
+  let pr; try { pr = programa(gl, VS_TELA, FS); } catch (e) { console.warn(e); return; }
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  let tEnv = null, vis = false, lx = .3, ly = .25, alx = .3, aly = .25, mexeu = 0;
+  envImg.then(img => { tEnv = texEnv(gl, img, false); });
+  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); alx = ((e.clientX - r.left) / r.width - .5) * 2.4; aly = -((e.clientY - r.top) / r.height - .5) * 2.4; mexeu = performance.now(); });
+  const desenha = () => {
+    if (!vis) return; const r = cv.getBoundingClientRect(); const d = Math.min(devicePixelRatio || 1, 1.5);
+    const W = Math.round(r.width * d), H = Math.round(r.height * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const t = performance.now() / 1000;
+    if (!REDUZ && performance.now() - mexeu > 2500) { alx = Math.sin(t * .5) * 1.2; aly = Math.cos(t * .37) * .8; }
+    lx = lerp(lx, alx, .08); ly = lerp(ly, aly, .08);
+    if (tEnv) {
+      gl.viewport(0, 0, W, H); gl.useProgram(pr.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tEnv);
+      gl.uniform1i(pr.u.uEnv, 0); gl.uniform2f(pr.u.uRes, W, H); gl.uniform2f(pr.u.uLuz, lx, ly); gl.uniform1f(pr.u.uT, t); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    requestAnimationFrame(desenha);
+  };
+  quandoVisivel(box, v => { const era = vis; vis = v; if (v && !era) requestAnimationFrame(desenha); });
+})();
+
+/* =====================================================================
+   EXPERIÊNCIA · Esteira (fileiras em sentidos opostos com a rolagem)
+   ===================================================================== */
+if (!REDUZ) {
+  const filas = $$('.esteira__fila'), sec = $('#experiencia'); let vis = false;
+  const f = () => { if (!vis) return; const r = sec.getBoundingClientRect(), p = (innerHeight - r.top) / (innerHeight + r.height);
+    filas.forEach(el => { const w = el.scrollWidth / 2; el.style.transform = `translate3d(${(-w * .15 + (p - .5) * w * .5 * +el.dataset.dir).toFixed(1)}px,0,0)`; });
+    requestAnimationFrame(f); };
+  quandoVisivel(sec, v => { const era = vis; vis = v; if (v && !era) requestAnimationFrame(f); });
+}
+
+/* =====================================================================
+   CONTATO · Moldura (luz com grão nas bordas) + WhatsApp
+   ===================================================================== */
+(function moldura() {
+  if (!temGL) return;
+  const cv = $('#moldura'), sec = $('#contato'); const gl = cv.getContext('webgl2', { premultipliedAlpha: true, alpha: true, antialias: false });
+  if (!gl) return;
+  const FS = `#version 300 es
+  precision highp float; uniform vec2 uRes, uM; uniform float uT; out vec4 o;
+  float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float vn(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h21(vec2(i,0.)),h21(vec2(i+1.,0.)),f);}
+  float lob(float s,float k){return .45+.9*vn(s/260.+uT*.18+k)+.5*vn(s/90.-uT*.3+k*2.);}
+  void main(){
+    vec2 px=gl_FragCoord.xy; vec2 uv=px/uRes;
+    float puxa=exp(-pow(length(uv-uM)*2.2,2.));          // estica pro lado do cursor
+    float base=min(uRes.x,uRes.y)*.05*(1.+2.4*puxa);
+    // cada borda com os próprios lóbulos (sem emenda nas quinas)
+    float I=0.;
+    I=max(I,exp(-px.x/(base*lob(px.y,0.))));
+    I=max(I,exp(-(uRes.x-px.x)/(base*lob(px.y,3.1))));
+    I=max(I,exp(-px.y/(base*lob(px.x,6.3))));
+    I=max(I,exp(-(uRes.y-px.y)/(base*lob(px.x,9.7))));
+    float grao=step(h21(px+fract(uT)*91.),I*1.05);         // luz feita de grão
+    vec3 cor=mix(vec3(.82,.86,.92),vec3(.83,.07,.12),smoothstep(.2,.9,puxa)*.8);
+    float a=grao*I*.5;
+    o=vec4(cor*a,a);
+  }`;
+  let pr; try { pr = programa(gl, VS_TELA, FS); } catch (e) { console.warn(e); return; }
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  let vis = false, mx = .5, my = .5, amx = .8, amy = .3;
+  sec.addEventListener('pointermove', e => { const r = sec.getBoundingClientRect(); amx = (e.clientX - r.left) / r.width; amy = 1 - (e.clientY - r.top) / r.height; });
+  const f = () => {
+    if (!vis) return; const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.25);
+    const W = Math.round(r.width * d), H = Math.round(r.height * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    mx = lerp(mx, amx, .05); my = lerp(my, amy, .05);
+    gl.viewport(0, 0, W, H); gl.useProgram(pr.p); gl.uniform2f(pr.u.uRes, W, H); gl.uniform2f(pr.u.uM, mx, my);
+    gl.uniform1f(pr.u.uT, REDUZ ? 3 : performance.now() / 1000); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!REDUZ) requestAnimationFrame(f);
+  };
+  quandoVisivel(sec, v => { const era = vis; vis = v; if (v && !era) requestAnimationFrame(f); });
+})();
+
+const form = $('#form'), selCarro = $('#c-carro'), tel = $('#c-tel'), nome = $('#c-nome'), msg = $('#c-msg'), previa = $('#previa'), status = $('#status');
+selCarro.innerHTML = AUREON.carros.map(c => `<option value="${c.id}">${c.marca} ${c.modelo} ${c.versao}</option>`).join('') + '<option value="outro">Outro carro / quero vender o meu</option>';
+tel.addEventListener('input', () => {
+  const d = tel.value.replace(/\D/g, '').slice(0, 11);
+  tel.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+});
+function texto() {
+  const c = AUREON.carros.find(x => x.id === selCarro.value);
+  const carro = c ? `${c.marca} ${c.modelo} ${c.versao}` : 'outro carro (ou vender o meu)';
+  return `Olá, Aureon! Sou ${nome.value.trim() || '[seu nome]'}${tel.value ? ' (' + tel.value + ')' : ''}.\nTenho interesse no ${carro}.` + (msg.value.trim() ? `\n${msg.value.trim()}` : '\nQuero agendar uma visita.');
+}
+const atualiza = () => { previa.textContent = texto(); };
+[nome, tel, msg, selCarro].forEach(el => { el.addEventListener('input', atualiza); el.addEventListener('change', atualiza); });
+atualiza();
+function erro(campo, el, txt) { campo.setAttribute('aria-invalid', !!txt); el.textContent = txt || ''; }
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const okNome = nome.value.trim().length >= 2, okTel = tel.value.replace(/\D/g, '').length >= 10;
+  erro(nome, $('#e-nome'), okNome ? '' : 'Escreva seu nome.'); erro(tel, $('#e-tel'), okTel ? '' : 'Telefone com DDD, só números.');
+  if (!okNome) return nome.focus(); if (!okTel) return tel.focus();
+  status.textContent = 'Abrindo o WhatsApp com a mensagem pronta…';
+  window.open(`https://wa.me/${AUREON.whatsapp}?text=${encodeURIComponent(texto())}`, '_blank', 'noopener');
+  setTimeout(() => { status.textContent = 'Se o WhatsApp não abriu, toque no botão de novo.'; }, 2500);
+});
+
+/* créditos */
+$('#creditos').innerHTML = AUREON.creditos.map(([o, a, l, url, mud]) => `<li>${o} · ${a} · ${l}${mud ? ' · alterado: ' + mud : ''}${url ? ` · <a href="${url}" target="_blank" rel="noopener">fonte</a>` : ''}</li>`).join('');
+
+/* =====================================================================
+   RODAPÉ · Campo (a marca em metal pousada no horizonte)
+   ===================================================================== */
+const cromoRodape = temGL ? new Cromo($('#cromo-rodape'), {
+  texto: 'AUREON', fluxo: .7, revelaAoVer: true,
+  tela: { peso: 800, largura: .94, altura: .5, centroY: .62, espaco: .01 },
+  celular: { peso: 800, largura: .94, altura: .42, centroY: .6, espaco: .01 }
+}) : null;
+
+let rt, larg0 = innerWidth;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+  if (Math.abs(innerWidth - larg0) < 2 && TOQUE) return; // celular: a barra do navegador some/aparece ao rolar; não refaz o campo de distância
+  larg0 = innerWidth; if (cromoHero) cromoHero.mede(); if (cromoRodape) cromoRodape.mede(); }, 180); });
+})();
+</script>
+</body>
+</html>
