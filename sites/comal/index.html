@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comal · Taqueria (conceito GuDev)</title>
+<meta name="description" content="Comal, taqueria de bairro: tortilha feita no dia, carne no comal e salsa no grau que você aguenta. Conceito da GuDev, marca fictícia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F6B3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F6B3E'/%3E%3Cpath d='M10 40a22 22 0 0 1 44 0z' fill='%23F4C430' stroke='%231C140F' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bowlby-one.woff2" crossorigin>
+<script>
+  // Abre direto sem abertura com ?pronto (e quando a pessoa pede menos movimento)
+  (function(){var q=location.search;var r=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(/pronto/.test(q)||r)document.documentElement.classList.add('pronto');
+  document.documentElement.classList.add('js');})();
+</script>
+<style>
+@font-face{font-family:'Bowlby One';font-weight:400;font-display:swap;src:url(fonts/bowlby-one.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(fonts/archivo-400.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:600;font-display:swap;src:url(fonts/archivo-600.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url(fonts/archivo-800.woff2) format('woff2')}
+
+/* ===== TROQUE AQUI: cores por papel (nunca pelo nome) ===== */
+:root{
+  --cor-hero:#1F6B3E;      /* verde nopal: hero e fecho */
+  --cor-papel:#FFF1D6;     /* masa: texto sobre cor, comanda */
+  --cor-tinta:#1C140F;     /* sombra dura, texto, botão */
+  --cor-fria:#2B3FA0;      /* azul talavera: abertura, cardápio, 09h */
+  --cor-quente:#FF6B2C;    /* chipotle: palavras gigantes */
+  --cor-acento:#F4C430;    /* milho: selo, foco, 16h */
+  --cor-brava:#D7262B;     /* pimenta: o "muito bravo" */
+  --cor-destaque:#FF3D7F;  /* rosa mexicano: o selo que segue o cursor */
+  --cor-sombra:color-mix(in srgb,var(--cor-hero) 55%,#000);
+  --ff-display:'Bowlby One','Arial Black',Impact,sans-serif;
+  --ff-texto:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sombra:.055em .055em 0 var(--cor-tinta);
+  --raio:22px;
+  --mola:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--cor-hero);color:var(--cor-tinta);font-family:var(--ff-texto);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cor-acento);outline-offset:3px;border-radius:8px}
+.display{font-family:var(--ff-display);font-weight:400;line-height:.86;letter-spacing:-.01em;text-shadow:var(--sombra)}
+[data-fit]{display:block;white-space:nowrap;width:max-content}
+
+/* botões: pílula com sombra dura */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.7em 1.35em;border-radius:999px;border:2.5px solid var(--cor-tinta);font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--cor-tinta);transition:transform .18s var(--mola),box-shadow .18s;background:var(--cor-papel);color:var(--cor-tinta);white-space:nowrap}
+.botao--tinta{background:var(--cor-tinta);color:var(--cor-papel);border-color:var(--cor-tinta);box-shadow:5px 5px 0 color-mix(in srgb,var(--cor-tinta) 35%,transparent)}
+.botao--acento{background:var(--cor-acento)}
+.botao:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--cor-tinta)}
+@media (hover:hover){.botao:hover{transform:translate(-1px,-2px);box-shadow:7px 7px 0 var(--cor-tinta)}.botao--tinta:hover{box-shadow:7px 7px 0 color-mix(in srgb,var(--cor-tinta) 35%,transparent)}}
+
+/* ===== 00 ABERTURA ===== */
+.abertura{position:fixed;inset:0;z-index:100;background:var(--cor-fria);display:grid;place-items:center;color:var(--cor-papel)}
+.abertura__onda{position:absolute;left:0;right:0;top:100%;height:9vw;min-height:50px;display:block}
+.abertura__onda path{fill:var(--cor-fria)}
+.abertura__palco{display:grid;justify-items:center;gap:22px}
+.abertura svg.taco{width:min(64vw,340px);height:auto;overflow:visible}
+.abertura__legenda{position:relative;height:1.3em;font-family:var(--ff-display);font-size:clamp(22px,4.4vw,34px);text-shadow:var(--sombra);min-width:14ch;text-align:center}
+.abertura__legenda span{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;opacity:0}
+.abertura__legenda span:first-child{opacity:1}
+.js .taco [data-passo]{opacity:0}
+.pronto .abertura{display:none}
+html.travado,html.travado body{overflow:hidden}
+
+/* ===== NAV ===== */
+.nav{position:fixed;z-index:50;top:14px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav__logo{display:inline-flex;align-items:baseline;gap:.45em;background:var(--cor-brava);color:var(--cor-papel);border:2.5px solid var(--cor-tinta);border-radius:999px;padding:.45em 1em .5em;font-family:var(--ff-display);font-size:19px;text-decoration:none;box-shadow:4px 4px 0 var(--cor-tinta);text-shadow:.06em .06em 0 var(--cor-tinta)}
+.nav__logo small{font-family:var(--ff-texto);font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cor-acento);text-shadow:none}
+.nav__pilulas{display:flex;gap:10px}
+.nav__pilulas a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1em;background:var(--cor-papel);border:2.5px solid var(--cor-tinta);border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:3px 3px 0 var(--cor-tinta);transition:transform .25s var(--mola)}
+.nav__pilulas a:nth-child(1){transform:rotate(-4deg)}.nav__pilulas a:nth-child(2){transform:rotate(3deg)}.nav__pilulas a:nth-child(3){transform:rotate(-2deg)}
+@media (hover:hover){.nav__pilulas a:hover{transform:rotate(0) scale(1.06)}}
+.nav .botao{transition:transform .18s var(--mola),box-shadow .18s,border-color .3s}
+.nav.sobre-escuro .botao--tinta{border-color:var(--cor-papel)}
+@media (max-width:760px){.nav__pilulas{display:none}.nav__logo{font-size:17px}.nav .botao{min-height:44px;padding:.55em 1.05em;font-size:14px}}
+
+/* ===== 01 HERO ===== */
+.hero{position:relative;min-height:max(100svh,660px);background:var(--cor-hero);color:var(--cor-papel);overflow:hidden;isolation:isolate}
+.hero__palavra{position:absolute;left:50%;top:max(13vh,96px);translate:-50% 0;z-index:1;margin:0;color:var(--cor-papel);font-size:26vw}
+.hero__palavra span{display:inline-block}
+.petalas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.petalas[data-camada="0"]{z-index:0}.petalas[data-camada="1"]{z-index:1}.petalas[data-camada="3"]{z-index:3}
+.recorte{position:absolute;z-index:2;user-select:none;-webkit-user-drag:none;filter:drop-shadow(14px 18px 0 color-mix(in srgb,var(--cor-sombra) 70%,transparent))}
+.hero__tacos{left:50%;top:57%;width:min(35vw,64vh);translate:-50% -50%;rotate:-7deg}
+.hero__nachos{left:5vw;top:47%;width:min(16vw,29vh);rotate:12deg}
+.hero__pimenta1{right:4vw;top:31%;width:min(25vw,46vh);rotate:-28deg}
+.hero__pimenta2{left:auto;right:23vw;top:79%;width:min(15vw,28vh);rotate:162deg}
+[data-arrasta]{cursor:grab;touch-action:none}
+[data-arrasta].segurando{cursor:grabbing;filter:drop-shadow(22px 30px 0 color-mix(in srgb,var(--cor-sombra) 60%,transparent))}
+.hero__moldura{position:absolute;inset:0;z-index:4;pointer-events:none}
+.hero__moldura::before,.hero__moldura::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--cor-papel) 32%,transparent)}
+.hero__moldura::before{left:2.2vw}.hero__moldura::after{right:2.2vw}
+.hero__moldura span{position:absolute;writing-mode:vertical-rl;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--cor-papel) 70%,transparent)}
+.hero__moldura .m1{left:calc(2.2vw - 20px);top:96px;transform:rotate(180deg)}.hero__moldura .m2{left:calc(2.2vw - 20px);bottom:30px;transform:rotate(180deg)}
+.hero__moldura .m3{right:calc(2.2vw - 20px);top:96px}.hero__moldura .m4{right:calc(2.2vw - 20px);bottom:30px}
+.etiqueta{position:absolute;z-index:3;background:var(--cor-fria);color:var(--cor-papel);border:2.5px solid var(--cor-tinta);padding:.45em .9em;font-weight:800;font-size:clamp(13px,1.15vw,17px);letter-spacing:.06em;text-transform:uppercase;box-shadow:5px 5px 0 var(--cor-tinta);rotate:-5deg;white-space:nowrap}
+.selo{position:absolute;z-index:3;left:66%;top:60%;width:clamp(104px,10.5vw,150px);aspect-ratio:1;border-radius:50%;background:var(--cor-acento);border:2.5px solid var(--cor-tinta);box-shadow:5px 5px 0 var(--cor-tinta);display:grid;place-items:center;color:var(--cor-tinta)}
+.selo svg{position:absolute;inset:6%;width:88%;height:88%;animation:gira 14s linear infinite}
+.selo text{font-family:var(--ff-texto);font-weight:800;font-size:11.2px;letter-spacing:.16em;fill:var(--cor-tinta)}
+.selo b{font-family:var(--ff-display);font-weight:400;font-size:clamp(17px,1.6vw,22px);rotate:-10deg}
+@keyframes gira{to{transform:rotate(360deg)}}
+.hero__rodape{position:absolute;z-index:4;left:max(4vw,22px);right:max(4vw,22px);bottom:max(4vh,24px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero__frase{max-width:34ch;margin:0;font-size:clamp(15px,1.2vw,18px);font-weight:600;text-shadow:0 1px 10px color-mix(in srgb,var(--cor-hero) 80%,transparent)}
+.hero__acao{display:flex;align-items:center;gap:18px;font-weight:700;font-size:14px}
+.aberto{display:inline-flex;align-items:center;gap:.55em}
+.aberto i{width:10px;height:10px;border-radius:50%;background:var(--cor-acento);box-shadow:0 0 0 0 var(--cor-acento);animation:pulsa 1.8s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:760px){
+  .hero{min-height:max(100svh,700px)}
+  .hero__palavra{top:112px}
+  .hero__tacos{width:min(88vw,420px);top:48%}
+  .hero__nachos{width:min(34vw,170px);left:-4vw;top:auto;bottom:178px}
+  .hero__pimenta1{width:min(40vw,190px);right:-6vw;top:31%}
+  .hero__pimenta2{width:min(30vw,140px);left:auto;right:4vw;top:auto;bottom:214px;rotate:200deg}
+  .hero__moldura{display:none}
+  .selo{left:auto;right:6vw;top:calc(48% - 46vw);width:96px}
+  .hero__rodape{flex-direction:column;align-items:flex-start;gap:14px;bottom:24px}
+  .hero__acao{width:100%;justify-content:space-between}
+}
+
+/* ===== 02 FAIXAS ===== */
+.faixas{position:relative;z-index:5;height:clamp(150px,17vw,230px);background:linear-gradient(var(--cor-hero) 50%,var(--cor-fria) 50%);overflow:hidden;--antes:var(--cor-hero)}
+.faixa{position:absolute;left:-5%;width:110%;display:flex;overflow:hidden;border-block:2.5px solid var(--cor-tinta);padding:.5em 0}
+.faixa--tinta{top:20%;background:var(--cor-tinta);color:var(--cor-papel);rotate:-4deg}
+.faixa--papel{top:44%;background:var(--cor-papel);color:var(--cor-tinta);rotate:3deg}
+.faixa__trilho{display:flex;flex:none;align-items:center;gap:0;will-change:transform}
+.faixa__item{display:inline-flex;align-items:center;gap:.6em;padding-right:1.6em;font-family:var(--ff-display);font-size:clamp(22px,2.6vw,38px);white-space:nowrap;line-height:1}
+.faixa__item img{width:1.5em;height:1.5em;border-radius:50%;object-fit:cover;border:2.5px solid currentColor}
+
+/* ===== 03 O DIA ===== */
+.dia{position:relative;--bg:var(--cor-fria);background:var(--bg);color:var(--cor-papel)}
+.dia__palco{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;padding:90px max(5vw,24px) 110px;gap:4vw}
+.dia__textos{position:relative;height:min(64vh,520px)}
+.hora{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hora .hora__num{font-family:var(--ff-display);font-size:clamp(96px,15vw,240px);line-height:.82;color:var(--num,var(--cor-quente));text-shadow:.055em .055em 0 var(--num-sombra,var(--cor-tinta));margin:0}
+.hora .hora__num small{font-size:.5em}
+.hora h3{font-family:var(--ff-display);font-weight:400;font-size:clamp(28px,3.4vw,48px);line-height:1;margin:0;color:var(--txt);text-shadow:none}
+.hora p{max-width:40ch;margin:0;font-size:clamp(16px,1.25vw,19px);color:var(--txt);font-weight:500}
+.dia__fotos{position:relative;height:min(70vh,600px)}
+.dia__foto{position:absolute;width:min(23vw,300px);aspect-ratio:3/4;object-fit:cover;border:6px solid var(--cor-papel);border-radius:var(--raio);box-shadow:8px 8px 0 var(--cor-tinta);opacity:0}
+.dia__foto.a{left:4%;top:2%;rotate:-6deg}.dia__foto.b{right:2%;bottom:0;rotate:5deg}
+.dia__pilulas{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:10px;z-index:3}
+.dia__pilulas button{min-width:64px;min-height:44px;border-radius:999px;border:2.5px solid currentColor;background:transparent;font-weight:800;font-size:14px;cursor:pointer;color:var(--txtatual,var(--cor-papel));transition:background .3s,color .3s}
+.dia__pilulas button[aria-current="true"]{background:var(--txtatual,var(--cor-papel));color:var(--bgatual,var(--cor-fria))}
+@media (max-width:760px){
+  .dia__palco{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding:84px 22px 96px;gap:8px}
+  .dia__textos{height:300px}
+  .hora{justify-content:flex-start;gap:8px}
+  .hora .hora__num{font-size:clamp(80px,26vw,120px)}
+  .hora p{font-size:15px}
+  .dia__fotos{height:100%;min-height:240px}
+  .dia__foto{width:44vw;max-width:220px}
+  .dia__foto.a{left:2%;top:0}.dia__foto.b{right:2%;bottom:6%;top:auto}
+}
+
+/* ===== 04 PANORAMA ===== */
+.panorama{position:relative;background:var(--cor-tinta);color:var(--cor-papel)}
+.panorama__palco{position:relative;height:100svh;overflow:hidden}
+.panorama__trilho{position:absolute;top:0;left:0;height:100%;aspect-ratio:3/1;will-change:transform}
+.panorama__trilho img{width:100%;height:100%;object-fit:cover}
+.panorama__veu{position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--cor-tinta) 88%,transparent) 0%,transparent 55%),linear-gradient(to bottom,color-mix(in srgb,var(--cor-tinta) 45%,transparent),transparent 30%);pointer-events:none}
+.panorama__titulo{position:absolute;left:max(5vw,22px);right:max(5vw,22px);bottom:max(7vh,40px);z-index:2;pointer-events:none}
+.panorama__titulo .display{color:var(--cor-acento);font-size:18vw}
+.panorama__titulo p{max-width:42ch;margin:12px 0 0;font-weight:600;font-size:clamp(15px,1.2vw,18px)}
+.panorama__tag{position:absolute;left:var(--x);top:var(--y);z-index:1;background:var(--cor-papel);color:var(--cor-tinta);border:2.5px solid var(--cor-tinta);border-radius:14px;padding:.55em .9em;box-shadow:5px 5px 0 var(--cor-tinta);font-size:14px;line-height:1.25;rotate:var(--r,-3deg);transform-origin:0 100%}
+.panorama__tag b{display:block;font-family:var(--ff-display);font-weight:400;font-size:18px}
+
+/* ===== 05 CARDÁPIO ===== */
+.cardapio{position:relative;z-index:6;margin-top:-12vw;background:var(--cor-fria);color:var(--cor-papel);border-radius:50% 50% 0 0/12vw 12vw 0 0}
+.cardapio__palco{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.cardapio__palavra{position:absolute;left:50%;top:50%;translate:-50% -58%;color:var(--cor-quente);font-size:30vw;z-index:0;pointer-events:none}
+.cardapio__cab{position:absolute;top:max(13vh,90px);left:max(5vw,22px);right:max(5vw,22px);display:flex;justify-content:space-between;align-items:baseline;gap:20px;z-index:2}
+.cardapio__cab h2{margin:0;font-family:var(--ff-display);font-weight:400;font-size:clamp(28px,3vw,44px);text-shadow:var(--sombra)}
+.cardapio__cab p{margin:0;max-width:34ch;font-weight:600}
+.cardapio__fila{position:absolute;top:50%;left:0;display:flex;gap:clamp(18px,2.4vw,36px);padding:0 6vw;translate:0 -36%;z-index:1;will-change:transform}
+.prato{flex:none;width:clamp(230px,21vw,300px);background:var(--pc);color:var(--cor-tinta);border:6px solid var(--cor-papel);border-radius:var(--raio);padding:12px 12px 16px;box-shadow:8px 8px 0 var(--cor-tinta);position:relative}
+.prato:nth-child(odd){rotate:-3deg}.prato:nth-child(even){rotate:3deg}
+.prato--papel{--pc:var(--cor-papel)}.prato--quente{--pc:var(--cor-quente)}.prato--acento{--pc:var(--cor-acento)}.prato--hero{--pc:var(--cor-hero);color:var(--cor-papel)}
+.prato img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.prato h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 2px 2px;font-family:var(--ff-display);font-weight:400;font-size:22px;line-height:1}
+.prato__info{margin:0 2px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.78}
+.prato__desc{margin:6px 2px 0;font-size:14px;line-height:1.4}
+.prato__selo{position:absolute;top:-14px;right:-12px;background:var(--cor-destaque);color:var(--cor-papel);border:2.5px solid var(--cor-tinta);border-radius:999px;padding:.3em .75em;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;rotate:8deg;box-shadow:3px 3px 0 var(--cor-tinta)}
+.cardapio__pe{position:absolute;bottom:max(5vh,28px);left:0;right:0;display:flex;justify-content:center;z-index:2}
+@media (max-width:760px){.cardapio__cab{flex-direction:column;gap:6px;top:84px}.cardapio__cab p{font-size:15px}.cardapio__fila{translate:0 -30%}.prato{width:min(72vw,280px)}}
+
+/* ===== 06 PIMENTÔMETRO ===== */
+.pimenta{position:relative;z-index:6;--bg:var(--cor-papel);--txt:var(--cor-tinta);background:var(--bg);color:var(--txt);padding:clamp(90px,12vh,140px) max(5vw,22px) clamp(80px,12vh,130px);overflow:hidden;transition:color .35s}
+.pimenta__cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;z-index:2}
+.pimenta__cab h2{margin:0;font-family:var(--ff-display);font-weight:400;font-size:clamp(40px,6vw,92px);line-height:.9;text-shadow:var(--sombra)}
+.pimenta__cab p{margin:0;max-width:36ch;font-weight:600}
+.pimenta__grau{margin:clamp(28px,5vh,56px) 0 0;color:var(--grau,var(--cor-quente));font-size:20vw;position:relative;z-index:1;transition:color .35s}
+.pimenta__trilha{position:relative;z-index:2;margin:clamp(26px,4vh,40px) auto 0;max-width:1100px;height:96px}
+.pimenta__linha{position:absolute;left:0;right:0;top:50%;height:16px;translate:0 -50%;border-radius:99px;border:2.5px solid var(--cor-tinta);background:linear-gradient(90deg,#9BC53D,var(--cor-acento) 30%,var(--cor-quente) 55%,var(--cor-brava) 78%,#2a0d08);box-shadow:4px 4px 0 var(--cor-tinta)}
+.pimenta__puxador{position:absolute;top:50%;left:0;width:150px;height:auto;translate:-50% -50%;cursor:grab;touch-action:none;filter:drop-shadow(6px 8px 0 color-mix(in srgb,var(--cor-tinta) 45%,transparent));outline:none}
+.pimenta__puxador img{width:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pimenta__puxador:focus-visible{outline:3px solid var(--cor-tinta);outline-offset:6px;border-radius:30px}
+.pimenta__puxador.segurando{cursor:grabbing}
+.pimenta__niveis{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:1100px;margin:6px auto 0;padding:0;list-style:none}
+.pimenta__niveis button{width:100%;min-height:44px;border:2.5px solid currentColor;border-radius:999px;background:transparent;font-weight:800;font-size:13px;letter-spacing:.04em;cursor:pointer;color:inherit;padding:0 .4em}
+.pimenta__niveis button[aria-pressed="true"]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.pimenta__resultado{position:relative;z-index:2;max-width:1100px;margin:clamp(26px,4vh,44px) auto 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:center}
+.pimenta__resultado img{width:clamp(110px,12vw,160px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--cor-papel);box-shadow:6px 6px 0 var(--cor-tinta)}
+.pimenta__resultado h3{margin:0;font-family:var(--ff-display);font-weight:400;font-size:clamp(26px,2.8vw,40px);line-height:1}
+.pimenta__resultado p{margin:6px 0 0;font-weight:500;max-width:52ch}
+.pimenta__brasa{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pimenta.diablo .pimenta__grau{animation:treme .09s infinite}
+@keyframes treme{25%{translate:2px -1px}50%{translate:-2px 1px}75%{translate:1px 2px}}
+@media (max-width:760px){.pimenta__niveis button{font-size:11px}.pimenta__puxador{width:112px}.pimenta__resultado{grid-template-columns:1fr}}
+
+/* ===== 07 AVISOS + FECHO ===== */
+.avisos{position:relative;z-index:6;height:120px;background:linear-gradient(var(--antes,var(--cor-papel)) 50%,var(--cor-hero) 50%);overflow:hidden}
+.avisos .faixa{top:28%;rotate:-3deg}
+.fecho{position:relative;z-index:6;background:var(--cor-hero);color:var(--cor-papel);padding:clamp(70px,10vh,120px) max(5vw,22px) 0;overflow:hidden}
+.fecho__grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:5vw;align-items:center;max-width:1240px;margin:0 auto}
+.fecho__churros{width:100%;max-width:620px;filter:drop-shadow(14px 18px 0 color-mix(in srgb,var(--cor-sombra) 70%,transparent))}
+.fecho__chamada{font-family:var(--ff-display);font-weight:400;font-size:clamp(34px,4.6vw,68px);line-height:.92;margin:0 0 28px;text-shadow:var(--sombra)}
+.comanda{position:relative;background:var(--cor-papel);color:var(--cor-tinta);padding:26px 26px 34px;font-size:15px;box-shadow:8px 8px 0 var(--cor-tinta);border:2.5px solid var(--cor-tinta);border-bottom:0;--picote:radial-gradient(circle at 10px 0,transparent 8px,var(--cor-papel) 8.5px)}
+.comanda::after{content:"";position:absolute;left:-2.5px;right:-2.5px;bottom:-14px;height:14px;background:var(--picote) -2px 0/20px 14px repeat-x}
+.comanda__topo{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed var(--cor-tinta);padding-bottom:12px;margin-bottom:14px}
+.comanda__marca{font-family:var(--ff-display);font-size:34px;color:var(--cor-brava);line-height:1}
+.comanda__mesa{font-weight:800;letter-spacing:.14em;font-size:12px}
+.comanda dl{margin:0;display:grid;gap:6px}
+.comanda dl div{display:flex;align-items:baseline;gap:8px}
+.comanda dt{font-weight:600;white-space:nowrap}
+.comanda dl div::before{content:"";order:1;flex:1;border-bottom:2px dotted color-mix(in srgb,var(--cor-tinta) 45%,transparent);translate:0 -4px}
+.comanda dd{order:2;margin:0;font-weight:800;text-align:right}
+.comanda__salsa{margin:16px 0 0;padding:10px 12px;border:2px solid var(--cor-tinta);border-radius:12px;font-weight:700;background:color-mix(in srgb,var(--cor-acento) 40%,transparent)}
+.comanda__links{display:flex;flex-wrap:wrap;gap:4px 16px;margin:16px 0}
+.comanda__links a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-underline-offset:4px}
+.comanda__fim{margin:14px 0 0;text-align:center;font-weight:700}
+.comanda__aviso{margin:6px 0 0;text-align:center;font-size:12px;opacity:.75}
+.fecho__palavra{margin:clamp(50px,9vh,90px) 0 0;color:var(--cor-papel);font-size:30vw;margin-left:50%;translate:-50% 0;margin-bottom:-.18em}
+.creditos{position:relative;z-index:6;background:var(--cor-tinta);color:color-mix(in srgb,var(--cor-papel) 75%,transparent);font-size:12px;text-align:center;padding:16px 22px}
+@media (max-width:860px){.fecho__grade{grid-template-columns:1fr}.fecho__churros{max-width:420px;margin:0 auto}}
+
+/* selo que segue o cursor */
+.fresco{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:84px;height:84px;border-radius:50%;background:var(--cor-destaque);color:var(--cor-papel);border:2.5px solid var(--cor-tinta);box-shadow:4px 4px 0 var(--cor-tinta);display:grid;place-items:center;font-family:var(--ff-display);font-size:15px;text-shadow:.06em .06em 0 var(--cor-tinta);opacity:0}
+@media (hover:none),(pointer:coarse){.fresco{display:none}}
+
+@media (prefers-reduced-motion:reduce){.selo svg,.aberto i{animation:none}.pimenta.diablo .pimenta__grau{animation:none}}
+</style>
+</head>
+<body>
+<a class="sr" href="#cardapio">Pular para o cardápio</a>
+
+<!-- ===== 00 ABERTURA ===== -->
+<div class="abertura" aria-hidden="true">
+  <div class="abertura__palco">
+    <svg class="taco" viewBox="0 0 320 220" fill="none" stroke="#1C140F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <!-- tortilha -->
+      <g data-passo="1" data-jeito="sobe">
+        <path d="M22 150 A138 138 0 0 1 298 150 Q298 160 288 160 L32 160 Q22 160 22 150 Z" fill="#F4C430"/>
+        <g fill="#C98A12" stroke="none"><circle cx="70" cy="132" r="5"/><circle cx="118" cy="98" r="4"/><circle cx="250" cy="128" r="5"/><circle cx="208" cy="92" r="4"/><circle cx="160" cy="140" r="4"/></g>
+      </g>
+      <!-- carne -->
+      <g data-passo="2" data-jeito="cai" fill="#8B3A1A">
+        <path d="M58 112 q14 -26 40 -24 q8 -16 30 -10 q20 -14 40 -2 q22 -10 42 6 q22 -2 30 22 q-10 8 -30 4 q-18 10 -38 2 q-22 10 -44 0 q-20 8 -38 -2 q-20 6 -32 4 z"/>
+      </g>
+      <!-- cebola e coentro -->
+      <g data-passo="3" data-jeito="estala" stroke-width="5">
+        <rect x="86" y="70" width="16" height="16" rx="3" fill="#FFF1D6" transform="rotate(-12 94 78)"/>
+        <rect x="150" y="58" width="16" height="16" rx="3" fill="#FFF1D6" transform="rotate(10 158 66)"/>
+        <rect x="214" y="70" width="16" height="16" rx="3" fill="#FFF1D6" transform="rotate(-6 222 78)"/>
+        <path d="M118 70 q8 -22 22 -16 q-2 14 -22 16z" fill="#3E9B4F"/>
+        <path d="M186 64 q14 -18 26 -6 q-8 12 -26 6z" fill="#3E9B4F"/>
+        <path d="M240 86 q18 -10 24 4 q-12 8 -24 -4z" fill="#3E9B4F"/>
+      </g>
+      <!-- limão -->
+      <g data-passo="4" data-jeito="desce">
+        <path d="M262 40 a34 34 0 0 1 -48 48 z" fill="#9BC53D"/>
+        <path d="M256 46 a26 26 0 0 1 -36 36" stroke-width="4" fill="#D8EFA0"/>
+      </g>
+    </svg>
+    <div class="abertura__legenda"><span>Esquentando a tortilha…</span><span>Carne no comal…</span><span>Cebola e coentro…</span><span>¡Provecho!</span></div>
+  </div>
+  <svg class="abertura__onda" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0H1440V40C1300 110 1160 110 1020 60C880 10 740 10 600 60C460 110 320 110 180 60C110 35 50 30 0 45Z"/></svg>
+</div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <a class="nav__logo" href="#topo" aria-label="Comal, voltar ao topo">COMAL <small>taqueria</small></a>
+  <nav class="nav__pilulas" aria-label="Seções"><a href="#cardapio">Cardápio</a><a href="#dia">O dia</a><a href="#pimenta">Pimenta</a></nav>
+  <a class="botao botao--tinta" href="#visitar">Fazer pedido</a>
+</header>
+
+<main>
+<!-- ===== 01 HERO ===== -->
+<section class="hero" id="topo" data-forma="picado">
+  <canvas class="petalas" data-camada="0" aria-hidden="true"></canvas>
+  <h1 class="hero__palavra display" data-fit="0.95" aria-label="Comal"><span aria-hidden="true">C</span><span aria-hidden="true">O</span><span aria-hidden="true">M</span><span aria-hidden="true">A</span><span aria-hidden="true">L</span></h1>
+  <canvas class="petalas" data-camada="1" aria-hidden="true"></canvas>
+  <img class="recorte hero__tacos" src="img/tacos.webp" width="1000" height="1021" alt="Três tacos de milho com carne, cebola, coentro e limão, vistos de cima" fetchpriority="high" data-fresco>
+  <img class="recorte hero__nachos" src="img/nachos.webp" width="720" height="780" alt="Nachos com queijo derretido e pico de gallo" data-arrasta>
+  <img class="recorte hero__pimenta1" src="img/pimenta.webp" width="640" height="183" alt="" data-arrasta>
+  <img class="recorte hero__pimenta2" src="img/pimenta.webp" width="640" height="183" alt="" data-arrasta>
+  <span class="etiqueta">Tortilha feita no dia</span>
+  <div class="selo" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text><textPath href="#circ">TACO · SALSA · COMAL · TACO · SALSA · COMAL ·</textPath></text></svg>
+    <b>¡Pica!</b>
+  </div>
+  <canvas class="petalas" data-camada="3" aria-hidden="true"></canvas>
+  <div class="hero__moldura" aria-hidden="true"><span class="m1">01 — 06</span><span class="m2">Tacos · salsas · comal</span><span class="m3">Taqueria de bairro</span><span class="m4">São Paulo · conceito</span></div>
+  <div class="hero__rodape">
+    <p class="hero__frase">Tortilha prensada de manhã, carne virando no comal ao meio-dia e salsa no grau que você aguenta.</p>
+    <div class="hero__acao"><span class="aberto"><i></i>Ter a dom, das 12h às 23h</span><a class="botao" href="#cardapio">Ver cardápio</a></div>
+  </div>
+</section>
+
+<!-- ===== 02 FAIXAS ===== -->
+<div class="faixas" aria-hidden="true">
+  <div class="faixa faixa--tinta"><div class="faixa__trilho" data-faixa>
+    <span class="faixa__item">Al pastor <img src="img/mini/pastor.webp" alt="" width="120" height="120"></span>
+    <span class="faixa__item">Carnitas <img src="img/mini/carnitas.webp" alt="" width="120" height="120"></span>
+    <span class="faixa__item">Taco de peixe <img src="img/mini/peixe.webp" alt="" width="120" height="120"></span>
+    <span class="faixa__item">Burrito <img src="img/mini/burrito.webp" alt="" width="120" height="120"></span>
+    <span class="faixa__item">Quesadilla <img src="img/mini/quesadilla.webp" alt="" width="120" height="120"></span>
+    <span class="faixa__item">Nachos <img src="img/mini/nachos.webp" alt="" width="120" height="120"></span>
+    <span class="faixa__item">Churros <img src="img/mini/churros.webp" alt="" width="120" height="120"></span>
+    <span class="faixa__item">Tamarindo <img src="img/mini/tamarindo.webp" alt="" width="120" height="120"></span>
+  </div></div>
+  <div class="faixa faixa--papel"><div class="faixa__trilho" data-faixa data-volta></div></div>
+</div>
+
+<!-- ===== 03 O DIA ===== -->
+<section class="dia" id="dia" aria-label="O dia no Comal">
+  <div class="dia__palco">
+    <div class="dia__textos">
+      <article class="hora" data-cor="fria" data-texto="papel" data-num="acento" data-num-sombra="tinta">
+        <p class="hora__num">09h</p><h3>A masa acorda</h3>
+        <p>O milho cozido na véspera vira massa, e a massa vira tortilha na prensa, uma de cada vez.</p>
+      </article>
+      <article class="hora" data-cor="papel" data-texto="tinta" data-num="quente" data-num-sombra="tinta">
+        <p class="hora__num">12h</p><h3>O comal esquenta</h3>
+        <p>A carne vira na chapa, o limão é cortado na hora e a fila começa pela calçada.</p>
+      </article>
+      <article class="hora" data-cor="acento" data-texto="tinta" data-num="fria" data-num-sombra="tinta">
+        <p class="hora__num">16h</p><h3>Tamarindo gelado</h3>
+        <p>A tarde é de agua fresca no copo grande e do carrinho estacionado na porta.</p>
+      </article>
+      <article class="hora" data-cor="tinta" data-texto="papel" data-num="quente" data-num-sombra="hero">
+        <p class="hora__num">23h</p><h3>Último taco</h3>
+        <p>A chapa só apaga depois do último pedido. Quem chegou no fim ganha churros pra viagem.</p>
+      </article>
+    </div>
+    <div class="dia__fotos" data-fresco>
+      <img class="dia__foto a" src="img/dia/09h-a.webp" alt="Tábua com tacos, guacamole e salsas" width="520" height="693" loading="lazy">
+      <img class="dia__foto b" src="img/dia/09h-b.webp" alt="Tacos sobre a bancada de madeira" width="520" height="693" loading="lazy">
+      <img class="dia__foto a" src="img/dia/12h-a.webp" alt="Mão espremendo limão sobre tacos" width="520" height="693" loading="lazy">
+      <img class="dia__foto b" src="img/dia/12h-b.webp" alt="Tacos de carnitas com coentro" width="520" height="693" loading="lazy">
+      <img class="dia__foto a" src="img/dia/16h-a.webp" alt="Carrinho de comida azul estacionado na rua" width="520" height="693" loading="lazy">
+      <img class="dia__foto b" src="img/dia/16h-b.webp" alt="Copo de tamarindo gelado com limão" width="520" height="693" loading="lazy">
+      <img class="dia__foto a" src="img/dia/23h-a.webp" alt="Molho de queijo sendo derramado sobre tacos" width="520" height="693" loading="lazy">
+      <img class="dia__foto b" src="img/dia/23h-b.webp" alt="Churros com açúcar e canela" width="520" height="693" loading="lazy">
+    </div>
+    <div class="dia__pilulas" role="group" aria-label="Horários do dia"></div>
+  </div>
+</section>
+
+<!-- ===== 04 PANORAMA ===== -->
+<section class="panorama" aria-label="As pimentas da casa">
+  <div class="panorama__palco">
+    <div class="panorama__trilho">
+      <img src="img/panorama.webp" alt="Montanha de pimentas vermelhas frescas" width="2100" height="700" loading="lazy">
+      <span class="panorama__tag" style="--x:16%;--y:18%;--r:-4deg"><b>Roja</b>árbol e tomate na brasa</span>
+      <span class="panorama__tag" style="--x:48%;--y:12%;--r:3deg"><b>Verde</b>tomatillo e coentro</span>
+      <span class="panorama__tag" style="--x:80%;--y:20%;--r:-2deg"><b>Habanero</b>só pra quem pede</span>
+    </div>
+    <div class="panorama__veu"></div>
+    <div class="panorama__titulo"><span class="display" data-fit="0.9">¡Provecho!</span><p>É o "bom apetite" de lá. Aqui, ele vem com três salsas na mesa e uma quarta escondida no balcão.</p></div>
+  </div>
+</section>
+
+<!-- ===== 05 CARDÁPIO ===== -->
+<section class="cardapio" id="cardapio" aria-label="Cardápio">
+  <div class="cardapio__palco">
+    <span class="cardapio__palavra display" data-fit="0.94" aria-hidden="true">TACOS</span>
+    <div class="cardapio__cab"><h2>O cardápio</h2><p>Tortilha de milho, recheio no comal e limão em todo prato. Preços do conceito.</p></div>
+    <div class="cardapio__fila" data-fresco>
+      <article class="prato prato--papel"><span class="prato__selo">Mais pedido</span><img src="img/menu/pastor.webp" alt="Tacos al pastor com limão" width="540" height="540" loading="lazy"><h3>Al pastor <span>R$ 34</span></h3><p class="prato__info">3 tacos</p><p class="prato__desc">Porco no tempero de achiote, abacaxi tostado, cebola e coentro.</p></article>
+      <article class="prato prato--quente"><img src="img/menu/carnitas.webp" alt="Tacos de carnitas" width="540" height="540" loading="lazy"><h3>Carnitas <span>R$ 34</span></h3><p class="prato__info">3 tacos</p><p class="prato__desc">Porco cozido devagar e dourado no comal, com salsa verde.</p></article>
+      <article class="prato prato--acento"><img src="img/menu/peixe.webp" alt="Taco de peixe com repolho roxo" width="540" height="540" loading="lazy"><h3>De peixe <span>R$ 38</span></h3><p class="prato__info">2 tacos</p><p class="prato__desc">Peixe empanado, repolho roxo, milho e creme de limão.</p></article>
+      <article class="prato prato--hero"><img src="img/menu/burrito.webp" alt="Burrito cortado ao meio" width="540" height="540" loading="lazy"><h3>Burrito <span>R$ 42</span></h3><p class="prato__info">1 inteiro</p><p class="prato__desc">Feijão preto, arroz, carne, queijo e pico de gallo na tortilha de trigo.</p></article>
+      <article class="prato prato--papel"><img src="img/menu/quesadilla.webp" alt="Quesadilla tostada" width="540" height="540" loading="lazy"><h3>Quesadilla <span>R$ 32</span></h3><p class="prato__info">4 pedaços</p><p class="prato__desc">Queijo derretido, frango desfiado e pimentão, tostada na chapa.</p></article>
+      <article class="prato prato--quente"><img src="img/menu/nachos.webp" alt="Nachos com queijo" width="540" height="540" loading="lazy"><h3>Nachos <span>R$ 36</span></h3><p class="prato__info">serve 2</p><p class="prato__desc">Totopos, queijo, carne moída, jalapeño e pico de gallo.</p></article>
+      <article class="prato prato--acento"><img src="img/menu/churros.webp" alt="Churros com doce de leite" width="540" height="540" loading="lazy"><h3>Churros <span>R$ 22</span></h3><p class="prato__info">6 unidades</p><p class="prato__desc">Açúcar e canela, com doce de leite quente pra molhar.</p></article>
+      <article class="prato prato--hero"><img src="img/menu/tamarindo.webp" alt="Copo de tamarindo gelado" width="540" height="540" loading="lazy"><h3>Tamarindo <span>R$ 14</span></h3><p class="prato__info">500 ml</p><p class="prato__desc">Agua fresca da casa, gelada e com limão.</p></article>
+    </div>
+    <div class="cardapio__pe"><a class="botao botao--acento" href="#pimenta">Agora escolha a pimenta</a></div>
+  </div>
+</section>
+
+<!-- ===== 06 PIMENTÔMETRO ===== -->
+<section class="pimenta" id="pimenta" aria-labelledby="pimenta-titulo">
+  <canvas class="pimenta__brasa" aria-hidden="true"></canvas>
+  <div class="pimenta__cab"><h2 id="pimenta-titulo">Pimentômetro</h2><p>Arraste a pimenta até onde você aguenta. A gente separa a salsa certa e anota na sua comanda.</p></div>
+  <span class="pimenta__grau display" data-fit="0.92" aria-hidden="true">SUAVE</span>
+  <div class="pimenta__trilha">
+    <div class="pimenta__linha"></div>
+    <div class="pimenta__puxador" role="slider" tabindex="0" aria-label="Quanto de pimenta você aguenta" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Suave"><img src="img/pimenta.webp" alt="" width="640" height="183"></div>
+  </div>
+  <ul class="pimenta__niveis"></ul>
+  <div class="pimenta__resultado" aria-live="polite">
+    <img src="img/dia/09h-a.webp" alt="" width="520" height="693">
+    <div><h3>Pico de gallo</h3><p>Tomate, cebola, coentro e limão. Fresco, sem ardor nenhum.</p></div>
+  </div>
+</section>
+
+<!-- ===== 07 AVISOS + FECHO ===== -->
+<div class="avisos" aria-hidden="true">
+  <div class="faixa faixa--tinta"><div class="faixa__trilho" data-faixa data-sentido="-1">
+    <span class="faixa__item">Limão em todo prato ·</span><span class="faixa__item">Tortilha feita no dia ·</span><span class="faixa__item">Três salsas na mesa ·</span><span class="faixa__item">A quarta é no balcão ·</span>
+  </div></div>
+</div>
+<section class="fecho" id="visitar" aria-label="Visitar e pedir">
+  <div class="fecho__grade">
+    <img class="fecho__churros" src="img/churros.webp" alt="Churros com açúcar e canela e um potinho de doce de leite" width="820" height="587" loading="lazy" data-fresco>
+    <div>
+      <p class="fecho__chamada">Senta, pede e escolhe a salsa.</p>
+      <div class="comanda">
+        <div class="comanda__topo"><span class="comanda__marca">COMAL</span><span class="comanda__mesa">MESA 12</span></div>
+        <dl>
+          <div><dt>Terça a sexta</dt><dd>12h às 23h</dd></div>
+          <div><dt>Sábado e domingo</dt><dd>12h à 0h</dd></div>
+          <div><dt>Segunda</dt><dd>fechado</dd></div>
+          <div><dt>Retirada no balcão</dt><dd>todos os dias</dd></div>
+        </dl>
+        <p class="comanda__salsa">Sua salsa: <span data-salsa>Pico de gallo (suave)</span></p>
+        <div class="comanda__links"><a href="#cardapio">Cardápio</a><a href="#dia">O dia</a><a href="#pimenta">Pimentômetro</a></div>
+        <a class="botao botao--tinta" style="width:100%" href="https://wa.me/5511964650141?text=Oi%2C%20GuDev!%20Vi%20o%20conceito%20Comal%20e%20quero%20um%20site%20assim%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site assim</a>
+        <p class="comanda__fim">¡Gracias! Volte com fome.</p>
+        <p class="comanda__aviso">Conceito GuDev: marca, preços e horários fictícios.</p>
+      </div>
+    </div>
+  </div>
+  <span class="fecho__palavra display" data-fit="0.98" aria-hidden="true">COMAL</span>
+</section>
+</main>
+<footer class="creditos">© 2026 Comal · conceito feito pela GuDev, "Sites que vendem." · Fotos: Unsplash (licença Unsplash) · Fontes Bowlby One e Archivo (OFL)</footer>
+<div class="fresco" aria-hidden="true">¡Fresco!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var html=document.documentElement;
+var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mouse=matchMedia('(hover: hover) and (pointer: fine)').matches;
+var celular=function(){return innerWidth<=760};
+var css=getComputedStyle(html);
+var cor=function(n){return css.getPropertyValue('--cor-'+n).trim()||n};
+
+// Sem GSAP (bloqueado ou offline): mostra tudo parado e funcional
+if(!window.gsap||!window.ScrollTrigger){
+  html.classList.add('pronto');
+  $$('.taco [data-passo]').forEach(function(e){e.style.opacity=1});
+  $$('.dia__foto').slice(0,2).forEach(function(e){e.style.opacity=1});
+  $$('.hora').forEach(function(h,i){if(i)h.style.display='none'});
+  
+  return;
+}
+gsap.registerPlugin(ScrollTrigger);
+
+// ===== Rolagem suave (Lenis no relógio do GSAP) =====
+var lenis=null;
+if(window.Lenis&&!reduz){
+  lenis=new Lenis({lerp:.1,smoothWheel:true});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(function(t){lenis.raf(t*1000)});
+  gsap.ticker.lagSmoothing(0);
+}
+var navegando=false;
+function rolaPara(alvo,dur){
+  var y=typeof alvo==='number'?alvo:alvo.getBoundingClientRect().top+scrollY;
+  if(lenis){navegando=true;lenis.scrollTo(y,{duration:dur||1.1,force:true,onComplete:function(){navegando=false}});setTimeout(function(){navegando=false},(dur||1.1)*1000+300)}
+  else scrollTo({top:y,behavior:reduz?'auto':'smooth'});
+}
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+  var id=a.getAttribute('href');var alvo=id==='#topo'?document.body:$(id);if(!alvo)return;
+  e.preventDefault();rolaPara(id==='#topo'?0:alvo);
+})});
+
+// ===== Palavra que ocupa uma fração exata da largura =====
+function ajusta(){
+  $$('[data-fit]').forEach(function(el){
+    var pe=el.parentElement,ps=getComputedStyle(pe),base=pe.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight);
+    if(el.classList.contains('hero__palavra')||el.classList.contains('cardapio__palavra')||el.classList.contains('fecho__palavra'))base=document.documentElement.clientWidth;
+    el.style.fontSize='100px';
+    var w=el.getBoundingClientRect().width||1;
+    el.style.fontSize=(100*base*parseFloat(el.dataset.fit)/w)+'px';
+  });
+  posicionaEtiqueta();
+}
+function posicionaEtiqueta(){
+  var p=$('.hero__palavra'),e=$('.etiqueta'),h=$('.hero');if(!p||!e)return;
+  var r=p.getBoundingClientRect(),hr=h.getBoundingClientRect();
+  e.style.left=(r.left-hr.left+r.width*(celular()?.02:.05))+'px';
+  e.style.top=(r.bottom-hr.top-r.height*.08)+'px';
+}
+
+// ===== Faixas que correm =====
+function faixas(){
+  $$('[data-faixa]').forEach(function(tr){
+    if(tr.hasAttribute('data-volta')&&!tr.children.length){
+      var ida=$('[data-faixa]:not([data-volta])',tr.closest('.faixas'));
+      $$('.faixa__item',ida).reverse().forEach(function(it){tr.appendChild(it.cloneNode(true))});
+    }
+    var itens=$$('.faixa__item',tr),w=tr.scrollWidth,precisa=innerWidth*2.4;
+    while(w<precisa&&itens.length){itens.forEach(function(it){tr.appendChild(it.cloneNode(true))});w=tr.scrollWidth}
+    var metade=Array.prototype.slice.call(tr.children);metade.forEach(function(it){tr.appendChild(it.cloneNode(true))});
+    if(reduz)return;
+    var sentido=tr.hasAttribute('data-volta')?1:(+tr.dataset.sentido||-1);
+    gsap.fromTo(tr,{xPercent:sentido<0?0:-50},{xPercent:sentido<0?-50:0,duration:tr.scrollWidth/90,ease:'none',repeat:-1});
+  });
+}
+
+// ===== Papel picado caindo em 3 camadas =====
+function picado(){
+  if(reduz)return;
+  var hero=$('.hero'),telas=$$('.petalas',hero),vivo=true,lista=[];
+  var cores=[[cor('hero'),.0],[cor('quente'),cor('acento'),cor('destaque'),cor('papel')],[cor('papel'),cor('acento')]];
+  function escuro(c){var n=parseInt(c.slice(1),16);var r=(n>>16)*.72|0,g=(n>>8&255)*.72|0,b=(n&255)*.72|0;return 'rgb('+r+','+g+','+b+')'}
+  telas.forEach(function(cv,i){
+    var ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+    var qtd=Math.round([22,18,7][i]*(celular()?.5:1));
+    var paleta=i===0?[escuro(cor('hero'))]:cores[i];
+    var ps=[];
+    function tam(){cv.width=hero.clientWidth*dpr;cv.height=hero.clientHeight*dpr}
+    tam();addEventListener('resize',tam);
+    for(var k=0;k<qtd;k++)ps.push(nova(true));
+    function nova(inicio){return{x:Math.random(),y:inicio?Math.random():-.06,s:[7,11,17][i]*(.7+Math.random()*.6),v:[.00035,.0006,.0011][i]*(.7+Math.random()*.6),a:Math.random()*6.28,va:(Math.random()-.5)*.05,f:Math.random()*6.28,c:paleta[Math.random()*paleta.length|0],d:Math.random()*.0004}}
+    lista.push({cv:cv,ctx:ctx,ps:ps,dpr:dpr,nova:nova});
+  });
+  var rodando=false;
+  function desenha(){
+    if(!vivo){rodando=false;return}
+    rodando=true;
+    lista.forEach(function(L){
+      var c=L.ctx,W=L.cv.width,H=L.cv.height;c.clearRect(0,0,W,H);
+      L.ps.forEach(function(p,j){
+        p.y+=p.v;p.x+=Math.sin(p.f+=.02)*.0008+p.d;p.a+=p.va;
+        if(p.y>1.06)L.ps[j]=L.nova(false);
+        var vira=Math.cos(p.f*1.6);
+        c.save();c.translate(p.x*W,p.y*H);c.rotate(p.a);c.scale(1,vira);
+        var s=p.s*L.dpr;c.fillStyle=p.c;c.globalAlpha=vira<0?.75:1;
+        // bandeirinha de papel picado: retângulo com dois furos e a ponta recortada
+        c.beginPath();c.moveTo(-s,-s*.7);c.lineTo(s,-s*.7);c.lineTo(s,s*.7);c.lineTo(0,s*.35);c.lineTo(-s,s*.7);c.closePath();c.fill();
+        c.globalCompositeOperation='destination-out';c.beginPath();c.arc(-s*.4,-s*.15,s*.16,0,6.28);c.arc(s*.4,-s*.15,s*.16,0,6.28);c.fill();
+        c.restore();
+      });
+    });
+    requestAnimationFrame(desenha);
+  }
+  ScrollTrigger.create({trigger:hero,start:'top bottom',end:'bottom top',onToggle:function(s){vivo=s.isActive;if(vivo&&!rodando)desenha()}});
+  desenha();
+}
+
+// ===== Arrastar os recortes (freia ao soltar) =====
+function arrastar(){
+  if(!mouse)return;
+  $$('[data-arrasta]').forEach(function(el){
+    var tx=0,ty=0,vx=0,vy=0,lx=0,ly=0,lt=0,ativo=false,raf=0;
+    var hero=el.closest('.hero');
+    function aplica(){el.style.translate=tx+'px '+ty+'px'}
+    function limita(){
+      var hr=hero.getBoundingClientRect(),r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      if(cx<hr.left){tx+=hr.left-cx;vx=0}if(cx>hr.right){tx-=cx-hr.right;vx=0}
+      if(cy<hr.top){ty+=hr.top-cy;vy=0}if(cy>hr.bottom){ty-=cy-hr.bottom;vy=0}
+    }
+    el.addEventListener('pointerenter',function(){if(!ativo)gsap.to(el,{scale:1.04,duration:.3,ease:'back.out(3)'})});
+    el.addEventListener('pointerleave',function(){if(!ativo)gsap.to(el,{scale:1,duration:.3})});
+    el.addEventListener('pointerdown',function(e){
+      e.preventDefault();ativo=true;cancelAnimationFrame(raf);el.setPointerCapture(e.pointerId);el.classList.add('segurando');
+      lx=e.clientX;ly=e.clientY;lt=performance.now();vx=vy=0;gsap.to(el,{scale:1.08,duration:.25,ease:'back.out(3)'});
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!ativo)return;var t=performance.now(),dt=Math.max(t-lt,8);
+      var dx=e.clientX-lx,dy=e.clientY-ly,cap=function(v){return Math.max(-22,Math.min(22,v))};tx+=dx;ty+=dy;vx=cap(dx/dt*16);vy=cap(dy/dt*16);lx=e.clientX;ly=e.clientY;lt=t;aplica();limita();aplica();
+    });
+    function solta(){
+      if(!ativo)return;ativo=false;el.classList.remove('segurando');gsap.to(el,{scale:1,duration:.4,ease:'back.out(2)'});
+      (function freia(){vx*=.9;vy*=.9;tx+=vx;ty+=vy;limita();aplica();if(Math.abs(vx)+Math.abs(vy)>.2)raf=requestAnimationFrame(freia)})();
+    }
+    el.addEventListener('pointerup',solta);el.addEventListener('pointercancel',solta);
+  });
+}
+
+// ===== Selo "¡Fresco!" que segue o cursor sobre as fotos =====
+function fresco(){
+  if(!mouse||reduz)return;
+  var s=$('.fresco');gsap.set(s,{scale:0,rotate:-12,opacity:1});var x=gsap.quickTo(s,'x',{duration:.35,ease:'power3'}),y=gsap.quickTo(s,'y',{duration:.35,ease:'power3'});
+  addEventListener('pointermove',function(e){x(e.clientX-42);y(e.clientY-42)});
+  $$('[data-fresco]').forEach(function(a){
+    a.addEventListener('pointerenter',function(){gsap.to(s,{scale:1,rotate:-12,duration:.35,ease:'back.out(3)'})});
+    a.addEventListener('pointerleave',function(){gsap.to(s,{scale:0,duration:.2})});
+  });
+}
+
+// ===== Abertura: o taco se monta em 4 passos =====
+function abertura(){
+  return new Promise(function(fim){
+    var ab=$('.abertura');
+    if(html.classList.contains('pronto')){if(ab)ab.remove();fim();return}
+    html.classList.add('travado');if(lenis)lenis.stop();
+    var tl=gsap.timeline({delay:.25}),legendas=$$('.abertura__legenda span');
+    $$('.taco [data-passo]').sort(function(a,b){return a.dataset.passo-b.dataset.passo}).forEach(function(p,i){
+      var j=p.dataset.jeito,de={opacity:0,transformOrigin:'50% 100%'};
+      if(j==='sobe')de.y=60;if(j==='cai')de.y=-140;if(j==='desce')de.y=-90;if(j==='estala'){de.scale=0;de.transformOrigin='50% 50%'}
+      var dur=i===0?.55:.5;
+      tl.fromTo(p,de,{opacity:1,y:0,scale:1,duration:dur,ease:j==='cai'?'bounce.out':'back.out(2.4)'},i?'+=.12':0);
+      if(i){tl.to(legendas[i-1],{opacity:0,y:-14,duration:.2},'<').fromTo(legendas[i],{opacity:0,y:14},{opacity:1,y:0,duration:.25},'<.08')}
+    });
+    tl.to('.taco',{rotate:-4,duration:.12,yoyo:true,repeat:3,ease:'sine.inOut',transformOrigin:'50% 90%'});
+    var fontes=document.fonts?document.fonts.ready:Promise.resolve();
+    var foto=new Promise(function(r){var i=$('.hero__tacos');if(i.complete)r();else{i.onload=r;i.onerror=r}});
+    Promise.all([fontes,foto,new Promise(function(r){setTimeout(r,2700)})]).then(function(){
+      ajusta();
+      gsap.to(ab,{yPercent:-118,duration:1,ease:'power3.inOut',onComplete:function(){ab.remove();html.classList.remove('travado');if(lenis)lenis.start();ScrollTrigger.refresh()}});
+      setTimeout(fim,450);
+    });
+  });
+}
+
+// ===== Entrada e parallax do hero =====
+var ENTRADA=[ // seletor, de onde vem, quando
+  ['.hero__tacos',{y:-innerHeight*.9,rotate:-40,ease:'back.out(1.3)',duration:1.1},.2],
+  ['.hero__nachos',{x:-innerWidth*.4,rotate:-30,duration:.9},.45],
+  ['.hero__pimenta1',{x:innerWidth*.45,rotate:40,duration:.9},.55],
+  ['.hero__pimenta2',{x:-innerWidth*.5,rotate:-60,duration:.9},.62],
+  ['.etiqueta',{scale:0,duration:.5,ease:'back.out(3)'},.85],
+  ['.selo',{scale:0,rotate:-90,duration:.6,ease:'back.out(3)'},.95],
+  ['.hero__rodape',{y:40,opacity:0,duration:.6,ease:'power3.out'},.9]
+];
+var PARALLAX=[ // seletor, onde termina quando o hero sai
+  ['.hero__palavra',{yPercent:-18}],['.hero__tacos',{y:-160,rotate:8}],['.hero__nachos',{y:-260,rotate:-20}],
+  ['.hero__pimenta1',{y:-340,rotate:30}],['.hero__pimenta2',{y:-120,rotate:-40}],['.selo',{y:-220,rotate:120}],['.etiqueta',{y:-60}]
+];
+function entradaHero(){
+  if(html.classList.contains('pronto'))return;
+  gsap.from('.hero__palavra span',{yPercent:110,opacity:0,stagger:.07,duration:.8,ease:'back.out(1.6)'});
+  ENTRADA.forEach(function(l){var el=$(l[0]);if(!el)return;var de=Object.assign({ease:'back.out(1.6)'},l[1]);de.delay=l[2];gsap.from(el,de)});
+}
+function parallax(){
+  if(reduz)return;
+  PARALLAX.forEach(function(l){var el=$(l[0]);if(!el)return;
+    gsap.to(el,Object.assign({ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.5}},l[1]));
+  });
+}
+
+// ===== O dia: uma hora por gesto descendo =====
+var diaST=null;
+function dia(){
+  var sec=$('.dia'),palco=$('.dia__palco'),horas=$$('.hora',sec),fotos=$$('.dia__foto',sec),pil=$('.dia__pilulas'),nav=$('.nav');
+  var n=horas.length,ativa=-1;
+  var papel=function(v){return v.charAt(0)==='#'?v:cor(v)};
+  var dados=horas.map(function(h){return{bg:papel(h.dataset.cor),txt:papel(h.dataset.texto),num:papel(h.dataset.num),sombra:papel(h.dataset.numSombra)}});
+  horas.forEach(function(h,i){
+    h.style.setProperty('--txt',dados[i].txt);h.style.setProperty('--num',dados[i].num);h.style.setProperty('--num-sombra',dados[i].sombra);
+    var b=document.createElement('button');b.type='button';b.textContent=$('.hora__num',h).textContent;b.setAttribute('aria-label','Ir para '+b.textContent);
+    b.addEventListener('click',function(){if(diaST)rolaPara(diaST.start+(diaST.end-diaST.start)*i/(n-1),.9)});
+    pil.appendChild(b);
+  });
+  var botoes=$$('button',pil);
+  function marca(i){
+    if(i===ativa)return;ativa=i;
+    botoes.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
+    sec.style.setProperty('--txtatual',dados[i].txt);sec.style.setProperty('--bgatual',dados[i].bg);
+    horas.forEach(function(h,k){h.setAttribute('aria-hidden',k===i?'false':'true')});
+  }
+  gsap.set(horas.slice(1),{autoAlpha:0,y:80});
+  gsap.set([fotos[0],fotos[1]],{opacity:1});
+  sec.style.setProperty('--bg',dados[0].bg);marca(0);
+  var tl=gsap.timeline({defaults:{ease:'power2.inOut'}});
+  for(var i=1;i<n;i++){
+    var t=i-1;
+    tl.to(sec,{'--bg':dados[i].bg,duration:1},t)
+      .to(horas[i-1],{autoAlpha:0,y:-90,duration:.5},t)
+      .fromTo(horas[i],{autoAlpha:0,y:90},{autoAlpha:1,y:0,duration:.5},t+.45)
+      .to([fotos[2*i-2],fotos[2*i-1]],{opacity:0,rotate:'+=24',scale:.85,filter:'blur(10px)',duration:.55,stagger:.06},t)
+      .fromTo([fotos[2*i],fotos[2*i+1]],{opacity:0,rotate:'-=24',scale:.85,filter:'blur(10px)'},{opacity:1,rotate:'+=24',scale:1,filter:'blur(0px)',duration:.55,stagger:.06},t+.4);
+  }
+  diaST=ScrollTrigger.create({
+    trigger:sec,pin:palco,start:'top top',end:function(){return '+='+innerHeight*(n-1)},scrub:.4,animation:tl,
+    snap:(lenis&&mouse)?false:{snapTo:1/(n-1),duration:{min:.2,max:.5},delay:.05,ease:'power2.inOut'},
+    onUpdate:function(s){
+      var i=Math.min(n-1,Math.round(s.progress*(n-1)));marca(i);
+      nav.classList.toggle('sobre-escuro',s.isActive&&i===n-1);
+    },
+    onToggle:function(s){if(!s.isActive)nav.classList.remove('sobre-escuro')}
+  });
+  if(!lenis||!mouse)return;
+  // roda/trackpad: cada gesto para baixo leva exatamente à hora seguinte; subir é livre
+  var ocupado=false,ultimo=0,estacionou=false;
+  addEventListener('wheel',function(e){
+    var agora=performance.now(),continua=agora-ultimo<170;ultimo=agora;
+    if(e.ctrlKey||e.deltaY<=0||navegando)return;
+    var y=lenis.scroll,s=diaST.start,en=diaST.end;
+    if(y<s-6||y>=en-6){estacionou=false;return}
+    e.preventDefault();e.stopImmediatePropagation();
+    if(ocupado)return;
+    var seg=(en-s)/(n-1),atual=Math.max(0,Math.min(n-1,Math.round((y-s)/seg)));
+    if(continua){
+      // sobra do mesmo gesto: só segura na hora em que está (cancela o embalo de quem chegou rápido)
+      if(!estacionou){estacionou=true;lenis.scrollTo(s+atual*seg,{duration:.45,force:true})}
+      return;
+    }
+    estacionou=true;var prox=Math.min(n-1,atual+1);
+    ocupado=true;lenis.scrollTo(s+prox*seg,{duration:.9,force:true,easing:function(x){return 1-Math.pow(1-x,3)}});
+    setTimeout(function(){ocupado=false},950);
+  },{capture:true,passive:false});
+  // quem chega de cima rolando rápido para na primeira hora
+  var antes=0;
+  lenis.on('scroll',function(l){
+    var s=diaST.start;
+    if(!navegando&&antes<s-2&&l.scroll>s+30&&l.scroll<diaST.end&&l.direction>0&&!ocupado){ocupado=true;lenis.scrollTo(s,{duration:.45,force:true});setTimeout(function(){ocupado=false},500)}
+    antes=l.scroll;
+  });
+}
+
+// ===== Panorama correndo de lado =====
+function panorama(){
+  var palco=$('.panorama__palco'),tr=$('.panorama__trilho'),tags=$$('.panorama__tag',tr);
+  gsap.set(tags,{scale:0});
+  var dist=function(){return Math.max(0,tr.offsetWidth-palco.clientWidth)};
+  gsap.to(tr,{x:function(){return -dist()},ease:'none',
+    onUpdate:function(){tags.forEach(function(t){
+      var r=t.getBoundingClientRect(),dentro=r.left<innerWidth*.86;
+      if(dentro&&!t._viva){t._viva=1;gsap.to(t,{scale:1,duration:.5,ease:'back.out(3)',overwrite:true})}
+      else if(!dentro&&t._viva){t._viva=0;gsap.to(t,{scale:0,duration:.25,overwrite:true})}
+    })},
+    scrollTrigger:{trigger:'.panorama',pin:palco,start:'top top',end:function(){return '+='+dist()},scrub:.5,invalidateOnRefresh:true}});
+}
+
+// ===== Cardápio: cards atravessam a palavra =====
+function cardapio(){
+  var palco=$('.cardapio__palco'),fila=$('.cardapio__fila'),cards=$$('.prato',fila);
+  var de=function(){return celular()?0:innerWidth*.55};
+  var ate=function(){return -(fila.scrollWidth-innerWidth)};
+  gsap.fromTo(fila,{x:de},{x:ate,ease:'none',scrollTrigger:{trigger:'.cardapio',pin:palco,start:'top top',end:function(){return '+='+(fila.scrollWidth+de()-innerWidth*.4)},scrub:.6,invalidateOnRefresh:true,
+    onUpdate:function(s){if(reduz)return;var v=s.getVelocity()/220;cards.forEach(function(c,i){gsap.to(c,{rotate:(i%2?3:-3)+Math.max(-9,Math.min(9,v))*(i%2?1:-1)+Math.sin(s.progress*12+i)*2.2,duration:.4,overwrite:true})})}}});
+  gsap.from('.cardapio__palavra',{yPercent:40,opacity:0,scrollTrigger:{trigger:'.cardapio',start:'top 85%',end:'top 20%',scrub:.5}});
+}
+
+// ===== Pimentômetro =====
+var NIVEIS=[
+  {nome:'Suave',grau:'SUAVE',bg:'papel',txt:'tinta',gcor:'quente',salsa:'Pico de gallo',desc:'Tomate, cebola, coentro e limão. Fresco, sem ardor nenhum.',foto:'.dia__fotos img:nth-child(1)'},
+  {nome:'Média',grau:'MÉDIA',bg:'acento',txt:'tinta',gcor:'fria',salsa:'Salsa verde',desc:'Tomatillo, coentro e jalapeño. Arde um pouco e passa rápido.',foto:'.cardapio__fila .prato:nth-child(2) img'},
+  {nome:'Brava',grau:'BRAVA',bg:'quente',txt:'tinta',gcor:'papel',salsa:'Roja de árbol',desc:'Pimenta árbol e tomate na brasa. Esquenta a boca e pede outro taco.',foto:'.cardapio__fila .prato:nth-child(1) img'},
+  {nome:'Muito brava',grau:'MUY BRAVA',bg:'brava',txt:'papel',gcor:'acento',salsa:'Chipotle defumado',desc:'Defumada, encorpada e demorada. Melhor com tamarindo do lado.',foto:'.cardapio__fila .prato:nth-child(6) img'},
+  {nome:'Diablo',grau:'¡DIABLO!',bg:'tinta',txt:'papel',gcor:'brava',salsa:'Habanero com manga',desc:'A quarta salsa, a do balcão. Só sai com a sua assinatura na comanda.',foto:'.cardapio__fila .prato:nth-child(8) img'}
+];
+function pimenta(){
+  var sec=$('.pimenta'),tri=$('.pimenta__trilha'),pux=$('.pimenta__puxador'),grau=$('.pimenta__grau'),ul=$('.pimenta__niveis');
+  var res=$('.pimenta__resultado'),rimg=$('img',res),rh=$('h3',res),rp=$('p',res),salsaCom=$('[data-salsa]');
+  var v=0,nivel=-1,segura=false,avisos=$('.avisos'),nav=$('.nav'),noEscuro=false,noTopo=false;
+  function navEscuro(){nav.classList.toggle('sobre-escuro',noEscuro&&noTopo)}
+  ScrollTrigger.create({trigger:sec,start:'top 60px',end:'bottom 60px',onToggle:function(st){noTopo=st.isActive;navEscuro()}});
+  NIVEIS.forEach(function(n,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=n.nome;b.addEventListener('click',function(){vaiPara(i,true)});li.appendChild(b);ul.appendChild(li)});
+  var bts=$$('button',ul);
+  function mistura(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);var r=(A>>16)+((B>>16)-(A>>16))*t,g=(A>>8&255)+((B>>8&255)-(A>>8&255))*t,bl=(A&255)+((B&255)-(A&255))*t;return 'rgb('+(r|0)+','+(g|0)+','+(bl|0)+')'}
+  function pinta(){
+    var w=tri.clientWidth;pux.style.left=(v/4*w)+'px';pux.style.rotate=(-8+v*5)+'deg';
+    var i=Math.min(3,Math.floor(v)),t=v-i;
+    var fundo=mistura(cor(NIVEIS[i].bg),cor(NIVEIS[Math.min(4,i+1)].bg),t);sec.style.setProperty('--bg',fundo);if(avisos)avisos.style.setProperty('--antes',fundo);
+    var escuro=v>3.4;if(escuro!==noEscuro){noEscuro=escuro;navEscuro()}
+    var n=Math.round(v);
+    if(n!==nivel){nivel=n;var N=NIVEIS[n];
+      sec.style.setProperty('--txt',cor(N.txt));sec.style.setProperty('--grau',cor(N.gcor));
+      grau.textContent=N.grau;ajustaUm(grau);
+      if(!reduz)gsap.fromTo(grau,{scale:.92},{scale:1,duration:.35,ease:'back.out(3)'});
+      rh.textContent=N.salsa;rp.textContent=N.desc;var f=$(N.foto);if(f)rimg.src=f.currentSrc||f.src;
+      salsaCom.textContent=N.salsa+' ('+N.nome.toLowerCase()+')';
+      pux.setAttribute('aria-valuenow',n);pux.setAttribute('aria-valuetext',N.nome+': '+N.salsa);
+      bts.forEach(function(b,k){b.setAttribute('aria-pressed',k===n?'true':'false')});
+      sec.classList.toggle('diablo',n===4);
+      if(n>=3)fagulhas(n===4?40:16);
+    }
+  }
+  function ajustaUm(el){var pe=el.parentElement,ps=getComputedStyle(pe);el.style.fontSize='100px';var w=el.getBoundingClientRect().width||1;el.style.fontSize=(100*(pe.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight))*parseFloat(el.dataset.fit)/w)+'px'}
+  function vaiPara(i,anima){var o={v:v};gsap.to(o,{v:i,duration:anima&&!reduz?.5:0,ease:'back.out(1.4)',onUpdate:function(){v=o.v;pinta()}})}
+  function doPonteiro(x){var r=tri.getBoundingClientRect();v=Math.max(0,Math.min(4,(x-r.left)/r.width*4));pinta()}
+  pux.addEventListener('pointerdown',function(e){e.preventDefault();segura=true;pux.setPointerCapture(e.pointerId);pux.classList.add('segurando');gsap.killTweensOf(pux)});
+  pux.addEventListener('pointermove',function(e){if(segura)doPonteiro(e.clientX)});
+  function solta(){if(!segura)return;segura=false;pux.classList.remove('segurando');vaiPara(Math.round(v),true)}
+  pux.addEventListener('pointerup',solta);pux.addEventListener('pointercancel',solta);
+  tri.addEventListener('pointerdown',function(e){if(e.target===pux||pux.contains(e.target))return;doPonteiro(e.clientX);vaiPara(Math.round(v),true)});
+  pux.addEventListener('keydown',function(e){
+    var k=e.key,n=Math.round(v);
+    if(k==='ArrowRight'||k==='ArrowUp'){n=Math.min(4,n+1)}else if(k==='ArrowLeft'||k==='ArrowDown'){n=Math.max(0,n-1)}else if(k==='Home'){n=0}else if(k==='End'){n=4}else return;
+    e.preventDefault();vaiPara(n,true);
+  });
+  addEventListener('resize',pinta);
+  // fagulhas de pimenta no fundo
+  var cv=$('.pimenta__brasa'),ctx=cv.getContext('2d'),ps=[],rodando=false,dpr=Math.min(devicePixelRatio||1,2);
+  function fagulhas(q){
+    if(reduz)return;cv.width=sec.clientWidth*dpr;cv.height=sec.clientHeight*dpr;
+    var r=pux.getBoundingClientRect(),sr=sec.getBoundingClientRect();
+    for(var k=0;k<q;k++)ps.push({x:(r.left+r.width*.7-sr.left)*dpr,y:(r.top+r.height/2-sr.top)*dpr,vx:(Math.random()-.3)*9*dpr,vy:(-Math.random()*10-3)*dpr,s:(2+Math.random()*5)*dpr,v:1,c:[cor('acento'),cor('quente'),cor('brava')][k%3]});
+    if(!rodando){rodando=true;anda()}
+  }
+  function anda(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ps=ps.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35*dpr;p.v-=.018;ctx.globalAlpha=Math.max(0,p.v);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,6.28);ctx.fill();return p.v>0});
+    if(ps.length)requestAnimationFrame(anda);else{rodando=false;ctx.clearRect(0,0,cv.width,cv.height)}
+  }
+  pinta();
+}
+
+// ===== Fecho: churros entram e a comanda imprime =====
+function fecho(){
+  if(reduz)return;
+  gsap.from('.fecho__churros',{x:-160,rotate:-30,opacity:0,ease:'back.out(1.4)',duration:1,scrollTrigger:{trigger:'.fecho',start:'top 70%'}});
+  gsap.fromTo('.comanda',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 -20px 0)',ease:'steps(14)',scrollTrigger:{trigger:'.comanda',start:'top 85%',end:'bottom 70%',scrub:.6}});
+  gsap.from('.fecho__palavra',{yPercent:45,ease:'none',scrollTrigger:{trigger:'.fecho__palavra',start:'top bottom',end:'bottom bottom',scrub:.5}});
+}
+
+// ===== Ordem =====
+var fontes=document.fonts?document.fonts.ready:Promise.resolve();
+fontes.then(function(){
+  ajusta();faixas();arrastar();fresco();picado();
+  dia();panorama();cardapio();pimenta();fecho();parallax();
+  abertura().then(function(){entradaHero();ScrollTrigger.refresh()});
+  var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){ajusta();ScrollTrigger.refresh()},150)});
+});
+})();
+</script>
+</body>
+</html>

@@ -210,6 +210,11 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
   - "Qual é o recado?": Amor/Saudade/Parabéns/Desculpa pintam o campo nas cores do buquê, e o recado vai pro pedido no WhatsApp.
   - Legibilidade sobre cena brilhante: degradê escuro do lado do texto + `text-shadow` duplo (um curto, um largo).
 
+- **Comal** (taqueria fictícia, `sites/comal`, 09/12/2026, conceito; estrutura do Shari do Profitize recriada do zero, ver `15`):
+  - topo de cartaz: nome de borda a borda com sombra dura, tacos recortados caindo sobre a metade de baixo das letras, recortes arrastáveis com inércia e papel picado em 3 camadas;
+  - "o dia em horários": seção presa em que cada gesto da roda leva a uma hora (09h, 12h, 16h, 23h), fundo e fotos trocando;
+  - **Pimentômetro:** arrastar a pimenta de Suave a ¡Diablo! esquenta a seção, indica a salsa e anota na comanda que imprime no fim.
+
 ## Repertório de efeitos prontos (testados, ainda não usados em cliente)
 Código em `efeitos/particulas-coracao-botao-fugitivo.html`: um arquivo só, JS puro em canvas, sem biblioteca. Testado no celular (09/11/2026). O Davi gostou. Ponto de partida pra variar, nunca pra colar igual.
 - **Nome em partículas:** o texto se forma com ~2.000 pontinhos que voam de todo lado. O dedo empurra e o toque explode, e eles voltam pro lugar.

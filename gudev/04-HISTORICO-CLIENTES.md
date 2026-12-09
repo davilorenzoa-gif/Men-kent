@@ -188,6 +188,7 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - **Lacre:** adega fictícia (`sites/lacre/`, 02/12/2026), pedido "um site diferenciado com o que você aprendeu" (Originkit). Conceito, nunca case; WhatsApp vai pra GuDev marcado como teste. **O Davi não gostou.**
 - **Margarida:** floricultura fictícia (`sites/margarida/`, 02/12/2026), feita em cima do Glimmer Vale (Originkit) que o Davi mandou como "queria algo mais assim". Conceito, nunca case; WhatsApp vai pra GuDev marcado como teste.
 - **Âncora:** relojoaria fictícia (`sites/ancora/`, 25/11/2026), feita quando o Davi pediu "me surpreenda de novo, pode usar 3D". Relógio esqueleto em Three.js (v2 do vídeo de referência, 133 peças), lupa de relojoeiro, desmontagem peça por peça na rolagem, timegrapher pra regular. Conceito, nunca case; todos os WhatsApp vão pra GuDev ("quero um site assim").
+- **Comal:** taqueria fictícia (`sites/comal/`, 09/12/2026), 1º site feito com o Profitize (template grátis Shari recriado do zero, `gudev/15`) quando o Davi pediu "um site pra mostrar alguma habilidade que você aprendeu". Pimentômetro, o dia em horários, comanda que imprime. Conceito, nunca case; o "Quero um site assim" vai pra GuDev.
 - **Névoa:** perfumaria fictícia (`sites/nevoa/`, 24/11/2026), feita quando o Davi pediu "um site de sua escolha pra mostrar seu nível atual". Conceito, nunca case. O WhatsApp do frasco abre sem número (a pessoa escolhe pra quem mandar); o "Quero um site assim" vai pra GuDev.
 
 ## Silvani Vaz Doces e Salgados · lead (27/11/2026)
