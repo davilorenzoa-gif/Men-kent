@@ -5,18 +5,39 @@
 Por que marca fictícia: usar o nome da loja real obrigaria a inventar estoque, preço e taxa de uma empresa que existe. A estrutura é a do vídeo; nome, estoque e textos são de demonstração e a página diz isso.
 
 ## Arquivos
-- `vereda-arquivo-unico.html` (1,33 MB): a prévia pro celular. Fonte e fotos dentro, abre sem internet.
+- `vereda-arquivo-unico.html` (1,92 MB desde a 2.0): a prévia pro celular. Fonte, fotos e o vídeo do topo dentro, abre sem internet.
+- `img/hero-ram.mp4` (478 KB): o vídeo do topo (o que o Davi mandou, 720×1280, cortado em 9,2 s, H.264 CRF 33 + áudio AAC 40 kbps mono, `faststart`).
 - `index.html`: o site (CSS e JS por seção). Tudo que é da loja fica no bloco **`DADOS · TROQUE AQUI`** no fim: `LOJA` (nome, WhatsApp, taxa, prazos, carro do topo e do banner), `CARROS`, `CATEGORIAS`, `FAQ`, `STORIES`, `JORNADA`, `CREDITOS`, `PADRAO`.
 - Refazer o arquivo único: `python3 sites/vereda/ferramentas/montar.py`. Ele avisa se alguma foto entrou duas vezes.
-- Refazer as fotos: `python3 sites/vereda/ferramentas/preparar_fotos.py <isnet.onnx> <pasta-originais>` (recorte ISNet, placa borrada, adesivo apagado, sobra de fundo tirada, RAM 2500 repintada de preto).
+- Refazer as fotos: `python3 sites/vereda/ferramentas/preparar_fotos.py <isnet.onnx> <pasta-originais>` (recorte ISNet, placa borrada, adesivo apagado, sobra de fundo tirada, RAM 2500 repintada de preto). Na 2.0, `f-compass` (700 px, q58), `c-rs6` e `c-compass` (q64) foram recomprimidos à mão pra caber o vídeo: se rodar o script de novo, refazer isso ou o arquivo único passa de 2 MB.
 
 ## Direção
 - Paleta do prompt: preto `#09090B`/`#111111`, branco `#FFFFFF`/`#F8F9FA`, azul `#2563EB`/`#3B82F6`; verde só no WhatsApp.
 - Fonte: **Archivo** variável (local, OFL), títulos largos em caixa alta, números `tabular-nums`.
 - JS puro, sem biblioteca. Rolagem nativa.
 
-## 3 WOWs
-1. **Topo em estúdio:** RAM 2500 preta num estúdio escuro; uma faixa de luz segue o dedo/mouse e "acende" a lataria por onde passa (camada clareada revelada por máscara em gradiente na posição do ponteiro); os faróis de LED acendem depois do título.
+## Vereda 2.0 (09/12/2026): "coloca muitos efeitos, quero que surpreenda"
+O Davi mandou um vídeo cinematográfico de uma RAM 2500 preta (estúdio escuro, faróis acendendo, fumaça no chão molhado) e pediu muito mais efeito e animação. O que entrou:
+1. **Topo com o vídeo:** no celular ocupa a tela; no computador fica à direita com a borda esquerda sumindo no escuro e uma **luz ambiente** (o vídeo desenhado num canvas de 48×28 e borrado) vazando pro lado do texto. **O título entra no instante em que o farol acende** (2,45 s do vídeo, vigiado pelo `currentTime` num rAF), com clarão e o "movimento" chegando de lado com borrão; o cabeçalho desce junto. Rolando, a câmera chega perto, escurece e o texto sobe. No fim o vídeo para no último quadro e aproxima devagar.
+2. **Botão "Partida" (ouvir o motor):** liga o som, reinicia o vídeo, o anel azul pulsa com o volume do motor (Web Audio, `AnalyserNode`) e **a tela treme no ronco** (3,25 s). Desliga sozinho se sair do topo.
+3. **Fumaça que segue o dedo:** canvas em meia resolução com puffs que o ponteiro empurra e que nascem no rastro do dedo.
+4. **Velocímetro da rolagem** (canto de baixo): a agulha marca a velocidade da rolagem em "km/h", o arco azul mostra quanto falta; toque = volta ao topo. No celular some quando a página para.
+5. **Cursor** com rótulo ("Ver carro", "Arraste", "Filtrar", "Ligar"), **botões magnéticos** e **cards que inclinam em 3D** com brilho seguindo o mouse (só mouse).
+6. **Títulos que passam como carro:** cada letra chega de lado, inclinada e borrada.
+7. **Faixa de categorias e marcas** que corre na velocidade (e na direção) da rolagem e entorta com ela; clicar numa categoria filtra o estoque.
+8. **Vitrine com vento:** na troca de carro, riscos de luz e a faixa do asfalto correm pra trás.
+9. **Destaques:** arrastar com o mouse, com embalo, e assentar no card.
+10. **Vistoria do 911:** uma linha de luz escaneia o carro e ele vira **planta técnica** (bordas tiradas da própria foto num canvas, filtro Sobel), depois acendem 5 pontos (Motor, Interior, Lataria, Faróis, Pneus) com o que a loja confere. Enviar a troca escaneia de novo antes de abrir o WhatsApp.
+11. **Banner:** riscos de luz cruzam enquanto o card abre.
+12. **"Quem compra, faz parte da nossa história" virou uma estrada** (seção própria, escura, presa na tela): a estrada se desenha com a rolagem, uma seta com farol anda nela e cada marco acende uma etapa com foto. No celular a estrada fica deitada.
+13. **Estoque que se reorganiza:** filtrar ou ordenar faz os cards **andarem até o lugar novo** (FLIP) e o contador rolar.
+14. **A foto do card voa até a galeria** da página do carro.
+15. **Fim escuro com farol:** a frase fica apagada e um facho (mouse, ou varrendo sozinho no celular) acende o texto por onde passa.
+16. **Rodapé:** a RAM cruza um "VEREDA" gigante e ele acende em azul por onde ela passa.
+Tudo respeita "reduzir movimento" (vídeo parado no último quadro, sem cursor, sem faixa andando, estrada como lista, título e rodapé já prontos).
+
+## 3 WOWs da 1.0
+1. **Topo em estúdio (trocado pelo vídeo na 2.0):** RAM 2500 preta num estúdio escuro; uma faixa de luz segue o dedo/mouse e "acende" a lataria por onde passa (camada clareada revelada por máscara em gradiente na posição do ponteiro); os faróis de LED acendem depois do título.
 2. **Vitrine por categoria:** ao trocar de aba (SUV, Sedã, Picape, Hatch, Esportivo), o carro sai e o próximo entra **andando pro lado em que a frente aponta**, com 3 fantasmas borrados atrás e a suspensão assentando. Arrastar, setas e teclado.
 3. **Banner que vira tela cheia:** o cartão escuro se abre até ocupar a tela na rolagem; o nome do carro se digita com cursor e o preço conta até o valor.
 
@@ -30,6 +51,9 @@ Mais: página de cada carro (`#carro/id`, galeria, ficha que "decifra" os númer
 - Todo WhatsApp abre uma folha com a mensagem editável e vai pro **WhatsApp da GuDev** (avisado na folha). Nada é enviado sozinho.
 - `noindex`.
 
+## Vídeo do topo
+Material de referência que o Davi mandou (09/12/2026), provavelmente gerado por IA; origem e licença **não confirmadas**. Nos créditos do site: "material de referência enviado à GuDev, uso só nesta demonstração". Antes de publicar ou usar com cliente, confirmar de onde veio; se for de terceiro, gerar um vídeo próprio (Flow/Veo ou Wan) do carro-chefe da loja.
+
 ## Fotos (Wikimedia Commons; créditos no rodapé, em "Créditos das fotos e da fonte")
 CC0: RAM 2500, RAM 3500, Compass (HJUdall). CC BY 4.0: Toro, HB20 (Just a Man). CC BY-SA: Strada, Hilux, Corolla Cross, Corolla, T-Cross, e 911/M4/RS6/AMG/interior (do APEX). Modificações declaradas: recorte, RAM 2500 repintada de preto (a original é branca), placas desfocadas.
 
@@ -42,3 +66,6 @@ CC0: RAM 2500, RAM 3500, Compass (HJUdall). CC BY 4.0: Toro, HB20 (Just a Man). 
 ## QA (09/12)
 Playwright em 390 (toque), 768, 1024 e 1440 + "reduzir movimento" + arquivo único aberto do disco: abas e troca de carro da vitrine, destaques, formulário da troca → folha do WhatsApp com a mensagem, stories (abrir, avançar, Esc), jornada, FAQ, estoque (busca, categoria, câmbio, preço, limpar, vazio, ordenar, favorito), página do carro (abrir, parecido, voltar duas vezes, abrir direto pelo link e voltar sem sair do site), simulador (60x confere com a fórmula Price), menu, sem rolagem lateral, sem erro no console, nenhum pedido externo no arquivo único.
 **Não verificado:** celular de verdade (fluidez da luz do topo e do banner), leitor de tela real.
+
+QA da 2.0 (09/12): Playwright em 360/390 (toque), 768, 1024, 1280, 1440, 1920 + "reduzir movimento" + arquivo único do disco. Vídeo toca (inclusive como data: no arquivo único), título entra com o farol (pronto ~2,5 s), Partida liga o som (anel com volume medido), treme no ronco e desliga; vistoria escaneia, gera a planta e abre os pontos; troca escaneia e abre a folha com a mensagem; estrada acende 1, 3 e 5 marcos; velocímetro mostra o progresso; faixa filtra Esportivo (3); estoque com filtros e ordem (contagem certa depois da animação); foto voa e some no fim; todo o roteiro da 1.0 de novo; sem erro no console; sem rolagem lateral (a faixa e o 911 entrando passam da tela mas ficam cortados); nenhum pedido externo. Em "reduzir movimento" o quadro final foi conferido desenhando o vídeo num canvas (a captura de tela do navegador sem tela não repinta vídeo pausado).
+**Não verificado na 2.0:** celular de verdade (fluidez da fumaça e do vídeo, som do motor no alto-falante, iPhone pintando o último quadro), servidor local sem "Range" não deixa pular no vídeo (no Netlify e no arquivo único funciona).

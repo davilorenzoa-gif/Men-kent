@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera o arquivo único da Vereda (abre offline e na prévia do app): fonte e fotos entram dentro do HTML
+"""Gera o arquivo único da Vereda (abre offline e na prévia do app): fonte, fotos e o vídeo do topo entram dentro do HTML
 como data:. Cada foto entra UMA vez: no código, cada caminho img/... aparece uma vez só (mapa ARQ no JS);
 quem reaproveita a mesma foto usa data-usa="nome" e o JS copia o src.
 
@@ -10,7 +10,7 @@ import base64, pathlib, re, sys
 
 R = pathlib.Path(__file__).resolve().parents[1]
 SAIDA = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else R / 'vereda-arquivo-unico.html'
-TIPOS = {'.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2'}
+TIPOS = {'.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4'}
 FORA = {'img/og.jpg'}  # só serve publicado (og:image precisa de URL de verdade)
 
 html = (R / 'index.html').read_text(encoding='utf-8')
@@ -20,7 +20,7 @@ usados, vezes = {}, {}
 html = re.sub(r'<link rel="preload"[^>]*>\n', '', html)
 
 # 2) caminhos locais entre aspas ou dentro de url(...) viram data:
-PADRAO = re.compile(r'''(?<=["'(])((?:img|fonts)/[\w\-./]+\.(?:webp|jpg|png|woff2))(?=["')])''')
+PADRAO = re.compile(r'''(?<=["'(])((?:img|fonts)/[\w\-./]+\.(?:webp|jpg|png|woff2|mp4))(?=["')])''')
 def troca(m):
     rel = m.group(1)
     if rel in FORA: return rel
