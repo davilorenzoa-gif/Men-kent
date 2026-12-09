@@ -147,6 +147,7 @@ ul{list-style:none}
 .hero__flash{position:absolute;left:50%;top:40%;width:130vmax;height:130vmax;translate:-50% -50%;background:radial-gradient(closest-side,rgba(210,230,255,.5),rgba(120,170,255,.16) 32%,transparent 64%);opacity:0;mix-blend-mode:screen;pointer-events:none}
 .hero__escuro{position:absolute;inset:0;background:#05070c;opacity:var(--vo,0);pointer-events:none;z-index:-1}
 .hero__fumaca{position:absolute;left:0;bottom:0;width:100%;height:60%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%)}
+.hero__clarao{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mix-blend-mode:screen}
 .hero__txt{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:max(26px,4.5vh);transform:translate3d(0,var(--ty,0px),0);opacity:var(--to,1)}
 .hero__titulo{font-weight:800;font-stretch:118%;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;font-size:clamp(31px,8.6vw,64px);text-shadow:0 2px 34px rgba(0,0,0,.5)}
 .hero__titulo .ln{display:block;overflow:clip;padding-bottom:.06em;margin-bottom:-.06em}
@@ -194,7 +195,7 @@ ul{list-style:none}
   .hero__txt>*{max-width:min(44vw,640px)}
   .hero__titulo{font-size:clamp(44px,min(4.25vw,8.6vh),82px)}
   .hero__linha{flex-direction:column;align-items:flex-start;gap:22px}
-  .hero__fumaca{left:28%;width:72%}
+  .hero__fumaca{left:24%;width:76%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%),linear-gradient(90deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 45%),linear-gradient(90deg,transparent,#000 22%);mask-composite:intersect}
   .partida{top:auto;bottom:clamp(28px,6vh,64px)}
 }
 
@@ -724,10 +725,85 @@ html.cursor-on :is(input,textarea,select){cursor:auto!important}
 .js .rv.in{opacity:1;transform:none}
 .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
 
+
+/* ===== simulador: quanto do carro já é seu (a entrada pinta o carro; arrastar pelas parcelas mostra o saldo da tabela Price) ===== */
+.posse{position:relative;aspect-ratio:16/7;margin:-4px -8px 8px;--p:30%}
+.posse img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.posse__base{filter:grayscale(1) brightness(.6) contrast(1.15);opacity:.5}
+.posse__cor{clip-path:inset(-10% calc(100% - var(--p)) -10% -10%);transition:clip-path .45s var(--ease);filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))}
+.posse__linha{position:absolute;top:4%;bottom:4%;left:var(--p);width:2px;margin-left:-1px;background:linear-gradient(transparent,#93C5FD 18%,#93C5FD 82%,transparent);box-shadow:0 0 14px 2px rgba(96,165,250,.75);transition:left .45s var(--ease),opacity .3s}
+.posse.cheio .posse__linha{opacity:0}
+.posse.solto .posse__cor,.posse.solto .posse__linha{transition:none}
+.tempo{margin-bottom:20px;--n:48;--k:0%}
+.tempo__topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tempo__topo label{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9C2F5}
+.tempo__topo b{font-size:20px;font-weight:800;color:#fff}
+.tempo__trilho{position:relative;height:30px;margin-top:6px}
+.tempo__marcas{position:absolute;left:11px;right:11px;top:10px;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 calc(100% / var(--n) - 2px),transparent 0 calc(100% / var(--n)))}
+.tempo__marcas--feitas{background:repeating-linear-gradient(90deg,#60A5FA 0 calc(100% / var(--n) - 2px),transparent 0 calc(100% / var(--n)));clip-path:inset(-6px calc(100% - var(--k)) -6px 0);filter:drop-shadow(0 0 5px rgba(96,165,250,.8))}
+.tempo__range{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab;touch-action:pan-y}
+.tempo__range::-webkit-slider-runnable-track{height:30px;background:none}
+.tempo__range::-moz-range-track{height:30px;background:none}
+.tempo__range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:4px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.45),0 4px 12px rgba(0,0,0,.4)}
+.tempo__range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.45)}
+.tempo__range:focus{outline:none}
+.tempo__range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #0b1530,0 0 0 6px #93C5FD}
+.tempo__range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #0b1530,0 0 0 6px #93C5FD}
+.tempo__txt{font-size:13.5px;color:#C6D4F2;margin-top:2px;min-height:1.4em}
+.tempo--vista .tempo__trilho{display:none}
+
+/* ===== câmera de ré no fim: as linhas-guia, o sensor e a distância até o botão ===== */
+.vaga{position:relative;padding:64px clamp(30px,5vw,64px) 92px;min-width:min(100%,460px);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 105%,rgba(37,99,235,.14),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%)}
+.vaga::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);border-radius:inherit}
+.vaga__linhas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.vaga__linhas path{fill:none;stroke:url(#vaga-g);stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.92}
+.vaga__linhas .marca{stroke-width:2.5}
+.vaga__hud{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:8px;transition:opacity .3s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--inv-2)}
+.vaga__hud .rec{width:7px;height:7px;border-radius:50%;background:#EF4444;box-shadow:0 0 8px #EF4444;animation:pisca-rec 1.2s steps(2) infinite}
+@keyframes pisca-rec{50%{opacity:.15}}
+.vaga__hud b{font-size:15px;letter-spacing:.02em;color:#fff;margin-left:6px;min-width:4.2ch}
+.vaga__sensor{position:absolute;left:50%;top:16px;translate:-50% 0;width:72px;height:34px}
+.vaga__sensor path{fill:none;stroke:#2A303B;stroke-width:4;stroke-linecap:round;transition:stroke .15s}
+.vaga__sensor .on:nth-child(1){stroke:#22C55E}.vaga__sensor .on:nth-child(2){stroke:#FACC15}.vaga__sensor .on:nth-child(3){stroke:#F97316}.vaga__sensor .on:nth-child(4){stroke:#EF4444}
+.vaga .fim__cta{position:relative;justify-content:center}
+.vaga__ok{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4ADE80;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s var(--ease)}
+.vaga.estacionou .vaga__ok{opacity:1;transform:none}.vaga.estacionou .vaga__hud{opacity:0}
+.vaga.estacionou .btn--zap{box-shadow:0 0 0 3px rgba(34,197,94,.35),0 0 34px rgba(34,197,94,.6)}
+@media (max-width:759px){.vaga{width:100%;padding:62px 22px 88px}.vaga .fim__cta .btn{flex:1 1 220px;justify-content:center}}
+
+/* ===== para-brisa na chuva (WebGL): o limpador passa com a rolagem e o texto aparece do outro lado do vidro ===== */
+.chuva{position:relative;height:210vh;background:#05070c;color:#fff}
+.chuva__sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.chuva__cena{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.chuva__limpador{position:absolute;left:0;top:0;height:0;transform-origin:0 0;z-index:2;pointer-events:none;will-change:transform}
+.chuva__limpador .braco{position:absolute;left:0;top:-7px;width:100%;height:14px;border-radius:7px;background:linear-gradient(180deg,#2c313a,#0c0e12 70%);box-shadow:0 12px 24px rgba(0,0,0,.6)}
+.chuva__limpador .palheta{position:absolute;left:20%;right:-1%;top:-21px;height:12px;border-radius:3px;background:linear-gradient(180deg,#3b414c,#090b0f 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 20px rgba(0,0,0,.5)}
+.chuva__limpador .eixo{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#4a515d,#0b0d11 70%);box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.chuva__txt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:var(--pad)}
+.chuva--gl .chuva__txt{width:1px;height:1px;inset:auto;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
+.chuva__titulo{font-weight:800;font-stretch:118%;text-transform:uppercase;line-height:.92;font-size:clamp(42px,9vw,120px)}
+.chuva__itens{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;color:#C9D2E3;font-weight:600}
+.chuva__pe{position:absolute;left:0;right:0;bottom:max(18px,3vh);z-index:3;display:flex;justify-content:center;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:0 var(--pad);pointer-events:none}
+.chuva__pe>*{pointer-events:auto}
+.chuva__dica{width:100%;text-align:center;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--inv-2);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+@media (max-width:759px){.chuva__pe{padding-left:78px;justify-content:flex-end}.chuva__dica{text-align:right}}
+.chuva--simples{height:auto}
+.chuva--simples .chuva__sticky{position:relative;height:auto;min-height:72vh;background:radial-gradient(60% 50% at 50% 60%,#13213d,#05070c)}
+.chuva--simples .chuva__pe,.chuva--simples .chuva__limpador,.chuva--simples .chuva__cena{display:none}
+.chip-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(10,16,24,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:border-color .2s,background .2s,translate .45s var(--ease)}
+.chip-btn:hover{border-color:rgba(59,130,246,.7)}
+.chip-btn svg{width:16px;height:16px;flex:none}
+.chip-btn[aria-pressed="true"]{border-color:rgba(59,130,246,.8);background:rgba(37,99,235,.28)}
+/* botão de som: as ondas só aparecem ligado */
+.ico-som .ondas{opacity:0;transition:opacity .25s}.ico-som .corte{transition:opacity .25s}
+[aria-pressed="true"] .ico-som .ondas{opacity:1}[aria-pressed="true"] .ico-som .corte{opacity:0}
+#topo-som{display:none}
+@media (min-width:1024px){#topo-som{display:inline-grid}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .rv{opacity:1;transform:none}
+  .chuva{height:auto}.chuva__sticky{position:relative}
   .banner{height:auto}
   .banner__sticky{position:relative;height:min(100svh,820px)}
   .banner__card{--e:1!important}
@@ -745,6 +821,8 @@ html.cursor-on :is(input,textarea,select){cursor:auto!important}
 <a class="pular" href="#principal">Pular para o conteúdo</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-som" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="ico-som"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="ondas" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="corte" d="M16 9.5l5 5M21 9.5l-5 5"/></g></symbol>
+  <symbol id="i-limpador" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a10 10 0 0 1 17 0"/><path d="M12 19L7.5 8.5"/><circle cx="12" cy="19" r="1.4"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-seta-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-busca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -773,6 +851,7 @@ html.cursor-on :is(input,textarea,select){cursor:auto!important}
     </div>
     <a class="logo" href="#topo" aria-label="VEREDA Veículos, voltar ao início"><b><i></i><span class="marca-nome">VEREDA</span></b><small class="marca-sufixo">veículos</small></a>
     <div class="topo__dir">
+      <button class="ico" id="topo-som" type="button" data-som aria-pressed="false" aria-label="Sons do site" data-cursor="Som"><svg><use href="#i-som"/></svg></button>
       <button class="ico" id="topo-busca" aria-label="Buscar no estoque"><svg><use href="#i-busca"/></svg></button>
       <button class="ico" id="topo-fav" aria-label="Ver favoritos"><svg><use href="#i-cor"/></svg><span class="badge num" id="fav-n" hidden>0</span></button>
       <a class="ico zap-link" href="#" data-zap="geral" aria-label="Falar no WhatsApp"><svg><use href="#i-zap"/></svg></a>
@@ -810,6 +889,7 @@ html.cursor-on :is(input,textarea,select){cursor:auto!important}
   </div>
   <div class="hero__escuro" aria-hidden="true"></div>
   <canvas class="hero__fumaca" id="hero-fumaca" aria-hidden="true"></canvas>
+  <canvas class="hero__clarao" id="hero-clarao" aria-hidden="true"></canvas>
   <button class="partida" id="partida" type="button" aria-pressed="false" data-cursor="Ligar"><span class="led" aria-hidden="true"></span><b>Partida</b><small>ouvir o motor</small></button>
   <div class="hero__txt wrap">
     <h1 class="hero__titulo" id="hero-titulo"><span class="ln"><span>Seu próximo</span></span><span class="ln"><span>carro já está</span></span><span class="ln"><span>em <em>movimento</em></span></span></h1>
@@ -966,6 +1046,24 @@ html.cursor-on :is(input,textarea,select){cursor:auto!important}
   </div>
 </section>
 
+<!-- PARA-BRISA: chuva no vidro, o limpador passa com a rolagem e o texto aparece do outro lado -->
+<section class="chuva escuro" id="chuva" data-tema="escuro" aria-labelledby="chuva-titulo">
+  <div class="chuva__sticky">
+    <canvas class="chuva__cena" id="chuva-cena" aria-hidden="true" data-cursor="Limpar"></canvas>
+    <div class="chuva__limpador" id="chuva-limpador" aria-hidden="true"><i class="braco"></i><i class="palheta"></i><i class="eixo"></i></div>
+    <div class="chuva__txt">
+      <p class="kicker" id="chuva-kicker">Transparência</p>
+      <h2 class="chuva__titulo" id="chuva-titulo" data-linhas="Sem letra|miúda.">Sem letra miúda.</h2>
+      <ul class="chuva__itens" id="chuva-itens"><li>Laudo cautelar em todo carro</li><li>Débitos, multas e restrições consultados</li><li>Garantia de motor e câmbio</li></ul>
+    </div>
+    <div class="chuva__pe">
+      <p class="chuva__dica" aria-hidden="true">Role ou toque no vidro para passar o limpador</p>
+      <button class="chip-btn" id="chuva-limpar" type="button"><svg><use href="#i-limpador"/></svg>Passar o limpador</button>
+      <button class="chip-btn" type="button" data-som aria-pressed="false"><svg><use href="#i-som"/></svg><span class="som-txt">Ligar som</span></button>
+    </div>
+  </div>
+</section>
+
 <!-- 6 · DÚVIDAS -->
 <section class="duvidas escuro" id="duvidas" data-tema="escuro" aria-labelledby="duv-titulo">
   <div class="wrap duvidas__grid">
@@ -1064,9 +1162,18 @@ html.cursor-on :is(input,textarea,select){cursor:auto!important}
     </div>
     <div class="fim__pe">
       <p class="lead">Manda o modelo, o ano e a quilometragem. A avaliação vira entrada e você já sai daqui com a parcela na mão.</p>
-      <div class="fim__cta">
-        <a class="btn btn--azul" href="#troca">Avaliar meu carro <svg class="seta"><use href="#i-seta"/></svg></a>
-        <a class="btn btn--zap zap-link" href="#" data-zap="troca"><svg><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
+      <div class="vaga" id="vaga">
+        <svg class="vaga__linhas" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="vaga-g" x1="0" y1="220" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EF4444"/><stop offset=".3" stop-color="#EF4444"/><stop offset=".33" stop-color="#FACC15"/><stop offset=".63" stop-color="#FACC15"/><stop offset=".66" stop-color="#22C55E"/><stop offset="1" stop-color="#22C55E"/></linearGradient></defs>
+          <path id="vaga-e"/><path id="vaga-d"/><path class="marca" id="vaga-m1"/><path class="marca" id="vaga-m2"/><path class="marca" id="vaga-m3"/><path class="marca" id="vaga-m4"/>
+        </svg>
+        <p class="vaga__hud" aria-hidden="true"><span class="rec"></span>Câmera de ré<b class="num" id="vaga-dist">2,5 m</b></p>
+        <svg class="vaga__sensor" viewBox="0 0 64 30" aria-hidden="true"><path d="M6 28a30 30 0 0 1 52 0"/><path d="M13 28a22 22 0 0 1 38 0"/><path d="M20 28a14 14 0 0 1 24 0"/><path d="M27 28a6 6 0 0 1 10 0"/></svg>
+        <div class="fim__cta">
+          <a class="btn btn--azul" href="#troca">Avaliar meu carro <svg class="seta"><use href="#i-seta"/></svg></a>
+          <a class="btn btn--zap zap-link" href="#" data-zap="troca"><svg><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
+        </div>
+        <p class="vaga__ok" aria-hidden="true">Estacionado. Agora é só chamar.</p>
       </div>
     </div>
   </div>
@@ -1388,6 +1495,45 @@ function card(c, ctx = '') {
   </article>`;
 }
 
+/* ---------- sons do site: sintetizados no WebAudio (zero arquivo), só tocam depois que a pessoa liga ---------- */
+const SOM = (() => {
+  let actx = null, ligado = false, saida = null, chuvaG = null, ruidoBuf = null;
+  const ouvintes = [];
+  function contexto() {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      try { actx = new AC(); saida = actx.createGain(); saida.gain.value = .9; saida.connect(actx.destination); } catch (e) { actx = null; return null; } }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function ruido() { if (ruidoBuf) return ruidoBuf; const n = actx.sampleRate * 2, b = actx.createBuffer(1, n, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return ruidoBuf = b; }
+  function envelope(g, t, ataque, pico, dur) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + dur); }
+  function pronto() { return ligado && contexto(); }
+  function bip(freq = 2350, dur = .075, vol = .07) {
+    if (!pronto()) return; const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.value = freq; envelope(g, t, .006, vol, dur); o.connect(g); g.connect(saida); o.start(t); o.stop(t + dur + .03);
+  }
+  function limpador(forca = 1) {   // o braço batendo no fim do curso + o "tum" da borracha
+    if (!pronto()) return; const t = actx.currentTime;
+    const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain(); s.buffer = ruido(); f.type = 'lowpass'; f.frequency.value = 420; envelope(g, t, .004, .2 * forca, .17);
+    s.connect(f); f.connect(g); g.connect(saida); s.start(t, Math.random()); s.stop(t + .2);
+    const o = actx.createOscillator(), g2 = actx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(92, t); o.frequency.exponentialRampToValueAtTime(46, t + .12); envelope(g2, t, .003, .18 * forca, .14);
+    o.connect(g2); g2.connect(saida); o.start(t); o.stop(t + .16);
+  }
+  function chuva(on) {   // chiado contínuo de chuva no teto
+    if (on && !pronto()) return; if (!actx) return;
+    if (on && !chuvaG) { const s = actx.createBufferSource(), hp = actx.createBiquadFilter(), lp = actx.createBiquadFilter(); s.buffer = ruido(); s.loop = true; hp.type = 'highpass'; hp.frequency.value = 900; lp.type = 'lowpass'; lp.frequency.value = 6500;
+      chuvaG = actx.createGain(); chuvaG.gain.value = 0; s.connect(hp); hp.connect(lp); lp.connect(chuvaG); chuvaG.connect(saida); s.start(); }
+    if (chuvaG) chuvaG.gain.setTargetAtTime(on && ligado ? .045 : 0, actx.currentTime, .35);
+  }
+  function ligar(v) {
+    ligado = !!v; if (ligado) contexto(); else chuva(false);
+    $$('[data-som]').forEach(b => { b.setAttribute('aria-pressed', String(ligado)); const r = $('.som-txt', b); if (r) r.textContent = ligado ? 'Som ligado' : 'Ligar som'; });
+    ouvintes.forEach(f => f(ligado));
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-som]'); if (b) ligar(!ligado); });
+  return { get ligado() { return ligado; }, ligar, bip, limpador, chuva, ouvir: f => ouvintes.push(f) };
+})();
+
 /* ======================================================================
    WOW 1 · HERO: o vídeo da RAM. O título entra quando o farol acende,
    "Partida" liga o som do motor (o anel pulsa com o ronco) e a fumaça
@@ -1395,6 +1541,8 @@ function card(c, ctx = '') {
    ====================================================================== */
 const hero = $('#topo'), video = $('#hero-video');
 const FAROL = 2.45, RONCO = 3.25, QUADRO_FINAL = 8.2;   // segundos do vídeo
+// onde estão os faróis em cada quadro do vídeo (trocou o vídeo? rode a ferramenta e cole a linha nova)
+const FAROIS = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvRfbuFeXgLiXlT1YFIDO3T/+3SeNZWAAzl0//l0tTWUzAM4dP/4dMczlOADNnT/9nTMMpTWAzR1//R14zCU5gMwdf/xdf8sk/IDK3X/8HX/KJP/AyV2//B1/yOT/wMfdv/tdv/wlP8D5nb/GXX/6ZT6A952/xN2/+GU+gPVd/8Odv/YlfoDzXf/Cnb/z5X6A8R3/wd2/8eV9wO7d/+/lvoGd8QDtnn/uJb8q3H8A613/7GW/wF2bgOmd/+rlvzepDYDoHf/pZb817Y2Apx3/6CW/AOaef+clv+OcvoDlXn/iHL3l5b/A5J5/5SW/IVy9QKMeP+Rlv8CiXj/jpb8AoZ4/4uW/wKDeP+Jlv8CgHj/h5b8A4J6/3Vz94WW/wOAev+Dlv9zc/cDfnr/gpb/cnP3Anp4/4CW/wJ5eP9+lv8Cd3j/fJb6AnZ4/3uW+gJ0eP96lvwCcnj/eJb8A3R6/2d0/3eV+gNyev9ldP92lfwDcXr/dZX8ZHT/Am15/3SV/AJtef9ylfwCbHn/cpX1Amx5/3GV+gJref9wlfoCann/cJX6A2t7/2+V/FN1xAJoef9vlfwCZ3n/bpT8A2p7/1t1/22U/ANpe/9tlPxZdfcDaXv/WnX6bJTrAmV5/2yU7QJlef9slPwCZXn/a5T/AmV5/2uU/wJlef9rlP8DaHr/apT8TnWZA2h6/2qU9051mQNoev9qlOtOdZkDaHr/aZPeT3WtA2V7/2mT41B1sAJief9pk/oDZXv8aZP6VHXZA2V7/GmT91V12QNle/xok/9XdeMCYXn8aJPwAmF6/GiT8AJief9ok+MCYnr/aJPeAmJ6/2iT4wJiev9ok+gDZnr8Z5PeTHaHA2Z6/2eS8Ex2hwNmevxnku1NdowDZnr8Z5LwTXaUA2R7/2eS8E52oQNke/9nkvBPdqgDZHv/Z5LwUnbHA2R7/2eS5lR2zwNke/xnkt5Vds8CYXr8Z5LeAmF6/GeS3gJhevxnkt4CYXr8Z5LgAmJ6/2aS1AJievxnkt4DZXr/Z5LjTnd4A2Z7/2eS6E53fQNle/9nkehOd4IDZXv/Z5HoT3eMA2V7/2eR4093igNke/9nkeZQd5QDZHz/Z5HeVHe6AmF7/2eR3gJhe/9nkeACYnv/Z5HZAmJ7/2eR2wJie/9nkdQCY3v/Z5HWA2V7/2iR1FB4dQNle/9okdlQeG4DZnv/aJHZUHh6A2Z7/2iR1lB4egNne/9okdZQeHoDZ3v/aJHbUXh9A2V8/2iR1lF4eANlfP9okdZSeJYDZnzgaJHRU3iUA2Z85miR0VZ4tQJie/9okMwCY3v/aJDMAmN7/2iQzAJke/9okMQCZHv/aJDHAmV7/2mQzANne/9pkMdSeHADaHz/aZDHUnhwA2h8/2mQx1J4cANofP9pkMdSeW4DaHz/aZDEUnluA2h8/2mQxFN5dQNofP9pkMdTeXgDZnz/aZDJU3l9A2Z8/2mQ0VR5kQNmfP9pkNRVeZQDY3z/aZDUAXtHA2N8/2mQ0QF7RwNjfP9pkM8BfF4DY3z/aZDUAntZA2N8/2mQ1AJ7WQNkfP9pkNQCe1kDZHz/aZDUAnthA2d8/2mQ2QJ7ZgNofP9pkNkCe3MDaHz/aZDUAntzA2l8/2mQzwJ7eANpfP9pkMwCe3gDaXz/aZDEAnt4A2p9/2mQxAJ8hwNqff9pkMICfIUDaH3/aZDCA3yFA2l9/2mQxAN8hQNpff9pkMIDfIUDZHzwaZDCA3yFA2V8/2mQvQR8hQNlfP9pkMIEfLADZXz/aZDCBHyyA2V8/2mQxAV8sANlfP9pkMIFfKMDaHz/aZDEBXx9A2h8/2qQxAV8fQNoff9qkMIFfLADaH3/apDCBnyHA2h9/2qQxAZ8fQNpff9qkMIGfIcDaX3/apC9BnyCA2l9/2qQvQZ8hQNpff9qkLoHfIwDZ37/apC6B3x9A2d+/2qQugd9ggNnfv9qkLUHfYU=';   // 221 quadros, ferramentas/rastrear_farois.py
 const heroCtl = (() => {
   const c = porId(LOJA.destaqueCasa);
   if (c) { $('#hf-nome').textContent = `${c.marca} ${c.modelo} ${c.versao.split(' ').slice(0, 2).join(' ')}`; $('#hf-preco').textContent = brl(c.preco); $('#hero-ficha').href = '#carro/' + c.id; }
@@ -1418,7 +1566,7 @@ const heroCtl = (() => {
   video.addEventListener('ended', () => { hero.classList.add('parado'); if (som) desligar(); });
   // o ponto de partida
   function ligar() {
-    som = true; roncou = false; flashFeito = false;
+    som = true; roncou = false; flashFeito = false; if (!SOM.ligado) SOM.ligar(true);
     try {
       if (!actx) {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -1469,6 +1617,111 @@ const heroCtl = (() => {
   return { mostrar };
 })();
 
+/* clarões de lente nos faróis de verdade (trilha pré-calculada do vídeo) + linhas de velocidade ao sair do topo */
+const luzesTopo = [];   // faróis na tela, em px do topo, com força 0..1: a fumaça usa pra acender perto deles
+(() => {
+  const cv = $('#hero-clarao'); const ctx = cv.getContext && cv.getContext('2d');
+  if (!ctx || !window.atob) { cv.remove(); return; }
+  const trilha = [];
+  { const b = atob(FAROIS); for (let i = 0; i < b.length;) { const n = b.charCodeAt(i++), q = []; for (let k = 0; k < n; k++, i += 3) q.push([b.charCodeAt(i) / 255, b.charCodeAt(i + 1) / 255, b.charCodeAt(i + 2) / 255]); trilha.push(q); } }
+  const FPS = 24, TAU = Math.PI * 2, divide = matchMedia('(min-width:1024px) and (min-aspect-ratio:5/4)');
+  const sprite = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); return c; };
+  const brilho = sprite(128, 128, s => { const g = s.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.07, 'rgba(228,240,255,.92)'); g.addColorStop(.26, 'rgba(120,172,255,.26)'); g.addColorStop(1, 'rgba(60,120,255,0)'); s.fillStyle = g; s.fillRect(0, 0, 128, 128); });
+  const risco = sprite(512, 32, s => {
+    const g = s.createLinearGradient(0, 0, 512, 0); g.addColorStop(0, 'rgba(40,110,255,0)'); g.addColorStop(.36, 'rgba(90,150,255,.35)'); g.addColorStop(.5, 'rgba(236,246,255,1)'); g.addColorStop(.64, 'rgba(90,150,255,.35)'); g.addColorStop(1, 'rgba(40,110,255,0)');
+    s.fillStyle = g; s.fillRect(0, 0, 512, 32);
+    const v = s.createLinearGradient(0, 0, 0, 32); v.addColorStop(0, '#000'); v.addColorStop(.5, 'rgba(0,0,0,0)'); v.addColorStop(1, '#000');
+    s.globalCompositeOperation = 'destination-out'; s.fillStyle = v; s.fillRect(0, 0, 512, 32); });
+  const fantasma = (cor, anel) => sprite(64, 64, s => { const g = s.createRadialGradient(32, 32, 0, 32, 32, 32);
+    if (anel) { g.addColorStop(0, cor + '00'); g.addColorStop(.74, cor + '18'); g.addColorStop(.9, cor + '99'); g.addColorStop(1, cor + '00'); } else { g.addColorStop(0, cor + 'aa'); g.addColorStop(.72, cor + '55'); g.addColorStop(1, cor + '00'); }
+    s.fillStyle = g; s.fillRect(0, 0, 64, 64); });
+  // reflexos internos da lente: posição na linha farol → centro (k), raio, força e cor
+  const azul = fantasma('#5b8cff'), verde = fantasma('#4fd1c5'), ambar = fantasma('#ffb35c'), anel = fantasma('#7aa7ff', true);
+  const FANTASMAS = [[.45, 16, .13, azul], [.8, 40, .06, verde], [1.25, 10, .16, ambar], [1.6, 66, .07, anel], [2.05, 24, .08, verde], [2.4, 7, .18, azul]];
+  let W = 1, H = 1, dpr = 1, pos = [.5, .5], visivel = true, rodando = false, t0 = 0, ate = 0;
+  let saida = 0, vel = 0, ultY = scrollY, ultT = performance.now();
+  const flares = [], linhas = [];
+  function medir() {
+    const r = hero.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = cv.width = Math.max(1, Math.round(r.width * dpr)); H = cv.height = Math.max(1, Math.round(r.height * dpr));
+    const op = getComputedStyle(video).objectPosition.split(' ');
+    pos = [parseFloat(op[0]) / 100, parseFloat(op[1] || op[0]) / 100].map(v => isNaN(v) ? .5 : v);
+    linhas.length = 0; const R = Math.hypot(W, H) * .62;
+    for (let i = 0; i < (innerWidth < 760 ? 42 : 70); i++) linhas.push({ ang: Math.random() * TAU, r: Math.random() * R, v: .25 + Math.random() * .6, k: .35 + Math.random() * .65, cor: Math.random() < .7 ? '#d6e6ff' : '#6fa4ff' });
+  }
+  // onde o quadro do vídeo cai na tela (object-fit: cover + object-position, já com a escala da rolagem)
+  function quadroNaTela() {
+    const hr = hero.getBoundingClientRect(), vr = video.getBoundingClientRect();
+    const vw = video.videoWidth || 720, vh = video.videoHeight || 1280, s = Math.max(vr.width / vw, vr.height / vh), dw = vw * s, dh = vh * s;
+    return [(vr.left - hr.left + (vr.width - dw) * pos[0]) * dpr, (vr.top - hr.top + (vr.height - dh) * pos[1]) * dpr, dw * dpr, dh * dpr, (vr.left - hr.left) * dpr, vr.width * dpr];
+  }
+  function passo(dt, estatico) {
+    const t = video.currentTime, det = trilha[Math.max(0, Math.min(trilha.length - 1, Math.round(t * FPS)))] || [];
+    const [ox, oy, dw, dh, bx, bw] = quadroNaTela(), pena = divide.matches ? bw * .16 : 0;
+    for (const fl of flares) fl.ok = false;
+    for (const [u, v, f] of det) {
+      const x = ox + u * dw, y = oy + v * dh; let melhor = null, md = (110 * dpr) ** 2;
+      for (const fl of flares) { if (fl.ok) continue; const d = (fl.x - x) ** 2 + (fl.y - y) ** 2; if (d < md) { md = d; melhor = fl; } }
+      if (melhor) { melhor.ok = true; melhor.tx = x; melhor.ty = y; melhor.alvo = f; }
+      else flares.push({ x, y, tx: x, ty: y, a: estatico ? f : 0, alvo: f, ok: true });
+    }
+    const kp = estatico ? 1 : 1 - Math.exp(-dt / 45);
+    for (let i = flares.length - 1; i >= 0; i--) {
+      const fl = flares[i]; if (!fl.ok) fl.alvo = 0;
+      fl.x += (fl.tx - fl.x) * kp; fl.y += (fl.ty - fl.y) * kp;
+      fl.a += (fl.alvo - fl.a) * (estatico ? 1 : 1 - Math.exp(-dt / (fl.alvo > fl.a ? 110 : 220)));
+      if (fl.alvo === 0 && fl.a < .01) flares.splice(i, 1);
+    }
+    const g = Math.max(0, 1 - saida * 1.5), cx = W * .5, cy = H * .44;
+    ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    luzesTopo.length = 0;
+    for (const fl of flares) {
+      // no computador a borda esquerda do vídeo some no escuro: farol ali não acende clarão
+      const a = fl.a * g * (pena ? clamp((fl.x - bx) / pena, 0, 1) ** 2 : 1); luzesTopo.push({ x: fl.x / dpr, y: fl.y / dpr, a }); if (a < .01) continue;
+      const pulso = estatico ? 1 : .94 + .06 * Math.sin(performance.now() * .004 + fl.x * .01);
+      const L = W * (.3 + .38 * a) * pulso;
+      ctx.globalAlpha = .9 * a; ctx.drawImage(risco, fl.x - L, fl.y - 1.6 * dpr, L * 2, 3.2 * dpr);
+      ctx.globalAlpha = .2 * a; ctx.drawImage(risco, fl.x - L * .75, fl.y - 15 * dpr, L * 1.5, 30 * dpr);
+      const r = (58 + 30 * a) * dpr * pulso; ctx.globalAlpha = a; ctx.drawImage(brilho, fl.x - r, fl.y - r, r * 2, r * 2);
+      const vx = cx - fl.x, vy = cy - fl.y;
+      for (const [k, rr, al, sp] of FANTASMAS) { const R = rr * dpr * (innerWidth < 760 ? .75 : 1); ctx.globalAlpha = al * a; ctx.drawImage(sp, fl.x + vx * k - R, fl.y + vy * k - R, R * 2, R * 2); }
+    }
+    // linhas de velocidade: só enquanto rola pra fora do topo (pra baixo abrem, pra cima fecham)
+    if (!estatico) {
+      vel *= Math.exp(-dt / 160);
+      const w = Math.min(1, Math.abs(vel) * 1.1) * Math.min(1, saida * 6) * Math.min(1, (1 - saida) * 3);
+      if (w > .02) {
+        const px = ox + dw * .46, py = oy + dh * .5, R = Math.hypot(W, H) * .62, dir = Math.sign(vel);
+        ctx.lineCap = 'round';
+        for (const l of linhas) {
+          l.r += dir * l.v * (.5 + 3 * w) * dt * dpr;
+          if (l.r > R) { l.r = (20 + Math.random() * 80) * dpr; l.ang = Math.random() * TAU; } else if (l.r < 8 * dpr) { l.r = R * (.7 + Math.random() * .3); l.ang = Math.random() * TAU; }
+          const len = (24 + 280 * w) * l.k * dpr, c = Math.cos(l.ang), sn = Math.sin(l.ang), r0 = Math.max(0, l.r - len);
+          ctx.globalAlpha = w * l.k * .5 * Math.min(1, l.r / (R * .3)); ctx.strokeStyle = l.cor; ctx.lineWidth = (.6 + l.k) * dpr;
+          ctx.beginPath(); ctx.moveTo(px + c * r0, py + sn * r0); ctx.lineTo(px + c * l.r, py + sn * l.r); ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function f(now) {
+    if (!visivel || document.hidden || (now > ate && video.paused)) { rodando = false; return; }
+    passo(Math.min(50, now - t0)); t0 = now; requestAnimationFrame(f);
+  }
+  function acorda(ms) { ate = Math.max(ate, performance.now() + ms); if (reduz || rodando || !visivel) return; rodando = true; t0 = performance.now(); requestAnimationFrame(f); }
+  medir();
+  let tRes; addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => { medir(); reduz ? passo(0, true) : acorda(400); }, 150); });
+  if (reduz) { ['seeked', 'loadeddata', 'pause'].forEach(ev => video.addEventListener(ev, () => passo(0, true))); return; }
+  video.addEventListener('playing', () => acorda(0));
+  video.addEventListener('ended', () => acorda(23000));   // o vídeo parado ainda aproxima devagar
+  addEventListener('scroll', () => {
+    const now = performance.now(), dt = Math.max(8, now - ultT), y = scrollY;
+    vel = vel * .55 + ((y - ultY) / dt) * .45; ultY = y; ultT = now; saida = clamp(y / innerHeight, 0, 1);
+    if (saida < 1) acorda(700);
+  }, { passive: true });
+  new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) acorda(400); }).observe(hero);
+})();
+
 /* a fumaça do chão: puffs em meia resolução que o dedo empurra (e deixa rastro) */
 (() => {
   const cv = $('#hero-fumaca'); const ctx = !reduz && cv.getContext && cv.getContext('2d');
@@ -1476,9 +1729,9 @@ const heroCtl = (() => {
   const sp = document.createElement('canvas'); sp.width = sp.height = 96;
   { const s = sp.getContext('2d'), g = s.createRadialGradient(48, 48, 0, 48, 48, 48); g.addColorStop(0, 'rgba(185,212,228,.55)'); g.addColorStop(.45, 'rgba(150,182,205,.2)'); g.addColorStop(1, 'rgba(150,182,205,0)'); s.fillStyle = g; s.fillRect(0, 0, 96, 96); }
   const ESC = .5;
-  let W = 1, H = 1, ps = [], mx = -1e4, my = -1e4, mvx = 0, mvy = 0, ult = 0, visivel = true, rodando = false, t0 = 0;
+  let W = 1, H = 1, ps = [], mx = -1e4, my = -1e4, mvx = 0, mvy = 0, ult = 0, visivel = true, rodando = false, t0 = 0, offX = 0, offY = 0;
   const novo = (x, y, r, a, vx, vy, vida) => ({ x, y, r, a, vx, vy, bx: vx, vida, idade: 0 });
-  function medir() { const r = cv.getBoundingClientRect(); W = cv.width = Math.max(1, Math.round(r.width * ESC)); H = cv.height = Math.max(1, Math.round(r.height * ESC)); }
+  function medir() { const r = cv.getBoundingClientRect(), hr = hero.getBoundingClientRect(); offX = r.left - hr.left; offY = r.top - hr.top; W = cv.width = Math.max(1, Math.round(r.width * ESC)); H = cv.height = Math.max(1, Math.round(r.height * ESC)); }
   function semear() { ps = []; const n = innerWidth < 760 ? 13 : 22, k = innerWidth < 760 ? .8 : 1; for (let i = 0; i < n; i++) ps.push(novo(Math.random() * W, H * (.4 + Math.random() * .6), (70 + Math.random() * 100) * ESC * k, .16 + Math.random() * .2, (Math.random() - .5) * .3, -.02 - Math.random() * .04, Infinity)); }
   medir(); semear();
   let tRes; addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => { medir(); semear(); }, 150); });
@@ -1493,7 +1746,8 @@ const heroCtl = (() => {
   hero.addEventListener('pointerleave', () => { mx = my = -1e4; });
   function passo(dt) {
     ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
-    const R = 150 * ESC, k16 = dt / 16;
+    const R = 150 * ESC, k16 = dt / 16, sx2 = (300 * ESC) ** 2, sy2 = (190 * ESC) ** 2;
+    const luzes = luzesTopo.filter(l => l.a > .02).map(l => [(l.x - offX) * ESC, (l.y - offY) * ESC, l.a]);
     for (let i = ps.length - 1; i >= 0; i--) {
       const p = ps[i]; p.idade += dt;
       const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1;
@@ -1503,7 +1757,9 @@ const heroCtl = (() => {
       let a = p.a;
       if (p.vida === Infinity) { if (p.x < -p.r) p.x = W + p.r; else if (p.x > W + p.r) p.x = -p.r; if (p.y < H * .25) { p.y = H + p.r * .4; p.x = Math.random() * W; } a *= .75 + .25 * Math.sin(p.idade * .0006 + i); }
       else { const k = p.idade / p.vida; if (k >= 1) { ps.splice(i, 1); continue; } a *= Math.sin(Math.PI * k); p.r += .3 * k16; }
-      ctx.globalAlpha = a; ctx.drawImage(sp, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      // fumaça que entra no facho do farol acende
+      let luz = 0; for (const [lx, ly, la] of luzes) { const dx = p.x - lx, dy = p.y - ly; luz += la * Math.exp(-(dx * dx / sx2 + dy * dy / sy2)); }
+      ctx.globalAlpha = Math.min(1, a * (1 + luz * .9)); ctx.drawImage(sp, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
     }
     mvx *= .9; mvy *= .9;
   }
@@ -1902,6 +2158,218 @@ document.addEventListener('input', e => { if (e.target.name === 'km' || e.target
   addEventListener('resize', at); posicao(.02); at();
 })();
 
+/* ---------- para-brisa na chuva: gotas que refratam a rua (WebGL), limpador pela rolagem, o texto do outro lado do vidro ---------- */
+(() => {
+  const sec = $('#chuva'); if (!sec) return;
+  const cv = $('#chuva-cena'), brc = $('#chuva-limpador'), tituloEl = $('#chuva-titulo');
+  let gl = null;
+  try { gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false }); } catch (e) {}
+  const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision mediump float;
+varying vec2 v;uniform sampler2D tN,tB,tA,tL;uniform vec2 uPar,uAsp;
+void main(){
+  vec2 uv=v+uPar;
+  float limpo=texture2D(tL,v).r;
+  vec3 c=mix(texture2D(tB,uv).rgb+vec3(.02,.026,.038),texture2D(tN,uv).rgb,limpo);
+  vec4 a=texture2D(tA,v);
+  if(a.a>.02){
+    vec2 n=(a.rg-.5)*2.;n.y=-n.y;
+    float h=a.b,l=length(n);
+    vec2 q=v-n*(.07+.05*h)*uAsp+uPar*.3;
+    vec3 d=(texture2D(tN,q).rgb*.85+texture2D(tB,q).rgb*.75)*1.15+vec3(.045,.055,.075);
+    d+=vec3(.07,.08,.1)*smoothstep(.1,1.,-n.y);
+    d*=1.-smoothstep(.45,1.,l)*.6;
+    d+=vec3(.55,.62,.75)*smoothstep(.7,1.,l)*smoothstep(.1,.8,-n.y)*.35;
+    vec3 N=normalize(vec3(n,max(h,.12)));
+    d+=pow(max(dot(N,normalize(vec3(-.45,.55,.7))),0.),16.)*1.1;
+    c=mix(c,d,smoothstep(.02,.45,a.a));
+  }
+  vec2 k=v-.5;c*=1.-dot(k,k)*.6;
+  gl_FragColor=vec4(c,1.);
+}`;
+  let prog = null;
+  if (gl) try {
+    const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+  } catch (e) { prog = null; }
+  if (!gl || !prog) { sec.classList.add('chuva--simples'); return; }
+  sec.classList.add('chuva--gl');
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(prog, n), uPar = U('uPar'), uAsp = U('uAsp');
+  const T = ['tN', 'tB', 'tA', 'tL'].map((nome, i) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(U(nome), i); return t; });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  const sobe = (i, c) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, T[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); };
+  const tela = () => document.createElement('canvas');
+  // N: a rua nítida (vidro limpo) · B: borrada (vidro molhado) · A: mapa das gotas · G: gotinhas paradas · L: onde o limpador passou · X: o texto
+  const cN = tela(), cB = tela(), cA = tela(), cG = tela(), cL = tela(), cX = tela();
+  const CPU = { willReadFrequently: true }, xN = cN.getContext('2d', CPU), xB = cB.getContext('2d', CPU), xA = cA.getContext('2d', CPU), xG = cG.getContext('2d', CPU), xL = cL.getContext('2d', CPU), xX = cX.getContext('2d', CPU);
+  const FILTRO = (() => { const x = tela().getContext('2d'); if (!x || typeof x.filter !== 'string') return false; x.filter = 'blur(2px)'; return x.filter === 'blur(2px)'; })();
+  // gota: normal da superfície em R e G, altura em B, cobertura em A
+  const spr = tela(); spr.width = spr.height = 64;
+  { const s = spr.getContext('2d'), im = s.createImageData(64, 64), d = im.data;
+    for (let j = 0; j < 64; j++) for (let i = 0; i < 64; i++) { const x = (i + .5 - 32) / 30, y = (j + .5 - 32) / 30, r = Math.hypot(x, y), k = (j * 64 + i) * 4; if (r >= 1) continue;
+      d[k] = 128 + 127 * x; d[k + 1] = 128 + 127 * y; d[k + 2] = 255 * Math.sqrt(1 - r * r); d[k + 3] = 255 * Math.min(1, (1 - r) / .1); }
+    s.putImageData(im, 0, 0); }
+  const FONTE = getComputedStyle(document.documentElement).getPropertyValue('--f') || 'Archivo, sans-serif';
+  const CORES = [['255,179,92', .34], ['255,140,60', .12], ['255,70,64', .2], ['226,236,255', .16], ['59,130,246', .12], ['90,220,150', .06]];
+  const sorteio = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const celular = () => innerWidth < 760;
+  let cssW = 0, cssH = 0, E = .5, aw = 1, ah = 1, PX = 0, PY = 0, L = 1, gotas = [], fase = 0, faseAlvo = 0, ang = 180;
+  let visivel = false, rodando = false, t0 = 0, acc = 0, accG = 0, decai = 0, ultMov = 0, ultY = scrollY, primeira = true, faseUlt = 0;
+  const par = [0, 0], parAlvo = [0, 0], LP = .2;
+
+  function item(x, t, cx, y, fi) {
+    const w = x.measureText(t).width, x0 = cx - (w + fi * 1.8) / 2;
+    x.fillStyle = 'rgba(59,130,246,.24)'; x.beginPath(); x.arc(x0 + fi * .56, y - fi * .36, fi * .64, 0, 6.2832); x.fill();
+    x.strokeStyle = '#7CB2FF'; x.lineWidth = fi * .13; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(x0 + fi * .28, y - fi * .36); x.lineTo(x0 + fi * .48, y - fi * .16); x.lineTo(x0 + fi * .84, y - fi * .58); x.stroke();
+    x.fillStyle = '#C9D2E3'; x.textAlign = 'left'; x.fillText(t, x0 + fi * 1.8, y); x.textAlign = 'center';
+  }
+  function pintarTexto() {
+    const W = cX.width, H = cX.height, k = W / cssW, x = xX, cel = celular();
+    x.clearRect(0, 0, W, H); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    if ('fontStretch' in x) x.fontStretch = 'expanded';
+    const linhas = tituloEl.dataset.linhas.split('|').map(l => l.toUpperCase());
+    const itens = $$('#chuva-itens li').map(li => li.textContent.trim()), kicker = $('#chuva-kicker').textContent.trim().toUpperCase();
+    x.font = `800 100px ${FONTE}`; const larg = Math.max(...linhas.map(l => x.measureText(l).width));
+    const fs = Math.min(100 * W * (cel ? .88 : .66) / larg, H * (cel ? .085 : .14)), cx = W / 2, topo = H * (cel ? .19 : .2);
+    const fk = Math.round((cel ? 11.5 : 13) * k);
+    x.font = `650 ${fk}px ${FONTE}`; x.fillStyle = '#3B82F6'; if ('letterSpacing' in x) x.letterSpacing = (fk * .22).toFixed(1) + 'px';
+    x.fillText(kicker, cx, topo); if ('letterSpacing' in x) x.letterSpacing = '0px';
+    x.font = `800 ${fs}px ${FONTE}`; x.fillStyle = '#F3F5F9'; x.shadowColor = 'rgba(120,170,255,.35)'; x.shadowBlur = fs * .25;
+    let y = topo + fs * 1.08; for (const l of linhas) { x.fillText(l, cx, y); y += fs * .93; }
+    x.shadowBlur = 0;
+    const fi = Math.round((cel ? 15 : 19) * k); x.font = `600 ${fi}px ${FONTE}`;
+    const lg = itens.map(t => x.measureText(t).width + fi * 1.8), gap = fi * 2.4, tot = lg.reduce((a, b) => a + b) + gap * (itens.length - 1);
+    if (cel || tot > W * .9) { y += fi * .4; for (const t of itens) { y += fi * 2.15; item(x, t, cx, y, fi); } }   // não cabe numa linha: empilha
+    else { let xx = cx - tot / 2; y += fi * 1.9; itens.forEach((t, i) => { item(x, t, xx + lg[i] / 2, y, fi); xx += lg[i] + gap; }); }
+  }
+  function pintarFundo() {
+    const W = cN.width, H = cN.height, k = W / cssW, R = sorteio(11);
+    for (const x of [xN, xB]) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#060912'); g.addColorStop(.58, '#0b1426'); g.addColorStop(1, '#05070c');
+      x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighter'; }
+    const n = celular() ? 40 : 64;
+    for (let i = 0; i < n; i++) {
+      let u = R(), cor = CORES[0][0]; for (const [c, p] of CORES) { if ((u -= p) < 0) { cor = c; break; } }
+      const x = R() * W, yy = .36 + R() * .56, y = yy * H, perto = (yy - .3) / .6;
+      const rb = (14 + R() * 48) * k * (.45 + perto);
+      let g = xB.createRadialGradient(x, y, 0, x, y, rb); g.addColorStop(0, `rgba(${cor},.3)`); g.addColorStop(.8, `rgba(${cor},.24)`); g.addColorStop(.93, `rgba(${cor},.34)`); g.addColorStop(1, `rgba(${cor},0)`);
+      xB.fillStyle = g; xB.beginPath(); xB.arc(x, y, rb, 0, 6.2832); xB.fill();
+      const rs = (1.1 + R() * 2.2) * k * (.55 + perto);
+      g = xN.createRadialGradient(x, y, 0, x, y, rs * 9); g.addColorStop(0, `rgba(${cor},.5)`); g.addColorStop(1, `rgba(${cor},0)`);
+      xN.fillStyle = g; xN.fillRect(x - rs * 9, y - rs * 9, rs * 18, rs * 18);
+      xN.fillStyle = `rgba(${cor},.95)`; xN.beginPath(); xN.arc(x, y, rs, 0, 6.2832); xN.fill();
+      xN.fillStyle = 'rgba(255,255,255,.85)'; xN.beginPath(); xN.arc(x, y, rs * .5, 0, 6.2832); xN.fill();
+      if (yy > .62) { g = xN.createLinearGradient(0, y, 0, y + rs * 26); g.addColorStop(0, `rgba(${cor},.12)`); g.addColorStop(1, `rgba(${cor},0)`); xN.fillStyle = g; xN.fillRect(x - rs * .9, y + rs * 2.5, rs * 1.8, rs * 26); }
+    }
+    pintarTexto(); xN.globalCompositeOperation = 'source-over'; xN.drawImage(cX, 0, 0);
+    // texto borrado: blur do canvas quando existe; senão desce e sobe pela metade (sem degrau de 10x, que serrilha)
+    xB.globalCompositeOperation = 'source-over'; xB.globalAlpha = .9;
+    if (FILTRO) { xB.filter = `blur(${Math.max(2, Math.round(6.5 * k))}px)`; xB.drawImage(cX, 0, 0); xB.filter = 'none'; }
+    else {
+      let src = cX, w = W, h = H; const pilha = [];
+      for (let i = 0; i < 4; i++) { w = Math.max(1, w >> 1); h = Math.max(1, h >> 1); const t = tela(); t.width = w; t.height = h; t.getContext('2d').drawImage(src, 0, 0, w, h); pilha.push(t); src = t; }
+      for (let i = pilha.length - 2; i >= 0; i--) { const t = tela(); t.width = pilha[i].width; t.height = pilha[i].height; t.getContext('2d').drawImage(src, 0, 0, t.width, t.height); src = t; }
+      xB.drawImage(src, 0, 0, W, H);
+    }
+    xB.globalAlpha = 1;
+    sobe(0, cN); sobe(1, cB);
+  }
+  const gotinha = (x, y, r) => xG.drawImage(spr, x - r, y - r, r * 2, r * 2);
+  function semear(q) { const n = Math.round(aw * ah / 900 * q); for (let i = 0; i < n; i++) gotinha(Math.random() * aw, Math.random() * ah, .5 + Math.random() ** 3 * 2.3); }
+  function medir() {
+    const r = cv.getBoundingClientRect(); if (r.width < 2) return;
+    if (Math.abs(r.width - cssW) < 2 && Math.abs(r.height - cssH) < 80) return;   // barra do navegador no celular: não refaz tudo
+    cssW = r.width; cssH = r.height; const dpr = Math.min(devicePixelRatio || 1, celular() ? 1.5 : 1.25);
+    cv.width = cN.width = cB.width = cX.width = Math.round(cssW * dpr); cv.height = cN.height = cB.height = cX.height = Math.round(cssH * dpr);
+    aw = cA.width = cG.width = Math.round(cssW * E); ah = cA.height = cG.height = Math.round(cssH * E);
+    cL.width = Math.max(1, Math.round(cssW / 4)); cL.height = Math.max(1, Math.round(cssH / 4));
+    PX = cssW / 2; PY = cssH * 1.035; L = Math.max(cssH * 1.02, cssW * .56); brc.style.width = L + 'px';
+    gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uAsp, Math.min(1, cssH / cssW), Math.min(1, cssW / cssH));
+    pintarFundo(); xL.fillStyle = '#000'; xL.fillRect(0, 0, cL.width, cL.height);
+    gotas = []; xG.clearRect(0, 0, aw, ah); semear(.95);
+    for (let i = 0; i < (celular() ? 55 : 95); i++) { const r = 1.6 + Math.random() ** 2.2 * 7; gotas.push({ x: Math.random() * aw, y: Math.random() * ah, r, vy: 0, anda: 0, desce: false }); }
+    if (reduz) { xL.fillStyle = '#fff'; xL.beginPath(); xL.arc(cL.width / 2, PY / 4, L / 4 * .98, 0, 6.2832); xL.fill(); }
+    posLimpador(); desenhar();
+  }
+  function posLimpador() { brc.style.transform = `translate(${PX.toFixed(1)}px,${PY.toFixed(1)}px) rotate(${(-ang).toFixed(2)}deg)`; }
+  // limpa o setor que a palheta varreu (nas gotas, nas gotinhas e no "vidro molhado")
+  function varrer(a0, a1) {
+    if (Math.abs(a1 - a0) < .02) return;
+    const lo = Math.min(a0, a1) - 1.5, hi = Math.max(a0, a1) + 1.5, rl = lo * Math.PI / 180, rh = hi * Math.PI / 180;
+    const setor = (x, e) => { x.beginPath(); x.arc(PX * e, PY * e, L * e * 1.01, -rh, -rl); x.arc(PX * e, PY * e, L * LP * e, -rl, -rh, true); x.closePath(); x.fill(); };
+    xG.globalCompositeOperation = 'destination-out'; xG.fillStyle = '#000'; setor(xG, E); xG.globalCompositeOperation = 'source-over';
+    xL.fillStyle = '#fff'; setor(xL, cL.width / cssW);
+    const px = PX * E, py = PY * E, r0 = L * LP * E, r1 = L * E * 1.01;
+    for (const g of gotas) { const dx = g.x - px, dy = py - g.y, d = Math.hypot(dx, dy); if (d < r0 || d > r1) continue; const a = Math.atan2(dy, dx) * 180 / Math.PI; if (a >= lo && a <= hi) g.morta = true; }
+  }
+  function chover(dt) {
+    const area = aw * ah / (720 * 450);
+    accG += dt * .085 * area; while (accG > 1) { accG--; gotinha(Math.random() * aw, Math.random() * ah, .5 + Math.random() ** 3 * 2); }
+    acc += dt * .016 * area; const max = celular() ? 85 : 140;
+    while (acc > 1) { acc--; if (gotas.length < max) { const r = 1.5 + Math.random() ** 2.4 * 7.5; gotas.push({ x: Math.random() * aw, y: Math.random() * ah * .95, r, vy: 0, anda: 0, desce: false }); } }
+  }
+  function escorrer(dt) {
+    for (const g of gotas) {
+      if (g.morta) continue;
+      if (!g.desce) { if (g.r > 5.2 && Math.random() < dt * .0009) g.desce = true; continue; }   // a gota pesada solta de vez em quando
+      g.vy += ((g.r - 4) * .011 - g.vy) * Math.min(1, dt * .004); if (Math.random() < dt * .002) g.vy *= .2;   // anda e para, como gota de verdade
+      const dy = g.vy * dt; g.y += dy; g.x += Math.sin(g.y * .08 + g.r * 3) * .22 * dy / g.r; g.anda += dy;
+      if (g.anda > g.r * 1.2) { g.anda = 0; if (Math.random() < .6) gotinha(g.x + (Math.random() - .5) * g.r * .4, g.y - g.r * 1.15, g.r * (.16 + Math.random() * .2)); g.r *= .994; if (g.r < 3.6) g.desce = false; }
+      for (const o of gotas) { if (o === g || o.morta) continue; const dx = o.x - g.x, dyy = o.y - g.y, rr = (o.r + g.r) * .78; if (dx * dx + dyy * dyy < rr * rr) { g.r = Math.min(12, Math.hypot(g.r, o.r)); o.morta = true; } }
+      if (g.y - g.r > ah) g.morta = true;
+    }
+    gotas = gotas.filter(g => !g.morta);
+  }
+  function desenhar() {
+    xA.clearRect(0, 0, aw, ah); xA.drawImage(cG, 0, 0);
+    for (const g of gotas) { const s = g.desce ? 1.2 : 1; xA.drawImage(spr, g.x - g.r, g.y - g.r * s, g.r * 2, g.r * 2 * s); }
+    sobe(2, cA); sobe(3, cL);
+    gl.uniform2f(uPar, par[0], par[1]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // o limpador: a rolagem empurra a fase (0 = parado à esquerda, .5 = parado à direita); solto, ele termina a passada e estaciona
+  const angDe = f => 90 * (1 + Math.cos(f * Math.PI * 2));
+  function passada() { faseAlvo = Math.ceil(fase * 2 - 1e-6) / 2 + 1; acorda(); }
+  function quadro(now) {
+    if (!visivel || document.hidden) { rodando = false; SOM.chuva(false); return; }
+    const dt = Math.min(48, now - t0); t0 = now;
+    chover(dt); escorrer(dt);
+    const antes = faseUlt;
+    if (fase < faseAlvo) fase = Math.min(faseAlvo, fase + dt / 1250);
+    faseUlt = fase;
+    if (Math.floor(antes * 2) !== Math.floor(fase * 2) || (fase === faseAlvo && antes < faseAlvo)) SOM.limpador(.8);
+    const novo = angDe(fase);
+    if (Math.abs(novo - ang) > .05) ultMov = now;
+    varrer(ang, novo); ang = novo; posLimpador();
+    if (fase >= faseAlvo && now - ultMov > (primeira ? 1700 : 4300) && sec.getBoundingClientRect().top <= 2) { primeira = false; passada(); }   // intermitente
+    decai += dt; if (decai > 90) { decai = 0; xL.fillStyle = 'rgba(0,0,0,.04)'; xL.fillRect(0, 0, cL.width, cL.height); }
+    par[0] += (parAlvo[0] - par[0]) * .06; par[1] += (parAlvo[1] - par[1]) * .06;
+    desenhar();
+    requestAnimationFrame(quadro);
+  }
+  function acorda() { if (reduz || rodando || !visivel) return; rodando = true; t0 = performance.now(); ultMov = t0; SOM.chuva(true); requestAnimationFrame(quadro); }
+  medir();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (cssW) pintarFundo(); desenhar(); });
+  let tRes; addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(medir, 200); });
+  new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) { medir(); acorda(); } }, { threshold: .2 }).observe(sec);
+  if (reduz) { $('#chuva-limpar').hidden = true; return; }
+  addEventListener('scroll', () => {
+    const y = scrollY, d = Math.abs(y - ultY); ultY = y;
+    if (!visivel || sec.getBoundingClientRect().top > 2) return;
+    fase += Math.min(.04, d / (innerHeight * 1.4)); faseAlvo = Math.max(faseAlvo, Math.ceil(fase * 2 - 1e-6) / 2); acorda();
+  }, { passive: true });
+  $('#chuva-limpar').addEventListener('click', passada);
+  cv.addEventListener('click', passada);
+  sec.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; parAlvo[0] = (e.clientX / innerWidth - .5) * -.012; parAlvo[1] = (e.clientY / innerHeight - .5) * .008; }, { passive: true });
+  SOM.ouvir(v => { if (v && visivel) SOM.chuva(true); });
+})();
+
 /* ---------- dúvidas ---------- */
 $('#faq').innerHTML = FAQ.map(([q, a], n) => `<div class="faq__item"><h3><button class="faq__q" aria-expanded="${n === 0}" aria-controls="faq-${n}" id="faq-q-${n}">${esc(q)}<span class="mais" aria-hidden="true">${ico('i-mais')}</span></button></h3><div class="faq__a" id="faq-${n}" role="region" aria-labelledby="faq-q-${n}"><div><p>${esc(a)}</p></div></div></div>`).join('');
 $('#faq').addEventListener('click', e => { const b = e.target.closest('.faq__q'); if (!b) return; const ab = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', !ab); });
@@ -2062,6 +2530,12 @@ function simulador(raiz, opts = {}) {
         <div class="prazos" role="group" aria-labelledby="${uid}-pz-r">${LOJA.prazos.map(p => `<button type="button" class="prazo num" data-p="${p}" aria-pressed="${p === LOJA.prazoPadrao}">${p}x</button>`).join('')}</div></div>
     </div>
     <div class="sim__card escuro" id="${uid}-card">
+      <div class="posse" id="${uid}-posse" aria-hidden="true"><img class="posse__base" id="${uid}-pb" alt=""><img class="posse__cor" id="${uid}-pc" alt=""><i class="posse__linha"></i></div>
+      <div class="tempo" id="${uid}-tw">
+        <div class="tempo__topo"><label for="${uid}-tempo">Quanto do carro já é seu</label><b class="num" id="${uid}-pct"></b></div>
+        <div class="tempo__trilho"><i class="tempo__marcas"></i><i class="tempo__marcas tempo__marcas--feitas"></i><input class="tempo__range" type="range" id="${uid}-tempo" min="0" max="48" step="1" value="0" aria-describedby="${uid}-tt"></div>
+        <p class="tempo__txt" id="${uid}-tt"></p>
+      </div>
       <p class="sim__rot">Parcela estimada</p>
       <p class="parcela num"><span class="rs" aria-hidden="true">R$</span><span class="odo" id="${uid}-odo" aria-hidden="true"></span><span class="sr" id="${uid}-odo-sr" aria-live="polite"></span></p>
       <p class="sim__prazo-txt num" id="${uid}-pz"></p>
@@ -2097,10 +2571,36 @@ function simulador(raiz, opts = {}) {
     const msg = `Oi, ${LOJA.nome}! Fiz uma simulação no site:\n${c && st.valor === c.preco ? `${nomeCurto(c)} ${c.versao} ${c.ano}` : 'Carro de ' + brl(st.valor)}\nValor: ${brl(st.valor)}\nEntrada: ${brl(ent)}\n${fin > 0 ? `${st.n}x de ${brl2(p)} (taxa ilustrativa de ${LOJA.taxaMensal.toLocaleString('pt-BR')}% a.m.)` : 'À vista'}\nQuero ver as condições de verdade.`;
     const z = q('-zap'); z.href = zapUrl(msg); z.onclick = e => { e.preventDefault(); abrirZap(msg, 'Sua simulação'); };
     const card = q('-card'); card.style.setProperty('--brilho', (st.ent * 160 - 60) + '%');
+    posse();
+  }
+  // quanto do carro é seu depois de k parcelas: valor menos o saldo devedor da tabela Price
+  const tR = q('-tempo'), tw = q('-tw'), ps = q('-posse');
+  function posse() {
+    const ent = Math.round(st.valor * st.ent), fin = Math.max(0, st.valor - ent), i = LOJA.taxaMensal / 100, n = st.n, p = fin > 0 ? pmt(fin, n, i) : 0;
+    tR.max = n; const k = Math.min(n, +tR.value), f = Math.pow(1 + i, k);
+    const saldo = fin > 0 ? Math.max(0, i ? fin * f - p * (f - 1) / i : fin - p * k) : 0;
+    const fr = st.valor ? clamp((st.valor - saldo) / st.valor, 0, 1) : 1, pct = Math.round(fr * 100);
+    ps.style.setProperty('--p', (fr * 100).toFixed(2) + '%'); ps.classList.toggle('cheio', fr > .995);
+    tw.style.setProperty('--n', n); tw.style.setProperty('--k', (k / n * 100).toFixed(2) + '%'); tw.classList.toggle('tempo--vista', fin <= 0);
+    q('-pct').textContent = pct + '%';
+    const txt = fin <= 0 ? 'À vista: o carro já é todo seu.' : k === 0 ? `Na assinatura, a entrada já faz ${pct}% do carro ser seu. Arraste pelas parcelas.` : k >= n ? `Na ${n}ª parcela, o carro é todo seu.` : `Depois da ${k}ª parcela, ${pct}% do carro é seu.`;
+    q('-tt').textContent = txt; tR.setAttribute('aria-valuetext', fin <= 0 ? 'à vista' : `${k} de ${n} parcelas, ${pct}% do carro é seu`);
+  }
+  tR.addEventListener('input', () => { ps.classList.add('solto'); posse(); });
+  tR.addEventListener('change', () => ps.classList.remove('solto'));
+  // na 1ª vez que aparece, a régua corre até a última parcela e volta (mostra o que dá pra fazer)
+  if (!reduz && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (!es[0].isIntersecting || +tR.value) return; io.disconnect();
+      const t0 = performance.now(), ida = 1700, volta = 700; ps.classList.add('solto');
+      requestAnimationFrame(function f(now) { const t = now - t0; if (document.activeElement === tR) { ps.classList.remove('solto'); return; }
+        const e = t < ida ? (1 - Math.cos(Math.PI * t / ida)) / 2 : t < ida + 600 ? 1 : 1 - Math.min(1, (t - ida - 600) / volta) ** 2;
+        tR.value = Math.round(e * st.n); posse(); if (t < ida + 600 + volta) requestAnimationFrame(f); else { tR.value = 0; posse(); ps.classList.remove('solto'); } });
+    }, { threshold: .55 }); io.observe(ps);
   }
   function escolher(id) {
     const c = porId(id); if (!c) return; st.carro = c; st.valor = c.preco;
     const sel = q('-carro'); if (sel) { sel.value = id; const f = q('-foto'); f.src = img(c.img); f.alt = nomeCurto(c); }
+    q('-pb').src = q('-pc').src = img(c.img); tR.value = 0;
     calc();
   }
   vIn.addEventListener('input', () => { const v = parse(vIn.value); vIn.value = v ? v.toLocaleString('pt-BR') : ''; st.valor = v; calc('valor'); });
@@ -2120,6 +2620,44 @@ function simulador(raiz, opts = {}) {
   return { escolher };
 }
 const simHome = simulador($('#sim-home'), { inicial: porId('strada') ? 'strada' : CARROS[0].id });
+
+/* ---------- câmera de ré no fim: as linhas-guia viram com a rolagem e o sensor apita até o botão do WhatsApp ---------- */
+(() => {
+  const vaga = $('#vaga'); if (!vaga) return;
+  const pe = $('#vaga-e'), pd = $('#vaga-d'), ms = [1, 2, 3, 4].map(i => $('#vaga-m' + i)), dist = $('#vaga-dist'), arcos = $$('.vaga__sensor path'), alvo = $('.btn--zap', vaga);
+  let curva = 0, curvaAlvo = 0, ultY = scrollY, ultT = performance.now(), ultRol = 0, visivel = false, d = 2.5, parado = false, timer = 0, rodando = false;
+  const bz = (a, c, b, t) => (1 - t) ** 2 * a + 2 * (1 - t) * t * c + t * t * b;
+  function linhas() {
+    const c = curva, E = [30, 220, 72 + c, 112, 112 + c * 1.6, 8], D = [370, 220, 328 + c, 112, 288 + c * 1.6, 8];
+    pe.setAttribute('d', `M${E[0]} ${E[1]}Q${E[2].toFixed(1)} ${E[3]} ${E[4].toFixed(1)} ${E[5]}`);
+    pd.setAttribute('d', `M${D[0]} ${D[1]}Q${D[2].toFixed(1)} ${D[3]} ${D[4].toFixed(1)} ${D[5]}`);
+    // marcas onde a cor muda (vermelho → amarelo → verde)
+    [[.36, E, 1], [.68, E, 1], [.36, D, -1], [.68, D, -1]].forEach(([t, P, sn], k) => { const x = bz(P[0], P[2], P[4], t), y = bz(P[1], P[3], P[5], t); ms[k].setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}h${sn * 30}`); });
+  }
+  function medir() {
+    const r = alvo.getBoundingClientRect(), h = innerHeight;
+    d = clamp((r.top + r.height / 2 - h * .6) / (h * .5), 0, 1) * 2.5;
+    dist.textContent = (d < .05 ? 0 : d).toFixed(1).replace('.', ',') + ' m';
+    const n = d < .05 ? 4 : d < .7 ? 3 : d < 1.4 ? 2 : d < 2.3 ? 1 : 0;
+    arcos.forEach((a, i) => a.classList.toggle('on', i < n));
+    const agora = d < .05;
+    if (agora !== parado) { parado = agora; vaga.classList.toggle('estacionou', parado); if (parado) { SOM.bip(2500, .14, .08); setTimeout(() => SOM.bip(2500, .24, .08), 180); } }
+  }
+  // o bipe acelera conforme chega perto (só com o som ligado e enquanto a pessoa rola)
+  function apita() { timer = 0; if (!visivel || parado || d >= 2.3 || !SOM.ligado || performance.now() - ultRol > 2500) return; SOM.bip(1900, .07, .06); timer = setTimeout(apita, 110 + d / 2.5 * 760); }
+  function anima() {
+    if (rodando || reduz) return; rodando = true;
+    requestAnimationFrame(function f() { curvaAlvo *= .9; curva += (curvaAlvo - curva) * .14; linhas();
+      if (Math.abs(curva) > .05 || Math.abs(curvaAlvo) > .05) requestAnimationFrame(f); else { curva = 0; linhas(); rodando = false; } });
+  }
+  linhas(); medir();
+  new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) medir(); }).observe(vaga);
+  addEventListener('scroll', () => {
+    if (!visivel) return; const now = performance.now(), y = scrollY, v = (y - ultY) / Math.max(8, now - ultT); ultY = y; ultT = now; ultRol = now;
+    curvaAlvo = clamp(curvaAlvo + v * 6, -28, 28); medir(); if (!timer) apita(); anima();
+  }, { passive: true });
+  addEventListener('resize', medir);
+})();
 
 /* ---------- "Tem um carro para dar na troca?": palavras acendem com a rolagem ---------- */
 (() => {
