@@ -52,7 +52,7 @@ Mais: página de cada carro (`#carro/id`, galeria, ficha que "decifra" os númer
 - `noindex`.
 
 ## Vídeo do topo
-Material de referência que o Davi mandou (09/12/2026), provavelmente gerado por IA; origem e licença **não confirmadas**. Nos créditos do site: "material de referência enviado à GuDev, uso só nesta demonstração". Antes de publicar ou usar com cliente, confirmar de onde veio; se for de terceiro, gerar um vídeo próprio (Flow/Veo ou Wan) do carro-chefe da loja.
+Feito pelo próprio Davi no **Google Flow** (confirmado em 09/12/2026): é da GuDev, pode usar. Nos créditos do site: "GuDev · gerado no Google Flow". Pra uma revenda de verdade, gerar outro no Flow com o carro-chefe da loja (mesmo enquadramento: estúdio escuro, faróis acendendo por volta de 2,5 s, ronco perto de 3,3 s; se os tempos mudarem, ajustar `FAROL` e `RONCO` no JS).
 
 ## Fotos (Wikimedia Commons; créditos no rodapé, em "Créditos das fotos e da fonte")
 CC0: RAM 2500, RAM 3500, Compass (HJUdall). CC BY 4.0: Toro, HB20 (Just a Man). CC BY-SA: Strada, Hilux, Corolla Cross, Corolla, T-Cross, e 911/M4/RS6/AMG/interior (do APEX). Modificações declaradas: recorte, RAM 2500 repintada de preto (a original é branca), placas desfocadas.
