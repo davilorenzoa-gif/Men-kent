@@ -391,3 +391,11 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Inércia de arrasto:** limitar a velocidade (±22 px/quadro) e medir com dt mínimo de 8 ms, senão um arrasto rápido joga o recorte pra borda.
 - **Zip do Profitize vem do Supabase (`evvcoqcdnfhpvtktikmf.supabase.co`), bloqueado aqui.** O prompt sozinho basta pra recriar.
 
+## AUREON MOTORS (09/12/2026)
+- **Simplificar a malha amassa a pintura.** Modelo de carro com reflexo de estúdio: simplificar a carroceria (sobretudo com `Permissive` do meshoptimizer) deixou a lataria "amassada", e refazer as normais não resolve (a geometria dobra). Regra: **pintura e vidro na malha original**; simplificar só o que fica escondido ou escuro (interior, metal de baixo, pneu, plástico). Pra caber no peso, reduzir a precisão da posição (13 bits ≈ 0,5 mm) em vez de triângulos.
+- **Foto de carro de salão traz marca de concessionária real.** O GT3 RS do Wikimedia tinha "Porsche Zentrum Aargau" escrito no para-choque: num site de concessionária (mesmo fictícia) parece parceria. Conferir o recorte ampliado e apagar (`sites/aureon/ferramentas/tirar_texto_para_choque.py`).
+- **Seção presa (`sticky`) + `scroll-padding-top` = seção cortada embaixo.** O link do menu para a seção 68 px abaixo do topo e a parte presa só engata quando o topo chega a 0: os controles do estúdio ficavam fora da tela. Na seção presa: `scroll-margin-top: calc(var(--nav) * -1)`.
+- **Cromo em texto com face plana manchada:** ver a receita do Cromo no `03` (o raio de visão tem que descer ao longo da letra).
+- **Arquivo único e imagem repetida:** a mesma foto em dois `<img>` entra duas vezes no base64. Reflexo e foto reserva pegam o `src` pelo JS (`reflexo.src = carro.src`).
+- **Teste com GPU emulada é lento (~26 q/s):** o carrossel leva ~1 s pra trocar. Nos testes, esperar o resultado (`waitForFunction`) em vez de tempo fixo, senão parece bug.
+
