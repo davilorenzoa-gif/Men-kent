@@ -399,3 +399,14 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Arquivo único e imagem repetida:** a mesma foto em dois `<img>` entra duas vezes no base64. Reflexo e foto reserva pegam o `src` pelo JS (`reflexo.src = carro.src`).
 - **Teste com GPU emulada é lento (~26 q/s):** o carrossel leva ~1 s pra trocar. Nos testes, esperar o resultado (`waitForFunction`) em vez de tempo fixo, senão parece bug.
 
+## VEREDA Veículos (09/12/2026)
+- **Wikimedia Commons dá 429 "robot policy" nas miniaturas** (`upload.wikimedia.org/.../thumb/...`) quando se baixa várias seguidas. Resolveu com **fila paciente**: 25 s depois de cada acerto, 75 s depois de erro, várias passadas, tamanho 1280px, User-Agent descritivo sem dado pessoal. As páginas de categoria (`commons.wikimedia.org/wiki/Category:...`) abrem normal e servem pra achar as fotos; o autor sai da página do arquivo ("author name string").
+- **Foto de concessionária vem com placa, adesivo de preço e poste atrás.** Conferir cada recorte numa folha de contato sobre fundo claro: placa borrada, adesivo escurecido, faixa do chão e objeto no canto tirados por polígono. Sobra fina que só aparece depois de reduzir (poste atrás do teto do Compass): polígono **na medida final** (`'depois'` no `preparar_fotos.py`).
+- **Carro repintado não aguenta ampliar.** A RAM branca repintada de preto ficou boa no topo (~1000 px, pouco brilho) e manchada no banner (ampliada e com `brightness(2)`). Banner grande = foto original; repintura só em tamanho médio.
+- **Grade com coluna `auto` cresce até o filho mais largo (de novo).** No celular, o carro do topo (128vw) alargou a coluna do `.hero` e empurrou botões e ficha pra fora; no simulador, a coluna do `.sim__ctrl` ficou 18 px maior que a tela. Toda grade: `grid-template-columns:minmax(0,1fr)`.
+- **`img{height:100%}` dentro de item de grade com linha `auto` ignora a altura e transborda** (o carro da vitrine passava por cima do título em 768). Na grade: `grid-template-rows:minmax(0,1fr)`.
+- **Links do cabeçalho x logo centralizado:** apareciam a partir de 1180 px e encostavam no logo em 1200. Testar o cabeçalho na **primeira largura** em que os links aparecem (subiu pra 1320).
+- **"Voltar" com `history.back()` sai do site** quando a página do carro foi aberta direto pelo link. Guardar a profundidade no `history.state` (`d: 0` ao abrir direto, `+1` a cada clique) e só voltar no histórico se `d > 0`; senão fechar a página.
+- **`<dl>` com `<div>`:** dentro de cada `div`, `dt` antes de `dd` e nada além disso (o selo "Conferido no laudo" virou outro `dd`); a ordem visual muda com `order` no CSS.
+- **Arquivo único:** cada caminho `img/...` aparece uma vez só no código (mapa `ARQ` no JS; quem reaproveita usa `data-usa`). O `montar.py` da Vereda avisa se alguma foto entrou duas vezes.
+
