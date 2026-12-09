@@ -382,3 +382,12 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Referências do briefing:** liberar o host no ambiente antes; o Playwright não usa o proxy na API de request (usar `curl` pra baixar HTML/imagem); antonosart.com dá erro 520 no navegador sem tela (estudar pelo HTML baixado); aesop.com fica no desafio do Cloudflare e não abre daqui (pedir print/vídeo ao Davi).
 - **Ícone do apple-touch com letras na borda:** o iOS corta os cantos; monograma em escala .8 em volta do centro.
 
+## Profitize e Comal (09/12/2026)
+- **`img{height:auto}` sempre.** Com `width`/`height` no `<img>` e só a largura no CSS, a altura do atributo vale e a foto estica (tacos esticados, fotos do dia e cards gigantes no celular). O `aspect-ratio` do CSS também perde pra altura do atributo.
+- **Deslocamento fixo em CSS com a propriedade `translate` (ou `rotate`/`scale` individuais), nunca `transform`, em elemento que o GSAP anima.** O GSAP lê o `transform` como pixels na 1ª animação e o `-50%` vira um número fixo que quebra no resize.
+- **Escala inicial 0 pelo `gsap.set`, não pelo CSS `scale:0`.** A propriedade `scale` do CSS é separada do `transform`: o GSAP anima o `transform` e o elemento continua invisível. E `transform:scale(0)` gera uma matriz que o GSAP não consegue decompor.
+- **Conferir posição de um elemento que anda no scrub dentro do `onUpdate` da animação**, não do ScrollTrigger: o do ScrollTrigger roda antes do scrub alcançar (as etiquetas do panorama não apareciam).
+- **Seção "um gesto = um passo" com Lenis:** ouvir `wheel` em captura no `window` (dispara antes do Lenis), `preventDefault` + `stopImmediatePropagation`; gesto novo = pausa de 170 ms desde o último evento; a sobra do mesmo gesto só segura na hora atual (assim quem chega rápido para no 1º passo). Link da nav precisa de um "navegando" pra não ser parado. No toque, sem trava: `snap` do ScrollTrigger.
+- **Inércia de arrasto:** limitar a velocidade (±22 px/quadro) e medir com dt mínimo de 8 ms, senão um arrasto rápido joga o recorte pra borda.
+- **Zip do Profitize vem do Supabase (`evvcoqcdnfhpvtktikmf.supabase.co`), bloqueado aqui.** O prompt sozinho basta pra recriar.
+
