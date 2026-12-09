@@ -72,6 +72,9 @@ Conector ligado no claude.ai e funcionando desde 09/12/2026 (ferramentas `mcp__P
 | Item | Virou | Data |
 |---|---|---|
 | ★Shari (grátis) | **Comal** (`sites/comal`): taqueria fictícia, conceito | 09/12/2026 |
+| Sopro (só o vídeo do anúncio, **sem cópia**) | **Tinta inflada** (`efeitos/tinta-inflada.html`): tinta que revela o nome em balão metalizado; detalhe no `03` | 09/12/2026 |
+
+Vídeo de anúncio do Profitize também serve de referência: dá pra recriar o efeito do zero olhando os quadros, sem pegar o prompt (o Davi vai mandar mais vídeos).
 
 ### O que aprendi com o Shari (vale pra qualquer restaurante)
 - **Cada seção tem um gesto.** Seção que vira bloco parado ainda não está pronta.
