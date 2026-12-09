@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tinta inflada · efeito GuDev</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F3EF">
+<!--
+  TINTA INFLADA (efeito GuDev, 09/12/2026)
+  Recriado do zero a partir do vídeo do Profitize (template "Sopro"): o mouse arrasta uma tinta preta
+  com massa; por dentro dela o nome aparece em letras de balão metalizado, com reflexo de estúdio (HDRI Poly Haven, CC0).
+  WebGL2 puro, sem biblioteca. Gerado por montar.py (fontes e HDRI embutidos).
+
+  ===== TROQUE AQUI =====
+-->
+<script>
+window.TINTA = {
+  palavra: 'GUDEV',                 // o nome que aparece (até 14 letras)
+  cor: 'laranja',                   // cor inicial do balão: vermelho, laranja, cromo, dourado, azul
+  papel: [0.957, 0.953, 0.937],     // fundo (RGB 0..1)
+  tinta: [0.035, 0.033, 0.031],     // cor da tinta e das letras chapadas
+  piloto: true                      // sem mouse por 3 s, a tinta passeia sozinha sobre o nome
+};
+</script>
+<style>
+@font-face{font-family:'Archivo Black';font-display:block;src:url(__FONTE_BLACK__) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url(__FONTE_TEXTO__) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(__FONTE_MONO__) format('woff2')}
+:root{--papel:#F4F3EF;--tinta:#090807;--balao:#FF5212}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--papel);color:var(--tinta);overflow:hidden;overscroll-behavior:none}
+body{font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ui{position:fixed;z-index:2;pointer-events:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ui a,.ui button,.ui input,.ui label{pointer-events:auto}
+.topo-esq{top:22px;left:26px;text-transform:none;font-family:'Archivo',sans-serif;font-size:15px;letter-spacing:0;line-height:1.3}
+.topo-esq b{display:block;font-family:'Archivo Black',sans-serif;font-size:22px;letter-spacing:-.02em;margin-bottom:12px}
+.topo-esq b sup{font-size:.55em;color:var(--balao);transition:color .4s}
+.topo-dir{top:24px;right:26px;text-align:right;line-height:1.8}
+.pe{left:26px;right:26px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.pilula{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--tinta);color:var(--papel);text-decoration:none;font:inherit;letter-spacing:.08em}
+.painel{position:fixed;z-index:3;left:50%;bottom:22px;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;background:color-mix(in srgb,var(--papel) 82%,transparent);border:1px solid color-mix(in srgb,var(--tinta) 14%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.painel label{opacity:.6}
+.painel input{width:10.5ch;border:0;border-bottom:1.5px solid var(--tinta);background:transparent;font:inherit;font-size:13px;color:var(--tinta);padding:6px 2px;outline:none}
+.painel input:focus-visible{border-bottom-color:var(--balao)}
+.cores{display:flex;gap:6px}
+.cores button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.5)}
+.cores button[aria-pressed="true"]{border-color:var(--tinta);outline:2px solid var(--papel);outline-offset:-4px}
+.cores button:focus-visible{outline:2px solid var(--balao);outline-offset:2px}
+.dica{position:fixed;z-index:2;left:50%;top:50%;translate:-50% -50%;pointer-events:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .6s}
+.cursor{position:fixed;z-index:4;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--tinta);pointer-events:none;transition:width .2s,height .2s,margin .2s,opacity .3s;opacity:0}
+.semgl .cursor{display:none}
+.semgl canvas{display:none}
+.semgl .reserva{display:flex}
+.reserva{display:none;position:fixed;inset:0;align-items:center;justify-content:center;font-family:'Archivo Black',sans-serif;font-size:19vw;letter-spacing:-.03em}
+@media (max-width:760px){
+  .topo-dir{display:none}
+  .pe{bottom:18px}
+  .pe .meio{display:none}
+  .painel{bottom:76px;padding-left:12px}
+  .painel label{display:none}
+  .cores button{width:28px;height:28px}
+}
+@media (hover:none),(pointer:coarse){.cursor{display:none}canvas{cursor:auto}}
+</style>
+</head>
+<body>
+<h1 class="sr" id="nome">GUDEV</h1>
+<canvas aria-hidden="true"></canvas>
+<div class="reserva" aria-hidden="true">GUDEV</div>
+<div class="cursor" aria-hidden="true"></div>
+
+<div class="ui topo-esq"><b>GuDev<sup>°</sup></b>Todo comércio tem uma ideia boa.<br>A gente sopra até ela encher a cidade.</div>
+<div class="ui topo-dir">Site · Google · WhatsApp<br>Arraste. Clique pra soprar.</div>
+<div class="ui pe">
+  <a class="pilula" href="https://wa.me/5511964650141?text=Oi%2C%20GuDev!%20Vi%20a%20tinta%20inflada%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp →</a>
+  <span class="meio">Sites que vendem · São Paulo</span>
+  <span>@gudev.ofc</span>
+</div>
+<form class="painel" onsubmit="return false" aria-label="Personalizar">
+  <label for="palavra">Nome</label>
+  <input id="palavra" maxlength="14" autocomplete="off" spellcheck="false" value="GUDEV" aria-label="Escreva um nome">
+  <div class="cores" role="group" aria-label="Cor do balão"></div>
+</form>
+
+<script>
+(function(){
+'use strict';
+var CFG=window.TINTA;
+var CORES={
+  vermelho:{rgb:[1.0,0.045,0.04],css:'#E3120B',nome:'Vermelho'},
+  laranja:{rgb:[1.0,0.16,0.012],css:'#FF5212',nome:'Laranja GuDev'},
+  cromo:{rgb:[0.86,0.88,0.92],css:'#C9CDD4',nome:'Cromo'},
+  dourado:{rgb:[1.0,0.66,0.2],css:'#E8A93A',nome:'Dourado'},
+  azul:{rgb:[0.08,0.3,1.0],css:'#2A5BFF',nome:'Azul'}
+};
+var TESTE=/[?&]teste/.test(location.search);
+var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var toque=matchMedia('(hover: none), (pointer: coarse)').matches;
+var cv=document.querySelector('canvas');
+var gl=cv.getContext('webgl2',{antialias:false,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false});
+var html=document.documentElement;
+if(!gl){html.classList.add('semgl');return}
+
+// ---------- shaders ----------
+var VS='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+var FS=`#version 300 es
+precision highp float;
+uniform vec2 uRes;
+uniform sampler2D uSdf;   // distância assinada até a letra (px da tela, negativo dentro)
+uniform sampler2D uInk;   // máscara da tinta (desenhada em canvas 2D)
+uniform sampler2D uEnv;   // HDRI do estúdio, guardado como x/(1+x)
+uniform float uSdfK, uTime, uInflate, uR, uDil, uRot, uPx;
+uniform vec2 uLuz;
+uniform vec3 uTint, uPaper, uInkCol;
+uniform vec2 uInkTexel;
+out vec4 o;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}
+float sdfAt(vec2 uv){return texture(uSdf,uv).r*uSdfK;}
+// altura do balão a partir da distância pra dentro da letra inflada
+float hAt(vec2 uv){
+  float d=max(-(sdfAt(uv)-uDil),0.);
+  float x=min(d/uR,1.);
+  return uR*sqrt(1.-(1.-x)*(1.-x))*uInflate;
+}
+float inkAt(vec2 uv){return texture(uInk,uv).r;}
+vec3 env(vec3 r){
+  float u=atan(r.x,r.z)/6.2831853+.5+uRot, v=acos(clamp(r.y,-1.,1.))/3.14159265;
+  vec3 L=texture(uEnv,vec2(fract(u),v)).rgb;
+  return L/max(1.-L,.025);
+}
+void main(){
+  vec2 fc=gl_FragCoord.xy;
+  vec2 uv=vec2(fc.x/uRes.x,1.-fc.y/uRes.y);
+  // ---- página: letras chapadas
+  float s=sdfAt(uv);
+  float aa=uPx*.8;
+  float letra=smoothstep(aa,-aa,s);
+  vec3 col=mix(uPaper,uInkCol,letra);
+  // ---- tinta: máscara borrada + borda viva
+  vec2 t=uInkTexel;
+  float F=inkAt(uv)*.2
+    +(inkAt(uv+vec2(t.x,0))+inkAt(uv-vec2(t.x,0))+inkAt(uv+vec2(0,t.y))+inkAt(uv-vec2(0,t.y)))*.12
+    +(inkAt(uv+t)+inkAt(uv-t)+inkAt(uv+vec2(t.x,-t.y))+inkAt(uv+vec2(-t.x,t.y)))*.08;
+  float borda=(fbm(fc*.012/uPx+vec2(uTime*.25,-uTime*.18))-.5)*.22;
+  float Fe=F+borda;
+  float w=fwidth(Fe)*1.2+.004;
+  float m=smoothstep(.5-w,.5+w,Fe);
+  if(m<=0.){o=vec4(pow(col,vec3(1./2.2)),1.);return;}
+  // brilho de tinta molhada só perto da borda
+  vec2 gF=vec2(dFdx(F),dFdy(F));
+  vec3 nI=normalize(vec3(-clamp(gF*10.,-1.,1.),1.));
+  vec3 rI=reflect(vec3(0,0,-1),nI);
+  vec3 inkC=uInkCol+min(env(rI),vec3(1.5))*.05*smoothstep(.0,.6,1.-nI.z);
+  // ---- balão dentro da tinta
+  float sd=s-uDil;
+  float dentro=smoothstep(aa,-aa,sd);
+  vec3 bal=inkC;
+  if(dentro>0.){
+    vec2 dx=vec2(1.5/uRes.x,0.),dy=vec2(0.,1.5/uRes.y);
+    float hx=(hAt(uv+dx)-hAt(uv-dx))/3., hy=(hAt(uv-dy)-hAt(uv+dy))/3.;
+    vec3 n=normalize(vec3(-hx*1.15,-hy*1.15,1.));
+    // amassado de balão metalizado: discreto, mais nas faces
+    float d=max(-sd,0.), x=min(d/uR,1.);
+    vec2 q=fc/uPx*.011;
+    float a0=fbm(q+vec2(3.1,uTime*.015)), ax=fbm(q+vec2(3.13,uTime*.015)), ay=fbm(q+vec2(3.1,.03+uTime*.015));
+    float k=(.25+.75*smoothstep(.2,.9,x))*uInflate;
+    n=normalize(n+vec3(-(ax-a0),-(ay-a0),0.)*4.5*k);
+    vec3 r=reflect(vec3(0,0,-1),n);
+    vec3 e=env(r);
+    float lum=dot(e,vec3(.3,.55,.15));
+    float fres=pow(1.-max(n.z,0.),2.);
+    // metal colorido: o reflexo vem tingido; o que estoura vira branco
+    lum=pow(lum,1.35);
+    // duas softbox: uma fixa no alto, outra segue o cursor
+    vec3 L1=normalize(vec3(-.45,.7,.75)), L2=normalize(vec3(uLuz,.8));
+    float sp=pow(max(dot(r,L1),0.),24.)*1.3+pow(max(dot(r,L2),0.),70.)*2.2;
+    vec3 c=uTint*(.03+lum*2.1)+vec3(1.)*(smoothstep(.8,2.4,lum)*.7+sp);
+    c*=mix(.35,1.,smoothstep(0.,.55,n.z));
+    c+=uTint*fres*.25;
+    c=1.-exp(-c*1.5);
+    // sombra da letra na tinta (contato)
+    bal=mix(inkC,c,dentro);
+  } else {
+    float sombra=smoothstep(uR*1.2,0.,sd)*.0;
+    bal=inkC*(1.-sombra);
+  }
+  col=mix(col,bal,m);
+  o=vec4(pow(col,vec3(1./2.2)),1.);
+}`;
+function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+var prog=gl.createProgram();
+try{gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw gl.getProgramInfoLog(prog);}
+catch(e){console.error(e);html.classList.add('semgl');return}
+gl.useProgram(prog);
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+var loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+var U={};['uRes','uSdf','uInk','uEnv','uSdfK','uTime','uInflate','uR','uDil','uRot','uPx','uTint','uPaper','uInkCol','uInkTexel','uLuz'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+function tex(unit,filtro){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filtro);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filtro);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
+var tSdf=tex(0,gl.LINEAR),tInk=tex(1,gl.LINEAR),tEnv=tex(2,gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+gl.uniform1i(U.uSdf,0);gl.uniform1i(U.uInk,1);gl.uniform1i(U.uEnv,2);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([20,20,20,255]));
+var envImg=new Image();envImg.onload=function(){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tEnv);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,envImg)};
+envImg.src='__HDRI__';
+
+// ---------- tamanho ----------
+var W=0,H=0,DPR=1,inkC=document.createElement('canvas'),ictx=inkC.getContext('2d',{alpha:false}),INK=1/2;
+var layout={};
+function tamanho(){
+  DPR=Math.min(devicePixelRatio||1,1.75);
+  var cw=innerWidth,ch=innerHeight;
+  if(cw*ch*DPR*DPR>3.2e6)DPR=Math.sqrt(3.2e6/(cw*ch));
+  W=Math.round(cw*DPR);H=Math.round(ch*DPR);cv.width=W;cv.height=H;gl.viewport(0,0,W,H);
+  inkC.width=Math.max(2,Math.round(W*INK));inkC.height=Math.max(2,Math.round(H*INK));
+  gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uPx,DPR);gl.uniform2f(U.uInkTexel,1.6/inkC.width,1.6/inkC.height);
+  constroi(palavra,false);
+}
+
+// ---------- letras: SDF por transformada de distância (Felzenszwalb) ----------
+var palavra=(CFG.palavra||'GUDEV').toUpperCase(),INF=1e20;
+function edt1(f,n,d,v,z){var k=0;v[0]=0;z[0]=-INF;z[1]=INF;
+  for(var q=1;q<n;q++){var s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]);
+    while(s<=z[k]){k--;s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k])}
+    k++;v[k]=q;z[k]=s;z[k+1]=INF}
+  k=0;for(q=0;q<n;q++){while(z[k+1]<q)k++;d[q]=(q-v[k])*(q-v[k])+f[v[k]]}}
+function edt2(g,w,h){var n=Math.max(w,h),f=new Float64Array(n),d=new Float64Array(n),v=new Int32Array(n),z=new Float64Array(n+1),x,y;
+  for(x=0;x<w;x++){for(y=0;y<h;y++)f[y]=g[y*w+x];edt1(f,h,d,v,z);for(y=0;y<h;y++)g[y*w+x]=d[y]}
+  for(y=0;y<h;y++){for(x=0;x<w;x++)f[x]=g[y*w+x];edt1(f,w,d,v,z);for(x=0;x<w;x++)g[y*w+x]=d[x]}}
+var inflate={v:0,alvo:1,vel:0};
+function constroi(txt,anima){
+  var S=Math.min(1,1800/W); // resolução do campo de distância
+  var mw=Math.max(8,Math.round(W*S)),mh=Math.max(8,Math.round(H*S));
+  var c=document.createElement('canvas');c.width=mw;c.height=mh;var x=c.getContext('2d',{willReadFrequently:true});
+  var fam="'Archivo Black', 'Arial Black', sans-serif";
+  x.font='100px '+fam;var med=x.measureText(txt||' ');
+  var larg=Math.max(med.width,1);
+  var tamW=100*(innerWidth<=760?.9:.86)*mw/larg, tamH=mh*(innerWidth<=760?.30:.42)/.74;
+  var px=Math.min(tamW,tamH);
+  x.font=px+'px '+fam;x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';
+  var cy=mh*(innerWidth<=760?.47:.55)+px*.36;
+  if('letterSpacing' in x)x.letterSpacing=(-.02*px)+'px';
+  x.fillText(txt,mw/2,cy);
+  var img=x.getImageData(0,0,mw,mh).data,N=mw*mh,a=new Float64Array(N),b=new Float64Array(N),i;
+  for(i=0;i<N;i++){var al=img[i*4+3]/255;
+    if(al>=1){a[i]=INF;b[i]=0}else if(al<=0){a[i]=0;b[i]=INF}else{var q=al-.5;a[i]=q>0?q*q:0;b[i]=q<0?q*q:0}}
+  edt2(a,mw,mh);edt2(b,mw,mh);
+  var out=new Float32Array(N),k=1/S;
+  for(i=0;i<N;i++){var dd=Math.sqrt(b[i])-Math.sqrt(a[i]);out[i]=Math.max(-250,Math.min(250,dd))}
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tSdf);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,mw,mh,0,gl.RED,gl.FLOAT,out);
+  gl.uniform1f(U.uSdfK,k);
+  // raio do balão ~ meia espessura do traço; dilata um pouco pra letra "estufar"
+  var R=px*k*.2;gl.uniform1f(U.uR,R);gl.uniform1f(U.uDil,px*k*.022);
+  layout={cx:W/2,cy:(cy-px*.36)*k,larg:larg*px/100*k,alt:px*.74*k,px:px*k};
+  if(anima&&!reduz){inflate.v=0;inflate.vel=0}else inflate.v=1;
+  document.getElementById('nome').textContent=txt;
+}
+
+// ---------- tinta ----------
+var alvo={x:0,y:0},cab={x:0,y:0,vx:0,vy:0},rastro=[],riscos=[],gotas=[];
+var ultimoMov=-1e9,velAnt=0,freioT=0,iniciado=false,pressionado=false,downT=0,downX=0,downY=0,arrastou=false;
+var cursor=document.querySelector('.cursor');
+function base(){return Math.min(W,H)*(innerWidth<=760?.09:.085)}
+function ponteiro(e){
+  var x=e.clientX*DPR,y=e.clientY*DPR;alvo.x=x;alvo.y=y;ultimoMov=performance.now();
+  if(!iniciado){iniciado=true;cab.x=x;cab.y=y}
+  if(!toque){cursor.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';cursor.style.opacity=1}
+}
+cv.addEventListener('pointermove',function(e){ponteiro(e);if(pressionado&&Math.hypot(e.clientX-downX,e.clientY-downY)>8)arrastou=true});
+cv.addEventListener('pointerdown',function(e){ponteiro(e);pressionado=true;arrastou=false;downT=performance.now();downX=e.clientX;downY=e.clientY;
+  if(e.pointerType==='touch'){cab.x=alvo.x;cab.y=alvo.y;cab.vx=cab.vy=0}});
+addEventListener('pointerup',function(e){if(!pressionado)return;pressionado=false;
+  if(!arrastou&&performance.now()-downT<350)sopro(e.clientX*DPR,e.clientY*DPR)});
+cv.addEventListener('pointerleave',function(){cursor.style.opacity=0});
+
+function risco(x,y,ang,len,w,atraso){riscos.push({x:x,y:y,dx:Math.cos(ang),dy:Math.sin(ang),len:len,w:w,g:-(atraso||0),vida:1})}
+function sopro(x,y){
+  var b=base(),n=reduz?6:14;
+  for(var i=0;i<n;i++){var a=i/n*Math.PI*2+Math.random()*.4;risco(x,y,a,b*(1.8+Math.random()*3.2),b*(.16+Math.random()*.22),Math.random()*.15)}
+  for(i=0;i<10;i++){var a2=Math.random()*Math.PI*2,r=b*(2+Math.random()*4);gotas.push({x:x+Math.cos(a2)*r,y:y+Math.sin(a2)*r,r:b*(.05+Math.random()*.16),vida:1})}
+  for(i=0;i<8;i++)rastro.push({x:x+(Math.random()-.5)*b*.8,y:y+(Math.random()-.5)*b*.8,w:b*(1.3+Math.random()*.6),f:i})
+}
+function piloto(t){
+  var L=layout,ax=L.larg*.5,ay=L.alt*.55;
+  alvo.x=L.cx+Math.sin(t*.55)*ax*.95+Math.sin(t*1.3)*ax*.08;
+  alvo.y=L.cy+Math.sin(t*1.1+.6)*ay;
+  if(!iniciado){iniciado=true;cab.x=alvo.x;cab.y=alvo.y}
+}
+
+var tAnt=performance.now(),fase=0,dtG=1;
+function passo(agora){
+  var dt=Math.min((agora-tAnt)/16.67,3);dtG=dt;tAnt=agora;fase+=dt;
+  var t=agora/1000,ocioso=agora-ultimoMov>3000;
+  if(CFG.piloto&&!reduz&&ocioso&&!pressionado)piloto(t);
+  // cabeça presa numa mola: tem massa, passa um pouco do ponto e volta
+  cab.vx+=(alvo.x-cab.x)*.11*dt;cab.vy+=(alvo.y-cab.y)*.11*dt;
+  var am=Math.pow(.76,dt);cab.vx*=am;cab.vy*=am;cab.x+=cab.vx*dt;cab.y+=cab.vy*dt;
+  var vel=Math.hypot(cab.vx,cab.vy)/DPR;
+  // cresce com o embalo
+  if(iniciado&&vel>.25){
+    var b=base(),w=b*(.85+Math.min(vel/18,1.3));
+    rastro.push({x:cab.x,y:cab.y,w:w,f:fase});
+  }
+  // freada: solta respingos na direção do movimento
+  if(velAnt>13&&vel<velAnt*.6&&agora-freioT>260&&!reduz){
+    freioT=agora;var ang=Math.atan2(cab.vy,cab.vx),bb=base(),qt=Math.min(9,3+(velAnt/5|0));
+    for(var i=0;i<qt;i++)risco(cab.x,cab.y,ang+(Math.random()-.5)*1.25,bb*(1+Math.random()*1.6)*Math.min(velAnt/16,1.15),bb*(.16+Math.random()*.2),Math.random()*.08);
+  }
+  velAnt=vel*.5+velAnt*.5;
+  // evapora: tudo afina com o tempo, a cauda mais rápido
+  var n=rastro.length;
+  for(i=0;i<n;i++){var p=rastro[i];var idade=(n-i)/n;p.w*=Math.pow(.991-idade*.016,dt)}
+  while(rastro.length&&(rastro[0].w<b0()||rastro.length>220))rastro.shift();
+  for(i=riscos.length-1;i>=0;i--){var r=riscos[i];r.g=Math.min(1,r.g+.09*dt);if(r.g>=1)r.vida-=.006*dt;if(r.vida<=0)riscos.splice(i,1)}
+  for(i=gotas.length-1;i>=0;i--){gotas[i].vida-=.008*dt;if(gotas[i].vida<=0)gotas.splice(i,1)}
+  // mola do "encher"
+  inflate.vel+=(inflate.alvo-inflate.v)*.06*dt;inflate.vel*=Math.pow(.86,dt);inflate.v+=inflate.vel*dt;
+  desenhaTinta(t);
+  render(t);
+  requestAnimationFrame(passo);
+}
+function b0(){return base()*.12}
+function desenhaTinta(t){
+  var c=ictx,k=INK;c.setTransform(1,0,0,1,0,0);c.fillStyle='#000';c.fillRect(0,0,inkC.width,inkC.height);
+  c.setTransform(k,0,0,k,0,0);c.lineCap='round';c.lineJoin='round';c.strokeStyle='#fff';c.fillStyle='#fff';
+  var n=rastro.length,i,a,bb;
+  for(i=1;i<n;i++){a=rastro[i-1];bb=rastro[i];
+    var ond=1+Math.sin(bb.f*.55+t*5)*.13+Math.sin(bb.f*1.7)*.06; // borda ondulada, como tinta grossa
+    c.lineWidth=(a.w+bb.w)*.5*ond;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(bb.x,bb.y);c.stroke()}
+  if(n===1){c.beginPath();c.arc(rastro[0].x,rastro[0].y,rastro[0].w/2,0,6.283);c.fill()}
+  for(i=0;i<riscos.length;i++){var r=riscos[i];if(r.g<=0)continue;var e=1-Math.pow(1-r.g,3),L=r.len*e,ww=r.w*Math.max(r.vida,0);
+    var passos=8,px0=r.x+r.dx*L*.1,py0=r.y+r.dy*L*.1;
+    for(var j=1;j<=passos;j++){var u=j/passos,x1=r.x+r.dx*L*(.1+.9*u),y1=r.y+r.dy*L*(.1+.9*u);
+      c.lineWidth=Math.max(ww*(1.1-.8*u),1);c.beginPath();c.moveTo(px0,py0);c.lineTo(x1,y1);c.stroke();px0=x1;py0=y1}
+    c.beginPath();c.arc(r.x+r.dx*L*1.1,r.y+r.dy*L*1.1,ww*.55,0,6.283);c.fill()}
+  if(TESTE){c.fillRect(0,0,W,H)}
+  for(i=0;i<gotas.length;i++){var g=gotas[i];c.beginPath();c.arc(g.x,g.y,g.r*Math.max(g.vida,0)+.5,0,6.283);c.fill()}
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tInk);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,inkC);
+}
+var tint=CORES[CFG.cor]?CORES[CFG.cor].rgb.slice():CORES.laranja.rgb.slice(),tintAlvo=tint.slice();
+function render(t){
+  var kk=1-Math.pow(.9,dtG);for(var i=0;i<3;i++)tint[i]+=(tintAlvo[i]-tint[i])*kk;
+  gl.uniform1f(U.uTime,t);gl.uniform1f(U.uInflate,Math.max(0,inflate.v));
+  var rot=.12+(alvo.x/W-.5)*.18+Math.sin(t*.15)*.04;gl.uniform1f(U.uRot,rot);
+  gl.uniform2f(U.uLuz,(alvo.x/W-.5)*1.4,-(alvo.y/H-.5)*1.4);
+  gl.uniform3fv(U.uTint,tint);gl.uniform3fv(U.uPaper,lin(CFG.papel));gl.uniform3fv(U.uInkCol,lin(CFG.tinta));
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function lin(c){return c.map(function(v){return Math.pow(v,2.2)})}
+
+// ---------- painel ----------
+var ent=document.getElementById('palavra'),cores=document.querySelector('.cores'),tm;
+ent.value=palavra;
+ent.addEventListener('input',function(){
+  var v=ent.value.toUpperCase().replace(/\s+/g,' ');if(ent.value!==v)ent.value=v;
+  clearTimeout(tm);tm=setTimeout(function(){palavra=v.trim()||'GUDEV';constroi(palavra,true);ultimoMov=-1e9},220);
+});
+Object.keys(CORES).forEach(function(k){
+  var b=document.createElement('button');b.type='button';b.style.setProperty('--c',CORES[k].css);b.setAttribute('aria-label',CORES[k].nome);b.title=CORES[k].nome;
+  b.setAttribute('aria-pressed',k===CFG.cor?'true':'false');
+  b.addEventListener('click',function(){tintAlvo=CORES[k].rgb.slice();document.documentElement.style.setProperty('--balao',CORES[k].css);
+    [].forEach.call(cores.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
+  cores.appendChild(b);
+});
+if(CORES[CFG.cor])document.documentElement.style.setProperty('--balao',CORES[CFG.cor].css);
+
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(tamanho,120)});
+(document.fonts?document.fonts.load("100px 'Archivo Black'"):Promise.resolve()).then(function(){
+  tamanho();constroi(palavra,true);requestAnimationFrame(passo);
+});
+})();
+</script>
+</body>
+</html>
