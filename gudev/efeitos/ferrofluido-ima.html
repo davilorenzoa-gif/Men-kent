@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferrofluido · ímã com o nome · GuDev</title>
+<meta name="description" content="Efeito GuDev: mar de ferrofluido em WebGL2 que levanta espinhos sob o dedo e forma o nome do cliente como se tivesse um ímã embaixo.">
+<style>
+  /* ======================= TROQUE AQUI (visual) ======================= */
+  :root{
+    --fundo:#0c0b0f;        /* cor de fundo (também é a névoa do horizonte) */
+    --texto:#f2efe9;
+    --destaque:#ff6a1a;     /* cor de destaque da interface */
+  }
+  /* =================================================================== */
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;background:var(--fundo);color:var(--texto);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .ui{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,40px) max(18px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;pointer-events:none;background:linear-gradient(to top,rgba(12,11,15,.85),rgba(12,11,15,0))}
+  .ui > *{pointer-events:auto}
+  .marca{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;pointer-events:none}
+  .marca b{color:var(--destaque);font-weight:700}
+  .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  input,button{font:inherit;font-size:14px;color:var(--texto);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px;min-height:44px;outline:none;transition:border-color .2s,background-color .2s,transform .15s}
+  input{width:min(220px,46vw);text-transform:uppercase;letter-spacing:.06em}
+  input:focus-visible,button:focus-visible{border-color:var(--destaque)}
+  button{cursor:pointer}
+  button:hover{background:rgba(255,255,255,.12)}
+  button:active{transform:scale(.97)}
+  button[aria-pressed="true"]{border-color:var(--destaque);background:rgba(255,106,26,.16)}
+  .cores{display:flex;gap:6px}
+  .cor{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+  .cor span{width:18px;height:18px;border-radius:50%;display:block}
+  .dica{position:fixed;top:max(18px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:13px;opacity:.6;pointer-events:none;letter-spacing:.02em}
+  .sem-webgl{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px;font-size:15px;opacity:.8}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="cena" aria-label="Ferrofluido animado que forma o nome digitado"></canvas>
+<p class="dica">Passe o dedo no fluido · toque para dar um pulso</p>
+<div class="sem-webgl" id="semWebgl">Seu navegador não abriu o WebGL2. O efeito precisa dele.</div>
+
+<div class="ui">
+  <div class="marca">Efeito <b>GuDev</b> · ferrofluido</div>
+  <div class="controles">
+    <label class="sr" for="nome">Nome que o ímã escreve</label>
+    <input id="nome" maxlength="12" autocomplete="off" spellcheck="false">
+    <button id="ima" type="button" aria-pressed="true">Ímã ligado</button>
+    <div class="cores" role="group" aria-label="Cor da luz">
+      <button class="cor" type="button" data-luz="quente" aria-label="Luz quente"><span style="background:#ff8a3d"></span></button>
+      <button class="cor" type="button" data-luz="fria" aria-label="Luz fria"><span style="background:#8fc7ff"></span></button>
+      <button class="cor" type="button" data-luz="estudio" aria-label="Luz de estúdio"><span style="background:#f4f1ea"></span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======================= TROQUE AQUI (dados) ======================= */
+const CONFIG = {
+  nome: 'GUDEV',            // nome que nasce no fluido (o do lead, em maiúsculas)
+  fonte: '900 220px "Arial Black", "Helvetica Neue", Arial, sans-serif',
+  espacamento: 0.5,         // distância entre os espinhos (menor = mais espinhos)
+  alturaEspinho: 1.0,       // altura dos espinhos
+  forcaDedo: 1.0,           // quanto o dedo levanta o fluido
+  raioDedo: 2.4,            // tamanho da área que o dedo puxa (em unidades do chão)
+  ondas: 1.0,               // quanto o mar se mexe sozinho
+  luzInicial: 'quente',     // quente | fria | estudio
+  luzes: {                  // [principal, laterais, preenchimento] em RGB 0..1
+    quente:  [[1.00,0.62,0.30],[1.00,0.42,0.12],[0.55,0.30,0.20]],
+    fria:    [[0.70,0.85,1.00],[0.35,0.60,1.00],[0.25,0.35,0.60]],
+    estudio: [[1.00,0.98,0.94],[0.85,0.85,0.88],[0.40,0.40,0.45]]
+  }
+};
+/* =================================================================== */
+
+(() => {
+  const canvas = document.getElementById('cena');
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  if (!gl) { document.getElementById('semWebgl').style.display = 'grid'; return; }
+
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const floatOK = !!gl.getExtension('EXT_color_buffer_float');
+  const FOV = 36 * Math.PI / 180, TAN = Math.tan(FOV / 2);
+  const PITCH = 52 * Math.PI / 180;           // inclinação da câmera
+  const CELULA = 0.22;                         // resolução da simulação (unidades por texel)
+
+  const fundoRGB = (() => {
+    const c = getComputedStyle(document.documentElement).getPropertyValue('--fundo').trim();
+    const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; x.fillRect(0,0,1,1);
+    const d = x.getImageData(0,0,1,1).data; return [d[0]/255, d[1]/255, d[2]/255];
+  })();
+
+  /* ---------- shaders ---------- */
+  const VS = `#version 300 es
+  in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+
+  // Simulação: cada texel guarda a altura do fluido (x) e a velocidade (y).
+  // O "alvo" vem do campo magnético: ondas lentas + dedo + pulso + letras do ímã.
+  const SIM = `#version 300 es
+  precision highp float;
+  uniform sampler2D uPrev, uLetras;
+  uniform vec2 uOrigem, uTam, uLetraCentro, uLetraTam;
+  uniform float uT, uDt, uOndas, uIma, uIntro, uFixar;
+  uniform vec4 uDedo;   // x, y, força, raio
+  uniform vec4 uPulso;  // x, y, idade, ligado
+  out vec4 o;
+  float h21(vec2 p){ p = fract(p*vec2(233.34,851.73)); p += dot(p,p+23.45); return fract(p.x*p.y); }
+  float ruido(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+    return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
+  float mar(vec2 p){
+    vec2 q = p*0.16 + vec2(0., uT*0.09);
+    q += 1.3*vec2(ruido(q*0.7+uT*0.05), ruido(q*0.7-3.7-uT*0.04)) - 0.65;
+    float n = 0.6*ruido(q) + 0.4*ruido(q*2.1+5.2);
+    return smoothstep(0.42, 0.85, n);
+  }
+  void main(){
+    ivec2 px = ivec2(gl_FragCoord.xy);
+    vec2 uv = (vec2(px)+0.5)/vec2(textureSize(uPrev,0));
+    vec2 p = uOrigem + uv*uTam;
+    vec2 s = texelFetch(uPrev, px, 0).xy;
+    float ondas = mar(p) * uOndas * (1.0 - 0.7*uIma);
+    float campo = 0.04 + 0.95*ondas*ondas;
+    vec2 d = p - uDedo.xy;
+    campo += uDedo.z * exp(-dot(d,d)/(uDedo.w*uDedo.w));
+    if (uPulso.w > 0.5){
+      float anel = length(p-uPulso.xy) - uPulso.z*7.0;
+      campo += 0.9*exp(-uPulso.z*1.3)*smoothstep(0.,0.1,uPulso.z)*exp(-anel*anel/1.6);
+    }
+    vec2 tuv = (p - uLetraCentro)/uLetraTam + 0.5;
+    if (all(greaterThan(tuv, vec2(0.))) && all(lessThan(tuv, vec2(1.))))
+      campo = max(campo, texture(uLetras, tuv).r * 1.05 * uIma);
+    float frente = clamp((uIntro - length(p))/4.0, 0., 1.);
+    campo *= frente*frente*(3.-2.*frente);
+    float alvo = min(pow(max(campo-0.05,0.), 1.35), 1.25);
+    if (uFixar > 0.5){ o = vec4(alvo*0.5, 0., 0., 1.); return; } // sem float: guarda direto (0..1)
+    float h = s.x, v = s.y;
+    for (int k=0;k<4;k++){ float dt = uDt*0.25; v += (140.*(alvo-h) - 13.*v)*dt; h += v*dt; }
+    o = vec4(max(h,0.), v, 0., 1.);
+  }`;
+
+  // Desenho: raio da câmera desce até tocar a superfície de espinhos (rede hexagonal),
+  // depois reflete um estúdio de luzes. Fluido preto brilhante = quase só reflexo.
+  const DRAW = `#version 300 es
+  precision highp float;
+  uniform sampler2D uCampo;
+  uniform vec2 uOrigem, uTam, uRes;
+  uniform vec3 uCam, uFrente, uCima, uFundo;
+  uniform vec3 uLuz1, uLuz2, uLuz3;
+  uniform float uTan, uLonge, uNevoa, uK, uAltura, uEscala, uT;
+  uniform vec4 uDedo;
+  out vec4 o;
+  const vec2 A = vec2(1.,0.), B = vec2(-0.5,0.8660254), C = vec2(-0.5,-0.8660254);
+  float amp(vec2 p){ return texture(uCampo, (p-uOrigem)/uTam).x * uEscala; }
+  float bolha(vec2 p){ vec2 d=p-uDedo.xy; return 0.55*uDedo.z*exp(-dot(d,d)/(uDedo.w*uDedo.w*2.4)); }
+  float espinho(vec2 p){
+    vec2 q = p + 0.05*vec2(sin(p.y*0.7+uT), cos(p.x*0.6-uT*0.8));
+    float u = (cos(uK*dot(A,q)) + cos(uK*dot(B,q)) + cos(uK*dot(C,q)) + 1.5)/4.5;
+    return pow(clamp(u,0.,1.), 2.6);
+  }
+  float altura(vec2 p, out float a){ a = amp(p); return a*uAltura*espinho(p) + bolha(p); }
+  vec3 estudio(vec3 r){
+    vec3 c = uFundo*0.4;
+    // caixa de luz principal, atrás e acima
+    vec3 d1 = normalize(vec3(-0.25, 0.75, 0.62));
+    float k1 = smoothstep(0.955, 0.985, dot(r,d1));
+    c += uLuz1*2.2*k1 + uLuz1*0.12*smoothstep(0.8,0.98,dot(r,d1));
+    // duas réguas de luz laterais
+    float l = smoothstep(0.86, 0.97, dot(normalize(r.xz), normalize(vec2(-1.0,0.45)))) * smoothstep(-0.1,0.25,r.z) * smoothstep(0.95,0.5,abs(r.y));
+    float rr = smoothstep(0.86, 0.97, dot(normalize(r.xz), normalize(vec2(1.0,0.5)))) * smoothstep(-0.1,0.25,r.z) * smoothstep(0.95,0.5,abs(r.y));
+    c += uLuz2*1.6*(l+rr);
+    // céu suave de preenchimento
+    c += uLuz3*0.18*smoothstep(0.2,0.95,r.z);
+    return c;
+  }
+  void main(){
+    vec2 ndc = (gl_FragCoord.xy - 0.5*uRes)/(0.5*uRes.y);
+    vec3 lado = normalize(cross(uFrente,uCima));
+    vec3 rd = normalize(uFrente + (ndc.x*lado + ndc.y*uCima)*uTan);
+    vec3 cor = uFundo;
+    if (rd.z < -0.01){
+      float topo = uAltura*uEscala*1.3 + 0.8;
+      float t = max((topo-uCam.z)/rd.z, 0.);
+      float tFim = min(-uCam.z/rd.z, uLonge);
+      float desce = -rd.z, anda = length(rd.xy);
+      float tAnt = t; bool bateu = false; float a;
+      for (int i=0;i<140;i++){
+        vec3 p = uCam + rd*t;
+        float gap = p.z - altura(p.xy, a);
+        if (gap < 0.){ bateu = true; break; }
+        float L = a*uAltura*uK*0.9 + 0.3;                // limite de inclinação local
+        tAnt = t;
+        t += max(gap/(desce + anda*L), 0.0015*t);
+        if (t > tFim){ t = tFim; break; }
+      }
+      if (bateu){ for (int i=0;i<5;i++){ float m=0.5*(tAnt+t); vec3 p=uCam+rd*m; if (p.z-altura(p.xy,a)<0.) t=m; else tAnt=m; } }
+      vec3 p = uCam + rd*t;
+      float e = 0.012 + 0.0008*t, aa;
+      vec2 g = vec2(altura(p.xy+vec2(e,0),aa)-altura(p.xy-vec2(e,0),aa), altura(p.xy+vec2(0,e),aa)-altura(p.xy-vec2(0,e),aa))/(2.*e);
+      // os detalhes somem com a distância, como numa lente
+      g *= 1.0 - smoothstep(uNevoa*0.6, uNevoa, t)*0.7;
+      vec3 n = normalize(vec3(-g, 1.));
+      vec3 r = reflect(rd, n);
+      float fr = 0.045 + 0.955*pow(1.-max(dot(n,-rd),0.), 5.);
+      vec3 luz = estudio(r)*fr;
+      luz += uLuz1*pow(max(dot(r, normalize(vec3(-0.25,0.75,0.62))),0.), 220.)*1.5;   // brilho na ponta
+      luz += uLuz3*0.05*max(n.z,0.);                                                    // corpo quase preto
+      luz = 1.0 - exp(-luz*2.2);
+      float nev = smoothstep(uNevoa*0.55, uLonge, t);
+      cor = mix(luz + uFundo*0.2, uFundo, nev);
+    }
+    // vinheta e grão leve
+    vec2 q = gl_FragCoord.xy/uRes - 0.5;
+    cor *= 1.0 - 0.35*dot(q,q)*1.6;
+    cor += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)))*43758.5453)-0.5)/255.;
+    o = vec4(pow(max(cor,0.), vec3(0.94)), 1.);
+  }`;
+
+  function programa(fs){
+    const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
+    const p = gl.createProgram();
+    gl.attachShader(p, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i=0;i<n;i++){ const info = gl.getActiveUniform(p,i); u[info.name] = gl.getUniformLocation(p, info.name); }
+    return { p, u };
+  }
+  const sim = programa(SIM), draw = programa(DRAW);
+
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  function alvo(w, h){
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    if (floatOK) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    for (const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,k,v);
+    const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    return { tex, fb, w, h };
+  }
+  const livrar = a => { if (a){ gl.deleteTexture(a.tex); gl.deleteFramebuffer(a.fb); } };
+
+  /* ---------- letras do ímã ---------- */
+  const letrasCanvas = document.createElement('canvas'); letrasCanvas.width = 1024; letrasCanvas.height = 320;
+  const lc = letrasCanvas.getContext('2d');
+  const letrasTex = gl.createTexture();
+  let proporcaoLetras = 1;
+  function desenharLetras(txt){
+    txt = (txt || ' ').toUpperCase();
+    lc.setTransform(1,0,0,1,0,0); lc.filter = 'none';
+    lc.fillStyle = '#000'; lc.fillRect(0,0,1024,320);
+    lc.font = CONFIG.fonte; lc.textAlign = 'center'; lc.textBaseline = 'middle';
+    const larg = Math.max(1, lc.measureText(txt).width);
+    const esc = Math.min(1, 940/larg);
+    proporcaoLetras = Math.min(1, (larg*esc)/940);
+    lc.filter = 'blur(7px)'; lc.fillStyle = '#fff';
+    lc.translate(512, 172); lc.scale(esc, 1); lc.fillText(txt, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, letrasTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, letrasCanvas);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+
+  /* ---------- câmera e chão ---------- */
+  const cam = { pos:[0,0,0], frente:[0,1,0], cima:[0,0,1], longe:60, nevoa:40 };
+  const grade = { ox:0, oy:0, w:0, h:0 };
+  const letra = { cx:0, cy:0, w:10, h:3 };
+  let estados = [], atual = 0, fixar = true, W = 1, H = 1, largVisivel = 30, mundo = 1;
+
+  function raio(x, y){
+    const asp = W/H, f = cam.frente, c = cam.cima;
+    const lado = [f[1]*c[2]-f[2]*c[1], f[2]*c[0]-f[0]*c[2], f[0]*c[1]-f[1]*c[0]];
+    const d = [0,1,2].map(i => f[i] + (x*asp*lado[i] + y*c[i])*TAN);
+    const l = Math.hypot(...d); return d.map(v => v/l);
+  }
+  function noChao(x, y){
+    const d = raio(x, y);
+    const t = d[2] < -0.01 ? Math.min(-cam.pos[2]/d[2], cam.longe) : cam.longe;
+    return [cam.pos[0]+d[0]*t, cam.pos[1]+d[1]*t];
+  }
+
+  function ajustar(){
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 1.25);
+    W = canvas.width = Math.round(innerWidth*dpr); H = canvas.height = Math.round(innerHeight*dpr);
+    const asp = W/H;
+    largVisivel = asp >= 1 ? 30 : 15;                         // quanto chão cabe na largura
+    mundo = asp >= 1 ? 1 : 0.72;                              // no celular os espinhos e o dedo encolhem um pouco
+    const dist = largVisivel/(2*TAN*Math.max(asp, 0.1));
+    cam.frente = [0, Math.cos(PITCH), -Math.sin(PITCH)];
+    cam.cima = [0, Math.sin(PITCH), Math.cos(PITCH)];
+    cam.pos = [0, -dist*Math.cos(PITCH), dist*Math.sin(PITCH)];
+    cam.longe = dist*2.6; cam.nevoa = dist*1.7;
+    const cantos = [noChao(-1,-1), noChao(1,-1), noChao(-1,1), noChao(1,1)];
+    const xs = cantos.map(c=>c[0]), ys = cantos.map(c=>c[1]);
+    grade.ox = Math.min(...xs)-3; grade.oy = Math.min(...ys)-3;
+    const gw = Math.min(512, Math.ceil((Math.max(...xs)+3-grade.ox)/CELULA));
+    const gh = Math.min(512, Math.ceil((Math.max(...ys)+3-grade.oy)/CELULA));
+    grade.tw = gw*CELULA; grade.th = gh*CELULA;
+    if (gw !== grade.w || gh !== grade.h){
+      estados.forEach(livrar); estados = [alvo(gw,gh), alvo(gw,gh)]; grade.w = gw; grade.h = gh; atual = 0;
+    }
+    const fracao = asp >= 1 ? 0.8 : 0.96;
+    letra.w = largVisivel*fracao*proporcaoLetras;
+    letra.h = largVisivel*fracao*(320/1024)/Math.sin(PITCH)*(asp >= 1 ? 0.95 : 1.25);   // compensa o achatamento da perspectiva
+    letra.cx = 0; letra.cy = asp >= 1 ? 1.0 : 0.6;
+    fixar = true;
+  }
+
+  /* ---------- interação ---------- */
+  const dedo = { x:0, y:0, alvoX:0, alvoY:0, forca:0, dentro:false };
+  const pulso = { x:0, y:0, idade:99 };
+  function local(e){ const x = e.clientX/innerWidth*2-1, y = 1-e.clientY/innerHeight*2; return noChao(x, y); }
+  addEventListener('pointermove', e => {
+    if (e.target.closest && e.target.closest('.ui')) { dedo.dentro = false; return; }
+    const [x,y] = local(e); if (!dedo.dentro && dedo.forca < 0.05){ dedo.x = x; dedo.y = y; }
+    dedo.alvoX = x; dedo.alvoY = y; dedo.dentro = e.pointerType === 'mouse' || e.buttons > 0;
+  }, { passive:true });
+  canvas.addEventListener('pointerdown', e => {
+    const [x,y] = local(e); dedo.alvoX = dedo.x = x; dedo.alvoY = dedo.y = y; dedo.dentro = true;
+    if (!calmo){ pulso.x = x; pulso.y = y; pulso.idade = 0; }
+  });
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') dedo.dentro = false; });
+  document.documentElement.addEventListener('pointerleave', () => dedo.dentro = false);
+
+  const campoNome = document.getElementById('nome');
+  const botaoIma = document.getElementById('ima');
+  campoNome.value = CONFIG.nome;
+  let ima = 1, imaAlvo = 1;
+  let atrasoNome = 0;
+  campoNome.addEventListener('input', () => {
+    clearTimeout(atrasoNome);
+    atrasoNome = setTimeout(() => { desenharLetras(campoNome.value.trim() || ' '); ajustar(); }, 180);
+  });
+  botaoIma.addEventListener('click', () => {
+    imaAlvo = imaAlvo ? 0 : 1;
+    botaoIma.setAttribute('aria-pressed', String(!!imaAlvo));
+    botaoIma.textContent = imaAlvo ? 'Ímã ligado' : 'Ímã desligado';
+  });
+  let luz = CONFIG.luzes[CONFIG.luzInicial] || CONFIG.luzes.quente;
+  let luzAtual = luz.map(c => c.slice());
+  document.querySelectorAll('.cor').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.luz === CONFIG.luzInicial));
+    b.addEventListener('click', () => {
+      luz = CONFIG.luzes[b.dataset.luz];
+      document.querySelectorAll('.cor').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    });
+  });
+
+  /* ---------- laço ---------- */
+  let t = 0, intro = calmo ? 999 : 0, ultimo = 0, raf = 0;
+
+  function quadro(agora){
+    raf = 0;
+    const dt = ultimo ? Math.min((agora-ultimo)/1000, 0.05) : 1/60; ultimo = agora;
+    if (!calmo) t += dt*CONFIG.ondas;
+    intro = Math.min(intro + dt*16, 999);
+    pulso.idade += dt;
+    const seguir = 1 - Math.exp(-dt/0.12);
+    dedo.x += (dedo.alvoX-dedo.x)*seguir; dedo.y += (dedo.alvoY-dedo.y)*seguir;
+    dedo.forca += ((dedo.dentro ? 1.35*CONFIG.forcaDedo : 0) - dedo.forca)*(1-Math.exp(-dt/0.3));
+    ima += (imaAlvo-ima)*(1-Math.exp(-dt/0.6));
+    luzAtual = luzAtual.map((c,i) => c.map((v,j) => v + (luz[i][j]-v)*(1-Math.exp(-dt/0.4))));
+
+    // 1) simulação
+    const ler = estados[atual], escrever = estados[1-atual];
+    gl.bindFramebuffer(gl.FRAMEBUFFER, escrever.fb); gl.viewport(0,0,grade.w,grade.h);
+    gl.useProgram(sim.p); const su = sim.u;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ler.tex); gl.uniform1i(su.uPrev, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, letrasTex); gl.uniform1i(su.uLetras, 1);
+    gl.uniform2f(su.uOrigem, grade.ox, grade.oy); gl.uniform2f(su.uTam, grade.tw, grade.th);
+    gl.uniform2f(su.uLetraCentro, letra.cx, letra.cy); gl.uniform2f(su.uLetraTam, letra.w, letra.h);
+    gl.uniform1f(su.uT, t); gl.uniform1f(su.uDt, dt); gl.uniform1f(su.uOndas, CONFIG.ondas);
+    gl.uniform1f(su.uIma, ima); gl.uniform1f(su.uIntro, intro);
+    gl.uniform1f(su.uFixar, (!floatOK || calmo || fixar) ? 1 : 0);
+    gl.uniform4f(su.uDedo, dedo.x, dedo.y, dedo.forca, CONFIG.raioDedo*mundo);
+    gl.uniform4f(su.uPulso, pulso.x, pulso.y, pulso.idade, pulso.idade < 3 ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    atual = 1-atual; fixar = false;
+
+    // 2) desenho
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0,0,W,H);
+    gl.useProgram(draw.p); const du = draw.u;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, escrever.tex); gl.uniform1i(du.uCampo, 0);
+    gl.uniform2f(du.uOrigem, grade.ox, grade.oy); gl.uniform2f(du.uTam, grade.tw, grade.th);
+    gl.uniform2f(du.uRes, W, H);
+    gl.uniform3fv(du.uCam, cam.pos); gl.uniform3fv(du.uFrente, cam.frente); gl.uniform3fv(du.uCima, cam.cima);
+    gl.uniform3fv(du.uFundo, fundoRGB);
+    gl.uniform3fv(du.uLuz1, luzAtual[0]); gl.uniform3fv(du.uLuz2, luzAtual[1]); gl.uniform3fv(du.uLuz3, luzAtual[2]);
+    gl.uniform1f(du.uTan, TAN); gl.uniform1f(du.uLonge, cam.longe); gl.uniform1f(du.uNevoa, cam.nevoa);
+    const esp = CONFIG.espacamento*mundo;
+    gl.uniform1f(du.uK, 4*Math.PI/(Math.sqrt(3)*esp)); gl.uniform1f(du.uAltura, CONFIG.alturaEspinho*esp*1.8);
+    gl.uniform1f(du.uEscala, (!floatOK || calmo) ? 2.0 : 1.0); // sem float a altura foi guardada pela metade
+    gl.uniform1f(du.uT, t*0.6);
+    gl.uniform4f(du.uDedo, dedo.x, dedo.y, dedo.forca*mundo, CONFIG.raioDedo*mundo);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    if (!document.hidden) raf = requestAnimationFrame(quadro);
+  }
+  document.addEventListener('visibilitychange', () => { ultimo = 0; if (!document.hidden && !raf) raf = requestAnimationFrame(quadro); });
+  addEventListener('resize', ajustar);
+
+  desenharLetras(CONFIG.nome);
+  ajustar();
+  raf = requestAnimationFrame(quadro);
+})();
+</script>
+</body>
+</html>
