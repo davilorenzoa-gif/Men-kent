@@ -79,6 +79,14 @@ Detalhes, versões e como atualizar: `.claude/skills/README.md`.
 - `full-output-enforcement`: removida pelo autor na 2.1.1. A regra "entregar completo" está no `CLAUDE.md` e na `impeccable` ("Finish the job").
 - `image-to-code` (agora em Leonxlnx/imagegen-skills): exige gerar imagem antes de codar, feita para o Codex. O Claude Code não gera imagem, então não funciona aqui. Se tiver print ou mockup, é só mandar: o Claude lê a imagem direto.
 
+## React Bits pelo MCP (09/12/2026)
+- **O que é:** o React Bits (reactbits.dev, ~320 componentes animados: fundos, texto, cursor, cartões, 3D) ligado ao Claude pelo **servidor MCP do shadcn**. O Claude busca, lê o código e as opções de cada componente sozinho, sem o Davi mandar link.
+- **Configuração no repo:** `components.json` na raiz (registro `@react-bits` → `https://reactbits.dev/r/{name}.json`) e entrada `shadcn` no `.mcp.json` (`npx -y shadcn@latest mcp`). Host `reactbits.dev` liberado no ambiente "GuDev sites (fotos livres)". As ferramentas (`get_project_registries`, `search_items_in_registries`, `view_items_in_registries`, `get_item_examples_from_registries`...) aparecem numa sessão nova; pelo terminal funciona sempre: `npx -y shadcn@latest search @react-bits -q <termo>` e `npx -y shadcn@latest view @react-bits/<Nome>-JS-CSS`.
+- **Variantes:** cada componente vem em 4 (`-JS-CSS`, `-JS-TW`, `-TS-CSS`, `-TS-TW`). Pra converter pra HTML puro, ler sempre a **`-JS-CSS`** (sem TypeScript e sem Tailwind).
+- **Como a GuDev usa:** banco de efeito, não biblioteca. Ler o código, entender a técnica e **reescrever do zero em JS puro** dentro do site (como em `gudev/efeitos/react-bits-convertidos.html`). Nunca rodar `shadcn add` num site da GuDev (é React; os sites são HTML único).
+- **Licença: MIT + Commons Clause.** Pode usar em site de cliente, inclusive comercial, **dentro do site**. Não pode vender nem redistribuir os componentes em si, nem sozinhos nem "como versão portada". Então: efeito convertido vive dentro do site do cliente; nada de pasta/arquivo de "componentes React Bits convertidos" pra vender ou distribuir, e não colar o código original no repo (é público).
+- O `get_audit_checklist` do MCP é do shadcn (projetos React); o QA da GuDev continua sendo o deste arquivo.
+
 ## Figma
 - Conector oficial existe (claude.ai → Configurações → Conectores → Figma). Ainda **não está conectado** nesta conta (verificado em 05/11/2026).
 - Depois de conectar, abrir uma sessão nova. Aí dá pra ler layout, medidas, tipografia e variáveis (`get_design_context`, `get_variable_defs`, `get_screenshot`) antes de implementar.
