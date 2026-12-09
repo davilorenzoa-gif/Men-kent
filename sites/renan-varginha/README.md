@@ -1,94 +1,100 @@
-# Dr. Renan S. Varginha: central de atendimento (prévia 3.0 auditada, 08/12/2026)
+# Dr. Renan S. Varginha: central de atendimento (redesign 4.0 "Quiet Luxury Medical", 09/12/2026)
 
 Cirurgião em Resende, RJ. Dados tirados do print do Instagram que o Davi mandou (@dr.renanvarginha) e de diretórios públicos (Doctoralia, Santa Casa de Resende, listas do Núcleo IMC). **Nada enviado ao médico ainda.**
 
-- Prévia pra abrir no celular: `renan-varginha-arquivo-unico.html` (562 KB, abre sem internet; o mapa do Google só aparece no site no ar e só quando a pessoa toca em "Mostrar o mapa").
-- Site pro Netlify: a pasta inteira (`index.html`, `404.html`, `img/`, `fonts/`, `js/` (Lenis 1.1.13, MIT, com `LICENSE`), ícones, `_headers`, `netlify.toml`, `robots.txt`, `sitemap.xml`). Base directory = `sites/renan-varginha`. Endereço previsto: `proposta-renan-varginha.netlify.app`.
+- Prévia pra abrir no celular: `renan-varginha-arquivo-unico.html` (490 KB, abre sem internet; o mapa do Google só aparece no site no ar e só quando a pessoa toca em "Mostrar o mapa").
+- Site pro Netlify: a pasta inteira (`index.html`, `404.html`, `img/`, `fonts/`, ícones, `_headers`, `netlify.toml`, `robots.txt`, `sitemap.xml`). Base directory = `sites/renan-varginha`. Endereço previsto: `proposta-renan-varginha.netlify.app`.
+- Histórico: 1.0 (central), 2.0 (mais interação), 3.0 (auditoria) em 08/12/2026; **4.0 = redesign completo de identidade** em 09/12/2026 (briefing "REDESIGN COMPLETO" colado pelo Davi). O que cada versão fez está no fim deste arquivo.
 
-## Direção
-- **Cor:** porcelana `#F2F3F0`, grafite esverdeado `#142220` e petróleo `#1D5953` (o tom do material do próprio Dr.). Nada de "azul hospital".
-- **Fontes:** Newsreader (títulos, serifada editorial) + Instrument Sans (texto). Locais em `fonts/`.
-- **3 WOWs:**
-  1. **Retrato que se revela pelas incisões** (topo): a foto aparece por 3 círculos que nascem nos pontos de entrada da videolaparoscopia (umbigo e 2 pinças) e se fundem (máscara SVG com filtro goo). A especialização dele é o próprio efeito.
-  2. **Prancha anatômica que responde** (Áreas de atuação): ilustração em SVG traçada no código (fígado, vesícula, vias biliares, pâncreas, estômago, esôfago, duodeno, intestinos). Cada área acende os órgãos que ela envolve, com linhas de legenda e hachura de prancha antiga. No PC muda com a rolagem; no celular, carrossel com bolinhas. O "Saiba mais" abre um painel com a prancha recortada na região.
-  3. **Central de atendimento que mostra a mensagem antes de enviar:** o formulário (nome, telefone, e-mail opcional e motivo) monta a mensagem ao vivo num balão de WhatsApp; enviar abre o WhatsApp do consultório com tudo escrito. Junto, a lista "Primeira consulta: o que levar" com progresso e "mandar a lista para mim".
-- **2.0 (mesmo dia, pedido do Davi: "muita fala e pouca interação"):** menos texto em todas as seções e mais coisa pra mexer:
-  4. **Simulador da câmera de videolaparoscopia** (seção nova "Por dentro da videolaparoscopia"): mapa do abdome com os 3 portais; arrastar a alça (ou tocar no mapa, ou setas do teclado) move a câmera e o monitor mostra a cena "por dentro" com as 2 pinças saindo dos portais. Zoom 2,2× a 4,6×, atalhos por órgão, tocar no monitor fecha a pinça. Parado, faz um passeio sozinho. Nome e 1 frase do órgão embaixo.
-  5. **"Mito ou verdade?"** (seção nova): baralho de 5 cartas pra arrastar (esquerda mito, direita verdade) ou responder pelos botões/setas; a carta vira e mostra a explicação, placar em bolinhas e "Você acertou X de 5" no fim.
-  - Também: **cartão do registro** (CRM-RJ, CRM-SP, RQE) que inclina com o mouse, tem brilho holográfico e **vira** pra mostrar como conferir no CFM; títulos que sobem palavra por palavra; prancha com etiqueta ao tocar num órgão; balão do WhatsApp com "digitando..." e tiques azuis ao enviar; anel de progresso na lista do que levar; busca e temas no FAQ (destaca o termo, abre sozinho quando sobra 1); botões magnéticos; barra de leitura no topo. (A etiqueta que seguia o cursor e a seção de diferenciais saíram na auditoria.)
-  - Referências do Originkit (estudadas na prévia e recriadas do zero): Swipe Stack (baralho), Tilt Card / Holographic (cartão do registro), Blur Reveal (títulos).
-- Referências do briefing (deniserezende.com, hertz.digital, santofimiagraphic.com, bykatss.com): **não abriram daqui** (hosts fora da rede liberada). A direção veio do briefing e das descrições na busca, sem copiar nada.
+## Direção 4.0: "Quiet Luxury Medical"
+- **Paleta:** marfim `#F3F0E9` (fundo), carvão `#242923` (texto), verde floresta `#344C43` (identidade: CTA, item ativo, destaque em itálico), bronze discreto `#B19A78` (só filete, número e detalhe; `#76623F` quando precisa ser lido no marfim), pedra `#D8D3C8` (filetes). Apoio: marfim 2 `#ECE8DF` pros fundos de seção.
+- **Fontes (2 famílias, locais em `fonts/`):** Newsreader (títulos, tamanho óptico 72, peso 300, itálico só pra 1 palavra por título) + Manrope (texto e interface). Itálico cortado só com os caracteres do português (24 KB).
+- **Linguagem:** grade editorial de 12 colunas, seções numeradas (01 a 06) com filete que se desenha, cantos quase retos (2 px), zero sombra, ícones monocromáticos num sprite SVG só, grão fino na foto.
+- **Narrativa (cada seção continua a anterior):** topo → 01 O médico (apresentação + formação e atuação + registros) → 02 Áreas de atuação (prancha) → 03 Abordagem (videolaparoscopia por dentro) → 04 Dúvidas (FAQ + Mito ou verdade) → 05 Atendimento (central) → 06 Como chegar → rodapé com "Agende sua consulta".
+
+### Topo
+- Composição assimétrica: texto em 7 colunas, retrato em 5 (a partir de 768 px). Manchete **"Precisão na técnica. *Clareza* em cada conversa."** (precisa do ok do médico), nome no h1, linha "Atua em...", **Agendar consulta** + **WhatsApp**, faixa embaixo com RQE, CRM-RJ/SP, telefone de agendamento e local.
+- Retrato tratado como campanha (cor ajustada pra paleta, grão em CSS, plaqueta com o nome que invade a borda da foto). Entra por uma **"incisão"**: um filete de bronze se desenha no meio e a foto se abre a partir dele. O texto aparece na hora (não espera a foto).
+- Celular: foto primeiro, recortada no rosto, depois o texto; a barra fixa (Ligar / WhatsApp / Agendar) só aparece quando os botões do topo saem da tela.
+
+### Movimento (sofisticação, não excesso)
+- IntersectionObserver em tudo; nada de rolagem controlada (o Lenis saiu, a rolagem é a nativa do navegador).
+- Títulos sobem palavra por palavra por máscara (o itálico continua itálico), filetes dos números se desenham, medalhão do médico abre em círculo, mapa abre como cortina, a seção escura da Abordagem "se abre" até a borda da tela enquanto entra, órgãos da prancha são "tingidos" com o traço, legenda da foto entra por último.
+- Parallax de no máximo 28 px só na foto do topo, só no PC com mouse.
+- Botões: fundo que preenche da esquerda e seta que anda 4 px. Sem botão magnético, sem brilho, sem nada voando.
+- `prefers-reduced-motion`: tudo aparece pronto, sem transformação.
+
+### O que cada seção virou
+- **01 O médico:** frase de apresentação grande em serifa + retrato de perfil em medalhão monocromático com anel de bronze. "Formação e atuação" virou índice editorial (número, rótulo, nome, resumo, + que abre). "Registros médicos" com os números grandes (CRM-RJ, CRM-SP, RQE) e o passo a passo pra conferir no CFM, fixo ao lado no PC. Saiu o cartão holográfico que virava.
+- **02 Áreas:** a prancha anatômica foi mantida e refinada (traço cinza quente, hachura verde floresta, linhas de legenda em bronze, tinta que corre no contorno ao acender). No PC a prancha fica parada e a lista rola ao lado (cada área acende ao passar); no celular, carrossel com segmentos e setas quadradas. "Saiba mais" abre painel lateral (PC) ou de baixo (celular) com anterior/próxima.
+- **03 Abordagem:** simulador da câmera mantido, em moldura sóbria, com os atalhos como lista numerada e 3 passos curtos (câmera pelo umbigo, pinças por 2 incisões, técnica definida na consulta). Tudo tirado de textos que já existiam.
+- **04 Dúvidas:** busca com linha fina, temas como texto sublinhado, perguntas em filetes. "Mito ou verdade?" foi pra coluna ao lado, sem cartas tortas, sem carimbo colorido, botões neutros, placar em segmentos.
+- **05 Atendimento:** formulário em cartão marfim (motivos 2×2, campos de 54 px, foco verde, erro em terracota), balão da mensagem com tique verde, "Fale direto" (telefone, WhatsApp, Instagram) e a lista "o que levar" com anel fino.
+- **06 Como chegar:** mapa sob pedido com mira em filetes (sem coordenada inventada), endereço em serifa e rotas.
+- **Rodapé:** carvão, "Agende sua *consulta*." grande, colunas e linha de responsável técnico.
+- **Ícones e compartilhamento:** favicon e apple-touch novos (monograma R | V em curva com filete de bronze), `og.jpg` novo, 404 no visual novo.
+
+## Auditoria crítica da 3.0 (o que motivou o redesign)
+- **Datado/genérico:** petróleo em tudo, cartões arredondados com sombra, botões em pílula e chips em todo lugar (cara de template), ícones em círculo na lista de credenciais.
+- **Proibido no briefing e que existia:** revelação da foto por "bolhas" (goo), cartão holográfico com brilho, carimbos coloridos e cartas tortas no Mito ou verdade, botões magnéticos, rolagem controlada (Lenis), títulos com desfoque.
+- **CTA demais:** botão flutuante do WhatsApp + barra fixa + botão no cabeçalho + linha de 3 atalhos no topo repetindo os botões. Agora: cabeçalho (Agendar + ícone do WhatsApp), botões do topo, barra no celular e rodapé.
+- **Narrativa quebrada:** a central vinha antes das dúvidas, a câmera e o Mito ou verdade cortavam o fluxo, o cartão "Canais diretos" repetia o topo e o rodapé.
+- **Mantido (funciona e é dado real):** todos os textos e números, a prancha, a câmera, as 5 cartas, o formulário com a prévia da mensagem, a lista do que levar, a busca do FAQ, o mapa sob pedido, os painéis, a política de privacidade, o JSON-LD (Physician + FAQPage) e a acessibilidade.
+
+## Referências do briefing
+- **Thorax Surgery (antonosart.com):** o Playwright levou erro 520 do QUIC.cloud; estudei pelo HTML e imagens baixados (hierarquia de especialidade, números grandes, seções numeradas). Recriado do zero, nada copiado.
+- **Dr. Joseph Rizk (jamesduong.com.au):** aberta. Daí veio o tratamento da foto como campanha (contraste suave, grão, legenda em plaqueta) sem virar estética de cirurgia plástica.
+- **Cleveland Clinic:** estrutura visível (assets bloqueados). Daí: navegação curta, "Agendar" sempre no mesmo lugar, nome de seção claro ("Áreas de atuação").
+- **Aesop:** **não deu pra estudar** (desafio do Cloudflare bloqueado aqui). Usei os princípios conhecidos (tipografia editorial, muito respiro, paleta de pedra). Os 4 hosts foram liberados no ambiente "GuDev sites (fotos livres)" em 08/12.
+
+## Limitação das fotos (pedir ao médico)
+As duas fotos saíram do Instagram (quadro de vídeo ampliado com IA: pele lisa demais, luz chapada, camisa casual; o perfil tem cantos pretos e terno azul saturado). O site trata as duas pra caber na paleta, mas o que segura um visual premium é foto de verdade. Pedir:
+1. **Retrato do topo:** vertical 4:5, três quartos (da cintura pra cima), fundo neutro (parede pedra/bege lisa ou consultório desfocado), luz de janela suave de lado, jaleco branco ou terno escuro, olhando pra câmera com expressão tranquila. Mínimo 3000 px no lado maior, arquivo original (RAW ou JPEG em alta).
+2. **Foto de ambiente horizontal** (consultório ou centro cirúrgico, sem paciente identificável) pra Abordagem ou Atendimento.
+3. **2 ou 3 detalhes** (mãos, instrumental, mesa do consultório), sem paciente.
 
 ## Funciona
-- Menu com a seção ativa, menu de tela cheia no celular, barra de contato fixa embaixo no celular (some quando o teclado abre ou com painel aberto), botão flutuante do WhatsApp no PC.
-- Lista de credenciais que abre cada item, cartão do registro e link pra conferir no portal do CFM.
-- Formulário com validação, telefone normalizado, aviso de "não escreva sintomas", aceite da política, confirmação ("Mensagem pronta, Maria") com "abrir de novo" e "copiar a mensagem" (se o navegador bloquear a janela, avisa).
-- FAQ com 8 perguntas em acordeão animado. Mapa do Google sob pedido + rota no Google Maps, Waze e copiar endereço.
+- Menu com a seção ativa (filete que desliza), menu de tela cheia no celular com números, barra de contato no celular (some com teclado, painel e menu abertos), linha de leitura em bronze no cabeçalho.
+- Formação e atuação que abre cada item, registros com link pro portal do CFM.
+- Formulário com validação, telefone normalizado, aviso de "não escreva sintomas", aceite da política, "Abrindo o WhatsApp..." e confirmação ("Mensagem pronta, Maria") com "abrir de novo" e "copiar a mensagem" (avisa se o navegador bloquear a janela).
+- FAQ com busca, temas e 8 perguntas. Mapa do Google sob pedido + Google Maps, Waze e copiar endereço.
 - Política de privacidade (LGPD) em painel (`#privacidade`), links diretos `#area-hbp`, `#area-video` etc.
-- `?embed` mostra tudo já no estado final (pra print/iframe).
-- **Trocar o destino do formulário:** no topo do script, `DADOS.canalFormulario`: `'whatsapp'` (padrão) ou `'netlify'` (Netlify Forms; o formulário já tem `data-netlify` e o anti-robô).
-- Analytics sem cookie (GoatCounter) comentado no `<head>`: criar a conta e tirar o comentário.
+- `?embed` mostra tudo no estado final (print/iframe).
+- **Trocar o destino do formulário:** `DADOS.canalFormulario` no topo do script: `'whatsapp'` (padrão) ou `'netlify'` (Netlify Forms; o form já tem `data-netlify` e anti-robô).
+- Analytics sem cookie (GoatCounter) comentado no `<head>`.
 
-## Verificado (Playwright, 08/12/2026)
-- 390, 768, 1024 e 1440: sem erro no console, sem rolagem lateral.
-- Animação do topo (quadros no PC e no celular), as 5 áreas da prancha, rolagem que troca de área no PC, carrossel no celular, menu, painéis abrindo e fechando (Esc devolve o link pra `#areas`), erros do formulário, mensagem do WhatsApp gerada (`wa.me/5524999972532?text=...`), tela de confirmação.
-- Prévia em arquivo único aberta com a internet cortada: fontes, fotos, Lenis e ícones carregam, zero pedido externo.
-- **Não verificado:** o mapa do Google (bloqueado aqui; no site no ar ele carrega, e há plano B com o endereço), envio pelo Netlify Forms (só funciona publicado), celular de verdade.
-
-## Verificado na 2.0 (Playwright, 08/12/2026)
-- 390, 768, 1024 e 1440: sem erro no console, documento com a largura da tela em todas as seções.
-- Câmera: os 5 atalhos levam ao órgão certo, zoom, arrastar a alça no PC, tocar no mapa no celular, setas do teclado, pinça, passeio automático.
-- Mito ou verdade: botões, arrastar com o dedo (toque simulado) e com o mouse, tela final e "Jogar de novo". Rodado 3 vezes seguidas sem falha.
-- Cartão que vira, etiqueta do órgão, busca do FAQ (filtra, marca, aviso de nada encontrado, temas), "digitando...", anel da lista.
-- Prévia em arquivo único: mesmos testes passando, zero pedido externo (fora o mapa do Google).
-- **Não verificado:** celular de verdade (toque real e desempenho do monitor em aparelho fraco).
-
-## Auditoria e evolução (3.0, 08/12/2026)
-Briefing colado pelo Davi: auditoria completa e evolução "nível estúdio premium" (confiança, autoridade, acolhimento, contato fácil), sem trocar a identidade. Referências pedidas (Aesop, Cleveland Clinic, Mayo Clinic) **não abriram daqui**; usei os princípios conhecidos delas (hierarquia clara, contato sempre à mão, credencial verificável, texto curto e calmo), sem copiar nada.
-
-**O que mudou**
-- **Topo:** quem é, especialidade, cidade e contato em 1 tela. Sobretítulo "Cirurgião do aparelho digestivo | Resende, RJ", linha de atuação, endereço, **Agendar consulta** + **WhatsApp** lado a lado e CRM/RQE embaixo. O texto aparece na hora (antes esperava a foto, até 4 s); a foto se revela por cima. No celular o retrato é recortado no rosto (viewBox próprio) e os botões cabem na 1ª tela até em 360×740; a barra fixa de contato fica escondida enquanto os botões do topo aparecem.
-- **Autoridade:** a linha do tempo virou **lista de credenciais** (RQE, especialização, atuação, formação, registros, atendimento, comunicação) com ícone, abre e fecha, e o cartão do registro com o link do CFM ao lado. A seção "Diferenciais" saiu (repetia o que a lista já diz).
-- **Áreas:** painel com **Área anterior / Próxima área** (troca sem fechar), botões de Agendar/WhatsApp fixos no pé do painel, alça e **arrastar pra baixo fecha** no celular.
-- **Central:** botão mostra "Abrindo o WhatsApp..." com ícone girando antes da confirmação. Continua só nome, telefone, e-mail opcional e motivo.
-- **Microinterações:** saiu a etiqueta que seguia o cursor (atrapalhava a leitura), parallax do topo reduzido a 36 px, botões magnéticos mais sutis, `prefers-reduced-motion` cobre tudo (inclusive os novos).
-- **Menu do celular:** WhatsApp, Ligar com ícone e endereço.
-- **Mapa:** o iframe do Google **só carrega quando a pessoa pede** ("Mostrar o mapa"), com endereço e rotas visíveis antes (privacidade/LGPD e velocidade). A política de privacidade fala isso.
-- **Rodapé:** faixa "Agendar consulta" + WhatsApp, linha de responsável técnico com CRM e RQE, títulos de coluna sem virar cabeçalho.
-- **SEO local:** descrição nova, geo meta, og completo, **JSON-LD** com `Physician` (CRM e RQE como `identifier`, endereço, geo, contato, área atendida, `knowsAbout`), `WebSite` e `FAQPage` gerada das 8 perguntas.
-- **Desempenho:** Lenis local (era unpkg), foto do topo com `preload` e `fetchpriority`, cache longo pra fontes/js/img no `_headers`. **Zero pedido externo** até a pessoa abrir o mapa ou o WhatsApp.
-- **Acessibilidade:** axe-core com 0 violação em 390 e 1440, h1 lido certo ("Dr. Renan S. Varginha"), botão flutuante dentro de `<aside>`, Tab chega nos botões do topo, Esc fecha painel.
-
-**Bugs achados e corrigidos**
-- Painel das áreas e faixa do rodapé **alargavam a página em 390** (grid crescendo até o tamanho do botão): `minmax(0,1fr)` + padding menor nos botões só no celular.
-- Botões do topo ficavam **embaixo da barra fixa** no celular pequeno.
-- Texto do topo esperava a foto carregar.
-- Leitor de tela lia o nome grudado ("Dr.RenanS. Varginha").
-
-## Verificado na 3.0 (Playwright + axe, 08/12/2026)
-- 390, 768, 1024 e 1440 (e o topo em 360 e 1280): sem erro no console, sem rolagem lateral.
-- Todos os testes da 2.0 de novo (câmera, mito ou verdade, cartão, FAQ, formulário) em 390 e 1440, duas rodadas.
-- Novos: barra que some no topo e volta, Agendar do topo e do rodapé levando à central com o motivo marcado, menu com WhatsApp, item da lista de credenciais abrindo, anterior/próxima no painel, Esc, arrastar a alça fecha (e arrastar pouco volta), "Abrindo o WhatsApp..." e confirmação, mapa só no clique, todas as âncoras existem, telefone e WhatsApp com o número certo.
-- Prévia em arquivo único: os mesmos testes com a internet cortada, zero pedido externo.
-- **Não verificado:** celular de verdade, o mapa do Google aparecendo (bloqueado aqui; o iframe é criado com o endereço certo) e o WhatsApp abrindo de fato (wa.me bloqueado aqui; o link sai certo).
+## Verificado na 4.0 (Playwright + axe, 09/12/2026)
+- 360, 390, 768, 820, 1024 e 1440: sem erro no console, sem rolagem lateral, prints antes/depois em todas as seções.
+- 38 testes de interação em 390 e 1440 (prancha, etiqueta do órgão, câmera com atalhos/zoom/teclado/passeio, Mito ou verdade com botão e arrasto até o fim e "Jogar de novo", busca e temas do FAQ, "digitando", lista do que levar, registros e item da formação abrindo).
+- Testes da 3.0: barra que some no topo e volta, Agendar do topo e do rodapé com o motivo marcado, menu, arrastar o painel pra fechar, anterior/próxima, Esc, formulário até a confirmação, mapa só no clique, âncoras, telefones, rolagem nativa.
+- axe-core: 0 violação em 390 e 1440. Sem JavaScript: todo o conteúdo visível. Movimento reduzido: tudo visível de cara, rolagem sem animação.
+- Prévia em arquivo único com a internet cortada: fontes, fotos e ícones carregam, zero pedido externo.
+- Filtro de texto: nenhum travessão, seta em texto ou ponto médio.
+- **Não verificado:** celular de verdade, o mapa do Google aparecendo (bloqueado aqui; o iframe sai com o endereço certo) e o WhatsApp abrindo de fato (wa.me bloqueado aqui; o link sai certo).
 
 ## Confirmar com o médico antes de publicar
-1. **RQE e especialidades (regra do CFM):** só aparece "RQE 31528" no Instagram. O site trata como **Cirurgia do aparelho digestivo** e fala de cirurgia oncológica, fígado/vias biliares/pâncreas e videolaparoscopia como **atuação**. Se ele tiver RQE de Cirurgia Oncológica ou outra, pôr o número; se não tiver, ele aprova o texto como está.
-2. O (24) 99997-2532 é WhatsApp? É ele ou a secretária que responde?
-3. Telefone de agendamento: o Instagram dele mostra **(24) 3355-2532**; um diretório mostra (24) 3355-4414. O site usa o do Instagram.
-4. Dias e horários de atendimento, planos aceitos e valor da consulta particular (hoje o site diz "confirme no agendamento").
-5. Formação: faculdade, residências, onde fez a especialização em videolaparoscopia, anos. Hoje a lista de credenciais só diz o que o registro comprova, sem instituição nem ano. O item "Formação: Cirurgia geral" é dedução (é o pré-requisito da cirurgia digestiva): ele confirma ou a gente tira.
-6. Sociedades (CBC, SOBRACIL, CBCD etc.) e congressos: só entram se ele confirmar.
-7. Outros locais de atendimento: diretórios citam Santa Casa de Resende e Samer (Montese). O site só mostra o Núcleo IMC.
-8. Qual foi a reportagem do RJ1 (tema e data), pra pôr o link.
-9. **Fotos:** as duas atuais saíram do print do Instagram e foram ampliadas com IA (Real-ESRGAN). Pedir fotos originais ou um ensaio rápido no consultório.
-10. Aprovação dos textos educativos (as 5 áreas, os "Saiba mais" e as respostas do FAQ) Publicidade médica é responsabilidade dele perante o CRM.
-11. **Textos da 2.0:** as 5 cartas do "Mito ou verdade" (afirmação e explicação) e as frases curtas de cada órgão no monitor da câmera. São gerais e sem promessa, mas ele precisa aprovar.
-12. Nome completo "Renan Sacramento Varginha" (dos diretórios) e o CRM-RJ 934925 conferem?
-13. Quer receber o formulário no WhatsApp (padrão) ou por e-mail (Netlify Forms)?
-14. **Textos da 3.0:** a lista de credenciais (7 itens) e a linha do rodapé "Responsável técnico: Dr. Renan Sacramento Varginha, CRM-RJ 934925, RQE 31528 (Cirurgia do aparelho digestivo)".
+1. **Manchete do topo:** "Precisão na técnica. Clareza em cada conversa." Ele aprova ou troca.
+2. **RQE e especialidades (regra do CFM):** só aparece "RQE 31528" no Instagram. O site trata como **Cirurgia do aparelho digestivo** e fala de cirurgia oncológica, fígado/vias biliares/pâncreas e videolaparoscopia como **atuação**. Se ele tiver outro RQE, pôr o número.
+3. O (24) 99997-2532 é WhatsApp? É ele ou a secretária que responde?
+4. Telefone de agendamento: o Instagram mostra **(24) 3355-2532**; um diretório mostra (24) 3355-4414. O site usa o do Instagram.
+5. Dias e horários, planos aceitos e valor da consulta particular (hoje: "confirme no agendamento").
+6. Formação: faculdade, residências, onde fez a especialização em videolaparoscopia, anos. "Formação: Cirurgia geral" é dedução (pré-requisito da cirurgia digestiva): ele confirma ou sai.
+7. Sociedades (CBC, SOBRACIL, CBCD etc.) e congressos: só entram se ele confirmar.
+8. Outros locais (diretórios citam Santa Casa de Resende e Samer). O site só mostra o Núcleo IMC.
+9. Qual foi a reportagem do RJ1 (tema e data), pra pôr o link.
+10. **Fotos novas** (lista acima).
+11. Aprovação de todos os textos educativos: as 5 áreas e os "Saiba mais", as respostas do FAQ, as 5 cartas do Mito ou verdade, as frases de cada órgão no monitor e os **3 passos da Abordagem** (novos na 4.0, montados com frases que já estavam no site).
+12. Nome completo "Renan Sacramento Varginha" e o CRM-RJ 934925 conferem?
+13. Receber o formulário no WhatsApp (padrão) ou por e-mail (Netlify Forms)?
+14. Linha do rodapé "Responsável técnico: Dr. Renan Sacramento Varginha, CRM-RJ 934925, RQE 31528 (Cirurgia do aparelho digestivo)".
 15. **Antes de aprovar, não indexar:** o `robots.txt` libera o Google. Enquanto for proposta, o Gu pode pôr `Disallow: /` (ou `X-Robots-Tag: noindex` no `_headers`) e tirar quando o médico aprovar.
 
 ## Arquivos
-- `img/retrato.webp` (topo), `img/perfil.webp` (Conheça o médico), `img/og.jpg` (imagem de compartilhamento 1200×630).
-- `favicon.svg` (monograma RV em curva, sem depender da fonte), `favicon-32.png`, `apple-touch-icon.png`.
+- `img/retrato-campanha.webp` (topo, cor tratada), `img/perfil-tom.webp` (medalhão, monocromático quente), `img/og.jpg` (compartilhamento 1200×630). Originais mantidos: `img/retrato.webp` e `img/perfil.webp` (o JSON-LD usa o `og.jpg`).
+- `fonts/newsreader-latin.woff2` (pesos 300 a 500, tamanho óptico), `fonts/newsreader-italic-latin.woff2` (itálico, só PT-BR), `fonts/manrope-latin.woff2` + `LICENSE-manrope.txt` (OFL).
+- `favicon.svg` (monograma R | V em curva, sem depender da fonte), `favicon-32.png`, `apple-touch-icon.png`.
+
+## Versões anteriores (resumo)
+- **1.0 (08/12):** retrato revelado pelos 3 portais da videolaparoscopia, prancha anatômica que acende os órgãos de cada área, central que mostra a mensagem do WhatsApp antes de enviar.
+- **2.0 (08/12, "muita fala e pouca interação"):** textos cortados, simulador da câmera, Mito ou verdade, cartão do CRM que virava, busca no FAQ.
+- **3.0 (08/12, auditoria):** topo com quem/especialidade/cidade, lista de credenciais, painel com anterior/próxima e arrastar pra fechar, mapa só no clique, JSON-LD de médico + FAQ, axe sem violação. Bugs corrigidos: grid alargando a página em 390 (`minmax(0,1fr)`), botões do topo embaixo da barra fixa, texto esperando a foto.

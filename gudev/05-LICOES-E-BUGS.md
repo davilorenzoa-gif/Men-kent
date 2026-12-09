@@ -374,4 +374,11 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Cursor com etiqueta e parallax grande saem de site de saúde:** o briefing pediu e faz sentido: atrapalha leitura e clique, e não passa calma. Ficou só a câmera/cartas/prancha, que são interação de verdade.
 - **Botão flutuante fora de região** (axe `region`): todo conteúdo fora de `header/main/footer` vai dentro de `<aside aria-label>`.
 - **Teste do "Mandar a lista para mim"** acusou `https://wa.me/` sem número: é de propósito (`wa.me/?text=` deixa a pessoa escolher pra quem mandar). Nos testes de link, tratar esse caso à parte.
+- **4.0 (redesign): mapa invisível pra sempre.** O IntersectionObserver do Chrome trata um alvo **todo recortado pelo próprio `clip-path`** (ex.: `inset(0 0 100% 0)`) como fora da tela, então a classe `.visivel` nunca entrava e o mapa ficava escondido. Regra: a máscara de entrada vai num **filho** (`[data-entra="mascara"]>:first-child`) e o observador olha o pai.
+- **Acento cortado pela máscara de título:** palavra que sobe por máscara (`overflow:hidden` na `.pal`) cortava o acento de maiúscula ("Á" de "Áreas"). `padding-top:.16em` com margem negativa igual na `.pal` e na linha da manchete.
+- **Foto de baixa resolução em tela cheia no tablet** mostra o defeito (pele de IA, ruído). Em 768 px a foto do topo vai pra grade lado a lado, não full-bleed.
+- **Grão "assado" na foto aumenta o webp** (ruído não comprime). Grão em CSS por cima (`.grao`, SVG de ruído pequeno em `background`), foto limpa por baixo.
+- **Itálico da Newsreader pesado demais:** instanciar a fonte variável em tamanho óptico fixo (`varLib.instancer`) e cortar só os caracteres do português (`pyftsubset`): 24 KB.
+- **Referências do briefing:** liberar o host no ambiente antes; o Playwright não usa o proxy na API de request (usar `curl` pra baixar HTML/imagem); antonosart.com dá erro 520 no navegador sem tela (estudar pelo HTML baixado); aesop.com fica no desafio do Cloudflare e não abre daqui (pedir print/vídeo ao Davi).
+- **Ícone do apple-touch com letras na borda:** o iOS corta os cantos; monograma em escala .8 em volta do centro.
 
