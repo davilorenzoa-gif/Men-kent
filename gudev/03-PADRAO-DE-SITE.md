@@ -662,6 +662,7 @@ Todos respeitam reduced-motion. Pra trazer outro efeito do React Bits: o Davi ma
 - **Uma ideia de marca em tudo:** no NØR, o Ø (diâmetro) vira abertura, cota, cursor e janela. É isso que separa de template.
 - **Relevo de verdade a partir de uma foto:** albedo achatado (`neutro`) + passa-alta como altura → normais no shader. Luz rasante por hora mostra a textura (`sites/atelier-nor/ferramentas/preparar_imagens.py`).
 - **Janela projetada (gobo):** caixilho calculado no shader, inclinado pela altura do sol, com raios e poeira. Funciona para qualquer nicho de material: marcenaria, revestimento, pedra.
+- **Corredor de portfólio (2.0, do Margem):** a rolagem atravessa um túnel de fotos e cada trabalho sai da parede e enche a tela. Use quando houver de 3 a 8 trabalhos e a seção de "obras" for o centro do site. Receita no `15`. Sempre deixe também a lista (índice) para quem quer ir direto.
 - **Processo com uma foto só:** a mesma imagem passa por curvas de nível, croqui (color dodge), desenho (bordas só dentro da máscara do objeto) e maquete branca (máscara + gesso + sombra no papel). Fica coerente porque é sempre a mesma obra.
 - **Arquivo único com muitas imagens:** `window.MIDIA` com cada imagem uma vez só, e `<img data-midia>` com pixel vazio no HTML, para não duplicar base64. Imagens a 900 px e qualidade 44 para ficar abaixo de 2 MB.
 - **Marca fictícia com foto real:** crédito por foto e uma linha clara de que os edifícios são de outros autores, além do `robots.txt` bloqueando.

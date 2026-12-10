@@ -75,6 +75,7 @@ Conector ligado no claude.ai e funcionando desde 09/12/2026 (ferramentas `mcp__P
 | Sopro (só o vídeo do anúncio, **sem cópia**) | **Tinta inflada** (`efeitos/tinta-inflada.html`): tinta que revela o nome em balão metalizado; detalhe no `03` | 09/12/2026 |
 | Classe G, M4 Competition, Cromo, Mercúrio, Glassy Coverflow Carousel, Holo Card, Vulto/Tecla (estrutura), Stacked Work Cards, Esteira, Moldura, Campo (**sem cópia**: só `ver_item` + prévia) | **AUREON MOTORS** (`sites/aureon`): concessionária fictícia; tabela de onde cada um entrou no README da pasta | 09/12/2026 |
 | Brasa, Rastro, Capiá (**3 cópias**, ok do Davi) + React Bits ClickSpark/CurvedLoop | **Drive Burguer v2** (`sites/drive-burguer`): smash do nome na chapa (Brasa), loader de velocímetro + conta-giros + fecho vermelho (Rastro), cardápio em painel rasgado com ingredientes flutuando (Capiá). O zip dos assets vem de `evvcoqcdnfhpvtktikmf.supabase.co`, bloqueado na rede daqui | 10/12/2026 |
+| ★Margem (grátis) + Maison e Nook (**2 cópias**, ok do Davi: "pode gastar sem medo") | **Atelier NØR 2.0** (`sites/atelier-nor`): o túnel de trabalhos do Margem virou o **corredor das obras** em WebGL1 puro (sem Three.js), e a janela de aço da Maison virou o caixilho da janela. O Nook foi só estudado (traço de croqui → obra, arco). Restam 4 cópias até 16/12. Pra baixar o zip, liberar `evvcoqcdnfhpvtktikmf.supabase.co` no ambiente (feito) e usar link novo (vale 10 min) | 10/12/2026 |
 
 Vídeo de anúncio do Profitize também serve de referência: dá pra recriar o efeito do zero olhando os quadros, sem pegar o prompt (o Davi vai mandar mais vídeos).
 
@@ -89,3 +90,12 @@ Vídeo de anúncio do Profitize também serve de referência: dá pra recriar o 
 - Detalhes técnicos que pegaram aqui: `img{height:auto}` (sem isso a altura do atributo estica a foto), deslocamento fixo em CSS com a propriedade `translate` (o GSAP fica com o `transform`), escala inicial 0 pelo `gsap.set` (CSS `scale:0` nunca sai), checar posição no `onUpdate` da animação (não do ScrollTrigger, que vem antes do scrub).
 
 - **Pente Fino → Tribunal Barbearia (10/12/2026):** 1 cópia com ok do Davi (restam 6/10 até 16/12). Aproveitado: pente com fios de luz na abertura, canhão de luz no nome, ferramenta do serviço seguindo o mouse, nav que some. Ficou de fora (não cabia sem material): cadeira 3D (.glb), espelhos dos barbeiros, clube e agendamento em gaveta. Tudo recriado do zero; prompt fora do repo.
+
+### O que aprendi com o Margem (túnel de trabalhos, serve pra portfólio de agência, arquiteto, fotógrafo)
+- As paredes são **muitas imagens pequenas** (fotos + texturas da própria marca), não só os trabalhos: assim o túnel parece cheio sem pesar.
+- Posição pelo **ângulo áureo** com semente fixa: espalha sem amontoar e fica igual a cada visita.
+- **Névoa na cor do fundo da página**, não em preto: o túnel "nasce" do papel.
+- Profundidade de campo barata: `texture2D(t, uv, bias)`, com o bias crescendo com a distância (mipmap). Sem pós-processo.
+- Cada trabalho **sai da parede** pro centro e a câmera chega até a capa encher a tela. Depois o texto entra, segura 1 tempo e a câmera atravessa a foto. Uma timeline só, com scrub numa seção sticky cuja altura sai da duração da timeline.
+- Desenhar só quando muda (sob demanda), ordenar de longe pra perto e deixar a capa puxada por último.
+- Retrato (celular): fov maior, capa em pé e o texto **embaixo** da foto. O botão vai na linha do número, em cima, pra não cobrir o texto.
