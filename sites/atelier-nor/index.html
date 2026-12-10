@@ -51,10 +51,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- abertura ---------- */
 .abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--preto);color:var(--papel)}
-.abertura svg{width:112px;height:112px;overflow:visible}
+.abertura .ab-o{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;overflow:visible}
 .abertura .ab-c,.abertura .ab-l{fill:none;stroke:var(--papel);stroke-width:1}
-.abertura .ab-info{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--m) * .8);display:flex;justify-content:space-between;color:var(--mineral)}
-.abertura .ab-n{font-variant-numeric:tabular-nums;color:var(--papel)}
+.abertura .ab-info{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--m) * .8);display:flex;justify-content:space-between;color:var(--mineral);font-variant-numeric:tabular-nums;opacity:0}
+.fontes-ok .abertura .ab-info{opacity:1;transition:opacity .4s}
+.ab-prumo{position:absolute;left:50%;top:0;width:0;height:0}
+.ab-balanco{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.ab-fio{position:absolute;left:-.5px;top:0;width:1px;height:0;background:var(--papel);display:block}
+.ab-peso{position:absolute;left:-7px;top:0;width:14px;height:22px;fill:var(--papel);overflow:visible}
+.ab-n{position:absolute;left:16px;top:4px;font-variant-numeric:tabular-nums;color:var(--papel);font-size:11px;letter-spacing:.08em}
 .sem-js .abertura{display:none}
 
 
@@ -104,6 +109,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .janela-caix .tv{left:0;right:0;height:3px;margin-top:-1.5px}
 .janela-caix .peit{left:-14px;right:-14px;bottom:-14px;height:8px}
 
+/* ---------- estúdio: duas janelas (Solua) ---------- */
+.jan2{position:relative;height:420svh;background:var(--papel)}
+.jan2-fixo{position:sticky;top:0;height:100svh;overflow:hidden}
+.jan2-j{position:absolute;left:0;top:0;overflow:hidden;will-change:clip-path}
+.jan2-j img{position:absolute;left:0;top:0;width:100vw;height:100svh;object-fit:cover;max-width:none;transform-origin:50% 50%}
+.jan2-j::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,12,.3),rgba(14,14,12,0) 34%,rgba(14,14,12,.25) 55%,rgba(14,14,12,.78));opacity:var(--escuro,0)}
+.jan2-cota{position:absolute;display:flex;align-items:center;gap:10px;color:var(--mineral-2);font-size:10.5px;letter-spacing:.08em;left:0;top:0;white-space:nowrap}
+.jan2-cota i{display:block;height:1px;flex:1;background:var(--mineral)}
+.jan2-sob{position:absolute;left:var(--m);top:clamp(88px,12svh,130px);margin:0;color:var(--mineral-2)}
+.jan2-txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--m) calc(var(--m) * 1.1);color:var(--papel);pointer-events:none}
+.jan2-t{margin:0;font-weight:300;font-size:clamp(70px,26.5vw,540px);line-height:.78;letter-spacing:-.065em;display:flex;overflow:hidden;padding-bottom:.04em}
+.jan2-t span{display:inline-block}
+.jan2-frase{margin:clamp(18px,2.4vw,34px) 0 0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(20px,2.1vw,34px);line-height:1.2;max-width:30ch}
+.jan2-cred{margin:14px 0 0;font-size:10.5px;color:rgba(242,239,233,.7)}
+.jan2 .jan2-txt > *{opacity:0}
+.sem-js .jan2{height:auto}.sem-js .jan2-fixo{position:relative}
 /* ---------- topo ---------- */
 .topo{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--m);color:var(--papel);transition:color .5s var(--ease),transform .6s var(--ease-forte)}
 .topo.claro{color:var(--grafite)}
@@ -258,7 +279,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .esquema{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin-top:clamp(80px,10vw,150px);padding-top:14px;border-top:1px solid var(--fio)}
 .esquema .mono{grid-column:1/4;color:var(--mineral-2)}
 .esquema p{grid-column:1/4;margin:12px 0 0;font-size:15px;color:var(--mineral-2);max-width:28ch}
-.esquema svg{grid-column:5/13;width:100%;height:auto;overflow:visible}
+.esquema .esq-vista{grid-column:5/13;grid-row:1/4;position:relative;aspect-ratio:16/9}
+.esquema .esq-dica{grid-column:1/4;margin-top:22px;font-size:11px;line-height:1.6;max-width:30ch;color:var(--mineral)}
+.esq-vista svg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);width:100%;height:auto;overflow:visible;transition:opacity .9s}
+.esq-vista.maq svg{opacity:0}
+#maq-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s;touch-action:pan-y;cursor:grab}
+#maq-cv:active{cursor:grabbing}
+.esq-vista.maq #maq-cv{opacity:1}
+.maq-pontos{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s .9s}
+.esq-vista.maq .maq-pontos{opacity:1}
+.maq-p{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:0;background:none;border:0;color:var(--grafite);font:400 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;min-height:44px}
+.maq-p i{width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--papel);border:1px solid var(--grafite);position:relative;flex:none}
+.maq-p i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(26,26,24,.35);animation:maqpulso 2.4s ease-out infinite}
+.maq-p span{background:rgba(242,239,233,.9);padding:4px 7px;opacity:.0;transform:translateX(-4px);transition:opacity .3s,transform .3s}
+.maq-p:hover span,.maq-p:focus-visible span,.maq-p.on span{opacity:1;transform:none}
+.maq-p:focus-visible{outline:none}.maq-p:focus-visible i{outline:1px solid var(--grafite);outline-offset:6px}
+@keyframes maqpulso{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.maq-esc{position:absolute;right:0;bottom:-26px;font-size:10px;color:var(--mineral);opacity:0;transition:opacity .6s}
+.esq-vista.maq .maq-esc{opacity:1}
 .esquema svg .tr{fill:none;stroke:var(--grafite);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .esquema svg .fino{fill:none;stroke:var(--mineral);stroke-width:.8;vector-effect:non-scaling-stroke}
 .esquema svg .agua{fill:url(#hach)}
@@ -447,7 +485,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .ficha{grid-column:1/-1;grid-row:auto}
   .obra-conceito,.obra-desc{grid-column:1/-1}
   .esquema .mono,.esquema p{grid-column:1/-1}
-  .esquema svg{grid-column:1/-1;margin-top:28px}
+  .esquema .esq-vista{grid-column:1/-1;grid-row:auto;margin-top:28px;aspect-ratio:4/3.4}
+  .esquema .esq-dica{grid-column:1/-1}
   .proc-fixo{grid-template-rows:auto 1fr;row-gap:20px;padding-top:calc(64px + 24px)}
   .proc-esq{grid-column:1/-1}
   .proc-esq h2{font-size:clamp(32px,7vw,56px)}
@@ -542,8 +581,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <!-- ABERTURA: o Ø se desenha e vira o óculo que abre a fotografia -->
 <div class="abertura" id="abertura" aria-hidden="true">
-  <svg viewBox="-60 -60 120 120"><circle class="ab-c" r="42" pathLength="1"/><line class="ab-l" x1="-56" y1="56" x2="56" y2="-56" pathLength="1"/></svg>
-  <div class="ab-info mono"><span>Atelier NØR</span><span>Luz <span class="ab-n" id="ab-n">000</span></span></div>
+  <div class="ab-prumo" id="ab-prumo"><div class="ab-balanco" id="ab-balanco"><i class="ab-fio" id="ab-fio"></i><svg class="ab-peso" viewBox="0 0 14 22"><path d="M0 0H14V7L7 22L0 7Z"/></svg><span class="ab-n mono" id="ab-n">000</span></div></div>
+  <svg class="ab-o" viewBox="-60 -60 120 120"><circle class="ab-c" r="42" pathLength="1"/><line class="ab-l" x1="-56" y1="56" x2="56" y2="-56" pathLength="1"/></svg>
+  <div class="ab-info mono"><span id="ab-img">Imagens 00 / 00</span><span>Atelier NØR</span><span id="ab-fon">Fontes 0 / 3</span></div>
 </div>
 
 <div class="grao" id="grao" aria-hidden="true"></div>
@@ -706,8 +746,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </section>
 
+<!-- ESTÚDIO · abertura (Solua): duas janelas no papel sobem, se alinham, viram uma e a foto toma a tela -->
+<div class="jan2" id="estudio" aria-labelledby="jan2-t" role="region">
+  <div class="jan2-fixo">
+    <div class="jan2-j" data-j="0"><img src="img/ter-0.webp" alt=""></div>
+    <div class="jan2-j" data-j="1"><img src="img/ter-0.webp" alt=""></div>
+    <div class="jan2-cota mono" aria-hidden="true"><i></i><span id="jan2-cota">2 vãos · 2 × 1.800</span><i></i></div>
+    <p class="jan2-sob mono">04 — Estúdio</p>
+    <div class="jan2-txt">
+      <h2 class="jan2-t" id="jan2-t" aria-label="Estúdio">Estúdio</h2>
+      <p class="jan2-frase">Duas janelas, uma vista. É assim que trabalhamos: arquitetura e interiores na mesma mesa.</p>
+      <p class="jan2-cred mono">Termas de Pedra · Grisões · imagem ilustrativa</p>
+    </div>
+  </div>
+</div>
+
 <!-- ESTÚDIO -->
-<section class="sec estudio" id="estudio" aria-labelledby="est-t">
+<section class="sec estudio" id="estudio-txt" aria-labelledby="est-t">
   <div class="sec-cab">
     <span class="n mono">04 — Estúdio</span>
     <h2 id="est-t">Um estúdio <span class="it">pequeno</span> de propósito.</h2>
@@ -806,7 +861,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="gal-ctrl"><p class="gal-leg" id="gal-leg" aria-live="polite"></p><span class="gal-cont mono" id="gal-cont"></span><div class="gal-btns"><button id="gal-ant" aria-label="Imagem anterior">←</button><button id="gal-seg" aria-label="Próxima imagem">→</button></div></div>
       <div class="gal-tira" id="gal-tira"></div>
     </div>
-    <div class="esquema"><span class="mono">Esquema</span><p id="esq-txt"></p><svg id="esq-svg" viewBox="0 0 800 380" aria-label="Esquema em planta da obra" role="img"></svg></div>
+    <div class="esquema"><span class="mono">Esquema e maquete</span><p id="esq-txt"></p><p class="esq-dica mono" id="esq-dica">A planta sobe e vira maquete. Arraste para girar; os pontos abrem as fotos.</p><div class="esq-vista" id="esq-vista"><svg id="esq-svg" viewBox="0 0 800 380" aria-label="Esquema em planta da obra" role="img"></svg><canvas id="maq-cv" aria-hidden="true"></canvas><div class="maq-pontos" id="maq-pontos"></div><span class="maq-esc mono" aria-hidden="true">Maquete branca · 1:500</span></div></div>
   </div>
   <a class="proxima" id="obra-proxima" href="#"><img id="prox-img" alt=""><div class="proxima-txt"><span class="mono">Próxima obra</span><strong id="prox-nome"></strong></div></a>
 </div>
@@ -962,24 +1017,58 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') { fechaMenu(); if (
 /* ======================================================================
    1 · HERÓI: profundidade a partir de um mapa (deslocamento por camada)
    ====================================================================== */
-const heroi = { m: [0, 0], alvo: [0, 0], zoom: 1.06, agua: 1 };
+const heroi = { m: [0, 0], alvo: [0, 0], zoom: 1.06, agua: 1, cor: 1, letra: 1 };
 (async () => {
   const cv = $('#heroi-cv'); const palco = $('#heroi-palco');
   const [img, dep] = await Promise.all([carrega('lam-0'), carrega('lam-0-prof')]);
   if (!img || !dep) return;
-  const G = gl2(cv, `precision highp float;varying vec2 v;uniform sampler2D img,dep;uniform vec2 res,ir,m;uniform float zoom,t,agua;${COBRE}
+  const G = gl2(cv, `precision highp float;varying vec2 v;uniform sampler2D img,dep,txt;uniform vec2 res,ir,m;uniform float zoom,t,agua,cor,letra;${COBRE}
   void main(){vec2 uv=cobre(v,res,ir);uv=(uv-vec2(.62,.5))/zoom+vec2(.62,.5);
     vec2 k=vec2(.020,.012);float d=texture2D(dep,uv).r;vec2 o=m*(d-.42)*k;d=texture2D(dep,uv+o).r;o=m*(d-.42)*k;
     vec2 q=uv+o;float w=smoothstep(.6,.75,d)*agua;q.x+=sin(q.y*520.+t*1.7)*.0011*w+sin(q.y*190.-t*.9)*.0014*w;
-    vec3 c=texture2D(img,q).rgb;float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.,.8)));c*=mix(.72,1.,vg);
+    vec3 c=texture2D(img,q).rgb;
+    /* Vistal: o nome fica atrás do prédio. O mapa de profundidade diz onde é céu (0) */
+    float ceu=1.-smoothstep(.025,.09,texture2D(dep,q).r);
+    vec2 vt=v-m*vec2(.42*.020,.42*.012)*vec2(1.,-1.)*1.4;
+    float a=texture2D(txt,vt).a*ceu;
+    /* passe de cor: crua (cinza, achatada) antes da faixa, hora azul depois */
+    float e=cor*1.25-.12;float pinta=1.-smoothstep(e-.035,e+.005,v.x+v.y*.08);
+    float lum=dot(c,vec3(.299,.587,.114));vec3 crua=vec3(lum)*.78+.11;
+    c=mix(crua,c,pinta);
+    c=mix(c,vec3(.95,.94,.91),a*.94*letra*pinta);
+    float faixa=exp(-abs(v.x+v.y*.08-e)*120.)*step(.001,cor)*step(cor,.999);c+=vec3(1.,.92,.78)*faixa*.55;
+    float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.,.8)));c*=mix(.72,1.,vg);
     gl_FragColor=vec4(c,1.);}`);
   if (!G) return;
   const { gl, U, tex, tamanho, desenha } = G;
   tex(img, 0, 'img'); tex(dep, 1, 'dep');
   gl.uniform2f(U.ir, img.naturalWidth, img.naturalHeight);
+  /* letreiro NØR desenhado num canvas do tamanho da tela (refeito ao mudar a janela) */
+  const lc = document.createElement('canvas'); const lx = lc.getContext('2d');
+  const tTxt = gl.createTexture(); let tamTxt = ''; let fonteOk = false;
+  document.fonts.load('300 100px Geist').then(() => { fonteOk = true; tamTxt = ''; });
+  const letreiro = (w, h) => {
+    const chave = w + 'x' + h + fonteOk; if (chave === tamTxt) return; tamTxt = chave;
+    const r = Math.min(1, 1600 / w); lc.width = Math.round(w * r); lc.height = Math.round(h * r);
+    const W = lc.width, Hh = lc.height; lx.clearRect(0, 0, W, Hh);
+    const retrato = W / Hh < .9;
+    const largura = retrato ? W * .8 : W * .43;
+    let fs = 100; lx.font = `300 ${fs}px Geist, sans-serif`; if ('letterSpacing' in lx) lx.letterSpacing = `${-fs * .06}px`;
+    const med = lx.measureText('NØR').width; fs = fs * largura / med;
+    lx.font = `300 ${fs}px Geist, sans-serif`; if ('letterSpacing' in lx) lx.letterSpacing = `${-fs * .06}px`;
+    lx.fillStyle = '#fff'; lx.textBaseline = 'alphabetic';
+    const x = retrato ? W * .06 : W * .035; const y = (retrato ? Hh * .1 : Hh * .095) + fs * .71;
+    lx.fillText('NØR', x, y);
+    gl.activeTexture(gl.TEXTURE0 + 3); gl.bindTexture(gl.TEXTURE_2D, tTxt);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, lc);
+    gl.uniform1i(U.txt, 3);
+  };
   palco.classList.add('gl');
   const L = laco(cv, (t) => {
     const [w, h] = tamanho(1, 1.5); gl.uniform2f(U.res, w, h);
+    letreiro(w, h); gl.uniform1f(U.cor, heroi.cor); gl.uniform1f(U.letra, heroi.letra);
     heroi.m[0] = lerp(heroi.m[0], heroi.alvo[0], .05); heroi.m[1] = lerp(heroi.m[1], heroi.alvo[1], .05);
     if (!FINO && !REDUZ) { heroi.alvo[0] = Math.sin(t * .23) * .6; heroi.alvo[1] = Math.cos(t * .17) * .35; }
     gl.uniform2f(U.m, heroi.m[0], heroi.m[1]); gl.uniform1f(U.zoom, heroi.zoom); gl.uniform1f(U.t, REDUZ ? 0 : t); gl.uniform1f(U.agua, REDUZ ? 0 : heroi.agua);
@@ -989,40 +1078,80 @@ const heroi = { m: [0, 0], alvo: [0, 0], zoom: 1.06, agua: 1 };
   cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); palco.classList.remove('gl'); });
 })();
 
-/* ---------------- abertura: Ø → óculo ---------------- */
+/* ---------------- abertura: o fio de prumo acha o centro, o Ø se desenha e vira o óculo ----------------
+   (Prumo: fio que desce com o carregamento real e balança como pêndulo; Vistal: passe de cor na foto crua) */
 const intro = () => {
   const ab = $('#abertura'); const n = $('#ab-n'); const palco = $('#heroi-palco');
   const linhas = $$('.heroi h1 .linha-m > span'); const pe = $('.heroi-pe');
-  const mostraTudo = () => { ab.remove(); palco.style.setProperty('--r', '150%'); gsap.set(linhas, { yPercent: 0 }); gsap.set(pe, { opacity: 1 }); atualizaTopo(); };
+  const mostraTudo = () => { ab.remove(); palco.style.setProperty('--r', '150%'); heroi.cor = 1; heroi.letra = 1; gsap.set(linhas, { yPercent: 0 }); gsap.set(pe, { opacity: 1 }); atualizaTopo(); };
   if (REDUZ) return mostraTudo();
   gsap.set(linhas, { yPercent: 110 }); gsap.set(pe, { opacity: 0 }); gsap.set(topo, { opacity: 0 });
+  heroi.cor = 0; heroi.letra = 0;
   const c = $('.ab-c', ab), l = $('.ab-l', ab);
   gsap.set([c, l], { strokeDasharray: 1, strokeDashoffset: 1 });
-  const imgs = ['lam-0', 'lam-0-prof', 'proc-1', 'cap-6', 'mat-madeira'];
-  let feitos = 0; const prog = { v: 0 };
+  const bal = $('#ab-balanco'), fio = $('#ab-fio'), peso = $('.ab-peso', ab), rotImg = $('#ab-img'), rotFon = $('#ab-fon');
+  /* o que a primeira tela e o corredor precisam: contado um a um, nunca por relógio */
+  const imgs = ['lam-0', 'lam-0-prof', 'lam-1', 'cap-0', 'ter-1', 'cha-0', 'proc-1', 'cap-6', 'mat-madeira', 'mat-concreto', 'est-0', 'lam-4'];
+  const fontes = ['300 40px Geist', '400 12px "Geist Mono"', 'italic 300 40px Spectral'];
+  let feitosI = 0, feitosF = 0; const total = imgs.length + fontes.length;
+  const pad = (v, k) => String(v).padStart(k, '0');
+  const rotulos = () => { rotImg.textContent = `Imagens ${pad(feitosI, 2)} / ${pad(imgs.length, 2)}`; rotFon.textContent = `Fontes ${feitosF} / ${fontes.length}`; };
+  rotulos();
+  document.fonts.load('400 12px "Geist Mono"').then(() => ab.classList.add('fontes-ok'));
+  /* pêndulo: comprimento = progresso; período cresce com o fio */
+  const H = () => innerHeight; const PESO = 22;
+  const est = { L: 0, solta: 0, th: .035, w: 0, amort: .55, mostra: 0, alvo: 0, fim: false };
+  gsap.to(est, { solta: .3, duration: 1, ease: 'power3.out' });
+  const t0 = performance.now(); let ult = t0;
+  const passo = () => {
+    const agora = performance.now(); const dt = Math.min(.05, (agora - ult) / 1000); ult = agora;
+    est.mostra += (est.alvo - est.mostra) * .11; if (agora - t0 < 1100) est.mostra = Math.min(est.mostra, 99 * (agora - t0) / 1100);
+    const fimL = H() / 2 - PESO;
+    const pL = .12 * H() + (fimL - .12 * H()) * est.mostra / 100;
+    est.L = Math.max(H() * est.solta, Math.min(pL, fimL));
+    const Lm = Math.max(est.L, 40) / 100; /* em "metros" de tela */
+    const ac = -(9.8 / Lm) * Math.sin(est.th) - est.amort * est.w;
+    est.w += ac * dt; est.th += est.w * dt;
+    fio.style.height = est.L + 'px'; peso.style.transform = `translateY(${est.L}px)`; n.style.transform = `translateY(${est.L}px)`;
+    bal.style.transform = `rotate(${est.th}rad)`;
+    n.textContent = pad(Math.round(est.mostra), 3);
+  };
+  gsap.ticker.add(passo);
+  const conta = () => { est.alvo = (feitosI + feitosF) / total * 100; rotulos(); };
+  const carga = [
+    ...imgs.map((p) => carrega(p).then(() => { feitosI++; conta(); })),
+    ...fontes.map((f) => document.fonts.load(f).catch(() => {}).then(() => { feitosF++; conta(); }))
+  ];
   const tl = gsap.timeline({ paused: true });
   const raio0 = 42 * (112 / 120);
   palco.style.setProperty('--r', raio0 + 'px');
   tl.to(ab, { backgroundColor: 'rgba(17,17,16,0)', duration: .5, ease: 'power2.inOut' }, 0)
-    .to($('svg', ab), { opacity: 0, scale: 1.6, duration: .9, ease: 'power3.in' }, 0)
+    .to($('.ab-o', ab), { opacity: 0, scale: 1.6, duration: .9, ease: 'power3.in' }, 0)
     .to($('.ab-info', ab), { opacity: 0, duration: .3 }, 0)
     .to(palco, { '--r': Math.hypot(innerWidth, innerHeight) * .62 + 'px', duration: 1.5, ease: 'expo.inOut' }, .05)
-    .fromTo('#heroi-risco', { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'expo.out' }, .1)
-    .to('#heroi-risco', { opacity: 0, duration: .8 }, .75)
     .fromTo(heroi, { zoom: 1.22 }, { zoom: 1.06, duration: 2.4, ease: 'expo.out' }, .05)
-    .to(linhas, { yPercent: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }, .9)
-    .to(pe, { opacity: 1, duration: .8 }, 1.25)
-    .to(topo, { opacity: 1, duration: .8 }, 1.3)
+    /* passe de cor: a foto entra crua e uma faixa de luz pinta a hora azul; o NØR surge atrás do prédio */
+    .to(heroi, { cor: 1, duration: 1.7, ease: 'power2.inOut' }, .95)
+    .to(heroi, { letra: 1, duration: 1.4, ease: 'power2.out' }, 1.25)
+    .to(linhas, { yPercent: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }, 1.7)
+    .to(pe, { opacity: 1, duration: .8 }, 2.05)
+    .to(topo, { opacity: 1, duration: .8 }, 2.1)
     .add(() => { ab.remove(); palco.style.setProperty('--r', '150%'); atualizaTopo(); });
-  gsap.to(c, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' });
-  gsap.to(l, { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut', delay: .55 });
-  const atualiza = () => { gsap.to(prog, { v: feitos / imgs.length * 100, duration: .5, onUpdate: () => { n.textContent = String(Math.round(prog.v)).padStart(3, '0'); } }); };
-  const inicio = performance.now();
-  Promise.all(imgs.map((p) => carrega(p).then(() => { feitos++; atualiza(); }))).then(() => {
-    const espera = Math.max(0, 1500 - (performance.now() - inicio));
-    setTimeout(() => { n.textContent = '100'; tl.play(); }, espera);
-  });
-  setTimeout(() => { if (tl.progress() === 0) tl.play(); }, 5000);
+  const fecha = () => {
+    if (est.fim) return; est.fim = true; est.alvo = 100;
+    /* no prumo: o balanço amortece forte, o Ø se desenha em volta da ponta do peso */
+    const ft = gsap.timeline({ onComplete: () => { gsap.ticker.remove(passo); tl.play(); } });
+    ft.to(est, { mostra: 100, duration: .3 }, 0)
+      .add(() => { est.amort = 9; }, 0)
+      .to(est, { th: 0, w: 0, duration: .45, ease: 'power2.out' }, .05)
+      .to(c, { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut' }, .35)
+      .to(l, { strokeDashoffset: 0, duration: .5, ease: 'power2.inOut' }, .75)
+      .to([n, peso], { opacity: 0, filter: 'blur(6px)', duration: .4 }, .55)
+      .to('#ab-prumo', { y: () => -H(), duration: .65, ease: 'power3.in' }, .7)
+      .to({}, { duration: .15 });
+  };
+  Promise.all(carga).then(() => { const resta = Math.max(0, 1100 - (performance.now() - t0)); setTimeout(fecha, resta + 250); });
+  setTimeout(fecha, 7000); /* rede lenta: não segura a página */
   if (lenis) { lenis.stop(); tl.eventCallback('onComplete', () => lenis.start()); }
 };
 
@@ -1372,6 +1501,8 @@ function montaObra(o) {
   const nx = OBRAS[(i + 1) % OBRAS.length]; $('#prox-img').src = src('img/' + nx.capa + '.webp'); $('#prox-nome').textContent = nx.nome; $('#obra-proxima').href = '#obra/' + nx.id;
   if (!galeria) galeria = criaGaleria();
   galeria.monta(o);
+  if (maquete === undefined) maquete = criaMaquete();
+  if (maquete) maquete.monta(o);
 }
 function animaObra() {
   if (REDUZ) return;
@@ -1427,10 +1558,150 @@ function criaGaleria() {
       img.src = src('img/' + o.fotos[0][0] + '.webp'); legenda();
       if (G) { palco.classList.remove('gl'); const t = await textura(o.fotos[0][0]); if (t && o === nova) { est.de = t; est.rde = tams[o.fotos[0][0]]; est.para = null; est.p = 0; palco.classList.add('gl'); requestAnimationFrame(() => desenha()); }
         o.fotos.slice(1).forEach((f) => textura(f[0])); } },
-    para() { if (anim) anim.kill(); }
+    para() { if (anim) anim.kill(); },
+    ir(k) { if (o) vai(k, k > i ? 1 : -1); }
   };
 }
 
+
+/* ======================================================================
+   4b · MAQUETE (Arbo: a planta sobe e vira a maquete cortada, arrastável,
+   com pontos que abrem a foto do lugar). WebGL puro, gerada da própria planta.
+   ====================================================================== */
+const PX = (x, y) => [(x - 400) / 100, (y - 190) / 100];
+const ret = (x, y, w, d) => [[x, y], [x + w, y], [x + w, y + d], [x, y + d]].map(([a, b]) => PX(a, b));
+const polar = (pts, c, N) => { /* reamostra um contorno estrelado em N ângulos a partir do centro */
+  const r = [];
+  for (let k = 0; k < N; k++) { const th = k / N * Math.PI * 2, dx = Math.cos(th), dy = Math.sin(th); let best = null;
+    for (let i = 0; i < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+      const ex = bx - ax, ey = by - ay, den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue;
+      const t = ((ax - c[0]) * ey - (ay - c[1]) * ex) / den, u = ((ax - c[0]) * dy - (ay - c[1]) * dx) / den;
+      if (t > 0 && u >= 0 && u <= 1 && (best === null || t < best)) best = t; }
+    r.push([c[0] + dx * best, c[1] + dy * best]); }
+  return r;
+};
+const bez = (p0, p1, p2, p3, n) => Array.from({ length: n }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map((k) => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]); });
+const MAQ_CAM = { lamina: [2.6, .7], capela: [-.5, .78], termas: [-.45, .66], cha: [-.5, .7] };
+const MAQ = {
+  lamina: (m) => { m.caixa(ret(40, 250, 720, 12), 0, .95); m.agua(ret(300, 120, 420, 124));
+    m.vidro(ret(430, 150, 190, 70), 0, .62); m.caixa(ret(430, 150, 190, 70), 0, .03);
+    m.caixa(ret(300, 108, 420, 10), 0, .12); m.caixa(ret(720, 108, 10, 142), 0, .12);
+    return [['A parede', 200, 1, 256, 2], ['Lâmina d’água', 360, .05, 200, 0], ['Caixa de vidro', 525, .7, 185, 1], ['Galeria', 600, .35, 160, 3]]; },
+  capela: (m) => { const c = PX(400, 200);
+    const fora = polar([[400, 40], [560, 160], [500, 330], [300, 330], [240, 160]].map(([a, b]) => PX(a, b)), c, 80);
+    const gota = [...bez([400, 110], [470, 170], [470, 250], [400, 290], 30), ...bez([400, 290], [330, 250], [330, 170], [400, 110], 30)].map(([a, b]) => PX(a, b));
+    m.anel(fora, polar(gota, c, 80), 0, 2.3, [[400, 40], [560, 160], [500, 330], [300, 330], [240, 160]].map(([a, b]) => PX(a, b)));
+    m.caixa(ret(318, 326, 24, 6), 0, .34, [.32, .3, .28]);
+    return [['O óculo', 400, 2.3, 200, 2], ['Os troncos queimados', 440, 1.2, 210, 1], ['A porta de aço', 330, .35, 334, 4], ['Concreto socado', 230, 1.4, 170, 5]]; },
+  termas: (m) => { for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { const x = 90 + c * 110 + ((r * 37 + c * 53) % 23), y = 40 + r * 62 + ((r * 11 + c * 29) % 17), w = 70 + ((r * 19 + c * 7) % 30), h = 36 + ((c * 13 + r * 5) % 14);
+      m.caixa(ret(x, y, w, h), 0, .5 + ((r * 7 + c * 3) % 5) * .07, [.86, .85, .82]); }
+    m.agua(ret(360, 160, 140, 80));
+    return [['Banho interno 32°', 430, .05, 200, 0], ['O edifício na encosta', 120, .7, 60, 1], ['Gnaisse em faixas', 640, .8, 300, 2]]; },
+  cha: (m) => { m.caixa(ret(212, 52, 380, 289), 0, .06);
+    [[220, 60, 182, 91], [220, 151, 182, 91], [220, 242, 182, 91], [402, 60, 91, 182], [493, 60, 91, 182], [402, 242, 182, 91]].forEach(([x, y, w, d]) => m.caixa(ret(x + 3, y + 3, w - 6, d - 6), .06, .075, [.84, .81, .67]));
+    m.caixa(ret(212, 44, 380, 8), 0, .74); m.caixa(ret(212, 52, 8, 281), 0, .74); m.caixa(ret(584, 180, 8, 153), 0, .74);
+    m.caixa(ret(584, 52, 68, 8), 0, .74); m.caixa(ret(644, 60, 8, 128), 0, .74); m.caixa(ret(592, 60, 52, 120), 0, .2, [.8, .74, .62]);
+    m.vidro(ret(220, 330, 182, 4), .06, .62, [.98, .96, .9, .62]); m.vidro(ret(402, 330, 182, 4), .06, .62, [.98, .96, .9, .62]);
+    return [['Sala principal', 310, .1, 200, 0], ['O nicho', 618, .25, 120, 1], ['Painéis de papel', 470, .5, 333, 2], ['Sala menor', 490, .1, 110, 3]]; }
+};
+function criaMaquete() {
+  const vista = $('#esq-vista'), cv = $('#maq-cv'), pontosEl = $('#maq-pontos');
+  const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+  if (!gl) return null;
+  const vs = 'attribute vec3 p,n;attribute vec4 c;uniform mat4 mvp;varying vec4 vc;varying vec3 vn;varying float vy;void main(){vc=c;vn=n;vy=p.y;gl_Position=mvp*vec4(p,1.);}';
+  const fs = 'precision mediump float;varying vec4 vc;varying vec3 vn;varying float vy;uniform float luz;uniform vec3 L;void main(){vec3 n=normalize(vn);float d=max(dot(n,L),0.);float hem=.5+.5*n.y;float ao=mix(mix(.8,1.,clamp(vy/.35,0.,1.)),1.,step(.5,abs(n.y)));float k=mix(1.,(.5+.42*d+.16*hem)*ao,luz);gl_FragColor=vec4(vc.rgb*k,vc.a);}';
+  const sh = (t, src_) => { const o = gl.createShader(t); gl.shaderSource(o, src_); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+  const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) return null;
+  const pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  const A = { p: gl.getAttribLocation(pr, 'p'), n: gl.getAttribLocation(pr, 'n'), c: gl.getAttribLocation(pr, 'c') };
+  const U = { mvp: gl.getUniformLocation(pr, 'mvp'), luz: gl.getUniformLocation(pr, 'luz'), L: gl.getUniformLocation(pr, 'L') };
+  const BR = [.95, .94, .92, 1], TAB = [.62, .56, .47, 1], FIO = [.1, .1, .09, .5];
+  let bufs = null, pontos = [];
+  const monta = (o) => {
+    const T = [], V = [], Li = []; /* sólidos, transparentes, linhas: [x,y,z,nx,ny,nz,r,g,b,a] */
+    const v = (arr, P, N, C) => arr.push(P[0], P[1], P[2], N[0], N[1], N[2], C[0], C[1], C[2], C[3] ?? 1);
+    const quad = (arr, p0, p1, p2, p3, N, C) => { v(arr, p0, N, C); v(arr, p1, N, C); v(arr, p2, N, C); v(arr, p0, N, C); v(arr, p2, N, C); v(arr, p3, N, C); };
+    const linha = (p0, p1) => { v(Li, p0, [0, 1, 0], FIO); v(Li, p1, [0, 1, 0], FIO); };
+    const centro = (pts) => pts.reduce((s_, q) => [s_[0] + q[0] / pts.length, s_[1] + q[1] / pts.length], [0, 0]);
+    const lados = (arr, pts, y0, y1, C, dentro, cantos) => { const c = centro(pts);
+      for (let i = 0; i < pts.length; i++) { const [ax, az] = pts[i], [bx, bz] = pts[(i + 1) % pts.length];
+        let N = [bz - az, 0, -(bx - ax)]; const l = Math.hypot(N[0], N[2]) || 1; N = [N[0] / l, 0, N[2] / l];
+        const mx = (ax + bx) / 2 - c[0], mz = (az + bz) / 2 - c[1]; if ((N[0] * mx + N[2] * mz < 0) !== !!dentro) N = [-N[0], 0, -N[2]];
+        quad(arr, [ax, y0, az], [bx, y0, bz], [bx, y1, bz], [ax, y1, az], N, C);
+        linha([ax, y1, az], [bx, y1, bz]); if (cantos !== false) linha([ax, y0, az], [ax, y1, az]); } };
+    const m = {
+      caixa(pts, y0, y1, cor) { const C = cor ? [...cor, 1] : BR; lados(T, pts, y0, y1, C);
+        for (let i = 1; i < pts.length - 1; i++) { v(T, [pts[0][0], y1, pts[0][1]], [0, 1, 0], C); v(T, [pts[i][0], y1, pts[i][1]], [0, 1, 0], C); v(T, [pts[i + 1][0], y1, pts[i + 1][1]], [0, 1, 0], C); } },
+      anel(fora, dentro, y0, y1, cantos) { lados(T, fora, y0, y1, BR, false, false); lados(T, dentro, y0, y1, [.86, .85, .82, 1], true, false);
+        for (let i = 0; i < fora.length; i++) { const j = (i + 1) % fora.length; quad(T, [fora[i][0], y1, fora[i][1]], [fora[j][0], y1, fora[j][1]], [dentro[j][0], y1, dentro[j][1]], [dentro[i][0], y1, dentro[i][1]], [0, 1, 0], BR); }
+        cantos.forEach(([x, z]) => linha([x, y0, z], [x, y1, z])); },
+      agua(pts) { const C = [.62, .67, .69, 1]; quad(T, [pts[0][0], .012, pts[0][1]], [pts[1][0], .012, pts[1][1]], [pts[2][0], .012, pts[2][1]], [pts[3][0], .012, pts[3][1]], [0, 1, 0], C);
+        for (let i = 0; i < 4; i++) linha([pts[i][0], .014, pts[i][1]], [pts[(i + 1) % 4][0], .014, pts[(i + 1) % 4][1]]); },
+      vidro(pts, y0, y1, cor) { lados(V, pts, y0, y1, cor || [.78, .86, .9, .28]); }
+    };
+    /* a base da maquete */
+    const base = ret(10, 5, 780, 370); lados(T, base, -.14, 0, TAB, false);
+    quad(T, [base[0][0], 0, base[0][1]], [base[1][0], 0, base[1][1]], [base[2][0], 0, base[2][1]], [base[3][0], 0, base[3][1]], [0, 1, 0], [.8, .76, .68, 1]);
+    pontos = MAQ[o.esquema](m);
+    const up = (arr) => { const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return { bf, n: arr.length / 10 }; };
+    if (bufs) Object.values(bufs).forEach((x) => gl.deleteBuffer(x.bf));
+    bufs = { T: up(T), V: up(V), Li: up(Li) };
+    pontosEl.innerHTML = pontos.map(([nome], k) => `<button class="maq-p" type="button" data-k="${k}"><i></i><span>${nome}</span></button>`).join('');
+    $$('.maq-p', pontosEl).forEach((bt) => bt.addEventListener('click', () => { const pt = pontos[+bt.dataset.k];
+      if (galeria) { galeria.ir(pt[4]); const g = $('#gal-palco'); obra.scrollTo({ top: obra.scrollTop + g.getBoundingClientRect().top - innerHeight * .12, behavior: REDUZ ? 'auto' : 'smooth' }); } }));
+  };
+  /* câmera */
+  const cam = { yaw: 0, pitch: 1.47, alvoYaw: -.55, alvoPitch: .62, giro: 0, arrasta: false, t: 0, base: 0 };
+  const persp = (f, asp, n, fa) => { const t = 1 / Math.tan(f / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]; };
+  const olha = (e, c, u) => { let z = [e[0] - c[0], e[1] - c[1], e[2] - c[2]]; let l = Math.hypot(...z); z = z.map((q) => q / l);
+    let x = [u[1] * z[2] - u[2] * z[1], u[2] * z[0] - u[0] * z[2], u[0] * z[1] - u[1] * z[0]]; l = Math.hypot(...x); x = x.map((q) => q / l);
+    const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+    return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1]; };
+  const mul = (a_, b_) => { const r = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) r[j * 4 + i] += a_[k * 4 + i] * b_[j * 4 + k]; return r; };
+  const desenha = () => {
+    const d = Math.min(devicePixelRatio || 1, 2); const w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (!w || !h || !bufs) return;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
+    const asp = w / h, fov = .52; const fit = Math.max(4.1 / (Math.tan(fov / 2) * asp), 2.6 / Math.tan(fov / 2)) * (asp < 1.4 ? .8 : 1);
+    const flut = REDUZ ? 0 : Math.sin(cam.t * .9) * .035;
+    const yaw = cam.yaw + cam.giro, pi = cam.pitch, dist = fit * (1.02 + .1 * (1 - pi / 1.47));
+    const alvo = [0, .25 + flut, 0];
+    const eye = [alvo[0] + dist * Math.cos(pi) * Math.sin(yaw), alvo[1] + dist * Math.sin(pi), alvo[2] + dist * Math.cos(pi) * Math.cos(yaw)];
+    const up = pi > 1.4 ? [-Math.sin(yaw), 0, -Math.cos(yaw)] : [0, 1, 0];
+    const mvp = mul(persp(fov, asp, .1, 60), olha(eye, alvo, up));
+    gl.uniformMatrix4fv(U.mvp, false, new Float32Array(mvp));
+    gl.uniform3f(U.L, ...(() => { const L = [Math.sin(yaw - .9) * .6, .75, Math.cos(yaw - .9) * .6]; const l = Math.hypot(...L); return L.map((q) => q / l); })());
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    const liga = (x) => { gl.bindBuffer(gl.ARRAY_BUFFER, x.bf); [[A.p, 3, 0], [A.n, 3, 12], [A.c, 4, 24]].forEach(([loc, k, off]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, k, gl.FLOAT, false, 40, off); }); };
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+    gl.uniform1f(U.luz, 1); liga(bufs.T); gl.depthMask(true); gl.drawArrays(gl.TRIANGLES, 0, bufs.T.n);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.uniform1f(U.luz, 0); liga(bufs.Li); gl.drawArrays(gl.LINES, 0, bufs.Li.n);
+    if (bufs.V.n) { gl.uniform1f(U.luz, 1); liga(bufs.V); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, bufs.V.n); gl.depthMask(true); }
+    /* pontos: projeta no canvas */
+    const cw = cv.clientWidth, ch = cv.clientHeight;
+    $$('.maq-p', pontosEl).forEach((bt, k) => { const [, x, y, z] = pontos[k]; const [X, Z] = PX(x, z); const P = [X, y, Z, 1];
+      const c = [0, 1, 2, 3].map((i) => mvp[i] * P[0] + mvp[4 + i] * P[1] + mvp[8 + i] * P[2] + mvp[12 + i]);
+      bt.style.transform = `translate(${(c[0] / c[3] * .5 + .5) * cw}px, ${(1 - (c[1] / c[3] * .5 + .5)) * ch - 22}px)`; });
+  };
+  let vivo = false, raf = 0;
+  const loop = (t) => { raf = 0; cam.t = t / 1000; if (!cam.arrasta && !REDUZ) cam.giro += (Math.sin(cam.t * .25) * .12 - cam.giro) * .02; desenha(); if (vivo && !document.hidden) raf = requestAnimationFrame(loop); };
+  const acorda = () => { if (!raf && vivo) raf = requestAnimationFrame(loop); };
+  new IntersectionObserver(([e]) => { vivo = e.isIntersecting; acorda(); if (vivo && !vista.classList.contains('maq')) sobe(); }, { threshold: .35 }).observe(vista);
+  let tw = null;
+  const sobe = () => { vista.classList.add('maq'); if (tw) tw.kill();
+    if (REDUZ) { cam.pitch = cam.alvoPitch; cam.yaw = cam.alvoYaw; desenha(); return; }
+    tw = gsap.to(cam, { pitch: cam.alvoPitch, yaw: cam.alvoYaw, duration: 2.4, delay: 1.1, ease: 'expo.inOut' }); };
+  /* arrastar: gira com limite e inércia */
+  let x0 = 0, y0 = 0, vx = 0;
+  cv.addEventListener('pointerdown', (e) => { cam.arrasta = true; x0 = e.clientX; y0 = e.clientY; vx = 0; if (tw) tw.kill(); });
+  addEventListener('pointermove', (e) => { if (!cam.arrasta) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = e.clientX; y0 = e.clientY; vx = dx;
+    cam.yaw = clamp(cam.yaw - dx * .008, cam.base - 1.3, cam.base + 1.3); if (e.pointerType === 'mouse') cam.pitch = clamp(cam.pitch + dy * .005, .3, 1.35); acorda(); });
+  addEventListener('pointerup', () => { if (!cam.arrasta) return; cam.arrasta = false; if (!REDUZ) gsap.to(cam, { yaw: clamp(cam.yaw - vx * .05, cam.base - 1.3, cam.base + 1.3), duration: 1.2, ease: 'power3.out' }); });
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); vista.classList.remove('maq'); vivo = false; });
+  return { monta(o) { monta(o); vista.classList.remove('maq'); [cam.alvoYaw, cam.alvoPitch] = MAQ_CAM[o.esquema]; cam.base = cam.alvoYaw; cam.yaw = Math.round(cam.alvoYaw / Math.PI) * Math.PI; cam.pitch = 1.47; cam.giro = 0; if (tw) tw.kill(); if (vivo) { desenha(); sobe(); } } };
+}
+let maquete;
 /* ======================================================================
    5 · PROCESSO: a mesma obra passa por cinco estágios, sem pular o quadro
    ====================================================================== */
@@ -1566,6 +1837,64 @@ if (!REDUZ) {
   gsap.fromTo('.rod-marca span', { yPercent: 100 }, { yPercent: 0, stagger: .06, ease: 'none', scrollTrigger: { trigger: '.rod-marca', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 }
 
+
+/* ======================================================================
+   7a · ESTÚDIO · DUAS JANELAS (Solua): cada janela mostra o mesmo pedaço
+   da mesma foto (a foto fica presa à tela), então ao se alinharem e se
+   tocarem elas viram um vão só. O vão cresce até a foto tomar a tela.
+   ====================================================================== */
+(() => {
+  const sec = $('.jan2'); if (!sec) return;
+  const js_ = $$('.jan2-j', sec), imgs = js_.map((j) => $('img', j)), cota = $('.jan2-cota', sec), cotaT = $('#jan2-cota');
+  const t = $('.jan2-t', sec); t.innerHTML = [...'Estúdio'].map((c) => `<span>${c}</span>`).join('');
+  const letras = $$('span', t), resto = $$('.jan2-txt > *', sec);
+  /* estado em frações da tela: [esq, topo, dir, base] de cada janela, mais a escala da foto */
+  const E = { a: [0, 0, 0, 0], b: [0, 0, 0, 0], foto: 1.18, escuro: 0, cotaV: 1 };
+  const inicio = () => { const ret_ = innerWidth / innerHeight < .9;
+    return ret_ ? { a: [.08, .52, .46, .84], b: [.54, .3, .92, .62] } : { a: [.27, .5, .485, .9], b: [.515, .24, .73, .64] }; };
+  const pinta = () => { const W = innerWidth, H = sec.querySelector('.jan2-fixo').clientHeight;
+    [E.a, E.b].forEach((r, k) => { const [l, tp, rr, bt] = r; const x = l * W, y = tp * H, w = Math.max(0, (rr - l) * W), h = Math.max(0, (bt - tp) * H);
+      const j = js_[k]; j.style.transform = `translate(${x}px,${y}px)`; j.style.width = w + 'px'; j.style.height = h + 'px';
+      imgs[k].style.transform = `translate(${-x}px,${-y}px) scale(${E.foto})`; imgs[k].style.transformOrigin = `${W / 2}px ${H / 2}px`; imgs[k].style.height = H + 'px';
+      j.style.setProperty('--escuro', E.escuro); });
+    /* cota acima das janelas: some quando elas viram uma */
+    const l = Math.min(E.a[0], E.b[0]) * W, r = Math.max(E.a[2], E.b[2]) * W, tp = Math.min(E.a[1], E.b[1]) * H;
+    cota.style.transform = `translate(${l}px,${tp - 26}px)`; cota.style.width = (r - l) + 'px'; cota.style.opacity = E.cotaV;
+  };
+  const monta = () => { const i0 = inicio(); E.a = [...i0.a]; E.b = [...i0.b]; E.foto = 1.18; E.escuro = 0; E.cotaV = 1; pinta(); };
+  monta();
+  if (REDUZ) { E.a = [0, 0, .5, 1]; E.b = [.5, 0, 1, 1]; E.foto = 1; E.escuro = 1; E.cotaV = 0; pinta(); gsap.set(resto, { opacity: 1 }); return; }
+  let tl;
+  const cria = () => {
+    if (tl) { tl.scrollTrigger && tl.scrollTrigger.kill(); tl.kill(); }
+    monta(); gsap.set(letras, { yPercent: 105 }); gsap.set(resto, { opacity: 0 });
+    const i0 = inicio(); const ret_ = innerWidth / innerHeight < .9;
+    const al = ret_ ? .36 : .3, bx = ret_ ? .74 : .72; /* alinhadas */
+    tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, onUpdate: pinta,
+      scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } });
+    /* 1 · sobem em alturas diferentes */
+    tl.fromTo(E.a, { 1: i0.a[1] + .2, 3: i0.a[3] + .2 }, { 1: i0.a[1], 3: i0.a[3], duration: 1 }, 0)
+      .fromTo(E.b, { 1: i0.b[1] + .32, 3: i0.b[3] + .32 }, { 1: i0.b[1], 3: i0.b[3], duration: 1 }, 0)
+    /* 2 · se alinham */
+      .to(E.a, { 1: al, 3: bx, duration: 1 }, 1.1).to(E.b, { 1: al, 3: bx, duration: 1 }, 1.1)
+      .add(() => { cotaT.textContent = '2 vãos · 2 × 1.800'; }, 1.05)
+    /* 3 · se tocam: o montante some e fica um vão só */
+      .to(E.a, { 2: .5, duration: .9 }, 2.2).to(E.b, { 0: .5, duration: .9 }, 2.2)
+      .add(() => { cotaT.textContent = '1 vão · 3.600'; }, 2.9)
+      .to(E, { cotaV: 0, duration: .4 }, 3.25)
+    /* 4 · o vão cresce até sumir pelas bordas e a foto desinfla */
+      .to(E.a, { 0: -.02, 1: -.02, 3: 1.02, duration: 1.6, ease: 'expo.inOut' }, 3.3).to(E.b, { 2: 1.02, 1: -.02, 3: 1.02, duration: 1.6, ease: 'expo.inOut' }, 3.3)
+      .to(E, { foto: 1, duration: 1.9, ease: 'power2.out' }, 3.3)
+      .to(E, { escuro: 1, duration: .8 }, 4.2)
+      .to('.jan2-sob', { opacity: 0, duration: .4 }, 3.3)
+    /* 5 · o nome ocupa a largura, depois a frase */
+      .to(letras, { yPercent: 0, duration: .9, stagger: .06, ease: 'expo.out' }, 4.5)
+      .to(resto, { opacity: 1, duration: .6, stagger: .15 }, 4.6)
+      .to({}, { duration: .9 });
+  };
+  cria();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { cria(); ScrollTrigger.refresh(); }, 200); });
+})();
 /* ======================================================================
    8 · CURSOR DE COTA (Crosshair do React Bits → cota de desenho técnico)
    ====================================================================== */
