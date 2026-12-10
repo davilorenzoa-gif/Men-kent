@@ -56,6 +56,53 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .abertura .ab-n{font-variant-numeric:tabular-nums;color:var(--papel)}
 .sem-js .abertura{display:none}
 
+
+/* ---------- obras · o corredor (túnel de fotos em WebGL, preso à rolagem) ---------- */
+.tunel{position:relative;height:1100svh;background:var(--papel)}
+.tun-fixo{position:sticky;top:0;height:100svh;overflow:hidden}
+.tun-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tun-hero{position:absolute;inset:0;pointer-events:none}
+.tun-rot{position:absolute;left:var(--m);top:clamp(88px,12svh,120px);color:var(--mineral-2)}
+.tun-frase{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:max-content;max-width:calc(100vw - 32px);text-align:center;font-weight:300;font-size:clamp(34px,4.4vw,76px);line-height:1.02;letter-spacing:-.045em;color:var(--grafite);isolation:isolate}
+.tun-frase::before{content:"";position:absolute;inset:-70% -22%;z-index:-1;background:radial-gradient(closest-side,var(--papel) 50%,rgba(242,239,233,0) 100%)}
+.tun-dica,.tun-local{position:absolute;bottom:calc(var(--m) * .9);margin:0;padding:6px 10px;background:rgba(242,239,233,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--grafite)}
+.tun-dica{left:calc(var(--m) - 10px)}
+.tun-local{right:calc(var(--m) - 10px)}
+.tun-casos{position:absolute;inset:0;pointer-events:none}
+.tcaso{position:absolute;inset:0;visibility:hidden;opacity:0}
+.tcaso::before{content:"";position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(to top,rgba(242,239,233,.94),rgba(242,239,233,.62) 46%,rgba(242,239,233,0))}
+.tcaso-num{position:absolute;left:var(--m);top:clamp(88px,12svh,120px);margin:0;color:var(--grafite);font-variant-numeric:tabular-nums;background:rgba(242,239,233,.84);padding:6px 10px;margin-left:-10px}
+.tcaso-txt{position:absolute;left:var(--m);bottom:calc(var(--m) * .9);max-width:min(60vw,820px);color:var(--grafite)}
+.tcaso-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 14px;color:var(--grafite)}
+.tcaso-meta span,.tcaso-nome,.tcaso-conc{display:block}
+.tcaso-meta span{display:inline-block}
+.tcaso-nome{margin:0;font-weight:300;font-size:clamp(58px,9vw,164px);line-height:.86;letter-spacing:-.06em}
+.tcaso-nome .it{letter-spacing:-.03em}
+.tcaso-conc{margin:20px 0 0;max-width:36ch;font:300 clamp(18px,1.6vw,24px)/1.3 var(--serif);color:var(--grafite)}
+.tcaso-abre{position:absolute;right:var(--m);bottom:calc(var(--m) * .9);pointer-events:auto;color:var(--papel);background:var(--grafite);border-color:var(--grafite)}
+.tcaso-abre span{transition:transform .4s var(--ease-forte)}
+@media (hover:hover){.tcaso-abre:hover{background:var(--preto)}.tcaso-abre:hover span{transform:translateX(4px)}}
+.tun-fim{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:22px;text-align:center;visibility:hidden;opacity:0;isolation:isolate}
+.tun-fim::before{content:"";position:absolute;inset:-80% -40%;z-index:-1;background:radial-gradient(closest-side,var(--papel) 45%,rgba(242,239,233,0) 100%)}
+.tun-fim p{margin:0;font-weight:300;font-size:clamp(28px,3vw,48px);line-height:1.08;letter-spacing:-.04em}
+.tun-fim .btn-fio{color:var(--grafite)}
+.tun-cota{position:absolute;left:var(--m);right:var(--m);bottom:10px;display:flex;align-items:center;gap:14px;color:var(--mineral-2);opacity:0;font-variant-numeric:tabular-nums}
+.tun-cota i{position:relative;flex:1;height:1px;background:var(--fio)}
+.tun-cota i::before,.tun-cota i::after{content:"";position:absolute;top:-4px;width:1px;height:9px;background:var(--mineral)}
+.tun-cota i::before{left:0}.tun-cota i::after{right:0}
+.tun-cota b{position:absolute;inset:0;background:var(--grafite);transform-origin:0 50%;transform:scaleX(0)}
+.sem-gl .tunel{height:auto}
+.sem-gl .tun-fixo{position:relative;height:auto;padding:clamp(120px,14vw,200px) var(--m) 0}
+.sem-gl .tun-cv,.sem-gl .tun-casos,.sem-gl .tun-fim,.sem-gl .tun-cota,.sem-gl .tun-dica,.sem-gl .tun-local{display:none}
+.sem-gl .tun-hero{position:relative}
+.sem-gl .tun-frase{position:relative;left:auto;top:auto;transform:none;text-align:left}
+/* janela de aço (caixilho, montantes e travessas) */
+.janela-caix{position:absolute;inset:0;pointer-events:none}
+.janela-caix i{position:absolute;background:var(--preto)}
+.janela-caix .mv{top:0;bottom:0;width:3px;margin-left:-1.5px}
+.janela-caix .tv{left:0;right:0;height:3px;margin-top:-1.5px}
+.janela-caix .peit{left:-14px;right:-14px;bottom:-14px;height:8px}
+
 /* ---------- topo ---------- */
 .topo{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--m);color:var(--papel);transition:color .5s var(--ease),transform .6s var(--ease-forte)}
 .topo.claro{color:var(--grafite)}
@@ -422,6 +469,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .rod-col{grid-column:span 6}
 }
 @media (max-width:640px){
+  .tunel{height:1000svh}
+  .tun-frase{top:42%;font-size:clamp(32px,9.4vw,44px)}
+  .tun-dica,.tun-local{bottom:22px;font-size:10.5px}
+  .tun-local{max-width:46vw;text-align:right}
+  .tcaso::before{display:none}
+  .tcaso-num{top:calc(50% - 43vw - 52px)}
+  .tcaso-txt{left:var(--m);right:var(--m);top:calc(50% + 43vw + 18px);bottom:auto;max-width:none}
+  .tcaso-nome{font-size:clamp(44px,13.5vw,64px)}
+  .tcaso-conc{margin-top:12px;font-size:17px}
+  .tcaso-meta{gap:4px 14px;margin-bottom:10px}
+  .tcaso-abre{right:var(--m);left:auto;bottom:auto;top:calc(50% - 43vw - 62px)}
   .heroi h1{font-size:clamp(48px,14.6vw,86px)}
   .heroi-pe{grid-template-columns:1fr 1fr}
   .heroi-pe .hp-1{grid-column:1/2}
@@ -531,7 +589,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <!-- A folha clara sobe por cima e a foto continua visível pela janela -->
 <div class="folha">
   <div class="folha-janela" aria-hidden="true">
-    <div class="janela" id="janela"><div class="janela-moldura"></div><div class="janela-cota mono"><i></i><span>Ø 2.400</span><i></i></div></div>
+    <div class="janela" id="janela"><div class="janela-moldura"></div><div class="janela-caix"><i class="mv" style="left:33.333%"></i><i class="mv" style="left:66.666%"></i><i class="tv" style="top:22%"></i><i class="tv" style="top:48%"></i><i class="tv" style="top:74%"></i><i class="peit"></i></div><div class="janela-cota mono"><i></i><span>Ø 2.400</span><i></i></div></div>
     <div class="janela-lado mono"><span>Corte AA</span><span>1:50</span></div>
     <div class="janela-txt"><div class="simb">Ø</div><p>No desenho técnico, o símbolo do diâmetro. Para nós, a medida do vazio.</p></div>
     <div class="janela-txt2 mono">Desenhamos primeiro<br>o que fica aberto.</div>
@@ -550,17 +608,36 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
   </section>
 
-  <!-- OBRAS -->
-  <section class="sec obras" id="obras" aria-labelledby="obras-t">
+  </div>
+</div>
+
+<!-- OBRAS · o corredor: a rolagem atravessa as fotos e cada obra sai da parede -->
+<section class="tunel" id="obras" aria-labelledby="obras-t">
+  <div class="tun-fixo">
+    <canvas class="tun-cv" id="tun-cv" aria-hidden="true"></canvas>
+    <div class="tun-hero" id="tun-hero">
+      <span class="tun-rot n mono">01 — Obras</span>
+      <h2 class="tun-frase" id="obras-t">Quatro obras,<br><span class="it">quatro silêncios</span> diferentes.</h2>
+      <p class="tun-dica mono">Role para atravessar</p>
+      <p class="tun-local mono">Seleção 2021–2024 · imagens ilustrativas</p>
+    </div>
+    <div class="tun-casos" id="tun-casos"></div>
+    <div class="tun-fim" id="tun-fim"><p>O corredor termina aqui.<br><span class="it">O resto está no índice.</span></p><a class="btn-fio" href="#indice">Ver o índice <span aria-hidden="true">↓</span></a></div>
+    <div class="tun-cota mono" id="tun-cota" aria-hidden="true"><span id="tun-z">z 0,0 m</span><i><b id="tun-prog"></b></i><span id="tun-n">00 / 04</span></div>
+  </div>
+</section>
+
+<div class="folha-papel">
+  <!-- ÍNDICE -->
+  <section class="sec obras" id="indice" aria-labelledby="indice-t">
     <div class="sec-cab">
-      <span class="n mono">01 — Obras</span>
-      <h2 id="obras-t">Quatro obras, <span class="it">quatro silêncios</span> diferentes.</h2>
-      <p class="lado">Cada obra tem um material dominante e uma única ideia de luz. Abra para ver a ficha, a galeria e o esquema.</p>
+      <span class="n mono">Índice</span>
+      <h2 id="indice-t">As mesmas quatro, <span class="it">em lista.</span></h2>
+      <p class="lado">Ficha, galeria e esquema de cada obra. Passe o cursor para ver as fotos.</p>
     </div>
     <ol class="idx" id="idx"></ol>
     <div class="obras-pe mono"><span>Seleção 2021–2024</span><span>Imagens ilustrativas · créditos no rodapé</span></div>
   </section>
-  </div>
 </div>
 
 <!-- PROCESSO -->
@@ -715,7 +792,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <!-- Página da obra (rota #obra/…) -->
 <div class="obra" id="obra" role="dialog" aria-modal="true" aria-labelledby="obra-titulo" data-lenis-prevent>
-  <div class="obra-barra mono"><button id="obra-fecha" type="button">← Índice</button><span id="obra-cont">01 / 04</span><button id="obra-prox" type="button">Próxima →</button></div>
+  <div class="obra-barra mono"><button id="obra-fecha" type="button">← Voltar</button><span id="obra-cont">01 / 04</span><button id="obra-prox" type="button">Próxima →</button></div>
   <div class="obra-capa"><img id="obra-capa-img" alt=""><div class="obra-capa-txt"><h2 id="obra-titulo"></h2><div class="oc-meta mono" id="obra-meta"></div></div></div>
   <div class="obra-corpo">
     <div class="ficha-grade">
@@ -1062,6 +1139,191 @@ OBRAS.forEach((o, i) => {
     li.addEventListener('click', () => abreObra(li.dataset.id, li));
     li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abreObra(li.dataset.id, li); } });
   });
+})();
+
+/* ======================================================================
+   3b · CORREDOR DAS OBRAS: túnel de fotos em WebGL puro, preso à rolagem.
+   Cada obra espera na parede como as outras fotos, sai para o centro, cobre a
+   tela e vira a abertura dela; a câmera atravessa a foto e segue.
+   ====================================================================== */
+const corredor = (() => {
+  const sec = $('#obras'), cv = $('#tun-cv'), casosEl = $('#tun-casos');
+  if (!sec || !cv) return null;
+  const pad = (n) => String(n).padStart(2, '0');
+  const casos = OBRAS.map((o, i) => {
+    const a = document.createElement('article'); a.className = 'tcaso'; a.dataset.id = o.id;
+    a.innerHTML = `<p class="tcaso-num mono">${pad(i + 1)} / ${pad(OBRAS.length)}</p>
+      <div class="tcaso-txt"><p class="tcaso-meta mono"><span>${o.ano}</span><span>${o.programa}</span><span>${o.local}</span></p>
+      <h3 class="tcaso-nome">${o.nome.replace(' ' + o.it, '<br><span class="it">' + o.it + '</span>')}</h3>
+      <p class="tcaso-conc">${o.conceito}</p></div>
+      <button class="btn-fio tcaso-abre" type="button">Abrir a obra <span aria-hidden="true">→</span></button>`;
+    casosEl.appendChild(a);
+    $('button', a).addEventListener('click', () => { abreObra(o.id, null, true); if (!REDUZ) gsap.fromTo(obra, { opacity: 0 }, { opacity: 1, duration: .6, ease: 'power2.out' }); });
+    return a;
+  });
+  const gl = cv.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) { document.documentElement.classList.add('sem-gl'); return null; }
+
+  /* ---- shaders ---- */
+  const VS = `attribute vec2 aP;uniform mat4 uVP;uniform vec3 uPos,uCam;uniform vec2 uEsc,uRot;uniform vec4 uUV;varying vec2 vUv;varying float vD;
+  void main(){vec3 p=vec3(aP*uEsc,0.);float c=cos(uRot.y),s=sin(uRot.y);p=vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);
+  c=cos(uRot.x);s=sin(uRot.x);p=vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);vec3 w=p+uPos;vD=length(w-uCam);
+  vUv=uUV.xy+(aP+.5)*uUV.zw;gl_Position=uVP*vec4(w,1.);}`;
+  const FS = `precision mediump float;uniform sampler2D uT;uniform float uOp,uVies;uniform vec3 uFundo;varying vec2 vUv;varying float vD;
+  void main(){vec3 c=texture2D(uT,vUv,uVies).rgb;float f=clamp((vD-9.)/35.,0.,1.);gl_FragColor=vec4(mix(c,uFundo,f),uOp);}`;
+  const sh = (t, c) => { const o = gl.createShader(t); gl.shaderSource(o, c); gl.compileShader(o); return o; };
+  const pg = gl.createProgram(); gl.attachShader(pg, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pg);
+  if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) { document.documentElement.classList.add('sem-gl'); return null; }
+  gl.useProgram(pg);
+  const U = {}; ['uVP', 'uPos', 'uCam', 'uEsc', 'uRot', 'uUV', 'uT', 'uOp', 'uVies', 'uFundo'].forEach((n) => { U[n] = gl.getUniformLocation(pg, n); });
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5, -.5, .5, -.5, -.5, .5, .5, .5]), gl.STATIC_DRAW);
+  const aP = gl.getAttribLocation(pg, 'aP'); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
+  const FUNDO = [242 / 255, 239 / 255, 233 / 255];
+  gl.uniform3fv(U.uFundo, FUNDO); gl.uniform1i(U.uT, 0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST);
+  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+
+  /* ---- texturas: cada foto vira uma textura quadrada de potência de 2 (mipmap no WebGL1) ---- */
+  function textura(img, lado) {
+    const c = document.createElement('canvas'); c.width = lado; c.height = lado >= 2048 ? 1024 : lado;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    return t;
+  }
+
+  /* ---- o corredor ---- */
+  const PAREDES = [...new Set(OBRAS.flatMap((o) => o.fotos.map((f) => f[0])).concat(['est-0', 'est-1', 'mat-concreto', 'mat-madeira', 'mat-pedra', 'mat-travertino']))];
+  const Z0 = 6, DEST = { w: 6, h: 4 };
+  const zDest = OBRAS.map((_, i) => -14 - 19 * i);
+  const ZFIM = zDest[zDest.length - 1] - 25;
+  const ESPERA = [[.35, 3.6], [2.75, 3.7], [-.55, 3.6], [3.75, 3.7]];
+  let semente = 41; const rnd = () => ((semente = Math.imul(semente ^ (semente >>> 15), 2246822507) + 0x6d2b79f5 | 0) >>> 0) / 4294967296;
+  const mdc = (a, b) => (b ? mdc(b, a % b) : a); let passo = 11; while (mdc(passo, PAREDES.length) !== 1) passo++;
+  const comp = 3.5 - ZFIM + 6, N = Math.round(comp * .74);
+  const fotos = new Map(); // nome -> { tex, prop }
+  const planos = [];
+  for (let i = 0; i < N; i++) {
+    let ang = i * 2.39996 + (rnd() - .5) * .5;
+    const a = ((ang % 6.2832) + 6.2832) % 6.2832; if (i < 10 && a > 2.9 && a < 5) ang += 2.1; // as primeiras fogem do canto do texto
+    planos.push({ f: PAREDES[(i * passo) % PAREDES.length], ang, raio: 3.5 + rnd() * 2.1, z: 3.5 - i * (comp / N) + (rnd() - .5) * .8, alt: 1.05 + rnd() * 1.15 });
+  }
+  const dests = OBRAS.map((o, i) => ({ f: o.capa, z: zDest[i], ang: ESPERA[i % 4][0], raio: ESPERA[i % 4][1] }));
+  const st = { z: Z0, puxar: OBRAS.map(() => 0) };
+  const cam = { z: Z0, x: 0, y: 0 }, cur = { x: 0, y: 0, tx: 0, ty: 0 };
+  let esticar = { x: 1.45, y: 1 }, fov = 50, asp = 1, W = 1, H = 1;
+  const suave = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  // carrega as fotos (as capas primeiro, em alta; as paredes em 512)
+  const capas = new Set(OBRAS.map((o) => o.capa));
+  [...capas, ...PAREDES.filter((f) => !capas.has(f))].forEach((f) => carrega(f).then((img) => {
+    if (!img) return; const prop = img.naturalWidth / img.naturalHeight;
+    const reg = fotos.get(f) || {}; reg.prop = prop;
+    if (capas.has(f)) reg.texG = textura(img, 2048);
+    reg.tex = capas.has(f) ? reg.texG : textura(img, 512);
+    fotos.set(f, reg); pede();
+  }));
+
+  function distDest() { const t = Math.tan(fov * Math.PI / 360); return asp < .8 ? DEST.w / (.9 * 2 * t * asp) : .94 * Math.min(DEST.h / (2 * t), DEST.w / (2 * t * asp)); }
+  function tamanho() {
+    const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+    asp = W / H; const retrato = asp < .8; fov = retrato ? 62 : 50; esticar = retrato ? { x: .72, y: 1.55 } : { x: 1.45, y: 1 }; pede();
+  }
+  function matVP(ex, ey, ez, tx, ty, tz) {
+    const f = 1 / Math.tan(fov * Math.PI / 360), n = .1, fa = 120;
+    let zx = ex - tx, zy = ey - ty, zz = ez - tz; let l = Math.hypot(zx, zy, zz); zx /= l; zy /= l; zz /= l;
+    let xx = zz, xy = 0, xz = -zx; l = Math.hypot(xx, xy, xz); xx /= l; xz /= l; // up (0,1,0) × z
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    const V = [xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * ex + xy * ey + xz * ez), -(yx * ex + yy * ey + yz * ez), -(zx * ex + zy * ey + zz * ez), 1];
+    const P = [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0];
+    const R = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += P[i + 4 * k] * V[k + 4 * j]; R[i + 4 * j] = s; } return R;
+  }
+  function desenha(p, tex, op, vies) {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform3f(U.uPos, p.x, p.y, p.z); gl.uniform2f(U.uEsc, p.sx, p.sy); gl.uniform2f(U.uRot, p.rx, p.ry);
+    gl.uniform4f(U.uUV, p.u0, p.v0, p.u1, p.v1); gl.uniform1f(U.uOp, op); gl.uniform1f(U.uVies, vies);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  let pedido = false;
+  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
+  function quadro() {
+    pedido = false;
+    cam.z += (st.z - cam.z) * (REDUZ ? 1 : .14);
+    const preso = Math.max(0, ...st.puxar), forca = REDUZ ? 0 : 1 - preso * .92;
+    cur.x += (cur.tx - cur.x) * .06; cur.y += (cur.ty - cur.y) * .06;
+    cam.x = cur.x * .55 * forca; cam.y = cur.y * .35 * forca;
+    gl.clearColor(FUNDO[0], FUNDO[1], FUNDO[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniformMatrix4fv(U.uVP, false, matVP(cam.x, cam.y, cam.z, cam.x * .3, cam.y * .3, cam.z - 12));
+    gl.uniform3f(U.uCam, cam.x, cam.y, cam.z);
+    const recuo = 1 - preso * .88, lista = [];
+    for (const m of planos) {
+      const r = fotos.get(m.f); if (!r) continue; const d = cam.z - m.z; if (d < .2) continue;
+      const op = suave(.4, 2.2, d) * recuo; if (op < .01) continue;
+      lista.push({ d, tex: r.tex, op, vies: d < 6 ? (6 - d) * .45 : d > 22 ? Math.min(3, (d - 22) * .12) : 0,
+        p: { x: Math.cos(m.ang) * m.raio * esticar.x, y: Math.sin(m.ang) * m.raio * esticar.y, z: m.z, sx: m.alt * r.prop, sy: m.alt, rx: Math.sin(m.ang) * .28, ry: -Math.cos(m.ang) * .32, u0: 0, v0: 0, u1: 1, v1: 1 } });
+    }
+    const frente = [];
+    dests.forEach((m, i) => {
+      const r = fotos.get(m.f); if (!r) return; const d = cam.z - m.z; if (d < .2) return;
+      const op = suave(.35, 1.6, d); if (op < .01) return;
+      const pz = st.puxar[i], e = pz * pz * (3 - 2 * pz), s = mix(.36, 1, e);
+      const alvo = DEST.w / DEST.h; let u1 = 1, v1 = 1; if (r.prop > alvo) u1 = alvo / r.prop; else v1 = r.prop / alvo;
+      const it = { d, tex: r.texG, op, vies: e > .5 ? 0 : d > 22 ? Math.min(3, (d - 22) * .12) : 0,
+        p: { x: mix(Math.cos(m.ang) * m.raio * esticar.x, 0, e), y: mix(Math.sin(m.ang) * m.raio * esticar.y, 0, e), z: m.z, sx: DEST.w * s, sy: DEST.h * s,
+          rx: mix(Math.sin(m.ang) * .28, 0, e), ry: mix(-Math.cos(m.ang) * .32, 0, e), u0: (1 - u1) / 2, v0: (1 - v1) / 2, u1, v1 } };
+      (e > .01 ? frente : lista).push(it);
+    });
+    lista.sort((a, b) => b.d - a.d).forEach((it) => desenha(it.p, it.tex, it.op, it.vies));
+    frente.forEach((it) => desenha(it.p, it.tex, it.op, it.vies));
+    if (Math.abs(st.z - cam.z) > .001 || Math.abs(cur.tx - cur.x) > .001 || Math.abs(cur.ty - cur.y) > .001) pede();
+  }
+  if (!REDUZ && matchMedia('(pointer: fine)').matches) addEventListener('pointermove', (e) => {
+    if (!visivel) return; cur.tx = e.clientX / innerWidth * 2 - 1; cur.ty = -(e.clientY / innerHeight * 2 - 1); pede(); }, { passive: true });
+  let visivel = false;
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) pede(); }).observe(sec);
+  addEventListener('resize', () => { tamanho(); ScrollTrigger.refresh(); });
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.documentElement.classList.add('sem-gl'); ScrollTrigger.refresh(); });
+  tamanho();
+
+  /* ---- o percurso preso à rolagem ---- */
+  const partes = casos.map((c) => [$('.tcaso-num', c), ...$$('.tcaso-meta, .tcaso-nome, .tcaso-conc', c), $('.tcaso-abre', c)]);
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' }, onUpdate: pede });
+  tl.to('#tun-hero', { autoAlpha: 0, y: -30, duration: .9, ease: 'power1.in' }, 0).to('#tun-cota', { opacity: 1, duration: .5 }, .4);
+  let zAt = Z0; const marcas = [];
+  zDest.forEach((zf, i) => {
+    const px = { get v() { return st.puxar[i]; }, set v(x) { st.puxar[i] = x; } };
+    tl.to(st, { z: zf + 10, duration: (zAt - (zf + 10)) / 9 });
+    tl.to(px, { v: 1, duration: 1.3, ease: 'power2.inOut' });
+    tl.to(st, { z: () => zf + distDest(), duration: 1.3, ease: 'power2.inOut' }, '<');
+    tl.fromTo(partes[i], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .45, stagger: .06, ease: 'power2.out', immediateRender: false }, '-=.35');
+    tl.fromTo(casos[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: .45, immediateRender: false }, '<');
+    marcas.push(tl.duration());
+    tl.to({}, { duration: 1 });
+    tl.to(partes[i], { autoAlpha: 0, y: -16, duration: .3, stagger: .03, ease: 'power1.in' });
+    tl.to(casos[i], { autoAlpha: 0, duration: .35 }, '<');
+    tl.to(st, { z: zf - .6, duration: .9, ease: 'power2.in' }, '-=.15');
+    tl.set(px, { v: 0 }); zAt = zf - .6;
+  });
+  tl.to(st, { z: ZFIM + 8, duration: (zAt - (ZFIM + 8)) / 9 });
+  tl.fromTo('#tun-fim', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'power2.out', immediateRender: false }, '-=.6');
+  tl.to({}, { duration: .6 });
+  const telas = 11 * tl.duration() / 21.75;
+  sec.style.height = `calc(${(telas + 1).toFixed(2)} * 100svh)`;
+  const zTxt = $('#tun-z'), nTxt = $('#tun-n'), prog = $('#tun-prog');
+  ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, animation: tl, invalidateOnRefresh: true,
+    onUpdate: (s) => { prog.style.transform = `scaleX(${s.progress})`;
+      zTxt.textContent = 'z ' + (Z0 - st.z).toFixed(1).replace('.', ',') + ' m';
+      const t = tl.time(); let n = 0; marcas.forEach((m, i) => { if (t >= m - 1.3) n = i + 1; }); nTxt.textContent = `${pad(n)} / ${pad(OBRAS.length)}`; } });
+  return { pede };
 })();
 
 /* ======================================================================

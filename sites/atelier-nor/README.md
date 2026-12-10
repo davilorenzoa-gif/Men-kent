@@ -7,7 +7,9 @@ Estúdio **fictício** de arquitetura e interiores (São Paulo · Copenhague), f
 - **Topo com profundidade:** Langen Foundation à noite em WebGL, com mapa de profundidade (o dedo mexe a câmera e a água treme). O texto sai na rolagem.
 - **Janela:** a folha de papel sobe com um vão recortado (cota "Ø 2.400"), e a luz da janela cai no papel.
 - **Manifesto:** as palavras saem do desfoque com a rolagem, há fotos dentro da linha e as notas na margem ficam ligadas por fios que se desenham.
-- **Obras:** índice em lista com cotas. A foto segue o cursor e inclina com a velocidade. O clique faz a foto voar até a página da obra (`#obra/<id>`), que tem ficha, conceito, galeria que derrete em WebGL, planta esquemática em SVG e "próxima obra". 4 obras: Pavilhão Lâmina, Capela do Campo, Termas de Pedra e Casa de Chá.
+- **Corredor das obras (2.0, 10/12/2026):** depois do manifesto, a rolagem atravessa um corredor em WebGL1 puro, com ~80 fotos e materiais nas paredes e névoa da cor do papel. Cada obra sai da parede, enche a tela com nome, conceito e "Abrir a obra", e a câmera atravessa a foto. Cota "z X,X m" e "0N / 04" no rodapé. Sem WebGL, vira lista.
+- **Índice:** a seção "As mesmas quatro, em lista." Lista com cotas. A foto segue o cursor e inclina com a velocidade. O clique faz a foto voar até a página da obra (`#obra/<id>`), que tem ficha, conceito, galeria que derrete em WebGL, planta esquemática em SVG e "próxima obra". 4 obras: Pavilhão Lâmina, Capela do Campo, Termas de Pedra e Casa de Chá.
+- **Janela com caixilho de aço (2.0):** montantes, travessas e peitoril sobre a foto.
 - **Processo:** fica preso na tela, com 5 estágios da mesma obra: escuta (curvas de nível), croqui a lápis, desenho, maquete branca e obra. Tem varredura, régua e cotas.
 - **Matéria:** estudo de luz. São 5 materiais (concreto, madeira, gnaisse, travertino e vidro canelado) com relevo de verdade. Dá pra arrastar o sol das 6h às 18h, e a janela com caixilho projeta luz, raios e poeira.
 - **Estúdio, contato e rodapé:** o formulário monta a mensagem na tela e não envia nada (canais `@ateliernor.exemplo`). O relógio mostra SP e CPH. Cursor de cota mostra "L × A".
@@ -20,7 +22,9 @@ Estúdio **fictício** de arquitetura e interiores (São Paulo · Copenhague), f
 - `favicon.svg`, `404.html` e `robots.txt` (bloqueia o Google: é conceito).
 
 ## Profitize e React Bits
-Nenhuma cópia do Profitize foi gasta. Tudo foi recriado do zero a partir da descrição e da prévia: Maison (janela), Margem (marginália, índice com foto no cursor, método), Solua (abertura pelo furo) e Aster como referência de tom. Do React Bits, o código foi lido pelo MCP e reescrito do zero, sem cópia no repo: Crosshair (virou o cursor de cota), Scroll Reveal, Morph Slider (galeria), Refine Frame (processo), Light Rays (raios da janela), Noise (grão) e Magnet (botões).
+**2.0 (10/12/2026, com ok do Davi pra gastar):** Margem (grátis), Maison e Nook (1 cópia cada). O código e os prompts ficam só em `~/.cache/gudev-profitize/`, nunca no repo. O que foi recriado do zero: o túnel de imagens do Margem virou o corredor das obras, e o caixilho de aço da Maison virou a janela. O Nook foi só estudado (traço de croqui que vira obra).
+
+**v1:** nenhuma cópia gasta. Tudo foi recriado do zero a partir da descrição e da prévia: Maison (janela), Margem (marginália, índice com foto no cursor, método), Solua (abertura pelo furo) e Aster como referência de tom. Do React Bits, o código foi lido pelo MCP e reescrito do zero, sem cópia no repo: Crosshair (virou o cursor de cota), Scroll Reveal, Morph Slider (galeria), Refine Frame (processo), Light Rays (raios da janela), Noise (grão) e Magnet (botões).
 
 ## Falta
 - Ver no celular de verdade.
