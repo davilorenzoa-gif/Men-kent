@@ -205,6 +205,7 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - Cardápio lido do catálogo do WhatsApp (print de baixa resolução): Frango Crispy Empanado R$ 45, King Magnífico (sem preço), receitas especiais R$ 35 a 55, 10 lanches no pão francês R$ 20 a 45, 5 hot dogs (sem preço), combo + R$ 15.
 - Prévia em `sites/king-lanches` (brasa na abertura, coroa de maionese, comanda com carrinho de verdade) + `king-lanches-arquivo-unico.html`. Pendências no README da pasta (fotos da casa, preços que faltam, dias, entrega, endereço).
 - 2.0 no mesmo dia (prompt do Davi "Upgrade 2.0"): vitrine em carrossel 3D com os 5 burgers recortados, seção editorial "A experiência King Lanches" (só com o slogan e a hashtag da casa), abertura com mais profundidade e microinterações. Detalhes e QA no README da pasta.
+- **v2 no mesmo dia (versão principal)**, depois do Davi dizer "não está nada envolvente, usa ao máximo o Profitize": loader do velocímetro, "BURGUER" esmagando o "DRIVE" na chapa com faíscas, manifesto que acende, conta-giros "Do pedido à chapa", cardápio em painel de papel rasgado com ingredientes flutuando, pedido em bloco vermelho com "Piscar o farol". Prévia `drive-burguer-arquivo-unico.html` (1,68 MB); a v1 ficou em `drive-burguer-v1-arquivo-unico.html`.
 - Status: prévia pronta, nada enviado ainda.
 
 ## Reis e Reis | Química para Construção · prévia (29/11/2026)

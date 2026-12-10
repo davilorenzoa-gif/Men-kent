@@ -155,3 +155,9 @@ Produtora de filmes (productionportugal.com). Fundo rosa-pink saturado, texto me
 - **React Bits, o que serve pra artista:** TextPressure (nome que reage ao grave), ScrollStack (história em capítulos), ChromaGrid (foto em P&B, cor no dedo), ClickSpark (aqui como pétalas), VoicePill (barras de equalizador), FlyingPosters/CircularGallery (discografia ou turnê).
 - **Edit do TikTok como interação:** onda neon no meio, cortes na batida, P&B → cor. Virou o jogo "Faça o seu edit" (toque no ritmo e cada toque corta a foto).
 - **Padrão de música pra web:** medir bpm e fase no áudio (fluxo espectral do grave + grade do padrão rítmico), tocar com Web Audio a partir do base64 (`decodeAudioData`, sem fetch) e usar `AnalyserNode` pra grave e onda. Código em `sites/katseye-daniela/index.html`.
+
+## Hamburgueria com gesto (10/12/2026, Drive Burguer v2)
+- **Profitize Brasa:** o nome é esmagado na chapa (smash) com faísca e gordura, manifesto que acende letra por letra, faixa duotone em paralelogramos, FAQ com comentário irônico, "TÁ COM FOME DE [logo]?" no fim. Serve pra qualquer hamburgueria/espetinho/churrasco.
+- **Profitize Rastro:** cartaz noturno de uma cor só; loader de conta-giros ligado ao carregamento real com limitador; agulha ancorada nos fatos da rolagem; rota que se desenha com ponto brilhando; fecho vermelho que sobe por cima. Serve pra oficina, moto, auto, delivery.
+- **Profitize Capiá:** painel por categoria com borda de papel rasgado, ingredientes flutuando em volta do prato, abas em forma de pão, troca em cascata. Serve pra qualquer cardápio.
+- **React Bits ClickSpark e CurvedLoop:** faísca em todo toque; texto em curva arrastável no rodapé.
