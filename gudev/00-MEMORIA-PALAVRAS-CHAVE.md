@@ -610,3 +610,7 @@ O Davi mandou o "DESAFIO CRIATIVO — ATELIER NØR": site de alto padrão para u
 
 QA 390/768/1024/1440 + movimento reduzido sem erro. Arquivo único 1,9 MB (qualidade 41), republicado no mesmo link.
 Palavras: Prumo, Arbo, Vistal, Solua, pegar_secoes, fio de prumo, pêndulo, progresso real, passe de cor, foto crua, letreiro atrás do prédio, máscara pelo mapa de profundidade, maquete branca, maquete cortada, WebGL1 puro, extrusão de planta, anel polar, pontos que abrem a foto, duas janelas, vão único, foto presa à tela.
+
+## 10/12/2026 · "Quero chegar nesse nível" (vídeos MotionSites e Textura)
+O Davi mandou 2 Reels de "3D websites" (ouro "Pour the gold" do MotionSites + "Build beyond all limits" do @textura.eu) e disse que tá triste, quer esse nível. Análise: o nível vem de **vídeo de IA scrubado na rolagem** + tipografia editorial + fundo liso, não de código mais difícil. Receita no `07` (seção "3D websites de Reels"). Proposta: o Davi gera os clipes no Google Flow (fundo liso, câmera travada, a partir da foto real) e o Claude monta o site com scrub.
+Palavras: 3D websites in 2027, MotionSites, Pour the gold, Textura, textura.eu, Build beyond all limits, vídeo de IA na rolagem, scrub de vídeo, sequência de quadros, objeto-herói, Google Flow I2V, fundo liso, tristeza, nível.
