@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier NØR · Arquitetura e interiores</title>
+<meta name="description" content="Atelier NØR, estúdio de arquitetura e interiores entre São Paulo e Copenhague. Poucas obras por ano, do terreno à maçaneta. Conceito fictício.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111110">
+<meta property="og:title" content="Atelier NØR · Arquitetura e interiores">
+<meta property="og:description" content="Matéria, luz e o espaço entre. Conceito fictício de estúdio de arquitetura.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/lam-0.webp">
+<style>
+@font-face{font-family:"Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Spectral";src:url(fonts/spectral-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Spectral";src:url(fonts/spectral-300-italic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+
+:root{
+  --papel:#f2efe9; --cal:#e7e2d8; --areia:#d6cab4; --mineral:#9b978f; --mineral-2:#6f6c66;
+  --grafite:#272623; --preto:#111110; --madeira:#9f7a55;
+  --fio:rgba(17,17,16,.16); --fio-claro:rgba(242,239,233,.22);
+  --m:clamp(20px,4.2vw,68px); --g:clamp(14px,1.6vw,24px);
+  --ease:cubic-bezier(.2,.7,.2,1); --ease-forte:cubic-bezier(.16,1,.3,1);
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Spectral",Georgia,serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--papel);color:var(--grafite);font:400 16px/1.55 var(--sans);font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--grafite);color:var(--papel)}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font:400 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:300}
+.it{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.01em}
+.linha-m{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.linha-m>span{display:block}
+
+/* ---------- grão (Noise, React Bits: técnica refeita como textura estática) ---------- */
+.grao{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-size:180px;mix-blend-mode:multiply;animation:grao 1.2s steps(6) infinite}
+@keyframes grao{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* ---------- abertura ---------- */
+.abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--preto);color:var(--papel)}
+.abertura svg{width:112px;height:112px;overflow:visible}
+.abertura .ab-c,.abertura .ab-l{fill:none;stroke:var(--papel);stroke-width:1}
+.abertura .ab-info{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--m) * .8);display:flex;justify-content:space-between;color:var(--mineral)}
+.abertura .ab-n{font-variant-numeric:tabular-nums;color:var(--papel)}
+.sem-js .abertura{display:none}
+
+/* ---------- topo ---------- */
+.topo{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--m);color:var(--papel);transition:color .5s var(--ease),transform .6s var(--ease-forte)}
+.topo.claro{color:var(--grafite)}
+.topo.oculto{transform:translateY(-110%)}
+.topo::before{content:"";position:absolute;inset:0;background:var(--papel);opacity:0;transition:opacity .5s var(--ease);z-index:-1;border-bottom:1px solid var(--fio)}
+.topo.claro.fundo::before{opacity:1}
+.marca{display:inline-flex;align-items:center;gap:12px;height:44px;justify-self:start}
+.marca svg{height:15px;width:auto;overflow:visible}
+.marca .m-t{fill:currentColor}
+.marca .m-o{fill:none;stroke:currentColor;stroke-width:1.6}
+.nav{display:flex;gap:clamp(16px,2.4vw,40px)}
+.nav a{position:relative;display:inline-flex;align-items:center;height:44px}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-forte)}
+.nav a:hover::after,.nav a.ativo::after{transform:scaleX(1);transform-origin:left}
+.topo-dir{justify-self:end;display:flex;align-items:center;gap:20px}
+.topo-dir .hora{font-variant-numeric:tabular-nums;opacity:.7}
+.btn-fio{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:1px solid currentColor;transition:background .4s var(--ease),color .4s var(--ease)}
+.btn-fio:hover{background:currentColor}
+.btn-fio:hover span{color:var(--papel);mix-blend-mode:normal}
+.topo:not(.claro) .btn-fio:hover span{color:var(--preto)}
+.menu-btn{display:none;height:44px;align-items:center;gap:10px}
+.menu-btn i{display:block;width:22px;height:1px;background:currentColor;position:relative}
+.menu-btn i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1px;background:currentColor}
+.menu-cel{position:fixed;inset:0;z-index:49;background:var(--preto);color:var(--papel);display:flex;flex-direction:column;justify-content:flex-end;padding:100px var(--m) calc(var(--m) + env(safe-area-inset-bottom));clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease-forte);visibility:hidden}
+.menu-cel.aberto{clip-path:inset(0);visibility:visible}
+.menu-cel a{display:flex;justify-content:space-between;align-items:baseline;font:300 clamp(40px,12vw,64px)/1.05 var(--sans);letter-spacing:-.04em;border-top:1px solid var(--fio-claro);padding:10px 0}
+.menu-cel a span{font:400 11px var(--mono);color:var(--mineral)}
+.menu-cel .mc-pe{margin-top:28px;color:var(--mineral)}
+
+/* ---------- herói ---------- */
+.heroi{position:relative;height:200svh;background:var(--preto)}
+.heroi-fixo{position:sticky;top:0;height:100svh;overflow:hidden}
+.heroi-palco{position:absolute;inset:0;clip-path:circle(var(--r,150%) at 50% 50%)}
+.heroi-palco img,.heroi-palco canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.heroi-palco canvas{opacity:0;transition:opacity .6s}
+.heroi-palco.gl canvas{opacity:1}
+.heroi-palco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,20,.42) 0%,rgba(10,12,20,0) 22%,rgba(10,10,10,0) 55%,rgba(10,10,10,.58) 100%);pointer-events:none}
+.heroi-risco{position:absolute;left:50%;top:50%;width:150vmax;height:1px;background:linear-gradient(90deg,transparent,rgba(255,236,200,.95) 45%,rgba(255,236,200,.95) 55%,transparent);transform:translate(-50%,-50%) rotate(-45deg) scaleX(0);pointer-events:none;opacity:0;z-index:2}
+.heroi-txt{position:absolute;inset:0;z-index:3;color:var(--papel);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-content:end;padding:0 var(--m) calc(var(--m) * .9)}
+.heroi h1{grid-column:1/-1;margin:0;font-weight:300;font-size:clamp(52px,10.4vw,188px);line-height:.88;letter-spacing:-.055em}
+.heroi h1 .it{letter-spacing:-.03em;font-size:1.02em}
+.heroi-pe{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin-top:clamp(22px,3vw,40px);padding-top:14px;border-top:1px solid var(--fio-claro);align-items:start}
+.heroi-pe .hp-1{grid-column:1/4;color:rgba(242,239,233,.72)}
+.heroi-pe .hp-2{grid-column:5/9;font-size:15px;line-height:1.5;color:rgba(242,239,233,.86);max-width:36ch}
+.heroi-pe .hp-3{grid-column:10/13;justify-self:end;display:flex;align-items:center;gap:12px;color:rgba(242,239,233,.72)}
+.regua-v{width:1px;height:38px;background:rgba(242,239,233,.3);position:relative;overflow:hidden}
+.regua-v::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--papel);animation:desce 2.2s var(--ease) infinite}
+@keyframes desce{to{top:100%}}
+
+/* ---------- folha com janela (Maison/Profitize: a saída do voo pela janela, refeita) ---------- */
+.folha{position:relative;z-index:5;margin-top:-100svh}
+.folha-janela{position:relative;height:120svh;overflow:hidden;pointer-events:none}
+.janela{position:absolute;left:50%;top:10svh;width:min(30vw,420px);height:72svh;transform:translateX(-50%);box-shadow:0 0 0 220vmax var(--papel)}
+.janela::before,.janela::after{content:"";position:absolute;background:var(--preto)}
+.janela::before{left:50%;top:0;bottom:0;width:6px;transform:translateX(-50%)}
+.janela::after{left:0;right:0;top:38%;height:6px}
+.janela-moldura{position:absolute;inset:-6px;border:6px solid var(--preto)}
+.janela-cota{position:absolute;left:0;right:0;top:-34px;display:flex;align-items:center;gap:8px;color:var(--mineral-2)}
+.janela-cota i{flex:1;height:1px;background:var(--mineral)}
+.janela-cota i:first-child{box-shadow:-1px 0 0 0 var(--mineral)}
+.janela-lado{position:absolute;top:calc(10svh + 72svh + 24px);left:50%;transform:translateX(-50%);width:min(30vw,420px);display:flex;justify-content:space-between;color:var(--mineral-2)}
+.janela-txt{position:absolute;top:24svh;left:var(--m);width:calc(50% - min(15vw,210px) - var(--m) - 4vw);color:var(--grafite)}
+.janela-txt .simb{font:300 clamp(64px,8vw,132px)/.8 var(--sans);letter-spacing:-.05em}
+.janela-txt p{margin:18px 0 0;max-width:30ch;font:300 clamp(18px,1.6vw,24px)/1.32 var(--serif)}
+.janela-txt2{position:absolute;top:58svh;right:var(--m);width:calc(50% - min(15vw,210px) - var(--m) - 4vw);color:var(--mineral-2);text-align:left}
+.folha-papel{background:var(--papel);position:relative}
+
+/* ---------- seções ---------- */
+.sec{position:relative;padding:clamp(88px,11vw,168px) var(--m)}
+.sec-cab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:end;margin-bottom:clamp(48px,7vw,104px);padding-top:14px;border-top:1px solid var(--fio)}
+.sec-cab .n{grid-column:1/3;color:var(--mineral-2)}
+.sec-cab h2{grid-column:3/10;margin:0;font-weight:300;font-size:clamp(38px,5.6vw,96px);line-height:.95;letter-spacing:-.045em}
+.sec-cab .lado{grid-column:10/13;color:var(--mineral-2);font-size:15px;max-width:30ch;justify-self:end}
+
+/* manifesto (Scroll Reveal do React Bits + marginália do Margem/Profitize, refeitos) */
+.manifesto{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,90px)}
+.mani-grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);position:relative}
+.mani-txt{grid-column:3/11;margin:0;font:300 clamp(30px,4.3vw,72px)/1.08 var(--sans);letter-spacing:-.04em;color:var(--grafite)}
+.mani-txt .w{display:inline-block;opacity:.13;filter:blur(5px);transition:none;will-change:opacity,filter}
+.mani-txt .it{font-size:1.04em}
+.mani-img{display:inline-block;vertical-align:-.08em;width:1.9em;height:.82em;margin:0 .12em;overflow:hidden;position:relative;opacity:.2;transform:scaleX(.4);transform-origin:left center}
+.mani-img img{width:100%;height:100%;object-fit:cover}
+.mani-nota{position:absolute;width:clamp(150px,15vw,220px);color:var(--mineral-2);font-size:13.5px;line-height:1.45}
+.mani-nota b{display:block;font:400 11px/1.3 var(--mono);letter-spacing:.06em;color:var(--grafite);margin-bottom:6px;font-weight:400}
+.mani-svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.mani-svg path{fill:none;stroke:var(--mineral);stroke-width:1}
+.mani-svg circle{fill:var(--grafite)}
+.mani-assina{grid-column:3/11;display:flex;justify-content:space-between;margin-top:clamp(40px,6vw,80px);color:var(--mineral-2)}
+
+/* ---------- obras: índice ---------- */
+.obras{background:var(--papel)}
+.idx{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--fio)}
+.idx-linha{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:baseline;padding:clamp(18px,2.4vw,34px) 0;border-top:1px solid var(--fio);cursor:pointer;color:var(--grafite);isolation:isolate}
+.idx-linha::before{content:"";position:absolute;inset:0 calc(var(--m) * -1);background:var(--grafite);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease-forte);z-index:-1}
+.idx-linha:hover::before,.idx-linha:focus-visible::before{transform:scaleY(1);transform-origin:top}
+.idx-linha:hover,.idx-linha:focus-visible{color:var(--papel)}
+.idx-linha{transition:color .35s var(--ease)}
+.idx-linha:focus-visible{outline:none}
+.idx-n{grid-column:1/2;color:var(--mineral-2)}
+.idx-linha:hover .idx-n,.idx-linha:hover .idx-meta{color:var(--mineral)}
+.idx-nome{grid-column:2/8;font-weight:300;font-size:clamp(34px,5.2vw,92px);line-height:.95;letter-spacing:-.045em}
+.idx-nome .it{font-size:1.02em}
+.idx-meta{grid-column:8/13;display:grid;grid-template-columns:1.4fr .6fr 1fr;gap:var(--g);color:var(--mineral-2)}
+.idx-cel{display:none}
+.idx-prev{position:fixed;left:0;top:0;z-index:40;background:var(--preto);width:clamp(260px,24vw,380px);aspect-ratio:4/5;pointer-events:none;overflow:hidden;opacity:0;transform:translate3d(-50%,-50%,0) scale(.6);clip-path:inset(12% 12% 12% 12%);transition:opacity .35s var(--ease),clip-path .6s var(--ease-forte)}
+.idx-prev.on{opacity:1;clip-path:inset(0 0 0 0)}
+.idx-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease);transform:scale(1.08)}
+.idx-prev img.on{opacity:1}
+.idx-prev .pv-leg{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;color:var(--papel);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.obras-pe{display:flex;justify-content:space-between;margin-top:22px;color:var(--mineral-2)}
+
+/* ---------- página da obra (transição de página) ---------- */
+.obra{position:fixed;inset:0;z-index:60;background:var(--papel);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;-webkit-overflow-scrolling:touch}
+.obra.aberta{visibility:visible}
+.obra-barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px var(--m);color:var(--papel);mix-blend-mode:difference}
+.obra-barra.solida{mix-blend-mode:normal;color:var(--tinta);background:rgba(236,233,226,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--fio)}
+.obra-barra{transition:background .3s,color .3s}
+.obra-barra button,.obra-barra a{display:inline-flex;align-items:center;gap:10px;height:44px}
+.obra-capa{position:relative;height:100svh;margin-top:-72px;overflow:hidden;background:var(--preto)}
+.obra-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.obra-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.55));pointer-events:none}
+.obra-capa-txt{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--m) * .9);z-index:2;color:var(--papel);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:end}
+.obra-capa-txt h2{grid-column:1/10;margin:0;font-weight:300;font-size:clamp(52px,10vw,176px);line-height:.88;letter-spacing:-.055em}
+.obra-capa-txt .oc-meta{grid-column:10/13;justify-self:end;text-align:right;color:rgba(242,239,233,.8)}
+.obra-corpo{padding:clamp(72px,10vw,150px) var(--m) 0}
+.ficha-grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:48px}
+.ficha{grid-column:1/5;grid-row:1/3;align-self:start;margin:0;border-top:1px solid var(--fio)}
+.ficha div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--fio);font-size:14.5px}
+.ficha dt{color:var(--mineral-2)}
+.ficha dd{margin:0}
+.ficha .cred{font-size:12.5px;color:var(--mineral-2);line-height:1.45}
+.obra-conceito{grid-column:6/13;margin:0;font:300 clamp(30px,3.6vw,58px)/1.1 var(--serif);letter-spacing:-.02em}
+.obra-desc{grid-column:6/13;align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);color:var(--grafite);font-size:16.5px}
+.obra-desc p{margin:0;max-width:44ch}
+.galeria{margin:clamp(80px,10vw,150px) 0 0;position:relative}
+.gal-palco{position:relative;aspect-ratio:16/9.6;background:var(--cal);overflow:hidden;touch-action:pan-y;cursor:grab}
+.gal-palco:active{cursor:grabbing}
+.gal-palco canvas,.gal-palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal-palco img{transition:opacity .6s var(--ease)}
+.gal-palco.gl img{opacity:0}
+.gal-ctrl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start;padding-top:14px}
+.gal-leg{grid-column:1/7;font-size:15px}
+.gal-cont{grid-column:7/9;color:var(--mineral-2);font-variant-numeric:tabular-nums}
+.gal-btns{grid-column:10/13;justify-self:end;display:flex;gap:8px}
+.gal-btns button{width:48px;height:48px;border:1px solid var(--fio);display:grid;place-items:center;transition:background .3s,color .3s}
+.gal-btns button:hover{background:var(--grafite);color:var(--papel)}
+.gal-tira{display:flex;gap:8px;margin-top:18px}
+.gal-tira button{flex:1;height:3px;background:var(--fio);position:relative;overflow:hidden}
+.gal-tira button::after{content:"";position:absolute;inset:0;background:var(--grafite);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-forte)}
+.gal-tira button[aria-current="true"]::after{transform:scaleX(1)}
+.gal-tira button{padding:12px 0;background-clip:content-box;height:27px}
+.esquema{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin-top:clamp(80px,10vw,150px);padding-top:14px;border-top:1px solid var(--fio)}
+.esquema .mono{grid-column:1/4;color:var(--mineral-2)}
+.esquema p{grid-column:1/4;margin:12px 0 0;font-size:15px;color:var(--mineral-2);max-width:28ch}
+.esquema svg{grid-column:5/13;width:100%;height:auto;overflow:visible}
+.esquema svg .tr{fill:none;stroke:var(--grafite);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.esquema svg .fino{fill:none;stroke:var(--mineral);stroke-width:.8;vector-effect:non-scaling-stroke}
+.esquema svg .agua{fill:url(#hach)}
+.esquema svg text{font:400 10px var(--mono);fill:var(--mineral-2);letter-spacing:.05em}
+.proxima{display:block;position:relative;margin-top:clamp(100px,12vw,180px);height:70svh;overflow:hidden;color:var(--papel);background:var(--preto)}
+.proxima img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transform:scale(1.04);transition:transform 1.4s var(--ease-forte),opacity .8s}
+.proxima:hover img{transform:scale(1);opacity:.9}
+.proxima-txt{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.proxima-txt strong{font-weight:300;font-size:clamp(44px,8vw,140px);line-height:.9;letter-spacing:-.05em}
+.voa{position:fixed;z-index:70;object-fit:cover;pointer-events:none;will-change:transform}
+
+/* ---------- processo (Refine Frame do React Bits + Método do Margem, refeitos) ---------- */
+.processo{position:relative;height:520svh;background:var(--cal)}
+.proc-fixo{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding:calc(var(--m) + 64px) var(--m) var(--m);align-items:stretch}
+.proc-esq{grid-column:1/6;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.proc-esq h2{margin:0;font-weight:300;font-size:clamp(38px,5vw,84px);line-height:.95;letter-spacing:-.045em}
+.proc-lista{list-style:none;margin:0;padding:0}
+.proc-lista li{border-top:1px solid var(--fio)}
+.proc-lista button{display:grid;grid-template-columns:44px 1fr;width:100%;text-align:left;padding:12px 0;align-items:baseline;color:var(--mineral);transition:color .4s var(--ease)}
+.proc-lista button .pt{font-size:clamp(20px,1.9vw,28px);letter-spacing:-.025em;line-height:1.1}
+.proc-lista button .pd{grid-column:2;max-height:0;overflow:hidden;opacity:0;font-size:15px;line-height:1.5;color:var(--mineral-2);transition:max-height .6s var(--ease-forte),opacity .5s,margin .5s;max-width:40ch}
+.proc-lista li.on button{color:var(--grafite)}
+.proc-lista li.on .pd{max-height:120px;opacity:1;margin-top:8px}
+.proc-dir{grid-column:7/13;position:relative;display:flex;flex-direction:column;min-height:0}
+.proc-quadro{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--papel)}
+.proc-quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proc-quadro .ps{clip-path:inset(0 0 100% 0)}
+.proc-quadro .ps:first-child{clip-path:inset(0)}
+.proc-scan{position:absolute;left:0;right:0;top:0;height:1px;background:var(--grafite);opacity:0;z-index:3;box-shadow:0 0 0 .5px rgba(242,239,233,.6)}
+.proc-scan span{position:absolute;right:8px;top:6px;background:var(--grafite);color:var(--papel);padding:3px 6px}
+.proc-cotas{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;width:100%;height:100%}
+.proc-cotas line,.proc-cotas path{stroke:var(--grafite);stroke-width:1;vector-effect:non-scaling-stroke;fill:none}
+.proc-cotas text{font:400 11px var(--mono);fill:var(--grafite);letter-spacing:.05em}
+.proc-rotulo{position:absolute;left:12px;top:12px;z-index:4;color:var(--grafite);background:rgba(242,239,233,.88);padding:6px 8px}
+.proc-regua{position:relative;height:34px;margin-top:14px}
+.proc-regua svg{width:100%;height:100%;display:block}
+.proc-regua .tk{stroke:var(--mineral);stroke-width:1}
+.proc-regua .tk.g{stroke:var(--grafite)}
+.proc-regua .ench{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--grafite);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- matéria: estudo de luz ---------- */
+.materia{position:relative;background:var(--preto);color:var(--papel);overflow:hidden}
+.mat-cab{padding:clamp(96px,12vw,170px) var(--m) clamp(40px,5vw,64px)}
+.mat-cab .sec-cab{border-top-color:var(--fio-claro);margin-bottom:0}
+.mat-cab .sec-cab .n,.mat-cab .sec-cab .lado{color:var(--mineral)}
+.mat-palco{position:relative;height:100svh;min-height:560px}
+.mat-palco canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.mat-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.mat-palco.gl .mat-fallback{display:none}
+.mat-ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);grid-template-rows:auto 1fr auto;padding:var(--m)}
+.mat-ui>*{pointer-events:auto}
+.mat-abas{grid-column:1/5;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;align-self:start}
+.mat-abas button{display:flex;gap:14px;align-items:baseline;padding:6px 0;min-height:40px;color:rgba(242,239,233,.45);font-size:clamp(20px,2vw,30px);letter-spacing:-.03em;transition:color .4s var(--ease)}
+.mat-abas button .mono{font-size:10.5px;min-width:22px}
+.mat-abas button[aria-selected="true"],.mat-abas button:hover{color:var(--papel)}
+.mat-ficha{grid-column:9/13;grid-row:1;justify-self:end;width:min(100%,330px);border-top:1px solid var(--fio-claro);background:rgba(17,17,16,.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 16px 16px}
+.mat-ficha h3{margin:0 0 8px;font-weight:300;font-size:24px;letter-spacing:-.03em}
+.mat-ficha p{margin:0 0 12px;font-size:14.5px;color:rgba(242,239,233,.82)}
+.mat-ficha dl{margin:0;font-size:12.5px}
+.mat-ficha dl div{display:grid;grid-template-columns:86px 1fr;padding:6px 0;border-top:1px solid var(--fio-claro)}
+.mat-ficha dt{color:var(--mineral)}
+.mat-ficha dd{margin:0}
+.mat-sol{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.mat-sol .hora-g{font:300 clamp(34px,4vw,60px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.mat-trilho{position:relative;height:56px}
+.mat-trilho svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mat-trilho svg line{stroke:rgba(242,239,233,.35);stroke-width:1}
+.mat-trilho svg text{font:400 10px var(--mono);fill:rgba(242,239,233,.55)}
+.mat-trilho input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.mat-sol-marca{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--papel);box-shadow:0 0 0 6px rgba(242,239,233,.12),0 0 40px 8px rgba(255,214,160,.45);pointer-events:none}
+.mat-trilho input:focus-visible+.mat-sol-marca{outline:1px solid var(--papel);outline-offset:6px}
+.mat-sol .estado{color:var(--mineral);text-align:right;min-width:16ch}
+.mat-dica{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(242,239,233,.7);pointer-events:none;transition:opacity .6s}
+
+/* ---------- estúdio ---------- */
+.estudio-grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(48px,6vw,96px)}
+.est-foto{grid-column:1/6;position:relative;aspect-ratio:4/5.4;overflow:hidden;background:var(--cal)}
+.est-foto img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.est-foto figcaption{position:absolute;left:12px;bottom:12px;color:var(--grafite);background:rgba(242,239,233,.9);padding:5px 7px}
+.est-txt{grid-column:7/13;align-self:center}
+.est-txt .lead{margin:0 0 28px;font:300 clamp(26px,2.9vw,46px)/1.14 var(--serif);letter-spacing:-.015em}
+.est-txt p{max-width:52ch;margin:0 0 16px}
+.est-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:36px;border-top:1px solid var(--fio)}
+.est-num div{padding-top:14px}
+.est-num strong{display:block;font-weight:300;font-size:clamp(34px,3.4vw,56px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.est-num span{color:var(--mineral-2);font-size:13.5px}
+.principios{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);border-top:1px solid var(--fio)}
+.principios li{padding:18px 0 0;position:relative}
+.principios li .mono{color:var(--mineral-2)}
+.principios h3{margin:22px 0 10px;font-weight:300;font-size:clamp(24px,2.3vw,36px);letter-spacing:-.035em;line-height:1.02}
+.principios p{margin:0;color:var(--mineral-2);max-width:34ch}
+.principios li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--grafite);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease-forte)}
+.principios li:hover::before{transform:scaleX(1)}
+.est-detalhe{grid-column:8/13;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.est-detalhe figure{margin:0;aspect-ratio:3/4;overflow:hidden;background:var(--cal)}
+.est-detalhe img{width:100%;height:100%;object-fit:cover}
+.est-oculo{grid-column:1/7;align-self:end}
+.est-oculo .simb{font:300 clamp(80px,12vw,200px)/.8 var(--sans);letter-spacing:-.06em}
+.est-oculo p{max-width:40ch;color:var(--mineral-2);margin:20px 0 0}
+
+/* ---------- contato ---------- */
+.contato{background:var(--grafite);color:var(--papel)}
+.contato .sec-cab{border-top-color:var(--fio-claro)}
+.contato .sec-cab .n,.contato .sec-cab .lado{color:var(--mineral)}
+.cont-grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:56px}
+.form{grid-column:1/8;display:grid;grid-template-columns:1fr 1fr;gap:28px var(--g)}
+.campo{position:relative;display:flex;flex-direction:column}
+.campo.inteiro{grid-column:1/-1}
+.campo label{color:var(--mineral);margin-bottom:8px}
+.campo input,.campo textarea{font:300 clamp(20px,1.8vw,26px)/1.3 var(--sans);letter-spacing:-.02em;color:var(--papel);background:transparent;border:0;border-bottom:1px solid var(--fio-claro);padding:6px 0 12px;border-radius:0;outline:none;transition:border-color .3s}
+.campo textarea{resize:vertical;min-height:96px}
+.campo input:focus,.campo textarea:focus{border-bottom-color:var(--papel)}
+.campo input::placeholder,.campo textarea::placeholder{color:rgba(242,239,233,.28)}
+.campo .erro{min-height:18px;margin-top:6px;color:#e8b49a;font-size:13px}
+.campo.invalido input,.campo.invalido textarea{border-bottom-color:#e8b49a}
+.tipos{border:0;padding:0;margin:0;min-width:0}
+.tipos-op{display:flex;flex-wrap:wrap;gap:8px}
+.tipos legend{color:var(--mineral);margin-bottom:10px;padding:0}
+.tipos label{position:relative}
+.tipos input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.tipos span{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:1px solid var(--fio-claro);font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.tipos input:checked+span{background:var(--papel);color:var(--grafite);border-color:var(--papel)}
+.tipos input:focus-visible+span{outline:1px solid var(--papel);outline-offset:3px}
+.form-pe{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.form-pe small{color:var(--mineral);max-width:44ch}
+.btn-cheio{position:relative;display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 26px;background:var(--papel);color:var(--grafite);overflow:hidden}
+.btn-cheio::before{content:"";position:absolute;inset:0;background:var(--areia);transform:translateY(101%);transition:transform .55s var(--ease-forte)}
+.btn-cheio:hover::before{transform:none}
+.btn-cheio>*{position:relative}
+.btn-cheio[disabled]{opacity:.6}
+.canais{grid-column:9/13;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--fio-claro);align-self:start}
+.canais div{padding:14px 0;border-bottom:1px solid var(--fio-claro)}
+.canais dt{color:var(--mineral);margin-bottom:4px}
+.canais dd{margin:0;font-size:17px}
+.canais .aviso{color:var(--mineral);font-size:12.5px;border:0}
+.obrigado{grid-column:1/8;display:none}
+.obrigado.on{display:block}
+.obrigado h3{margin:0 0 18px;font-weight:300;font-size:clamp(36px,4.4vw,72px);line-height:1;letter-spacing:-.045em}
+.obrigado p{max-width:48ch;color:rgba(242,239,233,.8)}
+.obrigado pre{white-space:pre-wrap;font:400 13px/1.6 var(--mono);color:var(--mineral);border-left:1px solid var(--fio-claro);padding:6px 0 6px 16px;margin:24px 0}
+
+/* ---------- rodapé ---------- */
+.rodape{background:var(--preto);color:var(--papel);padding:clamp(72px,9vw,120px) var(--m) calc(28px + env(safe-area-inset-bottom));overflow:hidden}
+.rod-grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:40px}
+.rod-col{grid-column:span 3;color:var(--mineral);font-size:14px}
+.rod-col .mono{color:var(--papel);display:block;margin-bottom:12px}
+.rod-col a{display:block;padding:4px 0;color:var(--papel)}
+.rod-col a:hover{text-decoration:underline;text-underline-offset:4px}
+.rod-marca{grid-column:1/-1;margin-top:clamp(40px,6vw,80px)}
+.rod-marca{font:300 clamp(120px,34.5vw,560px)/.74 var(--sans);letter-spacing:-.075em;color:var(--papel);display:flex;justify-content:space-between;padding-top:.06em;overflow:hidden}
+.rod-marca span{display:block}
+.creditos{grid-column:1/-1;border-top:1px solid var(--fio-claro);padding-top:20px;color:var(--mineral);font-size:12px;line-height:1.6}
+.creditos summary{cursor:pointer;list-style:none;display:inline-flex;min-height:44px;align-items:center;color:var(--papel)}
+.creditos summary::-webkit-details-marker{display:none}
+.creditos summary::after{content:' +';margin-left:6px}.creditos details[open] summary::after{content:' −'}
+.creditos details p{max-width:110ch;columns:2 340px;column-gap:var(--g)}
+.creditos p{margin:0 0 8px;break-inside:avoid}
+.creditos a{text-decoration:underline;text-underline-offset:3px}
+.rod-linha{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mineral)}
+
+/* ---------- cursor de cota (Crosshair do React Bits, refeito como cota de desenho técnico) ---------- */
+.cota-cv{position:fixed;inset:0;z-index:80;pointer-events:none;width:100%;height:100%}
+
+/* ---------- revelações ---------- */
+.rev{clip-path:inset(0 0 100% 0)}
+.sobe{opacity:0;transform:translateY(24px)}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1024px){
+  .nav{display:none}
+  .menu-btn{display:inline-flex}
+  .topo-dir .hora,.topo-dir .btn-fio{display:none}
+  .topo{grid-template-columns:1fr auto}
+  .heroi-pe .hp-1{grid-column:1/7}
+  .heroi-pe .hp-2{grid-column:1/9;grid-row:2;margin-top:12px}
+  .heroi-pe .hp-3{grid-column:7/13;grid-row:1}
+  .sec-cab h2{grid-column:1/-1;margin-top:18px}
+  .sec-cab .n{grid-column:1/-1;grid-row:1}
+  .sec-cab .lado{grid-column:1/-1;justify-self:start;margin-top:16px}
+  .mani-txt{grid-column:1/-1}
+  .mani-nota{position:relative;left:auto!important;top:auto!important;width:auto;grid-column:span 6;margin-top:28px}
+  .mani-svg{display:none}
+  .mani-assina{grid-column:1/-1}
+  .idx-nome{grid-column:2/-1}
+  .idx-meta{grid-column:2/-1;margin-top:12px}
+  .ficha{grid-column:1/-1;grid-row:auto}
+  .obra-conceito,.obra-desc{grid-column:1/-1}
+  .esquema .mono,.esquema p{grid-column:1/-1}
+  .esquema svg{grid-column:1/-1;margin-top:28px}
+  .proc-fixo{grid-template-rows:auto 1fr;row-gap:20px;padding-top:calc(64px + 24px)}
+  .proc-esq{grid-column:1/-1}
+  .proc-esq h2{font-size:clamp(32px,7vw,56px)}
+  .proc-lista{margin-top:16px}
+  .proc-lista li:not(.on) button{padding:7px 0}
+  .proc-lista li:not(.on) .pt{font-size:16px}
+  .proc-dir{grid-column:1/-1}
+  .mat-abas{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:4px 18px}
+  .mat-abas button{font-size:18px;min-height:44px}
+  .mat-ficha{grid-column:1/-1;grid-row:2;align-self:end;justify-self:start;margin-bottom:16px}
+  .est-foto{grid-column:1/-1;aspect-ratio:4/4.4}
+  .est-txt{grid-column:1/-1}
+  .principios{grid-template-columns:1fr}
+  .principios li{padding-bottom:22px}
+  .est-oculo{grid-column:1/-1}
+  .est-detalhe{grid-column:1/-1}
+  .form{grid-column:1/-1}
+  .obrigado{grid-column:1/-1}
+  .canais{grid-column:1/-1}
+  .rod-col{grid-column:span 6}
+}
+@media (max-width:640px){
+  .heroi h1{font-size:clamp(48px,14.6vw,86px)}
+  .heroi-pe{grid-template-columns:1fr 1fr}
+  .heroi-pe .hp-1{grid-column:1/2}
+  .heroi-pe .hp-3{grid-column:2/3}
+  .heroi-pe .hp-2{grid-column:1/-1}
+  .janela{width:56vw;height:56svh;top:14svh}
+  .janela-lado{width:56vw;top:calc(14svh + 56svh + 18px)}
+  .janela-txt{top:auto;bottom:6svh;left:var(--m);right:var(--m);width:auto;display:flex;align-items:flex-end;gap:16px}
+  .janela-txt .simb{font-size:64px}
+  .janela-txt p{margin:0;font-size:17px}
+  .janela-txt2{display:none}
+  .folha-janela{height:100svh}
+  .idx-linha{grid-template-columns:44px 1fr;padding:16px 0 22px}
+  .idx-n{grid-column:1}
+  .idx-nome{grid-column:2;font-size:clamp(34px,10vw,48px)}
+  .idx-meta{grid-column:2;grid-template-columns:1fr auto;font-size:11px}
+  .idx-meta span:nth-child(3){grid-column:1/-1}
+  .idx-cel{display:block;grid-column:1/-1;order:-1;aspect-ratio:16/10;overflow:hidden;margin-bottom:16px;background:var(--cal)}
+  .idx-cel img{width:100%;height:100%;object-fit:cover}
+  .idx-linha::before{display:none}
+  .idx-linha:hover{color:var(--grafite)}
+  .obra-capa-txt .oc-meta{grid-column:1/-1;justify-self:start;text-align:left;margin-top:14px}
+  .obra-capa-txt h2{grid-column:1/-1}
+  .obra-desc{grid-template-columns:1fr}
+  .gal-palco{aspect-ratio:4/5}
+  .gal-leg{grid-column:1/-1}
+  .gal-cont{grid-column:1/6;margin-top:10px}
+  .gal-btns{grid-column:7/13;margin-top:0;grid-row:2}
+  .proc-fixo{padding-left:var(--m);padding-right:var(--m)}
+  .proc-esq h2 br{display:none}
+  .proc-lista .pd{font-size:14px}
+  .mat-palco{height:100svh}
+  .mat-sol{grid-template-columns:1fr auto;row-gap:6px}
+  .mat-sol .hora-g{font-size:40px}
+  .mat-trilho{grid-column:1/-1;grid-row:2}
+  .mat-sol .estado{grid-row:1;grid-column:2}
+  .mat-ficha{padding:12px;width:100%}
+  .mat-ficha p{font-size:13.5px;margin-bottom:8px}
+  .mat-ficha dl div{padding:4px 0}
+  .est-num{grid-template-columns:1fr 1fr 1fr}
+  .est-num strong{font-size:30px}
+  .form{grid-template-columns:1fr}
+  .rod-col{grid-column:1/-1}
+  .proxima{height:56svh}
+}
+@media (prefers-reduced-motion:reduce){
+  .grao{animation:none}
+  .regua-v::after{animation:none;top:0;height:100%}
+  .mani-txt .w{opacity:1!important;filter:none!important}
+  .mani-img{opacity:1!important;transform:none!important}
+  .rev{clip-path:none!important}
+  .sobe{opacity:1!important;transform:none!important}
+  *{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ABERTURA: o Ø se desenha e vira o óculo que abre a fotografia -->
+<div class="abertura" id="abertura" aria-hidden="true">
+  <svg viewBox="-60 -60 120 120"><circle class="ab-c" r="42" pathLength="1"/><line class="ab-l" x1="-56" y1="56" x2="56" y2="-56" pathLength="1"/></svg>
+  <div class="ab-info mono"><span>Atelier NØR</span><span>Luz <span class="ab-n" id="ab-n">000</span></span></div>
+</div>
+
+<div class="grao" id="grao" aria-hidden="true"></div>
+<canvas class="cota-cv" id="cota" aria-hidden="true"></canvas>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#topo-pagina" aria-label="Atelier NØR, voltar ao início" data-cota>
+    <svg viewBox="0 0 214 20" aria-hidden="true"><text class="m-t" x="0" y="15" font-family="Geist Mono, monospace" font-size="11" letter-spacing="2.6">ATELIER</text><g transform="translate(86 0)"><text class="m-t" x="0" y="16.5" font-family="Geist, sans-serif" font-size="21" font-weight="300" letter-spacing="-.6">N</text><circle class="m-o" cx="27" cy="9.6" r="7.6"/><line class="m-o" x1="18.6" y1="18.6" x2="35.4" y2="0.6"/><text class="m-t" x="39" y="16.5" font-family="Geist, sans-serif" font-size="21" font-weight="300" letter-spacing="-.6">R</text></g></svg>
+  </a>
+  <nav class="nav mono" aria-label="Principal">
+    <a href="#obras">Obras</a><a href="#processo">Processo</a><a href="#materia">Matéria</a><a href="#estudio">Estúdio</a><a href="#contato">Contato</a>
+  </nav>
+  <div class="topo-dir mono">
+    <span class="hora" id="hora" aria-hidden="true">SP 00:00 · CPH 00:00</span>
+    <a class="btn-fio" href="#contato" data-ima><span>Iniciar projeto</span></a>
+    <button class="menu-btn mono" id="menu-btn" aria-expanded="false" aria-controls="menu-cel"><span>Menu</span><i></i></button>
+  </div>
+</header>
+<nav class="menu-cel" id="menu-cel" aria-label="Menu">
+  <a href="#obras">Obras <span>01</span></a><a href="#processo">Processo <span>02</span></a><a href="#materia">Matéria <span>03</span></a><a href="#estudio">Estúdio <span>04</span></a><a href="#contato">Contato <span>05</span></a>
+  <p class="mc-pe mono">São Paulo · Copenhague</p>
+</nav>
+
+<main id="conteudo">
+<!-- HERÓI: foto com profundidade (mapa de profundidade em WebGL), aberta pelo óculo -->
+<section class="heroi" id="topo-pagina" data-tema="escuro" aria-label="Apresentação">
+  <div class="heroi-fixo">
+    <div class="heroi-palco" id="heroi-palco">
+      <img src="img/lam-0.webp" alt="Parede longa de concreto iluminada por baixo ao anoitecer, refletida num espelho d'água, com uma caixa de vidro ao fundo" id="heroi-img" fetchpriority="high">
+      <canvas id="heroi-cv" aria-hidden="true"></canvas>
+    </div>
+    <div class="heroi-risco" id="heroi-risco"></div>
+    <div class="heroi-txt">
+      <h1 aria-label="Matéria, luz e o espaço entre."><span class="linha-m"><span>Matéria, luz</span></span><span class="linha-m"><span>e o espaço <span class="it">entre.</span></span></span></h1>
+      <div class="heroi-pe">
+        <p class="hp-1 mono" style="margin:0">Fig. 01 — Pavilhão Lâmina<br>Fachada sul, 19h42</p>
+        <p class="hp-2" style="margin:0">Arquitetura e interiores. Fazemos poucas obras por ano e acompanhamos cada uma do terreno à maçaneta.</p>
+        <p class="hp-3 mono" style="margin:0"><span>Role</span><span class="regua-v"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A folha clara sobe por cima e a foto continua visível pela janela -->
+<div class="folha">
+  <div class="folha-janela" aria-hidden="true">
+    <div class="janela" id="janela"><div class="janela-moldura"></div><div class="janela-cota mono"><i></i><span>Ø 2.400</span><i></i></div></div>
+    <div class="janela-lado mono"><span>Corte AA</span><span>1:50</span></div>
+    <div class="janela-txt"><div class="simb">Ø</div><p>No desenho técnico, o símbolo do diâmetro. Para nós, a medida do vazio.</p></div>
+    <div class="janela-txt2 mono">Desenhamos primeiro<br>o que fica aberto.</div>
+  </div>
+  <div class="folha-papel">
+
+  <!-- MANIFESTO -->
+  <section class="sec manifesto" id="manifesto" aria-label="Manifesto">
+    <div class="mani-grade" id="mani-grade">
+      <p class="mani-txt" id="mani-txt">Começamos pelo terreno e pela <span data-nota="1">luz</span> que ele recebe às quatro da tarde. Desenhamos o <span data-nota="2">vazio</span> antes da parede <span class="mani-img"><img src="img/cap-6.webp" alt=""></span> e a sombra antes do móvel. Usamos poucos materiais, <span class="mani-img"><img src="img/mat-madeira.webp" alt=""></span> <span class="it">honestos,</span> que envelhecem bem. E só paramos quando não há mais nada a <span data-nota="3">tirar.</span></p>
+      <aside class="mani-nota" data-para="1" style="left:0;top:4%"><b>Nota 1 — Sol</b>Antes do primeiro traço, registramos a luz do terreno hora a hora, nas quatro estações.</aside>
+      <aside class="mani-nota" data-para="2" style="right:0;top:28%"><b>Nota 2 — Ø</b>O vazio é medido como qualquer parede: tem cota, proporção e lugar no desenho.</aside>
+      <aside class="mani-nota" data-para="3" style="left:0;top:74%"><b>Nota 3 — Subtração</b>Cada revisão do projeto começa pela mesma pergunta: o que ainda pode sair?</aside>
+      <svg class="mani-svg" id="mani-svg" aria-hidden="true"></svg>
+      <div class="mani-assina mono"><span>Atelier NØR — manifesto</span><span>São Paulo · Copenhague</span></div>
+    </div>
+  </section>
+
+  <!-- OBRAS -->
+  <section class="sec obras" id="obras" aria-labelledby="obras-t">
+    <div class="sec-cab">
+      <span class="n mono">01 — Obras</span>
+      <h2 id="obras-t">Quatro obras, <span class="it">quatro silêncios</span> diferentes.</h2>
+      <p class="lado">Cada obra tem um material dominante e uma única ideia de luz. Abra para ver a ficha, a galeria e o esquema.</p>
+    </div>
+    <ol class="idx" id="idx"></ol>
+    <div class="obras-pe mono"><span>Seleção 2021–2024</span><span>Imagens ilustrativas · créditos no rodapé</span></div>
+  </section>
+  </div>
+</div>
+
+<!-- PROCESSO -->
+<section class="processo" id="processo" aria-labelledby="proc-t">
+  <div class="proc-fixo">
+    <div class="proc-esq">
+      <div>
+        <span class="mono" style="color:var(--mineral-2)">02 — Processo</span>
+        <h2 id="proc-t" style="margin-top:18px">Do terreno <br>à <span class="it">obra.</span></h2>
+      </div>
+      <ol class="proc-lista" id="proc-lista">
+        <li class="on"><button data-i="0"><span class="mono">01</span><span class="pt">Escuta</span><span class="pd">Terreno, sol e vizinhança. Passamos um dia inteiro no lugar antes de desenhar qualquer coisa.</span></button></li>
+        <li><button data-i="1"><span class="mono">02</span><span class="pt">Croqui</span><span class="pd">À mão e sem escala. Procuramos o gesto: onde a luz entra e onde o corpo para.</span></button></li>
+        <li><button data-i="2"><span class="mono">03</span><span class="pt">Desenho</span><span class="pd">O croqui vira medida: cotas, cortes e o detalhe de cada encontro entre materiais.</span></button></li>
+        <li><button data-i="3"><span class="mono">04</span><span class="pt">Maquete</span><span class="pd">Maquetes brancas em 1:50, estudadas sob luz real para acertar sombra e proporção.</span></button></li>
+        <li><button data-i="4"><span class="mono">05</span><span class="pt">Obra</span><span class="pd">Visitas semanais até a entrega. O desenho só termina quando a obra termina.</span></button></li>
+      </ol>
+    </div>
+    <div class="proc-dir">
+      <div class="proc-quadro" id="proc-quadro">
+        <img class="ps" src="img/proc-1.webp" alt="Etapa 1: o terreno em fotografia desbotada com curvas de nível desenhadas por cima">
+        <img class="ps" src="img/proc-2.webp" alt="Etapa 2: croqui a lápis da torre de concreto no campo">
+        <img class="ps" src="img/proc-3.webp" alt="Etapa 3: desenho técnico em linhas finas da torre">
+        <img class="ps" src="img/proc-4.webp" alt="Etapa 4: maquete branca da torre">
+        <img class="ps" src="img/proc-5.webp" alt="Etapa 5: a capela construída, torre de concreto no campo">
+        <svg class="proc-cotas" id="proc-cotas" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M120 60 L120 44 M280 60 L280 44 M120 50 L280 50 M114 56 L126 44 M274 56 L286 44"/><text x="200" y="40" text-anchor="middle">7.200</text>
+          <path d="M330 72 L346 72 M330 452 L346 452 M340 72 L340 452 M334 78 L346 66 M334 458 L346 446"/><text x="356" y="266" transform="rotate(90 356 266)" text-anchor="middle">12.000</text>
+          <path d="M60 452 L380 452"/><text x="64" y="470">±0,00 terreno natural</text>
+        </svg>
+        <div class="proc-scan" id="proc-scan"><span class="mono" id="proc-scan-t">02 · Croqui</span></div>
+        <div class="proc-rotulo mono" id="proc-rotulo">01 · Escuta</div>
+      </div>
+      <div class="proc-regua" aria-hidden="true"><svg id="proc-regua" preserveAspectRatio="none"></svg><div class="ench" id="proc-ench"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MATÉRIA: estudo de luz -->
+<section class="materia" id="materia" data-tema="escuro" aria-labelledby="mat-t">
+  <div class="mat-cab">
+    <div class="sec-cab">
+      <span class="n mono">03 — Matéria</span>
+      <h2 id="mat-t">A mesma parede <span class="it">às sete e às cinco.</span></h2>
+      <p class="lado">Arraste o sol. A luz atravessa a janela e passa rasante pelo material, como em obra.</p>
+    </div>
+  </div>
+  <div class="mat-palco" id="mat-palco">
+    <img class="mat-fallback" id="mat-fallback" src="img/mat-concreto.webp" alt="Concreto aparente com marcas de fôrma de tábua, sob luz natural">
+    <canvas id="mat-cv" aria-hidden="true"></canvas>
+    <div class="mat-dica mono" id="mat-dica">Arraste para mover o sol</div>
+    <div class="mat-ui">
+      <div class="mat-abas" role="tablist" aria-label="Materiais" id="mat-abas"></div>
+      <div class="mat-ficha" id="mat-ficha" aria-live="polite"></div>
+      <div class="mat-sol">
+        <div class="hora-g" id="mat-hora">15:40</div>
+        <div class="mat-trilho">
+          <svg id="mat-trilho-svg" aria-hidden="true"></svg>
+          <input type="range" id="mat-range" min="0" max="720" step="5" value="580" aria-label="Hora do dia, das 6h às 18h">
+          <span class="mat-sol-marca" id="mat-sol-marca"></span>
+        </div>
+        <div class="estado mono" id="mat-estado">Luz rasante · 22°</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTÚDIO -->
+<section class="sec estudio" id="estudio" aria-labelledby="est-t">
+  <div class="sec-cab">
+    <span class="n mono">04 — Estúdio</span>
+    <h2 id="est-t">Um estúdio <span class="it">pequeno</span> de propósito.</h2>
+    <p class="lado">Arquitetos, designers de interiores e um marceneiro, entre São Paulo e Copenhague.</p>
+  </div>
+  <div class="estudio-grade">
+    <figure class="est-foto" style="margin:0"><img src="img/est-0.webp" alt="Escada branca entre paredes lisas, iluminada por luz natural lateral" data-para><figcaption class="mono">Fig. 07 — Escada, luz do norte</figcaption></figure>
+    <div class="est-txt">
+      <p class="lead">Acreditamos que uma casa é boa quando, depois de dez anos, ninguém lembra do arquiteto, só da luz da manhã.</p>
+      <p>O Atelier NØR começou em 2012, com duas mesas e um pedido: uma casa de fim de semana que não precisasse de cortinas. Desde então, mantemos a mesma escala. Cada obra tem um sócio responsável do primeiro croqui à última visita de obra.</p>
+      <p>Desenhamos móveis e detalhes na própria oficina. Quando um material não existe como queremos, fazemos amostras até ele existir.</p>
+      <div class="est-num">
+        <div><strong data-conta="2012">2012</strong><span>fundação</span></div>
+        <div><strong data-conta="14">14</strong><span>pessoas</span></div>
+        <div><strong data-conta="6">6</strong><span>obras por ano, no máximo</span></div>
+      </div>
+    </div>
+    <ol class="principios">
+      <li><span class="mono">Princípio 01</span><h3>Luz antes<br>da forma.</h3><p>A planta nasce do caminho do sol no terreno, e não o contrário.</p></li>
+      <li><span class="mono">Princípio 02</span><h3>Matéria que<br>envelhece bem.</h3><p>Concreto, madeira, pedra e cal. Nada que precise de pintura para continuar bonito.</p></li>
+      <li><span class="mono">Princípio 03</span><h3>Nada que não<br>precise estar lá.</h3><p>Rodapé, puxador e luminária são desenhados ou retirados. Nunca escolhidos por catálogo.</p></li>
+    </ol>
+    <div class="est-oculo"><div class="simb" aria-hidden="true">NØR</div><p>Nør não é um nome de família. É o norte sem acento e o Ø do desenho técnico: o diâmetro de uma abertura, a medida do vazio.</p></div>
+    <div class="est-detalhe">
+      <figure><img src="img/est-1.webp" alt="Parede de tijolos claros com aberturas em padrão perfurado, deixando passar a luz" loading="lazy"></figure>
+      <figure><img src="img/cap-5.webp" alt="Óculo em forma de gota no alto de uma torre escura, aberto para o céu" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="sec contato" id="contato" data-tema="escuro" aria-labelledby="cont-t">
+  <div class="sec-cab">
+    <span class="n mono">05 — Contato</span>
+    <h2 id="cont-t">Comece <span class="it">pelo terreno.</span></h2>
+    <p class="lado">Conte onde é, o que você imagina e para quando. A primeira conversa é sempre no lugar da obra.</p>
+  </div>
+  <div class="cont-grade">
+    <form class="form" id="form" novalidate>
+      <div class="campo"><label class="mono" for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar" required><span class="erro" aria-live="polite"></span></div>
+      <div class="campo"><label class="mono" for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required><span class="erro" aria-live="polite"></span></div>
+      <fieldset class="campo inteiro tipos"><legend class="mono">Tipo de projeto</legend><div class="tipos-op">
+        <label><input type="radio" name="tipo" value="Residência" checked><span>Residência</span></label>
+        <label><input type="radio" name="tipo" value="Interiores"><span>Interiores</span></label>
+        <label><input type="radio" name="tipo" value="Espaço cultural"><span>Espaço cultural</span></label>
+        <label><input type="radio" name="tipo" value="Hospedagem"><span>Hospedagem</span></label>
+        <label><input type="radio" name="tipo" value="Outro"><span>Outro</span></label></div>
+      </fieldset>
+      <div class="campo"><label class="mono" for="f-local">Onde fica o terreno</label><input id="f-local" name="local" placeholder="Cidade, bairro ou região"><span class="erro"></span></div>
+      <div class="campo"><label class="mono" for="f-prazo">Para quando</label><input id="f-prazo" name="prazo" placeholder="Ex.: começar em 2027"><span class="erro"></span></div>
+      <div class="campo inteiro"><label class="mono" for="f-msg">O que você imagina</label><textarea id="f-msg" name="msg" rows="3" placeholder="Uma casa que não precise de cortinas…" required></textarea><span class="erro" aria-live="polite"></span></div>
+      <div class="form-pe"><small>Este é um site conceito: a mensagem é montada aqui na tela e nada é enviado.</small><button class="btn-cheio" type="submit" data-ima><span class="mono">Enviar</span><span aria-hidden="true">→</span></button></div>
+    </form>
+    <div class="obrigado" id="obrigado" tabindex="-1">
+      <span class="mono" style="color:var(--mineral)">Mensagem montada</span>
+      <h3 id="obg-t">Obrigado.</h3>
+      <p id="obg-p">Num estúdio real, esta mensagem iria para a caixa do sócio responsável. Aqui ela fica só na tela:</p>
+      <pre id="obg-msg"></pre>
+      <button class="btn-fio mono" id="obg-volta" type="button"><span>Escrever outra</span></button>
+    </div>
+    <dl class="canais">
+      <div><dt class="mono">Estúdio São Paulo</dt><dd>Visitas com hora marcada, terça a quinta</dd></div>
+      <div><dt class="mono">Estúdio Copenhague</dt><dd>Atendimento remoto em inglês e dinamarquês</dd></div>
+      <div><dt class="mono">E-mail</dt><dd>estudio@ateliernor.exemplo</dd></div>
+      <div><dt class="mono">Imprensa</dt><dd>imprensa@ateliernor.exemplo</dd></div>
+      <div class="aviso">Canais demonstrativos de uma marca fictícia.</div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" data-tema="escuro">
+  <div class="rod-grade">
+    <div class="rod-col"><span class="mono">Atelier NØR</span>Arquitetura e interiores.<br>São Paulo · Copenhague</div>
+    <div class="rod-col"><span class="mono">Índice</span><a href="#obras">Obras</a><a href="#processo">Processo</a><a href="#materia">Matéria</a><a href="#estudio">Estúdio</a></div>
+    <div class="rod-col"><span class="mono">Agora</span><span id="rod-hora">—</span></div>
+    <div class="rod-col"><span class="mono">Topo</span><a href="#topo-pagina">Voltar ao início ↑</a></div>
+    <div class="rod-marca" aria-hidden="true"><span>N</span><span>Ø</span><span>R</span></div>
+    <div class="creditos" id="creditos"><details><summary class="mono">Créditos das imagens</summary><p>Fotografias da Wikimedia Commons, tratadas em cor e recorte; os edifícios são de outros arquitetos e ilustram obras fictícias. <b>Pavilhão Lâmina:</b> Langen Foundation, Tadao Ando, por Anıl Öztaş (CC BY-SA 4.0), Till Niermann (CC BY 3.0) e seier+seier (CC BY 2.0). <b>Capela do Campo e processo:</b> Capela Bruder Klaus, Peter Zumthor, por Hoebele e Andreas Schwarzkopf (CC BY-SA 4.0). <b>Termas de Pedra:</b> Therme Vals, Peter Zumthor, por Felipe Camus (CC BY 2.0), Micha L. Rieser (atribuição) e Lysippos (CC BY-SA 3.0). <b>Casa de Chá:</b> Shiguretei e Tatami Alcove por Benh Lieu Song (CC BY-SA 2.0), Engakuji Ensokuken por KQuhen (CC BY-SA 4.0), Museu de Cerâmica de Aichi por Gryffindor (CC0). <b>Estúdio:</b> Kolumba, Peter Zumthor, por Denkmaldoktor (CC BY-SA 4.0) e seier+seier (CC BY 2.0). <b>Materiais:</b> concreto por Johann Jaritz (CC BY-SA 4.0), madeira por W.carter (CC0), gnaisse de Vals por Lysippos (CC BY-SA 3.0), travertino por Julian Herzog (CC BY 4.0). Licenças em creativecommons.org.</p></details></div>
+    <div class="rod-linha mono"><span>Conceito fictício · GuDev, 2026</span><span>As fotografias mostram edifícios reais de outros autores, usadas como ilustração.</span></div>
+  </div>
+</footer>
+
+<!-- Página da obra (rota #obra/…) -->
+<div class="obra" id="obra" role="dialog" aria-modal="true" aria-labelledby="obra-titulo" data-lenis-prevent>
+  <div class="obra-barra mono"><button id="obra-fecha" type="button">← Índice</button><span id="obra-cont">01 / 04</span><button id="obra-prox" type="button">Próxima →</button></div>
+  <div class="obra-capa"><img id="obra-capa-img" alt=""><div class="obra-capa-txt"><h2 id="obra-titulo"></h2><div class="oc-meta mono" id="obra-meta"></div></div></div>
+  <div class="obra-corpo">
+    <div class="ficha-grade">
+      <dl class="ficha" id="obra-ficha"></dl>
+      <p class="obra-conceito" id="obra-conceito"></p>
+      <div class="obra-desc" id="obra-desc"></div>
+    </div>
+    <div class="galeria">
+      <div class="gal-palco" id="gal-palco" tabindex="0" aria-roledescription="carrossel" aria-label="Galeria de imagens da obra"><img id="gal-img" alt=""><canvas id="gal-cv" aria-hidden="true"></canvas></div>
+      <div class="gal-ctrl"><p class="gal-leg" id="gal-leg" aria-live="polite"></p><span class="gal-cont mono" id="gal-cont"></span><div class="gal-btns"><button id="gal-ant" aria-label="Imagem anterior">←</button><button id="gal-seg" aria-label="Próxima imagem">→</button></div></div>
+      <div class="gal-tira" id="gal-tira"></div>
+    </div>
+    <div class="esquema"><span class="mono">Esquema</span><p id="esq-txt"></p><svg id="esq-svg" viewBox="0 0 800 380" aria-label="Esquema em planta da obra" role="img"></svg></div>
+  </div>
+  <a class="proxima" id="obra-proxima" href="#"><img id="prox-img" alt=""><div class="proxima-txt"><span class="mono">Próxima obra</span><strong id="prox-nome"></strong></div></a>
+</div>
+<div class="idx-prev" id="idx-prev" aria-hidden="true"><div class="pv-leg mono"><span id="pv-n"></span><span id="pv-c"></span></div></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+/* ======================================================================
+   ATELIER NØR — conceito GuDev. Código próprio.
+   Técnicas estudadas (e reescritas do zero): React Bits (Crosshair, Scroll Reveal,
+   Morph Slider, Refine Frame, Light Rays, Noise, Magnet) e Profitize (Maison: janela;
+   Margem: marginália e índice com foto no cursor; Solua: abertura pelo furo).
+   ====================================================================== */
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINO = matchMedia('(pointer: fine)').matches;
+const CEL = () => innerWidth <= 640;
+const MIDIA = window.MIDIA || {};
+const src = p => MIDIA[p] || p;
+
+/* ---------------- DADOS · TROQUE AQUI ---------------- */
+const OBRAS = [
+  { id:'lamina', nome:'Pavilhão Lâmina', it:'Lâmina', local:'Renânia do Norte, Alemanha', ano:'2024', programa:'Pavilhão de arte', area:'1.300 m²', status:'Concluído',
+    conceito:'Uma parede longa o bastante para virar horizonte.',
+    texto:['O pavilhão se resume a três gestos: uma parede de concreto, uma caixa de vidro e um espelho d’água entre as duas. Quem chega não vê a entrada. Percorre a parede, perde a paisagem e a reencontra refletida.',
+           'O concreto foi moldado em painéis de 90 × 180 cm, a proporção de um tatame, com os furos dos tensores à vista. À noite a luz vem do chão, e cada imperfeição da fôrma vira relevo.'],
+    fotos:[['lam-1','A parede e o espelho d’água, 19h40'],['lam-4','Caixa de vidro sobre a água'],['lam-3','A lâmina de concreto atravessa o gramado'],['lam-5','Galeria de vidro: a sombra dos caixilhos no piso'],['lam-6','Pavilhão em dia nublado'],['lam-2','Reflexo da fachada ao anoitecer']],
+    capa:'lam-1', esquema:'lamina', esqTxt:'Parede de 120 m, caixa de vidro e lâmina d’água. A entrada fica no fim do percurso.',
+    cred:'Langen Foundation (Tadao Ando). Fotos: Anıl Öztaş, CC BY-SA 4.0; Till Niermann, CC BY 3.0; seier+seier, CC BY 2.0.' },
+  { id:'capela', nome:'Capela do Campo', it:'Campo', local:'Eifel, Alemanha', ano:'2022', programa:'Capela', area:'12 m² internos', status:'Concluída',
+    conceito:'Um vazio feito pelo fogo, aberto para o céu.',
+    texto:['Uma torre de concreto socado em camadas, levantada à mão ao longo de um ano. Por dentro, o molde foi uma tenda de troncos; o fogo os retirou e deixou na parede o negativo da madeira.',
+           'Não há janelas. A luz entra pelo óculo no alto e pelos pontos de vidro que fecham os furos das fôrmas. A chuva também entra, e escorre até o piso.'],
+    fotos:[['cap-1','A torre no meio do trigal'],['cap-3','Interior: o negativo dos troncos queimados'],['cap-5','O óculo, a única abertura para o céu'],['cap-4','A parede vista de baixo, na luz do óculo'],['cap-2','A porta triangular de aço'],['cap-6','Concreto socado: camadas de um dia de trabalho'],['cap-0','O campo ao redor']],
+    capa:'cap-0', esquema:'capela', esqTxt:'Planta pentagonal por fora, gota por dentro. O óculo fica sobre o ponto mais estreito.',
+    cred:'Capela Bruder Klaus (Peter Zumthor). Fotos: Hoebele e Andreas Schwarzkopf, CC BY-SA 4.0.' },
+  { id:'termas', nome:'Termas de Pedra', it:'Pedra', local:'Grisões, Suíça', ano:'2021', programa:'Banhos termais', area:'2.400 m²', status:'Concluído',
+    conceito:'A pedra do próprio vale, em camadas finas como o leito do rio.',
+    texto:['O edifício nasce enterrado na encosta, coberto de grama. Por fora se vê só um corte: a pedra assentada em faixas de alturas diferentes, sem juntas aparentes.',
+           'Lá dentro, a água muda de temperatura de sala em sala e o percurso não tem ordem. A arquitetura só define a penumbra e o som.'],
+    fotos:[['ter-0','Os banhos externos e a encosta'],['ter-1','Fachada: o edifício sai da montanha'],['ter-2','Gnaisse assentado em faixas'],['ter-3','Detalhe da parede, 3 a 9 cm por fiada']],
+    capa:'ter-1', esquema:'termas', esqTxt:'Blocos de pedra como mesas; os banhos ocupam os vazios entre eles.',
+    cred:'Therme Vals (Peter Zumthor). Fotos: Felipe Camus, CC BY 2.0; Micha L. Rieser, atribuição; Lysippos, CC BY-SA 3.0.' },
+  { id:'cha', nome:'Casa de Chá', it:'Chá', local:'Ishikawa, Japão', ano:'2023', programa:'Interiores', area:'48 m²', status:'Concluído',
+    conceito:'Papel, madeira e uma única fonte de luz.',
+    texto:['Interiores de uma casa de chá num jardim histórico. Mantivemos o tatame, refizemos os painéis de papel e trocamos a iluminação por uma luminária à altura dos olhos de quem está sentado.',
+           'O interior foi desenhado a partir do chão: oito tatames e meio, a medida para cinco convidados. Tudo acima de 1,20 m ficou vazio.'],
+    fotos:[['cha-0','Sala principal com os painéis abertos para o jardim'],['cha-1','O nicho e a luminária de papel'],['cha-2','Luz da tarde atravessando o papel'],['cha-3','Sala de chá menor, quatro tatames e meio']],
+    capa:'cha-0', esquema:'cha', esqTxt:'Modulação inteira pelo tatame (91 × 182 cm). Os painéis correm, as paredes não.',
+    cred:'Shiguretei, Kanazawa e salas de chá de Kamakura e Seto. Fotos: Benh Lieu Song, CC BY-SA 2.0; KQuhen, CC BY-SA 4.0; Gryffindor, CC0.' }
+];
+const MATERIAIS = [
+  { id:'concreto', nome:'Concreto aparente', img:'mat-concreto', h:'mat-concreto-h', texto:'Fôrma de tábua de pinus, desforma em sete dias. Sem pintura e sem verniz: a marca da madeira fica.', ficha:[['Origem','Moldado na obra'],['Uso','Paredes e lajes'],['Cuidado','Nenhum']], tom:[.98,.97,.95], rug:.55 },
+  { id:'madeira', nome:'Madeira de demolição', img:'mat-madeira', h:'mat-madeira-h', texto:'Tábuas recuperadas, escovadas à mão. Os nós e as rachaduras ficam; a luz rasante mostra a idade.', ficha:[['Origem','Reúso de cobertura'],['Uso','Pisos e forros'],['Cuidado','Óleo a cada 2 anos']], tom:[1.08,.98,.86], rug:.75 },
+  { id:'pedra', nome:'Gnaisse em fiadas', img:'mat-pedra', h:'mat-pedra-h', texto:'Pedra do vale, serrada em placas de 3 a 9 cm e assentada sem junta aparente, como o leito do rio.', ficha:[['Origem','Pedreira local'],['Uso','Paredes portantes'],['Cuidado','Nenhum']], tom:[1,1,1], rug:.9 },
+  { id:'travertino', nome:'Travertino', img:'mat-travertino', h:'mat-travertino-h', texto:'Poros abertos e acabamento levigado. Quente ao toque, mesmo à sombra.', ficha:[['Origem','Calcário de fonte termal'],['Uso','Pisos e bancadas'],['Cuidado','Selador anual']], tom:[1,.98,.94], rug:.45 },
+  { id:'vidro', nome:'Vidro canelado', img:'lam-4', h:'mat-concreto-h', texto:'Vidro impresso canelado de 8 mm. Desfaz a vista e deixa a luz passar inteira.', ficha:[['Origem','Vidro impresso'],['Uso','Divisórias e portas'],['Cuidado','Pano úmido']], tom:[1,1,1], rug:.2, vidro:true }
+];
+const HORAS = { sp:'America/Sao_Paulo', cph:'Europe/Copenhagen' };
+
+/* ---------------- utilidades de imagem/WebGL ---------------- */
+const carrega = (p) => new Promise((ok) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src('img/' + p + '.webp'); });
+function gl2(cv, fs, extra = {}) {
+  const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance', ...extra });
+  if (!gl) return null;
+  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(o)); return null; } return o; };
+  const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs);
+  if (!a || !b) return null;
+  const pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; const n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const u = gl.getActiveUniform(pr, i); U[u.name] = gl.getUniformLocation(pr, u.name); }
+  const tex = (img, unit, nome) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    if (nome && U[nome]) gl.uniform1i(U[nome], unit); return t; };
+  const usa = (t, unit) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
+  const tamanho = (escala = 1, max = 2) => { const d = Math.min(devicePixelRatio || 1, max) * escala; const w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } return [w, h]; };
+  const desenha = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
+  return { gl, U, tex, usa, tamanho, desenha };
+}
+const COBRE = 'vec2 cobre(vec2 uv,vec2 r,vec2 i){float a=r.x/r.y,b=i.x/i.y;vec2 s=a>b?vec2(1.,b/a):vec2(a/b,1.);return (uv-.5)*s+.5;}';
+const RUIDO = 'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*vn(p);p*=2.03;a*=.5;}return v;}';
+/* laço que dorme quando o elemento sai da tela ou a aba some */
+function laco(el, tick) {
+  let vis = false, raf = 0, t0 = performance.now();
+  const roda = (t) => { raf = 0; if (!vis || document.hidden) return; tick((t - t0) / 1000); raf = requestAnimationFrame(roda); };
+  const liga = () => { if (!raf && vis && !document.hidden) raf = requestAnimationFrame(roda); };
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; liga(); }, { rootMargin: '80px' }).observe(el);
+  document.addEventListener('visibilitychange', liga);
+  return { acorda: liga, get visivel() { return vis; } };
+}
+
+/* ---------------- grão (Noise) ---------------- */
+(() => { const c = document.createElement('canvas'); c.width = c.height = 180; const x = c.getContext('2d'); const d = x.createImageData(180, 180);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 110 + Math.random() * 145; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); $('#grao').style.backgroundImage = `url(${c.toDataURL()})`; })();
+
+/* ---------------- relógio SP · CPH ---------------- */
+const fmt = (tz) => new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(new Date());
+const relogio = () => { $('#hora').textContent = `SP ${fmt(HORAS.sp)} · CPH ${fmt(HORAS.cph)}`; $('#rod-hora').textContent = `São Paulo ${fmt(HORAS.sp)} · Copenhague ${fmt(HORAS.cph)}`; };
+relogio(); setInterval(relogio, 20000);
+
+/* ---------------- rolagem: Lenis + ScrollTrigger ---------------- */
+gsap.registerPlugin(ScrollTrigger);
+let lenis = null;
+if (!REDUZ && window.Lenis) {
+  lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .9 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+}
+const vaiPara = (alvo) => { const el = typeof alvo === 'string' ? $(alvo) : alvo; if (!el) return; if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) }); else el.scrollIntoView({ behavior: REDUZ ? 'auto' : 'smooth' }); };
+$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const h = a.getAttribute('href'); if (h.length < 2 || h.startsWith('#obra')) return; const el = $(h); if (!el) return; e.preventDefault(); fechaMenu(); vaiPara(h === '#topo-pagina' ? document.body : el); }));
+
+/* ---------------- topo: tema, some ao descer ---------------- */
+const topo = $('#topo');
+let ultimoY = 0;
+const atualizaTopo = () => {
+  const y = scrollY; const meio = 40;
+  let escuro = false;
+  $$('[data-tema="escuro"]').forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= meio && r.bottom > meio) escuro = true; });
+  const naJanela = $('.folha-janela').getBoundingClientRect(); if (naJanela.top <= meio && naJanela.bottom > meio) escuro = false;
+  topo.classList.toggle('claro', !escuro);
+  topo.classList.toggle('fundo', y > innerHeight * 1.6);
+  if (!$('#menu-cel').classList.contains('aberto')) topo.classList.toggle('oculto', y > ultimoY + 4 && y > innerHeight * 1.2);
+  if (y < ultimoY - 4) topo.classList.remove('oculto');
+  ultimoY = y;
+  $$('.nav a').forEach((a) => { const s = $(a.getAttribute('href')); if (!s) return; const r = s.getBoundingClientRect(); a.classList.toggle('ativo', r.top < innerHeight * .4 && r.bottom > innerHeight * .4); });
+};
+addEventListener('scroll', atualizaTopo, { passive: true });
+
+/* menu do celular */
+const menuBtn = $('#menu-btn'), menuCel = $('#menu-cel');
+function fechaMenu() { menuCel.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.firstElementChild.textContent = 'Menu'; if (lenis) lenis.start(); }
+menuBtn.addEventListener('click', () => { const ab = !menuCel.classList.contains('aberto'); if (!ab) return fechaMenu();
+  menuCel.classList.add('aberto'); menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.firstElementChild.textContent = 'Fechar'; topo.classList.remove('oculto'); topo.classList.remove('claro'); if (lenis) lenis.stop(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { fechaMenu(); if (obraAberta) fechaObra(); } });
+
+/* ======================================================================
+   1 · HERÓI: profundidade a partir de um mapa (deslocamento por camada)
+   ====================================================================== */
+const heroi = { m: [0, 0], alvo: [0, 0], zoom: 1.06, agua: 1 };
+(async () => {
+  const cv = $('#heroi-cv'); const palco = $('#heroi-palco');
+  const [img, dep] = await Promise.all([carrega('lam-0'), carrega('lam-0-prof')]);
+  if (!img || !dep) return;
+  const G = gl2(cv, `precision highp float;varying vec2 v;uniform sampler2D img,dep;uniform vec2 res,ir,m;uniform float zoom,t,agua;${COBRE}
+  void main(){vec2 uv=cobre(v,res,ir);uv=(uv-vec2(.62,.5))/zoom+vec2(.62,.5);
+    vec2 k=vec2(.020,.012);float d=texture2D(dep,uv).r;vec2 o=m*(d-.42)*k;d=texture2D(dep,uv+o).r;o=m*(d-.42)*k;
+    vec2 q=uv+o;float w=smoothstep(.6,.75,d)*agua;q.x+=sin(q.y*520.+t*1.7)*.0011*w+sin(q.y*190.-t*.9)*.0014*w;
+    vec3 c=texture2D(img,q).rgb;float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.,.8)));c*=mix(.72,1.,vg);
+    gl_FragColor=vec4(c,1.);}`);
+  if (!G) return;
+  const { gl, U, tex, tamanho, desenha } = G;
+  tex(img, 0, 'img'); tex(dep, 1, 'dep');
+  gl.uniform2f(U.ir, img.naturalWidth, img.naturalHeight);
+  palco.classList.add('gl');
+  const L = laco(cv, (t) => {
+    const [w, h] = tamanho(1, 1.5); gl.uniform2f(U.res, w, h);
+    heroi.m[0] = lerp(heroi.m[0], heroi.alvo[0], .05); heroi.m[1] = lerp(heroi.m[1], heroi.alvo[1], .05);
+    if (!FINO && !REDUZ) { heroi.alvo[0] = Math.sin(t * .23) * .6; heroi.alvo[1] = Math.cos(t * .17) * .35; }
+    gl.uniform2f(U.m, heroi.m[0], heroi.m[1]); gl.uniform1f(U.zoom, heroi.zoom); gl.uniform1f(U.t, REDUZ ? 0 : t); gl.uniform1f(U.agua, REDUZ ? 0 : heroi.agua);
+    desenha();
+  });
+  if (FINO && !REDUZ) addEventListener('pointermove', (e) => { heroi.alvo[0] = (e.clientX / innerWidth - .5) * 2; heroi.alvo[1] = (e.clientY / innerHeight - .5) * 2; L.acorda(); }, { passive: true });
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); palco.classList.remove('gl'); });
+})();
+
+/* ---------------- abertura: Ø → óculo ---------------- */
+const intro = () => {
+  const ab = $('#abertura'); const n = $('#ab-n'); const palco = $('#heroi-palco');
+  const linhas = $$('.heroi h1 .linha-m > span'); const pe = $('.heroi-pe');
+  const mostraTudo = () => { ab.remove(); palco.style.setProperty('--r', '150%'); gsap.set(linhas, { yPercent: 0 }); gsap.set(pe, { opacity: 1 }); atualizaTopo(); };
+  if (REDUZ) return mostraTudo();
+  gsap.set(linhas, { yPercent: 110 }); gsap.set(pe, { opacity: 0 }); gsap.set(topo, { opacity: 0 });
+  const c = $('.ab-c', ab), l = $('.ab-l', ab);
+  gsap.set([c, l], { strokeDasharray: 1, strokeDashoffset: 1 });
+  const imgs = ['lam-0', 'lam-0-prof', 'proc-1', 'cap-6', 'mat-madeira'];
+  let feitos = 0; const prog = { v: 0 };
+  const tl = gsap.timeline({ paused: true });
+  const raio0 = 42 * (112 / 120);
+  palco.style.setProperty('--r', raio0 + 'px');
+  tl.to(ab, { backgroundColor: 'rgba(17,17,16,0)', duration: .5, ease: 'power2.inOut' }, 0)
+    .to($('svg', ab), { opacity: 0, scale: 1.6, duration: .9, ease: 'power3.in' }, 0)
+    .to($('.ab-info', ab), { opacity: 0, duration: .3 }, 0)
+    .to(palco, { '--r': Math.hypot(innerWidth, innerHeight) * .62 + 'px', duration: 1.5, ease: 'expo.inOut' }, .05)
+    .fromTo('#heroi-risco', { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'expo.out' }, .1)
+    .to('#heroi-risco', { opacity: 0, duration: .8 }, .75)
+    .fromTo(heroi, { zoom: 1.22 }, { zoom: 1.06, duration: 2.4, ease: 'expo.out' }, .05)
+    .to(linhas, { yPercent: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }, .9)
+    .to(pe, { opacity: 1, duration: .8 }, 1.25)
+    .to(topo, { opacity: 1, duration: .8 }, 1.3)
+    .add(() => { ab.remove(); palco.style.setProperty('--r', '150%'); atualizaTopo(); });
+  gsap.to(c, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' });
+  gsap.to(l, { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut', delay: .55 });
+  const atualiza = () => { gsap.to(prog, { v: feitos / imgs.length * 100, duration: .5, onUpdate: () => { n.textContent = String(Math.round(prog.v)).padStart(3, '0'); } }); };
+  const inicio = performance.now();
+  Promise.all(imgs.map((p) => carrega(p).then(() => { feitos++; atualiza(); }))).then(() => {
+    const espera = Math.max(0, 1500 - (performance.now() - inicio));
+    setTimeout(() => { n.textContent = '100'; tl.play(); }, espera);
+  });
+  setTimeout(() => { if (tl.progress() === 0) tl.play(); }, 5000);
+  if (lenis) { lenis.stop(); tl.eventCallback('onComplete', () => lenis.start()); }
+};
+
+/* herói na rolagem: a foto recua um pouco enquanto a folha sobe */
+if (!REDUZ) gsap.to(heroi, { zoom: 1.0, ease: 'none', scrollTrigger: { trigger: '.heroi', start: 'top top', end: 'bottom top', scrub: true } });
+if (!REDUZ) gsap.to('.heroi-txt', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.heroi', start: "top top", end: "28% top", scrub: true } });
+
+/* janela: desce mais devagar que a folha (parallax) e cresce um pouco */
+if (!REDUZ) {
+  gsap.fromTo('#janela', { y: '-6svh', scaleY: .92 }, { y: '10svh', scaleY: 1.06, ease: 'none', scrollTrigger: { trigger: '.folha-janela', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.janela-txt', { y: 60, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.folha-janela', start: 'top 70%', end: 'top 10%', scrub: true } });
+}
+
+/* ======================================================================
+   2 · MANIFESTO: palavras saem do desfoque com a rolagem + notas na margem
+   ====================================================================== */
+(() => {
+  const p = $('#mani-txt');
+  const partes = [];
+  const quebra = (no) => {
+    [...no.childNodes].forEach((f) => {
+      if (f.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        f.textContent.split(/(\s+)/).forEach((pd) => { if (!pd) return; if (/^\s+$/.test(pd)) frag.appendChild(document.createTextNode(pd)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = pd; frag.appendChild(s); partes.push(s); } });
+        f.replaceWith(frag);
+      } else if (f.nodeType === 1 && f.classList.contains('mani-img')) partes.push(f);
+      else if (f.nodeType === 1) quebra(f);
+    });
+  };
+  p.setAttribute('aria-label', p.textContent.replace(/\s+/g, ' ').trim());
+  quebra(p);
+  if (REDUZ) return;
+  ScrollTrigger.create({ trigger: p, start: 'top 82%', end: 'bottom 45%', scrub: true, onUpdate: (st) => {
+    const n = partes.length;
+    partes.forEach((s, i) => { const k = clamp(st.progress * (n + 6) - i, 0, 6) / 6;
+      if (s.classList.contains('mani-img')) { s.style.opacity = .2 + .8 * k; s.style.transform = `scaleX(${.4 + .6 * k})`; }
+      else { s.style.opacity = .13 + .87 * k; s.style.filter = k >= 1 ? 'none' : `blur(${(1 - k) * 5}px)`; } });
+  } });
+  /* fios curvos das notas até as palavras */
+  const svg = $('#mani-svg'); const grade = $('#mani-grade');
+  const desenhaFios = () => {
+    if (innerWidth <= 1024) return;
+    const g = grade.getBoundingClientRect(); svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`); svg.innerHTML = '';
+    $$('.mani-nota').forEach((nota) => {
+      const alvo = $(`[data-nota="${nota.dataset.para}"]`, p); if (!alvo) return;
+      const a = alvo.getBoundingClientRect(), b = nota.getBoundingClientRect();
+      const esquerda = b.left < a.left;
+      const x1 = (esquerda ? b.right + 8 : b.left - 8) - g.left, y1 = b.top + 9 - g.top;
+      const x2 = a.left + a.width / 2 - g.left, y2 = a.bottom + 4 - g.top;
+      const cx = (x1 + x2) / 2, cy = Math.max(y1, y2) + 60;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`); svg.appendChild(path);
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('cx', x2); dot.setAttribute('cy', y2); dot.setAttribute('r', 2.2); svg.appendChild(dot);
+      const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; dot.style.opacity = 0;
+      ScrollTrigger.create({ trigger: nota, start: 'top 75%', end: 'top 35%', scrub: true, onUpdate: (st) => { path.style.strokeDashoffset = L * (1 - st.progress); dot.style.opacity = st.progress > .96 ? 1 : 0; } });
+    });
+  };
+  addEventListener('load', () => { desenhaFios(); ScrollTrigger.refresh(); });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { ScrollTrigger.getAll().forEach((s) => { if (s.trigger && s.trigger.classList && s.trigger.classList.contains('mani-nota')) s.kill(); }); desenhaFios(); }, 250); });
+})();
+
+/* ======================================================================
+   3 · OBRAS: índice com foto que segue o cursor e troca sozinha
+   ====================================================================== */
+const idx = $('#idx'); const prev = $('#idx-prev');
+OBRAS.forEach((o, i) => {
+  const li = document.createElement('li'); li.className = 'idx-linha'; li.tabIndex = 0; li.setAttribute('role', 'link'); li.dataset.id = o.id; li.dataset.cota = '';
+  li.setAttribute('aria-label', `${o.nome}, ${o.local}, ${o.ano}. Abrir obra`);
+  li.innerHTML = `<figure class="idx-cel" style="margin:0"><img src="${src('img/' + o.capa + '.webp')}" alt="" loading="lazy"></figure><span class="idx-n mono">${String(i + 1).padStart(2, '0')}</span>
+    <span class="idx-nome">${o.nome.replace(o.it, `<span class="it">${o.it}</span>`)}</span>
+    <span class="idx-meta mono"><span>${o.local}</span><span>${o.ano}</span><span>${o.programa}</span></span>`;
+  idx.appendChild(li);
+  o.fotos.slice(0, 4).forEach(([f], k) => { const im = document.createElement('img'); im.src = src('img/' + f + '.webp'); im.alt = ''; im.dataset.o = o.id; im.dataset.k = k; im.loading = 'lazy'; prev.insertBefore(im, prev.firstChild); });
+});
+(() => {
+  const pos = { x: innerWidth / 2, y: innerHeight / 2, tx: 0, ty: 0, vx: 0, rot: 0 };
+  let atual = null, troca = 0, k = 0, raf = 0;
+  const mostra = (id) => { $$('img', prev).forEach((im) => im.classList.toggle('on', im.dataset.o === id && +im.dataset.k === k)); };
+  const tick = () => { raf = 0;
+    const nx = lerp(pos.x, pos.tx, .16), ny = lerp(pos.y, pos.ty, .16); pos.vx = nx - pos.x; pos.x = nx; pos.y = ny;
+    pos.rot = lerp(pos.rot, clamp(pos.vx * .35, -8, 8), .12);
+    prev.style.transform = `translate3d(${pos.x}px,${pos.y}px,0) translate(-50%,-50%) rotate(${pos.rot}deg) scale(${atual ? 1 : .6})`;
+    if (atual || Math.abs(pos.vx) > .05) raf = requestAnimationFrame(tick); };
+  const vai = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  $$('.idx-linha').forEach((li) => {
+    li.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || CEL()) return; atual = li.dataset.id; k = 0; pos.tx = e.clientX; pos.ty = e.clientY;
+      if (!prev.classList.contains('on')) { pos.x = e.clientX; pos.y = e.clientY; }
+      const o = OBRAS.find((x) => x.id === atual); $('#pv-n').textContent = o.nome; $('#pv-c').textContent = o.ano;
+      mostra(atual); prev.classList.add('on'); clearInterval(troca); troca = setInterval(() => { k = (k + 1) % Math.min(4, o.fotos.length); mostra(atual); }, 900); vai(); });
+    li.addEventListener('pointermove', (e) => { pos.tx = e.clientX; pos.ty = e.clientY; vai(); });
+    li.addEventListener('pointerleave', () => { atual = null; prev.classList.remove('on'); clearInterval(troca); vai(); });
+    li.addEventListener('click', () => abreObra(li.dataset.id, li));
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abreObra(li.dataset.id, li); } });
+  });
+})();
+
+/* ======================================================================
+   4 · PÁGINA DA OBRA: transição (a foto voa) + galeria que derrete (WebGL)
+   ====================================================================== */
+const obra = $('#obra'); let obraAberta = null; let galeria = null; let scrollAntes = 0;
+function rectOrigem(li) {
+  if (prev.classList.contains('on')) return prev.getBoundingClientRect();
+  const c = li && $('.idx-cel img', li); if (c && c.offsetParent) return c.getBoundingClientRect();
+  const r = li ? li.getBoundingClientRect() : { left: innerWidth / 2 - 50, top: innerHeight / 2 - 60, width: 100, height: 120 };
+  return { left: r.left + r.width - 220, top: r.top, width: 180, height: 220 };
+}
+const barraObra = document.querySelector('.obra-barra');
+function barraSolida() { barraObra.classList.toggle('solida', obra.scrollTop > innerHeight - 90); }
+obra.addEventListener('scroll', barraSolida, { passive: true });
+function abreObra(id, li, semVoo) {
+  const o = OBRAS.find((x) => x.id === id); if (!o) return;
+  if (location.hash !== '#obra/' + id) history.pushState(null, '', '#obra/' + id);
+  montaObra(o);
+  const ja = !!obraAberta; obraAberta = o;
+  if (!ja) { scrollAntes = scrollY; if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden'; }
+  obra.scrollTop = 0; barraSolida();
+  const capa = $('#obra-capa-img');
+  const final = () => { obra.classList.add('aberta'); obra.style.opacity = 1; obra.style.clipPath = 'none'; $('#obra-fecha').focus({ preventScroll: true }); animaObra(); };
+  if (REDUZ || semVoo) { final(); return; }
+  const r = rectOrigem(li); const voa = document.createElement('img'); voa.className = 'voa'; voa.src = capa.src; voa.alt = '';
+  Object.assign(voa.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  document.body.appendChild(voa); prev.classList.remove('on');
+  gsap.to(voa, { left: 0, top: 0, width: innerWidth, height: innerHeight, duration: 1.05, ease: 'expo.inOut', onComplete: () => { obra.style.opacity = 1; obra.classList.add('aberta'); gsap.to(voa, { opacity: 0, duration: .35, delay: .05, onComplete: () => voa.remove() }); $('#obra-fecha').focus({ preventScroll: true }); animaObra(); } });
+}
+function fechaObra(semHist) {
+  if (!obraAberta) return;
+  if (!semHist && location.hash.startsWith('#obra/')) history.pushState(null, '', '#obras');
+  const sai = () => { obra.classList.remove('aberta'); obra.style.clipPath = ''; obraAberta = null; document.documentElement.style.overflow = ''; if (lenis) lenis.start(); scrollTo(0, scrollAntes); if (galeria) galeria.para(); const li = $(`.idx-linha[data-id]`); };
+  if (REDUZ) return sai();
+  gsap.fromTo(obra, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: .8, ease: 'expo.inOut', onComplete: sai });
+}
+$('#obra-fecha').addEventListener('click', () => fechaObra());
+$('#obra-prox').addEventListener('click', () => proximaObra());
+$('#obra-proxima').addEventListener('click', (e) => { e.preventDefault(); proximaObra(true); });
+function proximaObra(daFoto) {
+  const i = OBRAS.indexOf(obraAberta); const o = OBRAS[(i + 1) % OBRAS.length];
+  if (REDUZ) return abreObra(o.id, null, true);
+  const ref = daFoto ? $('#prox-img').getBoundingClientRect() : null;
+  if (ref) { const voa = document.createElement('img'); voa.className = 'voa'; voa.src = src('img/' + o.capa + '.webp'); Object.assign(voa.style, { left: ref.left + 'px', top: ref.top + 'px', width: ref.width + 'px', height: ref.height + 'px' }); document.body.appendChild(voa);
+    gsap.to(voa, { top: 0, height: innerHeight, duration: .9, ease: 'expo.inOut', onComplete: () => { abreObra(o.id, null, true); gsap.to(voa, { opacity: 0, duration: .3, onComplete: () => voa.remove() }); } }); }
+  else gsap.to(obra, { opacity: 0, duration: .35, onComplete: () => { abreObra(o.id, null, true); gsap.to(obra, { opacity: 1, duration: .45 }); } });
+}
+addEventListener('popstate', () => { const m = location.hash.match(/^#obra\/(\w+)/); if (m) abreObra(m[1], null, true); else fechaObra(true); });
+
+const PLANTAS = {
+  lamina: `<path class="tr" d="M40 250 L760 250 M40 262 L760 262 M40 250 L40 262 M760 250 L760 262"/><rect class="agua" x="300" y="120" width="420" height="124"/><rect class="tr" x="300" y="120" width="420" height="124"/><rect class="tr" x="430" y="150" width="190" height="70"/><path class="fino" d="M430 150 L620 220 M620 150 L430 220"/><path class="fino" d="M60 300 L760 300 M60 294 L60 306 M760 294 L760 306"/><text x="410" y="322" text-anchor="middle">120.000</text><text x="526" y="140" text-anchor="middle">lâmina d’água</text><text x="526" y="190" text-anchor="middle">galeria</text><path class="fino" d="M70 230 C 160 220, 230 200, 300 190" stroke-dasharray="3 4"/><text x="70" y="220">percurso</text>`,
+  capela: `<path class="tr" d="M400 40 L560 160 L500 330 L300 330 L240 160 Z"/><path class="tr" d="M400 110 C 470 170, 470 250, 400 290 C 330 250, 330 170, 400 110 Z"/><circle class="fino" cx="400" cy="200" r="22"/><path class="fino" d="M372 172 L428 228"/><path class="tr" d="M300 330 L330 290 L360 330"/><text x="440" y="206">óculo Ø 1.400</text><path class="fino" d="M240 360 L560 360 M240 354 L240 366 M560 354 L560 366"/><text x="400" y="352" text-anchor="middle">7.200</text>`,
+  termas: `${[0,1,2,3,4].map((r)=>[0,1,2,3,4,5].map((c)=>{const x=90+c*110+((r*37+c*53)%23),y=40+r*62+((r*11+c*29)%17),w=70+((r*19+c*7)%30),h=36+((c*13+r*5)%14);return `<rect class="tr" x="${x}" y="${y}" width="${w}" height="${h}"/>`;}).join('')).join('')}<rect class="agua" x="360" y="160" width="140" height="80"/><text x="430" y="205" text-anchor="middle">banho interno 32°</text><text x="90" y="372">pedra: 3 a 9 cm por fiada</text>`,
+  cha: `<rect class="tr" x="220" y="60" width="364" height="273"/>${[[220,60,182,91],[220,151,182,91],[220,242,182,91],[402,60,91,182],[493,60,91,182],[402,242,182,91]].map(([x,y,w,h])=>`<rect class="fino" x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}<rect class="tr" x="584" y="60" width="60" height="120"/><text x="614" y="124" text-anchor="middle">nicho</text><path class="tr" d="M220 333 L584 333" stroke-dasharray="6 6"/><text x="402" y="356" text-anchor="middle">painéis de correr para o jardim</text><text x="311" y="110" text-anchor="middle">91 × 182</text>`
+};
+function montaObra(o) {
+  const i = OBRAS.indexOf(o);
+  $('#obra-cont').textContent = `${String(i + 1).padStart(2, '0')} / ${String(OBRAS.length).padStart(2, '0')}`;
+  const capa = $('#obra-capa-img'); capa.src = src('img/' + o.capa + '.webp'); capa.alt = o.fotos.find((f) => f[0] === o.capa)?.[1] || o.nome;
+  $('#obra-titulo').innerHTML = `<span class="linha-m"><span>${o.nome.replace(o.it, `<span class="it">${o.it}</span>`)}</span></span>`;
+  $('#obra-meta').innerHTML = `${o.local}<br>${o.ano} · ${o.programa}`;
+  $('#obra-ficha').innerHTML = [['Local', o.local], ['Ano', o.ano], ['Programa', o.programa], ['Área', o.area], ['Situação', o.status]].map(([a, b]) => `<div><dt class="mono">${a}</dt><dd>${b}</dd></div>`).join('') + `<div><dt class="mono">Imagens</dt><dd class="cred">${o.cred} Ilustrativas.</dd></div>`;
+  $('#obra-conceito').textContent = o.conceito;
+  $('#obra-desc').innerHTML = o.texto.map((t) => `<p>${t}</p>`).join('');
+  $('#esq-txt').textContent = o.esqTxt;
+  $('#esq-svg').innerHTML = `<defs><pattern id="hach" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#9b978f" stroke-width=".7"/></pattern></defs>` + PLANTAS[o.esquema];
+  const nx = OBRAS[(i + 1) % OBRAS.length]; $('#prox-img').src = src('img/' + nx.capa + '.webp'); $('#prox-nome').textContent = nx.nome; $('#obra-proxima').href = '#obra/' + nx.id;
+  if (!galeria) galeria = criaGaleria();
+  galeria.monta(o);
+}
+function animaObra() {
+  if (REDUZ) return;
+  gsap.fromTo('#obra-titulo .linha-m > span', { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', delay: .05 });
+  gsap.fromTo('#obra-meta', { opacity: 0 }, { opacity: 1, duration: .8, delay: .4 });
+  gsap.fromTo('#obra-capa-img', { scale: 1.08 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
+  /* traços do esquema se desenham quando aparecem */
+  const tracos = $$('#esq-svg .tr, #esq-svg .fino');
+  tracos.forEach((t) => { const L = t.getTotalLength ? t.getTotalLength() : 600; t.style.strokeDasharray = t.getAttribute('stroke-dasharray') ? '' : L; if (!t.getAttribute('stroke-dasharray')) t.style.strokeDashoffset = L; });
+  const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect();
+    tracos.forEach((t, k) => { if (t.getAttribute('stroke-dasharray')) return; gsap.to(t, { strokeDashoffset: 0, duration: 1.6, delay: k * .04, ease: 'power2.inOut' }); }); }, { root: obra, threshold: .3 });
+  io.observe($('#esq-svg'));
+  $$('.ficha div, .obra-conceito, .obra-desc p', obra).forEach((el) => { gsap.set(el, { opacity: 0, y: 20 }); });
+  const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { gsap.to(e.target, { opacity: 1, y: 0, duration: .9, ease: 'expo.out' }); io2.unobserve(e.target); } }), { root: obra, threshold: .1 });
+  $$('.ficha div, .obra-conceito, .obra-desc p', obra).forEach((el) => io2.observe(el));
+}
+
+function criaGaleria() {
+  const palco = $('#gal-palco'), cv = $('#gal-cv'), img = $('#gal-img');
+  let o = null, i = 0, texs = {}, tams = {}, G = null, anim = null;
+  const est = { p: 0, dir: 1, de: null, para: null };
+  if (!REDUZ) G = gl2(cv, `precision highp float;varying vec2 v;uniform sampler2D a,b;uniform vec2 res,ra,rb;uniform float p,dir,t;${COBRE}${RUIDO}
+    void main(){float x=dir>0.?v.x:1.-v.x;float n=fbm(v*vec2(2.6,3.4)+vec2(t*.04,0.));
+      float e=p*1.5-.25;float m=smoothstep(e-.16,e+.16,x*.75+n*.5);
+      float borda=1.-abs(m*2.-1.);vec2 o=vec2(.05*dir,.018)*borda;
+      vec2 ua=cobre(v+o*(1.-m),res,ra);ua=(ua-.5)/(1.+.06*p)+.5;
+      vec2 ub=cobre(v-o*m,res,rb);ub=(ub-.5)/(1.06-.06*p)+.5;
+      vec3 ca=vec3(texture2D(a,ua+vec2(.004*borda,0.)).r,texture2D(a,ua).g,texture2D(a,ua-vec2(.004*borda,0.)).b);
+      vec3 cb=texture2D(b,ub).rgb;vec3 c=mix(ca,cb,m);c+=borda*.06;gl_FragColor=vec4(c,1.);}`);
+  if (G) { G.U.a && G.gl.uniform1i(G.U.a, 0); G.U.b && G.gl.uniform1i(G.U.b, 1); }
+  const textura = async (nome) => { if (texs[nome]) return texs[nome]; const im = await carrega(nome); if (!im) return null; tams[nome] = [im.naturalWidth, im.naturalHeight]; texs[nome] = G.tex(im, 2); return texs[nome]; };
+  const desenha = (t = 0) => { if (!G || !est.de) return; const [w, h] = G.tamanho(1, 1.75); const { gl, U } = G;
+    gl.uniform2f(U.res, w, h); G.usa(est.de, 0); G.usa(est.para || est.de, 1);
+    gl.uniform2fv(U.ra, est.rde); gl.uniform2fv(U.rb, est.rpara || est.rde); gl.uniform1f(U.p, est.p); gl.uniform1f(U.dir, est.dir); gl.uniform1f(U.t, t); G.desenha(); };
+  const legenda = () => { $('#gal-leg').textContent = o.fotos[i][1]; $('#gal-cont').textContent = `${String(i + 1).padStart(2, '0')} — ${String(o.fotos.length).padStart(2, '0')}`; $$('#gal-tira button').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false')); img.alt = o.fotos[i][1]; };
+  const vai = async (novo, dir) => {
+    novo = (novo + o.fotos.length) % o.fotos.length; if (novo === i && est.de) return; const antigo = i; i = novo; legenda();
+    if (!G) { img.src = src('img/' + o.fotos[i][0] + '.webp'); return; }
+    const tp = await textura(o.fotos[i][0]); if (!tp) return;
+    if (anim) anim.kill();
+    est.de = texs[o.fotos[antigo][0]]; est.rde = tams[o.fotos[antigo][0]]; est.para = tp; est.rpara = tams[o.fotos[i][0]]; est.dir = dir; est.p = 0;
+    const t0 = performance.now();
+    anim = gsap.to(est, { p: 1, duration: 1.25, ease: 'power2.inOut', onUpdate: () => desenha((performance.now() - t0) / 1000), onComplete: () => { est.de = tp; est.rde = est.rpara; est.p = 0; desenha(); } });
+  };
+  $('#gal-ant').onclick = () => vai(i - 1, -1); $('#gal-seg').onclick = () => vai(i + 1, 1);
+  palco.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') vai(i + 1, 1); if (e.key === 'ArrowLeft') vai(i - 1, -1); });
+  let x0 = null; palco.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  palco.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) vai(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); else vai(i + 1, 1); });
+  addEventListener('resize', () => desenha());
+  return {
+    async monta(nova) { o = nova; i = 0; $('#gal-tira').innerHTML = o.fotos.map((f, k) => `<button aria-label="Imagem ${k + 1}: ${f[1]}"></button>`).join('');
+      $$('#gal-tira button').forEach((b, k) => b.onclick = () => vai(k, k > i ? 1 : -1));
+      img.src = src('img/' + o.fotos[0][0] + '.webp'); legenda();
+      if (G) { palco.classList.remove('gl'); const t = await textura(o.fotos[0][0]); if (t && o === nova) { est.de = t; est.rde = tams[o.fotos[0][0]]; est.para = null; est.p = 0; palco.classList.add('gl'); requestAnimationFrame(() => desenha()); }
+        o.fotos.slice(1).forEach((f) => textura(f[0])); } },
+    para() { if (anim) anim.kill(); }
+  };
+}
+
+/* ======================================================================
+   5 · PROCESSO: a mesma obra passa por cinco estágios, sem pular o quadro
+   ====================================================================== */
+(() => {
+  const camadas = $$('#proc-quadro .ps'), itens = $$('#proc-lista li'), scan = $('#proc-scan'), scanT = $('#proc-scan-t'), rot = $('#proc-rotulo'), cotas = $('#proc-cotas'), ench = $('#proc-ench');
+  const nomes = ['Escuta', 'Croqui', 'Desenho', 'Maquete', 'Obra'];
+  /* régua */
+  const rg = $('#proc-regua'); const marca = () => { const w = rg.clientWidth; let s = ''; for (let k = 0; k <= 50; k++) { const x = (w - 1) * k / 50 + .5; const g = k % 10 === 0; s += `<line class="tk${g ? ' g' : ''}" x1="${x}" x2="${x}" y1="0" y2="${g ? 14 : 7}"/>`; if (g) s += `<text x="${x + 4}" y="30" font-family="Geist Mono" font-size="10" fill="#6f6c66">${String(k / 10 + 1).padStart(2, '0')}</text>`; } rg.innerHTML = s; };
+  marca(); addEventListener('resize', marca);
+  let ativo = -1;
+  const aplica = (p) => {
+    const N = 5; const f = clamp(p, 0, .9999) * N; const k = Math.floor(f); const local = f - k;
+    const varre = clamp((local - .62) / .32, 0, 1);
+    camadas.forEach((c, j) => { c.style.clipPath = j <= k ? 'inset(0)' : (j === k + 1 ? `inset(0 0 ${(1 - varre) * 100}% 0)` : 'inset(0 0 100% 0)'); });
+    const mostraScan = varre > 0 && varre < 1 && k < N - 1;
+    scan.style.opacity = mostraScan ? 1 : 0; scan.style.transform = `translateY(${varre * $('#proc-quadro').clientHeight}px)`;
+    if (k < N - 1) scanT.textContent = `${String(k + 2).padStart(2, '0')} · ${nomes[k + 1]}`;
+    const vis = varre > .5 && k < N - 1 ? k + 1 : k;
+    if (vis !== ativo) { ativo = vis; itens.forEach((li, j) => li.classList.toggle('on', j === vis)); rot.textContent = `${String(vis + 1).padStart(2, '0')} · ${nomes[vis]}${vis === 3 ? ' 1:50' : ''}`; }
+    cotas.style.opacity = (k === 2 ? 1 - clamp((local - .55) / .2, 0, 1) : 0) + (k === 1 ? varre : 0);
+    ench.style.transform = `scaleX(${p})`;
+  };
+  aplica(0);
+  const st = ScrollTrigger.create({ trigger: '#processo', start: 'top top', end: 'bottom bottom', scrub: REDUZ ? false : .4, onUpdate: (s) => aplica(s.progress) });
+  itens.forEach((li, j) => $('button', li).addEventListener('click', () => { const alvo = st.start + (st.end - st.start) * ((j + .3) / 5); if (lenis) lenis.scrollTo(alvo, { duration: 1.4 }); else scrollTo({ top: alvo, behavior: REDUZ ? 'auto' : 'smooth' }); }));
+})();
+
+/* ======================================================================
+   6 · MATÉRIA: estudo de luz. Relevo real (mapa de altura) + janela que projeta
+   ====================================================================== */
+(() => {
+  const palco = $('#mat-palco'), cv = $('#mat-cv'), range = $('#mat-range'), marcaSol = $('#mat-sol-marca'), horaEl = $('#mat-hora'), estado = $('#mat-estado'), dica = $('#mat-dica');
+  const abas = $('#mat-abas'), ficha = $('#mat-ficha');
+  let mat = 0, ultimoToque = 0;
+  const sol = { min: +range.value, vis: +range.value };
+  MATERIAIS.forEach((m, k) => { const b = document.createElement('button'); b.setAttribute('role', 'tab'); b.id = 'aba-' + m.id; b.setAttribute('aria-selected', k === 0 ? 'true' : 'false'); b.innerHTML = `<span class="mono">${String(k + 1).padStart(2, '0')}</span>${m.nome}`; b.dataset.cota = ''; b.onclick = () => escolhe(k); abas.appendChild(b); });
+  abas.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { escolhe((mat + 1) % MATERIAIS.length); $$('button', abas)[mat].focus(); } if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { escolhe((mat + MATERIAIS.length - 1) % MATERIAIS.length); $$('button', abas)[mat].focus(); } });
+  const mostraFicha = () => { const m = MATERIAIS[mat]; ficha.innerHTML = `<h3>${m.nome}</h3><p>${m.texto}</p><dl>${m.ficha.map(([a, b]) => `<div><dt class="mono">${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`; };
+  mostraFicha();
+  /* trilho com as horas */
+  const ts = $('#mat-trilho-svg'); const trilho = () => { const w = ts.clientWidth, h = ts.clientHeight; let s = `<line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}"/>`; for (let hr = 6; hr <= 18; hr++) { const x = (hr - 6) / 12 * w; const g = hr % 3 === 0; s += `<line x1="${x}" x2="${x}" y1="${h / 2 - (g ? 9 : 4)}" y2="${h / 2 + (g ? 9 : 4)}"/>`; if (g && !(CEL() && (hr === 9 || hr === 15))) s += `<text x="${x}" y="${h / 2 + 24}" text-anchor="${hr === 6 ? 'start' : hr === 18 ? 'end' : 'middle'}">${String(hr).padStart(2, '0')}h</text>`; } ts.innerHTML = s; };
+  trilho(); addEventListener('resize', trilho);
+  const solInfo = (min) => { const t = min / 720; const elev = Math.sin(Math.PI * t) * 64; const az = lerp(80, 280, t); return { t, elev, az }; };
+  const ui = () => { const { elev } = solInfo(sol.vis); const hh = 6 + Math.floor(sol.vis / 60), mm = Math.round(sol.vis % 60 / 5) * 5;
+    horaEl.textContent = `${String(hh).padStart(2, '0')}:${String(mm % 60).padStart(2, '0')}`;
+    estado.textContent = `${elev < 18 ? 'Luz rasante' : elev < 42 ? 'Luz oblíqua' : 'Luz alta'} · ${Math.round(elev)}°`;
+    marcaSol.style.left = (sol.vis / 720 * 100) + '%'; range.setAttribute('aria-valuetext', `${horaEl.textContent}, sol a ${Math.round(elev)} graus`); };
+  range.addEventListener('input', () => { sol.min = +range.value; ultimoToque = performance.now(); dica.style.opacity = 0; L && L.acorda(); });
+  /* arrastar no palco também move o sol */
+  let arr = null;
+  cv.addEventListener('pointerdown', (e) => { arr = { x: e.clientX, v: sol.min, id: e.pointerId, decidido: false }; });
+  cv.addEventListener('pointermove', (e) => { if (!arr) return; const dx = e.clientX - arr.x; if (!arr.decidido && Math.abs(dx) > 8) { arr.decidido = true; try { cv.setPointerCapture(arr.id); } catch (_) {} }
+    if (arr.decidido) { sol.min = clamp(arr.v + dx / cv.clientWidth * 720 * 1.2, 0, 720); range.value = sol.min; ultimoToque = performance.now(); dica.style.opacity = 0; } });
+  const solta = () => { arr = null; }; cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', solta);
+  function escolhe(k) { if (k === mat) return; mat = k; $$('button', abas).forEach((b, j) => b.setAttribute('aria-selected', j === k ? 'true' : 'false')); mostraFicha(); troca(); }
+
+  let G = null, L = null; const texs = {}; const est = { mix: 1, de: null, para: null };
+  if (!REDUZ || true) G = gl2(cv, `precision highp float;varying vec2 v;uniform sampler2D a,ah,b,bh;uniform vec2 res,ra,rb;uniform float mixv,el,az,t,vidroA,vidroB,rugA,rugB;uniform vec3 tomA,tomB,cor;${COBRE}${RUIDO}
+    float janela(vec2 p){/* projeção da janela (caixilho em cruz) no plano da parede */
+      p-=.5;float s=mix(2.4,.9,el/64.);float sh=(az-180.)/100.;
+      vec2 q=vec2(p.x+.06-sh*.3+p.y*sh*.9,(p.y+.04)*s*.9);q/=vec2(.5,.6);
+      float pen=.02+.06*(1.-el/64.);
+      float r=smoothstep(.5+pen,.5-pen,abs(q.x))*smoothstep(.5+pen,.5-pen,abs(q.y));
+      float mx=smoothstep(.018,.018+pen*.6,abs(q.x));float my=smoothstep(.02,.02+pen*.6,abs(q.y+.12));
+      return r*mx*my;}
+    vec3 material(sampler2D tx,sampler2D hx,vec2 r,vec2 uv0,float vidro,float rug,vec3 tom,out float lum){
+      vec2 uv=cobre(uv0,res,r);
+      if(vidro>.5){float f=fract(uv0.x*res.x/34.);float k=(f-.5);vec2 d=vec2(k*.06,0.);
+        vec3 c=vec3(0.);for(int i=0;i<6;i++){c+=texture2D(tx,uv+d+vec2(0.,float(i)*.004-.01)).rgb;}c/=6.;
+        float spec=pow(max(0.,cos((f-.5+ (az-180.)/360.)*3.1416)),24.);lum=spec;return c*.85+spec*.25*cor;}
+      vec2 e=vec2(1.5/res.x,1.5/res.y);
+      float hl=texture2D(hx,uv-vec2(e.x,0.)).r,hr=texture2D(hx,uv+vec2(e.x,0.)).r,hd=texture2D(hx,uv-vec2(0.,e.y)).r,hu=texture2D(hx,uv+vec2(0.,e.y)).r;
+      vec3 n=normalize(vec3((hl-hr)*rug*9.,(hd-hu)*rug*9.,1.));
+      float ar=radians(az),er=radians(max(el,2.));vec3 Ld=normalize(vec3(-cos(ar)*cos(er)*1.4,-.35*cos(er),sin(er)*.8+.15));
+      float dif=max(dot(n,Ld),0.);lum=dif;vec3 alb=texture2D(tx,uv).rgb*tom;return alb;}
+    void main(){float la,lb;vec3 A=material(a,ah,ra,v,vidroA,rugA,tomA,la);vec3 B=material(b,bh,rb,v,vidroB,rugB,tomB,lb);
+      float n=fbm(v*4.+t*.05);float m=smoothstep(mixv-.12,mixv+.12,n*.6+(1.-v.y)*.4+.0);
+      vec3 alb=mix(B,A,m);float dif=mix(lb,la,m);float vd=mix(vidroB,vidroA,m);
+      float j=janela(v);float forca=.35+.65*smoothstep(0.,40.,el);
+      vec3 ceu=mix(vec3(.42,.46,.55),vec3(.55,.56,.58),el/64.);
+      vec3 luz=ceu*.4+cor*j*dif*2.1*forca;
+      vec3 c=vd>.5?alb*(.55+j*.9*forca*cor):alb*luz;
+      /* raios: poeira no feixe que entra pela janela (Light Rays, refeito) */
+      vec2 dirR=normalize(vec2(-(az-180.)/100.*.9,-1.));float acc=0.;vec2 pp=v;
+      for(int i=0;i<14;i++){pp+=dirR*.022;acc+=janela(pp);}acc/=14.;
+      float poeira=fbm(v*vec2(60.,90.)+vec2(t*.3,-t*.6));c+=cor*acc*(.08+.06*poeira)*forca;
+      c=c/(1.+c*.35);c=pow(c,vec3(.92));
+      float vg=smoothstep(1.3,.3,length((v-.5)*vec2(1.2,1.)));c*=mix(.6,1.,vg);
+      c+=(h21(v*res+t)-.5)*.025;
+      gl_FragColor=vec4(c,1.);}`);
+  const tex = async (nome) => { if (texs[nome]) return texs[nome]; const im = await carrega(nome); if (!im) return null; texs[nome] = { t: G.tex(im, 4), r: [im.naturalWidth, im.naturalHeight] }; return texs[nome]; };
+  const pacote = async (k) => { const m = MATERIAIS[k]; const [a, h] = await Promise.all([tex(m.img), tex(m.h)]); return a && h ? { a, h, m } : null; };
+  let anim = null, t0 = performance.now();
+  async function troca() { if (!G) { $('#mat-fallback').src = src('img/' + MATERIAIS[mat].img + '.webp'); return; } const alvo = mat; const p = await pacote(alvo); if (!p || alvo !== mat) return;
+    if (!est.de) { est.de = est.para = p; est.mix = 1; L && L.acorda(); return; }
+    est.para = est.mix >= .5 ? est.de : est.para; est.de = p; est.mix = -.2; if (anim) anim.kill();
+    anim = gsap.to(est, { mix: 1.2, duration: REDUZ ? .01 : 1.4, ease: 'power2.inOut', onUpdate: () => L && L.acorda() }); }
+  if (!G) return;
+  const { gl, U } = G; gl.uniform1i(U.a, 0); gl.uniform1i(U.ah, 1); gl.uniform1i(U.b, 2); gl.uniform1i(U.bh, 3);
+  L = laco(cv, (t) => {
+    if (!est.de) return;
+    const parado = performance.now() - ultimoToque > 4000;
+    if (parado && !REDUZ) { sol.min += .9; if (sol.min > 720) sol.min = 0; range.value = sol.min; }
+    sol.vis = Math.abs(sol.min - sol.vis) > 300 ? sol.min : lerp(sol.vis, sol.min, .12); ui();
+    const { elev, az, t: tt } = solInfo(sol.vis);
+    const quente = [1.0, .66, .4], neutro = [1.0, .95, .88]; const kq = Math.pow(Math.sin(Math.PI * tt), .7);
+    const cor = quente.map((q, j) => lerp(q, neutro[j], kq));
+    const [w, h] = G.tamanho(CEL() ? .85 : .8, 1.5);
+    gl.uniform2f(U.res, w, h); gl.uniform1f(U.el, elev); gl.uniform1f(U.az, az); gl.uniform1f(U.t, t); gl.uniform3fv(U.cor, cor); gl.uniform1f(U.mixv, est.mix);
+    const A = est.de, B = est.para || est.de;
+    G.usa(A.a.t, 0); G.usa(A.h.t, 1); G.usa(B.a.t, 2); G.usa(B.h.t, 3);
+    gl.uniform2fv(U.ra, A.a.r); gl.uniform2fv(U.rb, B.a.r); gl.uniform1f(U.vidroA, A.m.vidro ? 1 : 0); gl.uniform1f(U.vidroB, B.m.vidro ? 1 : 0);
+    gl.uniform1f(U.rugA, A.m.rug); gl.uniform1f(U.rugB, B.m.rug); gl.uniform3fv(U.tomA, A.m.tom); gl.uniform3fv(U.tomB, B.m.tom);
+    G.desenha();
+  });
+  palco.classList.add('gl'); troca(); ui();
+  /* pré-carrega os outros materiais quando a seção se aproxima */
+  new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); MATERIAIS.forEach((_, k) => pacote(k)); } }, { rootMargin: '600px' }).observe(palco);
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); palco.classList.remove('gl'); });
+})();
+
+/* ======================================================================
+   7 · ESTÚDIO: foto com parallax, números que contam, revelações
+   ====================================================================== */
+if (!REDUZ) {
+  gsap.fromTo('.est-foto img', { yPercent: -9 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.est-foto', start: 'top bottom', end: 'bottom top', scrub: true } });
+  $$('[data-conta]').forEach((el) => { const alvo = +el.dataset.conta; const ini = alvo > 1000 ? alvo - 40 : 0; const o = { v: ini };
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: alvo, duration: 1.6, ease: 'expo.out', onUpdate: () => { el.textContent = Math.round(o.v); } }) }); el.textContent = ini; });
+  $$('.sec-cab h2, .est-txt .lead, .principios li, .est-oculo, .canais div, .form .campo, .form-pe, .tipos').forEach((el) => {
+    gsap.from(el, { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }); });
+  $$('.est-detalhe figure, .est-foto').forEach((el) => { gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }); });
+  $$('.idx-linha').forEach((el, k) => gsap.from(el, { opacity: 0, y: 30, duration: 1, delay: k * .06, ease: 'expo.out', scrollTrigger: { trigger: '#idx', start: 'top 85%', once: true } }));
+  gsap.fromTo('.rod-marca span', { yPercent: 100 }, { yPercent: 0, stagger: .06, ease: 'none', scrollTrigger: { trigger: '.rod-marca', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+}
+
+/* ======================================================================
+   8 · CURSOR DE COTA (Crosshair do React Bits → cota de desenho técnico)
+   ====================================================================== */
+if (FINO && !REDUZ) (() => {
+  const cv = $('#cota'), x = cv.getContext('2d'); let dpr = 1, W = 0, H = 0;
+  const tam = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; };
+  tam(); addEventListener('resize', tam);
+  const s = { x: -100, y: -100, tx: -100, ty: -100, pres: 0, alvo: null, box: { x: 0, y: 0, w: 0, h: 0, a: 0 } };
+  let raf = 0, ult = performance.now();
+  const corTinta = () => { const escuro = !topo.classList.contains('claro'); return escuro ? '242,239,233' : '39,38,35'; };
+  const sel = 'a, button, input, textarea, [data-cota], .idx-linha';
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; s.tx = e.clientX; s.ty = e.clientY; s.pres = s.pres || .001; const t = e.target.closest && e.target.closest(sel); s.alvo = t && !t.closest('.obra') ? t : null; acorda(); }, { passive: true });
+  document.addEventListener('pointerleave', () => { s.tx = -100; s.alvo = null; acorda(); });
+  const acorda = () => { if (!raf) { ult = performance.now(); raf = requestAnimationFrame(tick); } };
+  const tick = (now) => { raf = 0; const dt = Math.min(.05, (now - ult) / 1000); ult = now;
+    const f = 1 - Math.exp(-dt / .06); s.x += (s.tx - s.x) * f; s.y += (s.ty - s.y) * f;
+    const quer = s.tx > 0 && !obraAberta ? 1 : 0; s.pres += (quer - s.pres) * (1 - Math.exp(-dt / .15));
+    let g; if (s.alvo) { const r = s.alvo.getBoundingClientRect(); g = { x: r.left, y: r.top, w: r.width, h: r.height }; } else g = { x: s.x - 8, y: s.y - 8, w: 16, h: 16 };
+    const k = 1 - Math.exp(-dt / .09); ['x', 'y', 'w', 'h'].forEach((p) => { s.box[p] += (g[p] - s.box[p]) * k; });
+    s.box.a += ((s.alvo ? 1 : 0) - s.box.a) * (1 - Math.exp(-dt / .1));
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    const tinta = corTinta(); x.lineWidth = 1;
+    if (s.pres > .01) {
+      x.strokeStyle = `rgba(${tinta},${.13 * s.pres * (1 - .7 * s.box.a)})`; x.beginPath();
+      const X = Math.round(s.x) + .5, Y = Math.round(s.y) + .5; x.moveTo(0, Y); x.lineTo(X - 14, Y); x.moveTo(X + 14, Y); x.lineTo(W, Y); x.moveTo(X, 0); x.lineTo(X, Y - 14); x.moveTo(X, Y + 14); x.lineTo(X, H); x.stroke();
+      x.fillStyle = `rgba(${tinta},${.55 * s.pres * (1 - s.box.a)})`; x.font = '10px "Geist Mono", monospace';
+      x.fillText(`X ${String(Math.round(s.x)).padStart(4, '0')}`, X + 10, 14); x.fillText(`Y ${String(Math.round(s.y)).padStart(4, '0')}`, 8, Y - 6);
+    }
+    if (s.box.a > .01) { const { x: bx, y: by, w: bw, h: bh, a } = s.box; const c = `rgba(${tinta},${.8 * a})`; x.strokeStyle = c; x.fillStyle = c;
+      const yC = by - 10; x.beginPath(); x.moveTo(bx, yC); x.lineTo(bx + bw, yC); x.moveTo(bx, yC - 5); x.lineTo(bx, yC + 5); x.moveTo(bx + bw, yC - 5); x.lineTo(bx + bw, yC + 5);
+      x.moveTo(bx - 4, yC + 4); x.lineTo(bx + 4, yC - 4); x.moveTo(bx + bw - 4, yC + 4); x.lineTo(bx + bw + 4, yC - 4); x.stroke();
+      const txt = `${Math.round(bw)} × ${Math.round(bh)}`; x.font = '10px "Geist Mono", monospace'; const tw = x.measureText(txt).width;
+      const bgc = tinta === '242,239,233' ? `rgba(17,17,16,${.85 * a})` : `rgba(242,239,233,${.9 * a})`; x.fillStyle = bgc; x.fillRect(bx + bw / 2 - tw / 2 - 4, yC - 7, tw + 8, 13); x.fillStyle = c; x.fillText(txt, bx + bw / 2 - tw / 2, yC + 3.5); }
+    if (Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) > .2 || Math.abs(quer - s.pres) > .01 || (s.alvo && s.box.a < .99) || (!s.alvo && s.box.a > .01) || s.alvo) raf = requestAnimationFrame(tick);
+  };
+})();
+
+/* ---------------- ímã nos botões principais (Magnet) ---------------- */
+if (FINO && !REDUZ) $$('[data-ima]').forEach((el) => { const q = { x: 0, y: 0 }; let raf = 0, tx = 0, ty = 0;
+  const tk = () => { raf = 0; q.x = lerp(q.x, tx, .18); q.y = lerp(q.y, ty, .18); el.style.transform = `translate(${q.x}px,${q.y}px)`; if (Math.abs(q.x - tx) + Math.abs(q.y - ty) > .05) raf = requestAnimationFrame(tk); };
+  el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); tx = (e.clientX - r.left - r.width / 2) * .28; ty = (e.clientY - r.top - r.height / 2) * .35; if (!raf) raf = requestAnimationFrame(tk); });
+  el.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(tk); }); });
+
+/* ======================================================================
+   9 · CONTATO: validação e mensagem montada na tela
+   ====================================================================== */
+(() => {
+  const f = $('#form'), ob = $('#obrigado');
+  const erro = (campo, msg) => { const c = campo.closest('.campo'); c.classList.toggle('invalido', !!msg); $('.erro', c).textContent = msg || ''; campo.setAttribute('aria-invalid', msg ? 'true' : 'false'); };
+  f.addEventListener('submit', (e) => { e.preventDefault();
+    const nome = f.nome.value.trim(), email = f.email.value.trim(), msg = f.msg.value.trim(); let ok = true;
+    erro(f.nome, nome.length < 2 ? 'Escreva seu nome.' : ''); if (nome.length < 2) ok = false;
+    const emOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email); erro(f.email, emOk ? '' : 'Confira o e-mail.'); if (!emOk) ok = false;
+    erro(f.msg, msg.length < 10 ? 'Conte um pouco mais (10 letras ou mais).' : ''); if (msg.length < 10) ok = false;
+    if (!ok) { const p = $('.invalido input, .invalido textarea', f); if (p) p.focus(); return; }
+    const btn = $('button[type=submit]', f); btn.disabled = true; $('span', btn).textContent = 'Montando…';
+    setTimeout(() => { const tipo = f.tipo.value, local = f.local.value.trim() || 'a definir', prazo = f.prazo.value.trim() || 'a definir';
+      $('#obg-t').textContent = `Obrigado, ${nome.split(' ')[0]}.`;
+      $('#obg-msg').textContent = `Para: Atelier NØR\nDe: ${nome} <${email}>\nAssunto: ${tipo} — ${local}\n\n${msg}\n\nPrazo: ${prazo}`;
+      f.style.display = 'none'; ob.classList.add('on'); ob.focus({ preventScroll: true });
+      btn.disabled = false; $('span', btn).textContent = 'Enviar';
+      if (!REDUZ) gsap.from(ob.children, { y: 24, opacity: 0, stagger: .08, duration: .9, ease: 'expo.out' }); }, REDUZ ? 0 : 650); });
+  $('#obg-volta').addEventListener('click', () => { ob.classList.remove('on'); f.style.display = ''; f.reset(); f.nome.focus(); });
+  [f.nome, f.email, f.msg].forEach((c) => c.addEventListener('input', () => { if (c.closest('.campo').classList.contains('invalido')) erro(c, ''); }));
+})();
+
+/* ---------------- início ---------------- */
+document.documentElement.classList.remove('sem-js');
+atualizaTopo();
+intro();
+const m = location.hash.match(/^#obra\/(\w+)/); if (m) setTimeout(() => abreObra(m[1], null, true), REDUZ ? 0 : 2600);
+addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

@@ -239,3 +239,7 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - **Dados (print do perfil do WhatsApp):** WhatsApp +55 62 9578-2252 ("responde rapidamente"), tribunalbarbearia2018@gmail.com, Facebook "Tribunal da Barba" (107 curtidas), logo "estd. 2018" (pente, tesoura e martelo de juiz). DDD 62 (Goiás), cidade não informada. Perfil diz "aberta 24 horas" (provável erro, não usado). Possível endereço "Av. Bernardo Sayão" lido numa miniatura do Facebook: não confirmado.
 - **Prévia:** `sites/tribunal/` (conceito tribunal: martelo abre a sessão, Código Capilar, Juntada de provas, Retrato falado com carimbo DEFERIDO). Arquivo único `tribunal-arquivo-unico.html`.
 - **Falta:** cidade/endereço, horário real, serviços e preços, Instagram, fotos originais, logo em vetor. Andamento: Davi ver no celular e mandar pro Gu.
+
+## Atelier NØR · conceito (10/12/2026)
+- Estúdio de arquitetura e interiores **fictício** (desafio criativo do Davi). `sites/atelier-nor/`, prévia `atelier-nor-arquivo-unico.html`.
+- Fotos de edifícios reais de outros arquitetos (Ando, Zumthor), com crédito. **Nunca case, nunca dizer que as obras são nossas.** Serve de base se aparecer arquiteto, designer de interiores, marcenaria fina ou loja de revestimento.

@@ -163,3 +163,12 @@ Produtora de filmes (productionportugal.com). Fundo rosa-pink saturado, texto me
 - **Profitize Rastro:** cartaz noturno de uma cor só; loader de conta-giros ligado ao carregamento real com limitador; agulha ancorada nos fatos da rolagem; rota que se desenha com ponto brilhando; fecho vermelho que sobe por cima. Serve pra oficina, moto, auto, delivery.
 - **Profitize Capiá:** painel por categoria com borda de papel rasgado, ingredientes flutuando em volta do prato, abas em forma de pão, troca em cascata. Serve pra qualquer cardápio.
 - **React Bits ClickSpark e CurvedLoop:** faísca em todo toque; texto em curva arrastável no rodapé.
+
+## Arquitetura e interiores de alto padrão (10/12/2026, Atelier NØR)
+- **Norm Architects** (normcph.com): muito vazio, foto grande com luz natural lateral, tipografia pequena e precisa, materiais como protagonistas. Princípio: a foto respira, o texto não disputa.
+- **Studio MK27** (studiomk27.com.br): índice de projetos em lista (nome, local, ano) e não em grade de cards; páginas de projeto com ficha técnica seca. Princípio: a lista é o portfólio.
+- **Aesop**: tom de voz literário, serifa clássica ao lado de sans neutra, papel quente, nada de ícone decorativo. Princípio: a marca fala como um livro.
+- **Apple** (páginas de produto): uma ideia por tela, rolagem presa que conta um processo passo a passo. Princípio: rolagem como narrativa.
+- Godly e Awwwards (categoria arquitetura): cursor como instrumento (cota, régua), transição FLIP da miniatura para a página, galeria com distorção sutil, grão de papel.
+- Os sites acima dão 403 daqui: o estudo foi pelo que se sabe deles e pelas prévias do Profitize (Maison, Margem, Solua, Aster).
+- **Fotos de arquitetura real com licença livre:** Wikimedia Commons (Ando, Zumthor, salas de chá japonesas). Sempre com crédito e como ilustração quando a marca é fictícia.
