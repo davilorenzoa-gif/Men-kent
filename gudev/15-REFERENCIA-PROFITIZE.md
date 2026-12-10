@@ -74,6 +74,7 @@ Conector ligado no claude.ai e funcionando desde 09/12/2026 (ferramentas `mcp__P
 | ★Shari (grátis) | **Comal** (`sites/comal`): taqueria fictícia, conceito | 09/12/2026 |
 | Sopro (só o vídeo do anúncio, **sem cópia**) | **Tinta inflada** (`efeitos/tinta-inflada.html`): tinta que revela o nome em balão metalizado; detalhe no `03` | 09/12/2026 |
 | Classe G, M4 Competition, Cromo, Mercúrio, Glassy Coverflow Carousel, Holo Card, Vulto/Tecla (estrutura), Stacked Work Cards, Esteira, Moldura, Campo (**sem cópia**: só `ver_item` + prévia) | **AUREON MOTORS** (`sites/aureon`): concessionária fictícia; tabela de onde cada um entrou no README da pasta | 09/12/2026 |
+| Brasa, Rastro, Capiá (**3 cópias**, ok do Davi) + React Bits ClickSpark/CurvedLoop | **Drive Burguer v2** (`sites/drive-burguer`): smash do nome na chapa (Brasa), loader de velocímetro + conta-giros + fecho vermelho (Rastro), cardápio em painel rasgado com ingredientes flutuando (Capiá). O zip dos assets vem de `evvcoqcdnfhpvtktikmf.supabase.co`, bloqueado na rede daqui | 10/12/2026 |
 
 Vídeo de anúncio do Profitize também serve de referência: dá pra recriar o efeito do zero olhando os quadros, sem pegar o prompt (o Davi vai mandar mais vídeos).
 
