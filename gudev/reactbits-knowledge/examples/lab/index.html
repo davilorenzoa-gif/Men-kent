@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GUDEV — Interactive Experience Lab</title>
+<meta name="description" content="Laboratório da GuDev: tipografia animada, fundo interativo, cartões com profundidade e microinterações, em JS puro, a partir do estudo do React Bits.">
+<meta name="theme-color" content="#0b0a09">
+<style>
+@font-face{font-family:"Flex";src:url(fonts/roboto-flex.woff2) format("woff2");font-weight:100 1000;font-stretch:25% 151%;font-display:swap}
+:root{
+  --fundo:#0b0a09; --fundo-2:#141110; --linha:rgba(243,237,228,.12);
+  --texto:#f3ede4; --suave:rgba(243,237,228,.62);
+  --laranja:#ff6a1a; --laranja-claro:#ffb071;
+  --raio:18px; --ease:cubic-bezier(.2,.7,.2,1);
+  --max:1180px; --pad:clamp(20px,4.5vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fundo);color:var(--texto);font-family:"Flex",system-ui,sans-serif;font-variation-settings:"wdth" 100,"opsz" 14;font-size:17px;line-height:1.55;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--laranja);color:#160a03}
+:focus-visible{outline:2px solid var(--laranja-claro);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cx{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.olho{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--laranja-claro);font-variation-settings:"wdth" 120,"wght" 600}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;inset:max(12px,env(safe-area-inset-top)) 0 auto;z-index:40;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.nav-pill{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(20,17,16,.72);border:1px solid var(--linha);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-logo{font-variation-settings:"wdth" 130,"wght" 800;letter-spacing:.04em;font-size:14px;padding:0 12px 0 10px;text-decoration:none;white-space:nowrap}
+.nav-logo b{color:var(--laranja)}
+.nav a.lk{position:relative;text-decoration:none;font-size:14px;padding:9px 13px;border-radius:999px;color:var(--suave);transition:color .25s;overflow:hidden}
+.nav a.lk::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(243,237,228,.09);transform:translateY(102%);transition:transform .35s var(--ease)}
+.nav a.lk:hover{color:var(--texto)} .nav a.lk:hover::before{transform:none}
+.nav .cta-mini{background:var(--laranja);color:#170b04;font-weight:650;text-decoration:none;font-size:14px;padding:9px 15px;border-radius:999px;white-space:nowrap}
+@media (max-width:720px){.nav a.lk{display:none}}
+
+/* ---------- topo ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px 0 clamp(40px,8vh,88px);isolation:isolate;overflow:hidden}
+#veu{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+#veu.gd-sem-webgl{background:radial-gradient(120% 70% at 30% 0%,rgba(255,106,26,.45),transparent 60%),radial-gradient(90% 60% at 80% 10%,rgba(255,176,113,.25),transparent 60%),var(--fundo)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;z-index:-1;background:linear-gradient(to top,var(--fundo),transparent)}
+.hero h1{font-size:clamp(44px,8.4vw,128px);line-height:.92;letter-spacing:-.02em;font-variation-settings:"wdth" 112,"wght" 760,"opsz" 144;margin:18px 0 22px;max-width:14ch}
+.hero h1 .linha{display:block}
+.hero h1 .destaque{color:var(--laranja)}
+.hero .apoio{max-width:46ch;color:var(--suave);font-size:clamp(17px,1.6vw,20px)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.dica-rolar{position:absolute;right:var(--pad);bottom:clamp(40px,8vh,88px);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);writing-mode:vertical-rl}
+@media (max-width:720px){.dica-rolar{display:none}}
+
+/* palavra que troca */
+.gd-rot{display:inline-block;position:relative;vertical-align:bottom;transition:width .55s var(--ease);height:1.02em;overflow:hidden;white-space:nowrap}
+.gd-rot-w{position:absolute;left:0;top:0;white-space:nowrap}
+.gd-rot-w span{display:inline-block;transition:transform .6s var(--ease),opacity .45s;transition-delay:calc(var(--i)*28ms)}
+.gd-rot-w.is-enter span{transform:translateY(100%);opacity:0}
+.gd-rot-w.is-leave span{transform:translateY(-100%);opacity:0}
+
+/* botões */
+.btn{--fill:0;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--linha);background:rgba(243,237,228,.05);text-decoration:none;font-weight:600;font-size:16px;cursor:pointer;transition:background-color .25s,border-color .25s,transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btn:hover{background:rgba(243,237,228,.1)}
+.btn:active{transform:scale(.97)}
+.btn > span{position:relative;display:inline-flex;align-items:center;gap:10px}
+.btn-primario{background:var(--laranja);border-color:transparent;color:#170b04}
+.btn-primario:hover{background:#ff7d36}
+/* borda que corre (ideia do StarBorder, versão CSS de custo zero) */
+.btn-borda{border-color:transparent;background:linear-gradient(var(--fundo-2),var(--fundo-2)) padding-box,conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--laranja-claro) 85%,var(--laranja) 90%,transparent 100%) border-box;animation:girar 4.5s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes girar{to{--ang:360deg}}
+.gd-off-borda .btn-borda,.gd-reduce .btn-borda{animation:none;--ang:200deg}
+
+/* entradas */
+.js [data-reveal="chars"] .gd-w{display:inline-block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;vertical-align:top}
+.js [data-reveal="chars"] .gd-c{display:inline-block;transform:translateY(108%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*26ms + .1s)}
+.js [data-reveal="chars"].is-in .gd-c{transform:none}
+.js [data-reveal="words"] .gd-p{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.4em);transition:opacity .7s var(--ease),filter .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i)*55ms + .5s)}
+.js [data-reveal="words"].is-in .gd-p{opacity:1;filter:none;transform:none}
+.js [data-reveal="bloco"]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js [data-reveal="bloco"].is-in{opacity:1;transform:none}
+.gd-reduce [data-reveal] *,.gd-reduce [data-reveal]{transition-duration:.01s!important;transition-delay:0s!important}
+@media (prefers-reduced-motion:reduce){[data-reveal] *,[data-reveal]{transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* seções */
+section{position:relative}
+.secao{padding:clamp(88px,14vh,160px) 0}
+.secao h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.015em;font-variation-settings:"wdth" 108,"wght" 720,"opsz" 96;margin:14px 0 18px;max-width:18ch}
+.secao .intro{color:var(--suave);max-width:56ch}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--suave);border:1px solid var(--linha);border-radius:999px;padding:5px 11px}
+.etiqueta i{width:6px;height:6px;border-radius:50%;background:var(--laranja);display:block}
+
+/* pressão */
+.pressao-caixa{margin-top:48px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:clamp(18px,3vw,34px) 0;cursor:crosshair;touch-action:pan-y}
+.pressao{display:flex;justify-content:space-between;width:100%;font-size:180px;line-height:.86;text-transform:uppercase;color:var(--texto);user-select:none;-webkit-user-select:none;white-space:nowrap}
+.pressao .gd-w{display:flex;justify-content:space-between;width:100%}
+.pressao .gd-c{display:inline-block;font-variation-settings:"wght" 380,"wdth" 80}
+.legenda{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--suave)}
+
+/* manifesto */
+.manifesto{font-size:clamp(28px,4.3vw,58px);line-height:1.12;letter-spacing:-.01em;font-variation-settings:"wdth" 104,"wght" 620,"opsz" 72;max-width:20ch}
+.manifesto .gd-p{display:inline-block;will-change:opacity,transform;transition:opacity .15s linear}
+.manifesto .forte{color:var(--laranja)}
+
+/* expandir */
+.expand{height:240svh}
+.expand-cola{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.gd-expand-quadro{--p:0;position:relative;width:44vw;height:58svh;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#ff8a3d 0%,#c2410c 38%,#3a1406 75%,#120806 100%);display:grid;place-items:center;text-align:center;will-change:width,height}
+.gd-expand-quadro::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.5;pointer-events:none}
+.expand-conteudo{position:relative;z-index:1;padding:24px;opacity:calc(var(--p)*1.6 - .3);transform:translateY(calc((1 - var(--p))*30px))}
+.expand-conteudo .grande{font-size:clamp(44px,9vw,140px);line-height:.9;font-variation-settings:"wdth" 125,"wght" 850,"opsz" 144;color:#fff3e8;letter-spacing:-.02em}
+.expand-conteudo p{max-width:40ch;margin:14px auto 0;color:rgba(255,243,232,.85)}
+.numeros{display:flex;gap:clamp(18px,5vw,64px);justify-content:center;flex-wrap:wrap;margin-top:28px}
+.numeros div{text-align:center}
+.numeros strong{display:block;font-size:clamp(36px,5vw,64px);line-height:1;font-variation-settings:"wdth" 90,"wght" 760}
+.numeros > div > span{font-size:13px;color:rgba(255,243,232,.78)}
+.gd-odo{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.gd-odo-fita{display:flex;flex-direction:column;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.gd-odo-fita span{height:1em;line-height:1em}
+
+/* cartões */
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:52px;perspective:1100px}
+.cartao{--rx:0deg;--ry:0deg;--mx:50%;--my:30%;--luz:0;position:relative;border-radius:var(--raio);border:1px solid var(--linha);background:linear-gradient(180deg,rgba(243,237,228,.045),rgba(243,237,228,.015));padding:26px 24px 24px;min-height:330px;display:flex;flex-direction:column;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:border-color .3s;outline-offset:4px}
+.cartao::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--luz);background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,138,61,.20),rgba(255,138,61,.07) 40%,transparent 70%)}
+.cartao::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:var(--luz);padding:1px;background:radial-gradient(200px circle at var(--mx) var(--my),rgba(255,176,113,.85),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cartao > *{transform:translateZ(28px)}
+.cartao .n{font-size:13px;color:var(--suave)}
+.cartao h3{font-size:28px;line-height:1.05;margin:auto 0 12px;padding-top:60px;font-variation-settings:"wdth" 112,"wght" 700}
+.cartao ul{list-style:none;padding:0;display:grid;gap:7px;font-size:15px;color:var(--suave)}
+.cartao li{display:flex;gap:9px}
+.cartao li::before{content:"";flex:none;width:5px;height:5px;margin-top:.62em;border-radius:50%;background:var(--laranja)}
+.cartao .peso{margin-top:16px;font-size:12px;color:var(--suave)}
+
+/* micro */
+.micro-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:52px}
+.micro{border:1px solid var(--linha);border-radius:var(--raio);padding:24px;background:var(--fundo-2);display:flex;flex-direction:column;gap:18px;min-height:220px}
+.micro h3{font-size:15px;font-weight:600;font-variation-settings:"wght" 620}
+.micro p{font-size:14px;color:var(--suave)}
+.micro .palco{margin-top:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-segurar{overflow:hidden;isolation:isolate;border-color:rgba(255,106,26,.55)}
+.btn-segurar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--laranja);transform:scaleY(var(--fill));transform-origin:bottom;border-radius:inherit}
+.btn-segurar.is-done{background:var(--laranja);color:#170b04}
+.chave{--curso:26px;position:relative;width:60px;height:34px;border-radius:999px;border:1px solid var(--linha);background:rgba(243,237,228,.08);cursor:pointer;padding:0;flex:none;transition:background-color .3s}
+.chave[aria-checked="true"]{background:var(--laranja)}
+.gd-sw-pol{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.contador-comanda{font-size:14px;color:var(--suave)}
+.contador-comanda b{color:var(--texto);font-size:22px;display:inline-block;min-width:2ch;text-align:right}
+.busca{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--linha);border-radius:14px;padding:13px 14px;background:rgba(0,0,0,.25);font-size:15px;min-height:50px}
+.busca svg{flex:none;opacity:.6}
+.gd-caret{display:inline-block;width:2px;height:1.1em;background:var(--laranja);margin-left:2px;vertical-align:-.15em;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.decifra{font-size:clamp(26px,3vw,34px);font-variation-settings:"wdth" 80,"wght" 700;letter-spacing:.04em;display:inline-block;font-variant-numeric:tabular-nums}
+
+/* faixa */
+.faixa{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);overflow:hidden;padding:22px 0;margin-top:clamp(70px,10vh,120px)}
+.gd-marquee-trilho{display:flex;width:max-content;will-change:transform}
+.gd-marquee-trilho span{font-size:clamp(26px,3.6vw,46px);font-variation-settings:"wdth" 125,"wght" 700;white-space:nowrap;padding-right:44px;color:var(--texto)}
+.gd-marquee-trilho span em{font-style:normal;color:var(--laranja);padding-right:44px}
+
+/* tabela/painel */
+.tabela{width:100%;border-collapse:collapse;margin-top:44px;font-size:15px}
+.tabela th,.tabela td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
+.tabela th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-weight:500}
+.tabela td:first-child{font-weight:600;white-space:nowrap}
+.tabela .ref{color:var(--laranja-claro)}
+@media (max-width:720px){.tabela thead{display:none}.tabela tr{display:block;padding:12px 0;border-bottom:1px solid var(--linha)}.tabela td{display:inline;border:0;padding:0;font-size:13.5px}.tabela td:first-child{display:block;font-size:15px;margin-bottom:3px}.tabela td:nth-child(n+3)::before{content:" · ";color:var(--suave)}.tabela td:nth-child(n+3){color:var(--suave)}}
+.painel-botao{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:#f3ede4;color:#170b04;border:0;font-weight:650;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer;min-height:46px}
+.painel{position:fixed;inset:0;z-index:60;display:grid;justify-items:end;visibility:hidden}
+.painel.aberto{visibility:visible}
+.painel-fundo{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .3s}
+.painel.aberto .painel-fundo{opacity:1}
+.painel-caixa{position:relative;width:min(420px,100%);height:100%;background:#151210;border-left:1px solid var(--linha);padding:24px 22px max(24px,env(safe-area-inset-bottom));overflow:auto;transform:translateX(100%);transition:transform .45s var(--ease)}
+.painel.aberto .painel-caixa{transform:none}
+.painel h2{font-size:22px;font-variation-settings:"wdth" 110,"wght" 720;margin-bottom:6px}
+.painel .sub{font-size:14px;color:var(--suave);margin-bottom:18px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--linha)}
+.item strong{font-size:15px}
+.item small{grid-column:1;font-size:12.5px;color:var(--suave)}
+.item .chave{grid-row:1 / span 2;grid-column:2;--curso:20px;width:48px;height:28px}
+.item .gd-sw-pol{width:20px;height:20px}
+.fechar{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:transparent;cursor:pointer;font-size:20px}
+
+/* rodapé */
+.fim{padding:clamp(100px,16vh,180px) 0 120px;text-align:center}
+.fim h2{margin:16px auto 26px;max-width:16ch}
+.fim .acoes{justify-content:center}
+.fim .nota{margin-top:60px;font-size:12.5px;color:var(--suave);max-width:60ch;margin-inline:auto}
+
+/* mira (cursor-alvo) */
+.gd-mira{position:fixed;left:0;top:0;z-index:100;pointer-events:none;mix-blend-mode:difference;opacity:0}
+.gd-mira-c{position:absolute;left:0;top:0;width:12px;height:12px;margin:-1.5px;border-left:3px solid #fff;border-top:3px solid #fff;transform-origin:1.5px 1.5px}
+.gd-mira-p{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#fff}
+@media (hover:hover) and (pointer:fine){.gd-tem-mira body,.gd-tem-mira a,.gd-tem-mira button,.gd-tem-mira .cartao{cursor:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="sr" href="#texto">Pular para o conteúdo</a>
+
+<nav class="nav" aria-label="Principal">
+  <div class="nav-pill">
+    <a class="nav-logo" href="#topo" data-alvo>GU<b>DEV</b> LAB</a>
+    <a class="lk" href="#texto" data-alvo>Tipografia</a>
+    <a class="lk" href="#profundidade" data-alvo>Profundidade</a>
+    <a class="lk" href="#micro" data-alvo>Micro</a>
+    <a class="lk" href="#componentes" data-alvo>Componentes</a>
+    <a class="cta-mini" href="https://wa.me/5511964650141?text=Oi!%20Vi%20o%20Interactive%20Experience%20Lab%20da%20GuDev%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener" data-alvo>Quero um assim</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero" id="topo">
+  <canvas id="veu" aria-hidden="true"></canvas>
+  <div class="cx">
+    <p class="olho" data-reveal="bloco">GUDEV — Interactive Experience Lab</p>
+    <h1>
+      <span class="linha" data-reveal="chars">Sites que</span>
+      <span class="linha destaque"><span id="rodar">vendem</span>.</span>
+    </h1>
+    <p class="apoio" data-reveal="words">Um laboratório pra testar tipografia, luz, profundidade e toque antes de virar site de cliente.</p>
+    <div class="acoes" data-reveal="bloco" style="--d:.9s">
+      <a class="btn btn-primario" id="imaPrincipal" href="#texto" data-alvo><span data-magnet-inner>Explorar o laboratório <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a>
+      <button class="btn btn-borda" id="imaPainel" type="button" data-abrir-painel data-alvo><span data-magnet-inner>Ver os componentes</span></button>
+    </div>
+  </div>
+  <span class="dica-rolar" aria-hidden="true">Role</span>
+</header>
+
+<section class="secao" id="texto" aria-labelledby="t-texto">
+  <div class="cx">
+    <span class="etiqueta" data-reveal="bloco"><i></i>Tipografia que reage</span>
+    <h2 id="t-texto" data-reveal="bloco">Passe o dedo na palavra.</h2>
+    <p class="intro" data-reveal="bloco">Cada letra mede a distância até o cursor e muda peso, largura e inclinação da fonte variável. Parado, ele respira sozinho. Toque e sai uma onda.</p>
+    <div class="pressao-caixa" data-reveal="bloco">
+      <p class="pressao" id="pressao">Experiência</p>
+    </div>
+    <div class="legenda"><span>Roboto Flex · eixos wght, wdth e slnt</span><span>Ideia: TextPressure · Código: GuDev</span></div>
+  </div>
+</section>
+
+<section class="secao" aria-label="Manifesto" style="padding-top:0">
+  <div class="cx">
+    <p class="manifesto" id="manifesto">Cada movimento aqui tem um motivo. Se não ajuda o cliente a <span class="forte">entender</span>, <span class="forte">confiar</span> ou <span class="forte">pedir</span>, ele sai da página.</p>
+  </div>
+</section>
+
+<section class="expand" id="expandir" aria-labelledby="t-numeros">
+  <div class="expand-cola">
+    <div class="gd-expand-quadro">
+      <div class="expand-conteudo">
+        <h2 class="grande" id="t-numeros"><span class="decifra" id="decifra">REACT BITS</span><br>ABSORVIDO.</h2>
+        <p>Cada componente lido no código: técnica, dependências, celular e desempenho.</p>
+        <div class="numeros">
+          <div><strong class="num" data-count="223">223</strong><span>componentes analisados</span></div>
+          <div><strong class="num" data-count="201">201</strong><span>sons de interface</span></div>
+          <div><strong class="num" data-count="16">16</strong><span>efeitos no kit GuDev</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="profundidade" aria-labelledby="t-prof">
+  <div class="cx">
+    <span class="etiqueta" data-reveal="bloco"><i></i>Cartões com profundidade</span>
+    <h2 id="t-prof" data-reveal="bloco">Uma receita pra cada tipo de cliente.</h2>
+    <p class="intro" data-reveal="bloco">Os cartões inclinam, acendem onde o dedo passa e chamam a mira. Cada um resume a combinação que a GuDev usa no nicho.</p>
+    <div class="cartoes">
+      <article class="cartao" tabindex="0" data-alvo data-reveal="bloco">
+        <span class="n num">01 · Luxo</span>
+        <h3>Calma que custa caro.</h3>
+        <ul><li>Fundo de cetim ou véu escuro, bem lento</li><li>Manchete por linha, em máscara</li><li>Foto que cresce até a tela cheia</li></ul>
+        <span class="peso">Silk · SplitText · ScrollExpand</span>
+      </article>
+      <article class="cartao" tabindex="0" data-alvo data-reveal="bloco" style="--d:.08s">
+        <span class="n num">02 · Automotivo</span>
+        <h3>Luz de estúdio no carro real.</h3>
+        <ul><li>Raios de luz como holofote</li><li>Card do carro que inclina e vira com a ficha</li><li>Números em odômetro</li></ul>
+        <span class="peso">LightRays · TiltedCard · CountUp</span>
+      </article>
+      <article class="cartao" tabindex="0" data-alvo data-reveal="bloco" style="--d:.16s">
+        <span class="n num">03 · Institucional</span>
+        <h3>Firme sem ser frio.</h3>
+        <ul><li>Palavra que troca na manchete</li><li>Manifesto que acende na rolagem</li><li>Áreas em cartões com holofote</li></ul>
+        <span class="peso">RotatingText · ScrollReveal · SpotlightCard</span>
+      </article>
+      <article class="cartao" tabindex="0" data-alvo data-reveal="bloco" style="--d:.24s">
+        <span class="n num">04 · Restaurante</span>
+        <h3>O prato é o herói.</h3>
+        <ul><li>Foto do prato dentro do nome</li><li>Cardápio que ganha cor no toque</li><li>Comanda com faísca e "segure pra enviar"</li></ul>
+        <span class="peso">MaskedHeading · ChromaGrid · ClickSpark</span>
+      </article>
+      <article class="cartao" tabindex="0" data-alvo data-reveal="bloco" style="--d:.32s">
+        <span class="n num">05 · Médico</span>
+        <h3>Confiança antes do efeito.</h3>
+        <ul><li>Entrada em foco, uma vez só</li><li>Especialidades em cartão discreto</li><li>Agendamento em passos até o WhatsApp</li></ul>
+        <span class="peso">BlurText · SpotlightCard · Stepper</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="micro" aria-labelledby="t-micro" style="padding-top:0">
+  <div class="cx">
+    <span class="etiqueta" data-reveal="bloco"><i></i>Microinterações</span>
+    <h2 id="t-micro" data-reveal="bloco">O detalhe que ninguém nota, e todo mundo sente.</h2>
+    <div class="micro-grade">
+      <div class="micro" data-reveal="bloco">
+        <h3>Segurar pra confirmar</h3>
+        <p>O laranja sobe enquanto você segura. Soltou antes, volta. Evita pedido sem querer.</p>
+        <div class="palco"><button class="btn btn-segurar" id="segurar" type="button" data-done="Comanda enviada ✓" data-alvo><span data-hold-label>Segure pra enviar</span></button></div>
+      </div>
+      <div class="micro" data-reveal="bloco" style="--d:.08s">
+        <h3>Feedback no toque</h3>
+        <p>Faísca na hora do clique e o número rola no lugar. Resposta em menos de 100 ms.</p>
+        <div class="palco"><button class="btn btn-primario" id="adicionar" type="button" data-alvo><span>+ Adicionar</span></button><span class="contador-comanda" aria-live="polite">Na comanda: <b class="num" id="qtd">0</b></span></div>
+      </div>
+      <div class="micro" data-reveal="bloco" style="--d:.16s">
+        <h3>Chave com mola</h3>
+        <p>Estica com a velocidade e amassa no fim. Esta aqui liga o modo "reduzir movimento" da página toda.</p>
+        <div class="palco"><button class="chave" role="switch" aria-checked="false" id="chaveReduz" data-alvo><span class="gd-sw-pol"></span><span class="sr">Reduzir movimento</span></button><span class="contador-comanda" id="chaveTxt">Movimento completo</span></div>
+      </div>
+      <div class="micro" data-reveal="bloco" style="--d:.24s">
+        <h3>Máquina de escrever</h3>
+        <p>Ritmo humano: acelera, pausa na vírgula. Bom pra busca e conversa.</p>
+        <div class="palco"><div class="busca"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg><span id="digitar">pizzaria aberta agora</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="faixa" id="faixa" aria-label="Padrões de engenharia do kit">
+    <div class="gd-marquee-trilho"><span>Laço que dorme<em>✦</em></span><span>Mola calibrada pelo tempo<em>✦</em></span><span>Pausa fora da tela<em>✦</em></span><span>Toque tratado à parte<em>✦</em></span><span>Reduzir movimento<em>✦</em></span></div>
+  </div>
+</section>
+
+<section class="secao" id="componentes" aria-labelledby="t-comp">
+  <div class="cx">
+    <span class="etiqueta" data-reveal="bloco"><i></i>Painel</span>
+    <h2 id="t-comp" data-reveal="bloco">Tudo o que roda nesta página.</h2>
+    <p class="intro" data-reveal="bloco">Ideia estudada no React Bits, código escrito do zero pela GuDev em JS puro, sem nenhuma biblioteca. Ligue e desligue cada efeito no painel (botão no canto).</p>
+    <table class="tabela" data-reveal="bloco">
+      <thead><tr><th>Efeito</th><th>Ideia no React Bits</th><th>Onde está</th><th>Custo</th></tr></thead>
+      <tbody id="tabela"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="fim" aria-labelledby="t-fim">
+  <div class="cx">
+    <span class="etiqueta"><i></i>Sites que vendem.</span>
+    <h2 id="t-fim" class="secao-titulo" style="font-size:clamp(34px,5vw,64px);line-height:1;font-variation-settings:'wdth' 108,'wght' 720">Seu negócio com esse nível de cuidado.</h2>
+    <div class="acoes">
+      <a class="btn btn-primario" id="imaFim" href="https://wa.me/5511964650141?text=Oi!%20Vi%20o%20Interactive%20Experience%20Lab%20da%20GuDev%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener" data-alvo><span data-magnet-inner>Chamar no WhatsApp</span></a>
+    </div>
+    <p class="nota">Laboratório interno da GuDev. Efeitos inspirados no estudo do React Bits (reactbits.dev, MIT + Commons Clause); nenhum código do React Bits foi copiado. Fonte Roboto Flex sob SIL Open Font License.</p>
+  </div>
+</section>
+</main>
+
+<button class="painel-botao" type="button" data-abrir-painel aria-controls="painel" aria-expanded="false">⚙ Componentes</button>
+<div class="painel" id="painel" role="dialog" aria-modal="true" aria-labelledby="t-painel">
+  <div class="painel-fundo" data-fechar></div>
+  <div class="painel-caixa">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar painel">×</button>
+    <h2 id="t-painel">Componentes desta página</h2>
+    <p class="sub">Desligue um efeito pra ver a página sem ele.</p>
+    <div id="lista"></div>
+  </div>
+</div>
+
+<script src="../kit/gudev-motion-kit.js"></script>
+<script>
+(() => {
+  /* ======================= TROQUE AQUI ======================= */
+  const PALAVRAS = ['vendem', 'encantam', 'convertem', 'ficam'];
+  const BUSCAS = ['pizzaria aberta agora', 'barbearia perto de mim', 'oficina de moto em Guarulhos', 'açaí com entrega'];
+  const EFEITOS = [
+    ['veil', 'Véu de luz (fundo)', 'Aurora / DarkVeil', 'Topo', 'médio'],
+    ['rotate', 'Palavra que troca', 'RotatingText', 'Manchete', 'baixo'],
+    ['pressure', 'Pressão nas letras', 'TextPressure', 'Tipografia', 'baixo'],
+    ['scrollWords', 'Frase que acende na rolagem', 'ScrollReveal', 'Manifesto', 'baixo'],
+    ['scrollExpand', 'Moldura que vira tela cheia', 'ScrollExpand', 'Números', 'baixo'],
+    ['decrypt', 'Texto que decodifica', 'DecryptedText', 'Números', 'baixo'],
+    ['tilt', 'Inclinação 3D', 'TiltedCard', 'Cartões', 'baixo'],
+    ['spotlight', 'Holofote no cartão', 'SpotlightCard', 'Cartões', 'baixo'],
+    ['targetCursor', 'Mira que abraça o alvo', 'TargetCursor', 'Página (mouse)', 'baixo'],
+    ['magnet', 'Botão-ímã', 'Magnet', 'Botões', 'baixo'],
+    ['borda', 'Borda que corre', 'StarBorder', 'Botão do topo', 'baixo'],
+    ['clickSpark', 'Faísca no clique', 'ClickSpark', 'Micro', 'baixo'],
+    ['type', 'Máquina de escrever', 'TextType', 'Micro', 'baixo'],
+    ['marquee', 'Faixa na velocidade da rolagem', 'ScrollVelocity / LogoLoop', 'Micro', 'baixo'],
+  ];
+  /* ============================================================ */
+
+  GD.veil(document.getElementById('veu'));
+  GD.reveal();
+  GD.rotate(document.getElementById('rodar'), PALAVRAS);
+  GD.pressure(document.getElementById('pressao'));
+  GD.scrollWords(document.getElementById('manifesto'));
+  GD.scrollExpand(document.getElementById('expandir'));
+  GD.decrypt(document.getElementById('decifra'), { duracao: 1.3 });
+  document.querySelectorAll('[data-count]').forEach(GD.counter);
+  document.querySelectorAll('.cartao').forEach(c => GD.tilt(c));
+  ['imaPrincipal', 'imaPainel', 'imaFim'].forEach(id => GD.magnet(document.getElementById(id)));
+  GD.targetCursor();
+  GD.clickSpark(document.getElementById('adicionar'));
+  GD.type(document.getElementById('digitar'), BUSCAS);
+  GD.marquee(document.getElementById('faixa'));
+  GD.hold(document.getElementById('segurar'));
+
+  let qtd = 0;
+  const qtdEl = document.getElementById('qtd');
+  document.getElementById('adicionar').addEventListener('click', () => {
+    qtd = (qtd + 1) % 100; qtdEl.textContent = qtd;
+    if (!GD.reduced) qtdEl.animate([{ transform: 'translateY(-40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  });
+
+  /* reduzir movimento: chave da seção micro + item do painel */
+  const html = document.documentElement;
+  const chaveTxt = document.getElementById('chaveTxt');
+  const chaves = [];
+  const aplicarReduz = v => {
+    html.classList.toggle('gd-reduce', v);
+    chaveTxt.textContent = v ? 'Movimento reduzido' : 'Movimento completo';
+    chaves.forEach(c => c.setAttribute('aria-checked', String(v)));
+    ['veil', 'scrollWords', 'scrollExpand', 'pressure'].forEach(n => GD.set(n, GD.on(n)));
+  };
+  const chaveReduz = document.getElementById('chaveReduz');
+  chaves.push(chaveReduz);
+  GD.squish(chaveReduz, aplicarReduz);
+
+  /* tabela + painel */
+  const tabela = document.getElementById('tabela'), lista = document.getElementById('lista');
+  EFEITOS.forEach(([id, nome, ref, onde, custo]) => {
+    tabela.insertAdjacentHTML('beforeend', `<tr><td>${nome}</td><td class="ref">${ref}</td><td>${onde}</td><td>${custo}</td></tr>`);
+    const item = document.createElement('div'); item.className = 'item';
+    item.innerHTML = `<strong>${nome}</strong><small>${ref} · ${onde}</small><button class="chave" role="switch" aria-checked="true" aria-label="${nome}"><span class="gd-sw-pol"></span></button>`;
+    lista.appendChild(item);
+    GD.squish(item.querySelector('.chave'), v => GD.set(id, v));
+  });
+  const itemReduz = document.createElement('div'); itemReduz.className = 'item';
+  itemReduz.innerHTML = `<strong>Reduzir movimento</strong><small>Mesmo efeito de prefers-reduced-motion</small><button class="chave" role="switch" aria-checked="false" aria-label="Reduzir movimento"><span class="gd-sw-pol"></span></button>`;
+  lista.prepend(itemReduz);
+  const chave2 = itemReduz.querySelector('.chave'); chaves.push(chave2);
+  GD.squish(chave2, aplicarReduz);
+
+  const painel = document.getElementById('painel');
+  const abrirBtns = document.querySelectorAll('[data-abrir-painel]');
+  let anterior = null;
+  const abrir = () => { anterior = document.activeElement; painel.classList.add('aberto'); abrirBtns.forEach(b => b.setAttribute('aria-expanded', 'true')); setTimeout(() => painel.querySelector('.fechar').focus(), 50); };
+  const fechar = () => { painel.classList.remove('aberto'); abrirBtns.forEach(b => b.setAttribute('aria-expanded', 'false')); anterior && anterior.focus(); };
+  abrirBtns.forEach(b => b.addEventListener('click', abrir));
+  painel.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', fechar));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && painel.classList.contains('aberto')) fechar(); });
+})();
+</script>
+</body>
+</html>
