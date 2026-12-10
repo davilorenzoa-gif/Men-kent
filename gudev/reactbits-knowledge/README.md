@@ -17,8 +17,8 @@ Estudo completo do [React Bits](https://reactbits.dev) feito em 09–10/12/2026:
 
 ## Como usar num site novo (passo a passo)
 
-1. **Escolher pelo nicho:** `python3 gudev/ferramentas/reactbits_analisar.py --offline --nicho restaurante` (também `luxo`, `automotivo`, `medico`, `institucional`, `portfolio`, `tecnologia`). Cruzar com `combinations/README.md` e com os WOWs já usados no `gudev/03`.
-2. **Buscar por termo:** `--buscar "texto rolagem"` ou, no Claude, a ferramenta MCP `search_items_in_registries` com registro `@react-bits`.
+1. **Escolher pelo nicho:** `python3 gudev/ferramentas/reactbits_analisar.py --offline --nicho restaurante` (também `luxo`, `automotivo`, `medico`, `institucional`, `portfolio`, `tecnologia` e, desde 10/12/2026, os dos clientes reais: `barbearia`, `academia`, `oficina`, `doceria`, `estetica`, `loja`). Cruzar com `combinations/README.md` e com os WOWs já usados no `gudev/03`.
+2. **Buscar por termo** (em português ou inglês): `--buscar texto rolagem` ou, no Claude, a ferramenta MCP `search_items_in_registries` com registro `@react-bits`.
 3. **Ver se já existe no kit** (`examples/README.md`). Se existir, usar o kit: zero dependência, já testado.
 4. **Se não existir:** ler o código com `npx shadcn@latest view @react-bits/<Nome>-JS-CSS` (ou `view_items_in_registries`), entender a técnica e **reescrever do zero** dentro do site. Se ficar bom e for reaproveitável, entra no kit.
 5. **QA:** 390/768/1024/1440, console limpo, `prefers-reduced-motion`, toque (sem hover), aba em segundo plano parada. Tabela em `performance/README.md`.
@@ -32,7 +32,7 @@ Estudo completo do [React Bits](https://reactbits.dev) feito em 09–10/12/2026:
 | **Vue / Svelte / Solid** | Existem ports oficiais (vue-bits, svelte-bits). Conferir licença do port antes. |
 | **Vídeo (HyperFrames)** | Só a técnica: animação dirigida pelo tempo do quadro, sem `requestAnimationFrame` livre. |
 
-Regra: dependência nova só se o efeito precisar de verdade (física → matter-js; 3D com modelo → three). 132 dos 223 componentes não têm dependência nenhuma.
+Regra: dependência nova só se o efeito precisar de verdade (física → matter-js; 3D com modelo → three). 135 dos 223 componentes não têm dependência nenhuma (contado em `dados/componentes.json`; o 132 que saiu antes estava errado).
 
 ## Licença (ler antes de tudo)
 

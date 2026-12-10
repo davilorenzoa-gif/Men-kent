@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GUDEV — Interactive Experience Lab</title>
+<meta name="claude:search" content="Laboratório interativo de movimento para sites: manchete com palavra que troca, letras que engordam perto do dedo, cartões 3D com holofote, botão de segurar para confirmar e um painel que liga e desliga cada efeito. Visual escuro com laranja e fonte variável. Parecido com uma vitrine de componentes animados ou um playground de microinterações.">
 <meta name="description" content="Laboratório da GuDev: tipografia animada, fundo interativo, cartões com profundidade e microinterações, em JS puro, a partir do estudo do React Bits.">
 <meta name="theme-color" content="#0b0a09">
 <style>
@@ -35,7 +36,7 @@ button{font:inherit;color:inherit}
 .nav a.lk{position:relative;text-decoration:none;font-size:14px;padding:9px 13px;border-radius:999px;color:var(--suave);transition:color .25s;overflow:hidden}
 .nav a.lk::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(243,237,228,.09);transform:translateY(102%);transition:transform .35s var(--ease)}
 .nav a.lk:hover{color:var(--texto)} .nav a.lk:hover::before{transform:none}
-.nav .cta-mini{background:var(--laranja);color:#170b04;font-weight:650;text-decoration:none;font-size:14px;padding:9px 15px;border-radius:999px;white-space:nowrap}
+.nav .cta-mini{background:var(--laranja);color:#170b04;font-weight:650;text-decoration:none;font-size:14px;padding:9px 15px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:720px){.nav a.lk{display:none}}
 
 /* ---------- topo ---------- */
@@ -142,6 +143,8 @@ section{position:relative}
 .btn-segurar.is-done{background:var(--laranja);color:#170b04}
 .chave{--curso:26px;position:relative;width:60px;height:34px;border-radius:999px;border:1px solid var(--linha);background:rgba(243,237,228,.08);cursor:pointer;padding:0;flex:none;transition:background-color .3s}
 .chave[aria-checked="true"]{background:var(--laranja)}
+/* área de toque de 44 px+ sem mudar o desenho da chave */
+.chave::before{content:"";position:absolute;inset:-9px -6px}
 .gd-sw-pol{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .contador-comanda{font-size:14px;color:var(--suave)}
 .contador-comanda b{color:var(--texto);font-size:22px;display:inline-block;min-width:2ch;text-align:right}

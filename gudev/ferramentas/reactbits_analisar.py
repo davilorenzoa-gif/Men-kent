@@ -306,6 +306,24 @@ NICHOS = {
     "institucional": ["SplitText", "RotatingText", "Aurora", "AnimatedContent", "SpotlightCard", "LogoLoop", "CountUp", "Magnet", "CardNav", "StarBorder"],
     "portfolio": ["CircularGallery", "FlyingPosters", "ImageTrail", "TextPressure", "MagnetLines", "Dock", "ChromaGrid", "Masonry", "ScrollStack", "TargetCursor"],
     "tecnologia": ["DecryptedText", "FaultyTerminal", "Galaxy", "LetterGlitch", "Particles", "Threads", "PixelBlast", "GlitchText", "Lanyard", "CardSwap"],
+    # nichos dos clientes reais da GuDev (10/12/2026)
+    "barbearia": ["SplitFlapText", "StrokeText", "Ferrofluid", "TargetCursor", "Stepper", "HoldButton", "SpotlightCard", "Noise", "GlareHover", "Counter"],
+    "academia": ["Counter", "ScrollVelocity", "SloshGauge", "ElasticSlider", "ScrollStack", "TextPressure", "LightRays", "HoldButton", "CardSwap", "Magnet"],
+    "oficina": ["LightRays", "ScrollExpand", "Counter", "TiltedCard", "HalftoneReveal", "SplitFlapText", "Stepper", "TargetCursor", "ElectricBorder", "Noise"],
+    "doceria": ["ClickSpark", "BounceCards", "ElasticMesh", "MetaBalls", "PulseHeart", "OrbitImages", "CircularText", "Stack", "HoldButton", "TextType"],
+    "estetica": ["Silk", "BlurText", "FadeContent", "GradientWaves", "SpotlightCard", "Stepper", "Iridescence", "GlareHover", "ScrollReveal", "Magnet"],
+    "loja": ["Counter", "Carousel", "Masonry", "ChromaGrid", "FlipCard", "SwipeRow", "JellyRadio", "HoldButton", "LogoLoop", "ClickSpark"],
+}
+
+# termos em português -> palavras das descrições (que são em inglês)
+SINONIMOS = {
+    "rolagem": "scroll", "texto": "text", "letra": "char", "cursor": "cursor", "mouse": "cursor", "fundo": "background",
+    "particula": "particle", "partícula": "particle", "luz": "light", "vidro": "glass", "botao": "button", "botão": "button",
+    "cartao": "card", "cartão": "card", "imagem": "image", "foto": "image", "galeria": "gallery", "menu": "menu",
+    "numero": "number", "número": "number", "contador": "count", "onda": "wave", "fumaca": "smoke", "fumaça": "smoke",
+    "liquido": "liquid", "líquido": "liquid", "metal": "metal", "cromo": "chrome", "neon": "neon", "brilho": "glow",
+    "3d": "3d", "arrastar": "drag", "segurar": "hold", "clique": "click", "toque": "click", "digitar": "typ",
+    "estrela": "star", "avaliacao": "rating", "avaliação": "rating", "chave": "switch", "deslizar": "slide",
 }
 
 
@@ -314,7 +332,7 @@ def buscar(termos):
     termos = [t.lower() for t in termos]
     for r in dados["componentes"]:
         alvo = " ".join([r["nome"], r["titulo"], r["descricao"], " ".join(r["tec"]), r["cat"]]).lower()
-        if all(t in alvo for t in termos):
+        if all(t in alvo or SINONIMOS.get(t, t) in alvo for t in termos):
             print(f"{r['nome']:<22} [{r['cat']}] {r['custo']:<5} {r['celular']:<20} {r['descricao']}")
 
 

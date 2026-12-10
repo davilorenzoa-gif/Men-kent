@@ -6,7 +6,7 @@ O que o código dos 223 componentes ensina (medido pelo `reactbits_analisar.py` 
 - **Custo:** 93 baixos (DOM/CSS/GSAP/Motion), 87 médios (Canvas 2D, WebGL leve, física), 43 altos (three.js, WebGPU, shaders grandes).
 - **Celular:** 156 bons, 36 pedem cuidado (GPU), 29 têm parte interativa só no mouse, 2 dependem de WebGPU (AeroShards, ShapeWaves: **não usar** em site comercial ainda).
 - **Reduzir movimento:** 209 de 223 respeitam `prefers-reduced-motion`. **Pausa fora da tela:** 146.
-- **Dependências:** `motion` (28), `@hugeicons/*` (28), `gsap` (18 + `@gsap/react` 2), `ogl` (10), `three` (6), `react-dom` (5), `matter-js` (2), `vgpu` (2), `@react-three/*` (1), `@use-gesture/react` (1). **132 não têm nenhuma dependência** além do React.
+- **Dependências:** `motion` (28), `@hugeicons/*` (28), `gsap` (18 + `@gsap/react` 2), `ogl` (10), `three` (6), `react-dom` (5), `matter-js` (2), `vgpu` (2), `@react-three/*` (1), `@use-gesture/react` (1). **135 não têm nenhuma dependência** além do React.
 
 ## 8 padrões de engenharia pra copiar (ideia, não código)
 1. **Laço que dorme.** `requestAnimationFrame` só enquanto algo mexe; um contador de quadros parados (`idleFrames`) desliga o laço; o próximo evento chama `wake()`. Celular parado = 0% de CPU.
