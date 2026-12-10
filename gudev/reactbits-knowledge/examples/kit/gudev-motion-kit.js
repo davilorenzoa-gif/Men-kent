@@ -70,11 +70,18 @@
    * TEXTO
    * ================================================================= */
 
+  /* Texto só pro leitor de tela (aria-label em <span>/<p> é ignorado; axe: aria-prohibited-attr). */
+  GD.rotulo = function (el, texto) {
+    let sr = el.querySelector(':scope > .gd-sr');
+    if (!sr) { sr = document.createElement('span'); sr.className = 'gd-sr'; sr.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0'; }
+    sr.textContent = texto; el.appendChild(sr);
+    return sr;
+  };
+
   /* Quebra em letras ou palavras, mantendo a leitura pro leitor de tela. */
   GD.split = function (el, modo = 'chars') {
     if (el.dataset.gdSplit) return el.querySelectorAll('.gd-p');
     const texto = el.textContent.replace(/\s+/g, ' ').trim();
-    el.setAttribute('aria-label', texto);
     el.textContent = '';
     let i = 0;
     texto.split(' ').forEach((palavra, w, arr) => {
@@ -88,6 +95,7 @@
       el.appendChild(pw);
       if (w < arr.length - 1) el.appendChild(document.createTextNode(' '));
     });
+    GD.rotulo(el, texto);
     el.dataset.gdSplit = modo;
     el.style.setProperty('--n', i);
     return el.querySelectorAll('.gd-p');
@@ -107,9 +115,8 @@
   /* Decodificar: caracteres aleatórios até o texto certo, sem mudar a largura. */
   GD.decrypt = function (el, { duracao = 1.1, chars = 'ABCDEFGHJKLMNPRSTUVXZ0123456789#%&*' } = {}) {
     const final = el.textContent;
-    el.setAttribute('aria-label', final);
     const alvo = document.createElement('span'); alvo.setAttribute('aria-hidden', 'true');
-    el.textContent = ''; el.appendChild(alvo);
+    el.textContent = ''; el.appendChild(alvo); GD.rotulo(el, final);
     el.style.minWidth = el.getBoundingClientRect().width + 'px';
     alvo.textContent = final;
     el.style.minWidth = alvo.getBoundingClientRect().width + 'px';
@@ -136,7 +143,8 @@
 
   /* Palavra que troca numa frase fixa; a largura anima pra frase não pular. */
   GD.rotate = function (el, palavras, { intervalo = 2400 } = {}) {
-    el.setAttribute('aria-label', palavras[0]);
+    el.textContent = '';
+    GD.rotulo(el, palavras[0]);
     el.classList.add('gd-rot');
     let i = 0, timer = 0, visivel = true;
     const montar = (palavra, entrando) => {
@@ -168,10 +176,9 @@
 
   /* Máquina de escrever com ritmo humano. */
   GD.type = function (el, frases, { vel = 42, apagar = 22, pausa = 1800 } = {}) {
-    el.setAttribute('aria-label', frases[0]);
     const txt = document.createElement('span'); txt.setAttribute('aria-hidden', 'true');
     const cur = document.createElement('span'); cur.className = 'gd-caret'; cur.setAttribute('aria-hidden', 'true');
-    el.textContent = ''; el.append(txt, cur);
+    el.textContent = ''; el.append(txt, cur); GD.rotulo(el, frases.join(', '));
     if (GD.reduced) { txt.textContent = frases[0]; return; }
     let f = 0, n = 0, dir = 1, vis = false;
     GD.inView(el, d => { vis = d; });
@@ -271,7 +278,6 @@
   /* Odômetro: cada dígito é uma coluna 0–9 que rola até o valor (só número real!). */
   GD.counter = function (el) {
     const valor = el.dataset.count;
-    el.setAttribute('aria-label', valor);
     el.textContent = '';
     const cols = [...valor].map((ch, i) => {
       const box = document.createElement('span'); box.setAttribute('aria-hidden', 'true');
@@ -281,6 +287,7 @@
       box.appendChild(fita); el.appendChild(box);
       return { fita, alvo: +ch, i };
     }).filter(Boolean);
+    GD.rotulo(el, valor);
     const rodar = () => cols.forEach(c => {
       c.fita.style.transitionDelay = GD.reduced ? '0s' : (c.i * 0.09) + 's';
       c.fita.style.transform = `translateY(${-c.alvo * 10}%)`;
@@ -380,7 +387,7 @@
       mexe = GD.spring(st.h, gh, dt, 0.24, 0.62) || mexe;
       mexe = GD.spring(st.pres, dentro ? 1 : 0, dt, 0.25, 1) || mexe;
       mexe = GD.spring(st.aperta, apertado ? 1 : 0, dt, 0.12, 0.7) || mexe;
-      if (!r && !GD.reduced) { st.giro += dt * 120; mexe = true; } else st.giro = lerp(st.giro, Math.round(st.giro / 90) * 90, Math.min(1, dt * 14));
+      if (!r && !GD.reduced && dentro) { st.giro += dt * 120; mexe = true; } else st.giro = lerp(st.giro, Math.round(st.giro / 90) * 90, Math.min(1, dt * 14));
       const k = 1 - st.aperta.x * 0.18;
       raiz.style.transform = `translate3d(${st.x.x}px, ${st.y.x}px, 0) rotate(${r ? 0 : st.giro}deg)`;
       raiz.style.opacity = st.pres.x.toFixed(3);
@@ -563,13 +570,21 @@
       col += (h(gl_FragCoord.xy + uT) - 0.5) * 0.035;  // grão
       o = vec4(col, 1.);
     }`;
-    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
-    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr);
-    const U = n => gl.getUniformLocation(pr, n);
-    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.uniform3fv(U('uC0'), cores[0]); gl.uniform3fv(U('uC1'), cores[1]); gl.uniform3fv(U('uC2'), cores[2]); gl.uniform3fv(U('uFundo'), fundo);
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(x)); return x; };
+    let U = () => null, pronto = false;
+    /* monta tudo na GPU; roda de novo quando o celular devolve o contexto */
+    const montar = () => {
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(pr));
+      gl.useProgram(pr);
+      U = n => gl.getUniformLocation(pr, n);
+      const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform3fv(U('uC0'), cores[0]); gl.uniform3fv(U('uC1'), cores[1]); gl.uniform3fv(U('uC2'), cores[2]); gl.uniform3fv(U('uFundo'), fundo);
+      pronto = true;
+    };
+    try { montar(); } catch (err) { console.warn('GD.veil: sem fundo WebGL, usando o fallback em CSS.', err.message); canvas.classList.add('gd-sem-webgl'); return null; }
     let t = 7, intro = GD.reduced ? 1 : 0, visivel = true;
     const m = { x: 0.5, y: 0.6 }, ms = { x: { x: 0.5, v: 0 }, y: { x: 0.6, v: 0 }, on: { x: 0, v: 0 } };
     let mOn = 0;
@@ -579,7 +594,7 @@
       gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(U('uRes'), canvas.width, canvas.height);
     };
     const loop = GD.loop(dt => {
-      if (!visivel) return false;
+      if (!visivel || !pronto) return false;
       const anda = GD.on('veil') && !GD.reduced;
       if (anda) t += dt * velocidade;
       intro = Math.min(1, intro + dt / 2.2);
@@ -593,7 +608,10 @@
     new ResizeObserver(() => { ajustar(); loop.wake(); }).observe(canvas);
     GD.inView(canvas, d => { visivel = d; if (d) loop.wake(); });
     GD.watch('veil', () => loop.wake());
-    canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); pronto = false; });
+    canvas.addEventListener('webglcontextrestored', () => {
+      try { montar(); ajustar(); loop.wake(); } catch (err) { canvas.classList.add('gd-sem-webgl'); }
+    });
     ajustar(); loop.wake();
     return loop;
   };

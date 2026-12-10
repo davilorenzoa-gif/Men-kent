@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;font:16px sans-serif} .bloco{height:60vh;padding:20px}
+.gd-marquee-trilho{display:flex;width:max-content}.gd-marquee-trilho span{padding-right:40px}
+.ex{height:250vh}.gd-expand-quadro{position:sticky;top:0;background:#c40}
+.gd-odo{display:inline-block;height:1em;overflow:hidden}.gd-odo-fita{display:flex;flex-direction:column}
+.gd-mira{position:fixed;left:0;top:0} .chave{width:60px;height:30px;position:relative;--curso:30px}.gd-sw-pol{position:absolute;width:26px;height:26px;background:#000;left:2px;top:2px}
+#veu{width:300px;height:200px;display:block}
+</style></head><body>
+<canvas id="veu"></canvas>
+<p id="rev" data-reveal="chars">Olá mundo</p>
+<p id="dec">TEXTO FINAL</p>
+<p>Sites que <span id="rot">vendem</span></p>
+<p id="typ">a</p>
+<p id="pre" style="font-size:40px;white-space:nowrap;height:56px;overflow:hidden">Teste</p>
+<p id="sw">uma frase longa que acende palavra por palavra</p>
+<p><b id="cnt" data-count="223">223</b></p>
+<button id="mag" style="margin:40px">Ímã</button>
+<div id="tilt" tabindex="0" data-alvo style="width:200px;height:120px;background:#eee">cartão</div>
+<button id="spk">faísca</button>
+<div id="mar" style="overflow:hidden"><div class="gd-marquee-trilho"><span>um</span><span>dois</span></div></div>
+<button id="hold" data-done="ok"><span data-hold-label>segure</span></button>
+<button class="chave" role="switch" aria-checked="false" id="sq"><span class="gd-sw-pol"></span></button>
+<div class="bloco"></div>
+<section class="ex" id="ex"><div class="gd-expand-quadro">x</div></section>
+<div class="bloco"></div>
+<script src="../examples/kit/gudev-motion-kit.js"></script>
+<script>
+window.R={};
+try{GD.veil(document.getElementById('veu'))}catch(e){R.veilErro=e.message}
+GD.reveal(); GD.decrypt(document.getElementById('dec'),{duracao:.4});
+GD.rotate(document.getElementById('rot'),['vendem','encantam','convertem'],{intervalo:500});
+GD.type(document.getElementById('typ'),['pizzaria aberta'],{vel:10});
+GD.pressure(document.getElementById('pre')); GD.scrollWords(document.getElementById('sw'));
+GD.counter(document.getElementById('cnt')); GD.magnet(document.getElementById('mag'));
+GD.tilt(document.getElementById('tilt')); GD.targetCursor(); GD.clickSpark(document.getElementById('spk'));
+GD.marquee(document.getElementById('mar')); GD.scrollExpand(document.getElementById('ex'));
+GD.hold(document.getElementById('hold'),{ms:500}); GD.squish(document.getElementById('sq'),v=>R.sq=v);
+</script></body></html>
