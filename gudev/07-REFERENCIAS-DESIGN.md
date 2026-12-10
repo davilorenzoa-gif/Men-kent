@@ -172,3 +172,9 @@ Produtora de filmes (productionportugal.com). Fundo rosa-pink saturado, texto me
 - Godly e Awwwards (categoria arquitetura): cursor como instrumento (cota, régua), transição FLIP da miniatura para a página, galeria com distorção sutil, grão de papel.
 - Os sites acima dão 403 daqui: o estudo foi pelo que se sabe deles e pelas prévias do Profitize (Maison, Margem, Solua, Aster).
 - **Fotos de arquitetura real com licença livre:** Wikimedia Commons (Ando, Zumthor, salas de chá japonesas). Sempre com crédito e como ilustração quando a marca é fictícia.
+
+## "3D websites" de Reels (10/12/2026, 2 vídeos que o Davi mandou: MotionSites "Pour the gold" e @textura.eu "Build beyond all limits")
+- **O segredo não é código, é o asset.** O "3D" das duas é **vídeo de IA** (Veo/Kling/Flow): ouro derretendo no cadinho, anel caindo no copo, orbe roxo, estrela cromada. A página só **passa o vídeo pela rolagem** (sequência de quadros num canvas, scrub) e põe tipografia editorial grande por cima (serifada no ouro, grotesca fina no roxo). Fundo liso (marfim / preto-roxo), quase nada de UI.
+- Estrutura das duas: hero com objeto-herói central → capítulos numerados (01, 03, 06) em que o vídeo continua → vitrine de produto limpa no fim. Textura também usa nuvem de partículas e cartões 3D girando.
+- **Receita GuDev:** 1 objeto-herói do cliente (o burger, o pote, a peça) → o Davi gera 2–3 clipes no Google Flow com **fundo liso da cor da página, câmera travada, 1 movimento contínuo** (primeiro quadro = foto real do produto) → aqui viram quadros WebP (~40–80 por clipe, 540–720 px) → canvas com scrub e mistura entre quadros (já na lição do `05`, zoom do carro) → texto grande entra entre os quadros. Pesa ~0,5–1 MB por clipe, cabe no arquivo único.
+- Regra: o vídeo de IA mostra **o produto real do cliente** (I2V a partir da foto dele), nunca um produto inventado.
