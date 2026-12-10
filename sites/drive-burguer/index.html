@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drive Burguer · Hambúrguer em Uvaranas, Ponta Grossa</title>
+<meta name="description" content="Drive Burguer, hambúrguer em Uvaranas, Ponta Grossa (PR). Das 18h às 23h na Av. General Carlos Cavalcanti, 85. Monte o pedido e mande pelo WhatsApp.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://proposta-drive-burguer.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Drive Burguer · Hoje tem sessão, das 18h às 23h">
+<meta property="og:description" content="Hambúrguer em Uvaranas, Ponta Grossa. Monte o pedido e mande pelo WhatsApp.">
+<meta property="og:image" content="https://proposta-drive-burguer.netlify.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/barlow-condensed-latin-800-normal.woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Drive Burguer","servesCuisine":"Hambúrguer",
+"telephone":"+55 42 9988-5409","url":"https://proposta-drive-burguer.netlify.app/",
+"image":"https://proposta-drive-burguer.netlify.app/img/og.jpg",
+"address":{"@type":"PostalAddress","streetAddress":"Avenida General Carlos Cavalcanti, 85","addressLocality":"Ponta Grossa","addressRegion":"PR","postalCode":"84025-000","addressCountry":"BR"}}
+</script>
+<style>
+@font-face{font-family:"Barlow C";src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Barlow C";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --noite:#07090d; --noite2:#0e121a; --asfalto:#171b22; --linha:#262c36;
+  --osso:#f1ede4; --cinza:#a7adb6; --cinza2:#6c737e;
+  --agulha:#e3262b; --agulha2:#ff4a3f; --luz:#ffe9b8;
+  --cond:"Barlow C","Arial Narrow",sans-serif; --txt:"Archivo",system-ui,sans-serif;
+  --mola:cubic-bezier(.2,.9,.25,1.15); --suave:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{background:var(--noite);color:var(--osso);font-family:var(--txt);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cond{font-family:var(--cond);font-weight:800;letter-spacing:.005em;text-transform:uppercase;line-height:.9}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:0 1.35em;border-radius:999px;font-family:var(--cond);font-weight:800;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:transform .25s var(--mola),background .2s,box-shadow .3s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.96)}
+.btn-agulha{background:var(--agulha);color:#fff;box-shadow:0 8px 26px -8px rgba(227,38,43,.7)}
+.btn-agulha:hover{background:var(--agulha2)}
+.btn-linha{border:1.5px solid rgba(241,237,228,.35);color:var(--osso)}
+.btn-linha:hover{border-color:var(--osso);background:rgba(241,237,228,.06)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- topo fixo ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:18px;padding:10px clamp(14px,3vw,34px);transition:background .35s,border-color .35s,transform .4s var(--suave);border-bottom:1px solid transparent}
+.topo.solido{background:rgba(7,9,13,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--linha)}
+.topo .marca{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.topo .marca svg{width:40px;height:40px}
+.topo .marca span{font-family:var(--cond);font-weight:800;font-size:1.3rem;letter-spacing:.03em;text-transform:uppercase}
+.topo nav{display:flex;gap:22px}
+.topo nav a{font-family:var(--cond);font-weight:600;font-size:1.08rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--cinza);transition:color .2s}
+.topo nav a:hover{color:var(--osso)}
+.bandeja-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--osso);color:var(--noite);font-family:var(--cond);font-weight:800;font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase}
+.bandeja-btn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--agulha);color:#fff;font-size:.85rem;padding:0 5px}
+.bandeja-btn.pulo b{animation:pulo .5s var(--mola)}
+@keyframes pulo{40%{transform:scale(1.5)}}
+@media (max-width:820px){.topo nav{display:none}.topo .marca span{display:none}}
+
+/* ---------- contagem de filme (abertura) ---------- */
+#lider{position:fixed;inset:0;z-index:100;background:#1a1a18;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#lider::before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.025) 7px 8px);animation:tremor .12s steps(2) infinite}
+@keyframes tremor{50%{transform:translate(3px,-2px)}}
+#lider .roda{position:relative;width:min(70vmin,460px);aspect-ratio:1;border-radius:50%;background:#bdb8ab;overflow:hidden}
+#lider .varre{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#8c877b var(--a,0deg),transparent 0)}
+#lider .roda::before,#lider .roda::after{content:"";position:absolute;background:#1a1a18;z-index:2}
+#lider .roda::before{left:50%;top:-5%;bottom:-5%;width:3px;transform:translateX(-50%)}
+#lider .roda::after{top:50%;left:-5%;right:-5%;height:3px;transform:translateY(-50%)}
+#lider .aneis{position:absolute;inset:7%;border-radius:50%;border:3px solid #1a1a18;z-index:2;box-shadow:0 0 0 calc(min(70vmin,460px)*.09) transparent,inset 0 0 0 calc(min(70vmin,460px)*.07) #bdb8ab,inset 0 0 0 calc(min(70vmin,460px)*.07 + 3px) #1a1a18}
+#lider .num{position:absolute;inset:0;display:grid;place-items:center;z-index:3;font-family:var(--cond);font-weight:800;font-size:min(46vmin,300px);color:#1a1a18;line-height:1}
+#lider .pular{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-family:var(--cond);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#77736a;font-size:.95rem}
+#lider.fim{animation:clarao .5s ease forwards}
+@keyframes clarao{0%{background:#fff8e6}100%{opacity:0;visibility:hidden}}
+#lider.fim .roda,#lider.fim .pular{opacity:0}
+
+/* ---------- 1. abertura: drive-in ---------- */
+.abertura-trilho{height:175vh;position:relative}
+.abertura{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#141b2b 0%,#0a0d15 55%,#06070b 100%)}
+.ceu{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff6 50%,transparent 51%),radial-gradient(1.4px 1.4px at 47% 14%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 63% 6%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 78% 20%,#fff7 50%,transparent 51%),radial-gradient(1.3px 1.3px at 91% 11%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 6% 33%,#fff4 50%,transparent 51%),radial-gradient(1px 1px at 86% 35%,#fff4 50%,transparent 51%);will-change:transform}
+.horizonte{position:absolute;left:-5%;right:-5%;bottom:28%;height:20%;will-change:transform}
+.horizonte svg{width:100%;height:100%}
+.tela-wrap{position:absolute;left:50%;top:13%;width:min(58vw,800px);transform:translateX(-50%);will-change:transform}
+.tela{position:relative;aspect-ratio:16/9;background:#0b0b0b;box-shadow:0 0 0 6px #1b1f27,0 0 0 7px #2b313c,0 0 120px 10px rgba(255,233,184,.16)}
+.tela .filme{position:absolute;inset:0;overflow:hidden}
+.tela .filme img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(1.12) contrast(1.06)}
+.tela .filme::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 45%,transparent 45%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.tremula{position:absolute;inset:0;background:#fff4dc;mix-blend-mode:overlay;opacity:.06;animation:tremula 2.3s steps(1) infinite;pointer-events:none}
+@keyframes tremula{0%{opacity:.05}7%{opacity:.12}9%{opacity:.03}31%{opacity:.08}33%{opacity:.14}35%{opacity:.05}62%{opacity:.09}64%{opacity:.02}81%{opacity:.11}}
+.risco{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.35);left:30%;opacity:0;pointer-events:none}
+.tela .titulo{background:linear-gradient(100deg,rgba(0,0,0,.5),transparent 62%);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 6%;pointer-events:none}
+.tela h1{font-size:clamp(2.6rem,9.2vw,7.8rem);color:#fffaf0;text-shadow:0 0 18px rgba(255,233,184,.45),0 4px 30px rgba(0,0,0,.6);max-width:7ch}
+.tela h1 span{display:block}
+.tela h1 .b2{color:transparent;-webkit-text-stroke:2px rgba(255,250,240,.92);text-shadow:none}
+.legenda{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-family:var(--txt);font-weight:600;font-size:clamp(.78rem,1.6vw,1.15rem);color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000;padding:0 6%}
+.postes{position:absolute;left:12%;right:12%;top:100%;height:60vh;display:flex;justify-content:space-between;pointer-events:none}
+.postes i{width:10px;background:linear-gradient(#1b1f27,#0b0d12)}
+.feixe{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.feixe canvas{position:absolute;inset:0;width:100%;height:100%}
+.carros{position:absolute;left:-2%;right:-2%;bottom:23%;height:17%;will-change:transform}
+.carros svg{width:100%;height:100%}
+/* para-brisa (frente) */
+.cabine{position:absolute;inset:0;pointer-events:none;transform-origin:50% 42%;will-change:transform,opacity}
+.cabine svg.moldura{position:absolute;inset:0;width:100%;height:100%}
+.retrovisor{position:absolute;left:50%;top:0;width:clamp(120px,17vw,210px);transform:translateX(-50%)}
+.retrovisor .espelho{height:clamp(30px,4vw,48px);margin-top:clamp(18px,2.6vw,30px);border-radius:10px 10px 22px 22px;background:linear-gradient(#22262e,#111419);box-shadow:inset 0 0 0 2px #2c313b,0 10px 20px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.retrovisor .espelho::after{content:"";position:absolute;inset:5px 7px;border-radius:7px 7px 16px 16px;background:linear-gradient(100deg,#2a3242 0%,#3a4357 40%,#1c212c 41%,#232a38 100%);opacity:.8}
+.cheirinho{position:absolute;left:50%;top:100%;width:clamp(40px,4.2vw,56px);transform-origin:50% 0;pointer-events:auto;cursor:grab;touch-action:none}
+.cheirinho .fio{display:block;width:1.5px;height:clamp(26px,3vw,40px);margin:0 auto;background:#c9c3b6}
+.cheirinho svg{filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.painel{position:absolute;left:0;right:0;bottom:0;height:24%;min-height:150px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,3vw,40px);padding:0 4% max(18px,env(safe-area-inset-bottom));pointer-events:none}
+.painel .gauge{width:clamp(96px,12vw,150px);flex:none;pointer-events:auto;margin-bottom:6px}
+.painel .acoes{display:flex;flex-direction:column;gap:10px;pointer-events:auto;margin-bottom:8px}
+.painel .acoes .linha{display:flex;gap:10px;flex-wrap:wrap}
+.painel .hoje{font-family:var(--cond);font-weight:600;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
+.painel .hoje b{color:var(--osso);font-weight:800}
+.painel .hoje i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#37d67a;margin-right:8px;box-shadow:0 0 10px #37d67a;vertical-align:1px;font-style:normal}
+.escurece{position:absolute;inset:0;background:var(--noite);opacity:0;pointer-events:none}
+.dica-rolar{position:absolute;right:4%;bottom:calc(24% + 16px);font-family:var(--cond);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;color:var(--cinza2);display:flex;align-items:center;gap:8px}
+.dica-rolar::after{content:"";width:1px;height:28px;background:linear-gradient(var(--cinza2),transparent);animation:desce 1.6s ease-in-out infinite}
+@keyframes desce{50%{transform:translateY(6px)}}
+@media (max-width:720px){
+  .tela-wrap{width:92vw;top:max(84px,13%)}
+  .tela{aspect-ratio:1/1.02}
+  .tela h1{font-size:19vw}
+  .tela .titulo{justify-content:flex-start;padding-top:12%;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 55%)}
+  .legenda{font-size:.9rem;bottom:5%}
+  .postes{left:8%;right:8%}
+  .painel{height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:12px;padding:0 16px max(16px,env(safe-area-inset-bottom))}
+  .painel .gauge{display:none}
+  .painel .acoes .linha{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .painel .acoes .btn{padding:0 .8em;font-size:1.05rem}
+  .dica-rolar{display:none}
+  .carros{bottom:24.5%;height:9%;left:-70%;right:-70%}
+  .horizonte{bottom:28%;height:12%}
+}
+@media (min-width:721px) and (max-aspect-ratio:4/5){.tela-wrap{width:84vw;top:12%}}
+@media (max-height:700px) and (min-width:721px){.tela-wrap{width:min(50vw,700px);top:11%}}
+
+/* ---------- 2. em cartaz ---------- */
+.cartaz-trilho{position:relative}
+.cartaz{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:78px clamp(14px,4vw,48px) 18px;background:radial-gradient(80% 60% at 40% 40%,#121722 0%,var(--noite) 70%)}
+.letreiro{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.placa{position:relative;display:inline-flex;padding:10px 22px 8px;background:#11151d;border-radius:6px;box-shadow:inset 0 0 0 2px #2a303b}
+.placa::before{content:"";position:absolute;inset:-7px;border-radius:10px;padding:7px;background:radial-gradient(circle,#ffd98a 0 2.2px,#5a4422 2.6px,transparent 3px) 0 0/16px 16px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:lampadas .9s steps(2) infinite;filter:drop-shadow(0 0 4px rgba(255,200,110,.6))}
+@keyframes lampadas{50%{background-position:8px 0}}
+.placa h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:.06em}
+.letreiro p{max-width:42ch;color:var(--cinza);font-size:.95rem}
+.letreiro p b{color:var(--osso);font-weight:600}
+.cena-cartaz{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;min-height:0;padding:18px 0}
+.tela2{position:relative;aspect-ratio:4/3;max-height:100%;width:100%;margin:auto 0;background:#050505;box-shadow:0 0 0 5px #1b1f27,0 0 90px rgba(255,233,184,.12);overflow:hidden}
+.tela2 .q{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.12) saturate(1.1) contrast(1.05)}
+.tela2 .q.entra{animation:avanca .42s cubic-bezier(.3,.7,.2,1) both}
+@keyframes avanca{0%{transform:translateY(-100%);filter:blur(10px) brightness(1.6)}55%{filter:blur(3px) brightness(1.2)}100%{transform:none;filter:sepia(.12) saturate(1.1) contrast(1.05)}}
+.tela2.inclina{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--suave)}
+.tela2 .luzm{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(40% 40% at var(--mx,50%) var(--my,50%),rgba(255,233,184,.16),transparent 70%);opacity:var(--luz,0);transition:opacity .4s}
+.tela2::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.55));pointer-events:none}
+.tela2 .contador{position:absolute;left:14px;top:12px;z-index:2;font-family:var(--cond);font-weight:800;font-size:1rem;letter-spacing:.14em;color:#fff;text-shadow:0 1px 6px #000}
+.selo{position:absolute;right:12px;top:12px;z-index:2;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.6);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#ddd;backdrop-filter:blur(4px)}
+.info{min-width:0}
+.info .sessao{font-family:var(--cond);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--agulha2);font-size:1rem}
+.info h3{font-size:clamp(2.6rem,6vw,5.2rem);margin:.15em 0 .25em;overflow-wrap:anywhere}
+.info p.desc{color:var(--cinza);max-width:34ch;min-height:3em}
+.info .preco{margin:14px 0 18px;font-family:var(--cond);font-weight:600;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;color:var(--osso)}
+.info .preco small{display:block;font-family:var(--txt);font-weight:400;font-size:.8rem;letter-spacing:0;text-transform:none;color:var(--cinza2)}
+.info .troca{transition:opacity .25s,transform .35s var(--suave)}
+.info.mudando .troca{opacity:0;transform:translateY(10px)}
+.btn-por.ok{background:#1f8a4c;box-shadow:none}
+.pelicula{position:relative;height:118px;margin:0 calc(-1*clamp(14px,4vw,48px));overflow:hidden}
+.pelicula .gate{position:absolute;left:50%;top:4px;bottom:4px;width:150px;transform:translateX(-50%);border:2px solid var(--luz);border-radius:4px;box-shadow:0 0 24px rgba(255,233,184,.35);z-index:3;pointer-events:none}
+.fita{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;gap:10px;padding:0 60vw;background:#0b0b0b;will-change:transform}
+.fita::before,.fita::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 7px,#3a3d43 7px 15px,transparent 15px 20px);background-size:20px 7px;background-repeat:repeat-x;background-position:0 50%}
+.fita::before{top:2px}.fita::after{bottom:2px}
+.fita button{flex:none;width:140px;height:86px;position:relative;overflow:hidden;border-radius:2px;opacity:.45;transition:opacity .3s;filter:grayscale(.4)}
+.fita button.on{opacity:1;filter:none}
+.fita button img{width:100%;height:100%;object-fit:cover}
+.fita button span{position:absolute;left:6px;bottom:4px;font-family:var(--cond);font-weight:800;font-size:.85rem;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px #000}
+@media (max-width:860px){
+  .cartaz{padding-top:70px}
+  .letreiro p{display:none}
+  .cena-cartaz{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:14px;padding:12px 0}
+  .tela2{width:min(100%,calc(40svh*4/3));max-height:none;margin:0 auto}
+  .info h3{font-size:clamp(2.2rem,11vw,3.4rem);margin:.08em 0 .15em}
+  .info p.desc{min-height:0;font-size:.95rem}
+  .info .preco{margin:8px 0 12px;font-size:1.1rem}
+  .pelicula{height:92px}
+  .fita button{width:104px;height:64px}
+  .pelicula .gate{width:112px}
+}
+
+/* ---------- 3. bandeja ---------- */
+.secao{position:relative;padding:clamp(80px,12vw,140px) clamp(16px,4vw,48px)}
+.cab{max-width:1200px;margin:0 auto clamp(30px,5vw,56px)}
+.cab .sobre{font-family:var(--cond);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--agulha2);font-size:1rem}
+.cab h2{font-size:clamp(2.8rem,8vw,6.4rem);margin-top:.12em}
+.cab p{color:var(--cinza);max-width:48ch;margin-top:14px}
+.bandeja{background:linear-gradient(180deg,var(--noite) 0%,#0c1018 30%,#0c1018 100%)}
+.grade-bandeja{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.janela{position:relative;aspect-ratio:600/400;width:100%;border-radius:18px;overflow:hidden;background:radial-gradient(90% 70% at 70% 0%,#2a2414 0%,#11141c 55%,#0a0c11 100%)}
+.janela>svg{position:absolute;inset:0;width:100%;height:100%}
+.itens{position:absolute;inset:0;pointer-events:none}
+.item-b{position:absolute;bottom:calc(100% - var(--y));left:var(--x);width:var(--w);transform:translateX(-50%);transform-origin:50% 100%}
+.item-b img{width:100%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
+.item-b.cai{animation:cai .7s var(--mola) both}
+@keyframes cai{0%{transform:translate(-50%,-180%) rotate(-12deg);opacity:0}60%{opacity:1}75%{transform:translate(-50%,4%) scaleY(.9)}100%{transform:translateX(-50%)}}
+.item-b .qt{position:absolute;right:-4%;top:-6%;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:var(--agulha);color:#fff;display:grid;place-items:center;font-family:var(--cond);font-weight:800;font-size:1rem;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.barco{position:relative;aspect-ratio:1.25;}
+.barco .papel{position:absolute;left:0;right:0;bottom:0;height:56%;background:linear-gradient(#f2ebdc,#d8ceb8);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);}
+.barco .papel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16%,var(--agulha) 16% 20%)}
+.barco .batata{position:absolute;left:8%;right:8%;bottom:36%;height:64%;border-radius:50% 50% 12% 12%;overflow:hidden}
+.barco .batata img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:none}
+.vazio-msg{position:absolute;left:50%;top:22%;transform:translateX(-50%);text-align:center;font-family:var(--cond);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.85rem,1.6vw,1.05rem);color:rgba(241,237,228,.55);width:80%;transition:opacity .3s}
+.janela.cheia .vazio-msg{opacity:0}
+.cardapio-rapido{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.cardapio-rapido button{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:var(--asfalto);border:1px solid var(--linha);text-align:left;transition:border-color .2s,transform .2s var(--mola)}
+.cardapio-rapido button:hover{border-color:#47505e}
+.cardapio-rapido button:active{transform:scale(.96)}
+.cardapio-rapido img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.cardapio-rapido b{display:block;font-family:var(--cond);font-weight:800;font-size:1.05rem;text-transform:uppercase;line-height:1}
+.cardapio-rapido small{color:var(--cinza2);font-size:.75rem}
+.ticket{background:var(--asfalto);border:1px solid var(--linha);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.ticket h3{font-size:1.8rem;display:flex;justify-content:space-between;align-items:baseline}
+.ticket h3 small{font-family:var(--txt);font-weight:400;font-size:.85rem;color:var(--cinza2);text-transform:none;letter-spacing:0}
+.linhas{list-style:none;margin:14px 0;border-top:1px dashed #39404c}
+.linhas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #39404c;animation:imprime .35s var(--suave)}
+@keyframes imprime{from{opacity:0;transform:translateY(-6px)}}
+.linhas li .n{font-family:var(--cond);font-weight:800;font-size:1.2rem;text-transform:uppercase;line-height:1.05}
+.linhas li .n small{display:block;font-family:var(--txt);font-weight:400;font-size:.75rem;color:var(--cinza2);text-transform:none}
+.passo{display:flex;align-items:center;gap:4px;background:#0e1117;border-radius:999px;padding:3px}
+.passo button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;color:var(--osso)}
+.passo button:hover{background:#1f242d}
+.passo output{min-width:22px;text-align:center;font-family:var(--cond);font-weight:800;font-size:1.15rem}
+.linhas .vazia{display:block;color:var(--cinza2);font-size:.9rem;padding:14px 0;animation:none}
+.campos{display:grid;gap:12px;margin-top:6px}
+.campos label{display:grid;gap:5px;font-size:.82rem;color:var(--cinza)}
+.campos input,.campos textarea{width:100%;background:#0e1117;border:1px solid var(--linha);border-radius:12px;padding:12px 14px;font-size:16px;color:var(--osso)}
+.campos textarea{min-height:70px;resize:vertical}
+.campos input:focus,.campos textarea:focus{outline:none;border-color:#596273}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modo label{position:relative;display:block;cursor:pointer}
+.modo input{position:absolute;opacity:0;pointer-events:none}
+.modo span{display:block;text-align:center;padding:11px;border-radius:12px;border:1px solid var(--linha);font-family:var(--cond);font-weight:800;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);transition:.2s}
+.modo input:checked+span{background:var(--osso);color:var(--noite);border-color:var(--osso)}
+.modo input:focus-visible+span{outline:2px solid var(--luz);outline-offset:2px}
+.campos .endereco:not(.on){display:none}
+.aviso{font-size:.78rem;color:var(--cinza2);margin-top:12px}
+.erro{color:#ff8a80;font-size:.85rem;min-height:1.2em;margin-top:8px}
+.farol-btn{width:100%;margin-top:14px;min-height:58px;font-size:1.3rem}
+.farol-btn svg{width:26px;height:26px}
+.obrigado{display:none;text-align:center;padding:10px 0 4px}
+.obrigado.on{display:block;animation:imprime .5s var(--suave)}
+.obrigado h4{font-family:var(--cond);font-weight:800;font-size:2rem;text-transform:uppercase}
+.obrigado p{color:var(--cinza);font-size:.92rem;margin:6px 0 14px}
+.obrigado .linha{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#farois{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;background:radial-gradient(38% 50% at 22% 78%,rgba(255,250,225,.95),transparent 70%),radial-gradient(38% 50% at 78% 78%,rgba(255,250,225,.95),transparent 70%),rgba(255,244,210,.18)}
+#farois.pisca{animation:pisca 1.1s ease-out}
+@keyframes pisca{0%{opacity:0}10%{opacity:1}26%{opacity:0}42%{opacity:1}60%{opacity:.15}100%{opacity:0}}
+@media (max-width:900px){.grade-bandeja{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- 4. onde fica ---------- */
+.onde{background:#0b0e14;border-top:1px solid var(--linha)}
+.grade-onde{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.relogio{position:relative;max-width:380px;width:100%;margin:0 auto}
+.relogio .agora{text-align:center;margin-top:14px;font-family:var(--cond);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
+.relogio .agora b{font-weight:800;color:var(--osso);font-size:1.6rem;letter-spacing:.06em;display:block}
+.dados{display:grid;gap:18px}
+.dado{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding-bottom:18px;border-bottom:1px solid var(--linha)}
+.dado svg{width:26px;height:26px;margin:4px auto 0;color:var(--cinza)}
+.dado b{display:block;font-family:var(--cond);font-weight:800;font-size:1.5rem;text-transform:uppercase;line-height:1.05}
+.dado span{color:var(--cinza);font-size:.95rem}
+.dado a{color:var(--osso)}
+.dados .linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.mapa{margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:16/9;background:#11151d;display:grid;place-items:center;text-align:center;padding:20px}
+.mapa iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6)}
+.mapa.aberto{padding:0}
+.mapa p{color:var(--cinza2);font-size:.85rem;margin-top:8px}
+@media (max-width:860px){.grade-onde{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- rodapé ---------- */
+.rodape{padding:56px clamp(16px,4vw,48px) calc(90px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);background:var(--noite)}
+.rodape .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+.rodape svg.logo{width:86px}
+.rodape p{color:var(--cinza2);font-size:.85rem}
+.rodape p b{color:var(--osso);font-family:var(--cond);font-weight:800;font-size:1.3rem;text-transform:uppercase;display:block}
+.rodape .peq{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--cinza2)}
+@media (max-width:700px){.rodape .in{grid-template-columns:minmax(0,1fr);text-align:left}}
+
+/* ---------- flutuantes ---------- */
+.zap{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);transition:transform .3s var(--mola),opacity .3s}
+.zap svg{width:30px;height:30px;color:#fff}
+.zap:hover{transform:scale(1.08)}
+.zap.fora{opacity:0;pointer-events:none;transform:scale(.6)}
+.barra-pedido{position:fixed;left:max(16px,env(safe-area-inset-left));right:90px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;min-height:58px;border-radius:999px;background:var(--osso);color:var(--noite);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px;font-family:var(--cond);font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transform:translateY(140%);transition:transform .45s var(--suave);box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:420px}
+.barra-pedido.on{transform:none}
+.barra-pedido b{background:var(--agulha);color:#fff;border-radius:999px;padding:9px 16px;font-size:1rem}
+.cedo{opacity:0;transform:translateY(24px);transition:opacity .8s var(--suave),transform .8s var(--suave)}
+.cedo.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div id="lider" role="presentation" aria-hidden="true">
+  <div class="roda"><div class="varre"></div><div class="aneis"></div><div class="num">3</div></div>
+  <div class="pular">Toque pra pular</div>
+</div>
+<div id="farois" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Drive Burguer, início"><svg class="logo-mini" viewBox="0 0 200 200" aria-hidden="true"></svg><span>Drive Burguer</span></a>
+  <nav aria-label="Seções"><a href="#cartaz">Em cartaz</a><a href="#bandeja">Pedido</a><a href="#onde">Onde fica</a></nav>
+  <a class="bandeja-btn" href="#bandeja" id="topoBandeja">Bandeja <b id="contaTopo">0</b></a>
+</header>
+
+<main>
+<!-- 1. ABERTURA: drive-in -->
+<div class="abertura-trilho" id="inicio">
+<section class="abertura" id="abertura" aria-labelledby="titulo">
+  <div class="ceu" data-prof="0.15"></div>
+  <div class="horizonte" data-prof="0.3">
+    <svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#0c1019" d="M0 120 Q60 70 110 100 T220 90 T330 110 Q380 60 450 95 T600 85 T760 100 Q820 50 900 90 T1040 80 T1200 100 V200 H0Z"/><path fill="#090c13" d="M0 150 Q90 120 180 140 T380 135 T600 145 T820 130 T1020 142 T1200 135 V200 H0Z"/></svg>
+  </div>
+  <div class="tela-wrap" id="telaWrap" data-prof="0.5">
+    <div class="tela">
+      <div class="filme"><img src="img/tela-burger.webp" alt="Hambúrguer duplo com queijo derretido, foto ilustrativa" width="1600" height="900" fetchpriority="high"></div>
+      <div class="titulo"><h1 id="titulo" class="cond"><span>Drive</span><span class="b2">Burguer</span></h1></div>
+      <p class="legenda">Hambúrguer em Uvaranas, Ponta Grossa.</p>
+      <div class="tremula"></div><div class="risco" id="risco"></div>
+    </div>
+    <div class="postes"><i></i><i></i></div>
+  </div>
+  <div class="feixe"><canvas id="poeira" aria-hidden="true"></canvas></div>
+  <div class="carros" data-prof="0.7">
+    <svg viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <g fill="#05070b">
+        <path d="M40 150 C48 112 70 98 112 92 L150 62 C160 54 230 52 252 62 L290 92 C330 96 346 112 350 150Z"/>
+        <path d="M430 150 C436 118 456 104 492 100 L528 74 C540 66 612 64 630 74 L668 100 C700 104 716 118 720 150Z"/>
+        <path d="M820 150 C828 110 852 96 896 90 L930 58 C944 50 1014 48 1036 58 L1074 90 C1114 94 1132 110 1136 150Z"/>
+      </g>
+      <g fill="#e3262b"><rect x="52" y="116" width="16" height="5" rx="2"/><rect x="326" y="116" width="16" height="5" rx="2"/><rect x="440" y="120" width="14" height="5" rx="2"/><rect x="698" y="120" width="14" height="5" rx="2"/><rect x="832" y="114" width="16" height="5" rx="2"/><rect x="1110" y="114" width="16" height="5" rx="2"/></g>
+    </svg>
+  </div>
+  <div class="cabine" id="cabine">
+    <svg class="moldura" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="gPainel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12151b"/><stop offset="1" stop-color="#050608"/></linearGradient></defs>
+      <path fill="#040507" fill-rule="evenodd" d="M0 0H1000V1000H0Z M70 78 Q500 18 930 78 L985 760 Q500 735 15 760Z"/>
+      <path fill="url(#gPainel)" d="M0 760 Q500 712 1000 760 V1000 H0Z"/>
+      <path fill="none" stroke="#1d222b" stroke-width="3" d="M70 78 Q500 18 930 78 L985 760 Q500 735 15 760Z"/>
+      <path fill="none" stroke="rgba(255,233,184,.08)" stroke-width="2" d="M0 768 Q500 722 1000 768"/>
+    </svg>
+    <div class="retrovisor"><div class="espelho"></div>
+      <div class="cheirinho" id="cheirinho" aria-hidden="true"><i class="fio"></i><svg class="logo-cheiro" viewBox="0 0 200 200"></svg></div>
+    </div>
+    <div class="painel">
+      <svg class="gauge logo-painel" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <div class="acoes">
+        <div class="hoje" id="hojeTxt">Das <b>18h</b> às <b>23h</b></div>
+        <div class="linha">
+          <a class="btn btn-agulha" href="#cartaz">Ver o que tem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn btn-linha" data-zap href="https://wa.me/554299885409" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-zap"/></svg>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dica-rolar">Role</div>
+  <div class="escurece" id="escurece"></div>
+</section>
+</div>
+
+<!-- 2. EM CARTAZ -->
+<div class="cartaz-trilho" id="cartaz">
+<section class="cartaz" aria-labelledby="t-cartaz">
+  <div class="letreiro">
+    <div class="placa"><h2 id="t-cartaz" class="cond">Em cartaz</h2></div>
+    <p>Role e o filme passa: cada quadro é um lanche. <b>Lanches, fotos e descrições de exemplo</b>: o cardápio da casa entra aqui.</p>
+  </div>
+  <div class="cena-cartaz">
+    <div class="tela2" id="tela2"><span class="contador" id="contador">Quadro 1 / 7</span><span class="selo">Foto ilustrativa</span><span class="luzm"></span></div>
+    <div class="info" id="info">
+      <div class="troca">
+        <div class="sessao" id="sessao">Sessão 1</div>
+        <h3 class="cond" id="nomeItem">Clássico</h3>
+        <p class="desc" id="descItem"></p>
+        <div class="preco" id="precoItem">Preço a confirmar<small>Exemplo: o Drive confirma no WhatsApp</small></div>
+      </div>
+      <button class="btn btn-agulha btn-por" id="porBandeja" type="button">Pôr na bandeja</button>
+    </div>
+  </div>
+  <div class="pelicula" aria-label="Quadros do filme: toque pra ir até o lanche"><div class="fita" id="fita"></div><div class="gate"></div></div>
+</section>
+</div>
+
+<!-- 3. BANDEJA -->
+<section class="secao bandeja" id="bandeja" aria-labelledby="t-bandeja">
+  <div class="cab cedo">
+    <div class="sobre">Pedido</div>
+    <h2 class="cond" id="t-bandeja">Monte a bandeja.</h2>
+    <p>Escolha os lanches, confira e pisque o farol: o pedido sai pronto pro WhatsApp do Drive Burguer.</p>
+  </div>
+  <div class="grade-bandeja">
+    <div class="cedo">
+      <div class="janela" id="janela">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gVidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3445" stop-opacity=".7"/><stop offset=".45" stop-color="#5b6a85" stop-opacity=".35"/><stop offset=".46" stop-color="#1c2230" stop-opacity=".6"/><stop offset="1" stop-color="#121722" stop-opacity=".8"/></linearGradient>
+            <linearGradient id="gPorta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2028"/><stop offset="1" stop-color="#0b0d12"/></linearGradient>
+            <linearGradient id="gCromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f2ee"/><stop offset=".45" stop-color="#9da3ad"/><stop offset=".55" stop-color="#50565f"/><stop offset="1" stop-color="#c9ccd2"/></linearGradient>
+            <linearGradient id="gBandeja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dce1"/><stop offset="1" stop-color="#7b818b"/></linearGradient>
+          </defs>
+          <!-- coluna e moldura da janela -->
+          <path d="M40 470 V120 Q48 52 130 46 H600 V470Z" fill="url(#gPorta)"/>
+          <path d="M70 300 V128 Q78 80 140 76 H600 V300Z" fill="#06080c"/>
+          <path d="M70 300 V128 Q78 80 140 76 H600" fill="none" stroke="url(#gCromo)" stroke-width="5"/>
+          <!-- tela do drive-in vista pela janela -->
+          <rect x="236" y="100" width="300" height="122" fill="#fff1d2" opacity=".1"/><image id="telaJanela" x="240" y="104" width="292" height="116" preserveAspectRatio="xMidYMid slice" opacity=".55"/><path d="M238 222 L170 300 H600 V250Z" fill="#fff1d2" opacity=".04"/>
+          <!-- vidro abaixado -->
+          <rect x="74" y="232" width="526" height="70" fill="url(#gVidro)"/>
+          <rect x="74" y="230" width="526" height="4" fill="#9aa3b2" opacity=".8"/>
+          <!-- porta -->
+          <rect x="40" y="300" width="560" height="170" fill="url(#gPorta)"/>
+          <rect x="40" y="300" width="560" height="6" fill="url(#gCromo)"/>
+          <path d="M90 392 H330" stroke="#272c36" stroke-width="2"/>
+          <rect x="360" y="384" width="80" height="14" rx="7" fill="url(#gCromo)"/>
+          <!-- braço da bandeja -->
+          <path d="M150 268 L210 360 H250 L200 268Z" fill="#6b717b"/>
+          <path d="M470 268 L420 360 H380 L430 268Z" fill="#6b717b"/>
+          <!-- gancho no vidro -->
+          <rect x="140" y="222" width="340" height="16" rx="3" fill="url(#gCromo)"/>
+          <!-- bandeja -->
+          <path d="M96 236 H524 L560 266 Q562 276 548 276 H72 Q58 276 60 266Z" fill="url(#gBandeja)"/>
+          <path d="M72 276 H548 V286 Q548 292 540 292 H80 Q72 292 72 286Z" fill="#565c66"/>
+          <path d="M110 240 H510" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+        </svg>
+        <div class="vazio-msg">A bandeja tá vazia.<br>Toque num lanche aqui embaixo.</div>
+        <div class="itens" id="itens"></div>
+      </div>
+      <div class="cardapio-rapido" id="rapido" aria-label="Adicionar à bandeja"></div>
+    </div>
+
+    <form class="ticket cedo" id="ticket" novalidate>
+      <h3 class="cond">Seu pedido <small id="qtdTxt">0 itens</small></h3>
+      <ul class="linhas" id="linhas"></ul>
+      <div class="campos">
+        <label>Seu nome<input id="fNome" name="nome" autocomplete="given-name" placeholder="Como te chamamos?" maxlength="40"></label>
+        <div class="modo" role="radiogroup" aria-label="Como você quer receber">
+          <label><input type="radio" name="modo" value="Retirada" checked><span>Retirar</span></label>
+          <label><input type="radio" name="modo" value="Entrega"><span>Entrega</span></label>
+        </div>
+        <label class="endereco" id="fEndWrap">Endereço da entrega<input id="fEnd" name="endereco" autocomplete="street-address" placeholder="Rua, número e bairro" maxlength="120"></label>
+        <label>Observação (opcional)<textarea id="fObs" name="obs" placeholder="Ex.: sem cebola" maxlength="200"></textarea></label>
+      </div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="btn btn-agulha farol-btn" id="farolBtn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 5C5 5 3 8.5 3 12s2 7 7 7c1.6 0 2-1 2-7s-.4-7-2-7Z"/><path d="M15 8h6M15 12h7M15 16h6"/></svg>Piscar o farol e pedir</button>
+      <p class="aviso">Abre o WhatsApp com a mensagem pronta. Preço, entrega e tempo de preparo, o Drive confirma por lá.</p>
+      <div class="obrigado" id="obrigado">
+        <h4>Farol piscado!</h4>
+        <p id="obgTxt">Seu pedido foi pro WhatsApp. Agora é só enviar a mensagem por lá.</p>
+        <div class="linha"><a class="btn btn-linha" id="abrirDeNovo" href="#" target="_blank" rel="noopener">Abrir de novo</a><button class="btn btn-linha" id="novoPedido" type="button">Novo pedido</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 4. ONDE FICA -->
+<section class="secao onde" id="onde" aria-labelledby="t-onde">
+  <div class="cab cedo">
+    <div class="sobre">Horário e endereço</div>
+    <h2 class="cond" id="t-onde">A sessão começa às 18h.</h2>
+  </div>
+  <div class="grade-onde">
+    <div class="relogio cedo">
+      <svg id="relogioSvg" class="logo-horas" viewBox="0 0 200 200" role="img" aria-label="Relógio do horário: das 18h às 23h"></svg>
+      <div class="agora" id="agora"></div>
+    </div>
+    <div class="cedo">
+      <div class="dados">
+        <div class="dado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <div><b>Av. General Carlos Cavalcanti, 85</b><span>Uvaranas · Ponta Grossa, PR · 84025-000</span>
+          <div class="linha"><a class="btn btn-linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenida%20General%20Carlos%20Cavalcanti%2085%2C%20Uvaranas%2C%20Ponta%20Grossa%20-%20PR%2C%2084025-000" target="_blank" rel="noopener">Como chegar</a></div></div></div>
+        <div class="dado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>18h às 23h</b><span id="diasTxt">Horário do perfil. Dias da semana a confirmar.</span></div></div>
+        <div class="dado"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-zap"/></svg>
+          <div><b><a href="https://wa.me/554299885409" data-zap target="_blank" rel="noopener">(42) 9988-5409</a></b><span>WhatsApp · responde rapidinho</span>
+          <div class="linha"><a class="btn btn-agulha" href="https://wa.me/554299885409" data-zap target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn btn-linha" href="tel:+554299885409">Ligar</a></div></div></div>
+      </div>
+      <div class="mapa" id="mapa">
+        <div><button class="btn btn-linha" id="verMapa" type="button">Ver no mapa</button><p>O mapa do Google só carrega se você tocar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="in">
+    <svg class="logo logo-rodape" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <p><b>Drive Burguer</b>Av. General Carlos Cavalcanti, 85 · Uvaranas · Ponta Grossa, PR<br>18h às 23h · WhatsApp (42) 9988-5409</p>
+    <div class="peq"><a href="privacidade.html">Privacidade</a><span>Fotos ilustrativas</span><span>Site por GuDev</span></div>
+  </div>
+</footer>
+
+<a class="barra-pedido" id="barraPedido" href="#bandeja" aria-label="Ver bandeja"><span id="barraTxt">Bandeja · 0 itens</span><b>Pedir</b></a>
+<a class="zap" href="https://wa.me/554299885409" data-zap target="_blank" rel="noopener" aria-label="Chamar o Drive Burguer no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-zap"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-zap" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .8.8-2.95-.2-.3a8.2 8.2 0 1 1 6.9 3.78Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43l-.75-1.8c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.85 2.03 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28Z"/></symbol></svg>
+
+<!-- imagens usadas pelo JS (ficam aqui pra entrar na prévia de arquivo único) -->
+<div hidden id="banco">
+  <img data-id="classico" data-q src="img/q-classico.webp" alt=""><img data-id="classico" data-r src="img/r-classico.webp" alt="">
+  <img data-id="cheddar" data-q src="img/q-cheddar.webp" alt=""><img data-id="cheddar" data-r src="img/r-cheddar.webp" alt="">
+  <img data-id="smash" data-q src="img/q-smash.webp" alt=""><img data-id="smash" data-r src="img/r-smash.webp" alt="">
+  <img data-id="salada" data-q src="img/q-salada.webp" alt=""><img data-id="salada" data-r src="img/r-salada.webp" alt="">
+  <img data-id="especial" data-q src="img/q-especial.webp" alt=""><img data-id="especial" data-r src="img/r-especial.webp" alt="">
+  <img data-id="cogumelos" data-q src="img/q-cebola.webp" alt=""><img data-id="cogumelos" data-r src="img/r-cebola.webp" alt="">
+  <img data-id="batata" data-q src="img/q-batata.webp" alt="">
+</div>
+
+<script>
+/* ===================== DADOS · TROQUE AQUI ===================== */
+const CONFIG = {
+  whatsapp: '554299885409',          // só números, com 55
+  abre: 18, fecha: 23,               // horário do perfil do WhatsApp
+  dias: null,                        // ex.: [2,3,4,5,6,0] (0 = domingo). null = dias a confirmar (não mostra "aberto agora")
+  entrega: null                      // true/false quando confirmar; null = pergunta a preferência e o Drive confirma
+};
+// preco: número em reais ou null ("a confirmar"). exemplo: true mostra "exemplo" (lanche ainda não confirmado pela casa)
+const CARDAPIO = [
+  {id:'classico',  nome:'Clássico',          desc:'Pão com gergelim, carne, queijo, alface e tomate.',        preco:null, exemplo:true},
+  {id:'cheddar',   nome:'Cheddar & Bacon',   desc:'Carne, cheddar derretido, bacon e alface.',                preco:null, exemplo:true},
+  {id:'smash',     nome:'Smash Duplo',       desc:'Duas carnes prensadas na chapa, queijo e tomate.',         preco:null, exemplo:true},
+  {id:'salada',    nome:'Salada',            desc:'Carne, queijo, alface, tomate, picles e cebola roxa.',     preco:null, exemplo:true},
+  {id:'especial',  nome:'Especial da Casa',  desc:'Pão escuro, carne, molho da casa e folhas.',               preco:null, exemplo:true},
+  {id:'cogumelos', nome:'Cogumelos',         desc:'Carne, queijo, cogumelos, cebola dourada e repolho roxo.', preco:null, exemplo:true},
+  {id:'batata',    nome:'Batata frita',      desc:'Porção de batata frita crocante.',                         preco:null, exemplo:true}
+];
+/* =============================================================== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toque = matchMedia('(hover: none)').matches;
+const banco = {};
+$$('#banco img').forEach(im => { const b = banco[im.dataset.id] ||= {}; if (im.hasAttribute('data-q')) b.q = im.getAttribute('src'); else b.r = im.getAttribute('src'); });
+const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+const zapURL = txt => 'https://wa.me/' + CONFIG.whatsapp + (txt ? '?text=' + encodeURIComponent(txt) : '');
+$$('[data-zap]').forEach(a => a.href = zapURL('Olá, Drive Burguer! Vim pelo site.'));
+
+/* ---------- o logo (velocímetro) em SVG, reaproveitado em 5 lugares ---------- */
+function logoSVG({rotulos = [20, 40, 60, 80, 100, 120, 140], v = .58, id = 'l', texto = true} = {}) {
+  const C = 100, P = (r, t) => [C + r * Math.cos(t), C - r * Math.sin(t)];
+  let s = `<defs><clipPath id="${id}c"><circle cx="100" cy="100" r="91"/></clipPath><clipPath id="${id}m"><rect x="0" y="0" width="200" height="101"/></clipPath></defs>`;
+  s += `<circle cx="100" cy="100" r="98" fill="#0d0d0d"/><circle cx="100" cy="100" r="91" fill="#fbfaf7"/>`;
+  s += `<g clip-path="url(#${id}c)"><g clip-path="url(#${id}m)">`;
+  // anel raiado (as "ranhuras" do logo)
+  let raios = '';
+  for (let i = 0; i <= 90; i++) { const t = Math.PI * i / 90; const [x1, y1] = P(74, t), [x2, y2] = P(92, t); raios += `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`; }
+  s += `<path d="${raios}" stroke="#151515" stroke-width="1.1"/>`;
+  s += `<circle cx="100" cy="100" r="74" fill="#fbfaf7"/>`;
+  // números
+  rotulos.forEach((n, i) => { const t = Math.PI * (1 - (i + .5) / rotulos.length * .96 - .02); const [x, y] = P(64, t);
+    s += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-family="Barlow C, Arial Narrow, sans-serif" font-weight="800" font-size="${rotulos.length > 6 ? 11 : 13}" fill="#151515" transform="rotate(${(90 - t * 180 / Math.PI).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})">${n}</text>`; });
+  // marcações
+  let m = '';
+  for (let i = 0; i <= 24; i++) { const t = Math.PI * i / 24; const L = i % 4 === 0 ? 9 : 5; const [x1, y1] = P(52, t), [x2, y2] = P(52 - L, t); m += `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`; }
+  s += `<path d="${m}" stroke="#151515" stroke-width="2.6" stroke-linecap="round"/>`;
+  s += `<circle cx="100" cy="100" r="38" fill="#c9c9c9"/>`;
+  s += `</g>`;
+  s += `<rect x="0" y="100" width="200" height="4" fill="#151515"/>`;
+  if (texto) {
+    s += `<text x="100" y="146" text-anchor="middle" font-family="Barlow C, Arial Narrow, sans-serif" font-weight="800" font-size="50" letter-spacing="1" fill="#151515">DRIVE</text>`;
+    s += `<text x="100" y="172" text-anchor="middle" font-family="Barlow C, Arial Narrow, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5" fill="#151515">BURGUER</text>`;
+  }
+  s += `</g>`;
+  // ponteiro
+  s += `<g class="agulha" style="transform-box:view-box;transform-origin:100px 100px;transition:transform 1.6s cubic-bezier(.2,.9,.25,1.1);transform:rotate(${((v - .5) * 180).toFixed(1)}deg)"><path d="M98.4 104 L100 16 L101.6 104Z" fill="#e3262b"/><circle cx="100" cy="100" r="4.5" fill="#151515"/></g>`;
+  return s;
+}
+const montaLogo = (sel, op) => $$(sel).forEach((el, i) => el.innerHTML = logoSVG({...op, id: sel.replace(/\W/g, '') + i}));
+montaLogo('.logo-mini'); montaLogo('.logo-cheiro'); montaLogo('.logo-painel'); montaLogo('.logo-rodape');
+montaLogo('.logo-horas', {rotulos: ['18h', '19h', '20h', '21h', '22h', '23h'], v: 0, texto: true});
+const girar = (svg, v) => { const g = svg.querySelector('.agulha'); if (g) g.style.transform = `rotate(${((v - .5) * 180).toFixed(1)}deg)`; };
+
+/* ---------- horário ---------- */
+function agoraInfo() {
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+  const dentro = h >= CONFIG.abre && h < CONFIG.fecha;
+  const diaOk = CONFIG.dias ? CONFIG.dias.includes(d.getDay()) : null;
+  return {d, h, dentro, diaOk};
+}
+(function hojeTopo() {
+  const {dentro, diaOk} = agoraInfo();
+  if (diaOk === true && dentro) $('#hojeTxt').innerHTML = '<i></i>Aberto agora · até as <b>23h</b>';
+  else if (diaOk === true) $('#hojeTxt').innerHTML = 'Hoje, das <b>18h</b> às <b>23h</b>';
+  if (CONFIG.dias) {
+    const nomes = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    $('#diasTxt').textContent = CONFIG.dias.length === 7 ? 'Todos os dias.' : CONFIG.dias.map(i => nomes[i]).join(', ') + '.';
+  }
+})();
+
+/* ---------- contagem de filme ---------- */
+(function lider() {
+  const L = $('#lider');
+  if (reduz || sessionStorage.getItem('drive-lider')) { L.remove(); return iniciaAbertura(); }
+  sessionStorage.setItem('drive-lider', '1');
+  const num = $('.num', L), varre = $('.varre', L);
+  const T0 = performance.now(), DUR = 560, N = 3;
+  let fim = false;
+  const acaba = () => { if (fim) return; fim = true; L.classList.add('fim'); iniciaAbertura(); setTimeout(() => L.remove(), 600); };
+  L.addEventListener('click', acaba);
+  (function q(t) { if (fim) return;
+    const e = t - T0, i = Math.floor(e / DUR);
+    if (i >= N) return acaba();
+    num.textContent = N - i; varre.style.setProperty('--a', ((e % DUR) / DUR * 360).toFixed(1) + 'deg');
+    requestAnimationFrame(q); })(T0);
+})();
+
+/* ---------- abertura: poeira no feixe, risco, cheirinho, rolagem ---------- */
+function iniciaAbertura() {
+  const agulhaPainel = $('.logo-painel');
+  if (agulhaPainel) { girar(agulhaPainel, 0); setTimeout(() => girar(agulhaPainel, 1), 150); setTimeout(() => girar(agulhaPainel, .58), 1250); }
+}
+const AB = $('#abertura'), cv = $('#poeira'), cx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, graos = [], abVisivel = true;
+function medePoeira() {
+  DPR = Math.min(devicePixelRatio || 1, 2); W = AB.clientWidth; H = AB.clientHeight;
+  cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const n = W < 700 ? 70 : 140;
+  graos = Array.from({length: n}, () => ({t: Math.random(), u: Math.random() * 2 - 1, v: .2 + Math.random() * .8, r: .4 + Math.random() * 1.6, f: Math.random() * 6.28}));
+}
+medePoeira(); addEventListener('resize', medePoeira);
+const mouse = {x: .5, y: .5, vx: 0, px: .5};
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth; mouse.y = e.clientY / innerHeight; }, {passive: true});
+new IntersectionObserver(([e]) => abVisivel = e.isIntersecting).observe(AB);
+// pêndulo do cheirinho
+const ch = $('#cheirinho'); const pend = {a: .25, w: 0};
+let ultimoScroll = scrollY, arrasto = null;
+ch.addEventListener('pointerdown', e => { arrasto = e.clientX; ch.setPointerCapture(e.pointerId); });
+ch.addEventListener('pointermove', e => { if (arrasto != null) { pend.w += (e.clientX - arrasto) * .004; arrasto = e.clientX; } });
+ch.addEventListener('pointerup', () => arrasto = null);
+ch.addEventListener('click', () => pend.w += (Math.random() > .5 ? 1 : -1) * .9);
+const risco = $('#risco'), telaWrap = $('#telaWrap'), cabine = $('#cabine'), esc = $('#escurece');
+const camadas = $$('[data-prof]', AB);
+let tPrev = performance.now(), pRol = 0;
+function quadroAbertura(t) {
+  requestAnimationFrame(quadroAbertura);
+  const dt = Math.min(.05, (t - tPrev) / 1000); tPrev = t;
+  // pêndulo: mouse e rolagem empurram
+  const dvx = mouse.x - mouse.px; mouse.px = mouse.x;
+  const ds = scrollY - ultimoScroll; ultimoScroll = scrollY;
+  pend.w += (-9 * Math.sin(pend.a) - 1.1 * pend.w) * dt - dvx * 6 - ds * .0025;
+  if (toque && !reduz) pend.w += Math.sin(t / 900) * .02 * dt * 60 * .02;
+  pend.a += pend.w * dt; pend.a = Math.max(-1.1, Math.min(1.1, pend.a));
+  if (!abVisivel) return;
+  ch.style.transform = `rotate(${(-pend.a * 57.3).toFixed(2)}deg)`;
+  // rolagem: a câmera "anda" pra dentro da tela
+  const trilho = AB.parentElement, alt = trilho.offsetHeight - innerHeight;
+  const p = Math.max(0, Math.min(1, -trilho.getBoundingClientRect().top / alt)); pRol = p;
+  const e = p * p * (3 - 2 * p);
+  cabine.style.transform = `scale(${1 + e * 1.6})`; cabine.style.opacity = (1 - Math.max(0, e - .45) * 2.2).toFixed(3);
+  const mx = reduz ? 0 : (mouse.x - .5), my = reduz ? 0 : (mouse.y - .5);
+  camadas.forEach(c => { const k = +c.dataset.prof; const s = c === telaWrap ? 1 + e * .35 : 1 + e * k * .3;
+    c.style.transform = (c === telaWrap ? 'translateX(-50%) ' : '') + `translate(${(-mx * k * 22).toFixed(1)}px,${(-my * k * 12 + e * k * -30).toFixed(1)}px) scale(${s.toFixed(3)})`; });
+  esc.style.opacity = Math.max(0, (p - .72) / .28).toFixed(3);
+  // risco de película de vez em quando
+  if (!reduz && Math.random() < .015) { risco.style.left = (10 + Math.random() * 80) + '%'; risco.style.opacity = .5; }
+  else risco.style.opacity = Math.max(0, parseFloat(risco.style.opacity || 0) - .08);
+  // poeira no feixe (o projetor fica atrás de você, embaixo; o feixe abre até a tela)
+  cx.clearRect(0, 0, W, H);
+  const r = telaWrap.getBoundingClientRect(), ar = AB.getBoundingClientRect();
+  const sx0 = r.left - ar.left, sx1 = r.right - ar.left, sy0 = r.top - ar.top, sy1 = sy0 + r.width * 9 / 16;
+  const ox = W * .5 + mx * 40, oy = H * 1.08;
+  const g = cx.createLinearGradient(ox, oy, ox, sy0);
+  g.addColorStop(0, 'rgba(255,233,184,.16)'); g.addColorStop(1, 'rgba(255,233,184,.015)');
+  cx.fillStyle = g; cx.beginPath(); cx.moveTo(ox - 8, oy); cx.lineTo(sx0, sy0); cx.lineTo(sx1, sy0); cx.lineTo(sx1, sy1); cx.lineTo(ox + 8, oy); cx.closePath(); cx.fill();
+  cx.fillStyle = '#ffeccc';
+  for (const q of graos) {
+    if (!reduz) { q.t += dt * .012 * q.v; q.f += dt; if (q.t > 1) q.t = 0; }
+    const k = .08 + q.t * .92; // distância do projetor até a tela
+    const bx = ox + ((sx0 + sx1) / 2 - ox) * k + q.u * (sx1 - sx0) / 2 * k + Math.sin(q.f * .7) * 6;
+    const by = oy + ((sy0 + sy1) / 2 - oy) * k + Math.cos(q.f * .5) * 8 + q.u * (sy1 - sy0) * .3 * k;
+    cx.globalAlpha = (.25 + .55 * Math.abs(Math.sin(q.f * .9))) * (1 - k * .5);
+    cx.beginPath(); cx.arc(bx, by, q.r, 0, 6.283); cx.fill();
+  }
+  cx.globalAlpha = 1;
+}
+requestAnimationFrame(quadroAbertura);
+
+/* ---------- topo fixo ---------- */
+const topo = $('#topo');
+const atualizaTopo = () => topo.classList.toggle('solido', scrollY > innerHeight * .9);
+addEventListener('scroll', atualizaTopo, {passive: true}); atualizaTopo();
+
+/* ---------- 2. em cartaz: a rolagem passa o filme ---------- */
+const N = CARDAPIO.length, fita = $('#fita'), tela2 = $('#tela2'), trilhoC = $('#cartaz');
+trilhoC.style.height = `calc(100svh + ${N * 55}vh)`;
+fita.innerHTML = CARDAPIO.map((it, i) => `<button type="button" data-i="${i}" aria-label="${it.nome}"><img src="${banco[it.id].q}" alt="" loading="lazy"><span>${it.nome}</span></button>`).join('');
+const quadros = $$('button', fita);
+quadros.forEach(b => b.addEventListener('click', () => {
+  const i = +b.dataset.i, alt = trilhoC.offsetHeight - innerHeight;
+  scrollTo({top: trilhoC.offsetTop + alt * (i + .5) / N, behavior: reduz ? 'auto' : 'smooth'});
+}));
+let ativo = -1, imgAtual = null;
+function mostraQuadro(i) {
+  if (i === ativo) return; const ant = ativo; ativo = i;
+  const it = CARDAPIO[i];
+  const im = new Image(); im.className = 'q' + (ant >= 0 && !reduz ? ' entra' : ''); im.src = banco[it.id].q; im.alt = it.nome + (it.exemplo ? ', foto ilustrativa' : '');
+  tela2.prepend(im);
+  const velho = imgAtual; imgAtual = im;
+  setTimeout(() => velho && velho.remove(), 450);
+  $('#contador').textContent = `Quadro ${i + 1} / ${N}`;
+  quadros.forEach((b, k) => b.classList.toggle('on', k === i));
+  const info = $('#info'); info.classList.add('mudando');
+  setTimeout(() => {
+    $('#sessao').textContent = 'Sessão ' + (i + 1) + (it.exemplo ? ' · exemplo' : '');
+    $('#nomeItem').textContent = it.nome; $('#descItem').textContent = it.desc;
+    $('#precoItem').innerHTML = it.preco != null ? brl(it.preco) : 'Preço a confirmar<small>' + (it.exemplo ? 'Lanche de exemplo: o Drive confirma o cardápio' : 'O Drive confirma no WhatsApp') + '</small>';
+    atualizaBotaoPor(); info.classList.remove('mudando');
+  }, ant < 0 ? 0 : 200);
+}
+function quadroCartaz() {
+  const r = trilhoC.getBoundingClientRect(), alt = trilhoC.offsetHeight - innerHeight;
+  const p = Math.max(0, Math.min(1, -r.top / alt));
+  const f = p * (N - 1);
+  const bw = quadros[0].offsetWidth + 10;
+  fita.style.transform = `translateX(${(fita.parentElement.clientWidth / 2 - quadros[0].offsetLeft - quadros[0].offsetWidth / 2 - f * bw).toFixed(1)}px)`;
+  mostraQuadro(Math.round(f));
+}
+addEventListener('scroll', () => requestAnimationFrame(quadroCartaz), {passive: true}); addEventListener('resize', quadroCartaz); quadroCartaz();
+
+/* ---------- 3. bandeja ---------- */
+const PED = new Map(JSON.parse(localStorage.getItem('drive-bandeja') || '[]'));
+const salva = () => localStorage.setItem('drive-bandeja', JSON.stringify([...PED]));
+const total = () => [...PED.values()].reduce((a, b) => a + b, 0);
+const VAGAS = [[.30, .635, .23], [.52, .625, .24], [.74, .635, .23], [.19, .665, .2], [.41, .675, .21], [.63, .675, .21], [.84, .665, .19]];
+function desenhaBandeja(novo) {
+  const box = $('#itens'); const ids = [...PED.keys()];
+  $('#janela').classList.toggle('cheia', ids.length > 0);
+  // mantém os que já estão, só anima o novo
+  $$('.item-b', box).forEach(el => { if (!PED.has(el.dataset.id)) el.remove(); });
+  ids.forEach((id, k) => {
+    let el = box.querySelector(`[data-id="${id}"]`);
+    const [x, y, w] = VAGAS[k % VAGAS.length];
+    if (!el) {
+      el = document.createElement('div'); el.className = 'item-b'; el.dataset.id = id;
+      el.innerHTML = id === 'batata'
+        ? `<div class="barco"><div class="batata"><img src="${banco.batata.q}" alt=""></div><div class="papel"></div></div><span class="qt"></span>`
+        : `<img src="${banco[id].r}" alt=""><span class="qt"></span>`;
+      box.appendChild(el);
+    }
+    el.style.setProperty('--x', x * 100 + '%'); el.style.setProperty('--y', y * 100 + '%'); el.style.setProperty('--w', w * 100 + '%');
+    el.style.zIndex = Math.round(y * 100);
+    const q = PED.get(id); const qt = el.querySelector('.qt'); qt.textContent = '×' + q; qt.style.display = q > 1 ? '' : 'none';
+    if (id === novo && !reduz) { el.classList.remove('cai'); void el.offsetWidth; el.classList.add('cai'); }
+  });
+  // ticket
+  const ul = $('#linhas');
+  ul.innerHTML = ids.length ? ids.map(id => { const it = CARDAPIO.find(c => c.id === id);
+    return `<li><div class="n">${it.nome}<small>${it.preco != null ? brl(it.preco) : 'preço a confirmar'}${it.exemplo ? ' · exemplo' : ''}</small></div>
+      <div class="passo"><button type="button" data-menos="${id}" aria-label="Tirar um ${it.nome}">−</button><output>${PED.get(id)}</output><button type="button" data-mais="${id}" aria-label="Mais um ${it.nome}">+</button></div></li>`; }).join('')
+    : '<li class="vazia">Nada ainda. Escolha um lanche na tela ou aqui do lado.</li>';
+  const n = total();
+  $('#qtdTxt').textContent = n === 1 ? '1 item' : n + ' itens';
+  $('#contaTopo').textContent = n; $('#barraTxt').textContent = 'Bandeja · ' + (n === 1 ? '1 item' : n + ' itens');
+  atualizaBarra(); atualizaBotaoPor();
+}
+function poe(id, delta = 1) {
+  const q = (PED.get(id) || 0) + delta;
+  if (q <= 0) PED.delete(id); else PED.set(id, Math.min(20, q));
+  salva(); desenhaBandeja(delta > 0 && q === 1 ? id : null);
+  if (delta > 0) { const b = $('#topoBandeja'); b.classList.remove('pulo'); void b.offsetWidth; b.classList.add('pulo'); }
+}
+$('#linhas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.mais) poe(b.dataset.mais, 1); if (b.dataset.menos) poe(b.dataset.menos, -1); });
+$('#rapido').innerHTML = CARDAPIO.map(it => `<button type="button" data-add="${it.id}"><img src="${banco[it.id].q}" alt="" loading="lazy"><span><b>${it.nome}</b><small>+ pôr na bandeja</small></span></button>`).join('');
+$('#rapido').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) poe(b.dataset.add, 1); });
+function atualizaBotaoPor() {
+  if (ativo < 0) return; const it = CARDAPIO[ativo], q = PED.get(it.id) || 0, b = $('#porBandeja');
+  b.classList.toggle('ok', q > 0); b.textContent = q > 0 ? `Na bandeja (${q}) · mais um` : 'Pôr na bandeja';
+}
+$('#porBandeja').addEventListener('click', () => poe(CARDAPIO[ativo].id, 1));
+// barra do pedido (aparece quando tem item e a bandeja não está na tela)
+let bandejaNaTela = false;
+new IntersectionObserver(([e]) => { bandejaNaTela = e.isIntersecting; atualizaBarra(); }, {threshold: .15}).observe($('#bandeja'));
+function atualizaBarra() {
+  $('#barraPedido').classList.toggle('on', total() > 0 && !bandejaNaTela && scrollY > innerHeight * .5);
+  const fimCartaz = trilhoC.offsetTop + trilhoC.offsetHeight - innerHeight;
+  $('.zap').classList.toggle('fora', scrollY < innerHeight * .6 || (innerWidth < 860 && scrollY < fimCartaz));
+}
+addEventListener('scroll', atualizaBarra, {passive: true});
+// retirada / entrega
+$$('input[name=modo]').forEach(r => r.addEventListener('change', () => $('#fEndWrap').classList.toggle('on', $('input[name=modo]:checked').value === 'Entrega')));
+if (CONFIG.entrega === false) $('.modo').style.display = 'none';
+$('#fNome').value = localStorage.getItem('drive-nome') || '';
+function mensagem() {
+  const linhas = [...PED].map(([id, q]) => { const it = CARDAPIO.find(c => c.id === id); return `• ${q}x ${it.nome}` + (it.preco != null ? ` (${brl(it.preco * q)})` : ''); });
+  const modo = $('input[name=modo]:checked').value;
+  let t = `Olá, Drive Burguer! Montei meu pedido pelo site:\n\n${linhas.join('\n')}\n\n`;
+  t += `Nome: ${$('#fNome').value.trim()}\n`;
+  t += modo === 'Entrega' ? `Entrega: ${$('#fEnd').value.trim()}\n` : 'Vou retirar no Drive.\n';
+  if ($('#fObs').value.trim()) t += `Obs.: ${$('#fObs').value.trim()}\n`;
+  t += '\nPode me confirmar o valor e o tempo?';
+  return t;
+}
+$('#ticket').addEventListener('submit', e => {
+  e.preventDefault();
+  const erro = $('#erro'); erro.textContent = '';
+  if (!total()) { erro.textContent = 'Põe pelo menos um lanche na bandeja.'; return; }
+  if (!$('#fNome').value.trim()) { erro.textContent = 'Fala seu nome pra gente chamar.'; $('#fNome').focus(); return; }
+  if ($('input[name=modo]:checked').value === 'Entrega' && !$('#fEnd').value.trim()) { erro.textContent = 'Falta o endereço da entrega.'; $('#fEnd').focus(); return; }
+  localStorage.setItem('drive-nome', $('#fNome').value.trim());
+  const url = zapURL(mensagem());
+  window.open(url, '_blank', 'noopener');           // abre no próprio clique (sem bloqueio de pop-up)
+  const f = $('#farois'); f.classList.remove('pisca'); void f.offsetWidth; f.classList.add('pisca');
+  $('#abrirDeNovo').href = url;
+  $('#obgTxt').textContent = `Valeu, ${$('#fNome').value.trim()}! O pedido foi pro WhatsApp do Drive: é só enviar a mensagem por lá.`;
+  $('#farolBtn').style.display = 'none'; $('#obrigado').classList.add('on');
+});
+$('#novoPedido').addEventListener('click', () => { PED.clear(); salva(); desenhaBandeja(); $('#fObs').value = ''; $('#obrigado').classList.remove('on'); $('#farolBtn').style.display = ''; });
+$('#telaJanela').setAttribute('href', $('.tela .filme img').getAttribute('src'));
+desenhaBandeja();
+
+/* ---------- 4. relógio do horário (o logo vira relógio) ---------- */
+const rel = $('#relogioSvg');
+function atualizaRelogio() {
+  const {d, h, dentro, diaOk} = agoraInfo();
+  const hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const v = dentro ? (h - CONFIG.abre) / (CONFIG.fecha - CONFIG.abre) : 0;
+  girar(rel, v);
+  let txt;
+  if (dentro && diaOk === true) txt = 'Aberto agora · fecha às 23h';
+  else if (dentro) txt = 'Dentro do horário (18h às 23h)';
+  else if (h < CONFIG.abre) txt = `Abre às 18h · faltam ${Math.floor(CONFIG.abre - h)}h${String(Math.round((CONFIG.abre - h) % 1 * 60)).padStart(2, '0')}`;
+  else txt = 'Já fechou · volta às 18h';
+  $('#agora').innerHTML = `<b>${hh}</b>${txt}`;
+}
+new IntersectionObserver(([e]) => { if (e.isIntersecting) { girar(rel, 1); setTimeout(atualizaRelogio, 900); } else girar(rel, 0); }, {threshold: .4}).observe(rel);
+setInterval(atualizaRelogio, 30000);
+atualizaRelogio(); girar(rel, 0);
+
+/* ---------- mapa só no clique ---------- */
+$('#verMapa').addEventListener('click', () => {
+  const m = $('#mapa'); m.classList.add('aberto');
+  m.innerHTML = '<iframe title="Mapa: Drive Burguer, Av. General Carlos Cavalcanti, 85, Ponta Grossa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent('Avenida General Carlos Cavalcanti 85, Uvaranas, Ponta Grossa - PR, 84025-000') + '&output=embed"></iframe>';
+});
+
+/* ---------- entradas ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold: .12});
+$$('.cedo').forEach(el => io.observe(el));
+
+/* ---------- microinterações do kit (GD.magnet e GD.tilt, reescritos aqui) ---------- */
+if (!toque && !reduz) {
+  $$('.btn-agulha, .bandeja-btn').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .18).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .25).toFixed(1)}px)`; });
+    b.addEventListener('pointerleave', () => b.style.transform = '');
+  });
+  tela2.classList.add('inclina');
+  tela2.addEventListener('pointermove', e => { const r = tela2.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    tela2.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); tela2.style.setProperty('--rx', ((.5 - y) * 5).toFixed(2) + 'deg');
+    tela2.style.setProperty('--mx', x * 100 + '%'); tela2.style.setProperty('--my', y * 100 + '%'); tela2.style.setProperty('--luz', 1); });
+  tela2.addEventListener('pointerleave', () => { tela2.style.setProperty('--rx', '0deg'); tela2.style.setProperty('--ry', '0deg'); tela2.style.setProperty('--luz', 0); });
+}
+</script>
+</body>
+</html>

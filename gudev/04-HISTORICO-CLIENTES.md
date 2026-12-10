@@ -228,3 +228,8 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - **4.0 redesign completo (09/12/2026, versão principal):** briefing "REDESIGN COMPLETO, Quiet Luxury Medical" colado pelo Davi. Identidade nova (marfim, carvão, verde floresta, bronze; Newsreader + Manrope), topo assimétrico com o retrato tratado como campanha que se abre por uma "incisão", seções 01 a 06, prancha e câmera refinadas, favicon/og/404 novos, sem Lenis. Prévia `renan-varginha-arquivo-unico.html` (490 KB). Somou pendências: **aprovar a manchete** "Precisão na técnica. Clareza em cada conversa.", aprovar os 3 passos da Abordagem e **mandar fotos novas** (retrato 4:5 com luz de janela, foto de ambiente, 2 ou 3 detalhes; especificação no README da pasta).
 - Status: prévia pronta, nada enviado.
 
+
+## Drive Burguer · lead (10/12/2026)
+- Hamburgueria em **Uvaranas, Ponta Grossa-PR** (Av. General Carlos Cavalcanti, 85, CEP 84025-000). WhatsApp **+55 42 9988-5409** ("Responde rapidamente"), horário no perfil **18h às 23h** (dias não informados). Logo: velocímetro com agulha vermelha. Fonte: print do perfil do WhatsApp. Sem cardápio, Instagram ou iFood achados na web.
+- Prévia em `sites/drive-burguer` (conceito drive-in: para-brisa com telão, cheirinho com o logo e velocímetro do painel; "Em cartaz" com a película na rolagem; bandeja na janela + "Piscar o farol e pedir") + `drive-burguer-arquivo-unico.html` (0,89 MB). Cardápio de 7 lanches **de exemplo**, fotos ilustrativas. Pendências no README da pasta.
+- Status: prévia pronta, nada enviado ainda.
