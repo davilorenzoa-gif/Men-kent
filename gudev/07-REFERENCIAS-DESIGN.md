@@ -72,6 +72,8 @@ Pra achar uma referência: buscar o nome entre aspas no Behance ou no Dribbble.
   - NAIL ROOM: escolher serviço e horário em cards.
   - Floranta: verde escuro, nada de rosa clichê.
 - **Barbearia:**
+  - Pente Fino (Profitize): cadeira 3D sob canhão de luz, ferramenta por serviço seguindo o mouse; virou a base da Tribunal (10/12/2026).
+  - Ficha policial (mugshot): régua de altura + placa no peito; virou o "Retrato falado" da Tribunal.
   - SNAPCUT: laranja + título atrás do barbeiro + faixa correndo.
   - BRAVE: tesoura dentro do logo.
   - Barbr: escolha o corte em círculos coloridos (foge do preto e dourado).

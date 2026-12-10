@@ -427,4 +427,5 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Texto desenhado em canvas não quebra linha sozinho:** os 3 itens do para-brisa numa linha passaram da tela em 1024. Medir (`measureText`) e empilhar quando a soma passar de ~90% da largura.
 - **Velocímetro fixo cobre botão no canto de baixo** no celular: seção com botões embaixo à esquerda precisa de `padding-left` pra desviar.
 - **Teste de largura (`largura.js`) recebe `largura url`**, nessa ordem; elemento passando da tela que está dentro de bloco cortado (`overflow:clip`) não é rolagem lateral: conferir `scrollWidth`.
-
+- **`<img width height>` + `aspect-ratio` (10/12/2026, Tribunal):** o atributo `height` vira altura fixa e o `aspect-ratio` do CSS é ignorado (a foto esticou em tira). Sempre `height:auto` junto do `aspect-ratio`.
+- **Foto real pequena do perfil (10/12/2026):** as miniaturas do Facebook que aparecem no print do WhatsApp servem de "prova" real depois de recortadas e ampliadas 4x com `gudev/ferramentas/nitidez_ia.py` (na 1ª vez: `pip install onnx` e `nitidez_ia.py modelo <saida.onnx>`). Ficam boas até ~300 px na tela; pedir as originais.

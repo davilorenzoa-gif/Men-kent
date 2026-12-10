@@ -87,3 +87,5 @@ Vídeo de anúncio do Profitize também serve de referência: dá pra recriar o 
 - Panorama: foto 3:1 correndo de lado com a seção presa, etiquetas que estalam ao entrar.
 - Cards que atravessam a palavra gigante balançando; comanda de papel picotado que "imprime" no fim.
 - Detalhes técnicos que pegaram aqui: `img{height:auto}` (sem isso a altura do atributo estica a foto), deslocamento fixo em CSS com a propriedade `translate` (o GSAP fica com o `transform`), escala inicial 0 pelo `gsap.set` (CSS `scale:0` nunca sai), checar posição no `onUpdate` da animação (não do ScrollTrigger, que vem antes do scrub).
+
+- **Pente Fino → Tribunal Barbearia (10/12/2026):** 1 cópia com ok do Davi (restam 6/10 até 16/12). Aproveitado: pente com fios de luz na abertura, canhão de luz no nome, ferramenta do serviço seguindo o mouse, nav que some. Ficou de fora (não cabia sem material): cadeira 3D (.glb), espelhos dos barbeiros, clube e agendamento em gaveta. Tudo recriado do zero; prompt fora do repo.

@@ -17,6 +17,7 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
 - Feito para converter: **toda seção leva para o WhatsApp**, com mensagem pronta e personalizada.
 
 ## WOWs já usados (não repetir igual; dá pra se inspirar e variar)
+- **Tribunal Barbearia (10/12/2026, lead, `sites/tribunal`):** pente que atravessa a tela deixando 7 fios de luz e martelo de juiz que bate abrindo a sessão; serviços como artigos de lei com a ferramenta seguindo o mouse; "Retrato falado" (cabelo + barba desenhados a lápis em SVG na régua de ficha, segurar o botão, martelo carimba DEFERIDO, pedido pro WhatsApp). Extras: fotos que caem na mesa e levam carimbo "JUNTADA" (arrastáveis), placa que vira.
 - **Daniela · KATSEYE (10/12/2026, fan site):** nome em fonte variável que incha com o grave da música; disco em forma de rosa que toca e faz scratch; "Faça o seu edit" (jogo de ritmo: toque na batida corta a foto e dá cor); capítulos de novela empilhados na rolagem.
 - **Açaí Happy:**
   - a tela enche de açaí em ondas e o mascote pula;

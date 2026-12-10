@@ -234,3 +234,8 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - Hamburgueria em **Uvaranas, Ponta Grossa-PR** (Av. General Carlos Cavalcanti, 85, CEP 84025-000). WhatsApp **+55 42 9988-5409** ("Responde rapidamente"), horário no perfil **18h às 23h** (dias não informados). Logo: velocímetro com agulha vermelha. Fonte: print do perfil do WhatsApp. Sem cardápio, Instagram ou iFood achados na web.
 - Prévia em `sites/drive-burguer` (conceito drive-in: para-brisa com telão, cheirinho com o logo e velocímetro do painel; "Em cartaz" com a película na rolagem; bandeja na janela + "Piscar o farol e pedir") + `drive-burguer-arquivo-unico.html` (0,89 MB). Cardápio de 7 lanches **de exemplo**, fotos ilustrativas. Pendências no README da pasta.
 - Status: prévia pronta, nada enviado ainda.
+
+## Tribunal Barbearia · lead (10/12/2026)
+- **Dados (print do perfil do WhatsApp):** WhatsApp +55 62 9578-2252 ("responde rapidamente"), tribunalbarbearia2018@gmail.com, Facebook "Tribunal da Barba" (107 curtidas), logo "estd. 2018" (pente, tesoura e martelo de juiz). DDD 62 (Goiás), cidade não informada. Perfil diz "aberta 24 horas" (provável erro, não usado). Possível endereço "Av. Bernardo Sayão" lido numa miniatura do Facebook: não confirmado.
+- **Prévia:** `sites/tribunal/` (conceito tribunal: martelo abre a sessão, Código Capilar, Juntada de provas, Retrato falado com carimbo DEFERIDO). Arquivo único `tribunal-arquivo-unico.html`.
+- **Falta:** cidade/endereço, horário real, serviços e preços, Instagram, fotos originais, logo em vetor. Andamento: Davi ver no celular e mandar pro Gu.
