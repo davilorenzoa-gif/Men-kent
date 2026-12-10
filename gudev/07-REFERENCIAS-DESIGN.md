@@ -149,3 +149,9 @@ Produtora de filmes (productionportugal.com). Fundo rosa-pink saturado, texto me
 - **404 "sem sinal":** número em serifa com separação RGB, grade de pontos que incha no dedo e blocos de pixel. A grade que incha a gente já tem na Retícula; a 404 com glitch vale pra qualquer site.
 - **Lista de trabalhos sobre vídeo** com barras horizontais que crescem por item, e "Voltar / Próximo".
 - **"Toque para ativar a câmera"** no topo (usa a câmera do visitante). Não usar em comércio: pede permissão e assusta.
+
+## Música, artista e banda (10/12/2026, fan site da Daniela)
+- **Profitize, o que serve pra artista:** *Bounce* (escola de dança: pessoa no centro com cartões em órbita, "festivais, line-up"), *Kromo* (nome gigante atrás do retrato + assinatura; "músicos com marca pessoal"), *Lusco* (vídeo atrás da página por furos; estúdios de música e palco), *Sinal* (1-bit, "marcas de música e eventos").
+- **React Bits, o que serve pra artista:** TextPressure (nome que reage ao grave), ScrollStack (história em capítulos), ChromaGrid (foto em P&B, cor no dedo), ClickSpark (aqui como pétalas), VoicePill (barras de equalizador), FlyingPosters/CircularGallery (discografia ou turnê).
+- **Edit do TikTok como interação:** onda neon no meio, cortes na batida, P&B → cor. Virou o jogo "Faça o seu edit" (toque no ritmo e cada toque corta a foto).
+- **Padrão de música pra web:** medir bpm e fase no áudio (fluxo espectral do grave + grade do padrão rítmico), tocar com Web Audio a partir do base64 (`decodeAudioData`, sem fetch) e usar `AnalyserNode` pra grave e onda. Código em `sites/katseye-daniela/index.html`.

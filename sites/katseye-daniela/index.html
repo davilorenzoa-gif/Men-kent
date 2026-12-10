@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniela · KATSEYE: fan site</title>
+<meta name="description" content="Fan site não oficial da Daniela, da KATSEYE: toque Gabriela, faça o seu edit no ritmo e leia a história dela em capítulos.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312060a'/%3E%3Cpath d='M32 14c6 6 14 8 14 18a14 14 0 0 1-28 0c0-10 8-12 14-18z' fill='%23e8284f'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Flex;src:url(fonts/roboto-flex.woff2) format('woff2');font-weight:100 1000;font-stretch:25% 151%;font-display:swap}
+@font-face{font-family:Novela;src:url(fonts/playfair-900.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Novela;src:url(fonts/playfair-900i.woff2) format('woff2');font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/JetBrainsMono-400.woff2) format('woff2');font-display:swap}
+:root{
+  --noite:#12060a;--vinho:#2a0a12;--vinho2:#4a1220;--rosa:#e8284f;--rosa-claro:#ff8fa6;--neon:#ff6ad5;--creme:#f4e9dc;--creme2:#cdb9a8;
+  --mola:cubic-bezier(.2,.9,.25,1.15);--saida:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--noite);color:var(--creme);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Flex,system-ui,sans-serif;font-variation-settings:'wdth' 100;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+.mono{font-family:Mono,ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grao{position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grao 1s steps(4) infinite}
+@keyframes grao{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px var(--pad);pointer-events:none}
+.topo>*{pointer-events:auto}
+.marca{display:flex;gap:10px;align-items:baseline;text-decoration:none;min-height:44px;align-items:center;padding:0 16px;border-radius:99px;background:rgba(18,6,10,.55);border:1px solid rgba(244,233,220,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.marca b{font:900 italic 20px/1 Novela,serif;letter-spacing:.01em}
+.som{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(18,6,10,.55);border:1px solid rgba(244,233,220,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.som i{display:flex;gap:2px;align-items:flex-end;height:14px}
+.som i s{width:3px;height:100%;background:var(--neon);border-radius:2px;transform-origin:bottom;transform:scaleY(.25);transition:transform .08s}
+
+/* PALCO */
+.palco{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:radial-gradient(60% 70% at 50% 38%,#5a1426 0%,#2a0a12 45%,var(--noite) 80%)}
+.palco::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(18,6,10,.92));z-index:3;pointer-events:none}
+.palco .luz{position:absolute;inset:-10% 20% 30%;background:radial-gradient(closest-side,rgba(255,143,166,.32),transparent);filter:blur(10px);z-index:-1;transform-origin:50% 0;animation:luz 7s ease-in-out infinite alternate}
+@keyframes luz{to{transform:rotate(4deg) scaleX(1.08)}}
+.nome{position:absolute;left:0;right:0;top:15svh;display:flex;justify-content:center;font-family:Flex;font-size:clamp(70px,19.5vw,330px);line-height:.82;letter-spacing:-.02em;color:var(--rosa);text-transform:uppercase;white-space:nowrap;user-select:none;z-index:1}
+.nome span{display:inline-block;font-variation-settings:'wght' 760,'wdth' 118;will-change:font-variation-settings}
+.daniela{position:absolute;left:50%;bottom:0;height:min(90svh,1100px);width:auto;max-width:none;transform:translateX(-50%) scale(var(--pulso,1));transform-origin:50% 100%;z-index:2;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5));-webkit-user-drag:none;user-select:none}
+.onda{position:absolute;left:0;right:0;top:58svh;height:120px;z-index:3;pointer-events:none}
+.onda canvas{width:100%;height:100%;display:block}
+.onda .tit{position:absolute;left:0;right:0;text-align:center;font:800 clamp(13px,1.5vw,18px)/1 Flex;letter-spacing:.06em;text-shadow:0 0 14px rgba(255,106,213,.8),0 2px 0 rgba(0,0,0,.5)}
+.onda .tit.a{top:4px}.onda .tit.b{bottom:4px;font-weight:600;opacity:.85}
+.intro{position:absolute;left:var(--pad);bottom:clamp(24px,6svh,60px);z-index:4;max-width:min(380px,44vw)}
+.intro h1{font:900 italic clamp(30px,3.6vw,52px)/1 Novela,serif;letter-spacing:-.01em;margin:10px 0 12px;text-wrap:balance}
+.intro h1 em{color:var(--rosa-claro);font-style:italic}
+.intro p{color:var(--creme2);font-size:16px;max-width:34ch}
+.fatos{position:absolute;inset:0;z-index:3;pointer-events:none}
+.fato{position:absolute;width:clamp(150px,15vw,210px);padding:14px 16px 16px;border-radius:14px;background:rgba(244,233,220,.94);color:#1a0a0e;box-shadow:0 20px 40px rgba(0,0,0,.35);transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--r,0deg));pointer-events:auto}
+.fato b{display:block;font:900 clamp(26px,2.6vw,38px)/1 Novela,serif;color:var(--rosa);margin:6px 0 4px}
+.fato span{font-size:14px;line-height:1.3;display:block}
+.fato .mono{font-size:10px;color:#7a5a60}
+.disco{position:absolute;right:var(--pad);bottom:clamp(24px,6svh,60px);z-index:5;width:clamp(150px,15vw,210px);aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%}
+.disco:active{cursor:grabbing}
+.disco svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.disco .gira{transform-origin:50% 50%}
+.disco .dica{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;white-space:nowrap;color:var(--creme2)}
+.play{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;background:var(--creme);color:var(--noite);box-shadow:0 0 0 0 rgba(255,106,213,.6);animation:chama 1.8s infinite}
+.tocando .play{animation:none;background:var(--rosa);color:var(--creme)}
+@keyframes chama{70%{box-shadow:0 0 0 18px rgba(255,106,213,0)}100%{box-shadow:0 0 0 0 rgba(255,106,213,0)}}
+.play svg{width:38%;height:38%}
+
+/* seções */
+section{position:relative}
+.cab{padding:clamp(80px,14svh,150px) var(--pad) clamp(28px,5svh,56px);max-width:1200px;margin:0 auto}
+.cab h2{font:900 italic clamp(40px,6.4vw,96px)/.95 Novela,serif;letter-spacing:-.015em;margin-top:14px;text-wrap:balance}
+.cab p{color:var(--creme2);max-width:52ch;margin-top:16px;font-size:18px}
+.cab .mono{color:var(--rosa-claro)}
+
+/* EDIT */
+.edit{background:linear-gradient(var(--noite),#1b0710 30%,var(--noite))}
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,56px);max-width:1200px;margin:0 auto;padding:0 var(--pad) clamp(60px,10svh,120px);align-items:start}
+.tela{position:relative;aspect-ratio:1;width:100%;max-width:min(640px,72svh);justify-self:center;border-radius:18px;overflow:hidden;background:#000;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(244,233,220,.08)}
+.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:grayscale(1) contrast(1.05);transform:scale(1.12)}
+.tela img.on{opacity:1}
+.tela img.cor{filter:none}
+.tela img.soco{animation:soco .38s var(--saida) forwards}
+@keyframes soco{from{transform:scale(1.16)}to{transform:scale(1.02)}}
+.tela .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.tela .flash.vai{animation:flash .28s ease-out}
+@keyframes flash{from{opacity:.55}to{opacity:0}}
+.tela .onda{top:auto;bottom:38%;height:90px}
+.tela .veu{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:24px;background:rgba(18,6,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .4s;z-index:5}
+.tela .veu.fora{opacity:0;pointer-events:none}
+.tela .veu h3{font:900 italic clamp(26px,3.4vw,42px)/1.05 Novela,serif}
+.tela .veu p{color:var(--creme2);max-width:30ch;margin:0 auto}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--rosa);color:var(--creme);font-weight:700;font-variation-settings:'wdth' 110;letter-spacing:.01em;transition:transform .25s var(--mola),background .2s}
+.botao:hover{transform:translateY(-2px);background:#ff3a62}
+.botao:active{transform:scale(.97)}
+.botao.claro{background:transparent;border:1px solid rgba(244,233,220,.35)}
+.selo{position:absolute;top:14px;left:50%;transform:translateX(-50%) scale(.8);opacity:0;z-index:4;padding:8px 14px;border-radius:99px;font:800 13px/1 Flex;letter-spacing:.06em;text-transform:uppercase;background:var(--creme);color:var(--noite);pointer-events:none}
+.selo.vai{animation:selo .6s var(--saida)}
+.selo.bom{background:var(--neon);color:#2a0020}
+@keyframes selo{0%{opacity:0;transform:translateX(-50%) scale(.6)}25%{opacity:1;transform:translateX(-50%) scale(1.05)}70%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1)}}
+.contador{position:absolute;right:14px;bottom:12px;z-index:4;color:#fff;text-shadow:0 1px 6px #000}
+.lado h3{font:900 italic 30px/1.05 Novela,serif;margin-bottom:10px}
+.lado p{color:var(--creme2)}
+.pista{margin:22px 0 10px;height:64px;border-radius:12px;background:rgba(244,233,220,.05);border:1px solid rgba(244,233,220,.12);overflow:hidden}
+.pista canvas{width:100%;height:100%;display:block}
+.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 22px}
+.placar div{padding:12px 10px;border-radius:12px;background:rgba(244,233,220,.05);text-align:center}
+.placar b{display:block;font:900 30px/1 Novela,serif;font-variant-numeric:tabular-nums}
+.placar span{font-size:12px;color:var(--creme2)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.dica-tecla{margin-top:14px;font-size:14px;color:var(--creme2)}
+kbd{font-family:Mono;font-size:12px;padding:2px 7px;border-radius:6px;border:1px solid rgba(244,233,220,.3)}
+
+/* NOVELA */
+.novela{background:var(--creme);color:#1a0a0e}
+.novela .cab p{color:#5d4448}
+.novela .cab .mono{color:var(--rosa)}
+.pilha{max-width:1100px;margin:0 auto;padding:0 var(--pad) 12svh}
+.cap{position:sticky;top:calc(9svh + var(--i)*14px);min-height:min(76svh,640px);margin-bottom:10svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:22px;overflow:hidden;background:var(--fundo,#2a0a12);color:var(--creme);box-shadow:0 -20px 60px rgba(42,10,18,.18);transform-origin:50% 0;will-change:transform}
+.cap .txt{padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.cap .num{font:900 italic clamp(18px,1.6vw,22px)/1 Novela,serif;color:var(--rosa-claro);display:flex;align-items:center;gap:12px}
+.cap .num::after{content:"";height:1px;flex:1;background:currentColor;opacity:.4}
+.cap h3{font:900 italic clamp(34px,4.6vw,68px)/.98 Novela,serif;letter-spacing:-.01em;text-wrap:balance}
+.cap h3 u{text-decoration:none;background:linear-gradient(var(--rosa),var(--rosa)) 0 92%/0% 6px no-repeat;transition:background-size 1s var(--saida) .2s}
+.cap.visto h3 u{background-size:100% 6px}
+.cap p{color:var(--creme2);max-width:40ch;font-size:17px}
+.cap .data{color:var(--creme2)}
+.cap figure{position:relative;min-height:300px}
+.cap figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 25%)}
+.cap figure figcaption{position:absolute;left:12px;bottom:10px;font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 1px 4px #000}
+
+/* ELENCO */
+.elenco{background:var(--noite)}
+.cromo{position:relative;max-width:1200px;margin:0 auto;padding:0 var(--pad);}
+.cromo .quadro{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#000;touch-action:pan-y}
+.cromo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cromo .pb{filter:grayscale(1) brightness(.7) contrast(1.1)}
+.cromo .colorida{-webkit-mask:radial-gradient(circle var(--raio,0px) at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%);mask:radial-gradient(circle var(--raio,0px) at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%)}
+.cromo .legenda{position:absolute;left:14px;bottom:12px;font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 1px 4px #000}
+.cromo .guia{position:absolute;right:16px;top:14px;color:#fff;text-shadow:0 1px 6px #000;pointer-events:none}
+.nomes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px auto 0;max-width:1200px;padding:0 var(--pad)}
+.nomes li{list-style:none;padding:14px 12px;border-radius:14px;border:1px solid rgba(244,233,220,.14)}
+.nomes li b{display:block;font:900 italic 22px/1.1 Novela,serif}
+.nomes li span{font-size:13px;color:var(--creme2)}
+.nomes li.ela{background:var(--rosa);border-color:var(--rosa)}
+.nomes li.ela span{color:#ffe0e6}
+.formou{max-width:1200px;margin:26px auto 0;padding:0 var(--pad);color:var(--creme2)}
+
+/* FIM */
+.fim{padding:clamp(90px,16svh,170px) var(--pad) 40px;text-align:center;background:radial-gradient(60% 60% at 50% 30%,#3a0d17,var(--noite))}
+.fim h2{font:900 italic clamp(44px,8vw,120px)/.92 Novela,serif;letter-spacing:-.02em}
+.fim h2 em{color:var(--rosa)}
+.fim p{color:var(--creme2);max-width:46ch;margin:18px auto 30px}
+.creditos{max-width:900px;margin:70px auto 0;text-align:left;font-size:13px;color:#a48f86;border-top:1px solid rgba(244,233,220,.12);padding-top:22px;display:grid;gap:8px}
+.creditos a{color:#d9c4b8}
+
+/* faíscas de pétala */
+.petala{position:fixed;z-index:60;width:10px;height:14px;pointer-events:none;border-radius:60% 60% 60% 0;background:var(--rosa)}
+
+@media (max-width:900px){
+  .mesa{grid-template-columns:minmax(0,1fr)}
+  .cap{grid-template-columns:minmax(0,1fr);min-height:auto}
+  .cap figure{min-height:30svh;order:-1}
+  .cap .txt{gap:16px;padding:22px}
+  .cap h3{font-size:34px}
+  .nomes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .palco{min-height:640px}
+  .nome{top:13svh}
+  .daniela{height:78svh}
+  .onda{top:52svh;height:96px}
+  .intro{max-width:none;right:calc(var(--pad) + 128px);bottom:22px}
+  .intro h1{font-size:28px}
+  .intro p{display:none}
+  .disco{width:116px;bottom:30px}
+  .disco .dica{display:none}
+  .fato{width:108px;padding:8px 9px 10px}
+  .fato .mono{font-size:9px;letter-spacing:.04em}
+  .fato b{font-size:24px}
+  .fato span{font-size:12px}
+  .fato.f3,.fato.f4{display:none}
+  .cromo .quadro{aspect-ratio:4/5}
+  .nomes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .marca .mono{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .grao,.palco .luz,.play{animation:none}
+  .cap{position:relative;top:auto}
+}
+</style>
+</head>
+<body>
+<div class="grao" aria-hidden="true"></div>
+
+<header class="topo">
+  <a class="marca" href="#palco" aria-label="Início"><b>Daniela</b><span class="mono">KATSEYE · fan site</span></a>
+  <button class="som" id="som" aria-pressed="false" aria-label="Tocar Gabriela"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i><span class="mono" id="somTxt">Tocar Gabriela</span></button>
+</header>
+
+<main>
+<!-- 1 · PALCO -->
+<section class="palco" id="palco" aria-label="Daniela no palco">
+  <div class="luz" aria-hidden="true"></div>
+  <h2 class="nome" id="nome" aria-label="Daniela">DANIELA</h2>
+  <img class="daniela" id="daniela" src="img/daniela-palco.webp" alt="Daniela, da KATSEYE, sorrindo no palco com a camisa da turnê Beautiful Chaos" width="900" height="1361" fetchpriority="high">
+  <div class="onda" aria-hidden="true">
+    <span class="tit a">GABRIELA · KATSEYE</span>
+    <canvas id="ondaPalco"></canvas>
+    <span class="tit b">VERSO EM ESPANHOL: DANIELA</span>
+  </div>
+  <div class="fatos" id="fatos" aria-label="Números de Gabriela">
+    <div class="fato f1" data-p="0"><span class="mono">Gabriela · 2025</span><b>1º</b><span>verso em espanhol da KATSEYE, cantado por ela</span></div>
+    <div class="fato f2" data-p="1"><span class="mono">Billboard Hot 100</span><b>#21</b><span>melhor posição de Gabriela</span></div>
+    <div class="fato f3" data-p="2"><span class="mono">Spotify · out/2026</span><b>1 bi</b><span>de plays: a 1ª música do grupo a chegar lá</span></div>
+    <div class="fato f4" data-p="3"><span class="mono">Grammy 2026</span><b>2</b><span>indicações: Artista Revelação e Gabriela</span></div>
+  </div>
+  <div class="intro">
+    <span class="mono">Fan site não oficial</span>
+    <h1>A voz do verso <em>em espanhol.</em></h1>
+    <p>Dá o play no disco. O nome, a onda e o palco dançam com Gabriela.</p>
+  </div>
+  <div class="disco" id="disco" role="button" tabindex="0" aria-label="Tocar ou pausar Gabriela. Arraste em círculo pra voltar ou avançar a música.">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="vg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ff5a7a"/><stop offset=".6" stop-color="#d81f45"/><stop offset="1" stop-color="#8e0f2a"/></radialGradient>
+        <linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+      </defs>
+      <g class="gira" id="gira">
+        <path id="rosa" fill="url(#vg)" d=""/>
+        <g id="sulcos" fill="none" stroke="#000" stroke-opacity=".18"></g>
+        <circle cx="100" cy="100" r="30" fill="#f4e9dc"/>
+        <text x="100" y="96" text-anchor="middle" font-family="Novela,serif" font-style="italic" font-weight="900" font-size="11" fill="#e8284f">Gabriela</text>
+        <text x="100" y="110" text-anchor="middle" font-family="Mono,monospace" font-size="6" fill="#1a0a0e" letter-spacing="1">KATSEYE</text>
+        <circle cx="100" cy="100" r="2.6" fill="#12060a"/>
+      </g>
+      <path fill="url(#br)" id="brilho" d=""/>
+    </svg>
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span>
+    <span class="dica mono">Toque · arraste em círculo</span>
+  </div>
+</section>
+
+<!-- 2 · EDIT -->
+<section class="edit" id="edit" aria-labelledby="editTit">
+  <div class="cab">
+    <span class="mono">Interação com a música</span>
+    <h2 id="editTit">Faça o seu edit.</h2>
+    <p>Igual aos edits do TikTok: toque no ritmo e cada toque corta pra próxima foto. No tempo certo, a foto ganha cor. No fim, você assiste o seu edit.</p>
+  </div>
+  <div class="mesa">
+    <div class="tela" id="tela" role="button" tabindex="0" aria-label="Área do edit: toque no ritmo para cortar a foto">
+      <div class="flash" id="flash"></div>
+      <div class="onda" aria-hidden="true">
+        <span class="tit a">GABRIELA · KATSEYE</span>
+        <canvas id="ondaEdit"></canvas>
+        <span class="tit b">SEU EDIT</span>
+      </div>
+      <span class="selo" id="selo">No tempo</span>
+      <span class="contador mono" id="contador">0:00</span>
+      <div class="veu" id="veu">
+        <h3 id="veuTit">19 segundos de Gabriela.</h3>
+        <p id="veuTxt">O ritmo é 3-3-2, o mesmo da música latina. Siga as marcas da pista ou o seu ouvido.</p>
+        <div class="acoes" style="justify-content:center"><button class="botao" id="comecar">Começar o edit</button></div>
+      </div>
+    </div>
+    <div class="lado">
+      <h3>A pista</h3>
+      <p>Cada bolinha é uma batida do 3-3-2. Toque quando ela cruzar a linha.</p>
+      <div class="pista"><canvas id="pista"></canvas></div>
+      <div class="placar" aria-live="polite">
+        <div><b id="nCortes">0</b><span>cortes</span></div>
+        <div><b id="nTempo">0</b><span>no tempo</span></div>
+        <div><b id="nSeq">0</b><span>melhor sequência</span></div>
+      </div>
+      <div class="acoes">
+        <button class="botao claro" id="assistir" disabled>Assistir meu edit</button>
+      </div>
+      <p class="dica-tecla">No computador: <kbd>espaço</kbd> ou qualquer tecla também corta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · NOVELA -->
+<section class="novela" id="novela" aria-labelledby="novTit">
+  <div class="cab">
+    <span class="mono">Em capítulos, como no clipe de Gabriela</span>
+    <h2 id="novTit">A novela da Daniela.</h2>
+    <p>O clipe de Gabriela é uma homenagem às telenovelas. Então a história dela vem assim: em capítulos.</p>
+  </div>
+  <div class="pilha" id="pilha"></div>
+</section>
+
+<!-- 4 · ELENCO -->
+<section class="elenco" id="elenco" aria-labelledby="eleTit">
+  <div class="cab">
+    <span class="mono">O elenco</span>
+    <h2 id="eleTit">Seis no palco.</h2>
+    <p>Passe o dedo na foto: a cor volta onde você toca.</p>
+  </div>
+  <div class="cromo">
+    <div class="quadro" id="quadro">
+      <img class="pb" id="elencoPb" alt="A KATSEYE no palco em Seattle" loading="lazy">
+      <img class="colorida" id="elencoCor" alt="" aria-hidden="true" loading="lazy">
+      <span class="guia mono">Passe o dedo</span>
+      <span class="legenda" id="elencoCredito"></span>
+    </div>
+  </div>
+  <ul class="nomes">
+    <li class="ela"><b>Daniela</b><span>Estados Unidos · raízes cubanas</span></li>
+    <li><b>Lara</b><span>Estados Unidos</span></li>
+    <li><b>Manon</b><span>Suíça · em pausa desde fev/2026</span></li>
+    <li><b>Megan</b><span>Estados Unidos</span></li>
+    <li><b>Sophia</b><span>Filipinas</span></li>
+    <li><b>Yoonchae</b><span>Coreia do Sul</span></li>
+  </ul>
+  <p class="formou">Formadas em novembro de 2023 no reality <i>Dream Academy</i>, da HYBE com a Geffen Records: seis escolhidas entre 20 finalistas.</p>
+</section>
+
+<!-- 5 · FIM -->
+<section class="fim" id="fim">
+  <span class="mono" style="color:var(--rosa-claro)">Mais uma vez?</span>
+  <h2>Dá o play<br><em>de novo.</em></h2>
+  <p>O disco lá em cima continua girando. Ou volta pro edit e tenta bater o seu recorde.</p>
+  <div class="acoes" style="justify-content:center">
+    <a class="botao" href="#edit">Refazer o edit</a>
+    <a class="botao claro" href="#palco">Voltar pro palco</a>
+  </div>
+  <div class="creditos" id="creditos">
+    <p><b>Fan site não oficial</b>, feito pela GuDev como estudo. Sem ligação com a KATSEYE, a HYBE ou a Geffen Records.</p>
+    <p>Música: trecho de "Gabriela" (KATSEYE), tirado de um edit do TikTok (@frizzaudioz). Os direitos são dos autores. Não publicar.</p>
+  </div>
+</section>
+</main>
+
+<script src="audio/gabriela.js"></script>
+<script src="img/fotos.js"></script>
+<script>
+/* ===== DADOS · TROQUE AQUI ===== */
+const FOTOS = window.FOTOS_SITE || [];          // preenchido em img/fotos.js
+const BPM = 144.65, FASE = 0.59;                 // medidos do áudio (ferramentas/analisar_ritmo.py)
+const PADRAO = [0, 3, 6];                        // 3-3-2 em colcheias
+const CAPITULOS = [
+  { n:'01', data:'1º de julho de 2004', t:'Nasce em <u>Atlanta.</u>', p:'Nasce na Geórgia, nos Estados Unidos, com raízes cubanas pelo lado da mãe. Anos depois, o espanhol da família vira um verso.', foto:'e5', fundo:'#2a0a12' },
+  { n:'02', data:'Desde criança', t:'A pista de <u>dança de salão.</u>', p:'Começa no dancesport ainda criança. A mãe dela foi a primeira cubana a ganhar um mundial de dança de salão.', foto:'e3', fundo:'#3a0d17' },
+  { n:'03', data:'Antes da KATSEYE', t:'Top 10 na <u>TV americana.</u>', p:'Chega entre os 10 finalistas do So You Think You Can Dance: The Next Generation.', foto:'e6', fundo:'#4a1220' },
+  { n:'04', data:'Novembro de 2023', t:'Escolhida no <u>Dream Academy.</u>', p:'Entre 20 finalistas do reality da HYBE com a Geffen, fica entre as seis da KATSEYE.', foto:'e4', fundo:'#2a0a12' },
+  { n:'05', data:'20 de junho de 2025', t:'O verso <u>em espanhol.</u>', p:'Gabriela sai no EP Beautiful Chaos. É ela quem canta a parte em espanhol, a primeira da história do grupo.', foto:'e2', fundo:'#3a0d17' },
+  { n:'06', data:'2026', t:'Grammy e <u>1 bilhão.</u>', p:'Duas indicações ao Grammy (Artista Revelação e Gabriela) e, em outubro, a 1ª música do grupo com 1 bilhão de plays no Spotify.', foto:'e1', fundo:'#4a1220' },
+];
+/* ================================ */
+
+const $ = s => document.querySelector(s);
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const foto = id => FOTOS.find(f => f.id === id) || FOTOS[0] || { src:'img/daniela-palco.webp', credito:'' };
+
+/* ---------- ÁUDIO (Web Audio, sem fetch: decodifica o base64) ---------- */
+const A = { ctx:null, buf:null, src:null, an:null, gain:null, t0:0, off:0, tocando:false, loop:true, fim:null, dados:null, freq:null, pronto:null };
+const COLC = 60 / BPM / 2;
+function preparar() {
+  if (A.pronto) return A.pronto;
+  A.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  A.an = A.ctx.createAnalyser(); A.an.fftSize = 1024; A.an.smoothingTimeConstant = 0.55;
+  A.gain = A.ctx.createGain(); A.gain.connect(A.an); A.an.connect(A.ctx.destination);
+  A.dados = new Uint8Array(A.an.fftSize); A.freq = new Uint8Array(A.an.frequencyBinCount);
+  const bin = atob(window.GABRIELA_B64 || ''); const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  A.pronto = new Promise((ok, erro) => A.ctx.decodeAudioData(u.buffer, b => { A.buf = b; ok(); }, erro));
+  return A.pronto;
+}
+const dur = () => A.buf ? A.buf.duration : 19.2;
+function agora() { return A.tocando ? (A.loop ? (A.ctx.currentTime - A.t0) % dur() : Math.min(A.ctx.currentTime - A.t0, dur())) : A.off; }
+function tocar(off = A.off, { loop = true, fim = null } = {}) {
+  pararFonte();
+  const s = A.ctx.createBufferSource(); s.buffer = A.buf; s.loop = loop; s.connect(A.gain);
+  off = ((off % dur()) + dur()) % dur();
+  s.start(0, off); A.src = s; A.t0 = A.ctx.currentTime - off; A.tocando = true; A.loop = loop; A.fim = fim;
+  s.onended = () => { if (A.src === s) { A.tocando = false; A.off = 0; A.src = null; const f = A.fim; A.fim = null; f && f(); estadoSom(); } };
+  estadoSom();
+}
+function pararFonte() { if (A.src) { A.off = agora(); const s = A.src; A.src = null; try { s.stop(); } catch (e) {} s.disconnect(); } A.tocando = false; }
+function pausar() { pararFonte(); estadoSom(); }
+async function alternar() {
+  await preparar(); if (A.ctx.state === 'suspended') await A.ctx.resume();
+  if (A.tocando) pausar(); else { if (modoEdit.ativo) pararEdit(); tocar(A.off, { loop:true }); }
+}
+function estadoSom() {
+  const t = A.tocando;
+  $('#som').setAttribute('aria-pressed', t); $('#somTxt').textContent = t ? 'Pausar' : 'Tocar Gabriela';
+  $('#som').setAttribute('aria-label', t ? 'Pausar Gabriela' : 'Tocar Gabriela');
+  $('#palco').classList.toggle('tocando', t);
+  $('#playIco').innerHTML = t ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>' : '<path d="M7 4l13 8-13 8z" fill="currentColor"/>';
+}
+/* grão curto pra o "scratch" do disco */
+function grao(off, taxa) {
+  if (!A.buf) return;
+  const s = A.ctx.createBufferSource(), g = A.ctx.createGain();
+  s.buffer = A.buf; s.playbackRate.value = clamp(Math.abs(taxa), 0.4, 2.6);
+  g.gain.setValueAtTime(0.0001, A.ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.9, A.ctx.currentTime + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, A.ctx.currentTime + 0.09);
+  s.connect(g); g.connect(A.gain); s.start(0, ((off % dur()) + dur()) % dur(), 0.1);
+}
+
+/* nível de grave (0..1) e batidas do 3-3-2 */
+let grave = 0, graveBruto = 0;
+function lerNivel() {
+  if (!A.an || !A.tocando) { graveBruto = 0; grave *= 0.9; return; }
+  A.an.getByteFrequencyData(A.freq);
+  let s = 0; for (let i = 1; i < 8; i++) s += A.freq[i]; // ~40 a 340 Hz
+  graveBruto = clamp((s / 7 - 120) / 120, 0, 1);
+  grave += (graveBruto - grave) * (graveBruto > grave ? 0.6 : 0.12);
+}
+function batidas(de, ate) { // tempos das batidas do padrão entre de e ate
+  const r = []; const k0 = Math.floor((de - FASE) / COLC) - 1, k1 = Math.ceil((ate - FASE) / COLC) + 1;
+  for (let k = k0; k <= k1; k++) { if (!PADRAO.includes(((k % 8) + 8) % 8)) continue; const t = FASE + k * COLC; if (t >= de && t < ate) r.push(t); }
+  return r;
+}
+let ultimoT = 0; const ouvintes = [];
+function noBeat(fn) { ouvintes.push(fn); }
+function checarBatidas() {
+  if (!A.tocando) { ultimoT = agora(); return; }
+  const t = agora();
+  if (t < ultimoT - 1) ultimoT = -0.01; // voltou ao começo (loop)
+  for (const b of batidas(ultimoT, t)) ouvintes.forEach(f => f(b));
+  ultimoT = t;
+}
+
+/* ---------- ONDA NEON (como no edit de referência) ---------- */
+function onda(canvas) {
+  const c = canvas.getContext('2d'); let w = 0, h = 0, dpr = 1;
+  const medir = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * dpr; canvas.height = h * dpr; };
+  medir(); addEventListener('resize', medir);
+  return t => {
+    if (!w) medir();
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const x0 = w * 0.1, x1 = w * 0.9, meio = h / 2, n = 96;
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const f = i / n; let v;
+      if (A.tocando && A.an) { const j = Math.floor(f * (A.dados.length - 1)); v = (A.dados[j] - 128) / 128; v = Math.sign(v) * Math.pow(Math.abs(v), 0.7) * (2.2 + grave * 2); }
+      else v = Math.sin(f * 18 + t * 2) * 0.05 + Math.sin(f * 7 - t) * 0.03;
+      const env = Math.pow(Math.sin(Math.PI * f), 0.6);
+      pts.push([x0 + (x1 - x0) * f, meio + v * env * h * 0.42]);
+    }
+    const linha = (lw, cor, a) => { c.globalAlpha = a; c.lineWidth = lw; c.strokeStyle = cor; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); };
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    linha(10, '#ff6ad5', 0.12); linha(5, '#ff6ad5', 0.25); linha(1.8, '#ffd6f4', 1);
+    // pontinhos de brilho, como no vídeo
+    c.globalAlpha = 1; c.fillStyle = '#ffe8fb';
+    for (let i = 8; i < n; i += 17) { const [x, y] = pts[i]; c.beginPath(); c.arc(x, y, 2.2 + grave * 2.5, 0, 7); c.fill(); }
+  };
+}
+
+/* ---------- NOME COM PRESSÃO (TextPressure do React Bits, refeito) ---------- */
+function nomePressao(el) {
+  const letras = [...el.textContent].map(ch => { const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); return s; });
+  el.textContent = ''; letras.forEach(s => el.appendChild(s));
+  const est = letras.map(() => ({ x: 0 })); let centros = [];
+  const mouse = { x: -1e4, y: -1e4, dentro: false }; const anel = [];
+  const medir = () => centros = letras.map(l => { const b = l.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; const r = el.getBoundingClientRect(); mouse.dentro = e.clientY > r.top - 140 && e.clientY < r.bottom + 140; }, { passive: true });
+  addEventListener('scroll', () => centros = [], { passive: true }); addEventListener('resize', () => centros = []);
+  noBeat(() => { if (!centros.length) return; const i = Math.floor(Math.random() * centros.length); anel.push({ x: centros[i].x, y: centros[i].y, t: performance.now() / 1000 }); });
+  el.closest('section').addEventListener('pointerdown', e => anel.push({ x: e.clientX, y: e.clientY, t: performance.now() / 1000 }));
+  const cache = [];
+  return (t, dt) => {
+    if (!centros.length) medir();
+    const larg = el.getBoundingClientRect().width || 1;
+    letras.forEach((l, i) => {
+      const c = centros[i]; let p = 0;
+      if (mouse.dentro) { const d = Math.hypot(mouse.x - c.x, (mouse.y - c.y) * 1.3) / (larg * 0.36); p = Math.max(0, 1 - d); p = p * p * (3 - 2 * p); }
+      else if (!reduz && !A.tocando) { const o = 0.5 + 0.5 * Math.cos(Math.PI * 2 * (i / letras.length - t * 0.16)); p = 0.5 * o * o * o; }
+      if (A.tocando) p = 1 - (1 - p) * (1 - grave * (0.55 + 0.45 * Math.sin(i * 1.7 + t * 3)));
+      for (const r of anel) { const id = t - r.t; if (id > 1.3) continue; const off = (Math.hypot(r.x - c.x, r.y - c.y) - id * larg * 0.9) / (larg * 0.12); if (Math.abs(off) < 1) { const s = (1 - off * off) ** 2 * (1 - id / 1.3); p = 1 - (1 - p) * (1 - s); } }
+      est[i].x += (p - est[i].x) * (1 - Math.exp(-dt * 14));
+      const q = clamp(est[i].x, 0, 1);
+      const v = `'wght' ${Math.round(420 + 580 * q)}, 'wdth' ${Math.round(82 + 69 * q)}, 'slnt' ${(-10 * q).toFixed(1)}`;
+      if (v !== cache[i]) { l.style.fontVariationSettings = v; cache[i] = v; }
+    });
+    while (anel.length && t - anel[0].t > 1.3) anel.shift();
+  };
+}
+
+/* ---------- DISCO-ROSA (corte em forma de rosa, como o vinil 7" de Gabriela) ---------- */
+function montarDisco() {
+  let d = ''; const N = 7;
+  for (let k = 0; k <= 360; k += 2) {
+    const a = k * Math.PI / 180, r = 86 + 9 * Math.pow(Math.abs(Math.cos(a * N / 2)), 0.7);
+    d += (k ? 'L' : 'M') + (100 + r * Math.cos(a)).toFixed(1) + ' ' + (100 + r * Math.sin(a)).toFixed(1);
+  }
+  $('#rosa').setAttribute('d', d + 'Z'); $('#brilho').setAttribute('d', d + 'Z');
+  const g = $('#sulcos'); for (let r = 36; r < 84; r += 3.2) g.insertAdjacentHTML('beforeend', `<circle cx="100" cy="100" r="${r}"/>`);
+  const disco = $('#disco'), gira = $('#gira');
+  let ang = 0, arrastando = false, movido = 0, aUlt = 0, tUlt = 0, eraTocando = false;
+  const angulo = e => { const r = disco.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)); };
+  disco.addEventListener('pointerdown', async e => { disco.setPointerCapture(e.pointerId); arrastando = true; movido = 0; aUlt = angulo(e); tUlt = performance.now(); await preparar(); if (A.ctx.state === 'suspended') A.ctx.resume(); eraTocando = A.tocando; });
+  disco.addEventListener('pointermove', e => {
+    if (!arrastando || !A.buf) return;
+    const a = angulo(e); let da = a - aUlt; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
+    aUlt = a; movido += Math.abs(da); if (movido < 0.25) return;
+    if (A.tocando) pararFonte();
+    const agoraMs = performance.now(), dtm = Math.max(16, agoraMs - tUlt); tUlt = agoraMs;
+    const dtSeg = da / (Math.PI * 2) * 1.8; A.off = ((A.off + dtSeg) % dur() + dur()) % dur(); ang += da * 180 / Math.PI;
+    grao(A.off, dtSeg / (dtm / 1000)); estadoSom();
+  });
+  const soltar = () => { if (!arrastando) return; arrastando = false; if (movido < 0.25) alternar(); else if (eraTocando) tocar(A.off); };
+  disco.addEventListener('pointerup', soltar); disco.addEventListener('pointercancel', soltar);
+  disco.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { A.off += e.key === 'ArrowLeft' ? -2 : 2; if (A.tocando) tocar(A.off); } });
+  return dt => { if (A.tocando && !reduz) ang += dt * 200; gira.style.transform = `rotate(${ang}deg)`; };
+}
+
+/* ---------- FATOS EM ÓRBITA (Bounce do Profitize: cartões em volta da pessoa) ---------- */
+function orbita() {
+  const fatos = [...document.querySelectorAll('.fato')]; const pal = $('#palco');
+  let mx = 0, my = 0, sx = 0, sy = 0; const kick = fatos.map(() => 0);
+  pal.addEventListener('pointermove', e => { const r = pal.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; });
+  let k = 0; noBeat(() => { kick[k++ % fatos.length] = 1; });
+  return (t, dt) => {
+    const W = pal.clientWidth, H = pal.clientHeight, mob = W < 640;
+    sx += (mx - sx) * (1 - Math.exp(-dt * 4)); sy += (my - sy) * (1 - Math.exp(-dt * 4));
+    const pos = mob ? [[0.012, 0.30], [W > 0 ? (W - 116) / W : 0.7, 0.665]] : [[0.13, 0.22], [0.70, 0.17], [0.74, 0.52], [0.17, 0.50]];
+    fatos.forEach((f, i) => {
+      if (!pos[i]) return;
+      const fl = reduz ? 0 : Math.sin(t * 0.8 + i * 1.9) * 10;
+      kick[i] *= Math.exp(-dt * 7);
+      const prof = 1 + i * 0.35;
+      const x = pos[i][0] * W - sx * 40 * prof, y = pos[i][1] * H + fl - sy * 30 * prof - kick[i] * 16;
+      f.style.setProperty('--x', x.toFixed(1) + 'px'); f.style.setProperty('--y', y.toFixed(1) + 'px');
+      f.style.setProperty('--r', ((i % 2 ? 4 : -5) + sx * 6 + kick[i] * (i % 2 ? 3 : -3)).toFixed(2) + 'deg');
+    });
+  };
+}
+
+/* ---------- EDIT NO RITMO ---------- */
+const modoEdit = { ativo: false, cortes: [], i: 0, rever: false, seq: 0, melhor: 0, noTempo: 0, timers: [] };
+const tela = $('#tela'); let imgsEdit = [];
+function montarEdit() {
+  const lista = FOTOS.filter(f => f.edit);
+  imgsEdit = lista.map((f, i) => { const im = new Image(); im.src = f.src; im.alt = ''; im.decoding = 'async'; im.style.objectPosition = f.pos || '50% 30%'; if (i === 0) im.className = 'on'; tela.insertBefore(im, tela.firstChild); return im; });
+}
+function corte(cor) {
+  if (!imgsEdit.length) return;
+  const at = imgsEdit[modoEdit.i % imgsEdit.length]; at.className = '';
+  modoEdit.i++;
+  const nv = imgsEdit[modoEdit.i % imgsEdit.length];
+  nv.className = 'on soco' + (cor ? ' cor' : '');
+  const fl = $('#flash'); fl.classList.remove('vai'); void fl.offsetWidth; fl.classList.add('vai');
+}
+function selo(txt, bom) { const s = $('#selo'); s.textContent = txt; s.className = 'selo' + (bom ? ' bom' : ''); void s.offsetWidth; s.classList.add('vai'); }
+function placar() { $('#nCortes').textContent = modoEdit.cortes.length; $('#nTempo').textContent = modoEdit.noTempo; $('#nSeq').textContent = modoEdit.melhor; }
+async function comecarEdit() {
+  await preparar(); if (A.ctx.state === 'suspended') await A.ctx.resume();
+  Object.assign(modoEdit, { ativo: true, rever: false, cortes: [], seq: 0, melhor: 0, noTempo: 0 }); placar();
+  imgsEdit.forEach(im => im.className = ''); modoEdit.i = 0; if (imgsEdit[0]) imgsEdit[0].className = 'on';
+  $('#veu').classList.add('fora'); $('#assistir').disabled = true; tela.focus({ preventScroll: true });
+  tocar(0, { loop: false, fim: fimEdit });
+}
+function toque() {
+  if (!modoEdit.ativo || modoEdit.rever || !A.tocando) return;
+  const t = agora(); const bs = batidas(t - 0.4, t + 0.4);
+  let d = 9; bs.forEach(b => { if (Math.abs(b - t) < Math.abs(d)) d = b - t; });
+  const bom = Math.abs(d) < 0.09, quase = !bom && Math.abs(d) < 0.16;
+  modoEdit.cortes.push({ t, cor: bom });
+  if (bom) { modoEdit.noTempo++; modoEdit.seq++; modoEdit.melhor = Math.max(modoEdit.melhor, modoEdit.seq); } else modoEdit.seq = 0;
+  selo(bom ? (modoEdit.seq >= 4 ? `No tempo ×${modoEdit.seq}` : 'No tempo') : quase ? 'Quase' : 'Fora do tempo', bom);
+  corte(bom); placar();
+}
+function fimEdit() {
+  modoEdit.ativo = false; const n = modoEdit.cortes.length;
+  $('#veuTit').textContent = n ? `${modoEdit.noTempo} de ${n} cortes no tempo.` : 'Nenhum corte dessa vez.';
+  $('#veuTxt').textContent = n ? (modoEdit.noTempo / n > 0.6 ? 'Edit de quem sente o 3-3-2. Assista como ficou.' : 'Agora você já conhece a música. Tenta de novo?') : 'Toque na foto enquanto a música toca. Cada toque é um corte.';
+  $('#comecar').textContent = 'Fazer de novo'; $('#veu').classList.remove('fora'); $('#assistir').disabled = !n;
+}
+function pararEdit() { modoEdit.timers.forEach(clearTimeout); modoEdit.timers = []; modoEdit.rever = false; if (A.tocando) pararFonte(); modoEdit.ativo = false; $('#veu').classList.remove('fora'); estadoSom(); }
+async function assistir() {
+  if (!modoEdit.cortes.length) return; await preparar(); if (A.ctx.state === 'suspended') await A.ctx.resume();
+  modoEdit.ativo = true; modoEdit.rever = true; $('#veu').classList.add('fora');
+  imgsEdit.forEach(im => im.className = ''); modoEdit.i = 0; if (imgsEdit[0]) imgsEdit[0].className = 'on';
+  tocar(0, { loop: false, fim: () => { modoEdit.rever = false; fimEdit(); } });
+  modoEdit.timers = modoEdit.cortes.map(c => setTimeout(() => corte(c.cor), c.t * 1000));
+}
+function pista(canvas) {
+  const c = canvas.getContext('2d'); let w = 0, h = 0, dpr = 1;
+  const medir = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * dpr; canvas.height = h * dpr; };
+  addEventListener('resize', medir);
+  return () => {
+    if (!w) medir(); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const t = (modoEdit.ativo || A.tocando) ? agora() : 0, linha = w * 0.2, pxs = w / 2.4;
+    c.fillStyle = 'rgba(255,106,213,.9)'; c.fillRect(linha - 1, 6, 2, h - 12);
+    for (const b of batidas(t - 0.6, t + 2.4)) {
+      const x = linha + (b - t) * pxs; const perto = Math.abs(b - t) < 0.09;
+      c.beginPath(); c.arc(x, h / 2, perto ? 11 : 8, 0, 7); c.fillStyle = b < t ? 'rgba(244,233,220,.25)' : perto ? '#ff6ad5' : '#e8284f'; c.fill();
+    }
+    for (const k of modoEdit.cortes) { const x = linha + (k.t - t) * pxs; if (x < -10 || x > w) continue; c.fillStyle = k.cor ? '#ffd6f4' : 'rgba(244,233,220,.5)'; c.fillRect(x - 1, h - 14, 2, 10); }
+    const s = Math.floor(t), m = Math.floor(s / 60); $('#contador').textContent = `${m}:${String(s % 60).padStart(2, '0')} / 0:19`;
+  };
+}
+
+/* ---------- CAPÍTULOS EMPILHADOS (ScrollStack do React Bits, refeito) ---------- */
+function montarNovela() {
+  const pilha = $('#pilha');
+  CAPITULOS.forEach((c, i) => {
+    const f = foto(c.foto);
+    pilha.insertAdjacentHTML('beforeend', `<article class="cap" style="--i:${i};--fundo:${c.fundo}">
+      <div class="txt"><div><div class="num">Capítulo ${c.n}</div></div><div><span class="data mono">${c.data}</span><h3>${c.t}</h3></div><p>${c.p}</p></div>
+      <figure><img src="${f.src}" alt="${f.alt || 'Daniela, da KATSEYE'}" loading="lazy" style="--pos:${f.pos || '50% 25%'}"><figcaption>${f.credito || ''}</figcaption></figure></article>`);
+  });
+  const caps = [...pilha.querySelectorAll('.cap')];
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visto')), { threshold: 0.35 });
+  caps.forEach(c => io.observe(c));
+  noBeat(() => { const v = caps.filter(c => { const r = c.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }).pop(); if (v && !reduz) v.querySelector('.num').animate([{ transform: 'scale(1.06)', color: '#ffd6f4' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' }); });
+  return () => {
+    if (reduz) return;
+    caps.forEach((c, i) => {
+      const prox = caps[i + 1]; if (!prox) { c.style.transform = ''; return; }
+      const r = prox.getBoundingClientRect(); const p = clamp(1 - (r.top - 80) / (innerHeight * 0.8), 0, 1);
+      c.style.transform = `scale(${(1 - p * 0.06).toFixed(4)})`; c.style.filter = p > 0.01 ? `brightness(${(1 - p * 0.35).toFixed(3)})` : '';
+    });
+  };
+}
+
+/* ---------- ELENCO: a cor volta onde o dedo passa (ChromaGrid do React Bits, refeito) ---------- */
+function montarElenco() {
+  const q = $('#quadro'), el = foto('elenco'); $('#elencoPb').src = $('#elencoCor').src = el.src; $('#elencoCredito').textContent = el.credito || '';
+  let alvo = 0, raio = 0, mx = 50, my = 50, tx = 50, ty = 50, auto = true;
+  const mov = e => { const r = q.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100; alvo = Math.max(r.width, r.height) * 0.2; auto = false; };
+  q.addEventListener('pointermove', mov); q.addEventListener('pointerdown', mov);
+  q.addEventListener('pointerleave', () => { alvo = 0; auto = true; });
+  return (t, dt) => {
+    if (auto && !reduz) { tx = 50 + Math.sin(t * 0.5) * 30; ty = 50 + Math.cos(t * 0.7) * 18; alvo = q.clientWidth * 0.12; }
+    const k = 1 - Math.exp(-dt * 9); mx += (tx - mx) * k; my += (ty - my) * k;
+    raio += (alvo * (1 + grave * 0.35) - raio) * k;
+    q.style.setProperty('--mx', mx.toFixed(2) + '%'); q.style.setProperty('--my', my.toFixed(2) + '%'); q.style.setProperty('--raio', raio.toFixed(1) + 'px');
+  };
+}
+
+/* ---------- PÉTALAS NO TOQUE (ClickSpark do React Bits, como pétalas de rosa) ---------- */
+function petalas(x, y, n = 8) {
+  if (reduz) return;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i'); p.className = 'petala'; p.style.left = x + 'px'; p.style.top = y + 'px';
+    if (i % 3 === 0) p.style.background = '#ff8fa6';
+    document.body.appendChild(p);
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.5, d = 40 + Math.random() * 40;
+    p.animate([{ transform: `translate(-50%,-50%) rotate(${a}rad) scale(1)`, opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 30}px)) rotate(${a + 2}rad) scale(.4)`, opacity: 0 }], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => p.remove();
+  }
+}
+
+/* ---------- LIGAR TUDO ---------- */
+montarEdit();
+const passos = [];
+const ondaP = onda($('#ondaPalco')), ondaE = onda($('#ondaEdit')), pistaE = pista($('#pista'));
+const nome = nomePressao($('#nome')), disco = montarDisco(), orb = orbita(), nov = montarNovela(), ele = montarElenco();
+const vis = { palco: true, edit: false, novela: false, elenco: false };
+const ioV = new IntersectionObserver(es => es.forEach(e => vis[e.target.id] = e.isIntersecting), { rootMargin: '100px' });
+['palco', 'edit', 'novela', 'elenco'].forEach(id => ioV.observe(document.getElementById(id)));
+const barras = [...document.querySelectorAll('.som s')]; const img = $('#daniela');
+let tAnt = performance.now();
+function quadro(ms) {
+  const dt = Math.min(0.05, (ms - tAnt) / 1000); tAnt = ms; const t = ms / 1000;
+  if (A.an && A.tocando) A.an.getByteTimeDomainData(A.dados);
+  lerNivel(); checarBatidas();
+  if (vis.palco) { nome(t, dt); ondaP(t); disco(dt); orb(t, dt); img.style.setProperty('--pulso', (1 + grave * 0.018).toFixed(4)); }
+  if (vis.edit) { ondaE(t); pistaE(); }
+  if (vis.novela) nov();
+  if (vis.elenco) ele(t, dt);
+  if (A.tocando && A.freq) barras.forEach((b, i) => b.style.transform = `scaleY(${(0.2 + A.freq[2 + i * 6] / 255 * 0.8).toFixed(2)})`);
+  else barras.forEach(b => b.style.transform = 'scaleY(.25)');
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+
+$('#som').addEventListener('click', alternar);
+$('#comecar').addEventListener('click', e => { e.stopPropagation(); comecarEdit(); });
+$('#assistir').addEventListener('click', assistir);
+tela.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; if (modoEdit.ativo) { toque(); petalas(e.clientX, e.clientY, 6); } });
+addEventListener('keydown', e => {
+  if (!modoEdit.ativo || modoEdit.rever || e.repeat) return;
+  if (e.target.closest && e.target.closest('button,a,input') && e.target !== tela) return;
+  if (e.key === ' ' || e.key.length === 1 || e.key === 'Enter') { e.preventDefault(); toque(); }
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.tela,.disco,.quadro')) petalas(e.clientX, e.clientY); });
+// créditos das fotos
+const cred = FOTOS.filter((f, i, a) => a.findIndex(g => g.src === f.src) === i).map(f => f.credito).filter(Boolean);
+$('#creditos').insertAdjacentHTML('beforeend', `<p>Fotos (Wikimedia Commons, licenças livres): ${[...new Set(cred)].join(' · ')}.</p>`);
+</script>
+</body>
+</html>

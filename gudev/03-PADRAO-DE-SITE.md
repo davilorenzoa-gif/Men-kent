@@ -17,6 +17,7 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
 - Feito para converter: **toda seção leva para o WhatsApp**, com mensagem pronta e personalizada.
 
 ## WOWs já usados (não repetir igual; dá pra se inspirar e variar)
+- **Daniela · KATSEYE (10/12/2026, fan site):** nome em fonte variável que incha com o grave da música; disco em forma de rosa que toca e faz scratch; "Faça o seu edit" (jogo de ritmo: toque na batida corta a foto e dá cor); capítulos de novela empilhados na rolagem.
 - **Açaí Happy:**
   - a tela enche de açaí em ondas e o mascote pula;
   - sabores que trocam com a rolagem, com o fundo mudando de cor;
