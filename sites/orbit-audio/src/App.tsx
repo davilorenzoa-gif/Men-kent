@@ -2,10 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Stage } from './three/stage'
 import { scene } from './three/state'
 import { Loader, Nav, Cursor, Film } from './components/chrome'
-import { Hero, Sound, Engineered, Macro, Comfort, Materials } from './sections/Story'
+import { Hero, Engineered, Macro, Comfort } from './sections/Story'
+import { PortalLetter } from './effects/PortalLetter'
+import { ParticlePortrait } from './effects/ParticlePortrait'
+import { JellyGallery } from './effects/JellyGallery'
+import { PhotoTunnel } from './effects/PhotoTunnel'
 import { Performance, Collection, Experience, Footer } from './sections/Finale'
 import { gsap, ScrollTrigger, reduced } from './lib/motion'
-import { asset, video } from './lib/assets'
+import { asset, video, videoFallback } from './lib/assets'
 
 export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -29,7 +33,7 @@ export default function App() {
     }
     // vídeo ambiente atrás do fone: mais forte no topo, some nas seções de leitura
     const v = backdrop.current!.querySelector('video')
-    if (v && !reduced()) { v.src = video('ambient'); v.play().catch(() => {}) }
+    if (v && !reduced()) { videoFallback(v, 'ambient'); v.src = video('ambient'); v.play().catch(() => {}) }
     const sts = [...document.querySelectorAll<HTMLElement>('[data-bg]')].map((el) =>
       ScrollTrigger.create({ trigger: el, start: 'top 55%', end: 'bottom 45%', onToggle: (s) => s.isActive && gsap.to(backdrop.current, { opacity: Number(el.dataset.bg) / 0.42, duration: 1.2, ease: 'power2.out' }) }),
     )
@@ -53,13 +57,15 @@ export default function App() {
       <Nav onFilm={openFilm} />
       <main>
         <Hero onFilm={openFilm} />
-        <Sound />
+        <PortalLetter />
+        <ParticlePortrait />
         <Engineered />
         <Macro />
         <Comfort />
-        <Materials />
+        <JellyGallery />
         <Performance />
         <Collection />
+        <PhotoTunnel />
         <Experience onFilm={openFilm} />
       </main>
       <Footer />

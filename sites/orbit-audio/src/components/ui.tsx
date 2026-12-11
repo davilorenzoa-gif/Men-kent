@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode, type ElementType } from 'react'
 import { gsap, ScrollTrigger, fine, reduced } from '../lib/motion'
-import { video as videoSrc, asset } from '../lib/assets'
+import { video as videoSrc, videoFallback, asset } from '../lib/assets'
 
 /** Texto que sobe palavra por palavra por trás de uma máscara (React Bits "Split Text", reescrito). */
 export function Reveal({ text, as: Tag = 'h2', className, delay = 0, start = 'top 85%', immediate = false }: { text: string; as?: ElementType; className?: string; delay?: number; start?: string; immediate?: boolean }) {
@@ -79,7 +79,7 @@ export function FlowVideo({ name, className, alt = '' }: { name: string; classNa
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          if (!loaded) { v.src = videoSrc(name); loaded = true }
+          if (!loaded) { videoFallback(v, name); v.src = videoSrc(name); loaded = true }
           v.play().catch(() => {})
         } else v.pause()
       },

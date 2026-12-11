@@ -185,3 +185,4 @@ Produtora de filmes (productionportugal.com). Fundo rosa-pink saturado, texto me
 - **Nothing:** luz pontual como identidade. Virou: o azul só no anel de luz, no cursor e nos estados ativos.
 - **Bruno Simon / Locomotive:** 3D que se mexe com a mão; composição editorial com rolagem. Virou: arrastar com inércia + títulos enormes com o objeto por cima.
 - **Profitize Tecla** (só a ficha, sem cópia): produto 3D atrás da página, carregamento com planta técnica, vista explodida, nav em pílula.
+- **Vídeo @o.yagorocha "10 efeitos de site que a IA só faz se você PEDIR" (11/12/2026):** foto de partículas, planta que vira casa, página que cai, relógio explodido que remonta, galeria gelatina, estrada na página (deserto "Siroco · Chegada · 1.400 km"), giro de sabor, túnel de fotos, galeria em espiral, portal na letra ("MIN" → paisagem). Virou o padrão "site de 10 mil" no `03`. Usados no ORBIT 2.0: 1, 3, 4, 5, 7, 8, 10.
