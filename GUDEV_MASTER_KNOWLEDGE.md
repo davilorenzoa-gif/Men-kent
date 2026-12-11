@@ -23,6 +23,8 @@ Ordem de autoridade: `CLAUDE.md` → `gudev/03-PADRAO-DE-SITE.md` (regra de site
 
 **Padrão "site de 10 mil" (11/12/2026, `03` "Efeitos de retenção"):** além dos 3 WOWs, cada seção tem um gesto; todo site novo leva pelo menos 3 dos 10 efeitos de retenção. Seção só de texto com fade = "site de R$ 200".
 
+**Padrão MotionSites (11/12/2026, pedido do Davi depois do laboratório: "usa daqui pra frente"):** em todo site novo, na fase 3, ler no `16` os designs do nicho e o prompt de pelo menos 1 grátis; na fase 7, construir com o método dele: quadro de desenho fixo (1440×900 / 390×844), tempos e curvas escritos como números no topo do código, movimento que vai e volta com a rolagem, e um "objeto-herói" do negócio preso na tela quando fizer sentido (copo, bisnaga, frasco, peça). Os 6 efeitos do laboratório (`03`, "Do MotionSites") entram no cardápio dos WOWs.
+
 **Regra de ouro:** o WOW nasce do negócio, nunca da biblioteca. Primeiro pergunta "qual é o processo ou o gesto desse ofício?" (torrar, cortar, pintar, montar armação), depois escolhe a técnica que mostra isso.
 
 ---

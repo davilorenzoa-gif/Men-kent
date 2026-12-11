@@ -20,6 +20,8 @@ Conector MCP ligado no claude.ai e funcionando desde 11/12/2026 (ferramentas `mc
 - **Rede:** as prévias em vídeo (`pub-…r2.dev`) e as imagens (`images.higgs.ai`, `d8j0ntlcm91z4.cloudfront.net`) **não abrem daqui** (bloqueadas em 11/12). O prompt sozinho já basta pra recriar. Se precisar ver o movimento, pedir pro Davi mandar o vídeo da prévia ou liberar o host.
 
 ## Como usar num site novo (junto com `10`, `15` e React Bits)
+**Obrigatório em todo site novo desde 11/12/2026** (o Davi aprovou o laboratório: "ficou legal, usa daqui pra frente"). No README do site, dizer qual design do MotionSites serviu de referência e o que veio dele.
+
 1. `find_designs` partes 1 e 2 (grátis), filtrar pelo nicho e mostrar 9 com `show_designs` quando o Davi quiser escolher. O nicho da demo é só a roupa.
 2. Ler o prompt dos grátis que servem (`get_prompt`) e separar **o gesto de cada seção** e **os números** (tempo, curva, escala).
 3. Recriar do zero no HTML único com a marca e os dados do cliente. Fato que o cliente não deu fica de fora.
