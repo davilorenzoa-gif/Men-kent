@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Gera pingado-arquivo-unico.html (abre offline no celular).
-Embute fontes, o vídeo do topo e o Three.js (importmap com data URL).
+Embute fontes, as 2 fotos (img/) e os 96 quadros do vídeo (seq/) como data URLs.
 Uso: python3 sites/pingado/montar.py
 """
-import base64, os, re
+import base64, os, re, json
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -12,14 +12,12 @@ def uri(caminho, tipo):
         return 'data:%s;base64,%s' % (tipo, base64.b64encode(f.read()).decode())
 
 html = open(os.path.join(AQUI, 'index.html'), encoding='utf-8').read()
-mapa = '{"imports":{"three":"%s","three/room":"%s"}}' % (
-    uri('vendor/three.module.min.js', 'text/javascript'),
-    uri('vendor/RoomEnvironment.js', 'text/javascript'))
-html = re.sub(r'<script type="importmap">.*?</script>',
-              lambda m: '<script type="importmap">' + mapa + '</script>', html, flags=re.S)
 html = re.sub(r'url\((fonts/[\w.-]+\.woff2)\)', lambda m: 'url(%s)' % uri(m.group(1), 'font/woff2'), html)
-
-html = html.replace('video/pingado-respingo.mp4', uri('video/pingado-respingo.mp4', 'video/mp4'))
+quadros = [uri('seq/f%03d.webp' % i, 'image/webp') for i in range(96)]
+imagens = {'vapor': uri('img/pingado-vapor.webp', 'image/webp'), 'respingo': uri('img/pingado-respingo.webp', 'image/webp')}
+injeta = 'window.QUADROS=%s;window.IMAGENS=%s;\nwindow.DADOS = {' % (json.dumps(quadros), json.dumps(imagens))
+assert html.count('window.DADOS = {') == 1
+html = html.replace('window.DADOS = {', injeta)
 
 saida = os.path.join(AQUI, 'pingado-arquivo-unico.html')
 open(saida, 'w', encoding='utf-8').write(html)

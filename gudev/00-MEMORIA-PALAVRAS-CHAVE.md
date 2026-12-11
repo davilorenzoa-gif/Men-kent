@@ -646,3 +646,7 @@ Palavras: Pingado, cafeteria, café, BODRIN, devppe, copo 3D, respingo, coroa de
 ## 11/12/2026: Pingado, líquido refeito com vídeo
 "Arruma esse líquido aí, tá muito podre": o Davi mandou o vídeo dele (Google Flow, copo Pingado com coroa de café) + 3 fotos + 2 TikToks de referência (@kmeel, @hupresso). O topo virou o vídeo dele (arrastar volta/avança o respingo, toque derruba a gota); a coroa 3D saiu; luva do copo 3D virou kraft com o logo serifado do vídeo. Lição no `05`.
 Palavras: líquido podre, respingo, coroa de café, splash, vídeo do Flow, arrastar pra derramar, kraft.
+
+## 11/12/2026: Pingado v2, a rolagem derrama o café
+"Mano, mas tá muito ruim... o site não pode ir descendo com café, como se fosse um objeto 3D... numa sequência" + "usa as fotos que mandei". Refeito: 96 quadros do vídeo dele numa sequência presa na tela (estilo Apple) com 5 capítulos, fotos dele no cardápio, no nome no copo e no CTA final, paleta bege do vídeo, sem Three.js. 1,55 MB. Receita no `05`.
+Palavras: sequência de quadros, rolagem derrama, scroll sequence, estilo Apple, image sequence, canvas preso, fotos do Davi, não gostei de verdade, Pingado v2.
