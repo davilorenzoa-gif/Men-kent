@@ -20,7 +20,7 @@ const P = (o: Partial<Pose>): Pose => ({ x: 0, y: 0, s: 1, rx: 0.1, ry: 0, rz: 0
 export const POSES: Record<string, PoseFn> = {
   hero: (_p, m) => (m ? P({ y: 0.24, s: 1.08, rx: 0.16, ry: -0.5, spin: 1, drag: 1 }) : P({ x: 0.03, y: -0.02, s: 1.08, rx: 0.14, ry: -0.55, spin: 1, drag: 1 })),
   engineered: (p, m) => {
-    const e = ss(0.06, 0.42, p)
+    const e = ss(0.06, 0.42, p) * (1 - ss(0.84, 0.98, p)) // explode e remonta no fim
     return m
       ? P({ y: 0.36, s: 0.95 - e * 0.5, rx: 0.12, ry: -1.0 + p * 0.55, explode: e })
       : P({ x: 0.3, y: 0.04, s: 0.92 - e * 0.32, rx: 0.12, ry: -1.05 + p * 0.6, rz: -0.04, explode: e })

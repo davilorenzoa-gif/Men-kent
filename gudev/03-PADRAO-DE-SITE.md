@@ -671,3 +671,17 @@ Todos respeitam reduced-motion. Pra trazer outro efeito do React Bits: o Davi ma
 - **Processo com uma foto só:** a mesma imagem passa por curvas de nível, croqui (color dodge), desenho (bordas só dentro da máscara do objeto) e maquete branca (máscara + gesso + sombra no papel). Fica coerente porque é sempre a mesma obra.
 - **Arquivo único com muitas imagens:** `window.MIDIA` com cada imagem uma vez só, e `<img data-midia>` com pixel vazio no HTML, para não duplicar base64. Imagens a 900 px e qualidade 44 para ficar abaixo de 2 MB.
 - **Marca fictícia com foto real:** crédito por foto e uma linha clara de que os edifícios são de outros autores, além do `robots.txt` bloqueando.
+
+## Efeitos de retenção: o padrão "site de 10 mil" (11/12/2026)
+Pedido do Davi depois do ORBIT 1.0 ("site de R$ 200 no máximo, a gente tem que fazer site de 10 mil"), a partir do vídeo do @o.yagorocha "10 efeitos de site que a IA só faz se você PEDIR". **Todo site novo leva pelo menos 3 destes**, com a roupa do nicho. Um site com efeito só no topo e texto com fade no resto é o que ele chama de "site de R$ 200".
+1. **Foto de partículas que se espalha:** a foto do produto vira dezenas de milhares de pontos que se montam na rolagem e fogem do dedo. Fonte limpa (produto recortado em fundo preto, nunca foto com cenário: o fundo vira poeira e o produto some). Sem recorte à mão: renderizar o próprio 3D em fundo preto. Feito: `sites/orbit-audio/src/effects/ParticlePortrait.tsx` (Three.js Points + shader, ~60 mil pontos).
+2. **Planta que vira a casa/o produto:** desenho técnico que se pinta até a foto real. Nicho: arquitetura, marcenaria, oficina, piso. Parente: o processo do Atelier NØR.
+3. **Página que cai com gravidade:** no fim, as letras do título e etiquetas caem, quicam e dá pra pegar e arremessar; botão "montar de novo". matter-js com arrasto próprio (o `MouseConstraint` trava a rolagem). Feito: `Experience` em `sites/orbit-audio/src/sections/Finale.tsx`.
+4. **Vista explodida que se desmonta e remonta na rolagem:** abre, nomeia cada peça e fecha no fim da seção. Relógio, fone, carro, hambúrguer em camadas. Feito: ORBIT 02, Âncora.
+5. **Galeria gelatina:** fotos que atrasam, esticam e balançam conforme a velocidade da rolagem (mola por coluna). Feito: `JellyGallery.tsx`.
+6. **Estrada na página:** um carro (ou moto, bike, entregador) anda por cima da página seguindo a rolagem, com marcos da jornada. Nicho: revenda, delivery, turismo, mudança.
+7. **Giro de sabor/acabamento:** trocar a variação gira o produto e a cor nova cobre a tela inteira a partir do botão tocado (círculo que cresce), nome gigante virando. Feito: Collection do ORBIT. Nicho: bebida, açaí, perfume, tinta, carro.
+8. **Túnel de fotos:** a rolagem voa por dentro de anéis de fotos, frases aparecendo no meio, clarão no fim. Feito: `PhotoTunnel.tsx` (anéis de 8 planos, neblina, campo de visão abre com a velocidade). Parente: corredor do NØR.
+9. **Galeria em espiral:** fotos numa hélice 3D que gira com a rolagem e o arrasto.
+10. **Portal na letra:** o vídeo/foto mora dentro das letras do nome; a rolagem mergulha pela haste de uma letra até a imagem tomar a tela. Mergulhar pela **haste** (parte cheia) e nunca pelo miolo vazado do O (dá no preto). Feito: `PortalLetter.tsx` (máscara SVG + zoom exponencial).
+Regras: cada efeito preso a uma seção com `position: sticky` e progresso da rolagem; WebGL só renderiza quando a seção está na tela (IntersectionObserver); `prefers-reduced-motion` mostra o estado final; vídeo e foto em alta (ver `05`, "pixelado").

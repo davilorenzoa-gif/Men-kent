@@ -273,6 +273,65 @@ main { position: relative; }
 .exp__copy .h-xl .ch { display: inline-block; }
 .exp__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
+/* ---------- 01 portal na letra ---------- */
+.portal { height: 340vh; }
+.portal__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #050607; }
+.portal__film { position: absolute; inset: 0; will-change: transform; }
+.portal__film video, .portal__film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portal__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portal__word { font-family: var(--sans); font-weight: 650; letter-spacing: -0.06em; }
+.portal__shade { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgba(5, 6, 7, 0.85), rgba(5, 6, 7, 0.25) 55%, transparent); }
+.portal__top { position: absolute; left: var(--pad); right: var(--pad); top: 100px; display: flex; justify-content: space-between; align-items: center; }
+.portal__hint { color: var(--mute); }
+.portal__copy { position: absolute; left: var(--pad); bottom: clamp(40px, 9vh, 100px); max-width: 720px; display: grid; gap: 26px; }
+.portal__copy .w { opacity: 0.14; transition: opacity 0.4s; }
+.portal__copy .w.on { opacity: 1; }
+
+/* ---------- partículas ---------- */
+.pp { height: 260vh; }
+.pp__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse 60% 55% at 50% 50%, #0b1220, #050607 70%); touch-action: pan-y; }
+.pp__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pp__copy { position: absolute; left: var(--pad); bottom: clamp(40px, 9vh, 90px); width: min(360px, 80vw); display: grid; gap: 12px; pointer-events: none; }
+
+/* ---------- galeria gelatina ---------- */
+.jelly { padding: clamp(90px, 14vh, 160px) var(--pad) clamp(90px, 14vh, 160px); }
+.jelly__intro { display: grid; gap: 22px; max-width: 640px; margin-bottom: clamp(48px, 8vh, 90px); }
+.jelly__grid { columns: 3; column-gap: clamp(14px, 2vw, 28px); }
+.jelly__card { break-inside: avoid; margin: 0 0 clamp(14px, 2vw, 28px); display: grid; gap: 12px; transform-origin: 50% 0; will-change: transform; }
+.jelly__img { position: relative; overflow: hidden; aspect-ratio: 4 / calc(3 * var(--h, 1)); border-radius: 4px; background: var(--graphite-2); }
+.jelly__img img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+.jelly__card figcaption { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.jelly__card figcaption .mono { color: var(--blue); }
+.jelly__card figcaption .small { color: var(--mute); text-align: right; }
+
+/* ---------- túnel ---------- */
+.tunnel { height: 360vh; }
+.tunnel__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #050607; }
+.tunnel__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tunnel__line { position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.7); }
+.tunnel__flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #cfe6ff, #3d9bff 40%, #050607 80%); opacity: 0; pointer-events: none; }
+
+/* ---------- 05 giro de cor ---------- */
+.coll__washes { position: absolute; inset: 0; z-index: 0 !important; pointer-events: none; }
+.coll__wash { position: absolute; inset: 0; }
+.coll__name { perspective: 900px; }
+.coll__name .h-xl { display: inline-block; }
+.coll { transition: color 0.6s var(--ease); }
+.coll[data-tone='light'] { color: #0b0d10; }
+.coll[data-tone='light'] .small, .coll[data-tone='light'] .coll__count { color: #3b4249; }
+.coll[data-tone='light'] .coll__name .h-xl { -webkit-text-stroke-color: rgba(11, 13, 16, 0.16); }
+.coll[data-tone='light'] .btn--line { color: #0b0d10; box-shadow: inset 0 0 0 1px rgba(11, 13, 16, 0.3); }
+
+/* ---------- 06 página que cai ---------- */
+.exp { height: 320vh; }
+.exp__chips { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.exp__chips .chip { position: absolute; left: 0; top: 0; padding: 12px 18px; border-radius: 999px; background: rgba(14, 16, 19, 0.9); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ice); white-space: nowrap; opacity: 0; user-select: none; touch-action: none; }
+.exp__chips .chip:nth-child(3n + 1) { background: var(--blue); color: #fff; box-shadow: none; }
+.exp__chips .chip.on { opacity: 1; pointer-events: auto; cursor: grab; }
+.exp__copy .h-xl .ch { will-change: transform; user-select: none; touch-action: none; }
+.exp__copy { z-index: 3; }
+.exp__hint { color: var(--mute); transition: opacity 0.5s; margin: 0; }
+
 .foot { padding: 60px var(--pad) 0; border-top: 1px solid var(--line); overflow: hidden; }
 .foot__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-bottom: 50px; }
 .foot__row p { margin: 6px 0 0; }
@@ -341,6 +400,19 @@ main { position: relative; }
   .coll__foot { grid-template-columns: 1fr; gap: 18px; bottom: 24px; }
   .coll__cta { justify-self: start; }
   .coll__name { top: 38%; }
+
+  .portal { height: 280vh; }
+  .portal__top { top: 80px; }
+  .portal__hint { display: none; }
+  .portal__shade { background: linear-gradient(0deg, rgba(5, 6, 7, 0.92), rgba(5, 6, 7, 0.2) 60%, transparent); }
+  .pp { height: 220vh; }
+  .pp__copy { left: var(--pad); right: var(--pad); width: auto; bottom: 28px; }
+  .jelly__grid { columns: 2; }
+  .jelly__card figcaption { flex-direction: column; gap: 2px; }
+  .jelly__card figcaption .small { text-align: left; font-size: 12px; }
+  .tunnel { height: 300vh; }
+  .tunnel__line { white-space: normal; width: 86vw; text-align: center; }
+  .exp__chips .chip { padding: 9px 14px; font-size: 11px; }
 
   .foot__row { grid-template-columns: 1fr 1fr; }
 }

@@ -120,7 +120,7 @@ export function Engineered() {
       let k = -1
       LAYERS.forEach((L, i) => { if (p >= L.at) k = i })
       setOn(k)
-      ls.forEach((l, i) => { l.classList.toggle('on', p >= LAYERS[i].at && p < 0.97); l.classList.toggle('last', i === k) })
+      ls.forEach((l, i) => { l.classList.toggle('on', p >= LAYERS[i].at && p < 0.84); l.classList.toggle('last', i === k) })
       bar.style.setProperty('--p', String(p))
     })
     return () => { st.kill(); ls.forEach((l) => labels.delete(l)) }
