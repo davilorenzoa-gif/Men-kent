@@ -243,3 +243,6 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 ## Atelier NØR · conceito (10/12/2026)
 - Estúdio de arquitetura e interiores **fictício** (desafio criativo do Davi). `sites/atelier-nor/`, prévia `atelier-nor-arquivo-unico.html`.
 - Fotos de edifícios reais de outros arquitetos (Ando, Zumthor), com crédito. **Nunca case, nunca dizer que as obras são nossas.** Serve de base se aparecer arquiteto, designer de interiores, marcenaria fina ou loja de revestimento.
+
+## ORBIT AUDIO · conceito (11/12/2026)
+Marca fictícia de fones (briefing do Davi + 4 vídeos do Google Flow). `sites/orbit-audio/`, prévia `orbit-audio-arquivo-unico.html`, artifact https://claude.ai/artifact/Cqswfe93gy37H51acSz2Ng. Nunca case. Falta o Davi ver no celular.

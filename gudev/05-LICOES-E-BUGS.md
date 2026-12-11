@@ -429,3 +429,10 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Teste de largura (`largura.js`) recebe `largura url`**, nessa ordem; elemento passando da tela que está dentro de bloco cortado (`overflow:clip`) não é rolagem lateral: conferir `scrollWidth`.
 - **`<img width height>` + `aspect-ratio` (10/12/2026, Tribunal):** o atributo `height` vira altura fixa e o `aspect-ratio` do CSS é ignorado (a foto esticou em tira). Sempre `height:auto` junto do `aspect-ratio`.
 - **Foto real pequena do perfil (10/12/2026):** as miniaturas do Facebook que aparecem no print do WhatsApp servem de "prova" real depois de recortadas e ampliadas 4x com `gudev/ferramentas/nitidez_ia.py` (na 1ª vez: `pip install onnx` e `nitidez_ia.py modelo <saida.onnx>`). Ficam boas até ~300 px na tela; pedir as originais.
+
+## ORBIT AUDIO (11/12/2026)
+- **Akool pelo MCP exige assinatura da API** (erro 1213 "Only subscribed users can use the API functions"), até pra consultar crédito. Se o Davi pedir de novo, avisar antes e seguir com o Flow ou 3D em código.
+- **Contador de carregamento travado em 98** no Playwright (WebGL por software = poucos quadros por segundo): o número andava 12% do que faltava por quadro. Fazer o progresso andar por tempo (`dt`), não por quadro.
+- **Fade de entrada com `start: 'top 90%'` não dispara** em elemento colado no pé de uma seção de 100vh (fica abaixo de 90% da tela quando a seção está inteira). Usar `top 97%`.
+- **Letra por letra em `inline-block` quebra no meio da palavra** ("EXPERIENCE O / RBIT"): agrupar as letras de cada palavra num `inline-block` com `white-space: nowrap`.
+- **Tablet em pé** precisa do layout de celular (copy embaixo, 3D em cima): mídia `(max-width: 767px), (max-width: 1024px) and (orientation: portrait)` no CSS e a mesma no palco 3D.
