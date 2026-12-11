@@ -439,3 +439,16 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **"Tá tudo pixelado" (ORBIT 1.0, 11/12/2026):** a prévia usava os vídeos de 640 px, e o original do Flow já era 1024×576 esticado em tela de 1440+. Agora: vídeo ampliado pra 1920 com Real-ESRGAN (`sites/orbit-audio/scripts/upscale_videos.sh`, ~4,5 s por quadro) no computador e 640 px só no celular; stills ampliados também. Pedir ao Davi o export **1080p** do Flow sempre. Na prévia do app, publicar o artifact **em vários arquivos** (`publish_files`) pra caber o vídeo HD, em vez de espremer tudo em 2 MB.
 - **"Site de R$ 200" (11/12/2026):** o Davi achou o ORBIT 1.0 "bem mais ou menos, tirando o fone 3D": um WOW bom e o resto texto com fade. Padrão novo no `03` ("Efeitos de retenção"): cada seção tem um gesto. E ele pediu: **se precisar de referência 3D (GLB), vídeo ou foto, pedir pra ele em vez de adivinhar.**
 - **Recorte sem internet do Hugging Face:** o BiRefNet não baixa daqui (403). Para tirar o fundo de um produto que já existe em 3D, renderizar o próprio modelo em fundo preto pelo Playwright (esconder tudo menos o canvas).
+
+
+## CURVA e biblioteca de efeitos (11/12/2026)
+- **GSAP `.from('.topo')` na abertura deixou `transform` inline** e a classe CSS que esconde o cabeçalho na rolagem parou de funcionar (no celular o topo ficou cortado). Não animar com GSAP uma propriedade que uma classe CSS também controla; ou animar um filho.
+- **Linha com DrawSVG por comprimento desalinha do ponto "agora"** quando o tempo não é proporcional ao comprimento (curva de torra sobe rápido no começo). Construir o `d` do caminho até o tempo `t` a cada atualização.
+- **Erro de TDZ (`Cannot access 'X' before initialization`)** com `const` de módulo lido dentro de função chamada antes da declaração; no build minificado o nome some. Gerar com `DEV=1` (sem minificar) pra achar, e subir as constantes pro topo do módulo.
+- **Último marco da linha do tempo depois do fim** esticou a timeline e desalinhou tudo: marco em `min(t, FIM - 14)`.
+- **Cabeçalho invisível em seção clara** depois de uma seção que escurece o `body`: cor do cabeçalho decidida pela seção embaixo dele (`elementsFromPoint`) + `MutationObserver` na classe do `body`.
+- **Arrastar anel/colher selecionava o texto em azul:** `user-select:none` nas áreas de gesto. **Cursor com rótulo cobria a colher:** `data-cursor-oculto` na área.
+- **Contador no rodapé nunca disparava** com `start: 'top 85%'` (a página acaba antes): `top 95%`.
+- **Commons:** `thumb.wikimedia.org` bloqueado e 429; o caminho de miniatura do `upload.wikimedia.org` (`/thumb/a/ab/Arquivo.jpg/1280px-Arquivo.jpg`) com fila de 25 a 75 s entre pedidos resolveu.
+- **Pesquisa de referência daqui:** só `awwwards.com` abre pelo WebFetch (tecnologia, paleta e nota declaradas). Os sites premiados, Codrops e utsubo dão 403: dizer "dados do Awwwards, não navegado".
+
