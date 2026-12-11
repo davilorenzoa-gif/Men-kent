@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gera pingado-arquivo-unico.html (abre offline no celular).
-Embute fontes e o Three.js (importmap com data URL).
+Embute fontes, o vídeo do topo e o Three.js (importmap com data URL).
 Uso: python3 sites/pingado/montar.py
 """
 import base64, os, re
@@ -18,6 +18,8 @@ mapa = '{"imports":{"three":"%s","three/room":"%s"}}' % (
 html = re.sub(r'<script type="importmap">.*?</script>',
               lambda m: '<script type="importmap">' + mapa + '</script>', html, flags=re.S)
 html = re.sub(r'url\((fonts/[\w.-]+\.woff2)\)', lambda m: 'url(%s)' % uri(m.group(1), 'font/woff2'), html)
+
+html = html.replace('video/pingado-respingo.mp4', uri('video/pingado-respingo.mp4', 'video/mp4'))
 
 saida = os.path.join(AQUI, 'pingado-arquivo-unico.html')
 open(saida, 'w', encoding='utf-8').write(html)

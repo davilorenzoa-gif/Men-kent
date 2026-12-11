@@ -7,7 +7,8 @@ Feito em 11/12/2026 a partir do vídeo do @devppe ("Como vender sites para cafet
 - Tudo que muda de cliente pra cliente está no bloco `DADOS · TROQUE AQUI` do `index.html`.
 
 ## O que tem (da referência: fundo chocolate, título pêssego grosso, botões ciano, cards de produto, "A marca é isso" com 4 números em volta do copo)
-1. **Copo de papel 3D feito em código** (Three.js, sem modelo): arrastar gira com inércia, toque espirra uma coroa de café com gotas, grãos voando, pinos que só aparecem de frente (método do "Spin Product" do MotionSites). O copo é um só e segue a página (topo → "O Pingado é isso").
+1. **Topo = vídeo do Davi** (Google Flow, copo Pingado com coroa de café de verdade; `video/pingado-respingo.mp4`, 450×800, 570 KB, loop): toca sozinho, **arrastar volta/avança o respingo**, toque faz a gota cair de novo. O respingo feito em código foi reprovado ("tá muito podre") e saiu.
+   O **copo 3D feito em código** (Three.js) ficou só em "O Pingado é isso" e nas fotos do cardápio, com a luva kraft e o logo serifado igual ao do vídeo.
 2. **Nome no copo**: digitou o nome, ele aparece escrito à mão na luva do copo 3D e o copo vira de costas pra mostrar. O nome vai junto no pedido.
 3. **"Qual é o seu café?"**: 3 perguntas; cada resposta despeja uma camada no copo em corte e o resultado vai direto pra comanda.
 4. Cardápio com tamanhos P/M (fotos = renders do próprio copo 3D), item voa até a comanda, **comanda que manda o pedido pronto pro WhatsApp** (itens, tamanho, leite, nome, total).

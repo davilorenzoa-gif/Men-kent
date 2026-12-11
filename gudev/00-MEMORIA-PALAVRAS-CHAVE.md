@@ -642,3 +642,7 @@ Palavras: deep research, pesquisa profunda, futuro do web design, creative devel
 ## 11/12/2026: Pingado (landing de cafeteria do vídeo do @devppe)
 O Davi mandou um TikTok (landing BODRIN de café + prompt "Atue como Web Designer Sênior e Copywriter... [Nome/Nicho]") e depois "usa os modelos grátis do profitize e do reactbits tbm". Feito `sites/pingado/`: copo 3D em código com respingo, nome escrito na luva, quiz que despeja camadas, comanda pro WhatsApp, leque de avaliações e rodapé em retícula (Profitize grátis, sem cópia), RotatingText e CircularText (React Bits reescrito). Prévia `pingado-arquivo-unico.html`.
 Palavras: Pingado, cafeteria, café, BODRIN, devppe, copo 3D, respingo, coroa de café, nome no copo, qual é o seu café, quiz de café, halftone, retícula no rodapé, card fan, leque de cartas, rotating text, circular text, landing de conversão.
+
+## 11/12/2026: Pingado, líquido refeito com vídeo
+"Arruma esse líquido aí, tá muito podre": o Davi mandou o vídeo dele (Google Flow, copo Pingado com coroa de café) + 3 fotos + 2 TikToks de referência (@kmeel, @hupresso). O topo virou o vídeo dele (arrastar volta/avança o respingo, toque derruba a gota); a coroa 3D saiu; luva do copo 3D virou kraft com o logo serifado do vídeo. Lição no `05`.
+Palavras: líquido podre, respingo, coroa de café, splash, vídeo do Flow, arrastar pra derramar, kraft.

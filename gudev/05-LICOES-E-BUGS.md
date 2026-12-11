@@ -452,3 +452,9 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Commons:** `thumb.wikimedia.org` bloqueado e 429; o caminho de miniatura do `upload.wikimedia.org` (`/thumb/a/ab/Arquivo.jpg/1280px-Arquivo.jpg`) com fila de 25 a 75 s entre pedidos resolveu.
 - **Pesquisa de referência daqui:** só `awwwards.com` abre pelo WebFetch (tecnologia, paleta e nota declaradas). Os sites premiados, Codrops e utsubo dão 403: dizer "dados do Awwwards, não navegado".
 
+
+## Líquido feito em código não chega perto de vídeo (11/12/2026, Pingado)
+A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprovada pelo Davi: "tá muito podre". Líquido realista (coroa, gotas com refração, fio de café) é coisa de simulação ou vídeo, não de malha simples no navegador.
+- **Regra:** respingo, líquido derramando, coroa de leite etc. = **vídeo** (Google Flow do Davi, ou foto), com a página controlando o tempo (arrastar volta/avança, toque reinicia no momento da gota). 3D em código só pro objeto sólido (copo, lata, garrafa) e pra personalizar (nome na luva).
+- Vídeo pro arquivo único: 450×800, CRF 30, `-g 8` (pra arrastar sem travar), sem áudio, ~570 KB por 9,6 s. Se fechar loop (fim igual ao começo), deixa `loop`.
+- Vídeo de TikTok de terceiro (marca d'água) serve só de referência, nunca entra no site.
