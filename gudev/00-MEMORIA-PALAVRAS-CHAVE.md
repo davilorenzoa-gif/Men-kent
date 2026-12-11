@@ -43,7 +43,7 @@
 | **glassy dashboard, painel** | Base React/Tailwind/shadcn com botão de vidro líquido | `sites/glassy-dashboard` |
 | **Google em Dia, R$ 97, Maps** | Oferta de entrada desde 11/11; teste dia 1 em 12/11 | `11` |
 | **GuDev site, porta de aço, TV GuDev** | Página de venda (`sites/gudev`) vs. TV GuDev no ar (`sites/tv-gudev`) | `CLAUDE.md`, `gudev/aprendizados/tv-gudev/` |
-| **HorizonX** | Site de vídeo de referência; pago (US$ 24,99/mês), recomendação: não pagar | 23/10 |
+| **HorizonX, Meridian Runway, vitrine de pinos** | Site de vídeo de referência (pago, US$ 24,99/mês, 23/10). Em 11/12 o Davi mandou o zip do Meridian Runway (licença pessoal, fora do repo) e virou o efeito `gudev/efeitos/vitrine-de-pinos/` | 23/10, 11/12 |
 | **Impeccable, taste-skill** | Sistema de design instalado em 05/11 | `06`, `.claude/skills/` |
 | **Instagram, seguir** | Estratégia: seguir comércios locais sem site e os donos, não outros devs (23/10) | `08` |
 | **Katraka** | 1ª venda, R$ 600 em 2x; oficina de Fusca no Tatuapé, simulador com Fusca/Kombi/Variant/Brasília/SP2 | `sites/katraka`, `04` |
@@ -650,3 +650,8 @@ Palavras: líquido podre, respingo, coroa de café, splash, vídeo do Flow, arra
 ## 11/12/2026: Pingado v2, a rolagem derrama o café
 "Mano, mas tá muito ruim... o site não pode ir descendo com café, como se fosse um objeto 3D... numa sequência" + "usa as fotos que mandei". Refeito: 96 quadros do vídeo dele numa sequência presa na tela (estilo Apple) com 5 capítulos, fotos dele no cardápio, no nome no copo e no CTA final, paleta bege do vídeo, sem Three.js. 1,55 MB. Receita no `05`.
 Palavras: sequência de quadros, rolagem derrama, scroll sequence, estilo Apple, image sequence, canvas preso, fotos do Davi, não gostei de verdade, Pingado v2.
+
+## 11/12/2026: Vitrine de pinos (zip Meridian Runway da HorizonX)
+O Davi mandou o zip `meridian-runway-1.0.0` (HorizonX: vitrine de looks com pinos numerados, câmera que aproxima na peça, painel "In this look", sacola). O recibo diz **licença pessoal (não comercial)**, e o repo é público: o zip não entrou no repo. "Recria do zero como efeito da GuDev": feito `gudev/efeitos/vitrine-de-pinos/` com os 5 lanches da King Lanches recortados em 1200 px (Unsplash/Burst bloqueados pra fotos novas de moda): roda de lanches, pinos nas camadas, câmera 2,3x com mira e leitura X/Y, cartões com lupa da própria foto, dobrar/opções, voo até a comanda e WhatsApp. Prévia `vitrine-de-pinos-arquivo-unico.html` (635 KB). Lição: `arquivo_unico.py` tira a transparência (converte pra RGB); pra recorte, embutir com script próprio.
+Palavras: HorizonX, Meridian Runway, runway, vitrine de pinos, pinos numerados, hotspots, shoppable, câmera que aproxima, zoom no pino, push-in, lupa, in this look, complete o look, loja de roupa, look, comanda, dobrar, Chapa.
+

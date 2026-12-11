@@ -235,3 +235,7 @@ Virou: `gudev/aprendizados/motionsites-lab/` (laboratório com a King Lanches).
 
 ## Cafeteria: vídeo do @devppe (11/12/2026, Pingado)
 TikTok "Como vender sites para cafeterias": landing **BODRIN** do Pinterest (fundo chocolate, título pêssego grosso, copos com coroa de respingo, botões em pílula ciano, cards Cappuccino/Latte/Mocha com preço, "A BODRIN é isso" com 4 diferenciais numerados em volta de um copo, CTA "Descubra qual café combina com você"). Virou `sites/pingado` (hierarquia e paleta da referência, conteúdo e efeitos nossos).
+
+## Loja de roupa / vitrine com pinos (11/12/2026, HorizonX "Meridian Runway")
+Template pago da HorizonX que o Davi mandou em zip (licença **pessoal, não comercial**; nunca no repo, que é público). Seis looks numa roda sobre palco cinza-ardósia com grade fina e marcas de corte, modelo do meio em foco e os outros desfocados atrás, pinos quadrados numerados em cada peça, câmera que aproxima ~2,3x na peça tocada, painel "In this look" com tamanho, preço e "Complete the look" com 10% de desconto, sacola. Etiquetas em mono e caixinha de "dados" que muda com o look. Recriado do zero como `gudev/efeitos/vitrine-de-pinos/` (demo de hamburgueria). Pra loja de roupa de verdade: precisa de fotos de corpo inteiro com fundo liso (o cliente tira ou a gente recorta).
+

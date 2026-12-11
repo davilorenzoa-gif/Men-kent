@@ -457,6 +457,13 @@ Prontos pra usar em cliente (ainda não usados). Receitas e números no `16`.
 - **Raio-X por camadas:** faixas da foto que apagam as outras no toque, com etiqueta. Lanche, bolo, piso, colchão, qualquer produto em camadas.
 - **Título que decifra + comanda que acende:** passos presos à rolagem. Diferenciais, horário, como funciona.
 
+### Vitrine de pinos (11/12/2026, pronta em `gudev/efeitos/vitrine-de-pinos/`, JS puro)
+Ideia do template Meridian Runway (HorizonX, zip do Davi com licença pessoal), feita do zero. Ainda não usada em cliente.
+- **Pino que leva a câmera:** pinos numerados em cada parte do produto recortado; o toque aproxima 2,3x (2x no celular) centrando o ponto na mira, com leitura X/Y e nome. Conta: `origin 0 0`, `tx = centroDoPalco − base.left − Z·base.width·x%` (base medida sem transform). Os pinos dividem a escala por `--z` pra não crescer.
+- **Lupa no cartão:** a miniatura de cada item é a própria foto ampliada no ponto do pino (`background-size: k·100%` + `background-position` em `calc`), sem foto extra.
+- **Roda de produtos** (meio em foco, vizinhos desfocados atrás) + "dobrar"/opções + voo até a comanda + WhatsApp.
+- Serve pra hamburgueria (camadas), loja de roupa (look → peças, tamanhos), ótica, oficina e moto (peças/serviços). Não repetir junto com o Raio-X por camadas do MotionSites no mesmo site.
+
 ## Filtro anti-"cara de IA" (vale a partir de 21/10/2026, para os sites NOVOS)
 Mantenha os 3 WOWs. Este filtro é para limpar **o que fica em volta deles**.
 
