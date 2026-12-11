@@ -178,3 +178,10 @@ Produtora de filmes (productionportugal.com). Fundo rosa-pink saturado, texto me
 - Estrutura das duas: hero com objeto-herói central → capítulos numerados (01, 03, 06) em que o vídeo continua → vitrine de produto limpa no fim. Textura também usa nuvem de partículas e cartões 3D girando.
 - **Receita GuDev:** 1 objeto-herói do cliente (o burger, o pote, a peça) → o Davi gera 2–3 clipes no Google Flow com **fundo liso da cor da página, câmera travada, 1 movimento contínuo** (primeiro quadro = foto real do produto) → aqui viram quadros WebP (~40–80 por clipe, 540–720 px) → canvas com scrub e mistura entre quadros (já na lição do `05`, zoom do carro) → texto grande entra entre os quadros. Pesa ~0,5–1 MB por clipe, cabe no arquivo único.
 - Regra: o vídeo de IA mostra **o produto real do cliente** (I2V a partir da foto dele), nunca um produto inventado.
+
+## Produto de áudio/tecnologia premium (11/12/2026, ORBIT AUDIO)
+- **Apple (páginas de AirPods Max):** produto como herói, texto mínimo, câmera muda com a rolagem. Virou: o fone 3D fixo que muda de pose por seção.
+- **Bang & Olufsen:** materiais como argumento (alumínio, couro). Virou: seção de materiais em stills do macro e a vista explodida nomeando cada material.
+- **Nothing:** luz pontual como identidade. Virou: o azul só no anel de luz, no cursor e nos estados ativos.
+- **Bruno Simon / Locomotive:** 3D que se mexe com a mão; composição editorial com rolagem. Virou: arrastar com inércia + títulos enormes com o objeto por cima.
+- **Profitize Tecla** (só a ficha, sem cópia): produto 3D atrás da página, carregamento com planta técnica, vista explodida, nav em pílula.
