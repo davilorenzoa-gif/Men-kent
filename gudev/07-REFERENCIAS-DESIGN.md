@@ -224,3 +224,11 @@ Lista tirada da página "Sites of the Day" e da categoria Food & Drink do Awwwar
 ### Fontes que funcionam daqui (11/12/2026)
 - `awwwards.com` abre pelo WebFetch (lista do dia, categoria, página de cada site com tecnologia, paleta e nota). **É o melhor caminho pra pesquisa daqui.**
 - Os sites premiados, `tympanus.net` (Codrops) e `utsubo.com` não abrem (bloqueio de rede do ambiente). Liberar o domínio no ambiente se precisar navegar.
+
+## MotionSites, biblioteca inteira (11/12/2026)
+Conector ligado; 767 designs lidos pelo `find_designs`. Curadoria por nicho, regras e o que cada prompt ensina: `16-REFERENCIA-MOTIONSITES.md`. Os 4 grátis estudados a fundo:
+- **Hot Sauce:** um frasco de vidro de verdade fica preso no meio, a página inteira é desenhada em WebGL atrás dele e ele refrata; letreiro troca com uma onda líquida em S.
+- **Cold Brew Can Slider:** troca de produto que sai acelerando com rastro e entra freando; lata voa em arco até o carrinho.
+- **Pancake Café:** história presa na tela com 3 clipes de IA tocados pela rolagem (quadro a quadro, com mistura entre quadros), a calda tinge a panqueca com uma mancha que cresce, as camadas apagam as outras no toque.
+- **Soda Bottles:** garrafas 3D num carrossel arremessável; o rótulo de trás acende linha por linha enquanto o título se decifra.
+Virou: `gudev/aprendizados/motionsites-lab/` (laboratório com a King Lanches).

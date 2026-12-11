@@ -447,6 +447,15 @@ O Davi mandou 2 vídeos de referência e pediu pra aprender a fazer igual. As de
 - O resto é calmo: barra simples, um botão verde de WhatsApp, "Aberto até 18h".
 - O fim fecha a piada: o líquido esvazia; a vitrine termina no "Já escolheu?".
 
+### Do MotionSites (11/12/2026, laboratório em `gudev/aprendizados/motionsites-lab/`)
+Prontos pra usar em cliente (ainda não usados). Receitas e números no `16`.
+- **Objeto de vidro preso que refrata a página:** as seções viram texturas num WebGL fixo e um copo/garrafa/pote de vidro feito em código (`LatheGeometry`) fica no meio, girando com a rolagem. Hamburgueria (copo americano), bebidas, empório, açaí. Lembrar: `attenuationDistance` em unidades do mundo (× escala).
+- **Letreiro com troca líquida:** shader com borda ondulada que varre da direita pra esquerda e dobra as letras em S. Serve pra dia/noite, dois produtos, duas lojas.
+- **Vitrine com rastro:** sai `−K·t^2,4`, entra `A·e^(−t/τ)`, fantasmas só acima de 750 px/s. Qualquer catálogo com 3 a 6 produtos recortados.
+- **Voo até a comanda:** Bézier de 1050 ms + o botão do carrinho amassando. Todo site com pedido no WhatsApp.
+- **Raio-X por camadas:** faixas da foto que apagam as outras no toque, com etiqueta. Lanche, bolo, piso, colchão, qualquer produto em camadas.
+- **Título que decifra + comanda que acende:** passos presos à rolagem. Diferenciais, horário, como funciona.
+
 ## Filtro anti-"cara de IA" (vale a partir de 21/10/2026, para os sites NOVOS)
 Mantenha os 3 WOWs. Este filtro é para limpar **o que fica em volta deles**.
 
