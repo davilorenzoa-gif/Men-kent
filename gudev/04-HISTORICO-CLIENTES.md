@@ -249,3 +249,6 @@ Marca fictícia de fones (briefing do Davi + 4 vídeos do Google Flow). `sites/o
 
 ## CURVA · conceito (11/12/2026)
 Torrefação fictícia de café de montanha, missão prática da "masterclass" do Davi. `sites/curva/` (src + build), prévia `curva-arquivo-unico.html` (1,33 MB, offline). 3 WOWs: torra na rolagem em Three.js, moedor, prova da xícara. Lotes e textos fictícios; WhatsApp da GuDev. Fotos do Commons com crédito. Nunca case. Falta o Davi ver no celular.
+
+## Pingado · conceito (11/12/2026)
+Cafeteria fictícia pro prompt "Web Designer Sênior e Copywriter" do vídeo do @devppe (nome em branco no prompt). `sites/pingado/`, prévia `pingado-arquivo-unico.html` (1,1 MB, offline). Copo 3D em código com respingo, nome no copo, quiz que enche o copo, comanda pro WhatsApp; Profitize grátis (Halftone Footer, Card Fan) + React Bits (RotatingText, CircularText). Preços e avaliações "exemplo"; WhatsApp da GuDev. Nunca case. Falta o Davi ver no celular. Base pronta se aparecer cafeteria.

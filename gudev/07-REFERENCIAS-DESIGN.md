@@ -232,3 +232,6 @@ Conector ligado; 767 designs lidos pelo `find_designs`. Curadoria por nicho, reg
 - **Pancake Café:** história presa na tela com 3 clipes de IA tocados pela rolagem (quadro a quadro, com mistura entre quadros), a calda tinge a panqueca com uma mancha que cresce, as camadas apagam as outras no toque.
 - **Soda Bottles:** garrafas 3D num carrossel arremessável; o rótulo de trás acende linha por linha enquanto o título se decifra.
 Virou: `gudev/aprendizados/motionsites-lab/` (laboratório com a King Lanches).
+
+## Cafeteria: vídeo do @devppe (11/12/2026, Pingado)
+TikTok "Como vender sites para cafeterias": landing **BODRIN** do Pinterest (fundo chocolate, título pêssego grosso, copos com coroa de respingo, botões em pílula ciano, cards Cappuccino/Latte/Mocha com preço, "A BODRIN é isso" com 4 diferenciais numerados em volta de um copo, CTA "Descubra qual café combina com você"). Virou `sites/pingado` (hierarquia e paleta da referência, conteúdo e efeitos nossos).

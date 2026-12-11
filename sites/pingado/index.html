@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pingado · Café do seu jeito, pronto antes de você chegar</title>
+<meta name="description" content="Cafeteria de bairro: escolha seu café, peça pelo WhatsApp e retire no balcão sem fila.">
+<meta name="theme-color" content="#3b2219">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b2219'/%3E%3Cpath d='M32 12c8 12 13 19 13 26a13 13 0 0 1-26 0c0-7 5-14 13-26z' fill='%23f6c79b'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/room":"./vendor/RoomEnvironment.js"}}</script>
+<style>
+/* ===================== TOKENS ===================== */
+@font-face{font-family:"Bowlby";src:url(fonts/bowlby-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --choc:#3b2219; --choc2:#56331f; --cacau:#6e4330; --card:rgba(255,236,216,.08); --line:rgba(255,226,196,.16);
+  --creme:#fbe9d7; --pessego:#f6c79b; --caramelo:#e0954f; --mute:rgba(251,233,215,.66);
+  --cta:#9be3e6; --cta2:#c8f3f4; --tinta:#1d1410;
+  /* curvas (método MotionSites: tudo como número) */
+  --e-sai:cubic-bezier(.55,0,.75,.2);      /* sai acelerando */
+  --e-entra:cubic-bezier(.16,1,.3,1);      /* entra freando */
+  --e-mola:cubic-bezier(.3,1.6,.5,1);      /* pulinho */
+  --e-cortina:cubic-bezier(.65,0,.25,1);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,sans-serif;font-weight:500;color:var(--creme);background:var(--choc);
+  background-image:radial-gradient(120% 70% at 80% 0%,#7a4a33 0%,rgba(122,74,51,0) 60%),linear-gradient(180deg,#5c3724 0%,#43281c 38%,#3b2219 100%);
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--cta);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3,.display{font-family:Bowlby,Impact,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.02}
+.kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pessego);font-weight:700}
+.tag-ex{display:inline-block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--tinta);background:var(--pessego);padding:2px 7px;border-radius:99px;vertical-align:middle}
+
+/* ===================== GRÃO DE PAPEL ===================== */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===================== CANVAS 3D (fixo, atrás) ===================== */
+#cena{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .9s var(--e-entra)}
+#cena.on{opacity:1}
+main,header,footer{position:relative}
+main{z-index:3}
+
+/* ===================== BOTÕES ===================== */
+.btn{--h:54px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 26px;border-radius:99px;
+  font-weight:800;font-size:1rem;text-decoration:none;white-space:nowrap;position:relative;isolation:isolate;
+  transition:transform .5s var(--e-entra),box-shadow .5s var(--e-entra),background .3s}
+.btn-cta{background:var(--cta);color:var(--tinta);box-shadow:0 10px 30px -10px rgba(155,227,230,.6)}
+.btn-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(120px 60px at var(--mx,50%) var(--my,50%),var(--cta2),transparent 70%);opacity:0;transition:opacity .3s}
+.btn-cta:hover::after{opacity:1}
+.btn-cta:hover{box-shadow:0 16px 40px -12px rgba(155,227,230,.8)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--creme)}
+.btn-ghost:hover{border-color:var(--pessego);color:var(--pessego)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:scale(.96)!important}
+
+/* ===================== HEADER ===================== */
+.topo{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px 0;transition:transform .5s var(--e-entra),background .4s,backdrop-filter .4s}
+.topo.solido{background:rgba(43,25,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.topo.some{transform:translateY(-110%)}
+.topo .wrap{display:flex;align-items:center;gap:20px}
+.logo{font-family:Bowlby;font-size:1.45rem;text-decoration:none;display:flex;align-items:center;gap:8px;color:var(--creme);letter-spacing:.01em}
+.logo i{width:15px;height:20px;background:var(--pessego);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform:rotate(180deg);display:block}
+.menu{display:flex;gap:6px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px}
+.menu a{padding:8px 15px;border-radius:99px;text-decoration:none;font-size:.9rem;font-weight:700;color:var(--mute);transition:color .25s,background .25s}
+.menu a:hover{color:var(--creme);background:rgba(255,236,216,.08)}
+.comanda-btn{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:99px;background:var(--cta);color:var(--tinta);font-weight:800;font-size:.92rem}
+.comanda-btn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:99px;background:var(--tinta);color:var(--cta);font-size:.8rem;transition:transform .5s var(--e-mola)}
+.comanda-btn b.pula{transform:translateY(-6px) scale(1.4)}
+@media (max-width:860px){.menu{display:none}.comanda-btn{margin-left:auto}}
+
+/* ===================== HERO ===================== */
+.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,5rem);color:var(--pessego);text-wrap:balance}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--e-entra)}
+.hero.vivo h1 .l span{transform:none}
+.hero h1 em{font-style:normal;color:var(--creme)}
+.hero p.lead{margin:22px 0 30px;max-width:30em;font-size:1.12rem;color:var(--mute)}
+.hero .acoes{display:flex;gap:12px;flex-wrap:wrap}
+.hero .selos{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;font-size:.88rem;color:var(--mute)}
+.hero .selos span{display:flex;align-items:center;gap:8px}
+.hero .selos span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cta)}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .9s var(--e-entra),transform .9s var(--e-entra)}
+.hero.vivo .fade{opacity:1;transform:none}
+.slot{position:relative}
+.palco{height:min(78vh,640px);cursor:grab;touch-action:pan-y;position:relative}
+.palco.arrastando{cursor:grabbing}
+.leitura{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.leitura .barra{width:110px;height:1px;background:var(--line);position:relative}
+.leitura .barra i{position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--pessego);left:0}
+.leitura b{color:var(--creme);font-weight:700;min-width:3.2em}
+/* pinos sobre o copo (só quando ele está de frente) */
+.pino{position:fixed;z-index:5;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(251,233,215,.94);color:var(--tinta);
+  display:grid;place-items:center;font-weight:800;font-size:16px;transform:scale(0);transition:transform .35s var(--e-mola);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.pino::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(251,233,215,.7);animation:ping 2.2s infinite}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.pino.on{transform:scale(1)}
+.pino .tip{position:absolute;top:50%;left:34px;width:210px;transform:translateY(-50%);background:var(--creme);color:var(--tinta);border-radius:12px;padding:11px 13px;font-size:.8rem;line-height:1.4;font-weight:600;text-align:left;
+  clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--e-cortina);pointer-events:none}
+.pino.esq .tip{left:auto;right:34px}
+.pino .tip strong{display:block;text-transform:uppercase;font-size:.68rem;letter-spacing:.1em;margin-bottom:2px}
+.pino:hover .tip,.pino:focus-visible .tip{clip-path:inset(0)}
+.dica-toque{position:absolute;top:12%;right:4%;font-family:Caveat;font-size:1.5rem;color:var(--pessego);transform:rotate(-6deg);pointer-events:none;opacity:0;transition:opacity .6s}
+.dica-toque.on{opacity:.95}
+.dica-toque svg{display:block;width:60px;margin:2px 0 0 30px}
+@media (max-width:860px){
+  .hero{padding-top:92px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .palco{height:52vh;order:-1;margin-top:-8px}
+  .hero .acoes .btn{flex:1 1 auto}
+  .dica-toque{right:0;top:2%}
+}
+
+/* ===================== FAIXA ===================== */
+.faixa{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:rgba(0,0,0,.12);position:relative;z-index:3}
+.faixa .trilho{display:flex;gap:40px;width:max-content;font-family:Bowlby;font-size:1.4rem;color:var(--pessego);white-space:nowrap;will-change:transform}
+.faixa .trilho span{display:flex;align-items:center;gap:40px}
+.faixa .trilho span::after{content:"";width:12px;height:16px;background:var(--cta);border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+
+/* ===================== SEÇÕES BASE ===================== */
+section{position:relative;z-index:3}
+.sec{padding:120px 0}
+.sec-cab{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.sec-cab h2{font-size:clamp(2rem,4.4vw,3.6rem);color:var(--pessego);max-width:13em;text-wrap:balance}
+.sec-cab p{max-width:26em;color:var(--mute)}
+.rev{opacity:0;transform:translateY(34px);transition:opacity 1s var(--e-entra),transform 1s var(--e-entra)}
+.rev.in{opacity:1;transform:none}
+
+/* ===================== CARDÁPIO ===================== */
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1020px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grade{grid-template-columns:minmax(0,1fr)}}
+.item{position:relative;padding:18px 18px 20px;background:linear-gradient(180deg,rgba(255,236,216,.1),rgba(255,236,216,.04));border:1px solid var(--line);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+  transition:transform .6s var(--e-entra),background .4s;transform-style:preserve-3d}
+.item:hover{background:linear-gradient(180deg,rgba(255,236,216,.16),rgba(255,236,216,.06))}
+.item .foto{aspect-ratio:1/1;margin:-6px -6px 6px;position:relative;display:grid;place-items:center}
+.item .foto img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45));transition:transform .8s var(--e-entra)}
+.item:hover .foto img{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
+.item .foto .esq{position:absolute;inset:18% 22%;border-radius:50%;background:rgba(0,0,0,.18);filter:blur(16px)}
+.item h3{font-size:1.45rem;color:var(--creme)}
+.item p{font-size:.9rem;color:var(--mute);margin:6px 0 14px;min-height:3em}
+.tam{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.22);border-radius:99px;padding:4px;margin-bottom:14px}
+.tam button{position:relative;z-index:1;height:32px;border-radius:99px;font-size:.82rem;font-weight:800;color:var(--mute);transition:color .3s}
+.tam button[aria-pressed=true]{color:var(--tinta)}
+.tam i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:var(--pessego);transition:transform .45s var(--e-cortina)}
+.tam[data-v=M] i{transform:translateX(100%)}
+.item .linha{display:flex;align-items:center;justify-content:space-between}
+.preco{font-family:Bowlby;font-size:1.35rem;color:var(--pessego)}
+.mais{width:44px;height:44px;border-radius:50%;background:var(--cta);color:var(--tinta);display:grid;place-items:center;font-size:1.6rem;font-weight:800;transition:transform .5s var(--e-mola)}
+.mais:hover{transform:rotate(90deg) scale(1.08)}
+.voador{position:fixed;z-index:80;width:70px;height:70px;border-radius:16px;background:var(--creme) center/contain no-repeat;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.aviso-preco{font-size:.8rem;color:var(--mute);margin-top:18px}
+
+/* ===================== DIFERENCIAIS (preso) ===================== */
+.dif{height:420vh}
+.dif .gruda{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.dif h2{position:absolute;top:13vh;left:0;right:0;text-align:center;font-size:clamp(1.6rem,3.4vw,2.8rem);color:var(--pessego)}
+.dif .slot-centro{width:min(34vw,360px);height:min(58vh,520px)}
+.dif .itens{position:absolute;inset:0;pointer-events:none}
+.dif .it{position:absolute;width:min(25vw,300px);pointer-events:auto;opacity:.32;transition:opacity .6s var(--e-entra),transform .8s var(--e-entra)}
+.dif .it.on{opacity:1}
+.dif .it .n{font-family:Bowlby;font-size:4.6rem;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(246,199,155,.45);float:left;margin-right:12px;transition:color .6s,-webkit-text-stroke-color .6s}
+.dif .it.on .n{color:var(--pessego);-webkit-text-stroke-color:var(--pessego)}
+.dif .it h3{font-size:1.18rem;color:var(--creme);margin-bottom:6px;font-family:Manrope;font-weight:800;letter-spacing:0;line-height:1.25}
+.dif .it p{font-size:.92rem;color:var(--mute)}
+.dif .i1{left:6%;top:30%}.dif .i2{left:6%;top:62%}.dif .i3{right:6%;top:30%}.dif .i4{right:6%;top:62%}
+.dif svg.fios{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dif svg.fios path{fill:none;stroke:var(--pessego);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--e-cortina)}
+.dif svg.fios path.on{stroke-dashoffset:0}
+.nome-copo{margin-top:12px;display:flex;gap:8px}
+.nome-copo input{flex:1;min-width:0;height:44px;border-radius:12px;border:1.5px solid var(--line);background:rgba(0,0,0,.2);color:var(--creme);padding:0 14px;font:600 1rem Manrope}
+.nome-copo input::placeholder{color:rgba(251,233,215,.45)}
+.nome-copo input:focus{outline:none;border-color:var(--cta)}
+.dif .pontos{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dif .pontos i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .5s var(--e-entra),background .5s}
+.dif .pontos i.on{width:28px;background:var(--pessego)}
+@media (max-width:860px){
+  .dif{height:460vh}
+  .dif h2{top:11vh;padding:0 20px}
+  .dif .slot-centro{width:70vw;height:34vh;margin-top:-16vh}
+  .dif .it{left:20px!important;right:20px!important;top:auto!important;bottom:13vh;width:auto;opacity:0;transform:translateY(24px);pointer-events:none}
+  .dif .it.on{opacity:1;transform:none;pointer-events:auto}
+  .dif svg.fios{display:none}
+  .dif .it .n{font-size:3.4rem}
+}
+
+/* ===================== QUIZ (copo transparente) ===================== */
+.quiz .caixa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center;background:linear-gradient(135deg,rgba(255,236,216,.1),rgba(255,236,216,.03));border:1px solid var(--line);border-radius:32px;padding:clamp(24px,5vw,56px);overflow:hidden;position:relative}
+@media (max-width:860px){.quiz .caixa{grid-template-columns:minmax(0,1fr)}.quiz .copo-q{order:-1;max-width:220px;margin:0 auto}}
+.passos{display:flex;gap:6px;margin-bottom:18px}
+.passos i{height:4px;flex:1;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.passos i::after{content:"";position:absolute;inset:0;background:var(--cta);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e-entra)}
+.passos i.on::after{transform:none}
+.pergunta{min-height:270px;position:relative}
+.pergunta h3{font-size:clamp(1.5rem,3vw,2.2rem);color:var(--creme);margin-bottom:20px}
+.opcoes{display:grid;gap:10px}
+.opcoes button{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:rgba(0,0,0,.14);font-weight:700;transition:border-color .3s,background .3s,transform .5s var(--e-entra)}
+.opcoes button small{display:block;font-weight:500;color:var(--mute);font-size:.84rem}
+.opcoes button:hover{border-color:var(--pessego);transform:translateX(6px)}
+.opcoes button::after{content:"→";color:var(--pessego);font-size:1.2rem}
+.troca-sai{animation:sai .35s var(--e-sai) forwards}
+.troca-entra{animation:entra .6s var(--e-entra)}
+@keyframes sai{to{opacity:0;transform:translateX(-40px)}}
+@keyframes entra{from{opacity:0;transform:translateX(40px)}}
+.resultado h3{font-size:clamp(1.8rem,3.6vw,2.8rem);color:var(--pessego);margin:6px 0 10px}
+.resultado p{color:var(--mute);margin-bottom:22px}
+.resultado .acoes{display:flex;gap:10px;flex-wrap:wrap}
+.copo-q svg{width:100%;height:auto;overflow:visible}
+.copo-q .camada{transition:none}
+.copo-q text{font-family:Caveat;font-size:22px;fill:var(--pessego)}
+
+/* ===================== PROVA SOCIAL ===================== */
+.aviso-ex{margin-top:16px;font-size:.84rem;color:var(--mute)}
+
+/* ===================== DÚVIDAS ===================== */
+.duvidas{max-width:820px;margin:0 auto}
+.dv{border-bottom:1px solid var(--line)}
+.dv button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;text-align:left;font-size:1.12rem;font-weight:800}
+.dv button span{font-family:Manrope;font-size:1.4rem;color:var(--pessego);transition:transform .45s var(--e-cortina);flex:none}
+.dv[aria-expanded=true] button span{transform:rotate(45deg)}
+.dv .corpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--e-cortina)}
+.dv[aria-expanded=true] .corpo{grid-template-rows:1fr}
+.dv .corpo>div{overflow:hidden}
+.dv .corpo p{padding:0 0 22px;color:var(--mute);max-width:40em}
+
+/* ===================== CTA FINAL ===================== */
+.final{text-align:center;padding:140px 0 120px}
+.final h2{font-size:clamp(2.4rem,6vw,5.2rem);color:var(--pessego);max-width:12em;margin:0 auto 22px;text-wrap:balance}
+.final p{color:var(--mute);max-width:32em;margin:0 auto 34px}
+
+/* ===================== WHATSAPP FLUTUANTE ===================== */
+.zap{position:fixed;right:18px;bottom:18px;z-index:45;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .5s var(--e-mola);transform:scale(0)}
+.zap.on{transform:scale(1)}
+.zap svg{width:30px;height:30px;fill:#fff}
+
+/* ===================== COMANDA (gaveta) ===================== */
+.veu{position:fixed;inset:0;z-index:90;background:rgba(20,10,6,.55);opacity:0;pointer-events:none;transition:opacity .4s}
+.veu.on{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;z-index:91;top:0;right:0;bottom:0;width:min(420px,100%);background:#f8ecdf;color:var(--tinta);padding:24px 22px 22px;display:flex;flex-direction:column;
+  transform:translateX(104%);transition:transform .6s var(--e-entra);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(100% - 14px),10px calc(100% - 7px),0 calc(100% - 0px))}
+.gaveta.on{transform:none}
+.gaveta h3{font-size:1.6rem;display:flex;justify-content:space-between;align-items:center}
+.gaveta .fechar{width:40px;height:40px;border-radius:50%;background:rgba(29,20,16,.08);font-size:1.3rem}
+.gaveta .lista{flex:1;overflow:auto;margin:18px -6px;padding:0 6px;border-top:2px dashed rgba(29,20,16,.25)}
+.gaveta .vazio{padding:30px 0;color:rgba(29,20,16,.6);text-align:center}
+.lin{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed rgba(29,20,16,.2);animation:entra .5s var(--e-entra)}
+.lin img{width:52px;height:52px;object-fit:contain}
+.lin strong{display:block;font-size:.98rem}
+.lin small{color:rgba(29,20,16,.6)}
+.qtd{display:flex;align-items:center;gap:6px}
+.qtd button{width:30px;height:30px;border-radius:50%;background:rgba(29,20,16,.1);font-weight:800}
+.campos{display:grid;gap:10px;margin-bottom:12px}
+.campos label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(29,20,16,.65)}
+.campos input,.campos select{width:100%;height:44px;border-radius:12px;border:1.5px solid rgba(29,20,16,.2);background:#fff;padding:0 12px;font:600 .98rem Manrope;color:var(--tinta);margin-top:4px}
+.total{display:flex;justify-content:space-between;font-family:Bowlby;font-size:1.3rem;margin:4px 0 12px}
+.gaveta .btn-cta{width:100%;background:#25d366;color:#fff;box-shadow:none}
+.gaveta .obs{font-size:.76rem;color:rgba(29,20,16,.6);margin-top:8px;text-align:center}
+
+/* ===================== ROTATING TEXT (React Bits, reescrito) ===================== */
+.rot{display:inline-flex;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.rot .ch{display:inline-block;transform:translateY(0);transition:transform .55s var(--e-entra),opacity .4s}
+.rot .ch.fora{transform:translateY(-110%);opacity:0;transition:transform .35s var(--e-sai),opacity .3s}
+.rot .ch.vem{transform:translateY(110%);transition:none}
+
+/* ===================== CIRCULAR TEXT (React Bits, reescrito) ===================== */
+.circulo{position:absolute;left:0;bottom:8%;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;z-index:6;color:var(--creme);text-decoration:none}
+.circulo .anel{position:absolute;inset:0;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.circulo .anel span{position:absolute;left:50%;top:0;height:50%;transform-origin:50% 100%;margin-left:-.3em;width:.6em;text-align:center}
+.circulo .miolo{width:62px;height:62px;border-radius:50%;background:var(--cta);display:grid;place-items:center;transition:transform .5s var(--e-mola)}
+.circulo:hover .miolo{transform:scale(1.12)}
+.circulo .miolo svg{width:28px;height:28px}
+@media (max-width:860px){.circulo{width:104px;height:104px;bottom:4%;left:-4px}.circulo .anel{font-size:.6rem}.circulo .miolo{width:48px;height:48px}}
+
+/* ===================== LEQUE DE CARTAS (Profitize Card Fan, recriado) ===================== */
+.leque{position:relative;height:min(30rem,70vh);display:flex;align-items:center;justify-content:center;container-type:inline-size}
+.carta{position:absolute;width:min(19rem,78vw);min-height:20rem;padding:26px 24px;border-radius:28px;background:linear-gradient(160deg,#f8ecdf,#efd9c2);color:var(--tinta);
+  box-shadow:0 18px 40px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.4);opacity:0;will-change:transform;cursor:default;display:flex;flex-direction:column}
+.carta blockquote{font-size:1.06rem;font-weight:700;line-height:1.45;margin:14px 0 auto}
+.carta blockquote::before{content:"“";font-family:Bowlby;font-size:3.2rem;line-height:.5;display:block;color:var(--caramelo);margin-bottom:8px}
+.carta .quem{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:.84rem;color:rgba(29,20,16,.65);font-weight:700}
+.carta .quem i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--choc);color:var(--pessego)}
+.carta .estrelas{color:var(--caramelo);letter-spacing:2px;font-size:.95rem}
+.carta::after{content:"";position:absolute;left:0;right:0;bottom:-4rem;height:4rem}
+
+/* ===================== RODAPÉ EM RETÍCULA (Profitize Halftone Wordmark, recriado) ===================== */
+.rodape{position:relative;z-index:3;height:min(560px,88vh);overflow:hidden;background:#2c1810;color:var(--pessego);container-type:inline-size}
+.rodape canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rodape .topo-r{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:24px;padding:clamp(22px,3.4cqw,40px) clamp(20px,3.4cqw,44px) 0;
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.85;font-weight:700}
+.rodape .topo-r strong{display:block}
+.rodape .topo-r .apaga{opacity:.5}
+.rodape h3{font:inherit;opacity:.45;margin:0}
+.rodape ul{list-style:none}
+.rodape a,.rodape button{color:inherit;text-decoration:none;opacity:.85;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;
+  background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:opacity .25s,background-size .35s cubic-bezier(.2,.7,.1,1)}
+.rodape a:hover,.rodape button:hover{opacity:1;background-size:100% 1px}
+.rodape .filete{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;margin:clamp(18px,2.6cqw,30px) clamp(20px,3.4cqw,44px) 0;padding-top:12px;border-top:.5px solid rgba(246,199,155,.18);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+#avisoEx{margin-top:clamp(2rem,6vw,5rem)}
+@media (max-width:720px){.rodape{height:auto;padding-bottom:calc(17vw + 20px)}}
+@container (max-width:720px){.rodape .topo-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:18px}.rodape .marca-r{grid-column:1/-1}}
+
+/* faísca de grãos */
+.grao{position:fixed;z-index:95;width:9px;height:12px;border-radius:50%;background:#7a4220;pointer-events:none;box-shadow:inset -2px 0 0 rgba(0,0,0,.35)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .hero h1 .l span,.fade,.rev{transform:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+<!-- =========================================================
+  PINGADO · conceito GuDev (cafeteria fictícia).
+  Referência: vídeo do @devppe ("como vender sites para cafeterias",
+  landing "BODRIN" do Pinterest): hierarquia, paleta e tipo.
+  Método MotionSites (Spin Product): girar com inércia, pinos só de frente,
+  fios que se desenham, item que voa em arco pra comanda.
+  TROQUE OS DADOS no bloco DADOS (script principal).
+========================================================= -->
+<a class="vh" href="#cardapio">Pular para o cardápio</a>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#topo-hero" aria-label="Pingado, início"><i></i><span data-nome>Pingado</span></a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#cardapio">Cardápio</a><a href="#porque">Por que a gente</a><a href="#quiz">Qual é o seu?</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button class="comanda-btn" id="abreComanda" aria-label="Abrir comanda">Comanda <b id="conta">0</b></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="topo-hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker fade" style="transition-delay:.1s">Cafeteria de bairro · grão torrado toda semana</p>
+        <h1 aria-label="Seu café do seu jeito, pronto antes de você chegar.">
+          <span class="l"><span>Seu café</span></span>
+          <span class="l"><span style="transition-delay:.08s"><em class="rot" id="rot">do seu jeito,</em></span></span>
+          <span class="l"><span style="transition-delay:.16s">pronto antes de</span></span>
+          <span class="l"><span style="transition-delay:.24s">você chegar.</span></span>
+        </h1>
+        <p class="lead fade" style="transition-delay:.45s">Escolha a bebida, o tamanho e o leite, mande pelo WhatsApp e retire no balcão <strong style="color:var(--creme)">sem pegar fila</strong>. A gente escreve seu nome no copo.</p>
+        <div class="acoes fade" style="transition-delay:.55s">
+          <a class="btn btn-cta" data-zap="hero" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            Pedir meu café
+          </a>
+          <a class="btn btn-ghost" href="#cardapio">Ver o cardápio</a>
+        </div>
+        <div class="selos fade" style="transition-delay:.7s"><span>Pronto em minutos</span><span>Leite vegetal sem taxa</span><span>Pix na retirada</span></div>
+      </div>
+      <div class="slot palco" id="palco" data-slot="hero" aria-label="Copo 3D: arraste para girar, toque para espirrar" role="img">
+        <div class="dica-toque" id="dica">toca no copo!<svg viewBox="0 0 60 40"><path d="M4 4c20 2 34 12 44 30" fill="none" stroke="#f6c79b" stroke-width="2.5" stroke-linecap="round"/><path d="M38 30l10 5 2-11" fill="none" stroke="#f6c79b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <a class="circulo" id="circulo" data-zap="selo" href="#" target="_blank" rel="noopener" aria-label="Peça pelo WhatsApp e retire sem fila">
+          <span class="anel" id="anel" aria-hidden="true"></span>
+          <span class="miolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d1410" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
+        </a>
+        <div class="leitura" aria-hidden="true">Arraste pra girar <span class="barra"><i id="pontoGiro"></i></span><b id="graus">000°</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+
+  <!-- ============ CARDÁPIO ============ -->
+  <section class="sec" id="cardapio">
+    <div class="wrap">
+      <div class="sec-cab rev">
+        <h2>O cardápio que cabe na sua pausa</h2>
+        <p>Toque no <strong>+</strong> pra montar a comanda. No fim, o pedido vai prontinho pro nosso WhatsApp.</p>
+      </div>
+      <div class="grade" id="grade"></div>
+      <p class="aviso-preco rev"><span class="tag-ex">exemplo</span> Preços e bebidas ilustrativos deste conceito: trocar pelo cardápio real.</p>
+    </div>
+  </section>
+
+  <!-- ============ DIFERENCIAIS (preso) ============ -->
+  <section class="dif" id="porque" aria-label="Por que a gente">
+    <div class="gruda">
+      <h2>O <span data-nome>Pingado</span> é isso</h2>
+      <div class="slot slot-centro" data-slot="dif"></div>
+      <svg class="fios" id="fios" aria-hidden="true"></svg>
+      <div class="itens" id="itens"></div>
+      <div class="pontos" id="pontos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="sec quiz" id="quiz">
+    <div class="wrap">
+      <div class="caixa rev">
+        <div>
+          <p class="kicker">3 perguntas · 15 segundos</p>
+          <div class="passos" id="passos"><i></i><i></i><i></i></div>
+          <div class="pergunta" id="pergunta" aria-live="polite"></div>
+        </div>
+        <div class="copo-q" aria-hidden="true">
+          <svg viewBox="0 0 260 330" id="copoQ">
+            <defs>
+              <clipPath id="dentro"><path d="M52 60 L74 300 Q76 312 90 312 L170 312 Q184 312 186 300 L208 60 Z"/></clipPath>
+              <linearGradient id="vidro" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+            </defs>
+            <path id="jato" d="M130 0 L130 0" stroke="#3a1c0e" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <g clip-path="url(#dentro)" id="camadas"></g>
+            <path d="M52 60 L74 300 Q76 312 90 312 L170 312 Q184 312 186 300 L208 60" fill="url(#vidro)" stroke="rgba(251,233,215,.55)" stroke-width="2.5"/>
+            <ellipse cx="130" cy="60" rx="78" ry="9" fill="none" stroke="rgba(251,233,215,.55)" stroke-width="2.5"/>
+            <path d="M66 90 L82 280" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
+            <g id="rotulos"></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROVA SOCIAL ============ -->
+  <section class="sec" id="avaliacoes">
+    <div class="wrap">
+      <div class="sec-cab rev">
+        <h2>Quem pede uma vez vira de casa</h2>
+        <p>O que os clientes falam da gente no Google.</p>
+      </div>
+      <div class="leque" id="leque" aria-label="Avaliações"></div>
+      <p class="aviso-ex rev" id="avisoEx"><span class="tag-ex">exemplo</span> Avaliações ilustrativas deste conceito. No site do cliente entram só as avaliações reais do Google, com autorização.</p>
+    </div>
+  </section>
+
+  <!-- ============ DÚVIDAS / OBJEÇÕES ============ -->
+  <section class="sec" id="duvidas">
+    <div class="wrap">
+      <div class="sec-cab rev" style="justify-content:center;text-align:center">
+        <h2 style="margin-inline:auto">Antes de pedir, você deve estar pensando…</h2>
+      </div>
+      <div class="duvidas rev" id="listaDuvidas"></div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section class="final" id="final">
+    <div class="wrap rev">
+      <p class="kicker">A pausa que o seu dia merece</p>
+      <h2>Seu copo pode estar pronto daqui a pouco.</h2>
+      <p>Mande o pedido agora e chegue só pra pegar. Se não souber o que escolher, pergunta pra gente: a resposta vem rapidinho.</p>
+      <a class="btn btn-cta" data-zap="final" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape">
+  <canvas aria-hidden="true"></canvas>
+  <span class="vh" data-nome>Pingado</span>
+  <div class="topo-r">
+    <div class="marca-r"><strong><span data-nome>Pingado</span> café</strong><span class="apaga">Conceito GuDev · cafeteria fictícia</span></div>
+    <nav aria-label="Cardápio"><h3>Cardápio</h3><ul><li><a href="#cardapio">Bebidas</a></li><li><a href="#quiz">Qual é o seu?</a></li><li><a href="#porque">Por que a gente</a></li></ul></nav>
+    <nav aria-label="Pedido"><h3>Pedido</h3><ul><li><a href="#" data-zap="rodape" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#duvidas">Dúvidas</a></li><li><span>Retire no balcão</span></li></ul></nav>
+    <nav aria-label="GuDev"><h3>Feito pela</h3><ul><li><span>GuDev</span></li><li><span>Sites que vendem.</span></li></ul></nav>
+  </div>
+  <div class="filete"><span class="apaga">Passe o dedo no nome</span><button type="button" id="praCima">Voltar ao topo ↑</button></div>
+</footer>
+
+<a class="zap" id="zap" data-zap="flutuante" href="#" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="Comanda" aria-hidden="true">
+  <h3>Sua comanda <button class="fechar" id="fechaComanda" aria-label="Fechar comanda">×</button></h3>
+  <div class="lista" id="lista"></div>
+  <div class="campos">
+    <label>Nome no copo<input id="nomeComanda" maxlength="18" placeholder="Como a gente te chama?" autocomplete="given-name"></label>
+    <label>Leite<select id="leite"><option>Integral</option><option>Sem lactose</option><option>Vegetal (aveia)</option><option>Sem leite</option></select></label>
+  </div>
+  <div class="total"><span>Total</span><span id="total">R$ 0</span></div>
+  <a class="btn btn-cta" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+  <p class="obs">O WhatsApp abre com a mensagem pronta. Você só aperta enviar.</p>
+</aside>
+
+<script>
+/* =====================================================================
+   DADOS · TROQUE AQUI
+   Conceito: tudo abaixo é EXEMPLO (cafeteria fictícia). No cliente real,
+   trocar nome, WhatsApp, cardápio, preços, avaliações e respostas.
+   ===================================================================== */
+window.DADOS = {
+  nome: 'Pingado',
+  whatsapp: '5511964650141',            // WhatsApp da GuDev (conceito). Trocar pelo do cliente.
+  mensagemBase: 'Oi! Vim pelo site e quero pedir um café.',
+  selos3D: [                            // pinos que aparecem no copo quando ele está de frente
+    { t: 'Crema de verdade', d: 'Espresso tirado na hora, com aquela camada dourada por cima.' },
+    { t: 'Luva térmica', d: 'Segura quente sem queimar a mão.' },
+    { t: 'Seu nome no copo', d: 'A gente escreve à mão. Experimenta lá embaixo.' }
+  ],
+  cardapio: [   // preco: P e M em reais (EXEMPLO). luva/liquido/espuma = cores do copo 3D
+    { id:'cappuccino', nome:'Cappuccino', desc:'Espresso, leite vaporizado e espuma cremosa com canela.', preco:{P:12,M:15}, luva:'#b8733e', liquido:'#b98a5e', arte:true },
+    { id:'latte',      nome:'Latte',      desc:'Mais leite, mais macio. Pra quem gosta de café suave.',   preco:{P:13,M:16}, luva:'#7fc9cc', liquido:'#d4b08a', arte:true },
+    { id:'mocha',      nome:'Mocha',      desc:'Espresso com chocolate meio amargo e leite cremoso.',     preco:{P:14,M:17}, luva:'#5a2d1a', liquido:'#6e3b22', arte:false },
+    { id:'espresso',   nome:'Espresso',   desc:'Curto, intenso e com crema. O clássico do balcão.',       preco:{P:7, M:9},  luva:'#e0954f', liquido:'#3a1c0e', arte:false }
+  ],
+  diferenciais: [
+    { t:'Grãos de alta qualidade', d:'Café especial de pequenos produtores, torrado toda semana pra chegar fresco na sua xícara.', giro:0 },
+    { t:'Uma atmosfera de aconchego', d:'Mesas pra trabalhar, tomada perto e o cheiro de café passado o dia inteiro.', giro:-.18 },
+    { t:'Um atendimento feito pra você', d:'Seu nome no copo e o seu jeito anotado. Escreve aí:', giro:.5, nome:true },
+    { t:'Baristas apaixonados pelo que fazem', d:'Cada bebida é feita na hora, por quem entende de ponto de leite e de extração.', giro:.2 }
+  ],
+  avaliacoes: [ // EXEMPLO: trocar pelas reais do Google (com autorização) ou deixar a lista vazia pra esconder a seção
+    { q:'Peço pelo Zap no caminho e quando chego tá pronto, com meu nome no copo. Virou ritual.', n:'Cliente de exemplo', i:'A' },
+    { q:'O cappuccino tem espuma de verdade, não aquela bolha que some. E o atendimento é um carinho.', n:'Cliente de exemplo', i:'B' },
+    { q:'Ótimo pra trabalhar: tomada, silêncio e café bom. O mocha é perigoso de tão bom.', n:'Cliente de exemplo', i:'C' },
+    { q:'Fiz o teste do site, deu latte. Acertou em cheio, agora é o meu de sempre.', n:'Cliente de exemplo', i:'D' },
+    { q:'Atendimento rápido até no horário de pico. Mandei às 8h, peguei às 8h10.', n:'Cliente de exemplo', i:'E' }
+  ],
+  duvidas: [ // EXEMPLO: confirmar cada resposta com o cliente
+    { p:'Vou ter que esperar na fila?', r:'Não. Mande o pedido pelo WhatsApp e a gente avisa quando estiver pronto. É só chegar e pegar no balcão.' },
+    { p:'Não sei qual café escolher.', r:'Faz o teste de 3 perguntas aqui no site, ou manda uma mensagem contando do que você gosta. A gente indica.' },
+    { p:'Tem opção sem lactose ou vegetal?', r:'Tem leite sem lactose e leite de aveia, e você escolhe na comanda antes de enviar.' },
+    { p:'Café de cafeteria não sai caro todo dia?', r:'Tem tamanho P pra pausa rápida e combos de manhã. Pergunta no WhatsApp quais estão valendo hoje.' },
+    { p:'Como eu pago?', r:'Pix ou cartão na retirada. Nada é cobrado pelo site.' }
+  ],
+  quiz: [
+    { p:'Como você gosta do sabor?', o:[
+      { t:'Intenso', s:'forte, sem rodeio', k:'espresso' },
+      { t:'Equilibrado', s:'café e leite na medida', k:'cappuccino' },
+      { t:'Docinho', s:'com chocolate, por favor', k:'mocha' } ] },
+    { p:'E o leite?', o:[
+      { t:'Sem leite', s:'puro', k:'espresso' },
+      { t:'Um pouco', s:'pra arredondar', k:'cappuccino' },
+      { t:'Bastante, bem cremoso', s:'macio do começo ao fim', k:'latte' } ] },
+    { p:'Pra qual momento?', o:[
+      { t:'Acordar de vez', s:'a primeira do dia', k:'espresso' },
+      { t:'Trabalhar com calma', s:'uma companhia longa', k:'latte' },
+      { t:'Sobremesa', s:'um mimo no fim da tarde', k:'mocha' } ] }
+  ]
+};
+</script>
+
+<script>
+/* =====================================================================
+   INTERFACE (sem 3D): textos, cardápio, comanda, quiz, dúvidas, zap
+   ===================================================================== */
+(() => {
+const D = window.DADOS, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const temHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',').replace(',00', '');
+$$('[data-nome]').forEach(e => e.textContent = D.nome);
+
+/* ---------- estado compartilhado com o 3D ---------- */
+window.PINGADO = { nome:'', fotos:{}, aoNome:[], aoFotos:[] };
+const P = window.PINGADO;
+const setNome = v => { P.nome = v.trim().slice(0, 18); $('#nomeComanda').value = P.nome; $$('.nome-copo input').forEach(i => { if (i !== document.activeElement) i.value = P.nome; }); P.aoNome.forEach(f => f(P.nome)); };
+
+/* ---------- WhatsApp ---------- */
+const zapLink = txt => 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(txt);
+$$('[data-zap]').forEach(a => a.addEventListener('click', () => { a.href = zapLink(D.mensagemBase + (P.nome ? ' Meu nome é ' + P.nome + '.' : '')); }));
+
+/* ---------- faixa ---------- */
+const frases = ['Pronto antes de você chegar', 'Seu nome no copo', 'Grão torrado toda semana', 'Leite vegetal sem taxa', 'Peça pelo WhatsApp'];
+const tr = $('#trilho'); tr.innerHTML = (frases.map(f => '<span>' + f + '</span>').join('')).repeat(4);
+let fx = 0, ultY = scrollY, vel = 0;
+(function faixa(){ const dy = scrollY - ultY; ultY = scrollY; vel += (dy - vel) * .1;
+  fx -= (reduz ? 0 : .6) + vel * .35; const w = tr.scrollWidth / 4; if (fx < -w) fx += w; if (fx > 0) fx -= w;
+  tr.style.transform = 'translate3d(' + fx + 'px,0,0)'; requestAnimationFrame(faixa); })();
+
+/* ---------- topo some/volta ---------- */
+let yAnt = 0; addEventListener('scroll', () => { const y = scrollY, t = $('#topo');
+  t.classList.toggle('solido', y > 40); t.classList.toggle('some', y > yAnt && y > 400 && !$('#gaveta').classList.contains('on')); yAnt = y;
+  $('#zap').classList.toggle('on', y > innerHeight * .8); }, { passive:true });
+
+/* ---------- revelar ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.15 });
+$$('.rev').forEach(e => io.observe(e));
+requestAnimationFrame(() => setTimeout(() => $('.hero').classList.add('vivo'), 120));
+
+/* ---------- botão magnético + luz ---------- */
+if (temHover) $$('.btn,.mais,.comanda-btn').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    b.style.setProperty('--mx', x + 'px'); b.style.setProperty('--my', y + 'px');
+    if (!b.classList.contains('mais')) b.style.transform = 'translate(' + (x - r.width / 2) * .18 + 'px,' + (y - r.height / 2) * .28 + 'px)'; });
+  b.addEventListener('pointerleave', () => b.style.transform = '');
+});
+
+/* ---------- faísca de grãos no clique ---------- */
+function graos(x, y, n = 9){ if (reduz) return;
+  for (let i = 0; i < n; i++){ const g = document.createElement('i'); g.className = 'grao'; document.body.appendChild(g);
+    const a = Math.PI * 2 * i / n + Math.random() * .5, d = 40 + Math.random() * 40;
+    g.animate([{ transform:`translate(${x}px,${y}px) rotate(0)`, opacity:1 },
+               { transform:`translate(${x + Math.cos(a) * d}px,${y + Math.sin(a) * d + 30}px) rotate(${Math.random() * 540}deg)`, opacity:0 }],
+              { duration:700 + Math.random() * 300, easing:'cubic-bezier(.16,1,.3,1)' }).onfinish = () => g.remove(); } }
+document.addEventListener('pointerdown', e => { if (e.target.closest('.btn,.mais,.opcoes button,.comanda-btn')) graos(e.clientX - 4, e.clientY - 6); });
+
+/* ---------- cardápio ---------- */
+const grade = $('#grade');
+D.cardapio.forEach(it => {
+  const c = document.createElement('article'); c.className = 'item rev'; c.dataset.id = it.id;
+  c.innerHTML = `<div class="foto"><span class="esq"></span><img alt="${it.nome} no copo do ${D.nome}" data-foto="${it.id}"></div>
+    <h3>${it.nome}</h3><p>${it.desc}</p>
+    <div class="tam" data-v="P" role="group" aria-label="Tamanho"><i></i><button aria-pressed="true" data-t="P">P · 240 ml</button><button aria-pressed="false" data-t="M">M · 350 ml</button></div>
+    <div class="linha"><span class="preco">${brl(it.preco.P)}</span><button class="mais" aria-label="Adicionar ${it.nome} à comanda">+</button></div>`;
+  grade.appendChild(c); io.observe(c);
+  const tam = c.querySelector('.tam');
+  tam.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tam.dataset.v = b.dataset.t;
+    tam.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); c.querySelector('.preco').textContent = brl(it.preco[b.dataset.t]); });
+  c.querySelector('.mais').addEventListener('click', e => { adiciona(it.id, tam.dataset.v, c.querySelector('img')); });
+  if (temHover) { c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect();
+      c.style.transform = `perspective(900px) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 6}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg)`; });
+    c.addEventListener('pointerleave', () => c.style.transform = ''); }
+});
+const aplicaFotos = () => $$('img[data-foto]').forEach(i => { const f = P.fotos[i.dataset.foto]; if (f) i.src = f; });
+P.aoFotos.push(aplicaFotos);
+
+/* ---------- comanda ---------- */
+const itens = []; // {id,t,q}
+const achar = id => D.cardapio.find(x => x.id === id);
+function adiciona(id, t, deImg){
+  const ex = itens.find(x => x.id === id && x.t === t); ex ? ex.q++ : itens.push({ id, t, q:1 });
+  voa(deImg); desenha();
+}
+function voa(img){
+  const alvo = $('#conta').getBoundingClientRect(), b = $('#conta');
+  const fim = () => { b.textContent = itens.reduce((s, x) => s + x.q, 0); b.classList.add('pula'); setTimeout(() => b.classList.remove('pula'), 220); };
+  if (!img || reduz) return fim();
+  const r = img.getBoundingClientRect(), v = document.createElement('div'); v.className = 'voador';
+  v.style.backgroundImage = img.src ? `url(${img.src})` : ''; document.body.appendChild(v);
+  const x0 = r.left + r.width / 2 - 35, y0 = r.top + r.height / 2 - 35, x1 = alvo.left + alvo.width / 2 - 35, y1 = alvo.top + alvo.height / 2 - 35;
+  $('#topo').classList.remove('some');
+  v.animate([{ transform:`translate(${x0}px,${y0}px) scale(1) rotate(0)` },
+             { transform:`translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 120}px) scale(.8) rotate(-8deg)`, offset:.5 },
+             { transform:`translate(${x1}px,${y1}px) scale(.18) rotate(-14deg)` }],
+            { duration:900, easing:'cubic-bezier(.5,0,.3,1)', fill:'forwards' });
+  setTimeout(() => { v.remove(); fim(); }, 900);
+}
+function desenha(){
+  const l = $('#lista');
+  if (!itens.length) { l.innerHTML = '<p class="vazio">Sua comanda está vazia.<br>Toque no + de uma bebida.</p>'; }
+  else l.innerHTML = itens.map((x, i) => { const it = achar(x.id);
+    return `<div class="lin"><img src="${P.fotos[x.id] || ''}" alt=""><div><strong>${it.nome} ${x.t}</strong><small>${brl(it.preco[x.t])} cada</small></div>
+      <div class="qtd"><button data-i="${i}" data-d="-1" aria-label="Menos">−</button><b>${x.q}</b><button data-i="${i}" data-d="1" aria-label="Mais">+</button></div></div>`; }).join('');
+  $('#total').textContent = brl(itens.reduce((s, x) => s + achar(x.id).preco[x.t] * x.q, 0));
+  $('#conta').textContent = itens.reduce((s, x) => s + x.q, 0);
+}
+$('#lista').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const x = itens[+b.dataset.i];
+  x.q += +b.dataset.d; if (x.q <= 0) itens.splice(+b.dataset.i, 1); desenha(); });
+const abre = on => { $('#gaveta').classList.toggle('on', on); $('#veu').classList.toggle('on', on); $('#gaveta').setAttribute('aria-hidden', !on); if (on) setTimeout(() => $('#fechaComanda').focus(), 300); };
+$('#abreComanda').onclick = () => abre(true); $('#fechaComanda').onclick = () => abre(false); $('#veu').onclick = () => abre(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') abre(false); });
+$('#nomeComanda').addEventListener('input', e => setNome(e.target.value));
+$('#enviar').addEventListener('click', e => {
+  if (!itens.length) { e.preventDefault(); $('#lista').animate([{ transform:'translateX(0)' }, { transform:'translateX(-8px)' }, { transform:'translateX(8px)' }, { transform:'translateX(0)' }], { duration:300 }); return; }
+  const linhas = itens.map(x => `• ${x.q}x ${achar(x.id).nome} ${x.t}`).join('\n');
+  const txt = `Oi! Quero fazer um pedido pelo site:\n${linhas}\nLeite: ${$('#leite').value}\nNome no copo: ${P.nome || '(sem nome)'}\nTotal estimado: ${$('#total').textContent}\nVou retirar no balcão.`;
+  $('#enviar').href = zapLink(txt);
+});
+desenha();
+
+/* ---------- diferenciais (seção presa) ---------- */
+const box = $('#itens');
+D.diferenciais.forEach((d, i) => { const el = document.createElement('div'); el.className = 'it i' + (i + 1);
+  el.innerHTML = `<span class="n">${i + 1}</span><h3>${d.t}</h3><p>${d.d}</p>` + (d.nome ? `<div class="nome-copo"><input maxlength="18" placeholder="Seu nome" aria-label="Seu nome para escrever no copo" autocomplete="given-name"></div>` : '');
+  box.appendChild(el); });
+$$('.nome-copo input').forEach(i => i.addEventListener('input', e => setNome(e.target.value)));
+const sec = $('#porque'), fios = $('#fios');
+let ativo = -1;
+function fiosDesenha(){
+  const sr = sec.querySelector('.gruda').getBoundingClientRect(), cr = sec.querySelector('.slot-centro').getBoundingClientRect();
+  fios.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+  fios.innerHTML = $$('#itens .it').map((it, i) => { const r = it.getBoundingClientRect(), dir = i < 2;
+    const x0 = dir ? r.right + 14 : r.left - 14, y0 = r.top - sr.top + 34, x1 = dir ? cr.left - sr.left + cr.width * .18 : cr.right - sr.left - cr.width * .18, y1 = cr.top - sr.top + cr.height * (i % 2 ? .62 : .38);
+    const xm = (x0 + x1) / 2;
+    return `<path pathLength="1" d="M${x0} ${y0}H${xm}L${xm + (dir ? 24 : -24)} ${y1}H${x1}"/>`; }).join('');
+  marca(ativo, true);
+}
+function marca(i, forca){ if (i === ativo && !forca) return; ativo = i;
+  $$('#itens .it').forEach((e, k) => e.classList.toggle('on', k === i));
+  $$('#fios path').forEach((e, k) => e.classList.toggle('on', k === i));
+  $$('#pontos i').forEach((e, k) => e.classList.toggle('on', k === i));
+  P.giroDif = i >= 0 ? D.diferenciais[i].giro : 0; P.difNome = i >= 0 && !!D.diferenciais[i].nome; }
+function rolaDif(){ const r = sec.getBoundingClientRect(), total = r.height - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
+  marca(r.top > innerHeight * .2 || r.bottom < innerHeight * .8 ? (r.top > 0 ? 0 : 3) : Math.min(3, Math.floor(p * 4))); }
+addEventListener('scroll', rolaDif, { passive:true }); addEventListener('resize', () => { fiosDesenha(); rolaDif(); });
+document.fonts.ready.then(() => { fiosDesenha(); rolaDif(); });
+
+/* ---------- dúvidas (sanfona, uma por vez) ---------- */
+$('#listaDuvidas').innerHTML = D.duvidas.map((d, i) => `<div class="dv" aria-expanded="${i === 0}"><button aria-controls="dv${i}">${d.p}<span>+</span></button><div class="corpo" id="dv${i}"><div><p>${d.r}</p></div></div></div>`).join('');
+$('#listaDuvidas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const dv = b.parentElement, abrir = dv.getAttribute('aria-expanded') !== 'true';
+  $$('.dv').forEach(x => x.setAttribute('aria-expanded', 'false')); dv.setAttribute('aria-expanded', abrir); });
+
+/* ---------- prova social ---------- */
+/* Leque (Card Fan Carousel do Profitize, recriado em JS puro: mesmos números, código nosso).
+   n cartas na curva do leque de 7: rot = d·21°, escala = 1 − .2244·d², x = d·30rem·mult, y = d²·7.3rem.
+   Entrada em mola elástica (1,2 s, .06 s entre cartas); hover: a carta sobe 2,5rem e cresce 8%, vizinhas se afastam. */
+if (!D.avaliacoes.length) $('#avaliacoes').remove();
+else {
+  const lq = $('#leque');
+  lq.innerHTML = D.avaliacoes.map(a => `<figure class="carta" tabindex="0"><span><span class="tag-ex">exemplo</span> <span class="estrelas" aria-hidden="true">★★★★★</span></span><blockquote>${a.q}</blockquote><figcaption class="quem"><i>${a.i}</i>${a.n}</figcaption></figure>`).join('');
+  const cs = [...lq.children], n = cs.length, meio = n >> 1;
+  const mult = () => { const w = lq.clientWidth; return w < 480 ? .2 : w < 640 ? .3 : w < 768 ? .45 : w < 1024 ? .7 : 1; };
+  const base = k => { const d = n > 1 ? (k - meio) / meio : 0, a = Math.abs(d); return { rot:d * 21, sc:1 - .2244 * a * a, x:d * 30, y:a * a * 7.3, z:10 - Math.abs(k - meio) }; };
+  const st = cs.map(() => ({ x:0, y:12, r:0, s:.5, o:0, vx:0, vy:0, vr:0, vs:0, alvo:null }));
+  let ativo = null, vivo = false;
+  function alvos(){ const m = mult(); cs.forEach((c, k) => { const b = base(k); let x = b.x * m, y = b.y, r = b.rot, s = b.sc;
+      if (ativo !== null) { const dist = Math.abs(k - ativo);
+        if (k === ativo) { y -= 2.5; s *= 1.08; }
+        else { const nrm = meio ? (k - meio) / meio : 0, f = 8 * (1 - Math.abs(nrm)) * (1 + .2 * Math.max(0, 3 - dist));
+          if (k < ativo) { x -= f * m; r -= 3 / (dist + 1); } else { x += f * m; r += 3 / (dist + 1); } } }
+      st[k].alvo = { x, y, r, s }; c.style.zIndex = k === ativo ? 20 : b.z; }); }
+  // mola sub-amortecida = o "elastic.out" (ω e ζ escolhidos pra dar o mesmo balanço)
+  function anda(){ let mexe = false; const dt = 1 / 60;
+    st.forEach((q, k) => { if (!q.alvo || q.t0 > performance.now()) return; const w = 15, z = .38;
+      for (const [p, v] of [['x','vx'],['y','vy'],['r','vr'],['s','vs']]) { const a = -w * w * (q[p] - q.alvo[p]) - 2 * z * w * q[v]; q[v] += a * dt; q[p] += q[v] * dt;
+        if (Math.abs(q[v]) > .002 || Math.abs(q[p] - q.alvo[p]) > .002) mexe = true; }
+      q.o = Math.min(1, q.o + .08);
+      cs[k].style.opacity = q.o; cs[k].style.transform = `translate(${q.x}rem,${q.y}rem) rotate(${q.r}deg) scale(${q.s})`; });
+    if (mexe || st.some(q => q.o < 1)) requestAnimationFrame(anda); else vivo = false; }
+  const acorda = () => { if (!vivo) { vivo = true; requestAnimationFrame(anda); } };
+  const entra = () => { alvos(); st.forEach((q, k) => q.t0 = performance.now() + 200 + k * 60);
+    if (reduz) { st.forEach((q, k) => { Object.assign(q, q.alvo, { o:1 }); cs[k].style.opacity = 1; cs[k].style.transform = `translate(${q.x}rem,${q.y}rem) rotate(${q.r}deg) scale(${q.s})`; }); return; }
+    acorda(); };
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); entra(); } }, { threshold:.2 }).observe(lq);
+  cs.forEach((c, k) => { const foco = () => { if (ativo !== k) { ativo = k; alvos(); acorda(); } };
+    c.addEventListener('mouseenter', foco); c.addEventListener('focus', foco); c.addEventListener('click', foco); });
+  lq.addEventListener('mouseleave', () => setTimeout(() => { ativo = null; alvos(); acorda(); }, 50));
+  addEventListener('resize', () => { alvos(); acorda(); });
+}
+
+/* ---------- Rotating Text (React Bits, reescrito): troca a palavra da 2ª linha do título ---------- */
+(() => { const el = $('#rot'), frases = ['do seu jeito,', 'sem fila,', 'com seu nome,'];
+  const monta = t => { el.innerHTML = [...t].map(c => `<span class="ch">${c === ' ' ? '&nbsp;' : c}</span>`).join(''); };
+  monta(frases[0]); if (reduz) return; let i = 0;
+  setInterval(() => { const velhos = [...el.children]; velhos.forEach((c, k) => setTimeout(() => c.classList.add('fora'), k * 18));
+    setTimeout(() => { i = (i + 1) % frases.length; monta(frases[i]); const novos = [...el.children]; novos.forEach(c => c.classList.add('vem'));
+      el.offsetWidth; novos.forEach((c, k) => setTimeout(() => c.classList.remove('vem'), k * 22)); }, velhos.length * 18 + 260); }, 2600); })();
+
+/* ---------- Circular Text (React Bits, reescrito): selo que gira em volta do botão do WhatsApp ---------- */
+(() => { const anel = $('#anel'), txt = 'Peça pelo WhatsApp · Retire sem fila · ', n = txt.length;
+  anel.innerHTML = [...txt].map((c, k) => `<span style="transform:rotate(${k * 360 / n}deg)">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  let a = 0, v = 20, vAlvo = 20; const sel = $('#circulo');
+  sel.addEventListener('pointerenter', () => vAlvo = 90); sel.addEventListener('pointerleave', () => vAlvo = 20);
+  let t0 = performance.now(); (function gira(t){ const dt = (t - t0) / 1000; t0 = t; v += (vAlvo - v) * Math.min(1, dt * 4); if (!reduz) a += v * dt; anel.style.transform = `rotate(${a}deg)`; requestAnimationFrame(gira); })(t0); })();
+
+/* ---------- Rodapé em retícula (Halftone Wordmark Footer do Profitize, recriado em JS puro) ----------
+   Grade de 6 px; cada célula que a letra cobre ganha um ponto com área = cobertura (r = √c·gap·.56).
+   Mola de volta (.05, atrito .84), empurrão de 2,6 num raio de 80 px, esquenta até 28 px.
+   Clique: anel que cresce .9 px/ms por 900 ms, faixa de 26 px, força 3,2. Dorme quando tudo para. */
+(() => { const root = $('#rodape'), cv = root.querySelector('canvas'), g = cv.getContext('2d');
+  const COR = { fundo:'#2c1810', tinta:[246,199,155], quente:[155,227,230] }, GAP = 6, RAIO = 80, CORTE = .2;
+  let w, h, dpr, pts = new Float32Array(0), nP = 0, px = -1e5, py = -1e5, anel = { x:0, y:0, t:-1 }, raf = 0, visivel = false, acordado = true, grao;
+  function monta(){ w = root.clientWidth; h = root.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = w * dpr; cv.height = h * dpr;
+    const m = document.createElement('canvas'); m.width = w; m.height = h; const c = m.getContext('2d', { willReadFrequently:true });
+    const palavra = D.nome.toLowerCase(); c.font = '400 100px Bowlby'; const tam = (w * 1.02) / c.measureText(palavra).width * 100;
+    c.font = `400 ${tam}px Bowlby`; const med = c.measureText(palavra), cap = med.actualBoundingBoxAscent || tam * .72;
+    c.fillText(palavra, (w - med.width) / 2, h + cap * CORTE); const img = c.getImageData(0, 0, w, h).data, arr = [];
+    for (let gy = 0; gy < Math.ceil(h / GAP); gy++) for (let gx = 0; gx < Math.ceil(w / GAP); gx++) { let soma = 0;
+      for (let sy = 0; sy < 3; sy++) for (let sx = 0; sx < 3; sx++) { const x = Math.min(w - 1, gx * GAP + ((sx + .5) * GAP / 3) | 0), y = Math.min(h - 1, gy * GAP + ((sy + .5) * GAP / 3) | 0); soma += img[(y * w + x) * 4 + 3]; }
+      const cob = soma / (9 * 255); if (cob < .06) continue; const hx = gx * GAP + GAP / 2, hy = gy * GAP + GAP / 2;
+      arr.push(hx, hy, 0, 0, hx, hy, Math.sqrt(cob) * GAP * .56); }
+    pts = new Float32Array(arr); nP = arr.length / 7;
+    grao = document.createElement('canvas'); grao.width = grao.height = 200; const gg = grao.getContext('2d'), id = gg.createImageData(200, 200);
+    for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = Math.random() < .5 ? 0 : 255; } gg.putImageData(id, 0, 0);
+    acordado = true; }
+  function desenha(agora){ g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = COR.fundo; g.fillRect(0, 0, w, h);
+    const r = reduz ? 0 : RAIO, idade = anel.t < 0 ? 1e9 : agora - anel.t, rA = idade * .9; let mexe = false;
+    for (let i = 0; i < nP; i++) { const j = i * 7; let x = pts[j], y = pts[j + 1], vx = pts[j + 2], vy = pts[j + 3]; const hx = pts[j + 4], hy = pts[j + 5];
+      if (!reduz) { if (idade < 900) { const dx = hx - anel.x, dy = hy - anel.y, d = Math.hypot(dx, dy) + .001, b = 1 - Math.min(1, Math.abs(d - rA) / 26);
+          if (b > 0) { const f = b * 3.2 * (1 - idade / 900); vx += dx / d * f; vy += dy / d * f; } }
+        const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+        if (d2 < r * r) { const d = Math.sqrt(d2) + .001, f = (1 - d / r) * 2.6; vx += dx / d * f; vy += dy / d * f; }
+        vx = (vx + (hx - x) * .05) * .84; vy = (vy + (hy - y) * .05) * .84; x += vx; y += vy;
+        if (Math.abs(vx) + Math.abs(vy) > .02 || Math.abs(x - hx) + Math.abs(y - hy) > .05) mexe = true; else { x = hx; y = hy; vx = vy = 0; }
+        pts[j] = x; pts[j + 1] = y; pts[j + 2] = vx; pts[j + 3] = vy; }
+      const k = Math.min(1, Math.hypot(x - hx, y - hy) / 28), T = COR.tinta, Q = COR.quente;
+      g.fillStyle = k > .02 ? `rgb(${T[0] + (Q[0] - T[0]) * k | 0},${T[1] + (Q[1] - T[1]) * k | 0},${T[2] + (Q[2] - T[2]) * k | 0})` : `rgb(${T})`;
+      g.beginPath(); g.arc(x, y, pts[j + 6], 0, 6.2832); g.fill(); }
+    g.globalAlpha = .045; g.globalCompositeOperation = 'overlay'; g.fillStyle = g.createPattern(grao, 'repeat'); g.fillRect(0, 0, w, h); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    acordado = mexe || idade < 900 || px > -1e4; }
+  const laco = t => { raf = 0; if (!visivel) return; desenha(t); if (acordado) raf = requestAnimationFrame(laco); };
+  const acorda = () => { acordado = true; if (!raf && visivel) raf = requestAnimationFrame(laco); };
+  const local = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  root.addEventListener('pointermove', e => { [px, py] = local(e); acorda(); });
+  root.addEventListener('pointerleave', () => { px = py = -1e5; acorda(); });
+  root.addEventListener('pointerdown', e => { if (reduz || e.target.closest('a,button')) return; const [x, y] = local(e); anel = { x, y, t:performance.now() }; acorda(); });
+  new ResizeObserver(() => { monta(); acorda(); }).observe(root);
+  new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) acorda(); }).observe(root);
+  document.fonts.ready.then(() => { monta(); acorda(); });
+  $('#praCima').onclick = () => scrollTo({ top:0, behavior: reduz ? 'auto' : 'smooth' });
+})();
+
+/* ---------- QUIZ: o copo enche em camadas ---------- */
+const CAM = { // camadas que cada resposta derrama: [cor, altura]
+  espresso:  ['#3a1c0e', 62], cappuccino:['#b98a5e', 58], latte:['#e7cfb2', 70], mocha:['#5b2c17', 64]
+};
+const ROT = { espresso:'espresso', cappuccino:'leite vaporizado', latte:'leite cremoso', mocha:'chocolate' };
+const camadas = $('#camadas'), rotulos = $('#rotulos'), jato = $('#jato');
+let passo = 0, votos = {}, nivel = 312, ondaT = 0, ondas = [];
+function onda(){ ondaT += .05; ondas.forEach(o => { const y = o.y, a = o.a *= .985;
+    o.el.setAttribute('d', `M40 ${y + Math.sin(ondaT * 3) * a} Q90 ${y - 8 * a / 6 + Math.sin(ondaT * 3 + 1) * a} 130 ${y + Math.sin(ondaT * 3 + 2) * a} T220 ${y + Math.sin(ondaT * 3 + 3) * a} V330 H40 Z`); });
+  requestAnimationFrame(onda); }
+onda();
+function derrama(cor, h, rotulo){
+  const alvo = nivel - h, el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); el.setAttribute('fill', cor); camadas.appendChild(el);
+  const o = { el, y:nivel, a:6 }; ondas.push(o);
+  jato.setAttribute('stroke', cor); const t0 = performance.now(), dur = reduz ? 1 : 900, de = nivel;
+  (function anda(t){ const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    o.y = de - h * e; o.a = 6; jato.setAttribute('d', k < 1 ? `M130 0 L130 ${o.y}` : 'M130 0 L130 0');
+    if (k < 1) requestAnimationFrame(anda); })(t0);
+  const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text'); tx.setAttribute('x', 222); tx.setAttribute('y', alvo + h / 2 + 6); tx.textContent = '← ' + rotulo;
+  tx.style.opacity = 0; rotulos.appendChild(tx); setTimeout(() => tx.animate([{ opacity:0, transform:'translateX(10px)' }, { opacity:1, transform:'none' }], { duration:600, fill:'forwards', easing:'cubic-bezier(.16,1,.3,1)' }), dur * .6);
+  nivel = alvo;
+}
+function mostra(){
+  const q = $('#pergunta'), pq = D.quiz[passo];
+  $$('#passos i').forEach((e, k) => e.classList.toggle('on', k < passo));
+  q.classList.remove('troca-sai'); q.classList.add('troca-entra'); setTimeout(() => q.classList.remove('troca-entra'), 600);
+  if (pq) { q.innerHTML = `<h3>${pq.p}</h3><div class="opcoes">${pq.o.map((o, k) => `<button data-k="${k}">${o.t}<small>${o.s}</small></button>`).join('')}</div>`; return; }
+  const venc = Object.entries(votos).sort((a, b) => b[1] - a[1])[0][0], it = achar(venc);
+  q.innerHTML = `<div class="resultado"><p class="kicker">O seu é</p><h3>${it.nome}</h3><p>${it.desc}</p>
+    <div class="acoes"><button class="btn btn-cta" id="addQuiz">Pôr na comanda · ${brl(it.preco.P)}</button><button class="btn btn-ghost" id="refaz">Refazer</button></div></div>`;
+  $('#addQuiz').onclick = () => { adiciona(it.id, 'P', $(`img[data-foto="${it.id}"]`)); abre(true); };
+  $('#refaz').onclick = () => { passo = 0; votos = {}; nivel = 312; camadas.innerHTML = ''; rotulos.innerHTML = ''; ondas = []; mostra(); };
+}
+$('#pergunta').addEventListener('click', e => { const b = e.target.closest('.opcoes button'); if (!b) return;
+  const o = D.quiz[passo].o[+b.dataset.k]; votos[o.k] = (votos[o.k] || 0) + 1 + passo * .01;
+  derrama(CAM[o.k][0], CAM[o.k][1], ROT[o.k]);
+  const q = $('#pergunta'); q.classList.add('troca-sai'); passo++; setTimeout(mostra, reduz ? 0 : 350); });
+mostra();
+})();
+</script>
+
+<script type="module">
+/* =====================================================================
+   3D: copo de papel feito em código (Three.js), coroa de café, grãos.
+   Um canvas fixo; o copo segue o "slot" mais perto do centro da tela
+   (hero → diferenciais) com mola. Fotos do cardápio = renders deste copo.
+   ===================================================================== */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/room';
+
+const T = {           // números do movimento (método MotionSites)
+  mola: 9,            // rigidez da mola que segue o slot
+  amort: .82,         // amortecimento
+  giroInercia: 2.5,   // voltas/s máximas ao soltar
+  giroSozinho: .045,  // voltas/s depois de 3 s parado
+  respingo: 1.45,     // duração da coroa (s)
+  frente: .035        // ±fração de volta pra contar como "de frente"
+};
+const P = window.PINGADO, D = window.DADOS;
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cel = matchMedia('(max-width:860px)').matches;
+const canvas = document.getElementById('cena');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' }); }
+catch (e) { document.getElementById('palco').innerHTML += ''; console.warn('Sem WebGL'); }
+if (renderer) iniciar();
+
+function iniciar(){
+renderer.setPixelRatio(Math.min(devicePixelRatio, cel ? 1.5 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+const env = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environment = env;
+const camera = new THREE.PerspectiveCamera(26, 1, .1, 100); camera.position.set(0, 0, 10);
+const luz = new THREE.DirectionalLight(0xffe2c2, 2.2); luz.position.set(3, 5, 4); scene.add(luz);
+const contra = new THREE.DirectionalLight(0x9be3e6, 1.1); contra.position.set(-4, 2, -3); scene.add(contra);
+
+/* ---------- geometria do copo (altura 1.5, raio 0.43 → 0.585) ---------- */
+const H = 1.5, R0 = .43, R1 = .585, rAt = y => R0 + (R1 - R0) * (y / H);
+const corpoG = new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(R0 - .01, 0), new THREE.Vector2(R0, .02), new THREE.Vector2(R1, H)], 96);
+const dentroG = new THREE.LatheGeometry([new THREE.Vector2(R1 - .014, H - .005), new THREE.Vector2(R0 - .012, .04), new THREE.Vector2(0, .04)], 96);
+const bordaG = new THREE.TorusGeometry(R1 + .004, .02, 12, 96); bordaG.rotateX(Math.PI / 2); bordaG.translate(0, H, 0);
+const yL = 1.36, rL = rAt(yL) - .016;
+const liqG = new THREE.CircleGeometry(rL, 64); liqG.rotateX(-Math.PI / 2);
+const yA = .44, yB = 1.06, luvaG = new THREE.CylinderGeometry(rAt(yB) + .012, rAt(yA) + .012, yB - yA, 96, 1, true, -Math.PI, Math.PI * 2); luvaG.translate(0, (yA + yB) / 2, 0);
+
+/* grão de café: esfera achatada com o sulco no meio */
+const graoG = new THREE.SphereGeometry(1, 28, 18); {
+  const p = graoG.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.set(v.x * .085, v.y * .058, v.z * .118);
+    if (v.y > 0) v.y -= .03 * Math.exp(-(v.x * v.x) / .00045) * (1 - Math.abs(v.z) / .13); p.setXYZ(i, v.x, v.y, v.z); }
+  graoG.computeVertexNormals(); }
+
+const papel = new THREE.MeshPhysicalMaterial({ color:0xf3ece3, roughness:.62, clearcoat:.15, clearcoatRoughness:.6 });
+const papelDentro = new THREE.MeshStandardMaterial({ color:0xe2d3c2, roughness:.8, side:THREE.DoubleSide });
+const grao = new THREE.MeshPhysicalMaterial({ color:0x4a2212, roughness:.38, clearcoat:.7, clearcoatRoughness:.3 });
+const cafeMat = new THREE.MeshPhysicalMaterial({ color:0x3a1c0e, roughness:.12, clearcoat:1, clearcoatRoughness:.05 });
+
+/* textura da luva (kraft + logo + nome escrito à mão atrás) */
+function texLuva(cor, nome){
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = cor; g.fillRect(0, 0, 1024, 256);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * .05})`; g.fillRect(Math.random() * 1024, Math.random() * 256, 2, 2); }
+  g.strokeStyle = 'rgba(29,20,16,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 26); g.lineTo(1024, 26); g.moveTo(0, 230); g.lineTo(1024, 230); g.stroke();
+  const claro = (parseInt(cor.slice(1, 3), 16) * .3 + parseInt(cor.slice(3, 5), 16) * .59 + parseInt(cor.slice(5, 7), 16) * .11) > 150;
+  const tinta = claro ? '#2b1710' : '#fbe9d7';
+  g.fillStyle = tinta; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '64px Bowlby'; g.fillText(D.nome.toUpperCase(), 512, 140);
+  g.beginPath(); g.ellipse(512, 74, 13, 17, 0, 0, Math.PI * 2); g.fill();
+  g.font = '700 22px Manrope'; g.fillText('CAFÉ DO SEU JEITO', 512, 196);
+  if (nome) { g.save(); g.translate(0, 128); g.rotate(-.06); g.font = '700 92px Caveat'; g.fillStyle = claro ? '#7a2f12' : '#fbe9d7';
+    g.fillText(nome, 0, 0); g.fillText(nome, 1024, 0); g.restore(); }   // costas do copo = borda da textura
+  else { g.font = '700 50px Caveat'; g.globalAlpha = .55; g.fillText('seu nome aqui', 0, 128); g.fillText('seu nome aqui', 1024, 128); g.globalAlpha = 1; }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+/* topo do líquido (crema ou espuma com coração de latte art) */
+function texTopo(cor, arte){
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, cor); gr.addColorStop(.85, cor); gr.addColorStop(1, '#2a140a');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  if (arte) { g.fillStyle = '#f7ead9'; g.beginPath(); g.moveTo(128, 182);
+    g.bezierCurveTo(60, 130, 78, 70, 128, 104); g.bezierCurveTo(178, 70, 196, 130, 128, 182); g.fill();
+    g.strokeStyle = cor; g.lineWidth = 5; g.beginPath(); g.moveTo(128, 70); g.lineTo(128, 190); g.stroke(); }
+  else { for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(214,150,80,${Math.random() * .25})`; g.beginPath(); g.arc(128 + (Math.random() - .5) * 200, 128 + (Math.random() - .5) * 200, Math.random() * 4, 0, 7); g.fill(); } }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function fazCopo(item, nome){
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(corpoG, papel), new THREE.Mesh(dentroG, papelDentro), new THREE.Mesh(bordaG, papel));
+  const luva = new THREE.Mesh(luvaG, new THREE.MeshStandardMaterial({ map:texLuva(item.luva, nome), roughness:.86 })); g.add(luva);
+  const liq = new THREE.Mesh(liqG, new THREE.MeshPhysicalMaterial({ map:texTopo(item.liquido, item.arte), roughness:.18, clearcoat:1, clearcoatRoughness:.08 }));
+  liq.position.y = yL; g.add(liq);
+  g.userData = { luva, liq };
+  return g;
+}
+
+/* ---------- copo principal ---------- */
+const base = D.cardapio[0];
+const raiz = new THREE.Group(); scene.add(raiz);          // segue o slot
+const giro = new THREE.Group(); raiz.add(giro);           // gira (arrastar)
+const copo = fazCopo(base, ''); copo.position.y = -.95; giro.add(copo);
+P.aoNome.push(n => { const m = copo.userData.luva.material; m.map.dispose(); m.map = texLuva(base.luva, n); m.needsUpdate = true; if (n) mostrarCostas = 2.2; });
+let mostrarCostas = 0;
+
+/* coroa do respingo: parede que sobe com a borda em pontas + gotas */
+const coroaG = new THREE.LatheGeometry([new THREE.Vector2(1, 0), new THREE.Vector2(1.02, .3), new THREE.Vector2(1.12, .7), new THREE.Vector2(1.3, 1)], 96); {
+  const p = coroaG.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(x, z);
+    const ponta = Math.pow(Math.max(0, Math.sin(a * 7)), 3) * .55 + Math.pow(Math.max(0, Math.sin(a * 11 + 1)), 4) * .25;
+    p.setY(i, y + y * y * ponta); }
+  coroaG.computeVertexNormals(); }
+const coroaMat = cafeMat.clone(); coroaMat.side = THREE.DoubleSide; coroaMat.transparent = true;
+const coroa = new THREE.Mesh(coroaG, coroaMat); coroa.position.y = yL; coroa.visible = false; copo.add(coroa);
+const NG = 46, gotaG = new THREE.SphereGeometry(1, 14, 10);
+const gotas = new THREE.InstancedMesh(gotaG, cafeMat, NG); gotas.visible = false; copo.add(gotas);
+const gd = Array.from({ length:NG }, () => ({ p:new THREE.Vector3(), v:new THREE.Vector3(), s:0, t0:0 }));
+let tResp = -1;
+function respingar(){ if (reduz) return; tResp = 0; coroa.visible = gotas.visible = true;
+  gd.forEach((d, i) => { const a = (i / NG) * Math.PI * 2 + Math.random() * .2, coroaGota = i < 18;
+    d.p.set(Math.sin(a) * rL * 1.15, yL + (coroaGota ? .55 : .2), Math.cos(a) * rL * 1.15);
+    const sai = coroaGota ? .55 + Math.random() * .3 : .9 + Math.random() * .9;
+    d.v.set(Math.sin(a) * sai, (coroaGota ? 2.4 : 1.4) + Math.random() * 1.6, Math.cos(a) * sai);
+    d.s = coroaGota ? .045 + Math.random() * .02 : .02 + Math.random() * .025; d.t0 = coroaGota ? .26 : .08 + Math.random() * .12; }); }
+const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), DIR = new THREE.Vector3();
+function passoResp(dt){
+  if (tResp < 0) return; tResp += dt; const t = tResp;
+  // parede: sobe rápido (0→.28s), alarga e afunda (.28→.9s)
+  const k1 = Math.min(1, t / .28), k2 = Math.min(1, Math.max(0, (t - .28) / .62));
+  const h = (1 - Math.pow(1 - k1, 3)) * .62 * (1 - k2 * k2), r = rL * (1 + .12 * k1 + .25 * k2);
+  coroa.scale.set(r, Math.max(.001, h), r); coroaMat.opacity = 1 - Math.max(0, (t - .7) / .3);
+  coroa.visible = t < 1;
+  // gotas
+  for (let i = 0; i < NG; i++) { const d = gd[i];
+    if (t < d.t0) { S.setScalar(0); M4.compose(d.p, Q.identity(), S); gotas.setMatrixAt(i, M4); continue; }
+    d.v.y -= 9.8 * dt * .55; d.p.addScaledVector(d.v, dt * .55);
+    const dentro = Math.hypot(d.p.x, d.p.z) < rL && d.p.y < yL; const morta = dentro || d.p.y < -.2;
+    if (morta) d.s *= .6;
+    DIR.copy(d.v).normalize(); Q.setFromUnitVectors(UP, DIR); const est = 1 + Math.min(1.6, d.v.length() * .35);
+    S.set(d.s, d.s * est, d.s); M4.compose(d.p, Q, S); gotas.setMatrixAt(i, M4); }
+  gotas.instanceMatrix.needsUpdate = true;
+  // o líquido balança
+  copo.userData.liq.position.y = yL + Math.sin(t * 18) * .02 * Math.exp(-t * 3) - .01 * k1 * (1 - k2);
+  if (t > T.respingo) { tResp = -1; coroa.visible = gotas.visible = false; copo.userData.liq.position.y = yL; }
+}
+
+/* grãos voando em volta */
+const NB = cel ? 10 : 18, graos = new THREE.InstancedMesh(graoG, grao, NB); raiz.add(graos);
+const gb = Array.from({ length:NB }, (_, i) => { const a = i / NB * Math.PI * 2 + Math.random() * .4, rr = 1.0 + Math.random() * .5;
+  return { a, rr, y:(Math.random() - .5) * 2.2, z:(Math.random() - .3) * .9, rot:new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6), w:(Math.random() - .5) * 1.4, s:.9 + Math.random() * .7 }; });
+
+/* ---------- renders do cardápio (o mesmo copo, outra bebida) ---------- */
+function rendersCardapio(){
+  const rc = document.createElement('canvas'), rr = new THREE.WebGLRenderer({ canvas:rc, antialias:true, alpha:true, preserveDrawingBuffer:true });
+  rr.setSize(360, 360, false); rr.setPixelRatio(1); rr.toneMapping = THREE.ACESFilmicToneMapping; rr.outputColorSpace = THREE.SRGBColorSpace;
+  const pm = new THREE.PMREMGenerator(rr), cena = new THREE.Scene(); cena.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  const l1 = new THREE.DirectionalLight(0xffe2c2, 2.2); l1.position.set(3, 5, 4); cena.add(l1);
+  const l2 = new THREE.DirectionalLight(0x9be3e6, 1); l2.position.set(-4, 2, -3); cena.add(l2);
+  const cam = new THREE.PerspectiveCamera(24, 1, .1, 50); cam.position.set(0, 1.9, 5.2); cam.lookAt(0, .62, 0);
+  D.cardapio.forEach((it, i) => { const c = fazCopo(it, ''); c.rotation.y = -.35; cena.add(c);
+    for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(graoG, grao); b.position.set(-.75 + k * .62 + (i % 2) * .1, .06, .62 - (k % 2) * .3); b.rotation.set(-1.2, k * 2 + i, .3); cena.add(b); c.userData['b' + k] = b; }
+    rr.render(cena, cam); P.fotos[it.id] = rc.toDataURL('image/webp', .86);
+    cena.remove(c); for (let k = 0; k < 3; k++) cena.remove(c.userData['b' + k]); });
+  pm.dispose(); rr.dispose(); rr.forceContextLoss();
+  P.aoFotos.forEach(f => f());
+}
+
+/* ---------- slots: o copo segue o mais perto do centro da tela ---------- */
+const slots = [...document.querySelectorAll('[data-slot]')];
+const pos = new THREE.Vector3(), velP = new THREE.Vector3(), alvo = new THREE.Vector3(); let esc = 1, velE = 0, escAlvo = 1, primeira = true;
+let slotAtual = 'hero';
+function mira(){
+  const vh = innerHeight, vw = innerWidth, meioH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z, meioW = meioH * camera.aspect;
+  let melhor = null, dm = 1e9;
+  slots.forEach(s => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - vh / 2); if (d < dm) { dm = d; melhor = { s, r }; } });
+  const r = melhor.r; slotAtual = melhor.s.dataset.slot;
+  alvo.set(((r.left + r.width / 2) / vw * 2 - 1) * meioW, -((r.top + r.height / 2) / vh * 2 - 1) * meioH, 0);
+  escAlvo = (r.height / vh) * 2 * meioH / 2.55;
+  return r.bottom > -vh * .3 && r.top < vh * 1.3;
+}
+
+/* ---------- arrastar pra girar (inércia) ---------- */
+const palco = document.getElementById('palco');
+let ang = 0, velA = 0, arrastando = false, xAnt = 0, tAnt = 0, vEst = 0, parado = 0, movido = 0, tween = null;
+palco.addEventListener('pointerdown', e => { arrastando = true; movido = 0; xAnt = e.clientX; tAnt = performance.now(); vEst = 0; palco.classList.add('arrastando'); palco.setPointerCapture(e.pointerId); });
+palco.addEventListener('pointermove', e => { parado = 0; if (!arrastando) return; const dx = e.clientX - xAnt, agora = performance.now(), dt = Math.max(8, agora - tAnt);
+  if (Math.abs(dx) > 0 && e.pointerType === 'touch' && Math.abs(dx) < 2 && !movido) return;
+  movido += Math.abs(dx); const d = -dx / 520; ang += d; vEst = d / dt * 1000 * .6 + vEst * .4; xAnt = e.clientX; tAnt = agora; tween = null; });
+const solta = () => { if (!arrastando) return; arrastando = false; palco.classList.remove('arrastando');
+  velA = Math.max(-T.giroInercia, Math.min(T.giroInercia, vEst));
+  if (movido < 6) { respingar(); document.getElementById('dica').classList.remove('on'); } };
+palco.addEventListener('pointerup', solta); palco.addEventListener('pointercancel', solta);
+palco.style.touchAction = 'pan-y';
+function giraPara(a){ const de = ang, d = ((a - de) % 1 + 1.5) % 1 - .5; tween = { de, para:de + d, t0:performance.now(), dur:900 + Math.abs(d) * 900 }; }
+
+/* ---------- pinos (só de frente) ---------- */
+const pontos3D = [new THREE.Vector3(.12, yL + .02, .3), new THREE.Vector3(-.26, .3, Math.sqrt(rAt(.3) ** 2 - .26 ** 2) + .02), new THREE.Vector3(.28, .35, rAt(.35) * .9)];
+const pinos = D.selos3D.map((s, i) => { const b = document.createElement('button'); b.className = 'pino' + (i === 1 ? ' esq' : ''); b.innerHTML = `+<span class="tip"><strong>${s.t}</strong>${s.d}</span>`;
+  b.setAttribute('aria-label', s.t + ': ' + s.d); b.style.transitionDelay = (i * .08) + 's'; document.body.appendChild(b); return b; });
+const V = new THREE.Vector3();
+
+/* ---------- mouse: leve inclinação ---------- */
+let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive:true });
+
+/* ---------- tamanho ---------- */
+function tam(){ const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', tam); tam();
+
+/* ---------- laço ---------- */
+let tAntL = performance.now(), visivel = true, tempo = 0;
+document.addEventListener('visibilitychange', () => { visivel = !document.hidden; tAntL = performance.now(); });
+function laco(agora){
+  requestAnimationFrame(laco); if (!visivel) return;
+  const dt = Math.min(.05, (agora - tAntL) / 1000); tAntL = agora; tempo += dt;
+  const perto = mira();
+  if (primeira) { pos.copy(alvo); pos.y -= 1.2; esc = escAlvo * .7; primeira = false; }
+  // mola (entra freando, sai acelerando)
+  const k = T.mola; velP.addScaledVector(alvo.clone().sub(pos), k * dt); velP.multiplyScalar(Math.pow(1 - T.amort, dt * 4)); pos.addScaledVector(velP, dt * 6);
+  velE += (escAlvo - esc) * k * dt; velE *= Math.pow(1 - T.amort, dt * 4); esc += velE * dt * 6;
+  raiz.position.copy(pos); raiz.scale.setScalar(Math.max(.01, esc));
+  if (!perto && tResp < 0) { renderer.clear(); canvas.style.visibility = 'hidden'; pinos.forEach(p => p.classList.remove('on')); return; }
+  canvas.style.visibility = 'visible';
+  // giro
+  if (slotAtual === 'dif') { const a = mostrarCostas > 0 || P.difNome ? .5 : (P.giroDif || 0); ang += (a + Math.round(ang - a) - ang) * Math.min(1, dt * 3.5); velA = 0; }
+  else if (tween) { const q = Math.min(1, (agora - tween.t0) / tween.dur), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; ang = tween.de + (tween.para - tween.de) * e; if (q >= 1) tween = null; }
+  else if (!arrastando) { parado += dt;
+    if (mostrarCostas > 0) { mostrarCostas -= dt; const a = .5 + Math.round(ang - .5); ang += (a - ang) * Math.min(1, dt * 4); velA = 0; }
+    else { const alvoV = parado > 3 && !reduz ? T.giroSozinho : 0; velA += (alvoV - velA) * Math.min(1, dt * (parado > 3 ? .8 : 2.2)); ang += velA * dt; } }
+  giro.rotation.y = ang * Math.PI * 2;
+  giro.rotation.x = .2 + (reduz ? 0 : my * .12); giro.rotation.z = reduz ? 0 : -mx * .08;
+  if (!reduz) giro.position.y = Math.sin(tempo * 1.3) * .03;
+  passoResp(dt);
+  // grãos
+  for (let i = 0; i < NB; i++) { const b = gb[i]; if (!reduz) { b.a += dt * .12; b.rot.x += dt * b.w; b.rot.y += dt * b.w * .7; }
+    const ox = Math.cos(b.a) * b.rr, oy = b.y + Math.sin(tempo * .9 + i) * .06, oz = Math.sin(b.a) * b.rr * .55 + b.z;
+    Q.setFromEuler(b.rot); S.setScalar(b.s * (slotAtual === 'dif' ? .75 : 1)); M4.compose(V.set(ox - mx * .25 * b.s, oy + my * .2 * b.s, oz), Q, S); graos.setMatrixAt(i, M4); }
+  graos.instanceMatrix.needsUpdate = true;
+  renderer.render(scene, camera);
+  // leitura de giro
+  const fr = ((ang % 1) + 1) % 1; document.getElementById('graus').textContent = String(Math.round(fr * 360)).padStart(3, '0') + '°';
+  document.getElementById('pontoGiro').style.left = (fr * 100) + '%';
+  // pinos
+  const deFrente = slotAtual === 'hero' && (fr < T.frente || fr > 1 - T.frente) && !arrastando && !tween && Math.abs(velA) < .02 && tResp < 0 && mostrarCostas <= 0;
+  copo.updateMatrixWorld(true);
+  pinos.forEach((p, i) => { V.copy(pontos3D[i]).applyMatrix4(copo.matrixWorld).project(camera);
+    p.style.left = ((V.x + 1) / 2 * innerWidth) + 'px'; p.style.top = ((1 - V.y) / 2 * innerHeight) + 'px'; p.classList.toggle('on', deFrente && esc > .3); });
+}
+document.fonts.ready.then(() => {
+  // a luva usa as fontes: refaz a textura quando elas chegarem
+  const m = copo.userData.luva.material; m.map = texLuva(base.luva, P.nome); m.needsUpdate = true;
+  requestAnimationFrame(laco); canvas.classList.add('on');
+  setTimeout(respingar, 650);
+  setTimeout(() => document.getElementById('dica').classList.add('on'), 2600);
+  (window.requestIdleCallback ? f => requestIdleCallback(f, { timeout:1500 }) : f => setTimeout(f, 400))(rendersCardapio);
+});
+}
+</script>
+</body>
+</html>
