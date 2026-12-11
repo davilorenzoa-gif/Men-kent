@@ -73,6 +73,7 @@ Para escolher: `python3 gudev/ferramentas/originkit_sugerir.py <nicho>` e `pytho
 - **MotionSites (11/12/2026):** `gudev/16-REFERENCIA-MOTIONSITES.md`, curadoria por nicho e o método que os prompts ensinam (medir tudo, página dentro do WebGL, sair acelerando e entrar freando, ida e volta pela rolagem).
 - **Ao vivo, out a dez/2026 (Awwwards, com tecnologia e paleta declaradas):** fim do `07`, seção "Referências ao vivo". Delta Cafés, Dialed Coffee, Agrumea, Thunderbuns, Casa Momo, PDA, SANTAL, Spyker, Forge, ESR, Monument, premotio, Monet 100, Huxley, Night Drive, Cyera, Sweet Tape.
 - **Tendências que se repetem em 2026:** paleta de 2 cores; GSAP quase universal; Three.js nas notas altas de animação; narrativa com tempo (um dia, do grão à xícara); 404 caprichada como elemento premiado; 3D renderizado (Blender) virando vídeo; calma e usabilidade ganhando juntas.
+- **Pesquisa profunda 2026 (11/12/2026):** `gudev/17-PESQUISA-WEB-2026.md`: +10 sites novos por nicho (Lando Norris, Justin Jefferson, White Desert, Tengile, Délice, NAKAGAWA, Studio PLATO, Dwell, Insta360 X6, Terminal Industries, Messenger, Igloo), 32 efeitos, vídeos por assunto, ferramentas, 16 receitas com código, direção por segmento e o **padrão de 8 perguntas** (seção 12) que todo site responde antes de "pronto".
 - **Limite honesto:** daqui só o `awwwards.com` abre. Os sites premiados não navegam (bloqueio de rede). Nunca afirmar como um site se comporta sem ter visto: escrever "dados do Awwwards".
 
 ---
