@@ -55,7 +55,7 @@ Três camadas, nessa ordem de busca:
 2. **`gudev/reactbits-knowledge/examples/kit/gudev-motion-kit.js`**: 16 efeitos do React Bits reescritos em JS puro (rodar `node gudev/reactbits-knowledge/testes/kit.test.js` depois de mexer).
 3. **`gudev/efeitos/`**: os WOWs pesados prontos (fluido na GPU, vidro com refração, frasco 3D, tinta inflada, ferrofluido, orbe, HDRIs do Poly Haven...). Lista e uso por nicho no `03` "Repertório".
 
-Para escolher: `python3 gudev/ferramentas/originkit_sugerir.py <nicho>` e `python3 gudev/ferramentas/reactbits_analisar.py --offline --nicho <nicho>`, curadoria Profitize no `15`.
+Para escolher: `python3 gudev/ferramentas/originkit_sugerir.py <nicho>` e `python3 gudev/ferramentas/reactbits_analisar.py --offline --nicho <nicho>`, curadoria Profitize no `15` e **MotionSites no `16`** (767 designs, 352 grátis; prompts com a coreografia medida: tempos, curvas e quadro de desenho 1440×900/390×844). Demo dos padrões: `gudev/aprendizados/motionsites-lab/` (copo de vidro que refrata a página, vitrine com rastro, raio-X por camadas, título que decifra).
 
 **Quando é CSS, JS ou WebGL** (resumo do `EFEITOS.md`):
 - CSS puro: parallax leve (`animation-timeline: view()`), sanfona (`::details-content`), revelar com `clip-path`, View Transition. Sempre com fallback.
@@ -68,6 +68,7 @@ Para escolher: `python3 gudev/ferramentas/originkit_sugerir.py <nicho>` e `pytho
 ## 4. Referências
 
 - **Biblioteca por nicho (330+):** `gudev/07-REFERENCIAS-DESIGN.md`.
+- **MotionSites (11/12/2026):** `gudev/16-REFERENCIA-MOTIONSITES.md`, curadoria por nicho e o método que os prompts ensinam (medir tudo, página dentro do WebGL, sair acelerando e entrar freando, ida e volta pela rolagem).
 - **Ao vivo, out a dez/2026 (Awwwards, com tecnologia e paleta declaradas):** fim do `07`, seção "Referências ao vivo". Delta Cafés, Dialed Coffee, Agrumea, Thunderbuns, Casa Momo, PDA, SANTAL, Spyker, Forge, ESR, Monument, premotio, Monet 100, Huxley, Night Drive, Cyera, Sweet Tape.
 - **Tendências que se repetem em 2026:** paleta de 2 cores; GSAP quase universal; Three.js nas notas altas de animação; narrativa com tempo (um dia, do grão à xícara); 404 caprichada como elemento premiado; 3D renderizado (Blender) virando vídeo; calma e usabilidade ganhando juntas.
 - **Limite honesto:** daqui só o `awwwards.com` abre. Os sites premiados não navegam (bloqueio de rede). Nunca afirmar como um site se comporta sem ter visto: escrever "dados do Awwwards".

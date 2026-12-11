@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório MotionSites · King Lanches · GuDev</title>
+<meta name="claude:search" content="Laboratório de animação web com uma hamburgueria de exemplo: um copo de vidro 3D preso no meio da tela refrata a página que passa atrás, uma vitrine de lanches troca com rastro de movimento, um raio-x mostra as camadas do lanche e uma comanda acende linha por linha. Fundo carvão, vermelho e creme, títulos serifados grandes. Estudo de motion design e WebGL.">
+<meta name="description" content="Estudo da GuDev: 4 padrões aprendidos na biblioteca MotionSites, recriados do zero com a King Lanches de exemplo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0a08">
+<!--
+  LABORATÓRIO MOTIONSITES (11/12/2026)
+  Estudo interno da GuDev. Nada aqui é código do MotionSites: os 4 padrões foram
+  lidos nos prompts grátis (Hot Sauce, Cold Brew Can Slider, Pancake Café, Soda Bottles)
+  e reescritos do zero, com a marca, as fotos e os preços que já estão em sites/king-lanches.
+  Fotos: ilustrativas (Unsplash), as mesmas do site da King.
+  Gerar o arquivo único: python3 gudev/aprendizados/motionsites-lab/montar.py
+-->
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/room":"./vendor/RoomEnvironment.js"}}</script>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 900;font-display:block;src:url(fonts/fraunces-latin.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:block;src:url(fonts/archivo-latin.woff2) format('woff2')}
+:root{
+  --carvao:#0d0a08;--carvao-2:#15100c;--creme:#f4ebdd;--creme-2:#bcae9e;
+  --vermelho:#d7261e;--vermelho-t:#f0453a;--brasa:#ff7a1a;--ouro:#f2b544;
+  --maionese:#f3e7c9;--tinta:#2a1c14;
+  --f-tit:'Fraunces',Georgia,serif;--f-txt:'Archivo',system-ui,sans-serif;
+  --suave:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--carvao);color:var(--creme);font:400 16px/1.5 var(--f-txt);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--ouro);outline-offset:3px;border-radius:8px}
+.so-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* véu de entrada (só some quando o 1º quadro do WebGL desenhou) */
+.veu{position:fixed;inset:0;background:var(--carvao);z-index:100;transition:opacity .6s ease;pointer-events:none}
+.veu.foi{opacity:0}
+
+/* ---------- topo fixo ---------- */
+.topo{position:fixed;inset:0 0 auto;height:68px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3.4vw,48px);color:var(--creme);transition:color .35s ease;pointer-events:none}
+.topo>*{pointer-events:auto}
+.topo .marca{display:flex;align-items:center;gap:10px;font:800 22px/1 var(--f-tit);letter-spacing:-.01em}
+.topo .marca img{width:28px;height:auto}
+.topo .lab{font:600 11px/1.2 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;opacity:.7;text-align:center;max-width:42ch}
+.comanda{position:relative;height:40px;padding:0 18px;border-radius:999px;background:var(--creme);color:var(--carvao);font:700 13px/1 var(--f-txt);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;transition:background .35s ease,color .35s ease}
+.comanda .badge{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--vermelho);color:#fff;font:700 11px/20px var(--f-txt);text-align:center;transform:scale(0);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.topo.claro{color:var(--carvao)}
+.topo.claro .lab{opacity:.75}
+.topo.claro .comanda{background:var(--carvao);color:var(--creme)}
+@media (max-width:820px){.topo .lab{display:none}}
+
+/* ---------- rótulo de capítulo ---------- */
+.rotulo{position:absolute;right:clamp(16px,3.4vw,48px);top:84px;z-index:6;font:600 10.5px/1.5 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:var(--creme-2);max-width:340px;text-align:right;pointer-events:none}
+.rotulo b{color:var(--ouro);font-weight:700}
+@media (max-width:820px){.rotulo{right:auto;left:16px;top:74px;text-align:left}.rotulo .mais,.rotulo br{display:none}}
+
+/* =====================================================
+   CAP. 1 · objeto preso que refrata a página (Hot Sauce)
+   ===================================================== */
+.cap1{position:relative;height:300vh}
+.cap1 .palco{position:sticky;top:0;height:100vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frente{position:absolute;inset:0;z-index:2;pointer-events:none}
+.trilho{position:absolute;inset:0;will-change:transform}
+.painel{position:absolute;left:0;width:100%;height:100vh}
+.painel > *{position:absolute;pointer-events:auto}
+.solido{font:900 10px/1 var(--f-tit);color:var(--ouro);letter-spacing:-.02em;white-space:nowrap;pointer-events:none!important;font-variation-settings:'SOFT' 100,'opsz' 144}
+.pilula{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--ouro);color:var(--carvao);font:700 13px/1 var(--f-txt);letter-spacing:.06em;text-transform:uppercase;transition:background .35s ease,color .35s ease,transform .3s var(--suave)}
+.pilula:hover{transform:translateY(-2px)}
+.botao-palavra{background:transparent;cursor:pointer;border-radius:24px}
+
+/* =====================================================
+   CAP. 2 · vitrine com rastro (Cold Brew Can Slider)
+   ===================================================== */
+.cap2{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#15100c}
+.sl{position:absolute;inset:0;background:var(--stage);visibility:hidden}
+.sl.atual{visibility:visible}
+.sl .arte,.sl .copy{position:absolute;left:0;right:0;will-change:transform}
+.sl .arte{top:8vh;height:44vh;display:flex;justify-content:center;align-items:flex-end}
+.sl .arte .luz{position:absolute;inset:-10% 10% -14%;background:radial-gradient(closest-side,var(--luz),transparent 72%);opacity:.9}
+.sl .arte .sombra{position:absolute;bottom:-3%;left:50%;width:min(46vh,70vw);height:7vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);}
+.sl .arte img{position:relative;height:100%;width:auto;max-width:86vw;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.sl .copy{top:54.5vh;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);padding:0 16px}
+.sl .tag{height:32px;padding:0 15px;border:1.5px solid var(--acento);color:var(--acento);border-radius:999px;font:700 11.5px/29px var(--f-txt);letter-spacing:.14em;text-transform:uppercase}
+.sl h3{margin-top:10px;font:900 clamp(42px,6.2vw,92px)/.86 var(--f-tit);letter-spacing:-.025em;text-transform:uppercase;font-variation-settings:'SOFT' 100,'opsz' 144}
+.sl h3 span{display:block;white-space:nowrap}
+.sl p{margin-top:10px;font:400 clamp(14px,1.1vw,16px)/1.5 var(--f-txt);color:var(--muted);max-width:46ch}
+.sl .bts{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.bt{height:46px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;font:600 14px/1 var(--f-txt);transition:transform .35s var(--suave)}
+.bt:hover{transform:translateY(-1px)}
+.bt.fill{background:var(--acento);color:var(--carvao)}
+.bt.line{border:1.5px solid var(--acento);color:var(--ink)}
+.fantasma{pointer-events:none!important}
+.seta{position:absolute;top:34vh;z-index:5;width:48px;height:48px;border-radius:50%;background:#fafafa;color:#0b0f18;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2);transition:transform .3s var(--suave)}
+.seta:hover{transform:scale(1.06)}
+.seta svg{width:42%;height:42%}
+#ant{left:clamp(12px,2vw,28px)}#prox{right:clamp(12px,2vw,28px)}
+.tracos{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.tracos button{width:42px;height:4px;border-radius:2px;background:var(--nav,#fff);opacity:.3;position:relative;transition:opacity .45s ease,background .45s ease}
+.tracos button::after{content:"";position:absolute;inset:-12px -2px}
+.tracos button[aria-selected=true]{opacity:1}
+.voando{position:fixed;z-index:60;pointer-events:none;left:0;top:0;will-change:transform,opacity}
+.voando img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+@media (max-width:820px){
+  .sl .arte{top:13vh;height:33vh}
+  .sl .copy{top:49vh}
+  .seta{top:28vh;width:40px;height:40px}
+  .sl .bts .bt{height:44px;font-size:14px}
+}
+
+/* =====================================================
+   CAP. 3 · raio-x das camadas (Pancake Café, hover que apaga)
+   ===================================================== */
+.cap3{position:relative;height:100vh;min-height:620px;background:var(--maionese);color:var(--tinta);overflow:hidden}
+.cap3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.cap3 .top{position:absolute;top:24vh;left:clamp(16px,5vw,72px);width:min(420px,40vw);z-index:3;pointer-events:none}
+.olho{font:700 12px/1 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;color:#8a5d28}
+.cap3 .top p{margin-top:10px;font:400 16px/1.45 var(--f-txt)}
+.cap3 h2{position:absolute;left:clamp(16px,5vw,72px);top:42vh;font:900 clamp(48px,7vw,112px)/.9 var(--f-tit);letter-spacing:-.03em;color:var(--vermelho);text-transform:uppercase;z-index:3;pointer-events:none;font-variation-settings:'SOFT' 100,'opsz' 144}
+.ponto{position:absolute;z-index:4;width:34px;height:34px;transform:translate(-50%,-50%);display:grid;place-items:center}
+.ponto::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 0 6px rgba(215,38,30,.22);transition:transform .4s var(--suave)}
+.ponto:hover::before,.ponto.ativo::before{transform:scale(1.3)}
+.etiqueta{position:absolute;z-index:5;transform:translate(-50%,calc(-100% + 6px));opacity:0;background:#fffbef;border:1px solid rgba(42,28,20,.25);border-radius:99px;padding:7px 15px;font:700 12.5px/1 var(--f-txt);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:opacity .25s ease,transform .45s var(--suave)}
+.etiqueta.on{opacity:1;transform:translate(-50%,-100%)}
+.cap3 .rotulo{color:#7a6a55}
+@media (max-width:820px){.cap3 .top{top:104px;left:16px;right:16px;width:auto;text-align:center}.cap3 h2{left:0;right:0;top:auto;bottom:36px;text-align:center;font-size:clamp(40px,11vw,64px)}}.cap3 .rotulo b{color:var(--vermelho)}
+.selo-ilu{position:absolute;right:clamp(16px,3.4vw,48px);bottom:clamp(16px,3vh,28px);z-index:6;font:600 11px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;color:#7a6a55}
+
+/* =====================================================
+   CAP. 4 · título que decifra + comanda que acende (Soda Bottles)
+   ===================================================== */
+.cap4{position:relative;height:320vh;background:radial-gradient(120% 80% at 70% 40%,#2a120c,#0d0a08 70%)}
+.cap4 .palco{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:0 clamp(16px,6vw,96px)}
+.passos{display:flex;flex-direction:column;gap:14px}
+.passos .tag{display:flex;align-items:center;gap:10px;font:700 11.5px/1 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);transition:filter .5s ease,opacity .5s ease}
+.passos .tag::before{content:"";width:18px;height:18px;border-radius:5px;background:var(--vermelho)}
+.passos h2{font:900 clamp(50px,6.6vw,108px)/.9 var(--f-tit);letter-spacing:-.025em;text-transform:uppercase;min-height:1.85em;position:relative;font-variation-settings:'SOFT' 100,'opsz' 144}
+.passos h2 .barras{position:absolute;inset:.1em 0 auto;display:flex;flex-direction:column;gap:.18em;opacity:0;transition:opacity .15s ease}
+.passos h2 .barras i{display:block;height:.62em;border-radius:.12em;background:rgba(244,235,221,.16);filter:blur(4px)}
+.passos h2 .barras i:first-child{width:80%}.passos h2 .barras i:last-child{width:56%}
+.passos h2.cifrando .barras{opacity:1}
+.passos h2.cifrando .txt{opacity:0}
+.passos p{font:400 clamp(15px,1.25vw,19px)/1.6 var(--f-txt);color:var(--creme-2);max-width:34ch;transition:filter .5s ease,opacity .5s ease}
+.passos .borrado{filter:blur(8px);opacity:.2}
+.papel{justify-self:center;width:min(420px,100%);background:var(--maionese);color:var(--tinta);border-radius:6px 6px 0 0;padding:30px 28px 38px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(2.2deg);position:relative;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,radial-gradient(circle at 10px 0,transparent 7px,#000 7.5px) bottom/20px 12px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,radial-gradient(circle at 10px 0,transparent 7px,#000 7.5px) bottom/20px 12px repeat-x}
+.papel h3{font:900 30px/1 var(--f-tit);color:var(--vermelho);text-transform:uppercase;letter-spacing:-.01em}
+.papel .sub{font:600 11px/1.4 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:#8a7a5c;margin-top:6px;border-bottom:1.5px dashed rgba(42,28,20,.3);padding-bottom:14px}
+.linha{position:relative;display:flex;justify-content:space-between;gap:12px;padding:18px 12px;margin:0 -12px;border-bottom:1.5px dashed rgba(42,28,20,.2);overflow:hidden;border-radius:6px;transition:opacity .6s ease}
+.linha span{position:relative;z-index:1;font:700 15px/1.2 var(--f-txt);text-transform:uppercase;letter-spacing:.04em}
+.linha span:last-child{font-family:var(--f-tit);font-weight:900;font-size:19px;letter-spacing:0;text-transform:none;color:var(--vermelho)}
+.linha .varre{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,#fff 18%,#fff 82%,rgba(255,255,255,0));clip-path:inset(0 100% 0 0);transition:clip-path .6s var(--suave);opacity:.85}
+.linha .risco{position:absolute;top:-20%;bottom:-20%;width:38%;left:0;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);opacity:0}
+.linha.ativa .varre{clip-path:inset(0 0 0 0)}
+.linha.ativa .risco{animation:risco .95s cubic-bezier(.2,.7,.3,1)}
+.linha.apagada{opacity:.42}
+@keyframes risco{0%{transform:translateX(-120%) skewX(-18deg);opacity:0}30%{opacity:.6}100%{transform:translateX(320%) skewX(-18deg);opacity:0}}
+@media (max-width:820px){
+  .cap4 .palco{grid-template-columns:1fr;align-content:center;gap:28px;padding-top:70px}
+  .papel{width:min(340px,100%);padding:22px 22px 30px}
+  .passos h2{min-height:1.9em}
+}
+
+/* ---------- fim ---------- */
+.fim{padding:90px clamp(16px,6vw,96px) 110px;background:var(--carvao);border-top:1px solid rgba(244,235,221,.1)}
+.fim h2{font:900 clamp(34px,4.6vw,64px)/.95 var(--f-tit);letter-spacing:-.02em;max-width:18ch}
+.fim ol{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;list-style:none;counter-reset:c}
+.fim li{border:1px solid rgba(244,235,221,.14);border-radius:16px;padding:20px;counter-increment:c}
+.fim li::before{content:counter(c,decimal-leading-zero);font:900 15px/1 var(--f-tit);color:var(--ouro)}
+.fim li b{display:block;margin-top:10px;font:700 16px/1.3 var(--f-txt)}
+.fim li p{margin-top:6px;font-size:14.5px;color:var(--creme-2)}
+.fim small{display:block;margin-top:34px;color:var(--creme-2);font-size:13px;max-width:70ch}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="veu" id="veu"></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#cap1"><img src="img/logo.webp" alt="" width="28" height="31">King</a>
+  <span class="lab">Laboratório GuDev · o que aprendi com o MotionSites</span>
+  <a class="comanda" id="comanda" href="https://wa.me/5511968439158" target="_blank" rel="noopener" aria-label="Comanda, vazia">Comanda<span class="badge" id="badge">0</span></a>
+</header>
+
+<main>
+<!-- ============ CAP. 1 ============ -->
+<section class="cap1" id="cap1" aria-label="Capítulo 1: copo preso que refrata a página">
+  <div class="palco">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="frente">
+      <div class="trilho" id="trilho">
+        <div class="painel" data-p="0">
+          <h1 class="so-leitor">King Lanches: o verdadeiro hambúrguer artesanal com uma deliciosa maionese caseira. Das 18h30 às 23h.</h1>
+          <button class="botao-palavra" id="palavra" type="button" aria-label="Trocar o letreiro (KING / LANCHES)"></button>
+          <a class="pilula" id="p0pedir" href="https://wa.me/5511968439158" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+        <div class="painel" data-p="1">
+          <span class="solido" data-l="MAIONESE"></span>
+          <span class="solido" data-l="CASEIRA."></span>
+        </div>
+        <div class="painel" data-p="2">
+          <span class="solido" data-l="R$ 52"></span>
+          <button class="pilula" id="p2add" type="button" data-nome="King Picanha" data-preco="52">Pôr na comanda</button>
+        </div>
+      </div>
+    </div>
+    <p class="rotulo" id="rot1"><b>Cap. 1 · do Hot Sauce</b><br><span class="mais">A página inteira é desenhada no WebGL atrás de um copo de vidro de verdade. Tudo que passa atrás dele entorta e vira do avesso. Toque no letreiro.</span></p>
+  </div>
+</section>
+
+<!-- ============ CAP. 2 ============ -->
+<section class="cap2" id="cap2" aria-roledescription="carrossel" aria-label="Capítulo 2: vitrine de lanches">
+  <div id="slides"></div>
+  <button class="seta" id="ant" type="button" aria-label="Lanche anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="seta" id="prox" type="button" aria-label="Próximo lanche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="tracos" id="tracos" role="tablist" aria-label="Escolher lanche"></div>
+  <p class="rotulo"><b>Cap. 2 · do Cold Brew Can Slider</b><br><span class="mais">O lanche que sai acelera e deixa rastro; o que entra freia sozinho. "Pôr na comanda" joga o lanche num arco até a comanda.</span></p>
+</section>
+
+<!-- ============ CAP. 3 ============ -->
+<section class="cap3" id="cap3" data-claro aria-label="Capítulo 3: raio-x do Frango Crispy">
+  <canvas id="rx" aria-hidden="true"></canvas>
+  <div class="top"><span class="olho">King · Frango Crispy Empanado · R$ 45</span><p>Passe o dedo nas camadas. As outras se apagam e a etiqueta diz o que é.</p></div>
+  <div id="pontos"></div>
+  <div class="etiqueta" id="etq"></div>
+  <h2>Camada<br>por camada.</h2>
+  <p class="rotulo"><b>Cap. 3 · do Pancake Café</b><br><span class="mais">Faixas da foto viram áreas de toque: a que está sob o dedo fica, as outras lavam na cor do fundo.</span></p>
+  <span class="selo-ilu">Foto ilustrativa</span>
+</section>
+
+<!-- ============ CAP. 4 ============ -->
+<section class="cap4" id="cap4" aria-label="Capítulo 4: o que a King tem de seu">
+  <div class="palco">
+    <div class="passos" aria-live="polite">
+      <span class="tag" id="p4tag">01 · Horário</span>
+      <h2 id="p4tit"><span class="barras" aria-hidden="true"><i></i><i></i></span><span class="txt">18H30 ÀS 23H</span></h2>
+      <p id="p4txt">É o horário do perfil da King. Os dias da semana, a gente confirma com ele.</p>
+    </div>
+    <div class="papel" aria-hidden="true">
+      <h3>Comanda</h3>
+      <div class="sub">King Lanches · #vemprokinglanches</div>
+      <div class="linha" data-i="0"><i class="varre"></i><i class="risco"></i><span>Horário</span><span>18h30–23h</span></div>
+      <div class="linha" data-i="1"><i class="varre"></i><i class="risco"></i><span>Maionese</span><span>caseira</span></div>
+      <div class="linha" data-i="2"><i class="varre"></i><i class="risco"></i><span>Combo</span><span>+ R$ 15</span></div>
+    </div>
+    <p class="rotulo"><b>Cap. 4 · do Soda Bottles</b><br><span class="mais">A rolagem troca o passo: o título some atrás de barras e se decifra letra por letra; a linha da comanda acende com um risco de luz.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="fim">
+  <h2>O que fica pra GuDev depois desse estudo.</h2>
+  <ol>
+    <li><b>A página dentro do WebGL</b><p>Desenhar o conteúdo em textura de canvas deixa um objeto 3D de vidro refratar a página de verdade. Títulos sólidos e botões ficam numa camada HTML na frente.</p></li>
+    <li><b>Movimento medido, não "mais ou menos"</b><p>Cada troca tem tempo e curva: sai acelerando (t elevado a 2,4), entra freando (exponencial), rastro só quando a velocidade passa do limite.</p></li>
+    <li><b>Quadro de desenho fixo</b><p>Tudo é desenhado num quadro de 1440×900 (390×844 no celular) e escalado; nada encosta em nada em tamanho nenhum.</p></li>
+    <li><b>Ida e volta</b><p>O que depende da rolagem é função da rolagem, não animação disparada uma vez: rolar pra cima desfaz tudo sem travar.</p></li>
+  </ol>
+  <small>Estudo interno da GuDev (11/12/2026). Os 4 padrões foram lidos nos designs grátis do MotionSites (Hot Sauce, Cold Brew Can Slider, Pancake Café e Soda Bottles) e reescritos do zero; nenhum código, imagem ou texto deles está aqui. Marca, preços, horário e slogan são os do site da King Lanches; as fotos são ilustrativas (Unsplash). Three.js e Lenis com licença MIT.</small>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script>
+/* =========================================================
+   COMUM: rolagem suave (Lenis com raf próprio), comanda
+   ========================================================= */
+var REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var WHATS = '5511968439158';
+var lenis = null;
+if (!REDUZ && window.Lenis) { lenis = new Lenis({ lerp: .085, wheelMultiplier: .9, smoothWheel: true }); }
+function rolagem(){ return lenis ? lenis.animatedScroll : window.scrollY; }
+var quadro = [];               // funções chamadas a cada quadro (um rAF só pra página toda)
+function loop(t){ if (lenis) lenis.raf(t); for (var i=0;i<quadro.length;i++) quadro[i](t); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+var topoEl = document.getElementById('topo');
+quadro.push(function(){
+  var el = document.elementFromPoint(4, 34);
+  topoEl.classList.toggle('claro', !!(el && el.closest('[data-claro]')));
+});
+
+var itens = [];
+var comandaEl = document.getElementById('comanda'), badgeEl = document.getElementById('badge');
+function somarComanda(nome, preco){
+  itens.push({ nome: nome, preco: preco });
+  badgeEl.textContent = itens.length; linkComanda();
+  comandaEl.setAttribute('aria-label', 'Comanda, ' + itens.length + (itens.length > 1 ? ' itens' : ' item'));
+  if (REDUZ) { badgeEl.style.transform = 'scale(1)'; return; }
+  comandaEl.animate([{transform:'scale(1)'},{transform:'scale(1.14,.84)',offset:.28},{transform:'scale(.95,1.08)',offset:.58},{transform:'scale(1.02,.98)',offset:.8},{transform:'scale(1)'}],{duration:560,easing:'ease-out'});
+  badgeEl.animate([{transform:'scale(' + (itens.length === 1 ? 0 : 1) + ')'},{transform:'scale(1.35)',offset:.45},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+}
+// a comanda é um link: o href leva a lista pronta pro WhatsApp
+function linkComanda(){
+  var txt = 'Olá, King! Quero pedir:\n', conta = {};
+  itens.forEach(function(it){ conta[it.nome] = conta[it.nome] || { q:0, p:it.preco }; conta[it.nome].q++; });
+  Object.keys(conta).forEach(function(n){ txt += '• ' + conta[n].q + 'x ' + n + ' (R$ ' + conta[n].p + ')\n'; });
+  comandaEl.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(txt);
+}
+
+/* voo em arco até a comanda (curva de Bézier quadrática, 1050 ms) */
+function voarAte(imgEl, rect, nome, preco){
+  if (REDUZ || !rect.width) { somarComanda(nome, preco); return; }
+  var c = comandaEl.getBoundingClientRect();
+  var w = rect.width, h = rect.height;
+  var sx = rect.left + w/2, sy = rect.top + h/2, ex = c.left + c.width/2, ey = c.top + c.height*.55;
+  var cx = sx + .8*(ex - sx), cy = Math.max(6, ey - 80);
+  var fim = (.95*c.height)/h;
+  var el = document.createElement('div'); el.className = 'voando';
+  el.style.width = w + 'px'; el.style.height = h + 'px';
+  var im = new Image(); im.src = imgEl.currentSrc || imgEl.src; im.alt = ''; el.appendChild(im);
+  document.body.appendChild(el);
+  var t0 = performance.now(), D = 1050, lado = ex > sx ? 1 : -1;
+  function passo(now){
+    var p = Math.min(1, (now - t0)/D);
+    var t = p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3)/2;
+    var x = (1-t)*(1-t)*sx + 2*(1-t)*t*cx + t*t*ex;
+    var y = (1-t)*(1-t)*sy + 2*(1-t)*t*cy + t*t*ey;
+    var lift = p < .14 ? 1 + .06*Math.sin(p/.14*Math.PI/2) : 1.06;
+    var s = lift*(1 + (fim - 1)*Math.pow(t, .6));
+    el.style.transform = 'translate(' + (x - w/2) + 'px,' + (y - h/2) + 'px) scale(' + s + ') rotate(' + (lado*14*Math.sin(Math.PI*t)) + 'deg)';
+    el.style.opacity = p > .9 ? (1 - (p - .9)/.1) : 1;
+    if (p < 1) requestAnimationFrame(passo); else { el.remove(); somarComanda(nome, preco); }
+  }
+  requestAnimationFrame(passo);
+}
+</script>
+
+<!-- =========================================================
+     CAP. 1 · Three.js: páginas em textura + copo que refrata
+     ========================================================= -->
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/room';
+
+var sec = document.getElementById('cap1');
+var canvas = document.getElementById('gl');
+var trilho = document.getElementById('trilho');
+var topo = document.getElementById('topo');
+var veu = document.getElementById('veu');
+
+await document.fonts.load('900 100px Fraunces');
+await document.fonts.load('400 20px Archivo');
+
+function carrega(src){ return new Promise(function(ok){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = function(){ ok(null); }; i.src = src; }); }
+var fotoPicanha = await carrega('img/p-king-picanha.webp');
+
+var renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true }); }
+catch (e) { veu.classList.add('foi'); throw e; }
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+var DPR = Math.min(2, window.devicePixelRatio || 1);
+renderer.setPixelRatio(DPR);
+
+var scene = new THREE.Scene();
+scene.background = new THREE.Color('#0d0a08');
+var pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+var luz = new THREE.DirectionalLight(0xffffff, 2.2); luz.position.set(-.6, 1, .9); scene.add(luz);
+scene.add(new THREE.AmbientLight(0xffffff, .35));
+var camera = new THREE.PerspectiveCamera(18, 1, 1, 20000);
+
+/* ---------- os dois estados do letreiro ---------- */
+var ESTADOS = [
+  { palavra: 'KING',    fundo: '#0d0a08', cor: '#d7261e', texto: '#f4ebdd', topoClaro: false, liquido: '#ffd49a', atenua: '#e08a30', brilho: '#ff7a1a' },
+  { palavra: 'LANCHES', fundo: '#d7261e', cor: '#0d0a08', texto: '#0d0a08', topoClaro: true,  liquido: '#ffb39c', atenua: '#c2401f', brilho: '#ff3c00' }
+];
+var atual = 0;
+
+/* ---------- quadro de desenho ---------- */
+var VW, VH, S, OX, OY, CEL, F;
+function medir(){
+  VW = window.innerWidth; VH = window.innerHeight;
+  CEL = VW < 820 || VW/VH < .9;
+  F = CEL ? { w: 390, h: 844 } : { w: 1440, h: 900 };
+  S = Math.min(VW/F.w, VH/F.h);
+  OX = (VW - F.w*S)/2; OY = (VH - F.h*S)/2;
+}
+function X(x){ return OX + x*S; } function Y(y){ return OY + y*S; }
+
+var CAP = .72;
+(function(){ var c = document.createElement('canvas').getContext('2d'); c.font = '900 100px Fraunces'; var m = c.measureText('H'); CAP = m.actualBoundingBoxAscent/100 || .72; })();
+
+function novaTela(){ var c = document.createElement('canvas'); c.width = Math.round(VW*DPR); c.height = Math.round(VH*DPR); var g = c.getContext('2d'); g.scale(DPR, DPR); return { c: c, g: g }; }
+function fonteTit(cap){ return '900 ' + (cap/CAP) + 'px Fraunces'; }
+// escreve com o centro da altura das maiúsculas em y
+function tit(g, txt, x, yCentro, cap, alinha, contorno, cor, maxL){
+  g.font = fonteTit(cap);
+  if (maxL) { var lw = g.measureText(txt).width; if (lw > maxL) { cap *= maxL/lw; g.font = fonteTit(cap); } } g.textAlign = alinha || 'left'; g.textBaseline = 'alphabetic';
+  var base = yCentro + cap/2;
+  if (contorno) { g.lineJoin = 'round'; g.lineWidth = Math.max(1, 1.7*S); g.strokeStyle = cor; g.strokeText(txt, x, base); }
+  else { g.fillStyle = cor; g.fillText(txt, x, base); }
+}
+function corpo(g, linhas, x, y0, passo, tam, cor){
+  g.font = '400 ' + tam + 'px Archivo'; g.fillStyle = cor; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  linhas.forEach(function(l, i){ g.fillText(l, x, y0 + i*passo); });
+}
+function cartao(g, img, x, y, w, h, r){
+  g.save(); g.beginPath(); g.roundRect(x, y, w, h, r); g.clip();
+  if (img) { var k = Math.max(w/img.width, h/img.height), iw = img.width*k, ih = img.height*k; g.drawImage(img, x + (w - iw)/2, y + (h - ih)/2, iw, ih); }
+  else { g.fillStyle = '#211812'; g.fillRect(x, y, w, h); }
+  g.restore();
+}
+function estrela(g, cx, cy, r, pontas, fundo, txt, corTxt){
+  g.beginPath();
+  for (var i = 0; i < pontas*2; i++) { var a = i*Math.PI/pontas - Math.PI/2, rr = i%2 ? r*.86 : r; g.lineTo(cx + Math.cos(a)*rr, cy + Math.sin(a)*rr); }
+  g.closePath(); g.fillStyle = fundo; g.fill();
+  g.fillStyle = corTxt; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = '700 ' + (r*.27) + 'px Archivo'; g.fillText('ABRE ÀS', cx, cy - r*.08);
+  g.font = '900 ' + (r*.5) + 'px Fraunces'; g.fillText(txt, cx, cy + r*.36);
+}
+
+/* ---------- camadas de cada painel ---------- */
+var palavraGeo = {};
+function desenharHeroi(e){
+  var st = novaTela(), pm = novaTela(), ov = novaTela();
+  var g = st.g;
+  g.fillStyle = e.fundo; g.fillRect(0, 0, VW, VH);
+  if (CEL) corpo(g, ['O verdadeiro hambúrguer artesanal', 'com uma deliciosa maionese caseira.', 'Das 18h30 às 23h.'], X(20), Y(650), 26*S, 17*S, e.texto);
+  else corpo(g, ['O verdadeiro hambúrguer artesanal com uma deliciosa', 'maionese caseira. Das 18h30 às 23h. #vemprokinglanches'], X(55), Y(770), 33*S, 23*S, e.texto);
+  // palavra gigante: largura de tinta exata
+  var larg = (CEL ? 350 : 1209)*S, cx = X(CEL ? 195 : 720), cy = Y(CEL ? 400 : 453);
+  var p = pm.g; p.font = '900 100px Fraunces';
+  var m = p.measureText(e.palavra), tinta = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+  var tam = 100*larg/tinta; p.font = '900 ' + tam + 'px Fraunces';
+  m = p.measureText(e.palavra);
+  var capPx = m.actualBoundingBoxAscent;
+  p.fillStyle = '#fff'; p.textBaseline = 'alphabetic'; p.textAlign = 'left';
+  p.fillText(e.palavra, cx - larg/2 + m.actualBoundingBoxLeft, cy + capPx/2);
+  palavraGeo = { cx: cx, cy: cy, w: larg, h: capPx };
+  estrela(ov.g, X(CEL ? 300 : 137), Y(CEL ? 220 : 232), (CEL ? 44 : 74)*S, 22, e === ESTADOS[0] ? '#f2b544' : '#0d0a08', '18H30', e === ESTADOS[0] ? '#0d0a08' : '#f2b544');
+  return { st: st.c, pm: pm.c, ov: ov.c, capPx: capPx };
+}
+function desenharP1(){
+  var t = novaTela(), g = t.g;
+  g.fillStyle = '#0d0a08'; g.fillRect(0, 0, VW, VH);
+  if (CEL) {
+    ['O VERDADEIRO', 'HAMBÚRGUER', 'ARTESANAL.'].forEach(function(l, i){ tit(g, l, X(20), Y(170 + i*64), 46*S, 'left', true, '#f4ebdd', 350*S); });
+    corpo(g, ['O slogan é da casa. Repare no vidro', 'entortando as letras que passam atrás.'], X(20), Y(735), 22*S, 15*S, '#bcae9e');
+  } else {
+    ['O VERDADEIRO', 'HAMBÚRGUER', 'ARTESANAL.'].forEach(function(l, i){ tit(g, l, X(55), Y(225 + i*146), 110*S, 'left', true, '#f4ebdd', 1330*S); });
+    corpo(g, ['O slogan é da casa: o verdadeiro hambúrguer artesanal com uma', 'deliciosa maionese caseira. Repare no vidro entortando as letras.'], X(55), Y(790), 32*S, 21*S, '#bcae9e');
+  }
+  return t.c;
+}
+function desenharP2(){
+  var t = novaTela(), g = t.g;
+  g.fillStyle = '#0d0a08'; g.fillRect(0, 0, VW, VH);
+  var blurbs = [['MISTO QUENTE', 'Pão francês, queijo,', 'presunto e maionese. R$ 20'], ['CHURRASCO', 'Contra-filé, queijo,', 'vinagrete e maionese. R$ 42'], ['KING PICANHA', 'Receita especial da', 'casa. R$ 52']];
+  if (CEL) {
+    ['DO PÃO', 'FRANCÊS AO', 'BRIOCHE.'].forEach(function(l, i){ tit(g, l, X(20), Y(130 + i*58), 44*S, 'left', true, '#f4ebdd', 350*S); });
+    cartao(g, fotoPicanha, X(20), Y(330), 350*S, 230*S, 26*S);
+    blurbs.forEach(function(b, i){
+      g.font = '600 ' + (12*S) + 'px Archivo'; g.fillStyle = '#c9a25c'; g.fillText(b[0], X(20), Y(650 + i*52));
+      corpo(g, [b[1] + ' ' + b[2]], X(20), Y(670 + i*52), 0, 14*S, '#f4ebdd');
+    });
+  } else {
+    ['DO PÃO', 'FRANCÊS AO', 'BRIOCHE.'].forEach(function(l, i){ tit(g, l, X(55), Y(203 + i*151), 118*S, 'left', true, '#f4ebdd', 760*S); });
+    cartao(g, fotoPicanha, X(800), Y(453 - 255), 585*S, 440*S, 40*S);
+    blurbs.forEach(function(b, i){
+      var x = X(55 + i*240);
+      g.font = '600 ' + (13*S) + 'px Archivo'; g.fillStyle = '#c9a25c'; g.textAlign = 'left';
+      if (g.letterSpacing !== undefined) g.letterSpacing = (1.4*S) + 'px';
+      g.fillText(b[0], x, Y(640));
+      if (g.letterSpacing !== undefined) g.letterSpacing = '0px';
+      corpo(g, [b[1], b[2]], x, Y(670), 26*S, 16*S, '#f4ebdd');
+    });
+    g.fillStyle = '#3f3530'; g.fillRect(X(283), Y(624), 1, 92*S); g.fillRect(X(523), Y(624), 1, 92*S);
+  }
+  return t.c;
+}
+
+/* ---------- plano do herói: shader da troca líquida ---------- */
+function tex(c, cor){ var t = new THREE.CanvasTexture(c); t.colorSpace = cor === false ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }
+var heroiU = {
+  tA: { value: null }, tB: { value: null }, wA: { value: null }, wB: { value: null }, oA: { value: null }, oB: { value: null },
+  cA: { value: new THREE.Color() }, cB: { value: new THREE.Color() }, pw: { value: 0 }, wBase: { value: .5 }, wCap: { value: .3 }
+};
+var heroiMat = new THREE.ShaderMaterial({
+  uniforms: heroiU, toneMapped: false,
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: [
+    'uniform sampler2D tA,tB,wA,wB,oA,oB; uniform vec3 cA,cB; uniform float pw,wBase,wCap; varying vec2 vUv;',
+    'float masc(sampler2D t, vec2 u){ return (u.x < 0. || u.x > 1.) ? 0. : texture2D(t,u).a; }',
+    'void main(){',
+    '  vec2 uv = vUv;',
+    '  float onda = .045*sin(uv.y*7. + pw*6.2832) + .025*sin(uv.y*15. - pw*9.);',
+    '  float borda = mix(1.12, -.12, pw) + onda*smoothstep(0.,.15,pw)*smoothstep(1.,.85,pw);',
+    '  float novo = step(borda, uv.x);',
+    '  float perto = exp(-pow((uv.x - borda)/.16, 2.));',
+    '  float s = sin((uv.y - wBase)/wCap*6.2832 + 1.2);',
+    '  float dobra = .07*perto*s*smoothstep(0.,.12,pw)*smoothstep(1.,.88,pw);',
+    '  float mVelho = masc(wA, uv + vec2(pw*.30 + dobra, 0.));',
+    '  float mNovo  = masc(wB, uv + vec2(-(1. - pw)*.22 + dobra, 0.));',
+    '  vec3 col = novo > .5 ? texture2D(tB,uv).rgb : texture2D(tA,uv).rgb;',
+    '  col = mix(col, cA, mVelho*(1. - novo));',
+    '  col = mix(col, cB, mNovo*novo);',
+    '  vec4 ov = novo > .5 ? texture2D(oB,uv) : texture2D(oA,uv);',
+    '  col = mix(col, ov.rgb, ov.a);',
+    '  gl_FragColor = vec4(col, 1.);',
+    '  #include <colorspace_fragment>',
+    '}'
+  ].join('\n')
+});
+
+var KZ = 1, CAMZ = 1;
+var plano = new THREE.PlaneGeometry(1, 1);
+var paineis = [new THREE.Mesh(plano, heroiMat), new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ toneMapped: false })), new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ toneMapped: false }))];
+paineis.forEach(function(p){ scene.add(p); });
+var camadas = [];
+
+/* ---------- sombra do copo ---------- */
+var sombraTex = (function(){
+  var c = document.createElement('canvas'); c.width = 256; c.height = 256; var g = c.getContext('2d');
+  var gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(.55, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return tex(c);
+})();
+var sombra = new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ map: sombraTex, transparent: true, opacity: .55, depthWrite: false, toneMapped: false }));
+scene.add(sombra);
+
+/* ---------- o copo americano (em código) ----------
+   perfil de revolução com 0 no pé e 1 na boca; facetas só embaixo (12 gomos) */
+var PERFIL = [[0,0],[.30,0],[.316,.012],[.322,.045],[.386,.94],[.393,.982],[.389,1],[.373,1],[.369,.985],[.302,.10],[.25,.086],[0,.082]];
+var EXTERNO = 7; // pontos 0..6 são a face de fora
+function perfilDenso(){
+  var pts = [], idx = [];
+  for (var i = 0; i < PERFIL.length - 1; i++) {
+    var a = PERFIL[i], b = PERFIL[i+1], n = Math.max(1, Math.round(Math.hypot(b[0]-a[0], b[1]-a[1])/.02));
+    for (var k = 0; k < n; k++) { var t = k/n; pts.push(new THREE.Vector2(a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t)); idx.push(i < EXTERNO - 1); }
+  }
+  pts.push(new THREE.Vector2(PERFIL[PERFIL.length-1][0], PERFIL[PERFIL.length-1][1])); idx.push(false);
+  return { pts: pts, ext: idx };
+}
+function copoGeo(){
+  var d = perfilDenso(), SEG = 144;
+  var geo = new THREE.LatheGeometry(d.pts, SEG);
+  var pos = geo.attributes.position, np = d.pts.length, N = 12, passo = 2*Math.PI/N;
+  for (var v = 0; v < pos.count; v++) {
+    var pi = v % np; if (!d.ext[pi]) continue;
+    var x = pos.getX(v), y = pos.getY(v), z = pos.getZ(v), r = Math.hypot(x, z); if (r < 1e-4) continue;
+    var th = Math.atan2(z, x), a = ((th % passo) + passo) % passo - passo/2;
+    var fac = Math.cos(Math.PI/N)/Math.cos(a);
+    var arco = .66 + .04*Math.cos(a/(passo/2)*Math.PI/2);       // topo de cada gomo em arco
+    var f = 1 - THREE.MathUtils.smoothstep(y, arco - .05, arco);
+    var rr = r*(1 + (fac - 1)*f) * (1 - .012*f);
+    pos.setX(v, x/r*rr); pos.setZ(v, z/r*rr);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+function liquidoGeo(){
+  var NIVEL = .74, pts = [new THREE.Vector2(0, .09), new THREE.Vector2(.248, .094), new THREE.Vector2(.296, .108)];
+  for (var y = .13; y < NIVEL; y += .03) pts.push(new THREE.Vector2(.298 + (y - .10)*(.067/.885), y));
+  var rTopo = .298 + (NIVEL - .10)*(.067/.885);
+  pts.push(new THREE.Vector2(rTopo, NIVEL - .004), new THREE.Vector2(rTopo - .01, NIVEL + .004), new THREE.Vector2(rTopo*.6, NIVEL), new THREE.Vector2(0, NIVEL));
+  var g = new THREE.LatheGeometry(pts, 96); g.computeVertexNormals(); return g;
+}
+var vidro = new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .03, metalness: 0, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, envMapIntensity: .9, depthWrite: false, clearcoat: 1, clearcoatRoughness: .04 });
+var liq = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(ESTADOS[0].liquido), transmission: .97, roughness: .05, ior: 1.34, thickness: .5, attenuationColor: new THREE.Color(ESTADOS[0].atenua), attenuationDistance: 1.3, specularIntensity: 1, envMapIntensity: .45, emissive: new THREE.Color(ESTADOS[0].brilho), emissiveIntensity: .16 });
+liq.onBeforeCompile = function(sh){
+  sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance *= pow(clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.6);');
+};
+var copo = new THREE.Group(), giro = new THREE.Group();
+giro.add(new THREE.Mesh(liquidoGeo(), liq));
+var casca = new THREE.Mesh(copoGeo(), vidro); casca.renderOrder = 2; giro.add(casca);
+copo.add(giro); scene.add(copo);
+
+function corEstado(i){
+  var e = ESTADOS[i];
+  liq.color.set(e.liquido); liq.attenuationColor.set(e.atenua); liq.emissive.set(e.brilho);
+}
+
+/* ---------- montar tudo no tamanho da tela ---------- */
+var copoH = 1, copoCX = 0, copoCY = 0;
+function montar(){
+  medir();
+  renderer.setSize(VW, VH, false);
+  camera.aspect = VW/VH;
+  CAMZ = (VH/2)/Math.tan(THREE.MathUtils.degToRad(9));
+  camera.position.set(0, 0, CAMZ); camera.near = 10; camera.far = CAMZ + 4000; camera.updateProjectionMatrix();
+  KZ = (CAMZ + 1100)/CAMZ;
+  camadas.forEach(function(c){ c.forEach(function(t){ t.dispose(); }); });
+  var h0 = desenharHeroi(ESTADOS[0]), h1 = desenharHeroi(ESTADOS[1]);
+  camadas = [
+    [tex(h0.st), tex(h0.pm, false), tex(h0.ov)],
+    [tex(h1.st), tex(h1.pm, false), tex(h1.ov)]
+  ];
+  aplicarHeroi();
+  heroiU.wBase.value = 1 - palavraGeo.cy/VH; heroiU.wCap.value = palavraGeo.h/VH;
+  var m1 = paineis[1].material, m2 = paineis[2].material;
+  if (m1.map) m1.map.dispose(); if (m2.map) m2.map.dispose();
+  m1.map = tex(desenharP1()); m2.map = tex(desenharP2()); m1.needsUpdate = m2.needsUpdate = true;
+  paineis.forEach(function(p){ p.scale.set(VW*KZ, VH*KZ, 1); p.position.z = -1100; });
+  copoH = (CEL ? 250 : 560)*S; copoCX = X(CEL ? 195 : 720); copoCY = Y(CEL ? 500 : 470);
+  frente();
+}
+function aplicarHeroi(){
+  var a = camadas[atual], b = camadas[1 - atual];
+  heroiU.tA.value = a[0]; heroiU.wA.value = a[1]; heroiU.oA.value = a[2];
+  heroiU.tB.value = b[0]; heroiU.wB.value = b[1]; heroiU.oB.value = b[2];
+  heroiU.cA.value.set(ESTADOS[atual].cor); heroiU.cB.value.set(ESTADOS[1 - atual].cor);
+}
+
+/* ---------- camada HTML da frente (no mesmo quadro de desenho) ---------- */
+var P = Array.prototype.slice.call(document.querySelectorAll('.painel'));
+function por(el, x, y, w, h){ el.style.left = x + 'px'; el.style.top = y + 'px'; if (w != null) el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px'; }
+function solido(el, xBorda, yCentro, cap, alinhaDir){
+  el.style.fontSize = (cap/CAP) + 'px'; el.textContent = el.dataset.l;
+  var r = el.getBoundingClientRect();
+  el.style.top = (yCentro - r.height/2) + 'px';
+  el.style.left = (alinhaDir ? xBorda - r.width : xBorda) + 'px';
+}
+function frente(){
+  P.forEach(function(p, i){ p.style.top = (i*VH) + 'px'; });
+  var bp = document.getElementById('palavra');
+  por(bp, palavraGeo.cx - palavraGeo.w/2, palavraGeo.cy - palavraGeo.h*.62, palavraGeo.w, palavraGeo.h*1.24);
+  var s1 = P[1].querySelectorAll('.solido'), s2 = P[2].querySelector('.solido');
+  var pd0 = document.getElementById('p0pedir'), ad2 = document.getElementById('p2add');
+  if (CEL) {
+    por(pd0, X(20), Y(735), 190*S, 46*S); pd0.style.fontSize = (12.5*S) + 'px';
+    solido(s1[0], X(370), Y(470), 46*S, true); solido(s1[1], X(370), Y(530), 46*S, true);
+    solido(s2, X(370), Y(300), 34*S, true);
+    por(ad2, X(210), Y(578), 160*S, 44*S); ad2.style.fontSize = (12*S) + 'px';
+  } else {
+    por(pd0, X(1190), Y(749), 194*S, 52*S); pd0.style.fontSize = (13*S) + 'px';
+    solido(s1[0], X(1388), Y(600), 96*S, true); solido(s1[1], X(1388), Y(722), 96*S, true);
+    solido(s2, X(1365), Y(735), 92*S, true);
+    por(ad2, X(822), Y(708), 200*S, 54*S); ad2.style.fontSize = (13*S) + 'px';
+  }
+}
+
+/* ---------- troca do letreiro (1,35 s) ---------- */
+var troca = null, ultimaTroca = performance.now();
+function trocar(){
+  if (troca || REDUZ) { if (REDUZ && !troca) { atual = 1 - atual; corEstado(atual); aplicarHeroi(); corTopo(); } return; }
+  troca = { t0: performance.now(), virou: false, topo: false };
+}
+document.getElementById('palavra').addEventListener('click', trocar);
+function corTopo(){
+  ['p0pedir'].forEach(function(id){ var el = document.getElementById(id); el.style.background = atual ? '#0d0a08' : ''; el.style.color = atual ? '#f2b544' : ''; });
+}
+
+/* ---------- pose do copo pela rolagem ---------- */
+var sc = 0, ss = THREE.MathUtils.smoothstep;
+function poseCopo(t, deslX){
+  var k = copoH, m = CAMZ/(CAMZ - 0); // copo perto do plano z=0
+  var z = .45*k; m = CAMZ/(CAMZ - z);
+  var escala = k/m;
+  copo.scale.setScalar(escala);
+  liq.attenuationDistance = 1.4*escala;   // a absorção mede em unidades do mundo, não do modelo
+  var xs = copoCX + deslX, ys = copoCY + k/2;               // pivô no pé
+  copo.position.set((xs - VW/2)/m, (VH/2 - ys)/m, z);
+  copo.rotation.z = -.09*(1 - ss(sc, 0, .9));
+  copo.rotation.x = .5*ss(sc, 1.45, 2);                     // fim: a boca vem pra frente
+  giro.rotation.y = .55 + sc*Math.PI*.85 + (REDUZ ? 0 : Math.sin(t*.0006)*.05);
+  sombra.position.set(((xs + 10*S) - VW/2)*KZ, (VH/2 - (ys + 4*S))*KZ, -1097);
+  sombra.scale.set(k*.95*KZ*(1 - .25*ss(sc, 1.45, 2)), k*.16*KZ, 1);
+}
+
+var DUR = 1350, primeiro = true;
+function cubIn(t){ return t*t*t; } function cubOut(t){ return 1 - Math.pow(1 - t, 3); } function cubIO(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+var visivel = true;
+new IntersectionObserver(function(e){ visivel = e[0].isIntersecting; }, { rootMargin: '100px' }).observe(sec);
+
+quadro.push(function(t){
+  if (!visivel && !primeiro) return;
+  var topoSec = sec.offsetTop;
+  sc = Math.min(2, Math.max(0, (rolagem() - topoSec)/VH));
+  // painéis andam com a rolagem interna (página dentro do WebGL)
+  paineis.forEach(function(p, i){ p.position.y = -((i - sc)*VH)*KZ; });
+  trilho.style.transform = 'translate3d(0,' + (-sc*VH) + 'px,0)';
+  // autoplay da troca só no topo
+  if (!troca && !REDUZ && sc < .25 && document.visibilityState === 'visible' && t - ultimaTroca > 4000) trocar();
+  if (sc >= .25) ultimaTroca = t;
+  var desl = 0;
+  copo.visible = true;
+  if (troca) {
+    var e = performance.now() - troca.t0, tt = e/1000;
+    var fora = VW*.5 + copoH*1.2;
+    if (tt < .43) desl = -fora*cubIn(tt/.43);
+    else if (tt < .9) { copo.visible = false; }
+    else desl = fora*(1 - cubOut(Math.min(1, (tt - .9)/.45)));
+    if (tt >= .43 && !troca.virou) { troca.virou = true; corEstado(1 - atual); }
+    var pw = cubIO(Math.min(1, Math.max(0, (tt - .23)/.84)));
+    heroiU.pw.value = pw;
+    if (pw > .5 && !troca.topo) { troca.topo = true; atual = 1 - atual; corTopo(); atual = 1 - atual; }
+    if (e >= DUR) { atual = 1 - atual; heroiU.pw.value = 0; aplicarHeroi(); troca = null; ultimaTroca = t; }
+  }
+  sombra.visible = copo.visible;
+  poseCopo(t, desl);
+  var claro = ESTADOS[troca && troca.topo ? 1 - atual : atual].topoClaro && sc < .5;
+  if (claro !== (sec.dataset.claro !== undefined)) { if (claro) sec.dataset.claro = ''; else delete sec.dataset.claro; }
+  renderer.render(scene, camera);
+  if (primeiro) { primeiro = false; requestAnimationFrame(function(){ veu.classList.add('foi'); }); }
+});
+
+montar();
+var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(montar, 120); });
+document.getElementById('p2add').addEventListener('click', function(ev){
+  var r = { left: copoCX - copoH*.3, top: copoCY - copoH*.1, width: copoH*.6, height: copoH*.6 };
+  var img = new Image(); img.src = 'img/v-king-picanha.webp';
+  voarAte(img, r, 'King Picanha', 52);
+});
+</script>
+
+<!-- =========================================================
+     CAP. 2 · vitrine com rastro (só DOM, transform e opacidade)
+     ========================================================= -->
+<script>
+(function(){
+  var SL = [
+    { nome: 'Frango Crispy', l1: 'Frango', l2: 'Crispy', tag: 'Hambúrguer artesanal', preco: 45, img: 'img/v-frango-crispy.webp',
+      txt: 'Pão de brioche, frango crispy, cheddar, bacon, maionese do King e cebola crispy.',
+      stage: '#15100c', ink: '#f4ebdd', muted: '#bcae9e', acento: '#f2b544', luz: 'rgba(255,122,26,.30)', nav: '#f4ebdd' },
+    { nome: 'King Pepper', l1: 'King', l2: 'Pepper', tag: 'Receita especial', preco: 55, img: 'img/v-king-pepper.webp',
+      txt: 'Os ingredientes, a King confirma no WhatsApp.',
+      stage: '#3a0c09', ink: '#f4ebdd', muted: '#e0b9a8', acento: '#f2b544', luz: 'rgba(255,90,40,.32)', nav: '#f4ebdd' },
+    { nome: 'King Picanha', l1: 'King', l2: 'Picanha', tag: 'Receita especial', preco: 52, img: 'img/v-king-picanha.webp',
+      txt: 'Os ingredientes, a King confirma no WhatsApp.',
+      claro: true, stage: '#f3e7c9', ink: '#2a1c14', muted: '#6b5a45', acento: '#b01b14', luz: 'rgba(255,255,255,.75)', nav: '#2a1c14' },
+    { nome: 'King Carnívoro', l1: 'King', l2: 'Carnívoro', tag: 'Receita especial', preco: 48, img: 'img/v-king-carnivoro.webp',
+      txt: 'Os ingredientes, a King confirma no WhatsApp.',
+      stage: '#0d0a08', ink: '#f4ebdd', muted: '#bcae9e', acento: '#ff7a1a', luz: 'rgba(242,181,68,.22)', nav: '#f4ebdd' }
+  ];
+  var raiz = document.getElementById('slides'), tracos = document.getElementById('tracos'), sec = document.getElementById('cap2');
+  var els = SL.map(function(s, i){
+    var d = document.createElement('div'); d.className = 'sl'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', (i + 1) + ' de ' + SL.length + ': ' + s.nome);
+    ['stage', 'ink', 'muted', 'acento', 'luz'].forEach(function(k){ d.style.setProperty('--' + k, s[k]); });
+    if (s.claro) d.setAttribute('data-claro', '');
+    d.innerHTML = '<div class="arte"><div class="luz"></div><div class="sombra"></div><img src="' + s.img + '" alt="' + s.nome + ', foto ilustrativa" decoding="async"></div>' +
+      '<div class="copy"><span class="tag">' + s.tag + '</span><h3><span>' + s.l1 + '</span><span>' + s.l2 + '</span></h3><p>' + s.txt + '</p>' +
+      '<div class="bts"><button class="bt fill" type="button">Pôr na comanda · R$ ' + s.preco + '</button>' +
+      '<a class="bt line" href="https://wa.me/5511968439158?text=' + encodeURIComponent('Olá, King! Quero um ' + s.nome + '.') + '" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></div>';
+    raiz.appendChild(d);
+    d.querySelector('.bt.fill').addEventListener('click', function(){ var im = d.querySelector('.arte img'); voarAte(im, im.getBoundingClientRect(), s.nome, s.preco); reiniciar(); });
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', s.nome);
+    b.addEventListener('click', function(){ if (i !== cur) ir(i, i < cur ? -1 : 1); });
+    tracos.appendChild(b);
+    return d;
+  });
+  var cur = 0;
+  els[0].classList.add('atual'); els[0].style.opacity = 1;
+  function marcarUI(i){
+    Array.prototype.forEach.call(tracos.children, function(b, k){ b.setAttribute('aria-selected', k === i); });
+    sec.style.setProperty('--nav', SL[i].nav); tracos.style.setProperty('--nav', SL[i].nav);
+  }
+  marcarUI(0);
+
+  // constantes medidas (troca): sai acelerando, entra freando
+  var K = 2302, PW = 2.4, A = 214, T0 = .533, TAU = .197, CAPX = 900, IN_ART = .47, F0 = .18, F1 = .82, FIM = 1.7, V0 = 750, KS = .07;
+  function unidade(){ var W = innerWidth, H = innerHeight; return (W <= 820 || H > W) ? W/600 : Math.min(W/1440, H/900); }
+  function sstep(x){ x = Math.min(1, Math.max(0, x)); return x*x*(3 - 2*x); }
+  var anim = null;
+  function fantasmas(sl){
+    var arte = sl.querySelector('.arte'), copy = sl.querySelector('.copy'), lista = { a: [], c: [] };
+    for (var j = 0; j < 3; j++) { var a = arte.cloneNode(true); a.classList.add('fantasma'); a.setAttribute('aria-hidden', 'true'); a.style.opacity = .001; sl.insertBefore(a, arte); lista.a.push(a); }
+    for (j = 0; j < 6; j++) { var c = copy.cloneNode(true); c.classList.add('fantasma'); c.setAttribute('aria-hidden', 'true'); c.inert = true; c.style.opacity = .001; sl.appendChild(c); lista.c.push(c); }
+    return lista;
+  }
+  function espalhar(lista, principal, xBase, L, tipo){
+    var n = lista.length + 1;
+    if (L < 1.5) { lista.forEach(function(g){ g.style.transform = 'translate3d(' + xBase + 'px,0,0)'; g.style.opacity = .001; }); principal.style.transform = 'translate3d(' + xBase + 'px,0,0)'; principal.style.opacity = 1; return; }
+    var todos = [principal].concat(lista);
+    todos.forEach(function(g, j){
+      var off = (j/(n - 1) - .5)*L;
+      g.style.transform = 'translate3d(' + (xBase + off) + 'px,0,0)';
+      if (tipo === 'a') g.style.opacity = 1/(j + 1);
+      else g.style.opacity = j === 0 ? 1 : (1 - .75*Math.min(1, L/20))*.35;
+    });
+  }
+  function limpar(sl){ sl.querySelectorAll('.fantasma').forEach(function(f){ f.remove(); }); sl.querySelectorAll('.arte,.copy').forEach(function(x){ x.style.transform = ''; x.style.opacity = ''; }); }
+  function ir(i, d){
+    i = (i + SL.length) % SL.length;
+    if (anim) terminar();
+    var velho = els[cur], novo = els[i];
+    if (REDUZ) { velho.classList.remove('atual'); novo.classList.add('atual'); novo.style.opacity = 1; cur = i; marcarUI(i); return; }
+    els.forEach(function(e, k){ if (k !== cur && k !== i) { e.classList.remove('atual'); e.style.zIndex = ''; } });
+    novo.classList.add('atual'); novo.style.opacity = .001; novo.style.zIndex = 2; velho.style.zIndex = 1;
+    anim = { t0: performance.now(), d: d, de: cur, para: i, gv: fantasmas(velho), gn: fantasmas(novo), ui: false };
+    cur = i;
+  }
+  function terminar(){
+    var a = anim; anim = null;
+    limpar(els[a.de]); limpar(els[a.para]);
+    if (a.de !== a.para) { els[a.de].classList.remove('atual'); els[a.de].style.opacity = ''; }
+    els[a.para].style.opacity = 1;
+    marcarUI(a.para);
+  }
+  quadro.push(function(){
+    if (!anim) return;
+    var t = (performance.now() - anim.t0)/1000, u = unidade(), d = anim.d;
+    var f = sstep((t - F0)/(F1 - F0));
+    var velho = els[anim.de], novo = els[anim.para];
+    novo.style.opacity = Math.max(f, .001);
+    if (f >= .5 && !anim.ui) { anim.ui = true; marcarUI(anim.para); }
+    if (f >= 1) velho.style.visibility = 'hidden';
+    // sai: x = -K t^P, velocidade K P t^(P-1)
+    var xo = -d*K*Math.pow(t, PW)*u, vo = K*PW*Math.pow(t, PW - 1);
+    var Lo = Math.min(220, Math.max(0, vo - V0)*KS)*u;
+    espalhar(anim.gv.a, velho.querySelector('.arte:not(.fantasma)'), xo, Lo, 'a');
+    espalhar(anim.gv.c, velho.querySelector('.copy:not(.fantasma)'), xo*1.13, Lo, 'c');
+    // entra: ix = A e^(-(t-T0)/TAU), limitado
+    var ix = Math.min(CAPX, A*Math.exp(-(t - T0)/TAU)), vi = ix >= CAPX ? 0 : ix/TAU;
+    var Li = Math.min(220, Math.max(0, vi - V0)*KS)*u;
+    espalhar(anim.gn.c, novo.querySelector('.copy:not(.fantasma)'), d*ix*u, Li, 'c');
+    espalhar(anim.gn.a, novo.querySelector('.arte:not(.fantasma)'), d*ix*IN_ART*u, Li*IN_ART, 'a');
+    if (t >= FIM) { velho.style.visibility = ''; terminar(); }
+  });
+
+  // autoplay só com a vitrine na tela
+  var timer = null, naTela = false;
+  function reiniciar(){ clearInterval(timer); if (!REDUZ && naTela) timer = setInterval(function(){ if (document.visibilityState === 'visible') ir(cur + 1, 1); }, 4500); }
+  new IntersectionObserver(function(e){ naTela = e[0].intersectionRatio > .55; reiniciar(); }, { threshold: [0, .55, 1] }).observe(sec);
+  document.getElementById('ant').addEventListener('click', function(){ ir(cur - 1, -1); reiniciar(); });
+  document.getElementById('prox').addEventListener('click', function(){ ir(cur + 1, 1); reiniciar(); });
+  sec.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { ir(cur + 1, 1); reiniciar(); } if (e.key === 'ArrowLeft') { ir(cur - 1, -1); reiniciar(); } });
+  var tx = null, ty = null;
+  sec.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  sec.addEventListener('touchend', function(e){
+    if (tx == null) return; var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { ir(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); reiniciar(); }
+  }, { passive: true });
+})();
+</script>
+
+<!-- =========================================================
+     CAP. 3 · raio-x: faixas da foto que apagam as outras
+     ========================================================= -->
+<script>
+(function(){
+  var sec = document.getElementById('cap3'), cv = document.getElementById('rx'), g = cv.getContext('2d');
+  var etq = document.getElementById('etq'), caixa = document.getElementById('pontos');
+  var FUNDO = '#f3e7c9';
+  // faixas em pixels da foto (640×750) e o ponto de cada uma
+  var FX = [
+    { y0: 18,  y1: 292, nome: 'Pão de brioche',              px: 470, py: 120 },
+    { y0: 292, y1: 545, nome: 'Frango crispy e maionese do King', px: 150, py: 420 },
+    { y0: 545, y1: 640, nome: 'Alface',                       px: 150, py: 600 },
+    { y0: 640, y1: 745, nome: 'Pão de brioche',               px: 470, py: 700 }
+  ];
+  var img = new Image(); img.src = 'img/v-frango-crispy.webp';
+  var R = { x: 0, y: 0, s: 1 }, ativa = -1, apaga = 0, W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), sujo = true;
+  var pontos = FX.map(function(f, i){
+    var b = document.createElement('button'); b.className = 'ponto'; b.type = 'button'; b.setAttribute('aria-label', f.nome);
+    b.addEventListener('mouseenter', function(){ marcar(i); }); b.addEventListener('focus', function(){ marcar(i); });
+    b.addEventListener('mouseleave', function(){ marcar(-1); }); b.addEventListener('blur', function(){ marcar(-1); });
+    b.addEventListener('click', function(){ marcar(ativa === i ? -1 : i); });
+    caixa.appendChild(b); return b;
+  });
+  function medir(){
+    W = sec.clientWidth; H = sec.clientHeight; cv.width = W*dpr; cv.height = H*dpr;
+    var cel = W < 820, alvoH = H*(cel ? .44 : .72), s = alvoH/750;
+    if (640*s > W*(cel ? .8 : .5)) s = W*(cel ? .8 : .5)/640;
+    R = { s: s, x: (cel ? W/2 : W*.66) - 320*s, y: cel ? H*.27 : (H - 750*s)/2 + 20 };
+    pontos.forEach(function(b, i){ b.style.left = (R.x + FX[i].px*R.s) + 'px'; b.style.top = (R.y + FX[i].py*R.s) + 'px'; });
+    sujo = true;
+  }
+  function marcar(i){
+    ativa = i; sujo = true;
+    pontos.forEach(function(b, k){ b.classList.toggle('ativo', k === i); });
+    if (i < 0) { etq.classList.remove('on'); return; }
+    var f = FX[i];
+    etq.textContent = f.nome;
+    etq.style.left = (R.x + 320*R.s) + 'px'; etq.style.top = (R.y + f.y0*R.s + 6) + 'px';
+    etq.classList.add('on');
+  }
+  cv.addEventListener('pointermove', function(e){
+    var r = cv.getBoundingClientRect(), x = (e.clientX - r.left - R.x)/R.s, y = (e.clientY - r.top - R.y)/R.s, k = -1;
+    if (x > 10 && x < 630) FX.forEach(function(f, i){ if (y >= f.y0 && y < f.y1) k = i; });
+    if (k !== ativa) marcar(k);
+  });
+  cv.addEventListener('pointerleave', function(){ marcar(-1); });
+  function desenhar(){
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = FUNDO; g.fillRect(0, 0, W, H);
+    var gr = g.createRadialGradient(W/2, R.y + 380*R.s, 10, W/2, R.y + 380*R.s, 420*R.s);
+    gr.addColorStop(0, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(80,40,10,.18)'; g.beginPath(); g.ellipse(W/2, R.y + 748*R.s, 300*R.s, 22*R.s, 0, 0, 7); g.fill();
+    if (img.complete && img.naturalWidth) g.drawImage(img, R.x, R.y, 640*R.s, 750*R.s);
+    if (apaga > .002) {
+      g.save(); g.beginPath();
+      g.rect(0, R.y - 10, W, 790*R.s + 20);
+      if (ativa >= 0) { var f = FX[ativa]; g.rect(0, R.y + f.y0*R.s, W, (f.y1 - f.y0)*R.s); }
+      g.clip('evenodd');
+      g.fillStyle = 'rgba(243,231,201,' + (.62*apaga) + ')'; g.fillRect(0, 0, W, H);
+      g.restore();
+    }
+  }
+  img.onload = function(){ sujo = true; };
+  var ultimaAtiva = -1;
+  quadro.push(function(){
+    var alvo = ativa >= 0 ? 1 : 0;
+    if (ativa >= 0) ultimaAtiva = ativa;
+    var antes = apaga;
+    apaga += (alvo - apaga)*(REDUZ ? 1 : .18);
+    if (Math.abs(apaga - alvo) < .002) apaga = alvo;
+    if (apaga !== antes || sujo) { var keep = ativa; if (ativa < 0) ativa = ultimaAtiva; desenhar(); ativa = keep; sujo = false; }
+  });
+  medir(); addEventListener('resize', medir);
+})();
+</script>
+
+<!-- =========================================================
+     CAP. 4 · passos da rolagem: decifrar + comanda que acende
+     ========================================================= -->
+<script>
+(function(){
+  var PASSOS = [
+    { tag: '01 · Horário', tit: '18H30 ÀS 23H', txt: 'É o horário do perfil da King. Os dias da semana, a gente confirma com ele.' },
+    { tag: '02 · Da casa', tit: 'MAIONESE CASEIRA', txt: 'Está no slogan: o verdadeiro hambúrguer artesanal com uma deliciosa maionese caseira.' },
+    { tag: '03 · Combo', tit: '+ R$ 15', txt: 'Qualquer lanche vira combo por mais R$ 15. O que acompanha, a King confirma no WhatsApp.' }
+  ];
+  var sec = document.getElementById('cap4'), tag = document.getElementById('p4tag'), tit = document.getElementById('p4tit'), txt = document.getElementById('p4txt');
+  var alvo = tit.querySelector('.txt'), linhas = Array.prototype.slice.call(sec.querySelectorAll('.linha'));
+  var passo = -1, cifra = null;
+  var GLIFOS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function ir(i){
+    if (i === passo) return; passo = i;
+    var p = PASSOS[i];
+    linhas.forEach(function(l, k){
+      var era = l.classList.contains('ativa');
+      l.classList.toggle('ativa', k === i); l.classList.toggle('apagada', k !== i);
+      if (k === i && !era) { var r = l.querySelector('.risco'); r.style.animation = 'none'; r.offsetWidth; r.style.animation = ''; }
+    });
+    if (REDUZ) { tag.textContent = p.tag; alvo.textContent = p.tit; txt.textContent = p.txt; return; }
+    tag.classList.add('borrado'); txt.classList.add('borrado'); tit.classList.add('cifrando');
+    clearTimeout(ir.t1); clearTimeout(ir.t2);
+    ir.t1 = setTimeout(function(){
+      tag.textContent = p.tag; tag.classList.remove('borrado');
+      tit.classList.remove('cifrando');
+      cifra = { t0: performance.now(), final: p.tit };
+      ir.t2 = setTimeout(function(){ txt.textContent = p.txt; txt.classList.remove('borrado'); }, 160);
+    }, 230);
+  }
+  quadro.push(function(){
+    var r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
+    var prog = Math.min(.999, Math.max(0, -r.top/total));
+    if (r.top < innerHeight && r.bottom > 0) ir(Math.floor(prog*3));
+    if (cifra) {
+      var k = Math.min(1, (performance.now() - cifra.t0)/520), n = cifra.final.length, ok = Math.floor(k*n), s = '';
+      for (var j = 0; j < n; j++) { var ch = cifra.final[j]; s += (j < ok || ch === ' ' || ch === '+' || ch === '$' || ch === 'Ç' || ch === 'À') ? ch : GLIFOS[(Math.random()*GLIFOS.length)|0]; }
+      alvo.textContent = s;
+      if (k >= 1) { alvo.textContent = cifra.final; cifra = null; }
+    }
+  });
+})();
+</script>
+</body>
+</html>
