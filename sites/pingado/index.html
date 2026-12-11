@@ -14,6 +14,7 @@
 /* ===================== TOKENS ===================== */
 @font-face{font-family:"Bowlby";src:url(fonts/bowlby-one.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Manrope";src:url(fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Caveat";src:url(fonts/caveat-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   --choc:#3b2219; --choc2:#56331f; --cacau:#6e4330; --card:rgba(255,236,216,.08); --line:rgba(255,226,196,.16);
@@ -96,6 +97,13 @@ main{z-index:3}
 .hero.vivo .fade{opacity:1;transform:none}
 .slot{position:relative}
 .palco{height:min(78vh,640px);cursor:grab;touch-action:pan-y;position:relative}
+/* foto do copo = vídeo do Davi (Google Flow): o respingo é de verdade, a página só controla o tempo */
+.foto-hero{position:absolute;top:0;bottom:22px;left:50%;transform:translateX(-50%);aspect-ratio:3/4.1;max-width:100%;border-radius:30px;overflow:hidden;background:#e6d6c1;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);isolation:isolate}
+.foto-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+.foto-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 60px rgba(59,34,25,.25);pointer-events:none}
+.palco .circulo{left:-58px;bottom:12%}
+@media (max-width:860px){.foto-hero{bottom:26px}.palco .circulo{left:-6px;bottom:6%}}
 .palco.arrastando{cursor:grabbing}
 .leitura{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .leitura .barra{width:110px;height:1px;background:var(--line);position:relative}
@@ -366,13 +374,14 @@ section{position:relative;z-index:3}
         </div>
         <div class="selos fade" style="transition-delay:.7s"><span>Pronto em minutos</span><span>Leite vegetal sem taxa</span><span>Pix na retirada</span></div>
       </div>
-      <div class="slot palco" id="palco" data-slot="hero" aria-label="Copo 3D: arraste para girar, toque para espirrar" role="img">
+      <div class="palco" id="palco" aria-label="Copo da Pingado: toque pra respingar de novo, arraste pra voltar e avançar o respingo" role="img">
+        <div class="foto-hero"><video id="vHero" src="video/pingado-respingo.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video></div>
         <div class="dica-toque" id="dica">toca no copo!<svg viewBox="0 0 60 40"><path d="M4 4c20 2 34 12 44 30" fill="none" stroke="#f6c79b" stroke-width="2.5" stroke-linecap="round"/><path d="M38 30l10 5 2-11" fill="none" stroke="#f6c79b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <a class="circulo" id="circulo" data-zap="selo" href="#" target="_blank" rel="noopener" aria-label="Peça pelo WhatsApp e retire sem fila">
           <span class="anel" id="anel" aria-hidden="true"></span>
           <span class="miolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d1410" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
         </a>
-        <div class="leitura" aria-hidden="true">Arraste pra girar <span class="barra"><i id="pontoGiro"></i></span><b id="graus">000°</b></div>
+        <div class="leitura" aria-hidden="true">Arraste pra derramar <span class="barra"><i id="pontoGiro"></i></span><b id="graus">0,0 s</b></div>
       </div>
     </div>
   </section>
@@ -739,8 +748,25 @@ else {
   addEventListener('resize', () => { alvos(); acorda(); });
 }
 
+/* ---------- Vídeo do topo: toca sozinho; arrastar volta/avança o respingo; toque respinga de novo ---------- */
+(() => { const v = $('#vHero'), palco = $('#palco'), dica = $('#dica'), barra = $('#pontoGiro'), leit = $('#graus');
+  if (!v) return; const GOTA = 1.3;   // segundo em que a gota cai (o respingo vem logo depois)
+  if (reduz) { v.removeAttribute('autoplay'); v.pause(); v.addEventListener('loadeddata', () => { v.currentTime = 3.4; }, { once:true }); }
+  let arr = false, x0 = 0, t0 = 0, mov = 0, tocava = true;
+  const mostra = () => { const d = v.duration || 9.6; barra.style.left = (v.currentTime / d * 100) + '%'; leit.textContent = v.currentTime.toFixed(1).replace('.', ',') + ' s'; requestAnimationFrame(mostra); };
+  requestAnimationFrame(mostra);
+  palco.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; arr = true; mov = 0; x0 = e.clientX; t0 = v.currentTime; tocava = !v.paused; palco.classList.add('arrastando'); palco.setPointerCapture(e.pointerId); });
+  palco.addEventListener('pointermove', e => { if (!arr) return; const dx = e.clientX - x0; mov = Math.max(mov, Math.abs(dx)); if (mov < 6) return;
+    v.pause(); const d = v.duration || 9.6; v.currentTime = Math.min(d - .05, Math.max(0, t0 + dx / palco.clientWidth * 5)); });
+  const solta = () => { if (!arr) return; arr = false; palco.classList.remove('arrastando'); dica.classList.remove('on');
+    if (mov < 6) { v.currentTime = GOTA; v.play().catch(() => {}); } else if (tocava && !reduz) v.play().catch(() => {}); };
+  palco.addEventListener('pointerup', solta); palco.addEventListener('pointercancel', solta);
+  setTimeout(() => dica.classList.add('on'), 2600);
+  new IntersectionObserver(es => { if (reduz) return; es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(palco);
+})();
+
 /* ---------- Rotating Text (React Bits, reescrito): troca a palavra da 2ª linha do título ---------- */
-(() => { const el = $('#rot'), frases = ['do seu jeito,', 'sem fila,', 'com seu nome,'];
+(() => { const el = $('#rot'), frases = ['do seu jeito,', 'sem fila,', 'na sua hora,'];
   const monta = t => { el.innerHTML = [...t].map(c => `<span class="ch">${c === ' ' ? '&nbsp;' : c}</span>`).join(''); };
   monta(frases[0]); if (reduz) return; let i = 0;
   setInterval(() => { const velhos = [...el.children]; velhos.forEach((c, k) => setTimeout(() => c.classList.add('fora'), k * 18));
@@ -903,18 +929,17 @@ const cafeMat = new THREE.MeshPhysicalMaterial({ color:0x3a1c0e, roughness:.12, 
 /* textura da luva (kraft + logo + nome escrito à mão atrás) */
 function texLuva(cor, nome){
   const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
-  g.fillStyle = cor; g.fillRect(0, 0, 1024, 256);
-  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * .05})`; g.fillRect(Math.random() * 1024, Math.random() * 256, 2, 2); }
-  g.strokeStyle = 'rgba(29,20,16,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 26); g.lineTo(1024, 26); g.moveTo(0, 230); g.lineTo(1024, 230); g.stroke();
-  const claro = (parseInt(cor.slice(1, 3), 16) * .3 + parseInt(cor.slice(3, 5), 16) * .59 + parseInt(cor.slice(5, 7), 16) * .11) > 150;
-  const tinta = claro ? '#2b1710' : '#fbe9d7';
-  g.fillStyle = tinta; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '64px Bowlby'; g.fillText(D.nome.toUpperCase(), 512, 140);
-  g.beginPath(); g.ellipse(512, 74, 13, 17, 0, 0, Math.PI * 2); g.fill();
-  g.font = '700 22px Manrope'; g.fillText('CAFÉ DO SEU JEITO', 512, 196);
-  if (nome) { g.save(); g.translate(0, 128); g.rotate(-.06); g.font = '700 92px Caveat'; g.fillStyle = claro ? '#7a2f12' : '#fbe9d7';
-    g.fillText(nome, 0, 0); g.fillText(nome, 1024, 0); g.restore(); }   // costas do copo = borda da textura
-  else { g.font = '700 50px Caveat'; g.globalAlpha = .55; g.fillText('seu nome aqui', 0, 128); g.fillText('seu nome aqui', 1024, 128); g.globalAlpha = 1; }
+  g.fillStyle = '#c4a079'; g.fillRect(0, 0, 1024, 256);                         // kraft
+  for (let x = 0; x < 1024; x += 4) { g.fillStyle = `rgba(80,50,25,${.05 + Math.random() * .04})`; g.fillRect(x, 0, 1.6, 256); }   // canelado
+  for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,35,15' : '255,240,220'},${Math.random() * .08})`; g.fillRect(Math.random() * 1024, Math.random() * 256, 2, 1.5); }
+  const tinta = '#33241b'; g.fillStyle = tinta; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  // grão do logo
+  g.save(); g.translate(512, 72); g.rotate(-.5); g.beginPath(); g.ellipse(0, 0, 15, 21, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#c4a079'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, -18); g.bezierCurveTo(-7, -6, 7, 6, 0, 18); g.stroke(); g.restore();
+  g.font = '500 88px Newsreader'; g.fillText(D.nome, 512, 170);
+  if (nome) for (const x of [0, 1024]) { g.save(); g.translate(x, 140); g.rotate(-.06); g.font = '700 92px Caveat'; g.fillStyle = '#5a2a12'; g.textBaseline = 'middle';
+    g.fillText(nome, 0, 0); g.restore(); }   // costas do copo = borda da textura
+  else { g.font = '700 50px Caveat'; g.globalAlpha = .5; g.textBaseline = 'middle'; g.fillText('seu nome aqui', 0, 128); g.fillText('seu nome aqui', 1024, 128); g.globalAlpha = 1; }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 /* topo do líquido (crema ou espuma com coração de latte art) */
@@ -1000,7 +1025,7 @@ function rendersCardapio(){
   const l1 = new THREE.DirectionalLight(0xffe2c2, 2.2); l1.position.set(3, 5, 4); cena.add(l1);
   const l2 = new THREE.DirectionalLight(0x9be3e6, 1); l2.position.set(-4, 2, -3); cena.add(l2);
   const cam = new THREE.PerspectiveCamera(24, 1, .1, 50); cam.position.set(0, 1.9, 5.2); cam.lookAt(0, .62, 0);
-  D.cardapio.forEach((it, i) => { const c = fazCopo(it, ''); c.rotation.y = -.35; cena.add(c);
+  D.cardapio.forEach((it, i) => { const c = fazCopo(it, ''); c.rotation.y = -.1; cena.add(c);
     for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(graoG, grao); b.position.set(-.75 + k * .62 + (i % 2) * .1, .06, .62 - (k % 2) * .3); b.rotation.set(-1.2, k * 2 + i, .3); cena.add(b); c.userData['b' + k] = b; }
     rr.render(cena, cam); P.fotos[it.id] = rc.toDataURL('image/webp', .86);
     cena.remove(c); for (let k = 0; k < 3; k++) cena.remove(c.userData['b' + k]); });
@@ -1022,18 +1047,8 @@ function mira(){
   return r.bottom > -vh * .3 && r.top < vh * 1.3;
 }
 
-/* ---------- arrastar pra girar (inércia) ---------- */
-const palco = document.getElementById('palco');
-let ang = 0, velA = 0, arrastando = false, xAnt = 0, tAnt = 0, vEst = 0, parado = 0, movido = 0, tween = null;
-palco.addEventListener('pointerdown', e => { arrastando = true; movido = 0; xAnt = e.clientX; tAnt = performance.now(); vEst = 0; palco.classList.add('arrastando'); palco.setPointerCapture(e.pointerId); });
-palco.addEventListener('pointermove', e => { parado = 0; if (!arrastando) return; const dx = e.clientX - xAnt, agora = performance.now(), dt = Math.max(8, agora - tAnt);
-  if (Math.abs(dx) > 0 && e.pointerType === 'touch' && Math.abs(dx) < 2 && !movido) return;
-  movido += Math.abs(dx); const d = -dx / 520; ang += d; vEst = d / dt * 1000 * .6 + vEst * .4; xAnt = e.clientX; tAnt = agora; tween = null; });
-const solta = () => { if (!arrastando) return; arrastando = false; palco.classList.remove('arrastando');
-  velA = Math.max(-T.giroInercia, Math.min(T.giroInercia, vEst));
-  if (movido < 6) { respingar(); document.getElementById('dica').classList.remove('on'); } };
-palco.addEventListener('pointerup', solta); palco.addEventListener('pointercancel', solta);
-palco.style.touchAction = 'pan-y';
+/* ---------- o topo agora é o vídeo (o arrastar de lá controla o vídeo, não o copo 3D) ---------- */
+let ang = 0, velA = 0, arrastando = false, parado = 0, tween = null;
 function giraPara(a){ const de = ang, d = ((a - de) % 1 + 1.5) % 1 - .5; tween = { de, para:de + d, t0:performance.now(), dur:900 + Math.abs(d) * 900 }; }
 
 /* ---------- pinos (só de frente) ---------- */
@@ -1079,9 +1094,7 @@ function laco(agora){
     Q.setFromEuler(b.rot); S.setScalar(b.s * (slotAtual === 'dif' ? .75 : 1)); M4.compose(V.set(ox - mx * .25 * b.s, oy + my * .2 * b.s, oz), Q, S); graos.setMatrixAt(i, M4); }
   graos.instanceMatrix.needsUpdate = true;
   renderer.render(scene, camera);
-  // leitura de giro
-  const fr = ((ang % 1) + 1) % 1; document.getElementById('graus').textContent = String(Math.round(fr * 360)).padStart(3, '0') + '°';
-  document.getElementById('pontoGiro').style.left = (fr * 100) + '%';
+  const fr = ((ang % 1) + 1) % 1;
   // pinos
   const deFrente = slotAtual === 'hero' && (fr < T.frente || fr > 1 - T.frente) && !arrastando && !tween && Math.abs(velA) < .02 && tResp < 0 && mostrarCostas <= 0;
   copo.updateMatrixWorld(true);
@@ -1092,8 +1105,6 @@ document.fonts.ready.then(() => {
   // a luva usa as fontes: refaz a textura quando elas chegarem
   const m = copo.userData.luva.material; m.map = texLuva(base.luva, P.nome); m.needsUpdate = true;
   requestAnimationFrame(laco); canvas.classList.add('on');
-  setTimeout(respingar, 650);
-  setTimeout(() => document.getElementById('dica').classList.add('on'), 2600);
   (window.requestIdleCallback ? f => requestIdleCallback(f, { timeout:1500 }) : f => setTimeout(f, 400))(rendersCardapio);
 });
 }
