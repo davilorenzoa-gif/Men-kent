@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de efeitos GuDev</title>
+<meta name="robots" content="noindex">
+<!--
+  BIBLIOTECA DE EFEITOS DA GUDEV (11/12/2026)
+  Cada efeito é um bloco independente: CSS entre /* == EFEITO: nome == */ e o JS
+  na função com o mesmo nome. Pra usar num site: copiar o bloco de CSS + a função,
+  trocar as cores pelas da marca e testar em 390/768/1024/1440.
+  Ficha de cada efeito (dificuldade, custo, quando NÃO usar): EFEITOS.md
+  Bibliotecas: GSAP 3.13 (ScrollTrigger, SplitText, Flip), arquivos em vendor/.
+-->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<style>
+:root{--fundo:#f1efe9;--tinta:#141414;--acento:#ff5a1f;--suave:#d9d5cc;--pad:clamp(20px,5vw,64px);--ease:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;interpolate-size:allow-keywords}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0;line-height:.95;letter-spacing:-.02em}
+.sec{padding:clamp(60px,9vw,120px) var(--pad);border-top:1px solid var(--suave)}
+.sec>header{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.sec>header h2{font-size:clamp(28px,4vw,48px)}
+.sec>header code{font-size:13px;opacity:.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;background:none;font:600 15px system-ui;cursor:pointer;color:inherit;text-decoration:none}
+.btn--cheio{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
+.img{background:linear-gradient(135deg,#c9b79c,#8a7358);border-radius:14px}
+.mostra{min-height:60vh;display:grid;place-items:center}
+
+/* ============ NAVEGAÇÃO DA PRÓPRIA BIBLIOTECA ============ */
+/* == EFEITO: navbar-inteligente == some descendo, volta subindo, muda de tema pela seção */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:18px;padding:12px var(--pad);transition:transform .45s var(--ease),background .3s,color .3s;
+  background:color-mix(in srgb,var(--fundo) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@supports not (backdrop-filter:blur(1px)){.nav{background:var(--fundo)}}
+.nav.is-oculta{transform:translateY(-105%)}
+.nav.is-escura{background:color-mix(in srgb,#141414 85%,transparent);color:#f1efe9}
+.nav b{font-weight:800}
+.nav__links{margin-left:auto;display:flex;gap:16px;font-size:14px}
+.nav__links a{text-decoration:none}
+@media (max-width:760px){.nav__links{display:none}}
+
+/* == EFEITO: menu-circulo == menu de celular que abre num círculo saindo do botão */
+.hamb{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:none;position:relative;cursor:pointer;color:inherit;margin-left:auto}
+.hamb span{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.hamb span:first-child{top:18px}.hamb span:last-child{top:25px}
+.hamb[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.hamb[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;background:#141414;color:#f1efe9;display:flex;flex-direction:column;justify-content:center;padding:90px var(--pad);gap:6px;
+  clip-path:circle(0 at calc(100% - 42px) 34px);visibility:hidden;transition:clip-path .6s var(--ease),visibility 0s .6s}
+.menu.is-aberto{clip-path:circle(150% at calc(100% - 42px) 34px);visibility:visible;transition:clip-path .7s var(--ease)}
+.menu a{font:800 clamp(40px,12vw,72px)/1 system-ui;text-decoration:none;color:inherit}
+@media (max-width:760px){.hamb{display:block}}
+
+/* ============ HERO ============ */
+/* == EFEITO: texto-por-linha == título que sobe linha por linha, cada uma saindo de uma máscara */
+.hero{min-height:100svh;display:grid;align-content:end;padding:110px var(--pad) 60px;gap:28px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(52px,9vw,150px);font-weight:800;max-width:14ch}
+.linha-mascara{overflow:hidden;padding-bottom:.06em}
+
+/* == EFEITO: palavra-com-imagem == a imagem aparece DENTRO da palavra (background-clip) e a máscara abre */
+.palavra-img{font:900 clamp(90px,24vw,360px)/.8 system-ui;letter-spacing:-.04em;color:transparent;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5a1f'/%3E%3Cstop offset='.5' stop-color='%23f2b134'/%3E%3Cstop offset='1' stop-color='%23402218'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='200' fill='url(%23g)'/%3E%3Ccircle cx='300' cy='60' r='40' fill='%23fff3' /%3E%3C/svg%3E") center/cover;
+  -webkit-background-clip:text;background-clip:text;clip-path:inset(0 100% 0 0)}
+
+/* ============ ROLAGEM ============ */
+/* == EFEITO: parallax-css == camadas em velocidades diferentes só com CSS (scroll-driven), GSAP de reserva */
+.parallax{position:relative;height:80vh;overflow:hidden;border-radius:18px;background:#20242a}
+.camada{position:absolute;inset:-20% 0;display:grid;place-items:center;font:800 clamp(40px,8vw,120px)/1 system-ui;color:#fff}
+.camada--fundo{background:radial-gradient(60% 50% at 50% 60%,#ff5a1f55,transparent 70%)}
+.camada--meio{color:#ffffff22;font-size:clamp(90px,22vw,320px)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .camada{animation:pl linear both;animation-timeline:view();animation-range:cover}
+    .camada--fundo{--d:18%}.camada--meio{--d:-12%}.camada--frente{--d:-28%}
+    @keyframes pl{from{transform:translateY(calc(var(--d) * -1))}to{transform:translateY(var(--d))}}
+  }
+}
+
+/* == EFEITO: cartas-empilhadas == cada carta gruda e a de baixo encolhe (sticky + scroll-driven) */
+.pilha{display:grid;gap:0}
+.carta{position:sticky;top:12vh;height:68vh;border-radius:22px;padding:32px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;transform-origin:50% 0;margin-bottom:6vh}
+.carta:nth-child(1){background:#2b2d42}.carta:nth-child(2){background:#8d5a3b}.carta:nth-child(3){background:#3f6b4f}.carta:nth-child(4){background:#ff5a1f}
+.carta h3{font-size:clamp(32px,5vw,64px)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .carta{animation:encolhe linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
+    @keyframes encolhe{to{transform:scale(.86);filter:brightness(.6)}}
+  }
+}
+
+/* == EFEITO: galeria-horizontal == trilho horizontal preso (GSAP pin no PC) e rolagem nativa com snap no celular */
+.horiz{overflow:hidden}
+.trilho{display:flex;gap:20px;width:max-content;padding:0 var(--pad)}
+.quadro{width:min(70vw,520px);aspect-ratio:4/5;border-radius:18px;display:flex;align-items:flex-end;padding:22px;color:#fff;font:800 32px system-ui;flex:none}
+.quadro:nth-child(odd){background:#2b2d42}.quadro:nth-child(even){background:#8d5a3b}
+@media (max-width:900px),(prefers-reduced-motion:reduce){
+  .horiz{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .quadro{scroll-snap-align:center}
+}
+
+/* == EFEITO: revela-imagem == máscara clip-path que abre de baixo + foto que assenta (scale) */
+.revela{overflow:hidden;border-radius:18px;clip-path:inset(100% 0 0 0 round 18px)}
+.revela .img{aspect-ratio:16/9;transform:scale(1.25)}
+
+/* == EFEITO: texto-que-enche == o texto vai sendo pintado conforme rola (background-size) */
+.enche{font:800 clamp(30px,5vw,68px)/1.1 system-ui;max-width:22ch;color:transparent;
+  background:linear-gradient(var(--tinta),var(--tinta)) 0 0/0% 100% no-repeat, linear-gradient(#0002,#0002);
+  -webkit-background-clip:text;background-clip:text}
+
+/* == EFEITO: video-na-rolagem == o vídeo avança com a rolagem (currentTime) dentro de seção sticky */
+.vscroll{height:300vh;position:relative}
+.vscroll__palco{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.vscroll canvas{width:min(90vw,900px);aspect-ratio:16/9;border-radius:18px;background:#111}
+
+/* ============ MOUSE ============ */
+/* == EFEITO: cursor-rotulo == bolinha que segue com atraso e vira rótulo em cima de alvos */
+.cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--acento);display:grid;place-items:center;
+  transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .2s;opacity:0;color:#fff;font:600 12px system-ui}
+.cursor span{opacity:0;transition:opacity .2s}
+.cursor.is-rotulo{width:72px;height:72px;margin:-36px 0 0 -36px}.cursor.is-rotulo span{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* == EFEITO: lista-com-foto == passar o mouse num item mostra a foto seguindo o cursor */
+.lista{list-style:none;margin:0;padding:0;position:relative}
+.lista li{border-bottom:1px solid var(--suave);padding:22px 0;font:700 clamp(24px,3.4vw,44px)/1 system-ui;display:flex;justify-content:space-between;cursor:default;transition:padding .35s var(--ease)}
+.lista li:hover{padding-left:14px}
+.lista li span{font:400 14px system-ui;opacity:.6}
+.flutuante{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/5;border-radius:14px;pointer-events:none;z-index:40;opacity:0;scale:.6;transition:opacity .25s,scale .35s var(--ease)}
+.flutuante.is-vis{opacity:1;scale:1}
+@media (hover:none){.flutuante{display:none}.lista li span{opacity:1}}
+
+/* == EFEITO: distorce-no-hover == imagem que ondula com SVG feDisplacementMap (sem WebGL) */
+.distorce{filter:url(#onda);transition:filter .2s}
+.distorce-caixa{max-width:560px}
+
+/* == EFEITO: botao-magnetico == o botão é puxado pelo cursor e o texto anda mais que a borda */
+.magnetico{will-change:transform}
+
+/* ============ TRANSIÇÕES ============ */
+/* == EFEITO: view-transition == o card vira a página de detalhe (View Transitions API, fallback instantâneo) */
+.vt-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vt-card{aspect-ratio:1;border-radius:16px;border:0;cursor:pointer;color:#fff;font:700 18px system-ui;display:flex;align-items:flex-end;padding:16px}
+.vt-detalhe{border-radius:22px;min-height:60vh;padding:32px;color:#fff;display:none;flex-direction:column;justify-content:space-between}
+.vt-detalhe.is-aberto{display:flex}
+.vt-detalhe h3{font-size:clamp(40px,7vw,96px)}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+
+/* == EFEITO: transicao-liquida == tela troca com uma onda líquida (SVG path animado) */
+.liquida{position:relative;height:60vh;border-radius:18px;overflow:hidden;display:grid;place-items:center;font:800 clamp(40px,8vw,110px) system-ui;color:#fff;background:#2b2d42}
+.liquida svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.liquida .rotulo{position:relative;z-index:1}
+
+/* == EFEITO: transicao-blur == troca de conteúdo com desfoque + leve escala (só filter/opacity/transform) */
+.blur-palco{display:grid;min-height:40vh;place-items:center;font:800 clamp(40px,8vw,110px) system-ui}
+.blur-palco>*{grid-area:1/1}
+
+/* ============ INTERFACE ============ */
+/* == EFEITO: sanfona-css == <details> que abre com altura animada só com CSS (interpolate-size), fallback seco */
+.sanfona details{border-bottom:1px solid var(--suave)}
+.sanfona summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:600 20px system-ui;position:relative}
+.sanfona summary::-webkit-details-marker{display:none}
+.sanfona summary::after{content:"+";position:absolute;right:4px;top:50%;translate:0 -50%;font-size:26px;transition:rotate .35s var(--ease)}
+.sanfona details[open] summary::after{rotate:45deg}
+.sanfona details::details-content{block-size:0;overflow:hidden;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
+.sanfona details[open]::details-content{block-size:auto}
+.sanfona p{margin:0 0 20px;max-width:60ch;opacity:.8}
+
+/* == EFEITO: filtro-flip == grade que se reorganiza com animação ao filtrar (GSAP Flip) */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--fundo)}
+.flip-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.flip-item{aspect-ratio:1;border-radius:14px;display:flex;align-items:flex-end;padding:12px;color:#fff;font:600 14px system-ui}
+.flip-item[data-cat=a]{background:#2b2d42}.flip-item[data-cat=b]{background:#8d5a3b}.flip-item[data-cat=c]{background:#3f6b4f}
+.flip-item.is-fora{display:none}
+
+/* == EFEITO: cta-flutuante == botão fixo no celular que some onde já tem CTA (IntersectionObserver) */
+.cta-flutua{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 160%;transition:translate .45s var(--ease);z-index:30;white-space:nowrap}
+.cta-flutua.is-vis{translate:-50% 0}
+
+/* == EFEITO: contador == número que conta quando aparece (Intl + tabular-nums) */
+.contadores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.contadores b{display:block;font:800 clamp(40px,7vw,96px)/1 system-ui;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.vt-grade,.contadores{grid-template-columns:minmax(0,1fr)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.palavra-img{clip-path:none}.revela{clip-path:none}.revela .img{transform:none}}
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="onda"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<header class="nav" data-nav>
+  <b>Biblioteca GuDev</b>
+  <nav class="nav__links" aria-label="Categorias"><a href="#hero">Hero</a><a href="#rolagem">Rolagem</a><a href="#mouse">Mouse</a><a href="#transicoes">Transições</a><a href="#interface">Interface</a></nav>
+  <button class="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Menu"><a href="#hero">Hero</a><a href="#rolagem">Rolagem</a><a href="#mouse">Mouse</a><a href="#transicoes">Transições</a><a href="#interface">Interface</a></nav>
+
+<main>
+  <section class="hero" id="hero">
+    <h1 data-linhas>Efeitos que a GuDev já sabe fazer, prontos pra copiar.</h1>
+    <p style="max-width:52ch">Cada bloco é independente. Ficha completa (biblioteca, dificuldade, custo, quando não usar) no arquivo EFEITOS.md ao lado.</p>
+    <div><a class="btn btn--cheio magnetico" href="#rolagem" data-magnet data-cursor="Rolar">Ver os efeitos</a></div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Palavra com imagem</h2><code>palavra-img</code></header>
+    <div class="palavra-img" data-palavra>CAFÉ</div>
+  </section>
+
+  <section class="sec" id="rolagem">
+    <header><h2>Parallax só com CSS</h2><code>parallax-css</code></header>
+    <div class="parallax"><div class="camada camada--fundo"></div><div class="camada camada--meio">FUNDO</div><div class="camada camada--frente">frente</div></div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Cartas empilhadas</h2><code>cartas-empilhadas</code></header>
+    <div class="pilha"><article class="carta"><h3>Diagnóstico</h3><p>Sticky + encolhe na saída.</p></article><article class="carta"><h3>Projeto</h3><p>Sem JS onde o navegador suporta.</p></article><article class="carta"><h3>Obra</h3><p>Sem suporte: cartas só grudam.</p></article><article class="carta"><h3>Entrega</h3><p>Fim da pilha.</p></article></div>
+  </section>
+
+  <section class="sec horiz" data-horiz>
+    <header style="padding:0 var(--pad)"><h2>Galeria horizontal</h2><code>galeria-horizontal</code></header>
+    <div class="trilho"><div class="quadro">01</div><div class="quadro">02</div><div class="quadro">03</div><div class="quadro">04</div><div class="quadro">05</div></div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Imagem que se revela</h2><code>revela-imagem</code></header>
+    <div class="revela" data-revela><div class="img"></div></div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Texto que enche</h2><code>texto-que-enche</code></header>
+    <p class="enche" data-enche>O texto se pinta no ritmo da rolagem, sem quebrar em mil spans, e continua selecionável.</p>
+  </section>
+
+  <section class="vscroll" data-vscroll>
+    <div class="vscroll__palco"><canvas width="960" height="540" aria-label="Animação controlada pela rolagem"></canvas></div>
+  </section>
+
+  <section class="sec" id="mouse">
+    <header><h2>Lista com foto no cursor</h2><code>lista-com-foto</code></header>
+    <ul class="lista" data-lista>
+      <li data-cor="#2b2d42">Casa Jardim <span>2025</span></li>
+      <li data-cor="#8d5a3b">Galpão Leste <span>2024</span></li>
+      <li data-cor="#3f6b4f">Loja Centro <span>2023</span></li>
+    </ul>
+    <div class="flutuante img" data-flutuante aria-hidden="true"></div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Distorção no hover (SVG)</h2><code>distorce-no-hover</code></header>
+    <div class="distorce-caixa" data-cursor="Passe"><div class="img distorce" style="aspect-ratio:16/10" data-distorce></div></div>
+  </section>
+
+  <section class="sec" id="transicoes">
+    <header><h2>View Transition</h2><code>view-transition</code></header>
+    <div class="vt-grade" data-vt>
+      <button class="vt-card" style="background:#2b2d42;view-transition-name:c0" data-i="0">Barbearia</button>
+      <button class="vt-card" style="background:#8d5a3b;view-transition-name:c1" data-i="1">Padaria</button>
+      <button class="vt-card" style="background:#3f6b4f;view-transition-name:c2" data-i="2">Oficina</button>
+    </div>
+    <div class="vt-detalhe" data-vt-detalhe><h3></h3><button class="btn" type="button" data-vt-fechar style="align-self:flex-start;color:#fff">Voltar</button></div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Transição líquida</h2><code>transicao-liquida</code></header>
+    <div class="liquida" data-liquida>
+      <span class="rotulo" data-liquida-rot>Dia</span>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff5a1f" d="M0 100 V100 Q50 100 100 100 V100 Z"/></svg>
+    </div>
+    <p style="margin-top:14px"><button class="btn" type="button" data-liquida-btn>Trocar</button></p>
+  </section>
+
+  <section class="sec">
+    <header><h2>Transição com desfoque</h2><code>transicao-blur</code></header>
+    <div class="blur-palco" data-blur aria-live="polite"><span>Antes</span><span style="opacity:0">Depois</span></div>
+    <p><button class="btn" type="button" data-blur-btn>Trocar</button></p>
+  </section>
+
+  <section class="sec" id="interface">
+    <header><h2>Sanfona só com CSS</h2><code>sanfona-css</code></header>
+    <div class="sanfona">
+      <details><summary>Funciona sem JavaScript?</summary><p>Sim. Onde o navegador ainda não anima a altura, ela abre seca, sem quebrar.</p></details>
+      <details><summary>E o leitor de tela?</summary><p>É um details/summary nativo: o estado aberto e fechado já é anunciado.</p></details>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Filtro com Flip</h2><code>filtro-flip</code></header>
+    <div class="filtros" data-filtros><button class="btn" aria-pressed="true" data-f="*">Todos</button><button class="btn" aria-pressed="false" data-f="a">Cortes</button><button class="btn" aria-pressed="false" data-f="b">Barba</button><button class="btn" aria-pressed="false" data-f="c">Combo</button></div>
+    <div class="flip-grade" data-flip></div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Contador</h2><code>contador</code></header>
+    <div class="contadores"><div><b data-conta="1989">0</b>desde</div><div><b data-conta="350">0</b>obras entregues (exemplo)</div><div><b data-conta="4.9" data-casas="1">0</b>nota (exemplo)</div></div>
+  </section>
+</main>
+<a class="btn btn--cheio cta-flutua" href="#hero" data-cta>Pedir pelo WhatsApp</a>
+
+<script>
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
+
+/* == EFEITO: navbar-inteligente == */
+function navbarInteligente(nav, secoesEscuras = []) {
+  let yAnt = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY; nav.classList.toggle('is-oculta', y > yAnt && y > 200); yAnt = y;
+    const atras = document.elementsFromPoint(innerWidth / 2, nav.offsetHeight + 2).find(e => e.matches('section'));
+    nav.classList.toggle('is-escura', !!atras && secoesEscuras.some(s => atras.matches(s)));
+  }, { passive: true });
+}
+navbarInteligente($('[data-nav]'), ['.parallax', '[data-vscroll]']);
+
+/* == EFEITO: menu-circulo == */
+function menuCirculo(botao, menu) {
+  const fecha = () => { menu.classList.remove('is-aberto'); botao.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  botao.addEventListener('click', () => {
+    if (menu.classList.contains('is-aberto')) return fecha();
+    menu.classList.add('is-aberto'); botao.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden';
+    if (!reduzido) gsap.fromTo($$('a', menu), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: .06, duration: .6, ease: 'power3.out', delay: .15 });
+    $('a', menu).focus();
+  });
+  $$('a', menu).forEach(a => a.addEventListener('click', fecha));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { fecha(); botao.focus(); } });
+}
+menuCirculo($('.hamb'), $('#menu'));
+
+/* == EFEITO: texto-por-linha == (SplitText com máscara; refaz quando a largura muda) */
+function textoPorLinha(el) {
+  if (reduzido) return gsap.from(el, { opacity: 0, duration: .3 });
+  document.fonts.ready.then(() => {
+    SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: s =>
+      gsap.from(s.lines, { yPercent: 105, duration: 1, stagger: .09, ease: 'power4.out' }) });
+  });
+}
+textoPorLinha($('[data-linhas]'));
+
+/* == EFEITO: palavra-com-imagem == */
+function palavraComImagem(el) {
+  if (reduzido) return;
+  gsap.to(el, { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 80%', once: true } });
+  gsap.fromTo(el, { backgroundPosition: '0% 50%' }, { backgroundPosition: '100% 50%', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+}
+palavraComImagem($('[data-palavra]'));
+
+/* == EFEITO: parallax-css == reserva em GSAP só onde não há animation-timeline */
+function parallaxReserva(caixa) {
+  if (CSS.supports('animation-timeline: view()') || reduzido) return;
+  [['.camada--fundo', 18], ['.camada--meio', -12], ['.camada--frente', -28]].forEach(([s, d]) =>
+    gsap.fromTo($(s, caixa), { yPercent: -d }, { yPercent: d, ease: 'none', scrollTrigger: { trigger: caixa, start: 'top bottom', end: 'bottom top', scrub: true } }));
+}
+parallaxReserva($('.parallax'));
+
+/* == EFEITO: galeria-horizontal == pin só no PC; celular usa rolagem nativa com snap (regra do gudev/03) */
+function galeriaHorizontal(secao) {
+  const trilho = $('.trilho', secao);
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+    gsap.to(trilho, { x: () => -(trilho.scrollWidth - innerWidth), ease: 'none',
+      scrollTrigger: { trigger: secao, start: 'top top', end: () => '+=' + (trilho.scrollWidth - innerWidth), pin: true, scrub: .6, invalidateOnRefresh: true } });
+  });
+}
+galeriaHorizontal($('[data-horiz]'));
+
+/* == EFEITO: revela-imagem == */
+function revelaImagem(el) {
+  if (reduzido) return;
+  gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+    .to(el, { clipPath: 'inset(0% 0 0 0 round 18px)', duration: 1.1, ease: 'power3.inOut' })
+    .to($('.img', el), { scale: 1, duration: 1.6, ease: 'power3.out' }, '<');
+}
+revelaImagem($('[data-revela]'));
+
+/* == EFEITO: texto-que-enche == */
+function textoQueEnche(el) {
+  if (reduzido) { el.style.backgroundSize = '100% 100%, 100% 100%'; return; }
+  gsap.fromTo(el, { backgroundSize: '0% 100%, 100% 100%' }, { backgroundSize: '100% 100%, 100% 100%', ease: 'none',
+    scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+}
+textoQueEnche($('[data-enche]'));
+
+/* == EFEITO: video-na-rolagem ==
+   Aqui desenha quadros num canvas (demo sem arquivo). Com vídeo de verdade: use sequência de
+   imagens (melhor no celular) ou video.currentTime = p * duration com vídeo de keyframe curto
+   (ffmpeg -g 1). O padrão de progresso é o mesmo. */
+function videoNaRolagem(secao) {
+  const cv = $('canvas', secao), c = cv.getContext('2d');
+  const desenha = p => {
+    c.fillStyle = '#111'; c.fillRect(0, 0, 960, 540);
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2 + p * 6; c.fillStyle = `hsl(${20 + i * 3} 90% ${45 + 20 * Math.sin(a)}%)`; c.beginPath(); c.arc(480 + Math.cos(a) * (60 + p * 180), 270 + Math.sin(a) * (60 + p * 180), 10 + 30 * p, 0, 7); c.fill(); }
+    c.fillStyle = '#fff'; c.font = '700 28px system-ui'; c.fillText('quadro ' + Math.round(p * 120) + ' / 120', 40, 500);
+  };
+  desenha(0);
+  ScrollTrigger.create({ trigger: secao, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => desenha(s.progress) });
+}
+videoNaRolagem($('[data-vscroll]'));
+
+/* == EFEITO: cursor-rotulo == */
+function cursorRotulo() {
+  if (!fino || reduzido) return;
+  const cur = $('.cursor'), rot = $('span', cur);
+  const xTo = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' }), yTo = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
+  addEventListener('pointermove', e => { cur.style.opacity = 1; xTo(e.clientX); yTo(e.clientY); }, { passive: true });
+  $$('[data-cursor]').forEach(el => {
+    el.addEventListener('pointerenter', () => { rot.textContent = el.dataset.cursor; cur.classList.add('is-rotulo'); });
+    el.addEventListener('pointerleave', () => cur.classList.remove('is-rotulo'));
+  });
+}
+cursorRotulo();
+
+/* == EFEITO: botao-magnetico == */
+function botaoMagnetico(el, forca = .3) {
+  if (!fino || reduzido) return;
+  const x = gsap.quickTo(el, 'x', { duration: .5, ease: 'elastic.out(1,.4)' }), y = gsap.quickTo(el, 'y', { duration: .5, ease: 'elastic.out(1,.4)' });
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * forca); y((e.clientY - r.top - r.height / 2) * forca); });
+  el.addEventListener('pointerleave', () => { x(0); y(0); });
+}
+$$('[data-magnet]').forEach(el => botaoMagnetico(el));
+
+/* == EFEITO: lista-com-foto == */
+function listaComFoto(lista, foto) {
+  if (!fino) return;
+  const xTo = gsap.quickTo(foto, 'x', { duration: .5, ease: 'power3' }), yTo = gsap.quickTo(foto, 'y', { duration: .5, ease: 'power3' });
+  let vx = 0, ux = 0;
+  const rTo = gsap.quickTo(foto, 'rotation', { duration: .6, ease: 'power3' });
+  lista.addEventListener('pointermove', e => { vx = e.clientX - ux; ux = e.clientX; xTo(e.clientX + 24); yTo(e.clientY - 160); if (!reduzido) rTo(gsap.utils.clamp(-12, 12, vx * .6)); });
+  $$('li', lista).forEach(li => li.addEventListener('pointerenter', () => { foto.style.background = li.dataset.cor; foto.classList.add('is-vis'); }));
+  lista.addEventListener('pointerleave', () => foto.classList.remove('is-vis'));
+}
+listaComFoto($('[data-lista]'), $('[data-flutuante]'));
+
+/* == EFEITO: distorce-no-hover == anima o "scale" do feDisplacementMap */
+function distorceNoHover(el) {
+  const mapa = $('#onda feDisplacementMap'), turb = $('#onda feTurbulence'), o = { s: 0 };
+  if (reduzido) return;
+  el.addEventListener('pointerenter', () => gsap.to(o, { s: 40, duration: .6, ease: 'power2.out', onUpdate: () => mapa.setAttribute('scale', o.s) }));
+  el.addEventListener('pointerleave', () => gsap.to(o, { s: 0, duration: .8, ease: 'power2.out', onUpdate: () => mapa.setAttribute('scale', o.s) }));
+  el.addEventListener('pointermove', e => turb.setAttribute('baseFrequency', `${0.01 + e.offsetX / 40000} ${0.03}`));
+}
+distorceNoHover($('[data-distorce]'));
+
+/* == EFEITO: view-transition == */
+function viewTransition(grade, detalhe) {
+  const nomes = ['Barbearia', 'Padaria', 'Oficina'], cores = ['#2b2d42', '#8d5a3b', '#3f6b4f'];
+  const troca = fn => (document.startViewTransition && !reduzido) ? document.startViewTransition(fn) : fn();
+  $$('.vt-card', grade).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i;
+    troca(() => { b.style.viewTransitionName = ''; detalhe.style.viewTransitionName = 'c' + i; detalhe.style.background = cores[i]; $('h3', detalhe).textContent = nomes[i]; grade.hidden = true; detalhe.classList.add('is-aberto'); });
+    setTimeout(() => $('[data-vt-fechar]', detalhe).focus(), 600);
+    detalhe.dataset.i = i;
+  }));
+  $('[data-vt-fechar]', detalhe).addEventListener('click', () => {
+    const i = +detalhe.dataset.i;
+    troca(() => { detalhe.classList.remove('is-aberto'); grade.hidden = false; $$('.vt-card', grade)[i].style.viewTransitionName = 'c' + i; });
+  });
+}
+viewTransition($('[data-vt]'), $('[data-vt-detalhe]'));
+
+/* == EFEITO: transicao-liquida == o path sobe como onda (morph por valores numéricos) */
+function transicaoLiquida(caixa, botao) {
+  const path = $('path', caixa), rot = $('[data-liquida-rot]', caixa);
+  let dia = true; const o = { h: 100, c: 100 };
+  const d = () => path.setAttribute('d', `M0 100 V${o.h} Q50 ${o.c} 100 ${o.h} V100 Z`);
+  botao.addEventListener('click', () => {
+    const cor = dia ? '#ff5a1f' : '#2b2d42';
+    path.setAttribute('fill', cor);
+    gsap.timeline({ onComplete: () => { caixa.style.background = cor; o.h = o.c = 100; d(); } })
+      .to(o, { h: 0, duration: reduzido ? .2 : .9, ease: 'power3.inOut', onUpdate: d })
+      .to(o, { c: 0, duration: reduzido ? .2 : .9, ease: 'power3.inOut', onUpdate: d }, reduzido ? 0 : .12)
+      .add(() => { dia = !dia; rot.textContent = dia ? 'Dia' : 'Noite'; }, .5);
+  });
+}
+transicaoLiquida($('[data-liquida]'), $('[data-liquida-btn]'));
+
+/* == EFEITO: transicao-blur == */
+function transicaoBlur(palco, botao) {
+  const [a, b] = $$('span', palco); let virado = false;
+  botao.addEventListener('click', () => {
+    const sai = virado ? b : a, entra = virado ? a : b; virado = !virado;
+    gsap.to(sai, { opacity: 0, filter: 'blur(14px)', scale: 1.06, duration: reduzido ? .15 : .5, ease: 'power2.in' });
+    gsap.fromTo(entra, { opacity: 0, filter: 'blur(14px)', scale: .94 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: reduzido ? .15 : .6, delay: reduzido ? 0 : .2, ease: 'power3.out' });
+  });
+}
+transicaoBlur($('[data-blur]'), $('[data-blur-btn]'));
+
+/* == EFEITO: filtro-flip == */
+function filtroFlip(filtros, grade) {
+  const cats = ['a', 'b', 'c'];
+  for (let i = 0; i < 12; i++) { const d = document.createElement('div'); d.className = 'flip-item'; d.dataset.cat = cats[i % 3]; d.textContent = 'Item ' + (i + 1); grade.appendChild(d); }
+  $$('button', filtros).forEach(b => b.addEventListener('click', () => {
+    $$('button', filtros).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const itens = $$('.flip-item', grade), estado = Flip.getState(itens);
+    itens.forEach(it => it.classList.toggle('is-fora', b.dataset.f !== '*' && it.dataset.cat !== b.dataset.f));
+    Flip.from(estado, { duration: reduzido ? 0 : .6, ease: 'power3.inOut', scale: true, absolute: true,
+      onEnter: el => gsap.fromTo(el, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4 }),
+      onLeave: el => gsap.to(el, { opacity: 0, scale: .8, duration: .3 }) });
+  }));
+}
+filtroFlip($('[data-filtros]'), $('[data-flip]'));
+
+/* == EFEITO: cta-flutuante == some no topo e onde já tem CTA */
+function ctaFlutuante(btn, escondeEm) {
+  const vis = new Map();
+  const io = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); btn.classList.toggle('is-vis', ![...vis.values()].some(Boolean)); }, { threshold: .1 });
+  escondeEm.forEach(el => el && io.observe(el));
+}
+ctaFlutuante($('[data-cta]'), [$('#hero'), $('#interface')]);
+
+/* == EFEITO: contador == */
+function contador(el) {
+  const alvo = +el.dataset.conta, casas = +(el.dataset.casas || 0), fmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas, useGrouping: alvo >= 10000 });
+  const o = { v: 0 };
+  if (reduzido) { el.textContent = fmt.format(alvo); return; }
+  // 'top 95%': elemento no fim da página nunca chega a 85% da tela (bug achado no teste)
+  ScrollTrigger.create({ trigger: el, start: 'top 95%', once: true, onEnter: () =>
+    gsap.to(o, { v: alvo, duration: 1.6, ease: 'power3.out', onUpdate: () => el.textContent = fmt.format(o.v) }) });
+}
+$$('[data-conta]').forEach(contador);
+
+document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+</script>
+</body>
+</html>

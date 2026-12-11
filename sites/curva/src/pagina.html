@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CURVA, café de montanha torrado em lotes pequenos</title><meta name="claude:search" content="Site conceito de uma torrefação de café de montanha. A rolagem torra os grãos em 3D, um moedor de anel arrastável escolhe a moagem e uma colher quebra a crosta da xícara pra revelar as notas. Paleta do grão cru ao torrado, tipografia de cartaz. Landing page de café especial com pedido pelo WhatsApp.">
+<meta name="description" content="Torrefação de café de montanha. Acompanhe a curva da torra, gire o moedor até o seu método, quebre a crosta da prova e monte seu pacote pelo WhatsApp.">
+<meta name="theme-color" content="#d3d4b4">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="CURVA, café de montanha torrado em lotes pequenos">
+<meta property="og:description" content="A torra em 12 minutos, o moedor que muda na hora e a prova do lote. Conceito GuDev.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;600;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ======================================================================
+   CURVA · sistema
+   Princípio: o site torra enquanto você rola. A cor da página é a cor do
+   grão em cada etapa (cru, amarelo, canela, marrom, escuro).
+   ====================================================================== */
+:root{
+  --cru:#d3d4b4;        /* grão verde, pálido */
+  --amarelo:#e3d4a3;    /* fim da secagem */
+  --canela:#c99862;     /* Maillard */
+  --marrom:#7a4a2c;     /* primeiro crack */
+  --escuro:#1f140e;     /* descarga, café pronto */
+  --papel:#f2ece0;      /* mesa de prova, porcelana */
+  --tinta:#1b120d;
+  --brasa:#b93d17;      /* acento único: ação principal */
+  --brasa-viva:#e0582c;
+  --fundo:var(--cru);
+  --texto:var(--tinta);
+  --linha:color-mix(in srgb, var(--texto) 22%, transparent);
+  --f-disp:"Big Shoulders Display", "Arial Narrow", sans-serif;
+  --f-txt:"Hanken Grotesk", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --raio:14px;
+  --pad:clamp(20px, 5vw, 72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.55 var(--f-txt);overflow-x:clip;
+  transition:color .5s var(--ease);-webkit-font-smoothing:antialiased}
+body.no-escuro{--texto:var(--papel)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-disp);font-weight:800;line-height:.92;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(44px, 7.2vw, 112px)}
+p{margin:0;max-width:62ch}
+:focus-visible{outline:3px solid var(--brasa-viva);outline-offset:3px;border-radius:6px}
+.pular{position:fixed;left:12px;top:-60px;z-index:100;background:var(--tinta);color:var(--papel);padding:10px 14px;border-radius:8px}
+.pular:focus{top:12px}
+.so-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* botões */
+.btn{--bg:transparent;--fg:currentColor;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;
+  border-radius:999px;border:1.5px solid currentColor;background:var(--bg);color:var(--fg);font:600 16px/1 var(--f-txt);
+  text-decoration:none;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease);will-change:transform}
+.btn--brasa{--bg:var(--brasa);--fg:#fff;border-color:var(--brasa)}
+.btn--brasa:hover{--bg:#a23413}
+.btn--linha:hover{background:color-mix(in srgb, currentColor 10%, transparent)}
+.btn:active{transform:scale(.97)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.btn .btn__in{display:inline-flex;align-items:center;gap:10px;pointer-events:none}
+
+/* ---------- topo ---------- */
+.topo{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:20px;padding:14px var(--pad);
+  transition:transform .45s var(--ease), color .5s var(--ease)}
+.topo.is-oculto{transform:translateY(-110%)}
+.marca{display:inline-flex;flex-direction:column;text-decoration:none;font:800 26px/1 var(--f-disp);letter-spacing:.04em}
+.marca svg{width:72px;height:10px;margin-top:2px}
+.menu{display:flex;gap:26px;margin-left:auto}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;position:relative;padding:12px 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.som{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--linha);background:none;cursor:pointer;font-size:14px}
+.som i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.som i b{width:2px;background:currentColor;height:4px;transition:height .2s}
+.som[aria-pressed="true"] i b{animation:eq 0.9s ease-in-out infinite}
+.som[aria-pressed="true"] i b:nth-child(2){animation-delay:-.3s}
+.som[aria-pressed="true"] i b:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.topo__cta{min-height:44px;padding:0 20px;font-size:15px}
+.hamb{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--linha);background:none;cursor:pointer;position:relative}
+.hamb span{position:absolute;left:14px;right:14px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.hamb span:first-child{top:19px}.hamb span:last-child{top:27px}
+.hamb[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.hamb[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu-cel{position:fixed;inset:0;z-index:39;background:var(--escuro);color:var(--papel);display:flex;flex-direction:column;justify-content:center;
+  padding:90px var(--pad) 40px;gap:4px;clip-path:circle(0 at calc(100% - 44px) 38px);visibility:hidden;transition:clip-path .6s var(--ease), visibility 0s .6s}
+.menu-cel.is-aberto{clip-path:circle(150% at calc(100% - 44px) 38px);visibility:visible;transition:clip-path .7s var(--ease)}
+.menu-cel a{font:800 clamp(48px,14vw,84px)/1 var(--f-disp);text-decoration:none;padding:6px 0}
+.menu-cel .btn{margin-top:28px;align-self:flex-start}
+@media (max-width:900px){.menu,.topo__cta{display:none}.hamb{display:block}.som{margin-left:auto}}
+
+/* ---------- cena 3D ---------- */
+#graos{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;transition:opacity .4s}
+body.em-torra #graos{z-index:1}
+.sem-webgl #graos{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:end;padding:110px var(--pad) 48px;gap:26px}
+.hero__titulo{position:relative;z-index:1;font-size:clamp(120px, 27vw, 430px);line-height:.78;letter-spacing:-.02em;margin-left:-.04em;user-select:none}
+.hero__titulo .ch{display:inline-block}
+.hero__mascara{display:block;overflow:hidden;padding-top:.06em}
+.hero__curva{position:absolute;left:0;right:0;bottom:-.04em;width:100%;height:.42em;overflow:visible;pointer-events:none}
+.hero__curva path{fill:none;stroke:var(--brasa);stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.hero__base{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero__sub{font-size:clamp(18px,1.6vw,22px);max-width:34ch}
+.hero__acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.hero__dica{position:absolute;right:var(--pad);top:112px;z-index:3;font-size:14px;display:flex;align-items:center;gap:10px;opacity:.75}
+.hero__dica::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brasa);animation:pulso 1.8s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(185,61,23,.5)}100%{box-shadow:0 0 0 14px rgba(185,61,23,0)}}
+@media (max-width:760px){
+  .hero{padding-bottom:28px}
+  .hero__base{grid-template-columns:minmax(0,1fr)}
+  .hero__acoes{justify-content:flex-start}
+  .hero__acoes .btn{flex:1 1 auto}
+  .hero__dica{top:auto;bottom:calc(100% - 140px);left:var(--pad);right:auto}
+}
+
+/* ---------- WOW 1: a torra ---------- */
+.torra{position:relative;height:560vh;z-index:3}
+.torra__palco{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"cab nota" "etapa ." "leitura ." "graf graf";
+  padding:96px var(--pad) 24px;gap:14px 40px;overflow:hidden}
+.torra__cab{grid-area:cab;display:flex;flex-direction:column;gap:10px}
+.torra__cab h2{font-size:clamp(40px,5vw,76px)}
+.torra__cab p{opacity:.8;font-size:15px}
+.torra__leitura{grid-area:leitura;display:flex;gap:28px;align-items:flex-end;font-family:var(--f-disp);font-variant-numeric:tabular-nums}
+.leitura{display:flex;flex-direction:column}
+.leitura small{font:500 13px/1.2 var(--f-txt);opacity:.75;margin-bottom:4px}
+.leitura b{font-weight:300;font-size:clamp(56px,7vw,112px);line-height:.85;letter-spacing:-.02em}
+.torra__etapas{grid-area:etapa;position:relative;align-self:center;min-height:170px}
+.etapa{position:absolute;inset:0 auto auto 0;max-width:44ch;opacity:0;visibility:hidden}
+.etapa h3{font-size:clamp(34px,4vw,58px);margin-bottom:12px;display:flex;align-items:baseline;gap:14px}
+.etapa h3 span{font:500 15px var(--f-txt);opacity:.7}
+.etapa p{font-size:clamp(17px,1.4vw,20px)}
+.torra__grafico{grid-area:graf;width:100%;height:auto;max-height:30svh;overflow:visible}
+.torra__grafico .eixo{stroke:currentColor;stroke-opacity:.25;stroke-width:1;fill:none}
+.torra__grafico .grade{stroke:currentColor;stroke-opacity:.08;stroke-width:1}
+.torra__grafico text{fill:currentColor;fill-opacity:.65;font:500 15px var(--f-txt)}
+.torra__grafico #bt{fill:none;stroke:var(--brasa-viva);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.torra__grafico #ror{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:6 7}
+.torra__grafico .marco circle{fill:var(--fundo);stroke:var(--brasa-viva);stroke-width:3}
+.torra__grafico .marco text{fill-opacity:1;font-weight:600}
+.torra__grafico .agora{fill:var(--brasa-viva)}
+.torra__nota{grid-area:nota;justify-self:end;font-size:13px;opacity:.65;text-align:right;max-width:28ch}
+@media (max-width:900px){
+  .torra__palco{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;
+    grid-template-areas:"cab" "." "etapa" "leitura" "graf";padding-top:80px;gap:8px}
+  .torra__cab p{display:none}
+  .torra__nota{display:none}
+  .torra__etapas{align-self:end;min-height:136px}
+  .torra__grafico{max-height:22svh}
+  .leitura b{font-size:clamp(48px,15vw,80px)}
+  .torra__grafico{max-height:none}
+  .torra__grafico text,.torra__grafico .marco text{font-size:21px}
+  .torra__grafico #bt{stroke-width:7}
+  .torra__grafico #ror{stroke-width:3}
+  .etapa p{font-size:16px}
+}
+
+/* ---------- WOW 2: moagem ---------- */
+.moagem{position:relative;z-index:3;background:var(--escuro);color:var(--papel);padding:clamp(80px,12vw,160px) var(--pad);
+  display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:40px 72px;align-items:center}
+.moagem h2{margin-bottom:22px}
+.moagem__texto>p{opacity:.8;font-size:18px}
+.ficha{margin:34px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;border-top:1px solid rgba(242,236,224,.2)}
+.ficha dt,.ficha dd{margin:0;padding:14px 0;border-bottom:1px solid rgba(242,236,224,.2)}
+.ficha dt{font-size:14px;opacity:.6;padding-right:22px}
+.ficha dd{font-weight:500}
+.ficha dd.grande{font:800 clamp(34px,3.6vw,52px)/1 var(--f-disp)}
+.maquina{user-select:none;-webkit-user-select:none;position:relative;aspect-ratio:1/1.05;width:100%;max-width:640px;justify-self:center;border-radius:28px;
+  background:radial-gradient(120% 90% at 50% 0%, #2c1d14 0%, #150d09 70%);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(242,236,224,.08)}
+#po{position:absolute;inset:0;width:100%;height:100%}
+.anel{position:absolute;left:50%;top:9%;width:42%;aspect-ratio:1;transform:translateX(-50%);touch-action:none;cursor:grab;border-radius:50%}
+.anel:active{cursor:grabbing}
+.anel svg{width:100%;height:100%;overflow:visible}
+.anel text{fill:var(--papel);font:600 11px var(--f-txt);letter-spacing:.02em}
+.anel .detente{stroke:var(--papel);stroke-opacity:.5;stroke-width:2}
+.anel .ativo text{fill:var(--brasa-viva)}
+.anel__dica{position:absolute;left:20px;top:16px;font-size:13px;opacity:.6;margin:0}
+.comparar{position:absolute;left:20px;bottom:18px;right:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.75;gap:10px}
+.comparar b{font-weight:600}
+@media (max-width:900px){
+  .moagem{grid-template-columns:minmax(0,1fr)}
+  .maquina{aspect-ratio:1/1.15}
+  .anel{width:56%}
+}
+
+/* ---------- WOW 3: a prova ---------- */
+.lotes{position:relative;z-index:3;background:var(--papel);color:var(--tinta);padding:clamp(80px,12vw,160px) var(--pad) 60px}
+.lotes__cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px 60px;align-items:end;margin-bottom:56px}
+.lotes__cab p{font-size:18px;opacity:.8}
+.prova{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px 64px;align-items:start}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.aba{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(27,18,13,.25);background:none;cursor:pointer;font-weight:500}
+.aba[aria-selected="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.mesa{user-select:none;-webkit-user-select:none;position:relative;aspect-ratio:1;width:100%;border-radius:24px;background:
+  radial-gradient(90% 90% at 30% 20%, #fbf8f2 0%, #e9e2d4 70%, #ddd4c3 100%);overflow:hidden;touch-action:none}
+#xicara{position:absolute;inset:0;width:100%;height:100%;cursor:none}
+.aroma{position:absolute;inset:0;pointer-events:none}
+.nota-voo{position:absolute;left:50%;top:50%;font:600 clamp(16px,1.6vw,22px)/1 var(--f-txt);color:var(--tinta);background:rgba(255,255,255,.75);
+  padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 24px rgba(27,18,13,.12)}
+.mesa__acoes{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mesa__estado{font-size:14px;background:rgba(242,236,224,.85);padding:8px 12px;border-radius:999px}
+.mesa__acoes .btn{min-height:44px;background:rgba(242,236,224,.85);border-color:rgba(27,18,13,.4)}
+.ficha-lote h3{font-size:clamp(40px,4.4vw,68px);margin-bottom:10px}
+.ficha-lote .regiao{font-size:18px;margin-bottom:24px}
+.ficha-lote dl{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0 0 26px;border-top:1px solid rgba(27,18,13,.15)}
+.ficha-lote dt,.ficha-lote dd{margin:0;padding:12px 0;border-bottom:1px solid rgba(27,18,13,.15)}
+.ficha-lote dt{font-size:14px;opacity:.6;padding-right:20px}
+.notas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;min-height:40px}
+.notas li{padding:8px 14px;border-radius:999px;border:1.5px dashed rgba(27,18,13,.3);font-weight:500}
+.notas li.is-sentida{border-style:solid;border-color:var(--tinta);background:var(--tinta);color:var(--papel)}
+.ficha-lote .obs{font-size:13px;opacity:.6;margin-top:14px}
+.origem{margin:110px 0 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+.origem figure{margin:0}
+.origem .foto{overflow:hidden;border-radius:18px;clip-path:inset(0 0 100% 0 round 18px)}
+.origem .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;transform:scale(1.18)}
+.origem figure:first-child .foto img{aspect-ratio:4/4.2}
+.origem figcaption{font-size:14px;opacity:.7;margin-top:10px}
+@media (max-width:900px){
+  .lotes__cab,.prova{grid-template-columns:minmax(0,1fr)}
+  .origem{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .origem figure:first-child{grid-column:1/-1}
+}
+
+/* ---------- pedido ---------- */
+.pedido{position:relative;z-index:3;background:var(--canela);color:var(--tinta);padding:clamp(80px,12vw,150px) var(--pad);
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px 80px;align-items:center}
+.pacote{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:3/4.3}
+.pacote svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 30px 40px rgba(27,18,13,.35))}
+.pacote__rot{position:absolute;left:17%;right:17%;top:34%;bottom:14%;background:#f4efe4;border-radius:6px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;
+  box-shadow:inset 0 0 0 1px rgba(27,18,13,.12)}
+.pacote__rot .nome{font:800 34px/0.9 var(--f-disp);letter-spacing:.04em}
+.pacote__rot .linha{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(27,18,13,.25);padding:6px 0;font-size:13px}
+.pacote__rot .linha span{opacity:.6}
+.pacote__rot .linha b{font-weight:600;text-align:right;transform-origin:right center}
+.pacote__rot .linha b.vazio{opacity:.35;font-weight:500}
+.carimbo{position:absolute;right:8%;bottom:8%;width:42%;aspect-ratio:1;border-radius:50%;border:3px solid var(--brasa);color:var(--brasa);display:grid;place-items:center;text-align:center;
+  font:800 17px/1 var(--f-disp);letter-spacing:.06em;transform:rotate(-14deg) scale(0);opacity:0;padding:10px;mix-blend-mode:multiply}
+.pedido h2{margin-bottom:12px}
+.passos{font-weight:600;margin-bottom:26px;display:flex;gap:12px;align-items:center}
+.passos i{display:flex;gap:5px}
+.passos i b{width:26px;height:5px;border-radius:3px;background:rgba(27,18,13,.2);transition:background .3s}
+.passos i b.ok{background:var(--tinta)}
+.campo{border:0;margin:0 0 22px;padding:0}
+.campo legend{font-weight:600;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(27,18,13,.35);cursor:pointer;font-weight:500;
+  transition:background .2s,color .2s}
+.chip input:checked+label{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.chip input:focus-visible+label{outline:3px solid var(--brasa);outline-offset:2px}
+.pedido__obs{font-size:14px;margin-top:16px;opacity:.8}
+.pedido__ok{margin-top:16px;font-weight:600;display:none}
+.pedido.is-enviado .pedido__ok{display:block}
+@media (max-width:600px){.torra__grafico text,.torra__grafico .marco text{font-size:30px}}
+@media (max-width:900px){.pedido{grid-template-columns:minmax(0,1fr)}.pacote{width:min(78%,340px)}}
+
+/* ---------- dúvidas e rodapé ---------- */
+.duvidas{position:relative;z-index:3;background:var(--escuro);color:var(--papel);padding:clamp(80px,10vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 72px}
+.duvidas details{border-bottom:1px solid rgba(242,236,224,.18)}
+.duvidas summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font:600 clamp(18px,1.6vw,22px)/1.3 var(--f-txt);position:relative}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform .35s var(--ease)}
+.duvidas details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.duvidas .resp{overflow:hidden}
+.duvidas .resp p{padding:0 0 22px;opacity:.8}
+@media (max-width:900px){.duvidas{grid-template-columns:minmax(0,1fr)}}
+.rodape{position:relative;z-index:3;background:var(--escuro);color:var(--papel);padding:40px var(--pad) 120px;border-top:1px solid rgba(242,236,224,.12)}
+.rodape__marca{font:800 clamp(90px,24vw,380px)/.8 var(--f-disp);letter-spacing:-.02em;margin:0 0 30px -.04em;color:transparent;-webkit-text-stroke:1.5px rgba(242,236,224,.35)}
+.rodape__grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;font-size:14px}
+.rodape__grade p{opacity:.75}
+.rodape a{text-underline-offset:3px}
+.creditos{font-size:12px;opacity:.55;margin-top:30px;max-width:none}
+@media (max-width:900px){.rodape__grade{grid-template-columns:minmax(0,1fr)}}
+
+/* flutuante (celular) */
+.flutua{white-space:nowrap;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,160%);transition:transform .45s var(--ease);
+  box-shadow:0 14px 30px rgba(27,18,13,.35)}
+.flutua.is-vis{transform:translate(-50%,0)}
+@media (min-width:901px){.flutua{display:none}}
+
+/* cursor (só ponteiro fino) */
+.cursor{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--brasa-viva);
+  display:grid;place-items:center;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .2s;opacity:0}
+.cursor span{font:600 12px var(--f-txt);color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cursor.is-rotulo{width:76px;height:76px;margin:-38px 0 0 -38px}
+.cursor.is-rotulo span{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* reduzir movimento: fades curtos, nada some */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .menu-cel,.topo{transition-duration:.2s}
+}
+/* modo prévia (captura estática) */
+.embed .torra{height:auto}
+.embed .torra__palco{position:relative;height:auto;min-height:100svh}
+.embed .etapa{position:relative;opacity:1;visibility:visible;margin-bottom:18px}
+.embed .origem .foto{clip-path:none}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<canvas id="graos" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="CURVA, voltar ao início">CURVA
+    <svg viewBox="0 0 72 10" aria-hidden="true"><path d="M1 8 C 14 8, 20 7, 30 5 S 52 1, 71 2" fill="none" stroke="#b93d17" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#torra">A torra</a><a href="#moagem">Moagem</a><a href="#lotes">Lotes</a><a href="#perguntas">Dúvidas</a>
+  </nav>
+  <button class="som" type="button" aria-pressed="false" aria-label="Ligar o som da torra"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Som</span></button>
+  <a class="btn btn--brasa topo__cta" href="#pedido" data-magnet><span class="btn__in">Montar meu pedido</span></a>
+  <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir menu"><span></span><span></span></button>
+</header>
+<nav class="menu-cel" id="menu-cel" aria-label="Menu">
+  <a href="#torra">A torra</a><a href="#moagem">Moagem</a><a href="#lotes">Lotes</a><a href="#perguntas">Dúvidas</a>
+  <a class="btn btn--brasa" href="#pedido">Montar meu pedido</a>
+</nav>
+
+<main id="conteudo">
+  <!-- HERO: os grãos verdes flutuam por cima do nome; o mouse empurra -->
+  <section class="hero" id="inicio">
+    <p class="hero__dica" data-dica-mouse>Passe o mouse nos grãos</p>
+    <h1 class="hero__titulo"><span class="hero__mascara"><span class="hero__palavra">CURVA</span></span><span class="so-leitor">, torrefação de café de montanha</span>
+      <svg class="hero__curva" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 112 C 160 112, 300 108, 430 92 S 640 40, 760 22 S 930 8, 1000 6"/></svg>
+    </h1>
+    <div class="hero__base">
+      <p class="hero__sub">Café de montanha torrado em lotes de 5 kg. A gente acompanha a curva de cada lote, segundo a segundo, até o ponto certo daquele grão.</p>
+      <div class="hero__acoes">
+        <a class="btn btn--brasa" href="#pedido" data-magnet><span class="btn__in">Montar meu pedido</span></a>
+        <a class="btn btn--linha" href="#torra" data-magnet><span class="btn__in">Ver a torra</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WOW 1: a torra em 12 minutos, guiada pela rolagem -->
+  <section class="torra" id="torra" aria-labelledby="torra-tit">
+    <div class="torra__palco">
+      <div class="torra__cab">
+        <h2 id="torra-tit">A torra, em doze minutos.</h2>
+        <p>Role devagar. O grão muda de cor junto com a página.</p>
+      </div>
+      <p class="torra__nota">Curva de exemplo de um lote de torra média, sonda no grão.</p>
+      <div class="torra__leitura" aria-hidden="true">
+        <div class="leitura"><small>Tempo</small><b data-tempo>00:00</b></div>
+        <div class="leitura"><small>Grão</small><b data-temp>200°</b></div>
+      </div>
+      <div class="torra__etapas">
+        <article class="etapa"><h3>Carga <span>0:00</span></h3><p>O grão verde entra no tambor quente. Ele ainda carrega uns 11% de água e não tem cheiro de café.</p></article>
+        <article class="etapa"><h3>Ponto de virada <span>1:25</span></h3><p>O grão frio derruba a temperatura. Em pouco mais de um minuto ela para de cair e começa a subir.</p></article>
+        <article class="etapa"><h3>Secagem <span>até 4:50</span></h3><p>A água vai embora. O verde vira amarelo e o cheiro lembra pão assando.</p></article>
+        <article class="etapa"><h3>Maillard <span>4:50 a 8:40</span></h3><p>Açúcar e proteína reagem. É aqui que nascem as notas de caramelo, castanha e chocolate.</p></article>
+        <article class="etapa"><h3>Primeiro crack <span>8:40</span></h3><p>Perto dos 196 °C o grão estala, como pipoca. Dali pra frente cada segundo muda o sabor.</p></article>
+        <article class="etapa"><h3>Descarga <span>11:20</span></h3><p>Tiramos no ponto do lote e esfriamos em quatro minutos. A data dessa torra vai impressa no seu pacote.</p></article>
+      </div>
+      <svg class="torra__grafico" viewBox="0 0 1000 300" aria-hidden="true" data-grafico></svg>
+    </div>
+  </section>
+
+  <!-- WOW 2: o anel do moedor muda a moagem ao vivo -->
+  <section class="moagem" id="moagem" aria-labelledby="moagem-tit">
+    <div class="moagem__texto">
+      <h2 id="moagem-tit">Gire o anel. A moagem muda na hora.</h2>
+      <p>Cada método pede um tamanho de partícula. Fina demais amarga, grossa demais fica aguada. Escolha como você passa café e a gente mói na medida.</p>
+      <dl class="ficha" aria-live="polite">
+        <dt>Método</dt><dd class="grande" data-metodo>Coado</dd>
+        <dt>Tamanho</dt><dd data-tamanho>cerca de 0,7 mm</dd>
+        <dt>Parece</dt><dd data-parece>areia de praia</dd>
+        <dt>Receita de partida</dt><dd data-receita>20 g pra 300 ml de água a 93 °C, em 3 minutos.</dd>
+      </dl>
+    </div>
+    <div class="maquina" data-cursor="Gire">
+      <canvas id="po" aria-hidden="true"></canvas>
+      <div class="anel" role="slider" tabindex="0" aria-label="Anel de ajuste da moagem" aria-valuemin="0" aria-valuemax="7" aria-valuenow="5" aria-valuetext="Coado">
+        <svg viewBox="-110 -110 220 220" aria-hidden="true"><g class="anel__giro" data-giro></g></svg>
+      </div>
+      <p class="anel__dica" aria-hidden="true">arraste o anel ou use as setas</p>
+      <div class="comparar" aria-hidden="true"><span>Mais fino</span><b data-escala>0,7 mm</b><span>Mais grosso</span></div>
+    </div>
+  </section>
+
+  <!-- WOW 3: a prova, quebrando a crosta -->
+  <section class="lotes" id="lotes" aria-labelledby="lotes-tit">
+    <div class="lotes__cab">
+      <h2 id="lotes-tit">Quebre a crosta e sinta o lote.</h2>
+      <p>Na prova, o café descansa quatro minutos e forma uma crosta. A colher quebra e o aroma sobe todo de uma vez. Faça você: arraste a colher na xícara.</p>
+    </div>
+    <div class="prova">
+      <div>
+        <div class="abas" role="tablist" aria-label="Lotes">
+          <button class="aba" role="tab" type="button" aria-selected="true" aria-controls="ficha-lote" data-lote="0">Mantiqueira</button>
+          <button class="aba" role="tab" type="button" aria-selected="false" aria-controls="ficha-lote" data-lote="1">Alta Mogiana</button>
+          <button class="aba" role="tab" type="button" aria-selected="false" aria-controls="ficha-lote" data-lote="2">Chapada Diamantina</button>
+        </div>
+        <div class="mesa" data-cursor-oculto>
+          <canvas id="xicara" role="img" aria-label="Xícara de prova vista de cima, com a crosta de café"></canvas>
+          <div class="aroma" data-aroma></div>
+          <div class="mesa__acoes">
+            <span class="mesa__estado" data-estado aria-live="polite">Crosta inteira</span>
+            <button class="btn btn--linha" type="button" data-quebrar>Quebrar a crosta</button>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-lote" id="ficha-lote" role="tabpanel">
+        <h3 data-l-nome>Mantiqueira</h3>
+        <p class="regiao" data-l-regiao>Sul de Minas, Serra da Mantiqueira</p>
+        <dl>
+          <dt>Altitude</dt><dd data-l-alt></dd>
+          <dt>Processo</dt><dd data-l-proc></dd>
+          <dt>Ponto</dt><dd data-l-ponto></dd>
+        </dl>
+        <p style="font-weight:600;margin-bottom:10px">Notas da prova</p>
+        <ul class="notas" data-l-notas></ul>
+        <a class="btn btn--brasa" href="#pedido" data-escolher data-magnet><span class="btn__in">Quero este lote</span></a>
+        <p class="obs">Lotes de exemplo: regiões e altitudes reais, marca fictícia.</p>
+      </div>
+    </div>
+    <div class="origem" data-origem>
+      <figure><div class="foto"><img src="img/cafezal.webp" width="1100" height="825" alt="Cafezal em encosta de montanha em Carmo de Minas, Minas Gerais" loading="lazy"></div><figcaption>Cafezal em Carmo de Minas, Mantiqueira.</figcaption></figure>
+      <figure><div class="foto"><img src="img/torrador.webp" width="960" height="1280" alt="Torrador de tambor pequeno, com o funil de grãos e o painel de controle" loading="lazy"></div><figcaption>O tambor, onde a curva acontece.</figcaption></figure>
+      <figure><div class="foto"><img src="img/prova.webp" width="1280" height="853" alt="Mesa de prova com xícaras de café e colheres" loading="lazy"></div><figcaption>A prova: o nariz chega antes da colher.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Pedido: o rótulo do pacote se preenche com as escolhas -->
+  <section class="pedido" id="pedido" aria-labelledby="pedido-tit">
+    <div class="pacote" aria-hidden="true">
+      <svg viewBox="0 0 300 430" data-saco>
+        <defs><linearGradient id="kraft" x1="0" x2="1"><stop offset="0" stop-color="#8f6a45"/><stop offset=".18" stop-color="#b48a5f"/><stop offset=".5" stop-color="#c29a6d"/><stop offset=".82" stop-color="#b08559"/><stop offset="1" stop-color="#86613d"/></linearGradient></defs>
+        <path d="M30 40 L270 40 L282 420 Q150 432 18 420 Z" fill="url(#kraft)"/>
+        <g data-dobra><path d="M30 40 L270 40 L268 8 L32 8 Z" fill="#a67d52"/><path d="M32 22 L268 22" stroke="#6d4e30" stroke-width="2" stroke-dasharray="4 5"/></g>
+        <circle cx="150" cy="86" r="11" fill="#5d4129"/><circle cx="150" cy="86" r="5" fill="#2b1d12"/>
+        <path d="M18 420 Q150 432 282 420" fill="none" stroke="#6d4e30" stroke-width="2" opacity=".5"/>
+      </svg>
+      <div class="pacote__rot">
+        <div class="nome">CURVA</div>
+        <div class="linha"><span>Lote</span><b data-r-lote class="vazio">escolha</b></div>
+        <div class="linha"><span>Moagem</span><b data-r-moagem class="vazio">escolha</b></div>
+        <div class="linha"><span>Peso</span><b data-r-peso class="vazio">escolha</b></div>
+        <div class="linha"><span>Torra</span><b>data impressa no envio</b></div>
+      </div>
+      <div class="carimbo" data-carimbo>TORRADO PRA VOCÊ</div>
+    </div>
+    <form class="pedido__form" data-form>
+      <h2 id="pedido-tit">Seu pacote, torrado pra você.</h2>
+      <p class="passos"><i aria-hidden="true"><b></b><b></b><b></b></i><span data-passos>0 de 3 escolhidos</span></p>
+      <fieldset class="campo"><legend>Lote</legend><div class="chips" data-chips="lote"></div></fieldset>
+      <fieldset class="campo"><legend>Moagem</legend><div class="chips" data-chips="moagem"></div></fieldset>
+      <fieldset class="campo"><legend>Peso</legend><div class="chips" data-chips="peso"></div></fieldset>
+      <a class="btn btn--brasa" data-enviar href="https://wa.me/5511964650141" target="_blank" rel="noopener" aria-disabled="true" data-magnet><span class="btn__in">Pedir pelo WhatsApp</span></a>
+      <p class="pedido__obs">Preço e frete a gente passa no WhatsApp, depois de ver seu CEP. A mensagem já vai pronta.</p>
+      <p class="pedido__ok" role="status">Pedido aberto no WhatsApp. Se não abriu, toque no botão de novo.</p>
+    </form>
+  </section>
+
+  <section class="duvidas" id="perguntas" aria-labelledby="duv-tit">
+    <h2 id="duv-tit">Dúvidas de quem passa café em casa.</h2>
+    <div>
+      <details><summary>Quanto tempo o café dura depois da torra?</summary><div class="resp"><p>Na embalagem fechada, com válvula, o melhor momento vai de uns 7 a 45 dias depois da torra. Depois de aberto, guarde bem fechado, longe da luz e do calor, e use em até três semanas.</p></div></details>
+      <details><summary>Compro em grão ou moído?</summary><div class="resp"><p>Em grão o café dura mais, porque o aroma escapa rápido depois de moído. Se você não tem moedor, a gente mói na medida do seu método: é o anel lá em cima.</p></div></details>
+      <details><summary>Qual ponto de torra eu escolho?</summary><div class="resp"><p>Torra mais clara mostra a fruta e a acidez do lote. Torra média puxa caramelo e chocolate. Na dúvida, a média agrada quase todo mundo e vai bem em qualquer método.</p></div></details>
+      <details><summary>A data da torra vem no pacote?</summary><div class="resp"><p>Vem. Cada pacote sai com a data da torra e o nome do lote impressos no rótulo.</p></div></details>
+      <details><summary>Como funciona a entrega?</summary><div class="resp"><p>Você monta o pacote aqui, a mensagem vai pronta pro WhatsApp e lá a gente combina o frete pelo seu CEP e a forma de pagamento.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p class="rodape__marca" aria-hidden="true">CURVA</p>
+  <div class="rodape__grade">
+    <p>CURVA é uma marca fictícia, criada pela GuDev como estudo de direção de arte e movimento. Lotes, curvas e receitas são exemplos.</p>
+    <p>Site feito pela <a href="https://wa.me/5511964650141" target="_blank" rel="noopener">GuDev</a>. Sites que vendem.</p>
+    <p><a href="#inicio">Voltar ao topo</a></p>
+  </div>
+  <p class="creditos" data-creditos></p>
+</footer>
+
+<a class="btn btn--brasa flutua" href="#pedido">Montar meu pedido</a>
+<!--APP-->
+</body>
+</html>

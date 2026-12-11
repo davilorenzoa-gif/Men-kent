@@ -246,3 +246,6 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 
 ## ORBIT AUDIO · conceito (11/12/2026)
 Marca fictícia de fones (briefing do Davi + 4 vídeos do Google Flow). `sites/orbit-audio/`, prévia `orbit-audio-arquivo-unico.html`, artifact https://claude.ai/artifact/Cqswfe93gy37H51acSz2Ng. Nunca case. Falta o Davi ver no celular.
+
+## CURVA · conceito (11/12/2026)
+Torrefação fictícia de café de montanha, missão prática da "masterclass" do Davi. `sites/curva/` (src + build), prévia `curva-arquivo-unico.html` (1,33 MB, offline). 3 WOWs: torra na rolagem em Three.js, moedor, prova da xícara. Lotes e textos fictícios; WhatsApp da GuDev. Fotos do Commons com crédito. Nunca case. Falta o Davi ver no celular.

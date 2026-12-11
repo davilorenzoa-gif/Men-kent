@@ -3,6 +3,8 @@
 Como trabalhar em qualquer site ou app: processo, skills instaladas e controle de qualidade.
 Vale para site de cliente GuDev **e** para projetos próprios (ex.: `sites/porsche-911`).
 
+**Desde 11/12/2026:** antes de qualquer projeto, ler `GUDEV_MASTER_KNOWLEDGE.md` (raiz do repo: 10 fases, direção de arte por nicho, tecnologias, conversão, autocrítica) e olhar `gudev/biblioteca-efeitos/` (21 efeitos de interface testados, catálogo em `EFEITOS.md`).
+
 ## Ordem de autoridade (quando duas regras brigam)
 1. `gudev/03-PADRAO-DE-SITE.md` (site de cliente GuDev): 3 WOWs, HTML único, só dados reais, regras de celular, checklist de 19.
 2. Skill `impeccable`: o **processo** (init → shape → craft → critique → audit → polish).

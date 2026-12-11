@@ -436,3 +436,15 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Fade de entrada com `start: 'top 90%'` não dispara** em elemento colado no pé de uma seção de 100vh (fica abaixo de 90% da tela quando a seção está inteira). Usar `top 97%`.
 - **Letra por letra em `inline-block` quebra no meio da palavra** ("EXPERIENCE O / RBIT"): agrupar as letras de cada palavra num `inline-block` com `white-space: nowrap`.
 - **Tablet em pé** precisa do layout de celular (copy embaixo, 3D em cima): mídia `(max-width: 767px), (max-width: 1024px) and (orientation: portrait)` no CSS e a mesma no palco 3D.
+
+## CURVA e biblioteca de efeitos (11/12/2026)
+- **GSAP `.from('.topo')` na abertura deixou `transform` inline** e a classe CSS que esconde o cabeçalho na rolagem parou de funcionar (no celular o topo ficou cortado). Não animar com GSAP uma propriedade que uma classe CSS também controla; ou animar um filho.
+- **Linha com DrawSVG por comprimento desalinha do ponto "agora"** quando o tempo não é proporcional ao comprimento (curva de torra sobe rápido no começo). Construir o `d` do caminho até o tempo `t` a cada atualização.
+- **Erro de TDZ (`Cannot access 'X' before initialization`)** com `const` de módulo lido dentro de função chamada antes da declaração; no build minificado o nome some. Gerar com `DEV=1` (sem minificar) pra achar, e subir as constantes pro topo do módulo.
+- **Último marco da linha do tempo depois do fim** esticou a timeline e desalinhou tudo: marco em `min(t, FIM - 14)`.
+- **Cabeçalho invisível em seção clara** depois de uma seção que escurece o `body`: cor do cabeçalho decidida pela seção embaixo dele (`elementsFromPoint`) + `MutationObserver` na classe do `body`.
+- **Arrastar anel/colher selecionava o texto em azul:** `user-select:none` nas áreas de gesto. **Cursor com rótulo cobria a colher:** `data-cursor-oculto` na área.
+- **Contador no rodapé nunca disparava** com `start: 'top 85%'` (a página acaba antes): `top 95%`.
+- **Commons:** `thumb.wikimedia.org` bloqueado e 429; o caminho de miniatura do `upload.wikimedia.org` (`/thumb/a/ab/Arquivo.jpg/1280px-Arquivo.jpg`) com fila de 25 a 75 s entre pedidos resolveu.
+- **Pesquisa de referência daqui:** só `awwwards.com` abre pelo WebFetch (tecnologia, paleta e nota declaradas). Os sites premiados, Codrops e utsubo dão 403: dizer "dados do Awwwards, não navegado".
+

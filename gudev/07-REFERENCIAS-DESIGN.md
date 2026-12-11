@@ -185,3 +185,40 @@ Produtora de filmes (productionportugal.com). Fundo rosa-pink saturado, texto me
 - **Nothing:** luz pontual como identidade. Virou: o azul só no anel de luz, no cursor e nos estados ativos.
 - **Bruno Simon / Locomotive:** 3D que se mexe com a mão; composição editorial com rolagem. Virou: arrastar com inércia + títulos enormes com o objeto por cima.
 - **Profitize Tecla** (só a ficha, sem cópia): produto 3D atrás da página, carregamento com planta técnica, vista explodida, nav em pílula.
+
+## Referências ao vivo: Awwwards, out a dez/2026 (pesquisa de 11/12/2026, masterclass)
+Lista tirada da página "Sites of the Day" e da categoria Food & Drink do Awwwards, mais a página de cada projeto. **Tecnologia, paleta e "elementos" são os que o próprio Awwwards lista** (o júri e o estúdio declaram); não inventei biblioteca. **Limite:** os sites ao vivo não abrem daqui (a rede do ambiente bloqueia cada domínio; só `awwwards.com` abre pelo WebFetch), então mouse e rolagem não foram testados por mim. Coluna "como reproduzir" é a minha proposta técnica, não o código deles. Pra navegar de verdade: o Davi abre no celular e manda gravação de tela, ou libera o domínio no ambiente.
+
+| Projeto (data) | URL | Nicho | Tecnologia declarada | Paleta declarada | O que tem de especial (elementos premiados) | Como reproduzir na GuDev |
+|---|---|---|---|---|---|---|
+| Delta Cafés (SOTD 13/11) | deltacafes.com/en | Café (marca, 60 anos) | Vue.js, Sanity, **Blender** | #35221A | Storytelling do grão à xícara, foto/vídeo, 404 própria; nota de animação 8,2 | Cena 3D renderizada no Blender vira vídeo/sequência; storytelling preso (receita da CURVA) |
+| Dialed Coffee (Honorable 15/11) | dialedcoffee.com | Café e-commerce | Three.js, WebGL, Webflow | #c10017, #fcfcfc | Slider de produto em WebGL, transição de produto, **água derramando**, easter egg de desconto | Slider: troca de textura num plano WebGL com deslocamento; água: shader de fluido (`efeitos/fumaca-fluido-gpu.html` adaptado) |
+| Agrumea Farm (SOTD 05/11) | agrumeafarm.it/en | Fazenda/alimento (Sicília) | GSAP, Three.js, Nuxt, Lenis | #762530, #E94E1B | Hero na rolagem, loading, página de produto, miniaturas | Hero 3D + Lenis só no PC; página de produto por hash |
+| Thunderbuns (Honorable 12/11) | thunder-buns.com | Hamburgueria (rede, 135 lojas) | Astro, GSAP, Sanity | #12220f, #cfea3d | Loader temático, mapa de lojas, **troféu 3D na rolagem** | Selo/troféu 3D girando na rolagem (Three.js leve) pra prêmio real do cliente |
+| Casa Momo (SOTD 02/12) | casamomo.at | Hospedagem/apartamentos | Framer, Figma | #0E1201, #FFF0CA | Minimalismo quente, parallax, tipografia; nota de usabilidade 7,55 (a mais alta da lista) | Prova de que **calma ganha**: 2 cores, foto grande, parallax CSS |
+| PDA Architecture (SOTD 05/12) | pda.archi/en | Arquitetura (reforma de prédios) | Sanity, After Effects, Figma | #161616, #ECEAE5 | Galeria, texto bem escrito ("copy design"), limpo | Índice de obras + `lista-com-foto` + `revela-imagem` |
+| SANTAL (SOTD 15/11) | santalarch.com | Arquitetura de luxo | WebGL, GSAP, Blender | #F0F0F0, #0F0F0F | Rolagem infinita, storytelling, 3D; animação 8,6 | Atelier NØR já cobre (corredor WebGL, maquete cortada) |
+| Spyker Cars (SOTD 30/10) | spykercars.com | Automotivo de luxo | 3D, WebGL, GSAP | #000, #FFF | **"Um dia com o carro"** (manhã, serra, noite) com troca de hora na rolagem; boutique; agendar visita | Já temos Poente (17:40→21:10); o novo é amarrar a narrativa ao dono: "um dia com o seu carro" |
+| Forge Automotive (SOTD 25/10) | forgeautomotive.co.uk | Oficina premium (carroceria, rodas, PPF) | WebGL, GSAP, Next.js | #0C0C0C, #410306 | Luz pontual com 3D falso no rodapé, **menu com clip-path**, introdução por scrub, **404 com fumaça de escapamento em WebGL** | 404 com fumaça (`efeitos/fumaca-fluido-gpu.html`) pra oficina/estética; menu em círculo (biblioteca) |
+| ESR Bespoke (SOTD 23/10) | esrbespoke.au | Funilaria de luxo | Sanity, After Effects | #000, #fff | Foto grande de fundo, navegação, marcas credenciadas | Oficina séria: foto grande + credenciais reais (sem efeito pesado) |
+| Monument (SOTD 10/12) | monument.tv | Produtora de TV | WordPress, GSAP | #F85E34, #760000 | Tipografia experimental, colorido | Mostra que WordPress + GSAP ganha: o design faz o prêmio, não a stack |
+| premotio (SOTD 07/12) | premotio.com | SaaS de motion | GSAP, Three.js, Nuxt | #F5F5F7, #1D1D1F | Nota de animação **9,2** (a maior da lista): loading, galeria, interação de mouse, página de preço | Referência de acabamento de microinteração |
+| Monet 100 (SOTD 06/12) | 100yearsmonet.com | Cultura/arte | WebGL, GSAP, Three.js | #FBF4E6, #1C2440 | "Andar sobre a água" pelas pinturas até a sala das Ninfeias | Câmera atravessando quadros (técnica do corredor do NØR) |
+| Huxley Saga (SOTD 26/11) | huxleysaga.com | Ficção/entretenimento | WebGL, GSAP, Vue | #000, #FFF | Abertura em sequência de título, cards de produto em vídeo, linha do tempo, rodapé que se revela | Rodapé que se revela (sticky por baixo do conteúdo) |
+| Night Drive (SOTD 21/11) | threejspunk.com | Jogo de corrida no navegador | Three.js, WebGL (WebGPU), GSAP | #B555C6, #3F46DC | Jogo completo com chuva, física, garagem | Teto do que Three.js faz hoje; pra cliente, só pedaços (chuva, garagem) |
+| Cyera AI Guardian (SOTD 11/11) | secure-the-unknown.cyera.com | Segurança de dados (B2B) | WebGL (Active Theory) | #441363, #6D2D93 | Microsite de minijogos explicando o produto | "Explicar jogando" funciona até em B2B sério |
+| Sweet Tape (SOTD 17/11) | sweet-tape.com | Produto (fita adesiva) | WebGL, GSAP, Figma | #B6FE00, #0D470C | **Fita 3D**, rolagem horizontal, menu que desce, rodapé interativo | Produto banal virando objeto 3D com personalidade |
+| Two26 Studio, Garcy Studio, Kiss Branding, Griflan Labs (nov/dez) | two26.studio, garcy.studio, kissbranding.co.uk, labs.griflan.com | Estúdios | (ver página) | — | Portfólios de estúdio | Referência pro site da própria GuDev |
+
+### Padrões que se repetem (o que isso ensina)
+1. **Duas cores.** Quase toda paleta declarada tem 2 cores (uma escura, uma clara ou um acento forte). Cor vem da marca, nunca de gradiente genérico.
+2. **GSAP está em quase tudo**, com Three.js/WebGL nos que ganham nota alta de animação. O framework varia (Vue, Nuxt, Next, Astro, Framer, Webflow, até WordPress): **a stack não ganha prêmio, a direção ganha.** Pra GuDev (site de comércio, HTML único) isso confirma GSAP + Three.js só quando a cena pede.
+3. **CMS (Sanity) nos sites de marca grande.** Pra cliente local não faz sentido; o bloco `DADOS · TROQUE AQUI` cumpre o papel.
+4. **Blender + After Effects** aparecem como ferramenta de imagem: 3D renderizado vira vídeo/sequência, mais leve que cena ao vivo.
+5. **Narrativa com tempo** (Spyker: um dia; Delta: do grão à xícara; Monet: atravessar os quadros). O site conta um processo com começo, meio e fim. Foi o que a CURVA aplicou (a torra em 12 minutos).
+6. **404 caprichada** aparece como elemento premiado em 3 sites (Delta, Forge, Thunderbuns): já é item 1 do nosso checklist, agora com motivo.
+7. **Usabilidade alta e calma ganham juntas** (Casa Momo teve a maior nota de usabilidade com o site mais quieto).
+
+### Fontes que funcionam daqui (11/12/2026)
+- `awwwards.com` abre pelo WebFetch (lista do dia, categoria, página de cada site com tecnologia, paleta e nota). **É o melhor caminho pra pesquisa daqui.**
+- Os sites premiados, `tympanus.net` (Codrops) e `utsubo.com` não abrem (bloqueio de rede do ambiente). Liberar o domínio no ambiente se precisar navegar.
