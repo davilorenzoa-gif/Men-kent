@@ -25,13 +25,32 @@ html = html.replace(css_href.group(0), '<style>' + css + '</style>')
 
 A = 'public/assets'
 emb = {}
-for f in sorted(os.listdir(A)):
-    if f in ('logo-close.webp', 'detail-1.webp', 'detail-5.webp'):
+files = sorted(os.listdir(A)) + ['tunnel/' + t for t in sorted(os.listdir(f'{A}/tunnel'))]
+for f in files:
+    if f == 'particles-src.jpg' or f.startswith('tunnel/'):
+        # amostragem das partículas é de 560 px e o túnel usa textura pequena: reduz só aqui
+        from PIL import Image
+        import io
+        im = Image.open(f'{A}/{f}').convert('RGB')
+        im.thumbnail((600, 600) if f.startswith('p') else (360, 360))
+        buf = io.BytesIO()
+        if f.startswith('p'):
+            im.save(buf, 'JPEG', quality=72); emb[f] = b64('image/jpeg', buf.getvalue())
+        else:
+            im.save(buf, 'WEBP', quality=42); emb[f] = b64('image/webp', buf.getvalue())
+        continue
+    if f == 'logo-close.webp' or f.startswith('detail-'):
         continue  # não usados na página
     if f.endswith('.webp'):
         emb[f] = b64('image/webp', open(f'{A}/{f}', 'rb').read())
     elif f.endswith('-m.mp4'):
-        emb[f] = b64('video/mp4', open(f'{A}/{f}', 'rb').read())
+        # versão ainda mais leve só pra prévia de arquivo único (limite ~2 MB do app)
+        # (o fundo ambiente e o close do logo descem pra 480 px; os outros ficam como estão)
+        src = f'{A}/{f}'
+        if f.startswith(('ambient', 'logo-reveal')):
+            src = f'{D}/{f}'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{A}/{f}', '-an', '-vf', 'scale=480:-2', '-c:v', 'libx264', '-crf', '36', '-preset', 'slow', '-pix_fmt', 'yuv420p', src], check=True)
+        emb[f] = b64('video/mp4', open(src, 'rb').read())
 html = html.replace('<head>', '<head>\n<script>window.__ORBIT=' + json.dumps(emb) + '</script>', 1)
 html = html.replace('href="./favicon.svg"', 'href="' + b64('image/svg+xml', open('public/favicon.svg', 'rb').read()) + '"')
 

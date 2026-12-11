@@ -21,6 +21,8 @@ Ordem de autoridade: `CLAUDE.md` → `gudev/03-PADRAO-DE-SITE.md` (regra de site
 | 9 | Autocrítica | "Parece template? Tem identidade? Surpreende? Converte? É fluido?" Escrever o que ficou fraco no README | seção 8 |
 | 10 | Registrar | Lição no `05`, WOW no `03`, referência no `07`, cliente no `04`, sessão no `00`, resumo no `CLAUDE.md` | seção 9 |
 
+**Padrão "site de 10 mil" (11/12/2026, `03` "Efeitos de retenção"):** além dos 3 WOWs, cada seção tem um gesto; todo site novo leva pelo menos 3 dos 10 efeitos de retenção. Seção só de texto com fade = "site de R$ 200".
+
 **Regra de ouro:** o WOW nasce do negócio, nunca da biblioteca. Primeiro pergunta "qual é o processo ou o gesto desse ofício?" (torrar, cortar, pintar, montar armação), depois escolhe a técnica que mostra isso.
 
 ---

@@ -436,6 +436,10 @@ O Davi pediu revisão de diretor de fotografia "sem refazer". O que funcionou e 
 - **Fade de entrada com `start: 'top 90%'` não dispara** em elemento colado no pé de uma seção de 100vh (fica abaixo de 90% da tela quando a seção está inteira). Usar `top 97%`.
 - **Letra por letra em `inline-block` quebra no meio da palavra** ("EXPERIENCE O / RBIT"): agrupar as letras de cada palavra num `inline-block` com `white-space: nowrap`.
 - **Tablet em pé** precisa do layout de celular (copy embaixo, 3D em cima): mídia `(max-width: 767px), (max-width: 1024px) and (orientation: portrait)` no CSS e a mesma no palco 3D.
+- **"Tá tudo pixelado" (ORBIT 1.0, 11/12/2026):** a prévia usava os vídeos de 640 px, e o original do Flow já era 1024×576 esticado em tela de 1440+. Agora: vídeo ampliado pra 1920 com Real-ESRGAN (`sites/orbit-audio/scripts/upscale_videos.sh`, ~4,5 s por quadro) no computador e 640 px só no celular; stills ampliados também. Pedir ao Davi o export **1080p** do Flow sempre. Na prévia do app, publicar o artifact **em vários arquivos** (`publish_files`) pra caber o vídeo HD, em vez de espremer tudo em 2 MB.
+- **"Site de R$ 200" (11/12/2026):** o Davi achou o ORBIT 1.0 "bem mais ou menos, tirando o fone 3D": um WOW bom e o resto texto com fade. Padrão novo no `03` ("Efeitos de retenção"): cada seção tem um gesto. E ele pediu: **se precisar de referência 3D (GLB), vídeo ou foto, pedir pra ele em vez de adivinhar.**
+- **Recorte sem internet do Hugging Face:** o BiRefNet não baixa daqui (403). Para tirar o fundo de um produto que já existe em 3D, renderizar o próprio modelo em fundo preto pelo Playwright (esconder tudo menos o canvas).
+
 
 ## CURVA e biblioteca de efeitos (11/12/2026)
 - **GSAP `.from('.topo')` na abertura deixou `transform` inline** e a classe CSS que esconde o cabeçalho na rolagem parou de funcionar (no celular o topo ficou cortado). Não animar com GSAP uma propriedade que uma classe CSS também controla; ou animar um filho.
