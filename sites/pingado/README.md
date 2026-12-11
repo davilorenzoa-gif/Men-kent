@@ -2,6 +2,7 @@
 
 Feito em 11/12/2026 a partir do vídeo do @devppe ("Como vender sites para cafeterias": landing "BODRIN" do Pinterest + prompt mestre). O prompt veio com `[Nome/Nicho da Empresa]` em branco, então a marca é **fictícia**. **Conceito, nunca case.**
 
+- No celular: https://claude.ai/artifact/EKqYp9NzBmKL1vqAohF3P4
 - Prévia offline: `pingado-arquivo-unico.html` (~1,1 MB). Gerar de novo: `python3 sites/pingado/montar.py`.
 - Tudo que muda de cliente pra cliente está no bloco `DADOS · TROQUE AQUI` do `index.html`.
 
