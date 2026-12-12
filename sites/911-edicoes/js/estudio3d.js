@@ -1,8 +1,10 @@
 /* 911 · Edições 3.0 — Configurador 3D em WebGL2 puro (sem biblioteca 3D).
  * Motor reaproveitado do estudo AUREON (GuDev, 09/12/2026): modelo em blocos meshopt + gzip,
  * pintura com verniz refletindo um HDRI de estúdio (Poly Haven, CC0), chão com reflexo e sombra.
- * Modelo: "(FREE) Porsche 911 Carrera 4S" por Karol Miklas, CC BY-SA 4.0 (sketchfab.com/karolmiklas),
- * convertido por ferramentas/converter_911.mjs. Decodificador meshoptimizer (MIT).
+ * Modelo: "(FREE) Porsche 911 Carrera 4S" (geração 991) por Karol Miklas, CC BY-SA 4.0 (sketchfab.com/karolmiklas),
+ * convertido por ferramentas/converter_911.mjs (v2: malha cheia na pintura, AO assada no vértice, UV + texturas
+ * do próprio modelo na lanterna, no brasão e no pneu). Decodificador meshoptimizer (MIT).
+ * Dois estúdios: 'claro' (ciclorama de configurador desenhado em código, ferramentas/estudio_sintetico.py) e 'noite' (HDRI do Poly Haven, CC0).
  * Uso: Estudio911(canvas, { carro, hdri, sombra, aoFalhar }) → { cor, pinca, angulo, giro, pronto } */
 (() => {
 'use strict';
@@ -22,64 +24,84 @@ const M4 = {
 };
 
 const VS = `#version 300 es
-layout(location=0) in vec4 aP; layout(location=1) in vec4 aN;
-uniform mat4 uVP; uniform vec3 uMin, uExt; uniform float uEsp;
-out vec3 vW; out vec3 vN;
+layout(location=0) in vec4 aP; layout(location=1) in vec4 aN; layout(location=2) in vec2 aU;
+uniform mat4 uVP; uniform vec3 uMin, uExt; uniform float uEsp; uniform vec2 uUvMin, uUvExt;
+out vec3 vW; out vec3 vN; out vec2 vU; out float vAO;
 vec3 oct(vec2 e){vec3 v=vec3(e,1.-abs(e.x)-abs(e.y));if(v.z<0.){v.xy=(1.-abs(v.yx))*vec2(v.x>=0.?1.:-1.,v.y>=0.?1.:-1.);}return normalize(v);}
-void main(){vec3 p=uMin+aP.xyz*uExt;vec3 n=oct(aN.xy);p.y*=uEsp;n.y*=uEsp;vW=p;vN=n;gl_Position=uVP*vec4(p,1.);}`;
+void main(){vec3 p=uMin+aP.xyz*uExt;vec3 n=oct(aN.xy);p.y*=uEsp;n.y*=uEsp;vW=p;vN=n;vU=uUvMin+aU*uUvExt;vAO=aN.z;gl_Position=uVP*vec4(p,1.);}`;
 /* pintura: a cor nova "escorre" pelo carro de uma ponta à outra (uFrente), com um fio de luz na divisa */
 const FS = `#version 300 es
 precision highp float;
-in vec3 vW; in vec3 vN;
-uniform vec3 uCam, uCor, uCorB, uLuz; uniform int uMat; uniform sampler2D uEnv;
-uniform float uRot, uEsp, uExpo, uMetal, uMetalB, uFrente;
+in vec3 vW; in vec3 vN; in vec2 vU; in float vAO;
+uniform vec3 uCam, uCor, uCorB, uLuz; uniform int uMat; uniform sampler2D uEnv, uTexA, uTexB;
+uniform float uRot, uEsp, uExpo, uMetal, uMetalB, uFrente, uClaro;
 out vec4 o;
 vec3 env(vec3 d,float lod){float u=atan(d.x,-d.z)/6.2831853+.5+uRot,v=acos(clamp(d.y,-1.,1.))/3.14159265;
   vec3 L=textureLod(uEnv,vec2(u,v),lod).rgb;return L/max(1.-L,.02);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+/* normal map sem tangente: quadro cotangente pelas derivadas de tela */
+vec3 mapaNormal(vec3 n,vec3 t){vec3 dp1=dFdx(vW),dp2=dFdy(vW);vec2 du1=dFdx(vU),du2=dFdy(vU);
+  vec3 a=cross(dp2,n),b=cross(n,dp1);vec3 T=a*du1.x+b*du2.x,B=a*du1.y+b*du2.y;
+  float iv=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-12));return normalize(mat3(T*iv,B*iv,n)*(t*2.-1.));}
 void main(){
   vec3 V=normalize(uCam-vW); vec3 n=normalize(vN); if(dot(n,V)<0.) n=-n;
+  vec4 tA=vec4(1.),tB=vec4(0.);
+  if(uMat==4||uMat==8||uMat==11){tA=texture(uTexA,vU);tB=texture(uTexB,vU);}
+  if(uMat==4) n=mapaNormal(n,tA.xyz);
   vec3 R=reflect(-V,n); float NV=clamp(dot(n,V),0.,1.); float F=.04+.96*pow(1.-NV,5.);
-  vec3 irr=env(n,6.)*.85+.015;
-  float key=max(dot(n,uLuz),0.); float sp=pow(max(dot(R,uLuz),0.),220.);
-  float ao=mix(.4,1.,smoothstep(.04,.5,abs(vW.y)));
+  /* AO assada no vértice + escurecimento de contato perto do chão */
+  float ao=mix(.12,1.,pow(vAO,1.3))*mix(.55,1.,smoothstep(.0,.16,abs(vW.y)));
+  vec3 irr=env(n,6.)*.9+.012;
+  float key=max(dot(n,uLuz),0.); float sp=pow(max(dot(R,uLuz),0.),260.);
   vec3 c; float al=1.;
   if(uMat==0){
     float d=vW.z-uFrente; float m=smoothstep(-.03,.03,d);
     vec3 base=mix(uCorB,uCor,m); float met=mix(uMetalB,uMetal,m);
-    vec3 dif=base*(irr*.95+key*.35)*(1.-met*.6);
-    vec3 mt=base*env(R,2.2)*met;
-    c=(dif+mt)*ao+env(R,0.)*F*1.1+vec3(sp)*3.;
+    /* camada de base (metálica com flocos) + verniz por cima */
+    vec3 dif=base*(irr*.95+key*.25)*(1.-met*.7);
+    vec3 mt=base*env(R,3.)*met*1.15;
+    c=(dif+mt)*ao+env(R,0.)*F*mix(.7,1.,ao)+vec3(sp)*2.2*ao;
     c+=vec3(1.,.93,.82)*exp(-d*d*900.)*1.6*step(-2.6,uFrente)*step(uFrente,2.6);
-  } else if(uMat==1){ c=env(R,1.2)*vec3(.88,.9,.93)*ao+vec3(sp)*2.; }
+  } else if(uMat==1){ /* rodas e frisos: metal acetinado */
+    c=(env(R,2.4)*.62+env(R,.6)*.2)*vec3(.78,.8,.83)*ao+irr*.03+vec3(sp)*1.2*ao; }
   else if(uMat==2){ c=env(R,3.)*vec3(.32)*ao+irr*.04; }
-  else if(uMat==3){ c=mix(vec3(.004,.005,.006),env(R,0.)*1.05,F)+vec3(sp)*2.; al=.5+.45*F; }
-  else if(uMat==4){ c=vec3(.022)*irr*ao+env(R,5.)*.04*F; }
-  else if(uMat==8){ c=uCor*(irr+.25)+env(R,.6)*F*.9+uCor*.15; }
-  else if(uMat==9){ c=env(R,.4)*(.18+.8*F)+vec3(.015)+vec3(sp)*2.; al=.65+.3*F; }
-  else if(uMat==12){ c=uCor*(irr*.9+key*.4)*ao+env(R,.5)*F*1.2+vec3(sp)*2.; }
-  else { c=uCor*(irr+key*.2)*ao+env(R,4.)*F*.25; }
-  if(uEsp<0.){ c*=.28*exp(vW.y*2.); }
+  else if(uMat==3){ c=mix(vec3(.004,.005,.006),env(R,0.)*1.05,F)+vec3(sp)*2.; al=.55+.42*F; }
+  else if(uMat==4){ /* pneu: borracha com relevo do flanco e da banda */
+    c=vec3(.028)*(irr+key*.3)*ao+env(R,4.)*.07*(F+.15)*ao+vec3(pow(max(dot(R,uLuz),0.),18.))*.035*ao; }
+  else if(uMat==8){ /* lanterna, frisos e letreiro do próprio modelo: cor + luz acesa da textura */
+    if(tA.a<.03) discard;
+    c=tA.rgb*tA.rgb*(irr*.6+key*.2)*ao+env(R,.3)*F*.9+tB.rgb*tB.rgb*1.1+vec3(sp)*1.5; al=clamp(tA.a+F*.5+dot(tB.rgb,vec3(.5)),0.,1.); }
+  else if(uMat==9){ c=env(R,.3)*(.2+.8*F)+vec3(.012)+vec3(sp)*2.; al=.6+.35*F; }
+  else if(uMat==11){ if(tA.a<.03) discard; vec3 b=tA.rgb*tA.rgb; c=b*env(R,1.4)*.9+b*irr*.25+vec3(sp); al=tA.a; }
+  else if(uMat==12){ c=uCor*(irr*.9+key*.4)*ao+env(R,.5)*F*1.2*ao+vec3(sp)*2.*ao; }
+  else { c=uCor*(irr+key*.2)*ao+env(R,3.)*F*.35*ao; }
+  if(uEsp<0.){ c*=mix(.28,.2,uClaro)*exp(vW.y*2.); }
   c=aces(c*uExpo);
   o=vec4(pow(c,vec3(1./2.2)),al);
 }`;
 const VS_CHAO = `#version 300 es
 layout(location=0) in vec2 p; uniform mat4 uVP; out vec3 vW;
-void main(){vW=vec3(p.x*14.,0.,p.y*14.);gl_Position=uVP*vec4(vW,1.);}`;
+void main(){vW=vec3(p.x*40.,0.,p.y*40.);gl_Position=uVP*vec4(vW,1.);}`;
 const FS_CHAO = `#version 300 es
 precision highp float;
-in vec3 vW; uniform sampler2D uSombra; uniform vec3 uFundo; out vec4 o;
+in vec3 vW; uniform sampler2D uSombra; uniform vec3 uFundo; uniform float uClaro; out vec4 o;
 void main(){
   float r=length(vW.xz*vec2(1.,.62));
-  vec3 c=mix(vec3(.075,.07,.068),uFundo,smoothstep(1.2,6.5,r));
-  c+=vec3(.055,.05,.045)*exp(-r*r*.22);
   vec2 st=vec2(vW.x/2.62+.5,vW.z/5.2+.5);
   float sh=1.;
   if(st.x>0.&&st.x<1.&&st.y>0.&&st.y<1.) sh=texture(uSombra,st).r;
-  c*=mix(.16,1.,sh);
-  o=vec4(c,mix(.74,1.,smoothstep(1.,5.,r)));
+  /* noite: piso escuro com reflexo; claro: ciclorama cinza (piso um tom abaixo da parede) com sombra macia e larga */
+  vec3 escuro=mix(vec3(.075,.07,.068),uFundo,smoothstep(1.2,6.5,r))+vec3(.055,.05,.045)*exp(-r*r*.22);
+  float rc=length(vW.xz*vec2(.92,.5));
+  vec3 claro=mix(uFundo*vec3(.83,.84,.85),uFundo,smoothstep(2.,22.,r))*(1.-.32*exp(-rc*rc*1.1));
+  vec3 c=mix(escuro,claro,uClaro);
+  c*=mix(mix(.16,.22,uClaro),1.,sh);
+  float al=mix(mix(.74,1.,smoothstep(1.,5.,r)),mix(.94,1.,smoothstep(1.,4.,r)),uClaro);
+  o=vec4(c,al);
 }`;
 const COR_GRUPO = { plastico: [.03, .03, .032], interior: [.012, .012, .013], lanterna: [.55, .01, .015], emblema: [.75, .6, .3], metal: [.3, .3, .3] };
+const TEMAS = { noite: { fundo: [.039, .035, .031], expo: 1.05, rot: .32, claro: 0 }, claro: { fundo: [.86, .865, .87], expo: .84, rot: .07, claro: 1 } };
 const MAT = { pintura: 0, cromo: 1, metal: 2, vidro: 3, pneu: 4, plastico: 5, interior: 6, couro: 7, lanterna: 8, farol: 9, carbono: 10, emblema: 11, pinca: 12 };
 
 function bytesDe(url) {
@@ -118,17 +140,27 @@ window.Estudio911 = function (cv, opt) {
   const cam = { g: 240, a: 18, vg: 0, alvoG: null, alvoA: ANG.frente[1], giroX: 0, giroY: 0, luzX: .15, luzY: .3 };
   const tinta = { a: hex('#c8c2b6'), b: hex('#c8c2b6'), ma: .35, mb: .35, frente: 9 };
   let pinca = hex('#c9a227'), pincaAlvo = pinca.slice();
+  let tema = TEMAS[opt.tema] ? opt.tema : 'claro';
   let rolG = 0, est = null, vis = false, sujo = true, rodando = false, ocioso = 0, arr = null, ultimo = 0;
 
   (async () => {
     try {
-      const [env, som, bin] = await Promise.all([imagem(opt.hdri), imagem(opt.sombra), bytesDe(opt.carro).then(gunzip)]);
+      const tx = opt.texturas || {};
+      const [env, envC, som, bin, lc, ll, pn, em] = await Promise.all([imagem(opt.hdri), imagem(opt.hdriClaro || opt.hdri), imagem(opt.sombra), bytesDe(opt.carro).then(gunzip),
+        ...[tx.lanternaCor, tx.lanternaLuz, tx.pneuNormal, tx.emblema].map(u => u ? imagem(u).catch(() => null) : null)]);
       const pc = programa(gl, VS, FS), pf = programa(gl, VS_CHAO, FS_CHAO);
-      gl.activeTexture(gl.TEXTURE0); const tEnv = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tEnv);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, env);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      const textura = (img, envolve) => {
+        if (!img) return null;
+        gl.activeTexture(gl.TEXTURE0); const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, envolve ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, envolve ? gl.CLAMP_TO_EDGE : gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an && !envolve) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+        return t;
+      };
+      const tEnv = { noite: textura(env, true), claro: textura(envC, true) };
+      const tGr = { lanterna: [textura(lc), textura(ll)], pneu: [textura(pn), null], emblema: [textura(em), null] };
       gl.activeTexture(gl.TEXTURE1); const tSom = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tSom);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, som);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -144,8 +176,17 @@ window.Estudio911 = function (cv, opt) {
         const b2 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b2); gl.bufferData(gl.ARRAY_BUFFER, Nn, gl.STATIC_DRAW);
         gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 4, 0);
         const b3 = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b3); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
+        if (g.bU) {
+          const U = new Uint8Array(g.v * 4); MeshoptDecoder.decodeVertexBuffer(U, g.v, 4, bin.subarray(off, off += g.bU));
+          const b4 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b4); gl.bufferData(gl.ARRAY_BUFFER, U, gl.STATIC_DRAW);
+          gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.UNSIGNED_SHORT, true, 4, 0);
+        } else off += g.bU || 0;
         gl.bindVertexArray(null);
-        return { nome: g.nome, vao, n: g.i, tipo: g.ui === 4 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, mat: MAT[g.nome] ?? 5, transp: g.nome === 'vidro' || g.nome === 'farol' };
+        const tex = tGr[g.nome] || [null, null];
+        /* sem a textura (falhou), o grupo volta ao material liso */
+        const mat = (g.nome === 'lanterna' || g.nome === 'emblema' || g.nome === 'pneu') && !tex[0] ? (g.nome === 'pneu' ? 5 : 5) : (MAT[g.nome] ?? 5);
+        return { nome: g.nome, vao, n: g.i, tipo: g.ui === 4 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, mat, tex, uv: g.bU ? [g.uvMin, g.uvExt] : null,
+          transp: ['vidro', 'farol', 'lanterna', 'emblema'].includes(g.nome) };
       });
       const chao = gl.createVertexArray(); gl.bindVertexArray(chao);
       const bc = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bc); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -221,28 +262,30 @@ window.Estudio911 = function (cv, opt) {
     const lx = cam.luzX * 1.6, ly = .9 + cam.luzY * .8;
     let L = [V.x[0] * lx + V.z[0] * .7, ly + V.z[1] * .7, V.x[2] * lx + V.z[2] * .7]; const ll = Math.hypot(...L); L = L.map(v => v / ll);
     gl.viewport(0, 0, W, H);
-    const fundo = opt.fundo || [.04, .037, .035];
+    const T = TEMAS[tema], fundo = T.fundo;
     gl.clearColor(...fundo, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     gl.useProgram(pc.p); const u = pc.u;
     gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform3fv(u.uMin, cab.min); gl.uniform3fv(u.uExt, cab.ext);
-    gl.uniform3fv(u.uCam, eye); gl.uniform3fv(u.uLuz, L); gl.uniform1i(u.uEnv, 0); gl.uniform1f(u.uRot, .32);
-    gl.uniform1f(u.uExpo, 1.05);
+    gl.uniform3fv(u.uCam, eye); gl.uniform3fv(u.uLuz, L); gl.uniform1i(u.uEnv, 0); gl.uniform1f(u.uRot, T.rot);
+    gl.uniform1f(u.uExpo, T.expo); gl.uniform1f(u.uClaro, T.claro); gl.uniform1i(u.uTexA, 2); gl.uniform1i(u.uTexB, 3);
     gl.uniform3fv(u.uCorB, tinta.a); gl.uniform1f(u.uMetalB, tinta.ma); gl.uniform1f(u.uMetal, tinta.mb);
     gl.uniform1f(u.uFrente, -tinta.frente); /* a frente do modelo fica no z positivo: a tinta nova entra pelo nariz */
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, est.tEnv);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, est.tEnv[tema]);
     const passe = (esp, transp) => {
       gl.uniform1f(u.uEsp, esp);
       for (const gp of grupos) {
         if (gp.transp !== transp) continue;
         gl.uniform1i(u.uMat, gp.mat);
+        if (gp.uv) { gl.uniform2fv(u.uUvMin, gp.uv[0]); gl.uniform2fv(u.uUvExt, gp.uv[1]); }
+        if (gp.tex[0]) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gp.tex[0]); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, gp.tex[1] || gp.tex[0]); gl.activeTexture(gl.TEXTURE0); }
         gl.uniform3fv(u.uCor, gp.mat === 0 ? tinta.b : gp.mat === 12 ? pinca : (COR_GRUPO[gp.nome] || [.05, .05, .05]));
         gl.bindVertexArray(gp.vao); gl.drawElements(gl.TRIANGLES, gp.n, gp.tipo, 0);
       }
     };
     passe(-1, false);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.useProgram(pf.p); gl.uniformMatrix4fv(pf.u.uVP, false, VP); gl.uniform3fv(pf.u.uFundo, fundo);
+    gl.useProgram(pf.p); gl.uniformMatrix4fv(pf.u.uVP, false, VP); gl.uniform3fv(pf.u.uFundo, fundo); gl.uniform1f(pf.u.uClaro, T.claro);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, est.tSom); gl.uniform1i(pf.u.uSombra, 1);
     gl.bindVertexArray(chao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.disable(gl.BLEND);
@@ -266,6 +309,7 @@ window.Estudio911 = function (cv, opt) {
   api.girar = graus => { cam.vg = 0; cam.alvoG = cam.g + graus; ocioso = 0; sujo = true; };
   api.redesenha = () => { sujo = true; };
   api.rolagem = d => { if (Math.abs(d - rolG) > .01) { rolG = d; sujo = true; } };
+  api.tema = nome => { if (TEMAS[nome]) { tema = nome; sujo = true; } };
   api.estado = () => ({ g: cam.g, a: cam.a });
   return api;
 };
