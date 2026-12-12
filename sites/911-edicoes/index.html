@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>911 · Edições — estudo de design GuDev</title>
-<meta name="claude:search" content="Estudo de design de um site sobre o 911: topo em tela dividida com quatro edições em estúdio, uma volta de 360 graus que gira com a rolagem e pontos que abrem detalhes de perto, a ficha técnica do GT3 RS com números em odômetro e um campo de trigo em WebGL que se abre ao passar o dedo. Visual escuro em tons de tabaco e bronze com um vermelho de lanterna. Feito pela GuDev, sem vínculo com a fabricante.">
-<meta name="description" content="Quatro edições do 911 em estúdio, uma volta de 360° e o GT3 RS em números. Estudo de design da GuDev.">
+<meta name="claude:search" content="Estudo de design de um site sobre o 911: topo em tela dividida com quatro edições em estúdio, o número 911 que vira janela para o carro e se abre com a rolagem, um túnel de fotos que voa na sua direção, cartas holográficas que mudam de brilho ao inclinar o celular, a ficha técnica do GT3 RS, um minijogo de largada com troca de marchas, um campo de trigo em WebGL que se abre ao passar o dedo e um fecho em que as letras da página caem e podem ser arremessadas. Visual escuro em tons de tabaco e bronze com um vermelho de lanterna. Feito pela GuDev, sem vínculo com a fabricante.">
+<meta name="description" content="Quatro edições do 911, túnel de fotos, cartas holográficas e um desafio de largada. Estudo de design da GuDev.">
 <meta name="theme-color" content="#140d0a">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140d0a'/%3E%3Crect x='10' y='30' width='44' height='4' rx='2' fill='%23d4271c'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Archivo";src:url(fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:"JB Mono";src:url(fonts/jetbrains-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 
 :root{
@@ -26,6 +27,7 @@
   --mono:"JB Mono",ui-monospace,monospace;
   --sans:"Instrument Sans",system-ui,sans-serif;
   --wide:"Archivo",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;background:var(--t900);-webkit-text-size-adjust:100%}
@@ -122,13 +124,6 @@ html.sem-loader #loader{display:none}
 .kicker{position:relative;padding-left:22px;font-family:var(--wide);font-stretch:112%;font-weight:400;font-size:clamp(15px,1.32vw,22px);letter-spacing:.14em;line-height:1.28;text-transform:uppercase}
 .kicker::before{content:"";position:absolute;left:0;top:.18em;bottom:.22em;width:3px;background:var(--lanterna);transform-origin:top;transform:scaleY(var(--k,1));transition:transform .9s var(--expo)}
 .painel-texto{margin-top:22px;color:var(--fumaca);font-size:clamp(13px,.9vw,15px);line-height:1.75;max-width:36ch}
-.cartao-360{margin-top:clamp(22px,4vh,40px);display:block;width:min(100%,300px)}
-.cartao-360 .qd{display:block;position:relative;aspect-ratio:16/8.4;overflow:hidden;background:#0d0907;border-radius:2px}
-.cartao-360 canvas{position:absolute;inset:0;width:100%;height:100%}
-.cartao-360 .play{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:1.5px solid rgba(239,233,225,.85);display:grid;place-items:center;backdrop-filter:blur(4px);background:rgba(18,12,9,.25);transition:transform .5s var(--expo)}
-.cartao-360:hover .play{transform:scale(1.12)}
-.cartao-360 .play svg{width:20px;height:20px}
-.cartao-360 .legenda{display:block;margin-top:12px;text-align:right;color:var(--osso)}
 .link-ficha{margin-top:clamp(22px,4.4vh,44px);color:var(--osso);font-family:var(--wide);font-stretch:112%;font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .link-ficha u{text-decoration:none;border-bottom:1px solid var(--lanterna);padding-bottom:4px}
 .painel-pe{position:relative;display:flex;align-items:center;justify-content:space-between}
@@ -163,39 +158,6 @@ html.sem-loader #loader{display:none}
 .gd-marquee-trilho span em{font-style:normal;display:inline-block;width:.9em;height:2px;vertical-align:middle;background:var(--lanterna);margin-left:.7em;box-shadow:0 0 12px rgba(212,39,28,.6)}
 .gd-marquee-trilho span.vaz{color:transparent;-webkit-text-stroke:1px rgba(239,233,225,.55)}
 
-/* ===================== 02 · ESTÚDIO 360 ===================== */
-#giro{position:relative;height:360vh;background:#1a120e}
-#giro .fixo{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 50% 46%,#3a2920 0%,#22170f 55%,#140d0a 100%)}
-#giro canvas.cena{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-#giro canvas.cena:active{cursor:grabbing}
-.giro-cab{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:clamp(80px,12vh,120px);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:24px}
-.giro-cab h2{font-family:var(--wide);font-stretch:125%;font-weight:300;font-size:clamp(34px,5.4vw,92px);letter-spacing:-.01em;line-height:.92;text-transform:uppercase}
-.giro-cab h2 b{font-weight:600;color:var(--bronze)}
-.giro-cab .mono{color:var(--fumaca);text-align:right;line-height:1.9}
-.giro-pe{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:clamp(22px,5vh,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;pointer-events:none}
-.angulo{font-family:var(--wide);font-stretch:125%;font-weight:300;font-size:clamp(40px,5vw,84px);line-height:.9;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.angulo sup{font-size:.4em;vertical-align:top;color:var(--lanterna)}
-.regua{flex:1;max-width:520px;height:30px;position:relative}
-.regua i{position:absolute;bottom:0;width:1px;height:10px;background:rgba(239,233,225,.3)}
-.regua i.mil{height:18px;background:rgba(239,233,225,.6)}
-.regua b{position:absolute;bottom:0;left:0;width:2px;height:30px;background:var(--lanterna);box-shadow:0 0 10px rgba(212,39,28,.7)}
-.dica{color:var(--fumaca);text-align:right}
-.dica kbd{font-family:inherit}
-.pino{position:absolute;z-index:4;width:44px;height:44px;margin:-22px;border-radius:50%;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .35s,transform .5s var(--expo);pointer-events:none}
-.pino.on{opacity:1;transform:none;pointer-events:auto}
-.pino::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px solid rgba(239,233,225,.9);background:rgba(18,12,9,.35);backdrop-filter:blur(3px)}
-.pino::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(212,39,28,.8);animation:pulso 2.2s var(--expo) infinite}
-.pino span{position:relative;font-family:var(--mono);font-size:11px}
-.pino em{position:absolute;left:46px;top:50%;transform:translateY(-50%);white-space:nowrap;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--osso);background:rgba(18,12,9,.6);padding:5px 9px;border-left:2px solid var(--lanterna);pointer-events:none}
-@keyframes pulso{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
-.lupa{position:absolute;inset:0;z-index:8;background:#140d0a;clip-path:circle(0px at var(--lx,50%) var(--ly,50%));visibility:hidden}
-.lupa.aberta{visibility:visible}
-.lupa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--lx) var(--ly)}
-.lupa .cartao{position:absolute;left:var(--pad);bottom:clamp(24px,6vh,60px);max-width:min(430px,calc(100% - 2*var(--pad)));background:rgba(18,12,9,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:22px 24px;border-top:2px solid var(--lanterna)}
-.lupa .cartao h3{font-family:var(--wide);font-stretch:125%;font-weight:400;letter-spacing:.12em;font-size:clamp(16px,1.4vw,22px);text-transform:uppercase}
-.lupa .cartao p{margin-top:10px;color:#c9bcb0;font-size:14px;line-height:1.65}
-.lupa .voltar{position:absolute;top:clamp(80px,12vh,110px);right:var(--pad);height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(239,233,225,.5);background:rgba(18,12,9,.4);backdrop-filter:blur(6px)}
-
 /* ===================== 03 · FICHA ===================== */
 #ficha{position:relative;padding:clamp(100px,16vh,180px) var(--pad);background:var(--t900);overflow:hidden}
 #ficha .fundo{position:absolute;inset:0;opacity:.18;background-size:cover;background-position:50% 40%;filter:grayscale(.3) contrast(1.1);mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%)}
@@ -224,7 +186,7 @@ html.sem-loader #loader{display:none}
 #campo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 #campo .reserva{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .capitulos{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(14,9,6,.5) 0%,rgba(14,9,6,.18) 38%,rgba(14,9,6,0) 60%)}
-.cap{position:absolute;left:var(--pad);top:clamp(90px,15vh,150px);max-width:min(640px,86vw);color:#f6f0e6;text-shadow:0 2px 28px rgba(10,6,3,.55)}
+.cap{opacity:0;transition:opacity .5s;position:absolute;left:var(--pad);top:clamp(90px,15vh,150px);max-width:min(640px,86vw);color:#f6f0e6;text-shadow:0 2px 28px rgba(10,6,3,.55)}
 .cap .mono{color:#e9c9a4}
 .cap h2{margin-top:14px;font-family:var(--wide);font-stretch:125%;font-weight:300;font-size:clamp(36px,5.6vw,98px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
 .cap h2 .w{display:inline-block;overflow:hidden;padding:.16em 0 .24em;margin:-.16em 0 -.24em;vertical-align:top}
@@ -232,21 +194,12 @@ html.sem-loader #loader{display:none}
 .cap.on h2 .w>span{transform:none}
 .cap p{margin-top:20px;max-width:34ch;color:#efe6da;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .9s var(--expo)}
 .cap.on p{opacity:1;transform:none}
+.cap.on{opacity:1}
 .cap.dir{left:auto;right:var(--pad);text-align:right}
 .cap.dir p{margin-left:auto}
 .campo-dica{position:absolute;z-index:2;left:50%;bottom:clamp(18px,4vh,36px);transform:translateX(-50%);color:rgba(255,246,230,.9);text-shadow:0 1px 8px rgba(0,0,0,.4);pointer-events:none;transition:opacity .6s}
 
 /* ===================== 05 · FECHO ===================== */
-#fecho{position:relative;padding:clamp(110px,18vh,200px) var(--pad) clamp(60px,10vh,110px);background:var(--t900);overflow:hidden}
-#fecho .faixa-luz{position:absolute;left:0;right:0;top:0;height:2px;background:var(--lanterna);transform:scaleX(0);transform-origin:center;box-shadow:0 0 30px 4px rgba(212,39,28,.6);transition:transform 1.4s var(--io)}
-#fecho.on .faixa-luz{transform:none}
-#fecho .mono{color:var(--lanterna)}
-#fecho h2{margin-top:20px;font-family:var(--wide);font-stretch:125%;font-weight:300;font-size:clamp(38px,6.6vw,120px);line-height:.92;letter-spacing:-.025em;text-transform:uppercase;max-width:14ch}
-#fecho h2 .w{display:inline-block;overflow:hidden;padding:.16em 0 .24em;margin:-.16em 0 -.24em;vertical-align:top}
-#fecho h2 .w>span{display:inline-block;transform:translateY(130%);transition:transform 1.05s var(--expo)}
-#fecho.on h2 .w>span{transform:none}
-#fecho p.texto{margin-top:28px;color:var(--fumaca);max-width:46ch}
-.acoes{margin-top:clamp(30px,5vh,54px);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .btn-partida{--fill:0;position:relative;isolation:isolate;height:64px;padding:0 34px;border-radius:999px;border:1.5px solid var(--osso);display:inline-flex;align-items:center;gap:14px;font-family:var(--wide);font-stretch:112%;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .btn-partida::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lanterna);transform:scaleX(var(--fill));transform-origin:left}
 .btn-partida .rpm{font-family:var(--mono);font-size:11px;color:var(--fumaca);min-width:70px;text-align:right}
@@ -272,8 +225,6 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   .painel-corpo{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px 20px;align-items:start}
   .painel-texto{grid-column:1;margin-top:14px}
   .kicker{grid-column:1}
-  .cartao-360{grid-column:2;grid-row:1/span 3;margin-top:0;width:150px}
-  .cartao-360 .legenda{font-size:10px}
   .link-ficha{grid-column:1;margin-top:14px}
   .nav{grid-template-columns:1fr auto}
   .nav-dir{color:var(--tinta);transition:color .8s}
@@ -284,24 +235,231 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   .titulo p{letter-spacing:.3em;margin-right:-.3em;font-size:10px;margin-top:10px}
   .btn-pilula{height:42px;padding:0 22px;font-size:10px;bottom:18px}
   .ficha-grade{grid-template-columns:1fr}
-  .giro-cab{flex-direction:column}
-  .giro-cab .mono{text-align:left}
-  .giro-pe{flex-wrap:wrap}
-  .regua{order:3;flex-basis:100%;max-width:none}
-  .dica{display:none}
   .btn-partida{height:58px;padding:0 22px;letter-spacing:.12em;white-space:nowrap;font-size:11px}
   .btn-partida .rpm{min-width:56px}
   footer{grid-template-columns:1fr}
-  .pino em{display:none}
 }
 @media (max-width:520px){
   .painel-corpo{grid-template-columns:minmax(0,1fr) 118px}
-  .cartao-360{width:118px}
   .kicker{font-size:14px;letter-spacing:.1em;padding-left:16px}
   .painel-texto{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+
+.ficha-titulo h2.imp{font-weight:800;letter-spacing:-.035em;line-height:.86}
+.so-toque{display:none}@media (hover:none){.so-toque{display:inline}.so-mouse{display:none}}
+
+/* ===================== 2.0 · tipografia de impacto ===================== */
+.imp{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.86}
+.imp em,.serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--bronze)}
+.imp em{font-size:1.12em;line-height:.7;padding-right:.04em}
+.vaz{color:transparent;-webkit-text-stroke:1.5px currentColor}
+.rot{display:inline-flex;align-items:center;gap:10px;color:var(--fumaca)}
+.rot b{color:var(--lanterna);font-weight:500}
+
+/* cartão do desafio no painel (o lugar do "watch video" da referência) */
+.cartao-jogo{margin-top:clamp(22px,4vh,40px);display:block;width:min(100%,300px)}
+.cartao-jogo .qd{display:block;position:relative;aspect-ratio:16/8.4;overflow:hidden;background:#0b0705;border-radius:2px;border:1px solid rgba(239,233,225,.1)}
+.cartao-jogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:.5;transform:scale(1.15)}
+.mini-leds{position:absolute;left:12%;right:12%;top:22%;display:flex;gap:4%;justify-content:center}
+.mini-leds i{flex:1;aspect-ratio:1;border-radius:50%;background:#2a1d16;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.mini-leds i.g{background:#38e07b;box-shadow:0 0 8px #38e07b}.mini-leds i.y{background:#ffc93a;box-shadow:0 0 8px #ffc93a}.mini-leds i.r{background:#ff3a2a;box-shadow:0 0 8px #ff3a2a}.mini-leds i.b{background:#5aa8ff;box-shadow:0 0 10px #5aa8ff}
+.cartao-jogo .mini-vel{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.03em;line-height:1;color:var(--osso);font-variant-numeric:tabular-nums}
+.cartao-jogo .mini-vel small{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--fumaca);margin-left:6px}
+.cartao-jogo .legenda{display:flex;justify-content:space-between;margin-top:12px;color:var(--osso)}
+.cartao-jogo .legenda b{color:var(--lanterna);font-weight:500}
+.costura{position:absolute;top:0;bottom:0;z-index:5;width:1px;background:rgba(255,255,255,.55);pointer-events:none;opacity:0}
+.costura span{position:absolute;top:50%;left:10px;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.gyro-chip{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:70px;white-space:nowrap;height:34px;padding:0 14px;border-radius:99px;background:rgba(18,12,9,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--osso);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;display:none;align-items:center;gap:8px;border:1px solid rgba(239,233,225,.25)}
+.gyro-chip.on{display:inline-flex}
+
+/* ===================== 02 · PORTAL: o 911 por dentro do número ===================== */
+#portal{position:relative;height:330vh;background:#0d0806}
+#portal .fixo{position:sticky;top:0;height:100svh;overflow:hidden}
+#portal .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;will-change:transform}
+#portal canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.portal-sombra{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,8,6,.88) 0%,rgba(13,8,6,.55) 45%,rgba(13,8,6,.1) 80%);opacity:0;pointer-events:none}
+.portal-topo{position:absolute;left:var(--pad);right:var(--pad);top:clamp(80px,12vh,120px);display:flex;justify-content:space-between;gap:20px;pointer-events:none;z-index:2}
+.portal-topo .serif{font-size:clamp(20px,2vw,32px);color:var(--osso);max-width:16ch;text-align:right;line-height:1.05}
+.portal-texto{opacity:0;position:absolute;left:var(--pad);bottom:clamp(40px,10vh,110px);max-width:min(1100px,92vw);z-index:2;pointer-events:none}
+.portal-texto h2{font-size:clamp(34px,6.2vw,112px)}
+.portal-texto h2 .w{display:inline-block;color:var(--osso);opacity:.13;transition:opacity .25s,color .4s}
+.portal-texto h2 .w.on{opacity:1}
+.portal-texto h2 .w.ouro.on{color:var(--bronze)}
+.portal-texto h2 .w.verm.on{color:var(--lanterna)}
+.portal-texto p{margin-top:24px;max-width:44ch;color:#d8cbbd;opacity:0;transform:translateY(14px);transition:opacity .8s,transform .9s var(--expo)}
+.portal-texto p.on{opacity:1;transform:none}
+.portal-dica{position:absolute;left:50%;bottom:clamp(20px,4vh,36px);transform:translateX(-50%);color:var(--fumaca);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+.portal-dica i{width:1px;height:42px;background:linear-gradient(var(--lanterna),transparent);animation:desce 1.8s var(--expo) infinite;transform-origin:top}
+@keyframes desce{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* ===================== 03 · TÚNEL DE FOTOS ===================== */
+#tunel{position:relative;height:440vh;background:#070403}
+#tunel .fixo{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
+.voo{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.voo figure{position:absolute;left:0;top:0;margin:0;will-change:transform,opacity;opacity:0;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.voo figure img{display:block;width:100%;height:100%;object-fit:cover}
+.voo figure figcaption{position:absolute;left:0;bottom:-22px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(239,233,225,.6);text-transform:uppercase;white-space:nowrap}
+.tunel-frase{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(1200px,94vw);opacity:0}
+.tunel-frase .imp{font-size:clamp(44px,9vw,170px);color:var(--osso);text-shadow:0 10px 60px rgba(0,0,0,.6)}
+.tunel-vel{position:absolute;left:var(--pad);bottom:clamp(20px,4vh,40px);z-index:3;display:flex;align-items:baseline;gap:10px;color:var(--osso)}
+.tunel-vel b{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(28px,3vw,48px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
+.tunel-cab{position:absolute;left:var(--pad);right:var(--pad);top:clamp(80px,12vh,120px);z-index:3;display:flex;justify-content:space-between;color:var(--fumaca);pointer-events:none}
+.flash{position:absolute;inset:0;z-index:4;background:radial-gradient(circle at 50% 50%,#fff3e6,#d9b28c 60%,#140d0a);opacity:0;pointer-events:none}
+
+/* ===================== 04 · COLEÇÃO HOLOGRÁFICA ===================== */
+#colecao{position:relative;padding:clamp(100px,16vh,170px) 0 clamp(80px,12vh,140px);background:radial-gradient(80% 60% at 50% 30%,#2a1c14 0%,#140d0a 60%,#0e0907 100%);overflow:hidden}
+.col-cab{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:end}
+.col-cab h2{font-size:clamp(40px,7vw,128px)}
+.col-cab p{color:var(--fumaca);max-width:40ch;justify-self:end}
+.baralho{margin-top:clamp(50px,9vh,90px);display:flex;justify-content:center;gap:clamp(14px,2vw,34px);padding:0 var(--pad);perspective:1200px}
+.holo{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;--brilho:0;--vira:0deg;position:relative;width:min(21vw,300px);aspect-ratio:5/8;transform-style:preserve-3d;cursor:pointer;flex:none;border:0;padding:0;background:none;text-align:left;color:var(--osso)}
+.holo .corpo{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--vira)));transition:transform .08s linear}
+.holo .face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08) inset}
+.holo .frente img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06) translate(calc((var(--mx) - 50%) * -.06),calc((var(--my) - 50%) * -.06))}
+.holo .folha{position:absolute;inset:0;mix-blend-mode:color-dodge;opacity:calc(.05 + var(--brilho) * .5);background:
+  repeating-linear-gradient(115deg,#ff2d55 0%,#ffcc00 6%,#34e89e 12%,#22c3ff 18%,#b44dff 24%,#ff2d55 30%),
+  repeating-radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.0) 0 6px,rgba(255,255,255,.18) 7px 8px);
+  background-size:300% 300%,100% 100%;background-position:calc(var(--mx) * 1.6) calc(var(--my) * 1.6),0 0;background-blend-mode:overlay;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,#000 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,#000 100%);filter:saturate(1.4) contrast(1.1)}
+.holo .reflexo{position:absolute;inset:0;mix-blend-mode:overlay;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.75) 0%,rgba(255,255,255,.12) 30%,transparent 60%);opacity:calc(.2 + var(--brilho) * .7)}
+.holo .selo{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.holo .selo b{display:block;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(18px,1.7vw,26px);letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.holo .selo span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.holo .num{position:absolute;top:12px;left:12px;padding:4px 7px;border-radius:4px;background:rgba(18,12,9,.55);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.holo .marca-holo{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;background:conic-gradient(from calc(var(--ry) * 6),#ff2d55,#ffcc00,#34e89e,#22c3ff,#b44dff,#ff2d55);opacity:.85;-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%);mask:radial-gradient(circle,transparent 52%,#000 54%)}
+.holo .verso{transform:rotateY(180deg);background:linear-gradient(160deg,#2a1c14,#120c09);padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.holo .verso::after{content:"";position:absolute;inset:0;mix-blend-mode:color-dodge;opacity:.13;background:repeating-linear-gradient(115deg,#ff2d55 0%,#ffcc00 6%,#34e89e 12%,#22c3ff 18%,#b44dff 24%,#ff2d55 30%);background-size:300% 300%;background-position:var(--mx) var(--my);pointer-events:none}
+.holo .verso h3{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(20px,1.9vw,30px);letter-spacing:-.02em;line-height:.95}
+.holo .verso h3 em{display:block;font-family:var(--serif);font-weight:400;text-transform:none;color:var(--bronze);font-size:1.05em;letter-spacing:0}
+.holo .verso p{font-size:13px;line-height:1.6;color:#cdbfb2}
+.holo .verso dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.holo .verso dt{color:var(--fumaca)}
+.holo .verso dd{text-align:right}
+.col-dica{margin-top:34px;text-align:center;color:var(--fumaca)}
+
+/* ===================== 05 · FICHA (2.0) ===================== */
+.grande{display:block;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(110px,19vw,330px);line-height:.8;letter-spacing:-.05em;margin-top:24px;color:transparent;-webkit-text-stroke:1.5px rgba(239,233,225,.4);
+  background:linear-gradient(90deg,var(--lanterna) 0%,#ff6a3d var(--f,0%),transparent calc(var(--f,0%) + .5%));-webkit-background-clip:text;background-clip:text;font-variant-numeric:tabular-nums}
+.grande-leg{display:flex;align-items:baseline;gap:14px;margin-top:10px}
+.grande-leg .serif{font-size:clamp(30px,3.2vw,54px);color:var(--osso)}
+
+/* ===================== 06 · LARGADA (minigame) ===================== */
+#largada{position:relative;min-height:100svh;background:#0a0605;overflow:hidden;padding:clamp(90px,13vh,130px) var(--pad) clamp(30px,5vh,50px);display:grid;grid-template-rows:auto 1fr;gap:clamp(20px,3vh,36px)}
+.jogo-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:30px;align-items:end;position:relative;z-index:2}
+.jogo-cab h2{font-size:clamp(40px,6.4vw,118px)}
+.jogo-cab ol{list-style:none;color:var(--fumaca);font-size:14px;display:grid;gap:6px;counter-reset:r;justify-self:end;max-width:40ch}
+.jogo-cab ol li{counter-increment:r;padding-left:28px;position:relative}
+.jogo-cab ol li::before{content:"0" counter(r);position:absolute;left:0;font-family:var(--mono);font-size:11px;color:var(--lanterna);top:.15em}
+.pista{position:relative;border-radius:6px;overflow:hidden;min-height:min(62svh,560px);background:#120b08;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;border:1px solid rgba(239,233,225,.08)}
+.pista .estrada{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.pista .estrada img{position:absolute;left:50%;bottom:4%;width:min(1100px,130%);transform:translateX(-50%);opacity:.95;will-change:transform}
+.pista .estrada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,5,.92) 0%,rgba(10,6,5,.35) 45%,rgba(10,6,5,.2) 70%,rgba(10,6,5,.85) 100%)}
+.riscos{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0}
+.riscos i{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(255,240,225,.7),transparent);will-change:transform}
+.painel-top{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;gap:14px;flex-wrap:wrap}
+.semaforo{display:flex;gap:8px}
+.semaforo span{width:clamp(30px,3.4vw,44px);aspect-ratio:1/2;border-radius:8px;background:#1b1210;display:grid;grid-template-rows:1fr 1fr;padding:5px;gap:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.semaforo span i{border-radius:50%;background:#2a1612;transition:background-color .05s,box-shadow .05s}
+.semaforo span.on i{background:#ff2a1c;box-shadow:0 0 18px 2px rgba(255,42,28,.8)}
+.leds{display:flex;gap:clamp(4px,.6vw,8px);align-self:center}
+.leds i{width:clamp(10px,1.2vw,16px);aspect-ratio:1;border-radius:50%;background:#2a1d16;transition:background-color .04s,box-shadow .04s}
+.leds i.g{background:#38e07b;box-shadow:0 0 12px #38e07b}.leds i.y{background:#ffc93a;box-shadow:0 0 12px #ffc93a}.leds i.r{background:#ff3a2a;box-shadow:0 0 12px #ff3a2a}
+.leds.troca i{background:#5aa8ff;box-shadow:0 0 16px #5aa8ff}
+.leds.corte i{animation:pisca .09s steps(2) infinite}
+@keyframes pisca{50%{opacity:.15}}
+.mostrador{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,4vw,60px);padding:0 20px;text-align:center;align-self:center}
+.mostrador .vel{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(84px,15vw,230px);letter-spacing:-.05em;line-height:.8;font-variant-numeric:tabular-nums;min-width:3ch;color:var(--osso);text-shadow:0 10px 50px rgba(0,0,0,.6)}
+.mostrador .lado{display:grid;gap:6px;text-align:left;padding-bottom:8px}
+.mostrador .marcha{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(40px,5vw,80px);line-height:.85;color:var(--lanterna)}
+.mostrador .lado .mono{color:var(--fumaca)}
+.conta{position:relative;margin:0 20px;height:30px}
+.conta .trilho{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:#24180f;overflow:hidden}
+.conta .zona{position:absolute;top:0;bottom:0;background:rgba(56,224,123,.35)}
+.conta .limite{position:absolute;top:0;bottom:0;right:0;background:rgba(255,42,28,.45)}
+.conta .agulha{position:absolute;top:4px;width:3px;height:22px;margin-left:-1.5px;background:var(--osso);box-shadow:0 0 12px rgba(255,255,255,.6);left:0}
+.conta .marcas{position:absolute;left:0;right:0;top:-6px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--apagado)}
+.controle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px 20px;flex-wrap:wrap}
+.btn-jogo{position:relative;height:72px;min-width:min(100%,320px);padding:0 34px;border-radius:999px;background:var(--lanterna);color:#fff;font-family:var(--wide);font-stretch:112%;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s,background-color .3s;box-shadow:0 14px 40px -10px rgba(212,39,28,.7)}
+.btn-jogo:active{transform:scale(.97)}
+.btn-jogo.espera{background:#3a2a20;box-shadow:none}
+.btn-jogo.vai{background:#38e07b;color:#08120b;box-shadow:0 14px 40px -10px rgba(56,224,123,.7)}
+.aviso{font-family:var(--wide);font-stretch:112%;font-weight:600;font-size:clamp(13px,1.2vw,17px);letter-spacing:.08em;text-transform:uppercase;min-height:1.3em}
+.aviso.bom{color:#38e07b}.aviso.mal{color:#ff6a3d}
+.recorde{color:var(--fumaca)}
+.resultado{position:absolute;inset:0;z-index:5;background:rgba(10,6,5,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.resultado.on{opacity:1;visibility:visible}
+.resultado .cx{width:min(620px,100%);text-align:center}
+.resultado .tempo{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(70px,12vw,170px);letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums}
+.resultado .tempo small{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0;font-size:.4em;color:var(--bronze)}
+.resultado h3{margin-top:10px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,3vw,44px);color:var(--osso)}
+.resultado ul{list-style:none;margin:22px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.resultado li{border:1px solid rgba(239,233,225,.14);padding:12px 8px;border-radius:4px}
+.resultado li b{display:block;font-family:var(--wide);font-stretch:112%;font-weight:700;font-size:18px;margin-top:4px}
+.resultado li span{color:var(--fumaca)}
+.resultado .ref{margin-top:16px;color:var(--fumaca);font-size:13px}
+.resultado .bts{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-linha{height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--osso);font-family:var(--wide);font-stretch:112%;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.btn-linha.cheio{background:var(--osso);color:var(--t900)}
+
+/* ===================== 07 · CAMPO (ajustes 2.0) ===================== */
+.cap h2.imp{font-weight:800}
+.cap h2 .w>em{display:inline-block;transform:translateY(130%);transition:transform 1.05s var(--expo)}
+.cap.on h2 .w>em{transform:none}
+.cap h2 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:#f1cfa3}
+
+/* ===================== 08 · FECHO: a página desmonta ===================== */
+#fecho{padding:0;background:var(--t900)}
+.mesa{position:relative;height:max(78svh,520px);overflow:hidden;padding:clamp(110px,16vh,170px) var(--pad) 0}
+.mesa .chao{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lanterna);box-shadow:0 0 30px 4px rgba(212,39,28,.55);transform:scaleX(0);transition:transform 1.4s var(--io)}
+#fecho.on .mesa .chao{transform:none}
+#fecho .mono{color:var(--lanterna)}
+#fechoTit{margin-top:20px;font-size:clamp(46px,8.4vw,156px);max-width:13ch;user-select:none;-webkit-user-select:none}
+#fechoTit .pal{display:inline-block;white-space:nowrap}
+#fechoTit .ch{display:inline-block;will-change:transform;touch-action:pan-y}
+.mesa.caiu #fechoTit .ch,.mesa.caiu .chip{cursor:grab;touch-action:none}
+.chip{position:absolute;left:0;top:0;height:44px;padding:0 18px;border-radius:99px;display:inline-flex;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:var(--osso);color:var(--t900);visibility:hidden;will-change:transform;user-select:none;-webkit-user-select:none}
+.chip.verm{background:var(--lanterna);color:#fff}.chip.bronze{background:var(--bronze);color:var(--t900)}.chip.vaz{background:transparent;color:var(--osso);border:1.5px solid var(--osso)}
+.mesa.caiu .chip{visibility:visible}
+.mesa-bts{position:absolute;right:var(--pad);top:clamp(110px,16vh,170px);display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:3}
+.mesa-bts .mono{color:var(--fumaca)!important}
+.fecho-base{padding:clamp(34px,6vh,60px) var(--pad) clamp(60px,10vh,100px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.fecho-base p.texto{color:var(--fumaca);max-width:52ch;margin:0}
+.acoes{margin-top:0}
+
+@media (max-width:900px){
+  .cartao-jogo{grid-column:2;grid-row:1/span 3;margin-top:0;width:150px}
+  .cartao-jogo .legenda{font-size:9.5px}
+  .col-cab{grid-template-columns:1fr}
+  .col-cab p{justify-self:start}
+  .baralho{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px var(--pad) 40px;scrollbar-width:none;perspective:none}
+  .baralho::-webkit-scrollbar{display:none}
+  .holo{width:min(70vw,320px);scroll-snap-align:center;perspective:1100px}
+  .jogo-cab{grid-template-columns:1fr}
+  .jogo-cab ol{justify-self:start}
+  .pista{min-height:auto}
+  .pista .estrada img{width:210%;bottom:14%}
+  .capitulos{background:linear-gradient(180deg,rgba(14,9,6,.78) 0%,rgba(14,9,6,.45) 40%,rgba(14,9,6,0) 62%)}
+  .mostrador{padding:10px 16px}
+  .controle{flex-direction:column;align-items:stretch;text-align:center}
+  .btn-jogo{width:100%}
+  .resultado ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .resultado li b{font-size:15px}
+  .portal-topo{flex-direction:column}
+  .portal-topo .serif{text-align:left}
+  .fecho-base{grid-template-columns:1fr}
+  .mesa-bts{position:static;align-items:flex-start;flex-direction:row;flex-wrap:wrap;margin-top:22px}
+  .tunel-cab .so-pc{display:none}
+}
+@media (max-width:520px){
+  .cartao-jogo{width:118px}
+  .mini-leds{top:18%;left:8%;right:8%}
+  .painel-top{padding:14px}
+  .semaforo span{width:26px;border-radius:6px;padding:4px;gap:4px}
+  .leds{gap:3px}.leds i{width:9px}
+  .chip{height:36px;padding:0 13px;font-size:10.5px}
 }
 </style>
 </head>
@@ -319,8 +477,8 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
     <span class="nav-marca so-pc" aria-hidden="true">911</span>
   </div>
   <nav class="nav-dir" aria-label="Atalhos">
-    <a href="#giro" class="mono so-pc" data-alvo>360°</a>
-    <a href="#ficha" class="mono" data-alvo>Ficha</a>
+    <a href="#colecao" class="mono so-pc" data-alvo>Coleção</a>
+    <a href="#largada" class="mono" data-alvo>Largada</a>
   </nav>
 </header>
 
@@ -329,10 +487,11 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   <p class="mono" style="color:var(--fumaca)">911 · Edições</p>
   <ol>
     <li><a href="#edicoes" data-alvo><small>01</small><span class="m"><span>Edições</span></span></a></li>
-    <li><a href="#giro" data-alvo><small>02</small><span class="m"><span>Estúdio 360°</span></span></a></li>
-    <li><a href="#ficha" data-alvo><small>03</small><span class="m"><span>Ficha do RS</span></span></a></li>
-    <li><a href="#campo" data-alvo><small>04</small><span class="m"><span>Estrada</span></span></a></li>
-    <li><a href="#fecho" data-alvo><small>05</small><span class="m"><span>Seu site</span></span></a></li>
+    <li><a href="#portal" data-alvo><small>02</small><span class="m"><span>Silhueta</span></span></a></li>
+    <li><a href="#colecao" data-alvo><small>03</small><span class="m"><span>Coleção</span></span></a></li>
+    <li><a href="#largada" data-alvo><small>04</small><span class="m"><span>Largada</span></span></a></li>
+    <li><a href="#campo" data-alvo><small>05</small><span class="m"><span>Estrada</span></span></a></li>
+    <li><a href="#fecho" data-alvo><small>06</small><span class="m"><span>Seu site</span></span></a></li>
   </ol>
   <div class="pe mono"><span>Estudo de design · GuDev</span><span>Esc fecha</span></div>
 </div>
@@ -353,6 +512,8 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
       <p class="mi"><span id="subEd">Perfil · Branco</span></p>
     </div>
     <div class="brilho" id="brilho"></div>
+    <div class="costura" id="costura"><span></span></div>
+    <button class="gyro-chip" id="gyroChip" type="button">◎ Ligar o giro do celular</button>
     <button class="aba" id="abaIndice" aria-label="Abrir índice das edições" data-alvo><span>Descubra <b>as edições</b></span></button>
     <a class="btn-pilula" href="#fecho" data-alvo>Quero um site assim</a>
   </div>
@@ -360,9 +521,9 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
     <div class="painel-corpo" id="painelCorpo">
       <h2 class="kicker"><span class="m"><span id="kick1">Feito para</span></span><span class="m"><span id="kick2">o tempo de volta</span></span></h2>
       <p class="painel-texto"><span class="m"><span id="textoEd"></span></span></p>
-      <a class="cartao-360" href="#giro" data-alvo>
-        <span class="qd"><canvas id="mini360" aria-hidden="true"></canvas><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 0 1 14.5-4.6M20 12a8 8 0 0 1-14.5 4.6"/><path d="M18.8 3.6v3.9h-3.9M5.2 20.4v-3.9h3.9"/></svg></span></span>
-        <span class="legenda mono">Ver em 360°</span>
+      <a class="cartao-jogo" href="#largada" data-alvo aria-label="Ir para o desafio: largada perfeita">
+        <span class="qd"><img src="img/giro-03.webp" alt=""><span class="mini-leds" id="miniLeds"></span><span class="mini-vel"><span id="miniVel">0</span><small>km/h</small></span></span>
+        <span class="legenda mono"><span>Desafio</span><b>Largada perfeita →</b></span>
       </a>
       <a class="link-ficha link-linha" href="#ficha" data-alvo><u>Conheça a ficha do RS</u></a>
     </div>
@@ -380,38 +541,62 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 
 <!-- faixa que acelera com a rolagem -->
 <div class="faixa-vel" aria-hidden="true">
-  <div class="gd-marquee-trilho"><span>911<em></em></span><span class="vaz">GT3 RS<em></em></span><span>Desde 1963<em></em></span><span class="vaz">9.000 rpm<em></em></span><span>Boxer de 6<em></em></span><span class="vaz">Estúdio 360°<em></em></span></div>
+  <div class="gd-marquee-trilho"><span>911<em></em></span><span class="vaz">GT3 RS<em></em></span><span>Desde 1963<em></em></span><span class="vaz">9.000 rpm<em></em></span><span>Boxer de 6<em></em></span><span class="vaz">525 cv<em></em></span></div>
 </div>
 
-<!-- 02 · ESTÚDIO 360 -->
-<section id="giro" aria-label="Estúdio 360°">
+<!-- 02 · PORTAL: o carro mora dentro do número -->
+<section id="portal" aria-label="A silhueta do 911">
   <div class="fixo">
-    <canvas class="cena" id="cena360" role="img" aria-label="O 911 em estúdio, girando. Role ou arraste para dar a volta."></canvas>
-    <div class="giro-cab">
-      <h2><span class="m"><span>Dê a</span></span><span class="m"><span><b>volta.</b></span></span></h2>
-      <p class="mono">[ 02 ] Estúdio 360°<br>Dez vistas · uma volta<br>Toque nos pontos</p>
+    <img class="foto" id="portalFoto" src="img/giro-03.webp" alt="911 GT3 bronze de perfil, em estúdio escuro.">
+    <canvas id="portalCv" aria-hidden="true"></canvas>
+    <div class="portal-sombra" id="portalSombra"></div>
+    <div class="portal-topo" id="portalTopo">
+      <p class="mono rot"><b>[ 02 ]</b> A silhueta</p>
+      <p class="serif">O carro mora dentro do número.</p>
     </div>
-    <div id="pinos"></div>
-    <div class="giro-pe">
-      <div class="angulo" aria-live="off"><span id="graus">000</span><sup>°</sup></div>
-      <div class="regua" id="regua"><b id="reguaAg"></b></div>
-      <p class="dica mono">Role ou arraste · ← →</p>
+    <div class="portal-texto">
+      <h2 class="imp" id="portalFrase">Mesma <span data-c="ouro">silhueta</span> desde <span data-c="verm">1963.</span> Uma linha só, do teto ao motor.</h2>
+      <p id="portalP">Mudaram o motor, os faróis, a asa e a lanterna. O desenho de lado continua o mesmo. É assim que se reconhece um 911 de longe.</p>
     </div>
-    <div class="lupa" id="lupa" role="dialog" aria-modal="false" aria-labelledby="lupaTit" aria-hidden="true">
-      <img id="lupaImg" alt="">
-      <button class="voltar mono" id="lupaVoltar" data-alvo>Voltar à volta ↺</button>
-      <div class="cartao"><p class="mono" id="lupaNum" style="color:var(--lanterna)"></p><h3 id="lupaTit"></h3><p id="lupaTxt"></p></div>
-    </div>
+    <p class="portal-dica mono" id="portalDica"><span>Role pra entrar</span><i></i></p>
   </div>
 </section>
 
-<!-- 03 · FICHA -->
+<!-- 03 · TÚNEL DE FOTOS -->
+<section id="tunel" aria-label="Túnel de fotos do 911">
+  <div class="fixo" id="tunelFixo">
+    <div class="voo" id="voo"></div>
+    <div class="tunel-cab mono"><span class="rot"><b>[ 03 ]</b> Ensaio</span><span class="so-pc">Arraste o mouse · role pra acelerar</span></div>
+    <div class="tunel-frase"><p class="imp">Cada <em>ângulo.</em></p></div>
+    <div class="tunel-frase"><p class="imp">Cada <em>detalhe.</em></p></div>
+    <div class="tunel-frase"><p class="imp">Um carro <em>só.</em></p></div>
+    <div class="tunel-vel mono" aria-hidden="true"><b id="tunelVel">0</b>km/h na rolagem</div>
+    <div class="flash" id="tunelFlash"></div>
+  </div>
+</section>
+
+<!-- 04 · COLEÇÃO HOLOGRÁFICA -->
+<section id="colecao" aria-labelledby="colTit">
+  <div class="col-cab">
+    <div>
+      <p class="mono rot"><b>[ 04 ]</b> Coleção</p>
+      <h2 class="imp" id="colTit" style="margin-top:18px">Quatro <em>edições.</em><br>Uma de cada.</h2>
+    </div>
+    <p>Cartas de colecionador com folha holográfica. <span class="so-toque">Incline o celular</span><span class="so-mouse">Passe o mouse</span> pra ver o brilho correr e toque pra virar a carta.</p>
+  </div>
+  <div class="baralho" id="baralho"></div>
+  <p class="col-dica mono" id="colDica">Toque numa carta pra virar</p>
+</section>
+
+<!-- 05 · FICHA -->
 <section id="ficha" aria-labelledby="fichaTit">
   <div class="fundo" style="background-image:url(img/close-15.webp)"></div>
   <div class="ficha-grade">
     <div class="ficha-titulo">
-      <p class="mono">[ 03 ] Ficha · 992 GT3 RS</p>
-      <h2 id="fichaTit"><span class="m"><span>Os números</span></span><span class="m"><span>do RS.</span></span></h2>
+      <p class="mono">[ 05 ] Ficha · 992 GT3 RS</p>
+      <h2 id="fichaTit" class="imp" style="font-size:clamp(38px,5vw,84px)"><span class="m"><span>Os números</span></span><span class="m"><span>do <em>RS.</em></span></span></h2>
+      <span class="grande" id="grande" aria-hidden="true">525</span>
+      <div class="grande-leg"><span class="serif">cavalos,</span><span class="mono" style="color:var(--fumaca)">aspirado · 8.500 rpm</span></div>
       <p>Aspirado, seis cilindros contrapostos e uma asa maior que o teto. Os dados são os de fábrica, divulgados pela Porsche no lançamento.</p>
     </div>
     <div>
@@ -430,29 +615,93 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   </div>
 </section>
 
-<!-- 04 · CAMPO -->
+<!-- 06 · LARGADA (minigame) -->
+<section id="largada" aria-labelledby="jogoTit">
+  <div class="jogo-cab">
+    <div>
+      <p class="mono rot"><b>[ 06 ]</b> Desafio</p>
+      <h2 class="imp" id="jogoTit" style="margin-top:18px">Largada <em>perfeita.</em></h2>
+    </div>
+    <ol>
+      <li>Espere as cinco luzes apagarem e toque. Antes disso, queima a largada.</li>
+      <li>Troque de marcha quando as luzes do painel ficarem azuis.</li>
+      <li>Chegue aos 100 km/h. A fábrica faz em 3,2 s.</li>
+    </ol>
+  </div>
+  <div class="pista" id="pista">
+    <div class="estrada"><img id="pistaCarro" src="img/giro-03.webp" alt=""></div>
+    <div class="riscos" id="riscos"></div>
+    <div class="painel-top">
+      <div class="semaforo" id="semaforo" aria-hidden="true"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div>
+      <div class="leds" id="leds" aria-hidden="true"></div>
+    </div>
+    <div>
+      <div class="mostrador">
+        <div class="vel" id="jVel" aria-hidden="true">0</div>
+        <div class="lado"><span class="marcha" id="jMarcha">N</span><span class="mono" id="jRpm">0 rpm</span><span class="mono">km/h</span></div>
+      </div>
+      <div class="conta" aria-hidden="true">
+        <div class="marcas"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+        <div class="trilho"><span class="zona" id="jZona"></span><span class="limite" style="left:99%"></span></div>
+        <span class="agulha" id="jAgulha"></span>
+      </div>
+    </div>
+    <div class="controle">
+      <p class="aviso" id="jAviso" aria-live="polite">Pronto quando você estiver.</p>
+      <button class="btn-jogo" id="jBtn" type="button" data-alvo>Começar</button>
+      <p class="mono recorde" id="jRecorde">Recorde: —</p>
+    </div>
+    <div class="resultado" id="jRes" role="dialog" aria-labelledby="jResTit" aria-hidden="true">
+      <div class="cx">
+        <p class="mono" style="color:var(--fumaca)">Seu 0 a 100</p>
+        <p class="tempo"><span id="jTempo">0,00</span><small> s</small></p>
+        <h3 id="jResTit">—</h3>
+        <ul>
+          <li><span class="mono">Reação</span><b id="jReac">—</b></li>
+          <li><span class="mono">1ª troca</span><b id="jT1">—</b></li>
+          <li><span class="mono">2ª troca</span><b id="jT2">—</b></li>
+        </ul>
+        <p class="ref">Simulação com câmbio de 3 marchas. A Porsche declara 0 a 100 km/h em 3,2 s para o GT3 RS.</p>
+        <div class="bts"><button class="btn-linha cheio" id="jDeNovo" type="button" data-alvo>Tentar de novo</button><a class="btn-linha" href="#campo" data-alvo style="display:inline-flex;align-items:center">Seguir viagem ↓</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · CAMPO -->
 <section id="campo" aria-label="O 911 na estrada, entre o trigo">
   <div class="fixo">
     <img class="reserva" id="campoReserva" src="img/trigo.webp" alt="911 preto parado na estrada, entre um campo de trigo, visto de trás." >
     <canvas id="campoGL" aria-hidden="true"></canvas>
     <div class="capitulos">
-      <div class="cap" data-de="0" data-ate=".36"><p class="mono">[ 04 ] Fora do estúdio</p><h2 data-palavras>Onde ele mora de verdade.</h2><p>Passe o dedo no trigo. Ele abre caminho.</p></div>
-      <div class="cap dir" data-de=".38" data-ate=".7"><p class="mono">Lanterna de ponta a ponta</p><h2 data-palavras>A luz que você vê indo embora.</h2><p>Na geração 992, a lanterna atravessa a traseira inteira numa faixa só.</p></div>
-      <div class="cap" data-de=".72" data-ate="1.1"><p class="mono">Um desenho, seis décadas</p><h2 data-palavras>Mesma silhueta desde 1963.</h2><p>O teto desce em uma linha só até o motor, atrás. É assim que se reconhece um 911 de longe.</p></div>
+      <div class="cap" data-de="0" data-ate=".36"><p class="mono">[ 07 ] Fora do estúdio</p><h2 class="imp" data-palavras>Onde ele <em>mora</em> de verdade.</h2><p>Passe o dedo no trigo da frente. Ele abre caminho.</p></div>
+      <div class="cap dir" data-de=".38" data-ate=".7"><p class="mono">Lanterna de ponta a ponta</p><h2 class="imp" data-palavras>A luz que você vê <em>indo embora.</em></h2><p>Na geração 992, a lanterna atravessa a traseira inteira numa faixa só.</p></div>
+      <div class="cap" data-de=".72" data-ate="1.1"><p class="mono">Um desenho, seis décadas</p><h2 class="imp" data-palavras>O resto é <em>estrada.</em></h2><p>Seis cilindros atrás, tração atrás e um teto que desce numa linha só.</p></div>
     </div>
     <p class="campo-dica mono" id="campoDica">Passe o dedo no trigo</p>
   </div>
 </section>
 
-<!-- 05 · FECHO -->
+<!-- 08 · FECHO: a página desmonta -->
 <section id="fecho" aria-labelledby="fechoTit">
-  <span class="faixa-luz"></span>
-  <p class="mono">[ 05 ] GuDev · Sites que vendem.</p>
-  <h2 id="fechoTit" data-palavras>Sua loja merece uma vitrine assim.</h2>
-  <p class="texto">Este site é um estudo de design. Se você tem revenda, oficina, estética automotiva ou qualquer comércio, a gente faz o seu, com o seu produto e o mesmo cuidado.</p>
-  <div class="acoes">
-    <button class="btn-partida" id="partida" type="button" data-done="Abrindo o WhatsApp" data-alvo><span data-hold-label>Segure pra dar a partida</span><span class="rpm" id="rpmBtn" aria-hidden="true">0 rpm</span></button>
-    <a class="link-zap" id="linkZap" href="#" target="_blank" rel="noopener" data-alvo>ou chame direto no WhatsApp</a>
+  <div class="mesa" id="mesa">
+    <p class="mono">[ 08 ] GuDev · Sites que vendem.</p>
+    <h2 id="fechoTit" class="imp">Sua loja merece uma vitrine assim.</h2>
+    <div class="mesa-bts">
+      <button class="btn-linha" id="desmontar" type="button" data-alvo>Desmontar a página</button>
+      <span class="mono" id="mesaDica">Pegue uma letra e jogue</span>
+    </div>
+    <div id="chips" aria-hidden="true">
+      <span class="chip verm">GT3 RS</span><span class="chip">9.000 rpm</span><span class="chip bronze">525 cv</span><span class="chip vaz">Desde 1963</span><span class="chip">Boxer de 6</span><span class="chip bronze">Tabaco</span><span class="chip vaz">0 a 100 · 3,2 s</span><span class="chip verm">911</span>
+    </div>
+    <span class="chao"></span>
+  </div>
+  <div class="fecho-base">
+    <p class="texto">Este site é um estudo de design. Se você tem revenda, oficina, estética automotiva ou qualquer comércio, a gente faz o seu, com o seu produto e o mesmo cuidado.</p>
+    <div class="acoes">
+      <button class="btn-partida" id="partida" type="button" data-done="Abrindo o WhatsApp" data-alvo><span data-hold-label>Segure pra dar a partida</span><span class="rpm" id="rpmBtn" aria-hidden="true">0 rpm</span></button>
+      <a class="link-zap" id="linkZap" href="#" target="_blank" rel="noopener" data-alvo>ou chame direto no WhatsApp</a>
+    </div>
   </div>
 </section>
 </main>
@@ -465,6 +714,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
+<script src="js/matter.min.js"></script>
 <script src="js/gudev-motion-kit.js"></script>
 <script src="js/site.js"></script>
 </body>

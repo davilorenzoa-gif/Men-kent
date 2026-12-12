@@ -1,8 +1,9 @@
-/* 911 · Edições — estudo de design GuDev (12/12/2026)
- * Topo em tela dividida (ref. Black Badge, Dribbble) com os tempos do MotionSites "Car Configurator";
- * Estúdio 360 com as vistas da folha; ficha com odômetro (React Bits CountUp, kit GuDev);
- * campo de trigo em WebGL que abre no dedo. Método de máscara, curvas e Lenis do Profitize "Rastro".
- * Tudo escrito do zero. */
+/* 911 · Edições 2.0 — estudo de design GuDev (12/12/2026)
+ * Topo em tela dividida (ref. Black Badge, Dribbble) com os tempos do MotionSites "Car Configurator"
+ * e a costura com rótulo + arrasto 0,35x do MotionSites "Lookbook"; portal no número 911; túnel de fotos;
+ * cartas holográficas (React Bits TiltedCard reescrito); ficha com odômetro (CountUp, kit GuDev);
+ * minijogo de largada; trigo em WebGL só no primeiro plano; fecho que desmonta (React Bits FallingText
+ * reescrito, Matter.js MIT). Método de máscara, curvas e Lenis do Profitize "Rastro". Tudo escrito do zero. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -12,7 +13,10 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINO = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const TOQUE = matchMedia('(hover: none)').matches;
 const root = document.documentElement;
+const mob = () => innerWidth <= 900;
+const visivel = (el, cb, margem = '0px') => new IntersectionObserver(([e]) => cb(e.isIntersecting), { threshold: 0, rootMargin: margem }).observe(el);
 
 /* ---------------- DADOS · TROQUE AQUI ---------------- */
 const WHATS = '5511964650141';
@@ -20,23 +24,24 @@ const MSG = 'Oi! Vi o estudo "911 · Edições" da GuDev e quero um site assim p
 const ED = [
   { img: 'img/e1-perfil.webp', titulo: 'GT3 RS', sub: 'Perfil · Branco', k1: 'Feito para', k2: 'o tempo de volta',
     txt: 'Perfil limpo, asa em pescoço de cisne e pinças amarelas. O GT3 RS é o 911 da geração 992 pensado para a pista, com placa para a rua.',
-    fundo: '#dde4ee', tinta: '#161a21', pos: '50% 40%', mpos: '50% 46%' },
+    fundo: '#dde4ee', tinta: '#161a21', pos: '50% 40%', mpos: '50% 46%', cor: 'Branco' },
   { img: 'img/e2-farol.webp', titulo: '992', sub: 'Farol · Estúdio', k1: 'Quatro pontos', k2: 'de luz',
     txt: 'O farol redondo está no 911 desde 1963. Dentro dele, a geração 992 desenha a assinatura de quatro pontos em LED.',
-    fundo: '#3f1a0b', tinta: '#f3ece3', pos: '50% 74%', mpos: '40% 70%' },
+    fundo: '#3f1a0b', tinta: '#f3ece3', pos: '50% 74%', mpos: '40% 70%', cor: 'Areia' },
   { img: 'img/e3-tabaco.webp', titulo: 'Tabaco', sub: 'Coupé · Couro caramelo', k1: 'Bronze por fora,', k2: 'caramelo por dentro',
     txt: 'Pintura bronze, bancos concha em couro caramelo e o teto descendo numa linha só até o motor, atrás.',
-    fundo: '#2e1d13', tinta: '#f3ece3', pos: '50% 66%', mpos: '42% 62%' },
+    fundo: '#2e1d13', tinta: '#f3ece3', pos: '50% 66%', mpos: '42% 62%', cor: 'Bronze' },
   { img: 'img/e4-frente.webp', titulo: 'GT3', sub: 'De frente · Estúdio', k1: 'Dois faróis,', k2: 'uma silhueta',
     txt: 'Capô com duas entradas de ar, faróis redondos e o para-choque rente ao chão. De frente, ninguém confunde um 911.',
-    fundo: '#24161a', tinta: '#f3ece3', pos: '50% 64%', mpos: '50% 62%' },
+    fundo: '#24161a', tinta: '#f3ece3', pos: '50% 64%', mpos: '50% 62%', cor: 'Bronze' },
 ];
-const GIRO = Array.from({ length: 10 }, (_, i) => `img/giro-${String(i).padStart(2, '0')}.webp`);
-const PINOS = [
-  { vista: 0, x: .262, y: .49, num: '01', tit: 'Farol de quatro pontos', img: 'img/close-13.webp', txt: 'LED com a assinatura de quatro pontos da geração 992. O desenho redondo é o mesmo desde o primeiro 911, de 1963.' },
-  { vista: 3, x: .775, y: .62, num: '02', tit: 'Roda e freio', img: 'img/close-14.webp', txt: 'Rodas com porca central, como nos carros de corrida, e a pinça do freio aparecendo entre os raios.' },
-  { vista: 4, x: .74, y: .32, num: '03', tit: 'Asa em pescoço de cisne', img: 'img/close-15.webp', txt: 'A asa é presa por cima. Assim o ar passa limpo pela face de baixo, que é a que mais trabalha.' },
-  { vista: 5, x: .5, y: .465, num: '04', tit: 'Lanterna de ponta a ponta', img: 'img/close-16.webp', txt: 'Uma faixa de luz atravessando a traseira inteira: a marca da geração 992 vista de trás.' },
+const TUNEL = [
+  ['img/close-13.webp', 'Farol de quatro pontos'], ['img/giro-00.webp', 'Três quartos, frente'], ['img/e1-perfil.webp', 'GT3 RS · branco'],
+  ['img/close-14.webp', 'Porca central'], ['img/giro-04.webp', 'Asa em pescoço de cisne'], ['img/giro-03.webp', 'De lado'],
+  ['img/close-16.webp', 'Lanterna inteira'], ['img/e3-tabaco.webp', 'Tabaco'], ['img/giro-06.webp', 'Traseira'],
+  ['img/close-15.webp', 'Asa'], ['img/giro-01.webp', 'Frente baixa'], ['img/trigo.webp', 'Na estrada'],
+  ['img/giro-08.webp', 'Três quartos, trás'], ['img/e2-farol.webp', 'Farol'], ['img/giro-02.webp', 'Três quartos'],
+  ['img/giro-07.webp', 'Perfil, trás'], ['img/e4-frente.webp', 'GT3 de frente'], ['img/giro-05.webp', 'Quase de trás'], ['img/giro-09.webp', 'Volta completa'],
 ];
 const zap = `https://wa.me/${WHATS}?text=${encodeURIComponent(MSG)}`;
 $('#linkZap').href = zap;
@@ -50,10 +55,10 @@ const carregar = src => cache[src] || (cache[src] = new Promise(res => {
 }));
 
 /* ---------------- LOADER: a faixa da lanterna enche com o carregamento real ---------------- */
-const essenciais = [ED[0].img, ...GIRO.slice(0, 3)];
-const resto = [...ED.slice(1).map(e => e.img), ...GIRO.slice(3), 'img/trigo.webp'];
+const essenciais = [ED[0].img, 'img/giro-03.webp'];
+const resto = [...new Set([...ED.slice(1).map(e => e.img), ...TUNEL.map(t => t[0])])].filter(s => !essenciais.includes(s));
 let feitos = 0; const total = essenciais.length + resto.length;
-const tudo = [...essenciais, ...resto].map(s => carregar(s).then(r => { feitos++; return r; }));
+[...essenciais, ...resto].forEach(s => carregar(s).then(() => feitos++));
 const fontes = document.fonts ? document.fonts.ready : Promise.resolve();
 
 function rodarLoader() {
@@ -65,7 +70,7 @@ function rodarLoader() {
     const passo = now => {
       const real = (prontoFontes ? .15 : 0) + .85 * (feitos / total);
       const tempo = (now - t0) / 1000;
-      const alvo = tempo > 6.5 ? 1 : Math.min(real, tempo / 1.3); // nunca antes de 1,3 s, nunca mais de 6,5 s
+      const alvo = tempo > 6.5 ? 1 : Math.min(real, tempo / 1.3);
       mostrado += (alvo - mostrado) * (1 - Math.exp(-1 / 60 / .12));
       if (alvo >= 1 && mostrado > .995) mostrado = 1;
       faixa.style.setProperty('--p', mostrado.toFixed(4));
@@ -93,28 +98,55 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const h = a.getAttribute('href'); if (h.length < 2) return;
   e.preventDefault(); fecharMenu(); irPara(h);
 }));
+/* progresso de uma seção presa (0 no topo, 1 no fim) */
+const progresso = (sec, cb) => ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: s => cb(s.progress), onRefresh: s => cb(s.progress) });
 
-/* ---------------- texto em letras / palavras ---------------- */
+/* ---------------- texto em letras / palavras (preserva <em>) ---------------- */
 function letras(el, texto) {
   el.innerHTML = '';
   const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = texto; el.appendChild(sr);
   const cs = [];
   for (const ch of texto) {
     const w = document.createElement('span'); w.className = 'mi'; w.setAttribute('aria-hidden', 'true');
-    const c = document.createElement('span'); c.className = 'c'; c.textContent = ch === ' ' ? ' ' : ch;
+    const c = document.createElement('span'); c.className = 'c'; c.textContent = ch === ' ' ? '\u00a0' : ch;
     w.appendChild(c); el.appendChild(w); cs.push(c);
   }
   return cs;
 }
 function palavras(el) {
-  const t = el.textContent.trim(); el.setAttribute('aria-label', t); el.textContent = '';
-  t.split(/\s+/).forEach((p, i, a) => {
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  const partes = [];
+  [...el.childNodes].forEach(n => {
+    const em = n.nodeType === 1 && n.tagName === 'EM';
+    (n.textContent || '').split(/\s+/).filter(Boolean).forEach(p => partes.push({ p, em }));
+  });
+  el.textContent = '';
+  partes.forEach(({ p, em }, i) => {
     const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-    const s = document.createElement('span'); s.textContent = p; s.style.transitionDelay = (i * .06) + 's';
-    w.appendChild(s); el.appendChild(w); if (i < a.length - 1) el.appendChild(document.createTextNode(' '));
+    const s = document.createElement(em ? 'em' : 'span'); s.textContent = p; s.style.transitionDelay = (i * .06) + 's';
+    w.appendChild(s); el.appendChild(w); if (i < partes.length - 1) el.appendChild(document.createTextNode(' '));
   });
 }
 $$('[data-palavras]').forEach(palavras);
+
+/* =====================================================================
+ * GIRO DO CELULAR: o site mexe quando o celular inclina
+ * ===================================================================== */
+const giro = { x: 0, y: 0, ativo: false };
+{ let b0 = null;
+  const ouvir = () => addEventListener('deviceorientation', e => {
+    if (e.gamma == null || e.beta == null) return;
+    if (b0 === null) b0 = e.beta;
+    b0 += (e.beta - b0) * .004; /* volta devagar pro jeito que a pessoa segura */
+    giro.x = clamp(e.gamma / 28, -1, 1); giro.y = clamp((e.beta - b0) / 28, -1, 1); giro.ativo = true;
+  });
+  const chip = $('#gyroChip');
+  const DOE = window.DeviceOrientationEvent;
+  if (TOQUE && DOE && typeof DOE.requestPermission === 'function') {
+    chip.classList.add('on');
+    chip.addEventListener('click', () => DOE.requestPermission().then(r => { if (r === 'granted') { ouvir(); chip.classList.remove('on'); } else chip.textContent = 'Giro bloqueado no aparelho'; }).catch(() => chip.classList.remove('on')));
+  } else if (TOQUE && DOE) ouvir();
+}
 
 /* =====================================================================
  * 01 · EDIÇÕES — tela dividida, troca com cortina medida (MotionSites)
@@ -123,11 +155,10 @@ const palco = $('#palco');
 const WIPE = [[0, 0], [.03, .03], [.086, .26], [.157, .53], [.229, .68], [.3, .77], [.371, .85], [.443, .895], [.57, .945], [.72, .975], [1, 1]];
 const easeWipe = t => { for (let i = 1; i < WIPE.length; i++) if (t <= WIPE[i][0]) { const [a, va] = WIPE[i - 1], [b, vb] = WIPE[i]; return va + (vb - va) * (t - a) / (b - a); } return 1; };
 let atual = 0, ocupado = false, fila = null;
-const mob = () => innerWidth <= 900;
 
 function camada(i) {
   const c = document.createElement('div'); c.className = 'camada';
-  const px = document.createElement('div'); px.className = 'px'; px.style.cssText = 'position:absolute;inset:-2%;will-change:transform';
+  const px = document.createElement('div'); px.className = 'px'; px.style.cssText = 'position:absolute;inset:-3%;will-change:transform';
   const im = document.createElement('img'); im.src = ED[i].img; im.alt = `${ED[i].titulo}, ${ED[i].sub.toLowerCase()}`; im.decoding = 'async';
   im.style.setProperty('--pos', mob() ? ED[i].mpos : ED[i].pos);
   px.appendChild(im); c.appendChild(px);
@@ -144,7 +175,6 @@ let charsTitulo = letras($('#tituloEd'), ED[0].titulo);
 $('#subEd').textContent = ED[0].sub;
 $('#kick1').textContent = ED[0].k1; $('#kick2').textContent = ED[0].k2; $('#textoEd').textContent = ED[0].txt;
 
-/* índice */
 const lista = $('#listaIndice');
 ED.forEach((e, i) => {
   const b = document.createElement('button'); b.className = 'item'; b.dataset.alvo = '';
@@ -155,9 +185,10 @@ ED.forEach((e, i) => {
 function marcarIndice() { $$('#listaIndice .item').forEach((b, i) => b.setAttribute('aria-current', i === atual)); }
 marcarIndice();
 
+const costura = $('#costura');
 function trocar(prox, dir) {
   prox = (prox + ED.length) % ED.length;
-  if (prox === atual && !ocupado) return;
+  if (prox === atual && !ocupado) { gsap.to(camAtual, { x: 0, rotate: 0, duration: .7, ease: 'expo.out' }); return; }
   if (ocupado) { fila = prox; return; }
   if (dir === undefined) dir = prox > atual ? 1 : -1;
   ocupado = true;
@@ -168,12 +199,16 @@ function trocar(prox, dir) {
   aplicarCores(prox);
   const tl = gsap.timeline({ onComplete: () => { antiga.remove(); ocupado = false; if (fila !== null) { const f = fila; fila = null; trocar(f); } } });
   const D = REDUZ ? .01 : 1;
-  /* cortina e carro entrando (1,4 s na tabela medida; 1,8 s outCubic no deslize) */
   tl.fromTo(nova, { clipPath: de }, { clipPath: 'inset(0 0 0 0)', duration: 1.4 * D, ease: easeWipe }, 0)
     .fromTo(img, { x: slide, scale: 1.06 }, { x: 0, scale: 1, duration: 1.8 * D, ease: 'power3.out' }, 0)
     .to(imgVelha, { x: -slide * .22, scale: 1.04, filter: 'brightness(.55)', duration: 1.4 * D, ease: easeWipe }, 0)
     .fromTo('#brilho', { xPercent: dir > 0 ? 70 : -70 }, { xPercent: dir > 0 ? -70 : 70, duration: 1.3 * D, ease: 'power2.inOut' }, .05);
-  /* título sai letra a letra e entra de novo */
+  /* costura com rótulo correndo junto da cortina (Lookbook, MotionSites) */
+  costura.querySelector('span').textContent = `${String(prox + 1).padStart(2, '0')} — ${ED[prox].titulo.toUpperCase()}`;
+  costura.querySelector('span').style.left = dir > 0 ? '10px' : 'auto';
+  costura.querySelector('span').style.right = dir > 0 ? 'auto' : '10px';
+  tl.fromTo(costura, { left: dir > 0 ? W : 0, opacity: 1 }, { left: dir > 0 ? 0 : W, duration: 1.4 * D, ease: easeWipe }, 0)
+    .to(costura, { opacity: 0, duration: .25 }, 1.15 * D);
   tl.to(charsTitulo, { yPercent: -130, duration: .38 * D, ease: 'power3.in', stagger: .02 }, 0)
     .to('#subEd', { yPercent: -130, duration: .35 * D, ease: 'power3.in' }, 0)
     .add(() => {
@@ -182,7 +217,6 @@ function trocar(prox, dir) {
       gsap.fromTo(charsTitulo, { yPercent: 130 }, { yPercent: 0, duration: 1.05 * D, ease: 'expo.out', stagger: .045 });
       gsap.fromTo('#subEd', { yPercent: 130 }, { yPercent: 0, duration: .9 * D, ease: 'expo.out', delay: .12 });
     }, .45);
-  /* painel: linhas saem, trocam, entram pela máscara */
   const linhas = ['#kick1', '#kick2', '#textoEd'];
   tl.to(linhas, { yPercent: -110, opacity: 0, duration: .35 * D, ease: 'power3.in', stagger: .04 }, 0)
     .to('.kicker', { '--k': 0, duration: .3 * D, ease: 'power3.in' }, 0)
@@ -199,27 +233,43 @@ function trocar(prox, dir) {
 }
 $('#prox').addEventListener('click', () => trocar(atual + 1, 1));
 $('#ant').addEventListener('click', () => trocar(atual - 1, -1));
-/* arrastar / deslizar no palco */
-{ let x0 = null, y0 = 0;
-  palco.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; x0 = e.clientX; y0 = e.clientY; });
-  addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) dx < 0 ? trocar(atual + 1, 1) : trocar(atual - 1, -1); });
+/* arrastar: o carro segue a 0,35x com leve giro; passou de 70 px, troca (números do Lookbook) */
+{ let x0 = null, y0 = 0, dx = 0, horizontal = null;
+  palco.addEventListener('pointerdown', e => { if (e.target.closest('a,button') || ocupado) return; x0 = e.clientX; y0 = e.clientY; dx = 0; horizontal = null; });
+  addEventListener('pointermove', e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0; const dy = e.clientY - y0;
+    if (horizontal === null && Math.hypot(dx, dy) > 6) horizontal = Math.abs(dx) > Math.abs(dy);
+    if (horizontal) gsap.set(camAtual, { x: dx * .35, rotate: dx * .004 });
+  }, { passive: true });
+  const soltar = () => {
+    if (x0 === null) return; x0 = null;
+    if (horizontal && Math.abs(dx) > 70) dx < 0 ? trocar(atual + 1, 1) : trocar(atual - 1, -1);
+    else gsap.to(camAtual, { x: 0, rotate: 0, duration: .7, ease: 'expo.out' });
+  };
+  addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
 }
-/* parallax leve no mouse (só com mouse) */
-if (FINO && !REDUZ) {
+/* parallax: mouse no computador, inclinação no celular */
+if (!REDUZ) {
   const alvo = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
-  palco.addEventListener('pointermove', e => { const r = palco.getBoundingClientRect(); alvo.x = (e.clientX - r.left) / r.width - .5; alvo.y = (e.clientY - r.top) / r.height - .5; });
-  palco.addEventListener('pointerleave', () => { alvo.x = alvo.y = 0; });
+  if (FINO) {
+    palco.addEventListener('pointermove', e => { const r = palco.getBoundingClientRect(); alvo.x = (e.clientX - r.left) / r.width - .5; alvo.y = (e.clientY - r.top) / r.height - .5; });
+    palco.addEventListener('pointerleave', () => { alvo.x = alvo.y = 0; });
+  }
   gsap.ticker.add((t, dtms) => {
+    if (scrollY > innerHeight * 1.2) return;
+    if (giro.ativo) { alvo.x = giro.x * .5; alvo.y = giro.y * .5; }
     const k = 1 - Math.exp(-(dtms / 1000) / .35);
     cur.x += (alvo.x - cur.x) * k; cur.y += (alvo.y - cur.y) * k;
-    $$('.px', palco).forEach(p => { p.style.translate = `${(-cur.x * 18).toFixed(2)}px ${(-cur.y * 12).toFixed(2)}px`; });
+    $$('.px', palco).forEach(p => { p.style.translate = `${(-cur.x * 22).toFixed(2)}px ${(-cur.y * 14).toFixed(2)}px`; });
+    $('.titulo', palco).style.translate = `${(cur.x * 10).toFixed(2)}px ${(cur.y * 6).toFixed(2)}px`;
   });
 }
 
 /* índice + menu */
 const indice = $('#indice'), veu = $('#veu'), menu = $('#menu');
 function abrirIndice() { indice.classList.add('aberto'); veu.classList.add('on'); indice.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); setTimeout(() => $('#listaIndice .item').focus(), 300); }
-function fecharIndice() { indice.classList.remove('aberto'); veu.classList.remove('on'); indice.setAttribute('aria-hidden', 'true'); lenis && lenis.start(); }
+function fecharIndice() { if (!indice.classList.contains('aberto')) return; indice.classList.remove('aberto'); veu.classList.remove('on'); indice.setAttribute('aria-hidden', 'true'); lenis && lenis.start(); }
 $('#abaIndice').addEventListener('click', abrirIndice);
 $('#fechaIndice').addEventListener('click', fecharIndice);
 veu.addEventListener('click', fecharIndice);
@@ -228,311 +278,557 @@ function fecharMenu() { if (!menu.classList.contains('aberto')) return; menu.cla
 $('#abreMenu').addEventListener('click', abrirMenu);
 $('#fechaMenu').addEventListener('click', fecharMenu);
 
-/* nav: some ao descer, volta ao subir; fora do topo vira clara */
 { const nav = $('#nav'), faixa = $('.nav-faixa'); let ult = 0;
   const upd = y => {
     const fora = y > innerHeight * .8;
     nav.classList.toggle('rolou', fora); faixa.classList.toggle('on', fora);
     nav.classList.toggle('mostra', fora && y < ult);
-    if (fora) { nav.querySelector('.nav-esq').style.color = 'var(--osso)'; nav.querySelector('.nav-dir').style.color = 'var(--osso)'; }
-    else { nav.querySelector('.nav-esq').style.color = ''; nav.querySelector('.nav-dir').style.color = ''; }
+    nav.querySelector('.nav-esq').style.color = fora ? 'var(--osso)' : '';
+    nav.querySelector('.nav-dir').style.color = fora ? 'var(--osso)' : '';
     ult = y;
   };
   lenis ? lenis.on('scroll', e => upd(e.scroll)) : addEventListener('scroll', () => upd(scrollY), { passive: true });
 }
 
 /* teclado */
-const heroVisivel = () => scrollY < innerHeight * .6;
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { fecharMenu(); fecharIndice(); fecharLupa(); return; }
+  if (e.key === 'Escape') { fecharMenu(); fecharIndice(); return; }
   if (menu.classList.contains('aberto') || indice.classList.contains('aberto')) return;
   if (/input|textarea/i.test(document.activeElement.tagName)) return;
-  if (heroVisivel()) {
+  if (scrollY < innerHeight * .6) {
     if (e.key === 'ArrowRight') trocar(atual + 1, 1);
     if (e.key === 'ArrowLeft') trocar(atual - 1, -1);
-  } else if (giroVisivel) {
-    if (e.key === 'ArrowRight') { giroArr -= 1; }
-    if (e.key === 'ArrowLeft') { giroArr += 1; }
   }
 });
 
-/* ---------------- mini 360 no painel (o "watch video" da referência) ---------------- */
-let giroImgs = [];
-Promise.all(GIRO.map(carregar)).then(ims => { giroImgs = ims; });
-{ const cv = $('#mini360'), ctx = cv.getContext('2d'); let vis = true;
-  new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(cv);
+/* mini painel do desafio no cartão do topo: as luzes de troca sobem e o número corre */
+{ const leds = $('#miniLeds'), vel = $('#miniVel'); const N = 10;
+  for (let i = 0; i < N; i++) leds.appendChild(document.createElement('i'));
+  const is = [...leds.children]; let vis = true; visivel(leds, v => vis = v);
   const t0 = performance.now();
   const quadro = now => {
     requestAnimationFrame(quadro);
-    if (!vis || !giroImgs.length || !giroImgs[0]) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth * dpr, h = cv.clientHeight * dpr;
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    const a = REDUZ ? 0 : ((now - t0) / 700) % GIRO.length, i0 = Math.floor(a), f = smooth(.55, 1, a - i0);
-    desenhaVista(ctx, w, h, i0, f, 1.15, 0);
+    if (!vis) return;
+    const c = REDUZ ? .7 : ((now - t0) / 2600) % 1, r = smooth(0, .82, c);
+    const azul = c > .82 && c < .95 && Math.floor(now / 90) % 2 === 0;
+    is.forEach((el, i) => { el.className = azul ? 'b' : r * N > i + .3 ? (i < 4 ? 'g' : i < 7 ? 'y' : 'r') : ''; });
+    vel.textContent = Math.round(c < .95 ? c / .95 * 100 : 100);
   };
   requestAnimationFrame(quadro);
 }
-function desenhaVista(ctx, w, h, i0, f, zoom, borrao) {
-  const A = giroImgs[i0 % GIRO.length], B = giroImgs[(i0 + 1) % GIRO.length];
-  if (!A) return;
-  const ar = A.width / A.height;
-  let dw = w * zoom, dh = dw / ar; if (dh < h * zoom * .98) { dh = h * zoom; dw = dh * ar; }
-  const x = (w - dw) / 2, y = (h - dh) / 2;
-  const sh = dw * .022;
-  ctx.globalAlpha = 1; ctx.drawImage(A, x - f * sh, y, dw, dh);
-  if (borrao > 0) { ctx.globalAlpha = .16 * borrao; ctx.drawImage(A, x - f * sh - borrao * sh, y, dw, dh); ctx.drawImage(A, x - f * sh + borrao * sh, y, dw, dh); }
-  if (B && f > 0) { ctx.globalAlpha = f; ctx.drawImage(B, x + (1 - f) * sh, y, dw, dh); }
-  ctx.globalAlpha = 1;
-  return { x, y, dw, dh };
+
+/* =====================================================================
+ * 02 · PORTAL — o carro mora dentro do "911"; a rolagem atravessa o número
+ * ===================================================================== */
+{ const sec = $('#portal'), cv = $('#portalCv'), ctx = cv.getContext('2d'), foto = $('#portalFoto');
+  const sombra = $('#portalSombra'), topo = $('#portalTopo'), dica = $('#portalDica'), pTxt = $('#portalP');
+  const frase = $('#portalFrase');
+  /* palavras que acendem (ScrollReveal do React Bits, refeito): as marcadas ganham cor */
+  const ws = [];
+  { const partes = [];
+    [...frase.childNodes].forEach(n => (n.textContent || '').split(/\s+/).filter(Boolean).forEach(p => partes.push({ p, c: n.nodeType === 1 ? n.dataset.c : '' })));
+    frase.setAttribute('aria-label', frase.textContent.replace(/\s+/g, ' ').trim()); frase.textContent = '';
+    partes.forEach(({ p, c }, i) => { const s = document.createElement('span'); s.className = 'w' + (c ? ' ' + c : ''); s.setAttribute('aria-hidden', 'true'); s.textContent = p; frase.appendChild(s); ws.push(s); if (i < partes.length - 1) frase.appendChild(document.createTextNode(' ')); });
+  }
+  let W = 0, H = 0, dpr = 1, fs = 100, base = 0, px = 0, py = 0, prog = 0, pronto = false;
+  const fonte = s => `900 ${s}px Archivo, system-ui, sans-serif`;
+  const layout = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if ('fontStretch' in ctx) ctx.fontStretch = 'expanded';
+    ctx.font = fonte(100);
+    const m = ctx.measureText('911'), larg = m.width, alto = m.actualBoundingBoxAscent || 72;
+    fs = Math.min(100 * W * (W < 700 ? .94 : .84) / larg, 100 * H * .56 / alto);
+    ctx.font = fonte(fs);
+    const capH = alto * fs / 100;
+    base = H / 2 + capH / 2 + H * .02;
+    /* ponto de mergulho: o meio da haste do último "1", achado nos pixels */
+    const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+    const o = off.getContext('2d'); if ('fontStretch' in o) o.fontStretch = 'expanded';
+    o.font = fonte(fs); o.textAlign = 'center'; o.fillStyle = '#000'; o.fillText('911', W / 2, base);
+    const total = o.measureText('911').width, x1 = W / 2 - total / 2 + o.measureText('91').width, x2 = x1 + o.measureText('1').width;
+    const yLinha = Math.round(base - capH * .42);
+    const dados = o.getImageData(0, yLinha, off.width, 1).data;
+    let melhor = [0, 0], ini = -1;
+    for (let x = Math.floor(x1); x <= Math.ceil(x2) + 1; x++) {
+      const cheio = x < off.width && dados[x * 4 + 3] > 128;
+      if (cheio && ini < 0) ini = x;
+      if (!cheio && ini >= 0) { if (x - ini > melhor[1] - melhor[0]) melhor = [ini, x]; ini = -1; }
+    }
+    px = melhor[1] > melhor[0] ? (melhor[0] + melhor[1]) / 2 : (x1 + x2) / 2; py = yLinha;
+    pronto = true; desenhar(prog);
+  };
+  const desenhar = p => {
+    if (!pronto) return;
+    const e = REDUZ ? (p > .5 ? 1 : 0) : smooth(.06, .55, p);
+    const s = Math.exp(Math.log(110) * e * e);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0d0806'; ctx.fillRect(0, 0, W, H);
+    ctx.translate(px, py); ctx.scale(s, s); ctx.translate(-px, -py);
+    ctx.font = fonte(fs); ctx.textAlign = 'center';
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillText('911', W / 2, base);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.lineWidth = 1.2 / s; ctx.strokeStyle = `rgba(212,39,28,${.85 * (1 - e)})`; ctx.strokeText('911', W / 2, base);
+    cv.style.opacity = 1 - smooth(.5, .57, p);
+    foto.style.transform = `scale(${(1.3 - .3 * e).toFixed(4)}) translateX(${((1 - e) * -2).toFixed(2)}%)`;
+    sombra.style.opacity = smooth(.56, .68, p);
+    topo.style.opacity = 1 - smooth(.18, .32, p);
+    dica.style.opacity = 1 - smooth(.02, .08, p);
+    const acesas = smooth(.6, .9, p) * ws.length;
+    ws.forEach((w, i) => w.classList.toggle('on', i < acesas));
+    pTxt.classList.toggle('on', p > .86);
+    frase.parentNode.style.opacity = smooth(.5, .6, p);
+  };
+  fontes.then(layout); addEventListener('resize', () => { if (pronto) layout(); });
+  progresso(sec, p => { prog = p; desenhar(p); });
 }
 
 /* =====================================================================
- * 02 · ESTÚDIO 360 — a rolagem dá uma volta, o arrasto soma
+ * 03 · TÚNEL DE FOTOS — a rolagem voa por dentro do ensaio
  * ===================================================================== */
-let giroVisivel = false, giroArr = 0;
-{ const sec = $('#giro'), cv = $('#cena360'), ctx = cv.getContext('2d');
-  const graus = $('#graus'), ag = $('#reguaAg'), regua = $('#regua');
-  for (let i = 0; i <= 36; i++) { const t = document.createElement('i'); if (i % 9 === 0) t.className = 'mil'; t.style.left = (i / 36 * 100) + '%'; regua.appendChild(t); }
-  const N = GIRO.length;
-  let pScroll = 0, a = 0, arr = 0, vel = 0, rect = null;
-  ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: s => { pScroll = s.progress; } });
-  new IntersectionObserver(([e]) => { giroVisivel = e.isIntersecting; if (!e.isIntersecting) fecharLupa(); }, { threshold: 0 }).observe(sec);
-  /* arrastar */
-  let arrastando = false, xa = 0;
-  cv.addEventListener('pointerdown', e => { arrastando = true; xa = e.clientX; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (!arrastando) return; arr -= (e.clientX - xa) / (cv.clientWidth * .5) * 2.4; xa = e.clientX; });
-  cv.addEventListener('pointerup', () => { arrastando = false; arr = Math.round(arr); });
-  cv.addEventListener('pointercancel', () => { arrastando = false; });
-  /* pinos */
-  const caixa = $('#pinos');
-  const pinosEl = PINOS.map((p, i) => {
-    const b = document.createElement('button'); b.className = 'pino'; b.dataset.alvo = '';
-    b.setAttribute('aria-label', `${p.tit}: ver de perto`); b.innerHTML = `<span>${p.num}</span><em>${p.tit}</em>`;
-    b.addEventListener('click', () => abrirLupa(p, b)); caixa.appendChild(b); carregar(p.img);
-    return b;
-  });
-  let ultimo = performance.now();
+{ const sec = $('#tunel'), fixo = $('#tunelFixo'), voo = $('#voo'), flash = $('#tunelFlash'), velEl = $('#tunelVel');
+  const frases = $$('.tunel-frase', sec);
+  let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
+  const N = 40, SP = 470, LONGE = 4400;
+  const cartas = [];
+  for (let i = 0; i < N; i++) {
+    const [src, leg] = TUNEL[(i * 7) % TUNEL.length];
+    const fig = document.createElement('figure');
+    const im = document.createElement('img'); im.src = src; im.alt = ''; im.decoding = 'async'; im.loading = 'eager';
+    const cap = document.createElement('figcaption'); cap.textContent = `${String(i % 19 + 1).padStart(2, '0')} · ${leg}`;
+    fig.append(im, cap); voo.appendChild(fig);
+    const ang = i * 2.39996 + rnd() * .5, raio = .5 + rnd() * .35;
+    cartas.push({ fig, src, z0: -i * SP - 200, ang, raio, w: 0, h: 0, x: 0, y: 0 });
+  }
+  const medir = () => {
+    const W = fixo.clientWidth, H = fixo.clientHeight, m = W < 700;
+    cartas.forEach(c => carregar(c.src).then(im => {
+      const ar = im ? im.width / im.height : 1.6;
+      c.w = (ar > 1 ? (m ? .66 : .32) : (m ? .4 : .17)) * W; c.h = c.w / ar;
+      c.x = Math.cos(c.ang) * c.raio * W * (m ? .42 : .5) - c.w / 2;
+      c.y = Math.sin(c.ang) * c.raio * H * .42 - c.h / 2;
+      c.fig.style.width = c.w + 'px'; c.fig.style.height = c.h + 'px';
+    }));
+  };
+  medir(); addEventListener('resize', medir);
+  let p = 0, ps = 0, vis = false, ult = 0, vel = 0;
+  progresso(sec, v => p = v);
+  const alvoO = { x: 0, y: 0 }, o = { x: 0, y: 0 };
+  if (FINO) sec.addEventListener('pointermove', e => { alvoO.x = e.clientX / innerWidth - .5; alvoO.y = e.clientY / innerHeight - .5; });
+  visivel(sec, v => { vis = v; if (v) { ult = performance.now(); requestAnimationFrame(quadro); } });
   const quadro = now => {
+    if (!vis) return;
     requestAnimationFrame(quadro);
-    const dt = Math.min(.05, (now - ultimo) / 1000); ultimo = now;
-    if (!giroVisivel && Math.abs(vel) < .01) return;
-    if (!giroImgs.length || !giroImgs[0]) return;
-    arr += (giroArr - 0) ; giroArr = 0;
-    const alvo = pScroll * N + arr;
-    const antes = a;
-    a += (alvo - a) * (REDUZ ? 1 : 1 - Math.exp(-dt / .09));
-    vel = (a - antes) / Math.max(dt, 1e-3);
-    const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    ctx.clearRect(0, 0, w, h);
-    const am = ((a % N) + N) % N, i0 = Math.floor(am), f = REDUZ ? Math.round(am - i0) : smooth(.12, .88, am - i0);
-    const zoom = mob() ? 1.32 : Math.min(1, (h / w) * 1.8 * .98 / 1) * 1;
-    const r = desenhaQuadro(w, h, i0, f, clamp(Math.abs(vel) / 6, 0, 1));
-    rect = r && { x: r.x / dpr, y: r.y / dpr, w: r.dw / dpr, h: r.dh / dpr, sh: r.sh / dpr };
-    const deg = Math.round(am / N * 360) % 360;
-    graus.textContent = String(deg).padStart(3, '0');
-    ag.style.transform = `translateX(${(am / N) * regua.clientWidth}px)`;
-    /* pinos visíveis perto da vista deles */
-    PINOS.forEach((p, i) => {
-      let d = Math.abs(am - p.vista); d = Math.min(d, N - d);
-      const on = d < .28 && rect && Math.abs(vel) < 3;
-      const el = pinosEl[i];
-      el.classList.toggle('on', !!on);
-      if (rect) { el.style.left = (rect.x + p.x * rect.w) + 'px'; el.style.top = (rect.y + p.y * rect.h) + 'px'; }
+    const dt = Math.min(.05, (now - ult) / 1000); ult = now;
+    const antes = ps;
+    ps += (p - ps) * (REDUZ ? 1 : 1 - Math.exp(-dt / .12));
+    vel += ((Math.abs(ps - antes) / Math.max(dt, 1e-3)) - vel) * .1;
+    if (giro.ativo) { alvoO.x = giro.x * .5; alvoO.y = giro.y * .5; }
+    o.x += (alvoO.x - o.x) * .06; o.y += (alvoO.y - o.y) * .06;
+    fixo.style.perspectiveOrigin = `${50 + o.x * 30}% ${50 + o.y * 24}%`;
+    const cz = ps * (N * SP + 400);
+    voo.style.transform = `rotateZ(${(ps * 24 - 6).toFixed(2)}deg)`;
+    cartas.forEach(c => {
+      const z = c.z0 + cz;
+      if (z > 860 || z < -LONGE) { if (c.on) { c.fig.style.visibility = 'hidden'; c.on = false; } return; }
+      if (!c.on) { c.fig.style.visibility = 'visible'; c.on = true; }
+      const a = smooth(-LONGE, -LONGE + 1200, z) * (1 - smooth(560, 820, z));
+      c.fig.style.opacity = a.toFixed(3);
+      c.fig.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,${z.toFixed(1)}px)`;
+    });
+    frases.forEach((f, i) => {
+      const c = .17 + i * .3, d = Math.abs(ps - c);
+      const a = 1 - smooth(.06, .13, d);
+      f.style.opacity = a.toFixed(3);
+      f.style.transform = `translate(-50%,-50%) scale(${(.82 + (ps - c + .13) * 1.3).toFixed(3)})`;
+      f.style.filter = `blur(${((1 - a) * 8).toFixed(1)}px)`;
+    });
+    velEl.textContent = Math.min(299, Math.round(vel * 900));
+    flash.style.opacity = smooth(.93, 1, ps).toFixed(3);
+  };
+}
+
+/* =====================================================================
+ * 04 · COLEÇÃO — cartas holográficas (TiltedCard do React Bits, reescrito com folha)
+ * ===================================================================== */
+{ const bar = $('#baralho');
+  const cartas = ED.map((e, i) => {
+    const b = document.createElement('button'); b.className = 'holo'; b.type = 'button'; b.dataset.alvo = '';
+    b.setAttribute('aria-label', `Carta ${i + 1} de 4: ${e.titulo}, ${e.sub}. Toque pra virar.`);
+    b.innerHTML = `<span class="corpo">
+      <span class="face frente"><img src="${e.img}" alt="" style="object-position:${e.mpos}"><span class="folha"></span><span class="reflexo"></span>
+        <span class="num">${String(i + 1).padStart(2, '0')} / 04</span><span class="marca-holo"></span>
+        <span class="selo"><span><b>${e.titulo}</b><span>${e.sub}</span></span><span>911</span></span></span>
+      <span class="face verso"><span><span class="mono" style="color:var(--lanterna)">Edição ${String(i + 1).padStart(2, '0')}</span>
+        <h3 style="margin-top:12px">${e.k1} <em>${e.k2}</em></h3></span><p>${e.txt}</p>
+        <dl><dt>Cor</dt><dd>${e.cor}</dd><dt>Vista</dt><dd>${e.sub.split(' · ')[0]}</dd><dt>Folha</dt><dd>Holográfica</dd></dl></span>
+    </span>`;
+    bar.appendChild(b);
+    const st = { el: b, rx: 0, ry: 0, mx: 50, my: 50, br: 0, arx: 0, ary: 0, amx: 50, amy: 50, abr: 0, dentro: false, vira: 0, i };
+    if (FINO) {
+      b.addEventListener('pointermove', ev => { const r = b.getBoundingClientRect(); const u = (ev.clientX - r.left) / r.width, v = (ev.clientY - r.top) / r.height; st.ary = (u - .5) * 26; st.arx = -(v - .5) * 22; st.amx = u * 100; st.amy = v * 100; st.abr = 1; st.dentro = true; });
+      b.addEventListener('pointerleave', () => { st.arx = st.ary = 0; st.amx = st.amy = 50; st.abr = 0; st.dentro = false; });
+    }
+    b.addEventListener('click', () => { st.vira = st.vira ? 0 : 180; gsap.to(b, { '--vira': st.vira + 'deg', duration: .9, ease: 'expo.out' }); $('#colDica').textContent = st.vira ? 'Toque de novo pra desvirar' : 'Toque numa carta pra virar'; });
+    return st;
+  });
+  if (!mob()) cartas.forEach((c, i) => { c.el.style.translate = `0 ${Math.abs(i - 1.5) * 18}px`; c.el.style.rotate = `${(i - 1.5) * 3}deg`; });
+  gsap.from(cartas.map(c => c.el), { yPercent: 40, opacity: 0, rotateX: -30, duration: 1.3, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: bar, start: 'top 85%' } });
+  gsap.from('#colTit', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#colecao', start: 'top 70%' } });
+  let vis = false, t0 = performance.now();
+  visivel(bar, v => { vis = v; if (v) requestAnimationFrame(loop); }, '100px');
+  const loop = now => {
+    if (!vis) return;
+    requestAnimationFrame(loop);
+    const t = (now - t0) / 1000;
+    cartas.forEach(c => {
+      if (!c.dentro) {
+        if (giro.ativo) { c.ary = giro.x * 22; c.arx = -giro.y * 18; c.amx = 50 + giro.x * 50; c.amy = 50 + giro.y * 50; c.abr = Math.min(1, Math.hypot(giro.x, giro.y) * 1.6); }
+        else if (!FINO && !REDUZ) { const f = t * .9 + c.i * 1.3; c.ary = Math.sin(f) * 12; c.arx = Math.cos(f * .8) * 8; c.amx = 50 + Math.sin(f) * 45; c.amy = 50 + Math.cos(f * .8) * 40; c.abr = .6; }
+      }
+      const k = REDUZ ? 1 : .12;
+      c.rx += (c.arx - c.rx) * k; c.ry += (c.ary - c.ry) * k; c.mx += (c.amx - c.mx) * k; c.my += (c.amy - c.my) * k; c.br += (c.abr - c.br) * k;
+      const s = c.el.style;
+      s.setProperty('--rx', c.rx.toFixed(2) + 'deg'); s.setProperty('--ry', c.ry.toFixed(2) + 'deg');
+      s.setProperty('--mx', c.mx.toFixed(1) + '%'); s.setProperty('--my', c.my.toFixed(1) + '%'); s.setProperty('--brilho', c.br.toFixed(3));
     });
   };
-  function desenhaQuadro(w, h, i0, f, borrao) {
-    const A = giroImgs[i0], B = giroImgs[(i0 + 1) % N];
-    const ar = A.width / A.height;
-    let dw, dh;
-    if (mob()) { dw = w * 1.62; dh = dw / ar; }
-    else { dw = Math.min(w * .98, h * .9 * ar); dh = dw / ar; }
-    const x = (w - dw) / 2, y = (h - dh) / 2 + h * (mob() ? .02 : .04);
-    const sh = dw * .02;
-    ctx.globalAlpha = 1; ctx.drawImage(A, x - f * sh, y, dw, dh);
-    if (borrao > .05) { ctx.globalAlpha = .18 * borrao; ctx.drawImage(A, x - f * sh - borrao * sh * 1.5, y, dw, dh); ctx.drawImage(A, x - f * sh + borrao * sh * 1.5, y, dw, dh); }
-    if (B && f > 0) { ctx.globalAlpha = f; ctx.drawImage(B, x + (1 - f) * sh, y, dw, dh); }
-    ctx.globalAlpha = 1;
-    return { x, y, dw, dh, sh };
-  }
-  cv.style.maskImage = cv.style.webkitMaskImage = 'radial-gradient(ellipse 58% 62% at 50% 54%, #000 62%, transparent 100%)';
-  requestAnimationFrame(quadro);
 }
-
-/* lupa: o disco abre do ponto tocado (tabela de raio do MotionSites, em escala log) */
-const RAIO = [[0, 9], [.07, 14], [.15, 19], [.22, 25], [.28, 29], [.37, 38], [.43, 62], [.52, 110], [.58, 200], [.65, 330]];
-const raioEm = t => { t = clamp(t, 0, .65); for (let i = 1; i < RAIO.length; i++) if (t <= RAIO[i][0]) { const [a, va] = RAIO[i - 1], [b, vb] = RAIO[i]; const k = (t - a) / (b - a); return Math.exp(Math.log(va) + (Math.log(vb) - Math.log(va)) * k); } return 330; };
-let lupaAberta = false, lupaAnim = 0;
-function abrirLupa(p, el) {
-  const lupa = $('#lupa'), fixo = $('#giro .fixo').getBoundingClientRect(), r = el.getBoundingClientRect();
-  const lx = r.left + r.width / 2 - fixo.left, ly = r.top + r.height / 2 - fixo.top;
-  lupa.style.setProperty('--lx', lx + 'px'); lupa.style.setProperty('--ly', ly + 'px');
-  $('#lupaImg').src = p.img; $('#lupaImg').alt = p.tit;
-  $('#lupaNum').textContent = `[ ${p.num} ] De perto`; $('#lupaTit').textContent = p.tit; $('#lupaTxt').textContent = p.txt;
-  lupa.classList.add('aberta'); lupa.setAttribute('aria-hidden', 'false'); lupaAberta = true;
-  const max = Math.hypot(Math.max(lx, fixo.width - lx), Math.max(ly, fixo.height - ly)) * 1.05;
-  const img = $('#lupaImg'); cancelAnimationFrame(lupaAnim);
-  const t0 = performance.now(), dur = REDUZ ? 1 : 650;
-  const passo = now => {
-    const t = clamp((now - t0) / dur, 0, 1) * .65, v = raioEm(t);
-    lupa.style.clipPath = `circle(${(v / 330 * max).toFixed(1)}px at ${lx}px ${ly}px)`;
-    img.style.transform = `scale(${Math.pow(Math.max(1, 330 / v), .45).toFixed(3)})`;
-    if (t < .65) lupaAnim = requestAnimationFrame(passo);
-    else { lupa.style.clipPath = 'none'; $('#lupaVoltar').focus({ preventScroll: true }); }
-  };
-  lupaAnim = requestAnimationFrame(passo);
-}
-function fecharLupa() {
-  if (!lupaAberta) return; lupaAberta = false;
-  const lupa = $('#lupa'), lx = parseFloat(lupa.style.getPropertyValue('--lx')), ly = parseFloat(lupa.style.getPropertyValue('--ly'));
-  const fixo = $('#giro .fixo').getBoundingClientRect();
-  const max = Math.hypot(Math.max(lx, fixo.width - lx), Math.max(ly, fixo.height - ly)) * 1.05;
-  cancelAnimationFrame(lupaAnim);
-  const t0 = performance.now(), dur = REDUZ ? 1 : 480;
-  const passo = now => {
-    const k = clamp((now - t0) / dur, 0, 1), t = (1 - k) * .65, v = raioEm(t);
-    lupa.style.clipPath = `circle(${(k >= 1 ? 0 : v / 330 * max).toFixed(1)}px at ${lx}px ${ly}px)`;
-    if (k < 1) lupaAnim = requestAnimationFrame(passo); else { lupa.classList.remove('aberta'); lupa.setAttribute('aria-hidden', 'true'); }
-  };
-  lupaAnim = requestAnimationFrame(passo);
-}
-$('#lupaVoltar').addEventListener('click', fecharLupa);
 
 /* =====================================================================
- * 03 · FICHA — odômetro (CountUp do React Bits, kit GuDev) + fios que se desenham
+ * 05 · FICHA — odômetro + o 525 que enche de vermelho na rolagem
  * ===================================================================== */
 $$('#tabela [data-count]').forEach(el => GD.counter(el));
 GD.inView($('#tabela'), d => { if (d) $('#tabela').classList.add('on'); }, { threshold: .2 });
 gsap.from('#fichaTit .m>span', { yPercent: 130, duration: 1.05, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#ficha', start: 'top 70%' } });
-
-/* faixa na velocidade da rolagem (ScrollVelocity, kit) */
+ScrollTrigger.create({ trigger: '#grande', start: 'top 85%', end: 'bottom 35%', onUpdate: s => $('#grande').style.setProperty('--f', (s.progress * 100).toFixed(1) + '%') });
 GD.marquee($('.faixa-vel'), { vel: 46 });
-gsap.from('#giro .giro-cab .m>span', { yPercent: 130, duration: 1.05, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#giro', start: 'top 60%' } });
 
 /* =====================================================================
- * 04 · CAMPO — trigo em WebGL na frente da foto; o dedo abre caminho
+ * 06 · LARGADA — luzes, reação, troca na luz azul, 0 a 100
+ * ===================================================================== */
+{ const btn = $('#jBtn'), aviso = $('#jAviso'), velEl = $('#jVel'), marchaEl = $('#jMarcha'), rpmEl = $('#jRpm');
+  const agulha = $('#jAgulha'), ledsEl = $('#leds'), luzes = $$('#semaforo span'), carro = $('#pistaCarro');
+  const res = $('#jRes'), riscos = $('#riscos'), sec = $('#largada');
+  const RPM_MAX = 9000, JANELA = [8500, 8950];
+  $('#jZona').style.cssText = `left:${JANELA[0] / RPM_MAX * 100}%;width:${(JANELA[1] - JANELA[0]) / RPM_MAX * 100}%`;
+  for (let i = 0; i < 15; i++) ledsEl.appendChild(document.createElement('i'));
+  const leds = [...ledsEl.children];
+  for (let i = 0; i < 18; i++) { const r = document.createElement('i'); r.style.top = (8 + Math.random() * 84) + '%'; r.style.width = (60 + Math.random() * 180) + 'px'; r.dataset.x = Math.random(); riscos.appendChild(r); }
+  const rs = [...riscos.children];
+  /* câmbio de 3 marchas calibrado: trocas a ~8.750 rpm dão 3,2 s, o número de fábrica */
+  const K = [0, 163.6, 100, 72], A = [0, 52.4, 34.3, 24.2];
+  const torque = r => r > 8000 ? 1 - (r - 8000) / 1000 * .55 : clamp(.6 + .4 * (r - 3500) / 4000, .6, 1);
+  let estado = 'pronto', timers = [], tApagou = 0, reac = 0, v = 0, g = 0, rpm = 0, tSim = 0, troca = 0, corte = false, trocas = [], ultimo = 0, raf = 0;
+  let recorde = null; try { recorde = parseFloat(localStorage.getItem('gudev-911-largada')) || null; } catch (e) {}
+  const fmt = (n, d = 2) => n.toFixed(d).replace('.', ',');
+  const mostrarRecorde = () => { $('#jRecorde').textContent = recorde ? `Recorde: ${fmt(recorde)} s` : 'Recorde: —'; };
+  mostrarRecorde();
+  const limpar = () => { timers.forEach(clearTimeout); timers = []; };
+  const rotulo = (t, cls = '') => { btn.textContent = t; btn.className = 'btn-jogo ' + cls; };
+  const dizer = (t, cls = '') => { aviso.textContent = t; aviso.className = 'aviso ' + cls; };
+  const pintarPainel = () => {
+    velEl.textContent = Math.floor(v);
+    marchaEl.textContent = g ? g : 'N';
+    rpmEl.textContent = Math.round(rpm / 10) * 10 + ' rpm';
+    agulha.style.left = clamp(rpm / RPM_MAX, 0, 1) * 100 + '%';
+    const na = g && g < 3 && rpm >= JANELA[0] && rpm <= JANELA[1];
+    ledsEl.classList.toggle('troca', !!na && Math.floor(performance.now() / 70) % 2 === 0);
+    ledsEl.classList.toggle('corte', corte);
+    leds.forEach((el, i) => { el.className = rpm >= 6000 + i * (2400 / 14) ? (i < 5 ? 'g' : i < 10 ? 'y' : 'r') : ''; });
+  };
+  const zerar = () => { limpar(); cancelAnimationFrame(raf); v = 0; g = 0; rpm = 0; tSim = 0; troca = 0; corte = false; trocas = []; luzes.forEach(l => l.classList.remove('on')); riscos.style.opacity = 0; carro.style.transform = ''; pintarPainel(); };
+  const comecar = () => {
+    zerar(); res.classList.remove('on'); res.setAttribute('aria-hidden', 'true');
+    estado = 'luzes'; rotulo('Espere as luzes…', 'espera'); dizer('Não toque antes de apagarem.');
+    g = 1; rpm = 3200;
+    luzes.forEach((l, i) => timers.push(setTimeout(() => { l.classList.add('on'); rpm = 3200 + i * 500; pintarPainel(); }, 700 * (i + 1))));
+    timers.push(setTimeout(() => { luzes.forEach(l => l.classList.remove('on')); estado = 'vai'; tApagou = performance.now(); rotulo('VAI!', 'vai'); dizer('Agora!', 'bom'); }, 700 * 5 + 600 + Math.random() * 1600));
+    const vibra = () => { if (estado !== 'luzes' && estado !== 'vai') return; rpm = 5600 + Math.random() * 500; pintarPainel(); carro.style.transform = `translate(-50%, ${(Math.random() - .5) * 1.4}px)`; timers.push(setTimeout(vibra, 60)); };
+    timers.push(setTimeout(vibra, 700 * 5));
+  };
+  const largar = () => {
+    reac = performance.now() - tApagou;
+    estado = 'corrida'; rotulo('Trocar marcha', ''); dizer(`Reação: ${Math.round(reac)} ms`, reac < 250 ? 'bom' : '');
+    ultimo = performance.now(); raf = requestAnimationFrame(passo);
+  };
+  let filaTroca = false, noCorte = 0;
+  const trocar = () => {
+    if (g >= 3) return;
+    if (troca > 0) { filaTroca = true; return; }
+    const r = rpm, cortou = corte;
+    trocas.push(cortou ? 'Corte' : Math.round(r / 10) * 10);
+    if (cortou || r > JANELA[1]) dizer('Tarde: bateu no corte.', 'mal');
+    else if (r >= JANELA[0]) dizer('Troca perfeita.', 'bom');
+    else dizer(`Cedo demais: ${Math.round(r).toLocaleString('pt-BR')} rpm.`, 'mal');
+    g++; troca = .08; corte = false;
+    if (g === 3) rotulo('Segura até 100!', 'espera');
+    gsap.fromTo(carro, { rotate: -.6 }, { rotate: 0, duration: .35, ease: 'power2.out' });
+  };
+  const passo = now => {
+    if (estado !== 'corrida') return;
+    raf = requestAnimationFrame(passo);
+    const dt = Math.min(.05, (now - ultimo) / 1000); ultimo = now;
+    const SUB = 1 / 240; let rest = dt;
+    while (rest > 1e-6 && v < 100) {
+      const h = Math.min(SUB, rest); rest -= h; tSim += h;
+      if (troca > 0) { troca -= h; if (troca <= 0 && filaTroca) { filaTroca = false; trocar(); } }
+      else {
+        const rr = v * K[g];
+        let a = A[g] * torque(Math.max(g === 1 ? 4500 : 1000, rr));
+        corte = rr >= RPM_MAX - 1;
+        if (corte) a = 0;
+        v += a * h;
+      }
+      rpm = Math.min(RPM_MAX, Math.max(g === 1 ? 4500 : 1000, v * K[g]));
+    }
+    noCorte = corte ? noCorte + dt : 0;
+    if (noCorte > 1.2 && g < 3) dizer('Troque a marcha! Está no corte.', 'mal');
+    pintarPainel();
+    const sh = corte ? (Math.random() - .5) * 3 : (Math.random() - .5) * .8;
+    carro.style.transform = `translate(calc(-50% + ${(v * .6).toFixed(1)}px), ${sh.toFixed(2)}px)`;
+    riscos.style.opacity = Math.min(1, v / 35);
+    rs.forEach(r => { let x = +r.dataset.x - dt * (v / 40); if (x < -.3) x += 1.3; r.dataset.x = x; r.style.transform = `translateX(${(x * riscos.clientWidth).toFixed(0)}px)`; });
+    if (v >= 100) fim();
+  };
+  const fim = () => {
+    estado = 'fim'; cancelAnimationFrame(raf); velEl.textContent = 100;
+    const t = tSim;
+    $('#jTempo').textContent = fmt(t);
+    $('#jResTit').textContent = t <= 3.26 ? 'Volta de piloto.' : t <= 3.45 ? 'Mão firme.' : t <= 3.8 ? 'Quase lá.' : 'Bora treinar.';
+    $('#jReac').textContent = Math.round(reac) + ' ms';
+    const f = x => x === undefined ? 'Não trocou' : typeof x === 'string' ? x : x.toLocaleString('pt-BR') + ' rpm';
+    $('#jT1').textContent = f(trocas[0]); $('#jT2').textContent = f(trocas[1]);
+    if (!recorde || t < recorde) { recorde = t; try { localStorage.setItem('gudev-911-largada', String(t)); } catch (e) {} $('#jResTit').textContent += ' Recorde novo.'; }
+    mostrarRecorde();
+    rotulo('Começar', ''); dizer('Chegou aos 100.', 'bom');
+    gsap.to(carro, { x: 0, duration: 1.2, ease: 'expo.out' });
+    setTimeout(() => { res.classList.add('on'); res.setAttribute('aria-hidden', 'false'); $('#jDeNovo').focus({ preventScroll: true }); }, 450);
+  };
+  const apertar = () => {
+    if (estado === 'pronto' || estado === 'fim' || estado === 'queimou') comecar();
+    else if (estado === 'luzes') { limpar(); estado = 'queimou'; luzes.forEach(l => l.classList.add('on')); dizer('Queimou a largada. Espere apagarem.', 'mal'); rotulo('Tentar de novo', ''); rpm = 0; pintarPainel(); }
+    else if (estado === 'vai') largar();
+    else if (estado === 'corrida') trocar();
+  };
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); apertar(); });
+  btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); apertar(); } });
+  btn.addEventListener('click', e => { if (e.detail === 0) return; e.preventDefault(); }); /* o toque já foi tratado no pointerdown */
+  $('#jDeNovo').addEventListener('click', () => { res.classList.remove('on'); res.setAttribute('aria-hidden', 'true'); comecar(); btn.focus({ preventScroll: true }); });
+  /* espaço joga quando a pista está na tela */
+  let pistaVis = false; visivel($('#pista'), v2 => { pistaVis = v2; if (!v2 && estado !== 'pronto' && estado !== 'fim') { zerar(); estado = 'pronto'; rotulo('Começar'); dizer('Pronto quando você estiver.'); } });
+  addEventListener('keydown', e => {
+    if (!pistaVis || e.repeat || e.key !== ' ' || document.activeElement === btn || /input|textarea|button|a/i.test(document.activeElement.tagName)) return;
+    e.preventDefault(); apertar();
+  });
+  gsap.from('#jogoTit', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%' } });
+}
+
+/* =====================================================================
+ * 07 · CAMPO — foto em WebGL e trigo SÓ no primeiro plano, abaixo das rodas
+ * (as hastes moram no espaço da foto: nunca nascem em cima do carro)
  * ===================================================================== */
 { const sec = $('#campo'), cv = $('#campoGL'), reserva = $('#campoReserva');
   const gl = cv.getContext('webgl', { antialias: true, alpha: false, premultipliedAlpha: false });
   let p = 0; const caps = $$('.cap', sec);
-  ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: s => {
-    p = s.progress;
-    caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.de && p < +c.dataset.ate));
-  } });
+  progresso(sec, v => { p = v; caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.de && p < +c.dataset.ate)); });
   caps[0].classList.add('on');
   if (gl) {
     reserva.style.visibility = 'hidden';
     const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); return s; };
     const prog = (vs, fs) => { const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); return pr; };
-    /* foto (cover + avanço da câmera) */
     const pFoto = prog(`attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}`,
-      `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 esc;uniform vec2 foco;uniform float zoom;uniform vec2 par;
-       void main(){vec2 uv=(v-.5)*esc+.5;uv=foco+(uv-foco)/zoom+par;vec3 c=texture2D(t,clamp(uv,0.,1.)).rgb;
-       float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.,1.2)));gl_FragColor=vec4(c*mix(.78,1.,vg),1.);}`);
+      `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 esc,cen;uniform float zoom;
+       void main(){vec2 uv=cen+(v-.5)*esc/zoom;vec3 c=texture2D(t,clamp(uv,0.,1.)).rgb;
+       float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.,1.2)));gl_FragColor=vec4(c*mix(.8,1.,vg),1.);}`);
     const bufQ = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufQ); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const tex = gl.createTexture();
     let foto = null;
     carregar('img/trigo.webp').then(im => { if (!im) return; foto = im; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); });
-    /* hastes */
+    /* hastes no espaço da foto (uv da imagem); a base fica entre y .70 e 1.03 e a ponta nunca sobe além de .645 (as rodas acabam em ~.62) */
     const pTrigo = prog(`
       attribute vec2 aBase;attribute vec3 aL;attribute float aH;
-      uniform float uT,uAsp,uP,uK;uniform vec3 uPt[8];
-      varying float vT,vS,vD;
+      uniform float uT,uIa,uK,uW;uniform vec2 uEsc,uCen;uniform float uZoom;uniform vec3 uPt[8];
+      varying float vT,vS,vD,vLado;
       void main(){
-        float t=aL.x,lado=aL.y,s=aL.z;vec2 b=aBase;
-        float d=clamp((b.y-.56)/.5,0.,1.);
-        float k=uP*(.25+d*.95);
-        b.x=.5+(b.x-.5)*(1.+k*.9);b.y+=k*.34;
-        float h=aH*(1.+uP*.7*d);
-        float w=sin(uT*1.25+b.x*6.5+s*6.283)*.55+sin(uT*2.3+b.x*15.+b.y*9.)*.22;
-        float dobra=w*(.10+.16*s)*(.6+.4*sin(uT*.37));
-        for(int i=0;i<8;i++){vec2 q=vec2((b.x-uPt[i].x)*uAsp,(b.y-h*.55)-uPt[i].y);
-          float f=exp(-dot(q,q)/(.0135+.02*d))*uPt[i].z;dobra+=sign(q.x+.0001)*f*1.25;}
-        dobra=clamp(dobra,-1.3,1.3);
+        float t=aL.x,lado=aL.y,s=aL.z;vec2 b=aBase;float h=aH;
+        float d=clamp((b.y-.70)/.33,0.,1.);
+        float w=sin(uT*1.1+b.x*7.+s*6.283)*.5+sin(uT*2.1+b.x*17.+b.y*11.)*.2;
+        float dobra=w*(.08+.12*s);
+        for(int i=0;i<8;i++){vec2 q=vec2((b.x-uPt[i].x)*uIa,(b.y-h*.6)-uPt[i].y);
+          float f=exp(-dot(q,q)/(.004+.01*d))*uPt[i].z;dobra+=sign(q.x+.0001)*f*1.35;}
+        dobra=clamp(dobra,-1.25,1.25);
         float tt=t*t;
-        float x=b.x+dobra*tt*h*.95/uAsp;
-        float y=b.y-t*h*(1.-.32*min(abs(dobra),1.));
-        float larg=(.0026+.0052*d)*(1.-t*.9)*uK;
-        x+=lado*larg/uAsp;
-        gl_Position=vec4(x*2.-1.,1.-y*2.,0.,1.);
-        vT=t;vS=s;vD=d;
+        vec2 img=vec2(b.x+dobra*tt*h*.95/uIa,b.y-t*h*(1.-.3*min(abs(dobra),1.)));
+        vec2 scr=(img-uCen)*uZoom/uEsc+.5;
+        float espiga=smoothstep(.7,.78,t)*(1.-smoothstep(.97,1.,t));
+        float larg=((.0016+.0034*d)*(1.-t*.75)+espiga*(.0034+.004*d)*(.85+.15*sin(t*70.)))*uK;
+        scr.x+=lado*larg/uW*1000.;
+        gl_Position=vec4(scr.x*2.-1.,1.-scr.y*2.,0.,1.);
+        vT=t;vS=s;vD=d;vLado=lado;
       }`,
-      `precision mediump float;varying float vT,vS,vD;
-       void main(){vec3 base=mix(vec3(.30,.20,.10),vec3(.20,.13,.07),vD);
-         vec3 meio=mix(vec3(.62,.46,.26),vec3(.52,.38,.21),vS);
-         vec3 ponta=mix(vec3(.93,.80,.56),vec3(.85,.68,.43),vS);
-         vec3 c=vT<.6?mix(base,meio,vT/.6):mix(meio,ponta,(vT-.6)/.4);
-         c*=mix(1.06,.72,vD*(1.-vT*.6));
-         gl_FragColor=vec4(c,1.);}`);
-    const N = innerWidth < 700 ? 1500 : 2800, SEG = 5;
-    const hastes = Array.from({ length: N }, () => { const r = Math.random(); return { x: Math.random() * 1.2 - .1, y: .56 + Math.pow(r, .62) * .54, s: Math.random() }; }).sort((a, b) => a.y - b.y);
+      `precision mediump float;varying float vT,vS,vD,vLado;
+       void main(){vec3 base=mix(vec3(.26,.18,.09),vec3(.13,.09,.05),vD);
+         vec3 meio=mix(vec3(.58,.44,.25),vec3(.40,.29,.16),vD);
+         vec3 ponta=mix(vec3(.95,.82,.58),vec3(.80,.64,.40),vS*.6+vD*.4);
+         vec3 c=vT<.62?mix(base,meio,vT/.62):mix(meio,ponta,smoothstep(.62,.85,vT));
+         float a=1.-smoothstep(.55,1.,abs(vLado))*.85;
+         gl_FragColor=vec4(c,a);}`);
+    const N = innerWidth < 700 ? 1300 : 2400, SEG = 7;
+    const hastes = Array.from({ length: N }, () => { const r = Math.random(); return { x: Math.random() * 1.1 - .05, y: .70 + Math.pow(r, .7) * .33, s: Math.random() }; }).sort((a, b) => a.y - b.y);
     const vb = [], vl = [], vh = [], idx = [];
     hastes.forEach((hs, n) => {
-      const d = clamp((hs.y - .56) / .5, 0, 1), H = (.05 + d * .3) * (.75 + hs.s * .5);
+      const d = clamp((hs.y - .70) / .33, 0, 1);
+      const H = Math.min((.05 + d * .2) * (.75 + hs.s * .5), hs.y - .645);
       for (let j = 0; j <= SEG; j++) for (const lado of [-1, 1]) { vb.push(hs.x, hs.y); vl.push(j / SEG, lado, hs.s); vh.push(H); }
       const o = n * (SEG + 1) * 2;
       for (let j = 0; j < SEG; j++) { const a = o + j * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     });
-    const mk = (arr) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return b; };
+    const mk = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return b; };
     const bB = mk(vb), bL = mk(vl), bH = mk(vh);
     const ext = gl.getExtension('OES_element_index_uint');
+    const usa32 = (N * (SEG + 1) * 2) > 65535 && ext;
     const bI = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bI);
-    const usa32 = idx.length && Math.max(...idx.slice(-6)) > 65535;
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, usa32 && ext ? new Uint32Array(idx) : new Uint16Array(idx), gl.STATIC_DRAW);
-    const tipoI = usa32 && ext ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
-    const L = n => gl.getAttribLocation(pTrigo, n), U = (pr, n) => gl.getUniformLocation(pr, n);
-    /* rastro do dedo */
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, usa32 ? new Uint32Array(idx) : new Uint16Array(idx), gl.STATIC_DRAW);
+    const tipoI = usa32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+    const nIdx = usa32 ? idx.length : Math.min(idx.length, Math.floor(65535 / ((SEG + 1) * 2)) * SEG * 6);
+    const U = (pr, n) => gl.getUniformLocation(pr, n);
+    /* geometria da câmera: no deitado mostra a faixa do carro até o trigo; no celular, a foto inteira */
+    let esc = [1, 1], cen = [.5, .5], zoom = 1;
+    const telaParaFoto = (x, y) => [cen[0] + (x - .5) * esc[0] / zoom, cen[1] + (y - .5) * esc[1] / zoom];
     const pts = Array.from({ length: 8 }, () => ({ x: -9, y: -9, s: 0 })); let ip = 0, ult = null, mexeu = false;
-    const toque = (x, y, forca = 1) => {
-      if (ult && Math.hypot((x - ult.x) * cv.clientWidth, (y - ult.y) * cv.clientHeight) < 14) { pts[(ip + 7) % 8].s = forca; return; }
-      pts[ip] = { x, y, s: forca }; ip = (ip + 1) % 8; ult = { x, y };
+    const toque = (sx, sy, forca = 1) => {
+      const [x, y] = telaParaFoto(sx, sy);
+      if (ult && Math.hypot((sx - ult[0]) * cv.clientWidth, (sy - ult[1]) * cv.clientHeight) < 14) { pts[(ip + 7) % 8].s = forca; return; }
+      pts[ip] = { x, y, s: forca }; ip = (ip + 1) % 8; ult = [sx, sy];
     };
-    cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); toque((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (!mexeu) { mexeu = true; $('#campoDica').style.opacity = 0; } });
-    cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); toque((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
-    /* rajada fantasma quando a seção entra: mostra que o trigo reage */
-    let fantasma = -1, vis = false;
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && fantasma < 0 && !REDUZ) fantasma = 0; }, { threshold: 0 }).observe(sec);
-    let ultimoT = performance.now(), tempo = 0;
-    const quadro = now => {
+    const ponto = e => { const r = cv.getBoundingClientRect(); toque((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (!mexeu) { mexeu = true; $('#campoDica').style.opacity = 0; } };
+    cv.addEventListener('pointermove', ponto); cv.addEventListener('pointerdown', ponto);
+    let fantasma = -1, vis = false, ultimoT = performance.now(), tempo = 0;
+    visivel(sec, v => { vis = v; if (v && fantasma < 0 && !REDUZ) fantasma = 0; if (v) { ultimoT = performance.now(); requestAnimationFrame(quadro); } });
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    function quadro(now) {
+      if (!vis) return;
       requestAnimationFrame(quadro);
       const dt = Math.min(.05, (now - ultimoT) / 1000); ultimoT = now;
-      if (!vis || !foto) return;
+      if (!foto) return;
       tempo += REDUZ ? 0 : dt;
-      if (fantasma >= 0 && fantasma < 1 && !mexeu) { fantasma += dt / 2.4; toque(.08 + fantasma * .84, .8 - Math.sin(fantasma * Math.PI) * .1, 1); }
-      pts.forEach(q => q.s *= Math.exp(-dt / .9));
       const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       gl.viewport(0, 0, w, h);
       const asp = w / h, ia = foto.width / foto.height;
-      const esc = asp > ia ? [1, ia / asp] : [asp / ia, 1];
+      esc = asp > ia ? [1, ia / asp] : [asp / ia, 1];
       const pp = REDUZ ? 0 : p;
+      cen = [.5, asp > ia ? .585 - pp * .03 : .52 - pp * .02];
+      zoom = 1 + pp * .16;
+      if (fantasma >= 0 && fantasma < 1 && !mexeu) { fantasma += dt / 2.4; toque(.08 + fantasma * .84, .92 - Math.sin(fantasma * Math.PI) * .06, 1); }
+      pts.forEach(q => q.s *= Math.exp(-dt / .9));
+      gl.disable(gl.BLEND);
       gl.useProgram(pFoto);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufQ); const la = gl.getAttribLocation(pFoto, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
-      gl.uniform2f(U(pFoto, 'esc'), esc[0], esc[1]); gl.uniform2f(U(pFoto, 'foco'), .5, .56);
-      gl.uniform1f(U(pFoto, 'zoom'), 1 + pp * .2); gl.uniform2f(U(pFoto, 'par'), 0, (asp > ia ? .06 : 0) - pp * .015);
-      gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U(pFoto, 't'), 0);
+      gl.uniform2f(U(pFoto, 'esc'), esc[0], esc[1]); gl.uniform2f(U(pFoto, 'cen'), cen[0], cen[1]); gl.uniform1f(U(pFoto, 'zoom'), zoom);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U(pFoto, 't'), 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.disableVertexAttribArray(la);
+      gl.enable(gl.BLEND);
       gl.useProgram(pTrigo);
-      const liga = (b, n, k) => { const l = L(n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 0, 0); return l; };
+      const liga = (b, n, k) => { const l = gl.getAttribLocation(pTrigo, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 0, 0); return l; };
       const l1 = liga(bB, 'aBase', 2), l2 = liga(bL, 'aL', 3), l3 = liga(bH, 'aH', 1);
-      gl.uniform1f(U(pTrigo, 'uT'), tempo); gl.uniform1f(U(pTrigo, 'uAsp'), asp); gl.uniform1f(U(pTrigo, 'uP'), pp);
-      gl.uniform1f(U(pTrigo, 'uK'), asp < 1 ? 1.5 : 1);
+      gl.uniform1f(U(pTrigo, 'uT'), tempo); gl.uniform1f(U(pTrigo, 'uIa'), ia); gl.uniform1f(U(pTrigo, 'uW'), cv.clientWidth);
+      gl.uniform1f(U(pTrigo, 'uK'), (asp < 1 ? 1.25 : 1) * zoom); gl.uniform1f(U(pTrigo, 'uZoom'), zoom);
+      gl.uniform2f(U(pTrigo, 'uEsc'), esc[0], esc[1]); gl.uniform2f(U(pTrigo, 'uCen'), cen[0], cen[1]);
       gl.uniform3fv(U(pTrigo, 'uPt'), new Float32Array(pts.flatMap(q => [q.x, q.y, q.s])));
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bI);
-      gl.drawElements(gl.TRIANGLES, idx.length, tipoI, 0);
+      gl.drawElements(gl.TRIANGLES, nIdx, tipoI, 0);
       [l1, l2, l3].forEach(l => gl.disableVertexAttribArray(l));
-    };
-    requestAnimationFrame(quadro);
+    }
   } else { cv.remove(); $('#campoDica').remove(); }
 }
 
 /* =====================================================================
- * 05 · FECHO — segurar dá a partida (HoldToConfirm do kit) e abre o WhatsApp
+ * 08 · FECHO — a página desmonta (FallingText do React Bits, reescrito com Matter.js)
  * ===================================================================== */
-GD.inView($('#fecho'), d => { if (d) $('#fecho').classList.add('on'); }, { threshold: .25 });
+{ const sec = $('#fecho'), mesa = $('#mesa'), tit = $('#fechoTit'), bt = $('#desmontar'), dicaM = $('#mesaDica');
+  GD.inView(sec, d => { if (d) sec.classList.add('on'); }, { threshold: .2 });
+  const texto = tit.textContent.trim(); tit.setAttribute('aria-label', texto); tit.textContent = '';
+  const chars = [];
+  texto.split(' ').forEach((p, i, a) => {
+    const w = document.createElement('span'); w.className = 'pal'; w.setAttribute('aria-hidden', 'true');
+    for (const c of p) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.appendChild(s); chars.push(s); }
+    tit.appendChild(w); if (i < a.length - 1) tit.appendChild(document.createTextNode(' '));
+  });
+  const chips = $$('.chip', mesa);
+  dicaM.textContent = TOQUE ? 'Pegue uma letra · incline o celular' : 'Pegue uma letra e jogue';
+  const M = window.Matter;
+  let motor = null, corpos = [], caiu = false, raf = 0, vis = false, pega = null, ult = 0, jaAuto = false;
+  const desmontar = () => {
+    if (caiu || !M) return;
+    caiu = true; mesa.classList.add('caiu'); bt.textContent = 'Montar de novo';
+    motor = M.Engine.create({ gravity: { x: 0, y: 1.1 } });
+    const r0 = mesa.getBoundingClientRect(), W = r0.width, H = r0.height, t = 300;
+    M.Composite.add(motor.world, [
+      M.Bodies.rectangle(W / 2, H + t / 2 - 2, W * 3, t, { isStatic: true }),
+      M.Bodies.rectangle(-t / 2, H / 2, t, H * 4, { isStatic: true }),
+      M.Bodies.rectangle(W + t / 2, H / 2, t, H * 4, { isStatic: true }),
+      M.Bodies.rectangle(W / 2, -H - t / 2, W * 3, t, { isStatic: true }),
+    ]);
+    chips.forEach(c => { c.style.transform = ''; });
+    corpos = [...chars, ...chips].map((el, n) => {
+      gsap.killTweensOf(el); el.style.transform = '';
+      const r = el.getBoundingClientRect(), chip = el.classList.contains('chip');
+      const hx = r.left - r0.left + r.width / 2, hy = r.top - r0.top + r.height / 2;
+      const x = chip ? W * (.12 + Math.random() * .76) : hx, y = chip ? -40 - (n % 8) * 70 : hy;
+      const b = M.Bodies.rectangle(x, y, Math.max(8, r.width * .9), Math.max(8, r.height * (chip ? 1 : .7)), { chamfer: { radius: chip ? r.height / 2 - 1 : 4 }, restitution: .3, friction: .3, frictionAir: .012, density: .002 });
+      M.Body.setAngle(b, chip ? (Math.random() - .5) * .8 : 0);
+      if (!chip) M.Body.setAngularVelocity(b, (Math.random() - .5) * .1);
+      return { el, b, hx, hy };
+    });
+    M.Composite.add(motor.world, corpos.map(c => c.b));
+    ult = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(passo);
+  };
+  const passo = now => {
+    if (!caiu) return;
+    raf = requestAnimationFrame(passo);
+    if (!vis) { ult = now; return; }
+    const dt = Math.min(32, now - ult); ult = now;
+    if (giro.ativo) { motor.gravity.x = giro.x * 1.1; motor.gravity.y = .9 + Math.max(-.6, giro.y * .4); }
+    if (dt > 16.6) { M.Engine.update(motor, dt / 2); M.Engine.update(motor, dt / 2); } else M.Engine.update(motor, dt);
+    for (const c of corpos) c.el.style.transform = `translate(${(c.b.position.x - c.hx).toFixed(1)}px,${(c.b.position.y - c.hy).toFixed(1)}px) rotate(${c.b.angle.toFixed(3)}rad)`;
+  };
+  const montar = () => {
+    if (!caiu) return;
+    caiu = false; cancelAnimationFrame(raf); mesa.classList.remove('caiu'); bt.textContent = 'Desmontar a página';
+    if (motor) { M.Engine.clear(motor); motor = null; } corpos = [];
+    gsap.to(chars, { x: 0, y: 0, rotate: 0, duration: 1.1, ease: 'expo.out', stagger: .02, clearProps: 'transform' });
+    chips.forEach(c => { c.style.transform = ''; });
+  };
+  bt.addEventListener('click', () => { jaAuto = true; caiu ? montar() : desmontar(); });
+  /* pegar e arremessar */
+  const pt = e => { const r = mesa.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  mesa.addEventListener('pointerdown', e => {
+    if (!motor) return;
+    const c = corpos.find(k => k.el === e.target.closest('.ch, .chip')); if (!c) return;
+    e.preventDefault();
+    const q = pt(e);
+    const con = M.Constraint.create({ pointA: q, bodyB: c.b, pointB: { x: q.x - c.b.position.x, y: q.y - c.b.position.y }, stiffness: .12, damping: .08, length: 0 });
+    M.Composite.add(motor.world, con); pega = { con, id: e.pointerId }; mesa.setPointerCapture(e.pointerId);
+  });
+  mesa.addEventListener('pointermove', e => { if (pega && e.pointerId === pega.id) pega.con.pointA = pt(e); });
+  const solta = () => { if (pega && motor) M.Composite.remove(motor.world, pega.con); pega = null; };
+  mesa.addEventListener('pointerup', solta); mesa.addEventListener('pointercancel', solta);
+  /* quando a mesa fica inteira na tela, a página desmonta sozinha uma vez */
+  new IntersectionObserver(([e]) => {
+    vis = e.isIntersecting;
+    if (e.intersectionRatio > .6 && !jaAuto && !REDUZ) { jaAuto = true; setTimeout(() => { if (vis) desmontar(); }, 1500); }
+  }, { threshold: [0, .6] }).observe(mesa);
+  addEventListener('resize', () => { if (caiu) montar(); });
+  gsap.from(chars, { yPercent: 110, opacity: 0, duration: 1, ease: 'expo.out', stagger: .015, scrollTrigger: { trigger: mesa, start: 'top 75%' } });
+}
+
+/* botão de segurar: dá a partida e abre o WhatsApp */
 { const btn = $('#partida'), rpm = $('#rpmBtn');
   GD.hold(btn, { ms: 1300, feito: () => {
     const w = window.open(zap, '_blank', 'noopener');
@@ -541,7 +837,6 @@ GD.inView($('#fecho'), d => { if (d) $('#fecho').classList.add('on'); }, { thres
   new MutationObserver(() => { const f = parseFloat(btn.style.getPropertyValue('--fill')) || 0; rpm.textContent = (Math.round(f * 90) * 100).toLocaleString('pt-BR') + ' rpm'; }).observe(btn, { attributes: true, attributeFilter: ['style'] });
 }
 
-/* mira no cursor (TargetCursor, kit) */
 if (FINO && !REDUZ) GD.targetCursor({ seletor: '[data-alvo]', tamanho: 30 });
 
 /* =====================================================================
@@ -558,7 +853,7 @@ Promise.all([fontes, carregar(ED[0].img)]).then(() => {
   gsap.fromTo('#subEd', { yPercent: 130 }, { yPercent: 0, duration: .9, ease: 'expo.out', delay: .5 });
   gsap.fromTo(['#kick1', '#kick2', '#textoEd'], { yPercent: 120 }, { yPercent: 0, duration: .95, ease: 'expo.out', stagger: .08, delay: .35 });
   gsap.fromTo('.kicker', { '--k': 0 }, { '--k': 1, duration: 1, ease: 'expo.out', delay: .4 });
-  gsap.from(['.cartao-360', '.link-ficha', '.painel-pe', '.aba', '.btn-pilula'], { opacity: 0, y: 16, duration: .9, ease: 'expo.out', stagger: .06, delay: .6, clearProps: 'transform,opacity' });
+  gsap.from(['.cartao-jogo', '.link-ficha', '.painel-pe', '.aba', '.btn-pilula'], { opacity: 0, y: 16, duration: .9, ease: 'expo.out', stagger: .06, delay: .6, clearProps: 'transform,opacity' });
   gsap.fromTo('#brilho', { xPercent: -70 }, { xPercent: 70, duration: 1.6, ease: 'power2.inOut', delay: .2 });
 });
 addEventListener('load', () => ScrollTrigger.refresh());
