@@ -55,7 +55,8 @@ const carregar = src => cache[src] || (cache[src] = new Promise(res => {
 }));
 
 /* ---------------- LOADER: a faixa da lanterna enche com o carregamento real ---------------- */
-const essenciais = [ED[0].img, 'img/giro-03.webp'];
+const AB_INTRO = 54, AB_N = 200, abSrc = i => (window.__ABERTURA ? window.__ABERTURA[i] : 'img/abertura/a' + String(i).padStart(3, '0') + '.webp');
+const essenciais = [ED[0].img, ...Array.from({ length: AB_INTRO }, (_, i) => abSrc(i))];
 const resto = [...new Set([...ED.slice(1).map(e => e.img), ...TUNEL.map(t => t[0])])].filter(s => !essenciais.includes(s));
 let feitos = 0; const total = essenciais.length + resto.length;
 [...essenciais, ...resto].forEach(s => carregar(s).then(() => feitos++));
@@ -77,6 +78,7 @@ function rodarLoader() {
       pct.textContent = String(Math.round(mostrado * 100)).padStart(3, '0');
       if (mostrado < 1) return requestAnimationFrame(passo);
       faixa.classList.add('acesa');
+      if (window.__abLanterna) { setTimeout(() => window.__abLanterna(ld, faixa, fim), 360); return; }
       setTimeout(() => { ld.classList.add('saiu'); fim(); setTimeout(() => ld.remove(), 1300); }, 420);
     };
     requestAnimationFrame(passo);
@@ -146,6 +148,124 @@ const giro = { x: 0, y: 0, ativo: false };
     chip.classList.add('on');
     chip.addEventListener('click', () => DOE.requestPermission().then(r => { if (r === 'granted') { ouvir(); chip.classList.remove('on'); } else chip.textContent = 'Giro bloqueado no aparelho'; }).catch(() => chip.classList.remove('on')));
   } else if (TOQUE && DOE) ouvir();
+}
+
+/* =====================================================================
+ * 00 · ABERTURA (3.2) — vídeo do Google Flow do Davi em quadros num canvas preso.
+ * Loader: a faixa vermelha enche e vira a lanterna do carro; o estúdio acende sozinho (quadros 0–53, 24 q/s);
+ * o site aparece; a rolagem dá a volta (quadros 54–199 = 70–360 do vídeo, 1 de cada 2) trocando de cor.
+ * O trecho 55–69 do vídeo (o "fantasma" do Flow, dois carros sobrepostos) ficou fora: no lugar, uma
+ * passada de luz de estúdio corre pela tela e troca o quadro atrás dela (sem dois carros ao mesmo tempo).
+ * ===================================================================== */
+{ const sec = $('#abertura'), cv = $('#abCv'), ctx = cv.getContext('2d');
+  const COR = [[4,5,4],[7,8,7],[12,14,13],[13,14,14],[13,14,13],[12,14,13],[10,12,11],[33,16,14],[32,15,13],[33,16,14],[33,16,14],[33,16,14],[33,16,14],[34,17,15],[35,19,17],[37,20,18],[36,20,19],[36,21,19],[39,23,21],[39,23,22],[41,25,23],[42,27,25],[45,30,27],[46,32,29],[48,33,31],[49,36,33],[51,38,35],[54,41,38],[55,42,40],[57,44,42],[58,46,44],[58,46,44],[58,46,44],[60,48,45],[59,48,46],[59,48,46],[60,49,47],[60,50,48],[62,52,49],[62,52,50],[62,52,50],[62,53,51],[62,54,51],[61,53,50],[59,51,49],[58,51,48],[58,50,48],[56,49,47],[55,48,46],[54,48,46],[53,47,45],[52,46,44],[52,46,44],[52,46,44],[67,48,47],[67,47,46],[67,48,47],[67,48,46],[66,47,46],[66,48,47],[66,47,46],[66,47,46],[65,47,46],[65,46,45],[64,46,45],[65,46,45],[64,45,45],[64,45,44],[65,45,44],[65,44,43],[65,44,43],[65,43,42],[65,43,42],[66,43,42],[67,43,42],[68,43,42],[70,45,44],[72,47,45],[73,49,46],[75,52,48],[77,56,51],[79,59,53],[82,63,56],[85,66,59],[88,70,61],[92,74,65],[95,78,69],[99,83,73],[102,87,76],[106,91,80],[109,95,83],[114,100,87],[118,104,91],[122,108,95],[126,112,98],[130,117,103],[132,119,105],[134,121,107],[135,123,108],[136,123,108],[136,123,108],[136,124,109],[136,124,109],[137,124,109],[136,123,109],[136,123,108],[135,122,107],[133,121,106],[131,119,104],[129,117,102],[126,114,100],[123,112,98],[120,109,95],[118,107,94],[116,105,92],[112,102,89],[110,100,88],[107,97,85],[105,96,84],[103,94,82],[102,92,80],[101,91,79],[99,90,79],[98,89,77],[97,88,77],[98,90,79],[103,96,86],[107,101,91],[111,106,97],[115,110,101],[119,115,107],[122,119,112],[127,124,118],[130,128,123],[132,131,126],[132,131,127],[133,132,127],[133,132,128],[133,133,128],[133,133,128],[133,133,129],[134,134,129],[134,134,129],[134,134,129],[134,134,129],[134,134,130],[132,132,128],[128,129,125],[123,124,120],[118,120,116],[114,116,112],[109,110,107],[103,104,101],[97,98,95],[91,93,90],[84,86,83],[78,80,77],[71,73,70],[71,72,70],[71,72,70],[68,70,67],[67,69,66],[66,67,65],[66,66,64],[64,65,62],[64,64,61],[64,64,61],[64,64,61],[64,64,61],[65,64,62],[66,65,63],[67,66,63],[68,67,64],[69,67,65],[71,69,67],[72,70,68],[74,72,69],[75,73,71],[77,74,72],[78,75,73],[79,75,73],[79,75,73],[77,72,70],[75,69,67],[73,67,65],[72,66,64],[72,65,63],[72,65,63],[72,64,62],[72,64,62],[72,64,62],[68,60,58],[62,53,51],[55,45,43],[48,37,35],[42,31,29],[38,26,24],[34,22,21],[31,19,18],[30,18,17]];
+  const ORIG = i => i < AB_INTRO ? i + 1 : 70 + 2 * (i - AB_INTRO);
+  const NOMES = [['Preto', 0, 69], ['Vermelho', 70, 128], ['Bronze', 129, 212], ['Branco', 213, 268], ['Grafite', 269, 302], ['Preto', 303, 999]];
+  const GRAUS = [[1, 0], [54, 40], [70, 90], [165, 180], [240, 270], [330, 360], [360, 360]];
+  const grau = o => { for (let i = 1; i < GRAUS.length; i++) if (o <= GRAUS[i][0]) { const [a, va] = GRAUS[i - 1], [b, vb] = GRAUS[i]; return va + (vb - va) * (o - a) / (b - a); } return 360; };
+  const IA = 478 / 850, LUZ_Y = .492, LUZ_X0 = .18, LUZ_X1 = .85, VARRE = .07;
+  const im = new Array(AB_N).fill(null);
+  const pegar = i => { if (im[i] !== null) return; im[i] = false; const x = new Image(); x.decoding = 'async'; x.onload = () => { im[i] = x; pedir(); }; x.src = abSrc(i); };
+  for (let i = 0; i < AB_INTRO; i++) pegar(i);
+  /* a volta carrega logo depois (de 3 em 3 primeiro, pra ter algo em qualquer ponto da rolagem) */
+  const resto360 = () => { for (let i = AB_INTRO; i < AB_N; i += 3) pegar(i); setTimeout(() => { for (let i = AB_INTRO; i < AB_N; i++) pegar(i); }, 600); };
+  let W = 0, H = 0, dpr = 1, pedido = false, intro = REDUZ ? AB_INTRO - 1 : 8, introAcabou = REDUZ, p = 0, nomeAtual = -1;
+  const mini = document.createElement('canvas'); mini.width = 18; mini.height = 32; const mctx = mini.getContext('2d');
+  const borda = document.createElement('canvas'), bctx = borda.getContext('2d');
+  const geo = () => {
+    const pc = W / H > .8; let dw, dh;
+    if (pc) { dh = H * 1.14; dw = dh * IA; } else { dh = Math.max(H, W / IA); dw = dh * IA; }
+    return { pc, dw, dh, dx: (W - dw) / 2, dy: (H - dh) / 2 };
+  };
+  const medir = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); pedir(); };
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(desenhar); } };
+  const perto = i => { for (let d = 0; d < AB_N; d++) { if (im[i - d]) return i - d; if (im[i + d] && i + d >= AB_INTRO) return i + d; } return -1; };
+  /* desenha um quadro no painel (celular: tela cheia; PC: coluna no meio com o próprio quadro desfocado nas laterais) */
+  function pintar(img, g, c) {
+    const amb = c.map(v => Math.round(v * .32));
+    if (g.pc) {
+      mctx.drawImage(img, 0, 0, 18, 32);
+      ctx.globalAlpha = 1; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(mini, -W * .1, -H * .1, W * 1.2, H * 1.2);
+      ctx.fillStyle = `rgba(${amb},.72)`; ctx.fillRect(0, 0, W, H);
+      /* coluna com as bordas sumindo (máscara num canvas à parte) */
+      const bw = Math.ceil(g.dw), bh = Math.ceil(g.dh);
+      if (borda.width !== bw * dpr) { borda.width = bw * dpr; borda.height = bh * dpr; }
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0); bctx.globalCompositeOperation = 'source-over'; bctx.clearRect(0, 0, bw, bh);
+      bctx.drawImage(img, 0, 0, bw, bh);
+      bctx.globalCompositeOperation = 'destination-in';
+      const l = bctx.createLinearGradient(0, 0, bw, 0); l.addColorStop(0, 'rgba(0,0,0,0)'); l.addColorStop(.12, '#000'); l.addColorStop(.88, '#000'); l.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = l; bctx.fillRect(0, 0, bw, bh);
+      ctx.drawImage(borda, g.dx, g.dy, g.dw, g.dh);
+    } else ctx.drawImage(img, g.dx, g.dy, g.dw, g.dh);
+    sec.style.setProperty('--amb', amb.join(' '));
+  }
+  function desenhar() {
+    pedido = false; if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = geo();
+    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
+    let k;
+    if (!introAcabou) k = Math.min(intro, AB_INTRO - 1);
+    else if (p < VARRE) {
+      /* passada de luz: o quadro do fim do vídeo (vermelho) entra atrás de uma faixa de estúdio que corre da direita pra esquerda */
+      const a = im[AB_INTRO - 1], b = im[AB_INTRO] || im[perto(AB_INTRO)];
+      if (!a) return;
+      const t = p / VARRE, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      pintar(a, g, COR[AB_INTRO - 1]);
+      if (b && e > 0) {
+        const x = W * (1.12 - e * 1.24);
+        ctx.save(); ctx.beginPath(); ctx.rect(x, 0, W - x + 2, H); ctx.clip(); pintar(b, g, COR[AB_INTRO]); ctx.restore();
+        const lb = W * .16, gr = ctx.createLinearGradient(x - lb, 0, x + lb, 0);
+        gr.addColorStop(0, 'rgba(255,250,244,0)'); gr.addColorStop(.5, 'rgba(255,250,244,.92)'); gr.addColorStop(1, 'rgba(255,250,244,0)');
+        ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = gr; ctx.fillRect(x - lb, 0, lb * 2, H); ctx.globalCompositeOperation = 'source-over';
+      }
+      marcar(t < .5 ? AB_INTRO - 1 : AB_INTRO);
+      return;
+    } else k = perto(Math.round(AB_INTRO + (p - VARRE) / (1 - VARRE) * (AB_N - 1 - AB_INTRO)));
+    if (k < 0 || !im[k]) return;
+    pintar(im[k], g, COR[k]); marcar(k);
+  }
+  function marcar(k) {
+    const o = ORIG(k);
+    $('#abGrau').textContent = String(Math.round(grau(o))).padStart(3, '0') + '°';
+    const n = NOMES.findIndex(([, a, b]) => o >= a && o <= b);
+    if (n !== nomeAtual) {
+      const el = $('#abNome'), dir = n > nomeAtual ? 1 : -1, primeiro = nomeAtual < 0; nomeAtual = n;
+      if (primeiro) { el.textContent = NOMES[n][0]; return; }
+      gsap.killTweensOf(el);
+      gsap.to(el, { yPercent: -110 * dir, duration: .2, ease: 'power3.in', onComplete: () => { el.textContent = NOMES[n][0]; gsap.fromTo(el, { yPercent: 110 * dir }, { yPercent: 0, duration: .7, ease: 'expo.out' }); } });
+    }
+  }
+  const pronta = () => {
+    introAcabou = true; sec.classList.add('pronta'); root.classList.remove('abrindo'); lenis && lenis.start(); pedir(); resto360();
+  };
+  addEventListener('resize', medir); medir();
+  progresso(sec, v => {
+    p = Math.min(1, Math.max(0, v));
+    $('#abBarra').style.transform = `scaleX(${p.toFixed(3)})`;
+    $('#abDica').style.opacity = p > .03 ? 0 : 1;
+    if (!introAcabou && p > .01) { intro = AB_INTRO - 1; pronta(); }
+    pedir();
+  });
+  /* o loader chama isto quando a faixa acende: a faixa encolhe até a lanterna e o vídeo toca */
+  window.__abLanterna = (ld, faixa, fim) => {
+    const g = geo(), y = g.dy + g.dh * LUZ_Y, x0 = g.dx + g.dw * LUZ_X0, x1 = g.dx + g.dw * LUZ_X1;
+    lenis && lenis.stop(); intro = 8; pedir();
+    ld.classList.add('morfa');
+    gsap.to(faixa, { left: x0, right: W - x1, top: y, duration: .9, ease: 'expo.inOut' });
+    gsap.to(faixa, { opacity: 0, duration: .5, delay: .75, ease: 'power2.out', onComplete: () => ld.remove() });
+    const t0 = performance.now() + 750;
+    const toca = now => {
+      if (introAcabou) return;
+      intro = Math.max(8, Math.min(AB_INTRO - 1, 8 + Math.floor((now - t0) / 1000 * 24)));
+      pedir();
+      if (intro >= AB_INTRO - 1) { pronta(); fim(); return; }
+      requestAnimationFrame(toca);
+    };
+    requestAnimationFrame(toca);
+  };
+  if (REDUZ) pronta();
 }
 
 /* =====================================================================
@@ -304,8 +424,8 @@ $('#fechaMenu').addEventListener('click', fecharMenu);
     const fora = y > innerHeight * .8;
     nav.classList.toggle('rolou', fora); faixa.classList.toggle('on', fora);
     nav.classList.toggle('mostra', fora && y < ult);
-    nav.querySelector('.nav-esq').style.color = fora ? 'var(--osso)' : '';
-    nav.querySelector('.nav-dir').style.color = fora ? 'var(--osso)' : '';
+    nav.querySelector('.nav-esq').style.color = 'var(--osso)';
+    nav.querySelector('.nav-dir').style.color = 'var(--osso)';
     ult = y;
   };
   lenis ? lenis.on('scroll', e => upd(e.scroll)) : addEventListener('scroll', () => upd(scrollY), { passive: true });
@@ -1016,7 +1136,7 @@ if (FINO && !REDUZ) GD.targetCursor({ seletor: '[data-alvo]', tamanho: 30 });
 Promise.all([fontes, carregar(ED[0].img)]).then(() => {
   ScrollTrigger.refresh(); lenis && lenis.resize();
   return rodarLoader();
-}).then(() => {
+}).then(() => new Promise(ok => { let foi = false; ScrollTrigger.create({ trigger: '#edicoes', start: 'top 85%', once: true, onEnter: () => { if (!foi) { foi = true; ok(); } } }); })).then(() => {
   if (REDUZ) return;
   const im = camAtual.querySelector('.px');
   gsap.fromTo(im, { scale: 1.14 }, { scale: 1, duration: 2.2, ease: 'expo.out' });

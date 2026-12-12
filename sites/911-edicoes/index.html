@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html class="abrindo" lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -345,6 +345,35 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 .grande-leg{display:flex;align-items:baseline;gap:14px;margin-top:10px}
 .grande-leg .serif{font-size:clamp(30px,3.2vw,54px);color:var(--osso)}
 
+/* ===================== 00 · ABERTURA (3.2) ===================== */
+#abertura{position:relative;height:520vh;background:rgb(var(--amb,10 10 10))}
+#abertura .fixo{position:sticky;top:0;height:100svh;overflow:hidden}
+#abCv{position:absolute;inset:0;width:100%;height:100%}
+.ab-tit,.ab-pe,.ab-barra{opacity:0;transform:translateY(18px);transition:opacity 1s var(--expo),transform 1.2s var(--expo)}
+#abertura.pronta .ab-tit,#abertura.pronta .ab-pe,#abertura.pronta .ab-barra{opacity:1;transform:none}
+#abertura.pronta .ab-pe{transition-delay:.15s}
+.ab-tit{position:absolute;z-index:2;left:var(--pad);top:clamp(90px,14vh,150px);max-width:min(30vw,420px)}
+.ab-h{font-size:clamp(38px,4.2vw,76px);margin-top:16px;color:var(--osso)}
+.ab-pe{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(30px,7vh,70px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}
+.ab-cor{display:grid;gap:6px}
+.ab-cor .mono{color:var(--fumaca);font-variant-numeric:tabular-nums}
+.ab-cor .nm{display:block;overflow:hidden;font-family:var(--serif);font-style:italic;font-size:clamp(54px,7vw,124px);line-height:1;color:var(--osso);padding-bottom:.06em;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+.ab-cor .nm span{display:inline-block}
+.ab-dica{display:flex;align-items:center;gap:12px;color:var(--fumaca);transition:opacity .5s}
+.ab-dica i{width:1px;height:34px;background:linear-gradient(var(--lanterna),transparent);animation:desce 1.8s var(--expo) infinite;transform-origin:top}
+.ab-barra{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(16px,3.4vh,34px);height:1px;background:rgba(239,233,225,.16)}
+.ab-barra span{position:absolute;inset:0;background:var(--osso);transform-origin:0 50%;transform:scaleX(0)}
+html.abrindo .nav,html.abrindo .nav-faixa{opacity:0}
+.nav{transition:transform .6s var(--expo),opacity .9s var(--expo)}
+#loader.morfa .meia{transition:opacity .9s var(--io)}
+#loader.morfa .meia{opacity:0}
+#loader.morfa .leitura{opacity:0;transition:opacity .4s}
+@media (max-width:900px){
+  .ab-tit{max-width:none;right:var(--pad);top:clamp(76px,11svh,100px)}
+  .ab-h{font-size:clamp(30px,8.4vw,44px)}
+  .ab-pe{flex-direction:column;align-items:flex-start;gap:14px}
+}
+
 /* ===================== 06 · CORES (substitui o jogo) ===================== */
 #cores{position:relative;height:420vh;background:rgb(var(--amb,24 12 13));transition:background-color .2s linear}
 #cores .fixo{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -640,6 +669,23 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 </aside>
 
 <main>
+<!-- 00 · ABERTURA: a faixa do loader vira a lanterna, o estúdio acende e a rolagem dá a volta no carro trocando de cor
+     (vídeo do Google Flow do Davi; o trecho do "fantasma" ficou de fora e virou uma passada de luz) -->
+<section id="abertura" aria-label="Abertura: o 911 dá uma volta e troca de cor">
+  <div class="fixo">
+    <canvas id="abCv" aria-hidden="true"></canvas>
+    <div class="ab-tit">
+      <p class="mono rot"><b>[ 00 ]</b> Abertura</p>
+      <p class="imp ab-h">Uma volta,<br><em>cada cor.</em></p>
+    </div>
+    <div class="ab-pe">
+      <div class="ab-cor" aria-live="polite"><span class="mono" id="abGrau">000°</span><span class="nm"><span id="abNome">Preto</span></span></div>
+      <p class="mono ab-dica" id="abDica"><i></i>Role para dar a volta</p>
+    </div>
+    <span class="ab-barra" aria-hidden="true"><span id="abBarra"></span></span>
+  </div>
+</section>
+
 <!-- 01 · EDIÇÕES -->
 <section id="edicoes" aria-roledescription="carrossel" aria-label="Edições do 911">
   <div class="palco" id="palco">

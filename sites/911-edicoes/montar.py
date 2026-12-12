@@ -43,6 +43,11 @@ cores = ['img/cores/c%02d.webp' % (i - i % 2) for i in range(81)]
 mapa_cores = '<script>window.__CORES=(function(){var u={%s};return %s.map(function(c){return u[c]})})();</script>' % (
     ','.join('"%s":"%s"' % (c, uri(c)) for c in sorted(set(cores))), str(cores).replace("'", '"'))
 html = html.replace('</head>', mapa_cores + '\n</head>', 1)
+# 3.2: quadros da Abertura (os 54 da lanterna acendendo + a volta, um a cada dois, pra caber)
+ab = ['img/abertura/a%03d.webp' % (i if i < 54 else i - (i - 54) % 2) for i in range(200)]
+mapa_ab = '<script>window.__ABERTURA=(function(){var u={%s};return %s.map(function(c){return u[c]})})();</script>' % (
+    ','.join('"%s":"%s"' % (c, uri(c)) for c in sorted(set(ab))), str(ab).replace("'", '"'))
+html = html.replace('</head>', mapa_ab + '\n</head>', 1)
 mapa = '<script>window.__IMG={%s};</script>' % ','.join('"%s":"%s"' % (c, uri(c)) for c in sorted(usadas))
 preenche = ('<script>document.querySelectorAll("[data-im]").forEach(function(e){e.src=window.__IMG[e.dataset.im]});'
             'document.querySelectorAll("[data-bg]").forEach(function(e){e.style.backgroundImage="url("+window.__IMG[e.dataset.bg]+")"});</script>')
