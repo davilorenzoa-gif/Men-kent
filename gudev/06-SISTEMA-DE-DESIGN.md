@@ -17,7 +17,7 @@ Vale para site de cliente GuDev **e** para projetos próprios (ex.: `sites/porsc
 | Efeitos em comércio local | taste-skill: café, loja, salão = zero WebGL e zero efeito de rolagem | **3 WOWs continuam obrigatórios.** A taste-skill vale para o que fica em volta deles (o resto calmo). |
 | Fotos | taste-skill busca fotos de banco (Unsplash/Wikimedia) | Só foto real do negócio. Foto de banco ou IA só se estiver marcada "foto ilustrativa", e nunca como se fosse do cliente. |
 | Arquivos | taste-skill começa de `starter.html` + `system.css` + `system.js` | **Um HTML só**, CSS e JS dentro. Dá pra copiar trechos do starter, colando inline. |
-| Bibliotecas | cada skill tem as suas | Só GSAP 3.12.5 e Lenis 1.1.13, versão fixa + SRI. |
+| Bibliotecas | cada skill tem as suas | Só GSAP 3.13.0 (+ plugins da mesma versão) e Lenis 1.1.13, versão fixa + SRI. |
 | Cópia do texto | skills escrevem em inglês | Português do Brasil, do jeito que o cliente fala. |
 
 ## Processo (Impeccable), passo a passo

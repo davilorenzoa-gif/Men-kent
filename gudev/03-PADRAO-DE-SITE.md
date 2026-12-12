@@ -532,7 +532,7 @@ Os três usam GSAP + Lenis, igual a gente. Os dois que usam 3D (Three.js) são p
 - cta.gallery: grátis. Botões e chamadas finais (filtros "Call-to-Buy", "Form", "Button"). Tem comida (pizza-amici, eatsnackish). Usar pra melhorar o bloco "Pedir pelo WhatsApp" e o fechamento da página.
 - unsection.com: grátis com cadastro. Seções separadas por tipo (Hero, Testimonials, Pricing, FAQs, Contact, Footer, Navbar). Usar quando travar numa seção específica. É quase tudo SaaS, então pegar a estrutura, não o visual.
 - 60fps.design: grátis pra explorar (o PRO custa US$ 15/mês e não precisa). Microanimações de apps: filtros "Effects" (Parallax, Blur, Morph, Spring) e "Elements" (Button, Toast, Tabs, Bottom Sheet). Boa fonte de ideia de WOW pequeno pro celular, mas recriar em JS puro.
-- gsap.com: o GSAP ficou 100% grátis em 2025, depois da compra pelo Webflow, incluindo os plugins que eram pagos. Os principais são SplitText (texto que entra letra por letra ou linha por linha), MorphSVG (uma forma vira outra) e ScrollSmoother. Estão no cdnjs na versão 3.13.0. Se usar plugin, carregar o `gsap` e o `ScrollTrigger` da mesma 3.13.0, nunca misturando com a 3.12.5. A vitrine (gsap.com/showcase) é boa fonte de ideia de WOW de rolagem.
+- gsap.com: o GSAP ficou 100% grátis em 2025, depois da compra pelo Webflow, incluindo os plugins que eram pagos. Os principais são SplitText (texto que entra letra por letra ou linha por linha), MorphSVG (uma forma vira outra) e ScrollSmoother. Estão no cdnjs na versão 3.13.0. Se usar plugin, carregar o `gsap` e o `ScrollTrigger` da mesma 3.13.0 (padrão desde 12/12/2026), nunca misturando com a 3.12.5 dos sites antigos. A vitrine (gsap.com/showcase) é boa fonte de ideia de WOW de rolagem.
 - motion.dev: grátis, funciona em HTML puro (`animate`, `scroll`, `inView`) e é bem leve. Pode entrar no lugar do GSAP (ver "Ferramentas do vídeo" abaixo), mas nunca as duas bibliotecas no mesmo site.
 - threejs.org: 3D grátis. Pesa e esquenta celular fraco. Comida nunca em 3D (ver abaixo). Só vale pra um fundo abstrato leve, e mesmo assim desligado no celular. Na prática, quase nunca.
 - shaders.com: biblioteca de efeitos WebGPU/shader pra fundo e hero (visto num reel em 01/11/2026, ainda não testado). Pesa no celular: só usar com plano B em CSS e nunca no modo `?embed`.
@@ -562,7 +562,7 @@ O vídeo junta 4 coisas: Claude Code + skill UI UX Pro Max + componentes do 21st
 - **Um único arquivo HTML**, com CSS e JS dentro. As imagens ficam em `img/`.
 - **Bibliotecas por CDN, versão fixa:**
   - Lenis 1.1.13 (unpkg), para a rolagem macia **só no computador**;
-  - GSAP 3.12.5 + ScrollTrigger (cdnjs), se precisar;
+  - GSAP 3.13.0 + ScrollTrigger (cdnjs), se precisar, com os plugins da mesma versão (SplitText, Flip, DrawSVG). Hashes SRI conferidos em `aprendizados/guia-motion-premium.md` §1. Padrão desde 12/12/2026 (antes era 3.12.5; sites antigos podem continuar nela, mas nunca misturar versões no mesmo site);
   - ou Motion 11.18.2 (jsdelivr), versão JS puro, no lugar do GSAP (ver "Ferramentas do vídeo").
 - **Celular primeiro:**
   - **Não usar "pin" do GSAP no celular.** Seção alta + `position:sticky` + progresso calculado com `getBoundingClientRect()` num laço `requestAnimationFrame` disparado pelo scroll (e um `setInterval` de garantia).
