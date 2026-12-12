@@ -675,3 +675,7 @@ Palavras: módulo 02, tipografia, par de fontes, opsz, clamp, text-wrap balance,
 ## 12/12/2026: aulas dos módulos 03, 06 e 04 da academy (academy completa)
 "Estude tudo o que restar": `academy/03-motion-and-animation/` (escolher a ferramenta, tempo e curva, física e mola, storytelling por rolagem, layout que muda, 60fps; gabarito CURVA), `academy/06-frontend-engineering/` (HTML único, arquivo único e prévia/CSP, CSS que não quebra no celular, segurança e bibliotecas, performance, SEO/acessibilidade/entrega com `gudev/ferramentas/testes/`; gabarito King Lanches) e `academy/04-3d-and-webgl/` (quando usar 3D e os 4 níveis, Three.js essencial, luz e HDRI, câmera e enquadramento, shaders e partículas, modelos e realismo; gabarito Fusca Itamar + Âncora). Os 6 módulos estão completos.
 Palavras: módulo 03, módulo 04, módulo 06, motion, mola, scrub, sticky, Flip, 60fps, HTML único, CSP, SRI, Web Vitals, axe, Three.js, HDRI, enquadramento, shader, partículas, academy completa.
+
+## 12/12/2026: GSAP 3.13.0 virou o padrão no 03 e no 06
+O `03` (Técnica e referência do gsap.com) e o `06` (tabela de conflitos) ainda mandavam GSAP 3.12.5; o master e os sites recentes (CURVA) já usavam 3.13. O Davi aprovou: padrão agora é **3.13.0 + plugins da mesma versão**, hashes SRI no guia de motion §1. Sites antigos em 3.12.5 ficam como estão; nunca misturar versões. Skills de terceiros (video2html, remotion-to-hyperframes) não foram mexidas.
+Palavras: GSAP 3.13, 3.12.5, versão, SRI, ScrollTrigger, plugins, padrão.

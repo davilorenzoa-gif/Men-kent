@@ -16,7 +16,7 @@
 
 ## Regras fixas
 - **Uma biblioteca de animação por site:** GSAP **ou** Motion, nunca as duas. Anime.js não entra.
-- **Versão fixa + SRI**, nunca `@latest`. As versões conferidas (com hash) estão no guia de motion §1. O master usa GSAP 3.13 (todos os plugins grátis desde 2025); o `03` ainda cita 3.12.5. **Nunca misturar plugin 3.13 com core 3.12.5.**
+- **Versão fixa + SRI**, nunca `@latest`. As versões conferidas (com hash) estão no guia de motion §1. Padrão: **GSAP 3.13.0** (todos os plugins grátis desde 2025), no `03` desde 12/12/2026. Sites antigos em 3.12.5 podem ficar como estão. **Nunca misturar plugin 3.13 com core 3.12.5.**
 - **Lenis só no computador** (`pointer: fine` e largura > 900). No celular a rolagem nativa é melhor. O Renan 4.0 provou que sem Lenis também é premium.
 - Antes de escrever do zero: olhar `gudev/biblioteca-efeitos/` (21 efeitos de interface), o kit `gudev/reactbits-knowledge/examples/kit/gudev-motion-kit.js` (16 efeitos) e `gudev/efeitos/`.
 
