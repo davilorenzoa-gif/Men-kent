@@ -704,3 +704,8 @@ O Davi achou o 3D "artificial", pediu auditoria completa e mandou 14 fotos de 99
 ## 12/12/2026: 911 · Edições 3.1
 O Davi gostou do 3D (pediu "um pouco mais realista"), achou o jogo ruim, mandou 2 vídeos de bug (topo com atraso, túnel bagunçado com bloco bege no fim) e um vídeo do Google Flow do 911 mudando de cor. Feito: seção **Cores** com os quadros do vídeo na rolagem e o fundo mudando junto, cortina do topo só com transform, túnel limpo, estúdio noite com tubos de luz. Artifact: https://claude.ai/artifact/8dbA4uBLJCAqRroV1BCDjQ.
 Palavras: 911 cores, troca de cor na rolagem, quadro a quadro, Google Flow 911, largada removida, clip-path lento, tubos de luz, estúdio noite sintético.
+
+
+## 12/12/2026: 911 · Edições 3.2
+O Davi mandou um 2º vídeo do Flow (911 vertical: lanterna acende, estúdio liga, volta trocando de cor) e pediu pra começar o site com ele, sem a parte do "fantasma" (o Flow não conseguiu tirar). Feito: abertura com a faixa do loader virando a lanterna, volta 360 na rolagem, fantasma trocado por passada de luz.
+Palavras: abertura 911, fantasma do Flow, loader lanterna, volta 360 na rolagem, quadros do vídeo vertical.
