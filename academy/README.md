@@ -1,6 +1,6 @@
 # Academy GuDev
 
-Índice de estudo. **Nada aqui é cópia:** cada módulo aponta pros arquivos que já existem (a fonte da verdade continua em `gudev/` e no `GUDEV_MASTER_KNOWLEDGE.md`). Criado em 12/12/2026.
+Curso de estudo. **Todos os 6 módulos têm 6 aulas + exercícios com gabarito de um caso real** (escritos em 12/12/2026). As aulas resumem; cada módulo aponta pros arquivos que já existem (a fonte da verdade continua em `gudev/` e no `GUDEV_MASTER_KNOWLEDGE.md`). Criado em 12/12/2026.
 
 | Módulo | Pra quê |
 |---|---|

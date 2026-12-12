@@ -671,3 +671,7 @@ Palavras: módulo 05, UX, conversão, ação principal, CTA, mensagem do WhatsAp
 ## 12/12/2026: aulas do módulo 02 (Tipografia e design) da academy
 `academy/02-typography-and-design/`: 6 aulas (par de fontes e os 3 testes de acento/traço/máscara; o título é desenho e os vícios de IA; paleta da marca com os hex reais do Renan 4.0; espaço, grade e ritmo; fotos; polimento e ordem do redesign) + `exercicios.md` com gabarito do Renan 4.0. Resume `03`, `05`, `06` e o `DESIGN-SYSTEM.md` do React Bits.
 Palavras: módulo 02, tipografia, par de fontes, opsz, clamp, text-wrap balance, paleta, contraste, grade 12 colunas, fotos, redesign, polimento, gabarito Renan.
+
+## 12/12/2026: aulas dos módulos 03, 06 e 04 da academy (academy completa)
+"Estude tudo o que restar": `academy/03-motion-and-animation/` (escolher a ferramenta, tempo e curva, física e mola, storytelling por rolagem, layout que muda, 60fps; gabarito CURVA), `academy/06-frontend-engineering/` (HTML único, arquivo único e prévia/CSP, CSS que não quebra no celular, segurança e bibliotecas, performance, SEO/acessibilidade/entrega com `gudev/ferramentas/testes/`; gabarito King Lanches) e `academy/04-3d-and-webgl/` (quando usar 3D e os 4 níveis, Three.js essencial, luz e HDRI, câmera e enquadramento, shaders e partículas, modelos e realismo; gabarito Fusca Itamar + Âncora). Os 6 módulos estão completos.
+Palavras: módulo 03, módulo 04, módulo 06, motion, mola, scrub, sticky, Flip, 60fps, HTML único, CSP, SRI, Web Vitals, axe, Three.js, HDRI, enquadramento, shader, partículas, academy completa.
