@@ -496,7 +496,8 @@ addEventListener('keydown', e => {
     ctx.globalCompositeOperation = 'source-over';
     ctx.lineWidth = 1.2 / s; ctx.strokeStyle = `rgba(212,39,28,${.85 * (1 - e)})`; ctx.strokeText('911', W / 2, base);
     cv.style.opacity = 1 - smooth(.5, .57, p);
-    foto.style.transform = `scale(${(1.3 - .3 * e).toFixed(4)}) translateX(${((1 - e) * -2).toFixed(2)}%)`;
+    /* 3.3: zoom de 1,3x saiu (deixava a foto mole); só um respiro de 6% */
+    foto.style.transform = `translateY(${(W / H < .8 ? -11 * e : 0).toFixed(2)}vh) scale(${(1.06 - .06 * e).toFixed(4)}) translateX(${((1 - e) * -1).toFixed(2)}%)`;
     sombra.style.opacity = smooth(.56, .68, p);
     topo.style.opacity = 1 - smooth(.18, .32, p);
     dica.style.opacity = 1 - smooth(.02, .08, p);

@@ -277,7 +277,9 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 /* ===================== 02 · PORTAL: o 911 por dentro do número ===================== */
 #portal{position:relative;height:330vh;background:#0d0806}
 #portal .fixo{position:sticky;top:0;height:100svh;overflow:hidden}
-#portal .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;will-change:transform}
+#portal .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;will-change:transform}
+/* 3.3: no celular em pé a foto entra inteira (largura 135vw), sem cortar o carro nem ampliar; as bordas somem no escuro */
+@media (max-aspect-ratio:4/5){#portal .foto{inset:auto;left:-17.5vw;top:calc(50% - 38vw);width:135vw;height:76vw;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}}
 #portal canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .portal-sombra{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,8,6,.88) 0%,rgba(13,8,6,.55) 45%,rgba(13,8,6,.1) 80%);opacity:0;pointer-events:none}
 .portal-topo{position:absolute;left:var(--pad);right:var(--pad);top:clamp(80px,12vh,120px);display:flex;justify-content:space-between;gap:20px;pointer-events:none;z-index:2}
@@ -726,7 +728,7 @@ html.abrindo .nav,html.abrindo .nav-faixa{opacity:0}
 <!-- 02 · PORTAL: o carro mora dentro do número -->
 <section id="portal" aria-label="A silhueta do 911">
   <div class="fixo">
-    <img class="foto" id="portalFoto" src="img/giro-03.webp" alt="911 GT3 bronze de perfil, em estúdio escuro.">
+    <img class="foto" id="portalFoto" src="img/portal-gt3rs.webp" width="2560" height="1440" alt="911 GT3 RS grafite de três quartos, em estúdio escuro com tubos de luz.">
     <canvas id="portalCv" aria-hidden="true"></canvas>
     <div class="portal-sombra" id="portalSombra"></div>
     <div class="portal-topo" id="portalTopo">
