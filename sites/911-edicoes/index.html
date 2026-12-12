@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>911 · Edições — estudo de design GuDev</title>
-<meta name="claude:search" content="Estudo de design de um site sobre o 911: topo em tela dividida com quatro edições em estúdio, o número 911 que vira janela para o carro e se abre com a rolagem, um túnel de fotos que voa na sua direção, cartas holográficas que mudam de brilho ao inclinar o celular, a ficha técnica do GT3 RS, um minijogo de largada com troca de marchas, um campo de trigo em WebGL que se abre ao passar o dedo e um fecho em que as letras da página caem e podem ser arremessadas. Visual escuro em tons de tabaco e bronze com um vermelho de lanterna. Feito pela GuDev, sem vínculo com a fabricante.">
-<meta name="description" content="Quatro edições do 911, túnel de fotos, cartas holográficas e um desafio de largada. Estudo de design da GuDev.">
+<meta name="claude:search" content="Estudo de design de um site sobre o 911: topo em tela dividida com quatro edições em estúdio, o número 911 que vira janela para o carro e se abre com a rolagem, um túnel de fotos que voa na sua direção, cartas holográficas que mudam de brilho ao inclinar o celular, a ficha técnica do GT3 RS, o carro que troca de cor quadro a quadro com a rolagem, um campo de trigo em WebGL que se abre ao passar o dedo e um fecho em que as letras da página caem e podem ser arremessadas. Visual escuro em tons de tabaco e bronze com um vermelho de lanterna. Feito pela GuDev, sem vínculo com a fabricante.">
+<meta name="description" content="Quatro edições do 911, túnel de fotos, cartas holográficas e o carro que muda de cor com a rolagem. Estudo de design da GuDev.">
 <meta name="theme-color" content="#140d0a">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140d0a'/%3E%3Crect x='10' y='30' width='44' height='4' rx='2' fill='%23d4271c'/%3E%3C/svg%3E">
@@ -306,7 +306,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 .tunel-vel{position:absolute;left:var(--pad);bottom:clamp(20px,4vh,40px);z-index:3;display:flex;align-items:baseline;gap:10px;color:var(--osso)}
 .tunel-vel b{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(28px,3vw,48px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
 .tunel-cab{position:absolute;left:var(--pad);right:var(--pad);top:clamp(80px,12vh,120px);z-index:3;display:flex;justify-content:space-between;color:var(--fumaca);pointer-events:none}
-.flash{position:absolute;inset:0;z-index:4;background:radial-gradient(circle at 50% 50%,#fff3e6,#d9b28c 60%,#140d0a);opacity:0;pointer-events:none}
+.flash{position:absolute;inset:0;z-index:4;background:var(--t900);opacity:0;pointer-events:none}
 
 /* ===================== 04 · COLEÇÃO HOLOGRÁFICA ===================== */
 #colecao{position:relative;padding:clamp(100px,16vh,170px) 0 clamp(80px,12vh,140px);background:radial-gradient(80% 60% at 50% 30%,#2a1c14 0%,#140d0a 60%,#0e0907 100%);overflow:hidden}
@@ -345,63 +345,32 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 .grande-leg{display:flex;align-items:baseline;gap:14px;margin-top:10px}
 .grande-leg .serif{font-size:clamp(30px,3.2vw,54px);color:var(--osso)}
 
-/* ===================== 06 · LARGADA (minigame) ===================== */
-#largada{position:relative;min-height:100svh;background:#0a0605;overflow:hidden;padding:clamp(90px,13vh,130px) var(--pad) clamp(30px,5vh,50px);display:grid;grid-template-rows:auto 1fr;gap:clamp(20px,3vh,36px)}
-.jogo-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:30px;align-items:end;position:relative;z-index:2}
-.jogo-cab h2{font-size:clamp(40px,6.4vw,118px)}
-.jogo-cab ol{list-style:none;color:var(--fumaca);font-size:14px;display:grid;gap:6px;counter-reset:r;justify-self:end;max-width:40ch}
-.jogo-cab ol li{counter-increment:r;padding-left:28px;position:relative}
-.jogo-cab ol li::before{content:"0" counter(r);position:absolute;left:0;font-family:var(--mono);font-size:11px;color:var(--lanterna);top:.15em}
-.pista{position:relative;border-radius:6px;overflow:hidden;min-height:min(62svh,560px);background:#120b08;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;border:1px solid rgba(239,233,225,.08)}
-.pista .estrada{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.pista .estrada img{position:absolute;left:50%;bottom:4%;width:min(1100px,130%);transform:translateX(-50%);opacity:.95;will-change:transform}
-.pista .estrada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,5,.92) 0%,rgba(10,6,5,.35) 45%,rgba(10,6,5,.2) 70%,rgba(10,6,5,.85) 100%)}
-.riscos{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0}
-.riscos i{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(255,240,225,.7),transparent);will-change:transform}
-.painel-top{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;gap:14px;flex-wrap:wrap}
-.semaforo{display:flex;gap:8px}
-.semaforo span{width:clamp(30px,3.4vw,44px);aspect-ratio:1/2;border-radius:8px;background:#1b1210;display:grid;grid-template-rows:1fr 1fr;padding:5px;gap:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.semaforo span i{border-radius:50%;background:#2a1612;transition:background-color .05s,box-shadow .05s}
-.semaforo span.on i{background:#ff2a1c;box-shadow:0 0 18px 2px rgba(255,42,28,.8)}
-.leds{display:flex;gap:clamp(4px,.6vw,8px);align-self:center}
-.leds i{width:clamp(10px,1.2vw,16px);aspect-ratio:1;border-radius:50%;background:#2a1d16;transition:background-color .04s,box-shadow .04s}
-.leds i.g{background:#38e07b;box-shadow:0 0 12px #38e07b}.leds i.y{background:#ffc93a;box-shadow:0 0 12px #ffc93a}.leds i.r{background:#ff3a2a;box-shadow:0 0 12px #ff3a2a}
-.leds.troca i{background:#5aa8ff;box-shadow:0 0 16px #5aa8ff}
-.leds.corte i{animation:pisca .09s steps(2) infinite}
-@keyframes pisca{50%{opacity:.15}}
-.mostrador{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,4vw,60px);padding:0 20px;text-align:center;align-self:center}
-.mostrador .vel{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(84px,15vw,230px);letter-spacing:-.05em;line-height:.8;font-variant-numeric:tabular-nums;min-width:3ch;color:var(--osso);text-shadow:0 10px 50px rgba(0,0,0,.6)}
-.mostrador .lado{display:grid;gap:6px;text-align:left;padding-bottom:8px}
-.mostrador .marcha{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(40px,5vw,80px);line-height:.85;color:var(--lanterna)}
-.mostrador .lado .mono{color:var(--fumaca)}
-.conta{position:relative;margin:0 20px;height:30px}
-.conta .trilho{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:#24180f;overflow:hidden}
-.conta .zona{position:absolute;top:0;bottom:0;background:rgba(56,224,123,.35)}
-.conta .limite{position:absolute;top:0;bottom:0;right:0;background:rgba(255,42,28,.45)}
-.conta .agulha{position:absolute;top:4px;width:3px;height:22px;margin-left:-1.5px;background:var(--osso);box-shadow:0 0 12px rgba(255,255,255,.6);left:0}
-.conta .marcas{position:absolute;left:0;right:0;top:-6px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--apagado)}
-.controle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px 20px;flex-wrap:wrap}
-.btn-jogo{position:relative;height:72px;min-width:min(100%,320px);padding:0 34px;border-radius:999px;background:var(--lanterna);color:#fff;font-family:var(--wide);font-stretch:112%;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s,background-color .3s;box-shadow:0 14px 40px -10px rgba(212,39,28,.7)}
-.btn-jogo:active{transform:scale(.97)}
-.btn-jogo.espera{background:#3a2a20;box-shadow:none}
-.btn-jogo.vai{background:#38e07b;color:#08120b;box-shadow:0 14px 40px -10px rgba(56,224,123,.7)}
-.aviso{font-family:var(--wide);font-stretch:112%;font-weight:600;font-size:clamp(13px,1.2vw,17px);letter-spacing:.08em;text-transform:uppercase;min-height:1.3em}
-.aviso.bom{color:#38e07b}.aviso.mal{color:#ff6a3d}
-.recorde{color:var(--fumaca)}
-.resultado{position:absolute;inset:0;z-index:5;background:rgba(10,6,5,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
-.resultado.on{opacity:1;visibility:visible}
-.resultado .cx{width:min(620px,100%);text-align:center}
-.resultado .tempo{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(70px,12vw,170px);letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums}
-.resultado .tempo small{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0;font-size:.4em;color:var(--bronze)}
-.resultado h3{margin-top:10px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,3vw,44px);color:var(--osso)}
-.resultado ul{list-style:none;margin:22px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
-.resultado li{border:1px solid rgba(239,233,225,.14);padding:12px 8px;border-radius:4px}
-.resultado li b{display:block;font-family:var(--wide);font-stretch:112%;font-weight:700;font-size:18px;margin-top:4px}
-.resultado li span{color:var(--fumaca)}
-.resultado .ref{margin-top:16px;color:var(--fumaca);font-size:13px}
-.resultado .bts{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-linha{height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--osso);font-family:var(--wide);font-stretch:112%;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-.btn-linha.cheio{background:var(--osso);color:var(--t900)}
+/* ===================== 06 · CORES (substitui o jogo) ===================== */
+#cores{position:relative;height:420vh;background:rgb(var(--amb,24 12 13));transition:background-color .2s linear}
+#cores .fixo{position:sticky;top:0;height:100svh;overflow:hidden}
+#cores canvas,#cores .reserva{position:absolute;inset:0;width:100%;height:100%}
+#cores .reserva{object-fit:cover;visibility:hidden}
+#cores.sem-cv .reserva{visibility:visible}
+.cores-cab{position:absolute;z-index:2;left:var(--pad);top:clamp(84px,12vh,120px)}
+.cores-cab h2{font-size:clamp(34px,4.4vw,78px);margin-top:16px;color:var(--osso)}
+.cores-dica{position:absolute;z-index:2;right:var(--pad);top:clamp(92px,13vh,128px);color:var(--fumaca);transition:opacity .5s}
+.cores-pe{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(26px,6vh,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.cores-nome{display:grid;gap:8px}
+.cores-nome .mono{color:var(--fumaca)}
+.cores-nome .nm{display:block;overflow:hidden;font-family:var(--serif);font-style:italic;font-size:clamp(58px,8.6vw,150px);line-height:1;color:var(--osso);padding-bottom:.06em}
+.cores-nome .nm span{display:inline-block;will-change:transform}
+.cores-nome .sub{color:var(--fumaca);font-size:14px;max-width:34ch}
+.cores-trilho{display:grid;grid-template-columns:repeat(3,auto);gap:10px 12px;justify-items:center;padding-bottom:10px}
+.cores-trilho i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.18);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.cores-trilho i.on{transform:scale(1.45);box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 18px var(--c)}
+.cores-trilho .barra{grid-column:1/-1;width:100%;height:1px;background:rgba(239,233,225,.18);position:relative}
+.cores-trilho .barra span{position:absolute;inset:0;background:var(--osso);transform-origin:0 50%;transform:scaleX(0)}
+.cores-cred{position:absolute;bottom:8px;right:var(--pad);font-size:10px;color:var(--apagado);z-index:2}
+@media (max-width:760px){
+  .cores-dica{display:none}
+  .cores-pe{flex-direction:column;align-items:flex-start;gap:18px}
+  .cores-trilho{padding-bottom:0}
+}
 
 /* ===================== 07 · CAMPO (ajustes 2.0) ===================== */
 .cap h2.imp{font-weight:800}
@@ -645,7 +614,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   <nav class="nav-dir" aria-label="Atalhos">
     <a href="#estudio" class="mono so-pc" data-alvo>Estúdio 3D</a>
     <a href="#galeria" class="mono so-pc" data-alvo>Galeria</a>
-    <a href="#largada" class="mono" data-alvo>Largada</a>
+    <a href="#cores" class="mono" data-alvo>Cores</a>
   </nav>
 </header>
 
@@ -657,7 +626,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
     <li><a href="#estudio" data-alvo><small>02</small><span class="m"><span>Estúdio 3D</span></span></a></li>
     <li><a href="#galeria" data-alvo><small>03</small><span class="m"><span>Galeria</span></span></a></li>
     <li><a href="#ficha" data-alvo><small>04</small><span class="m"><span>Ficha</span></span></a></li>
-    <li><a href="#largada" data-alvo><small>05</small><span class="m"><span>Largada</span></span></a></li>
+    <li><a href="#cores" data-alvo><small>05</small><span class="m"><span>Cores</span></span></a></li>
     <li><a href="#fecho" data-alvo><small>06</small><span class="m"><span>Seu site</span></span></a></li>
   </ol>
   <div class="pe mono"><span>Estudo de design · GuDev</span><span>Esc fecha</span></div>
@@ -751,7 +720,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
       <button type="button" data-ang="frente" data-alvo>Frente</button><button type="button" data-ang="perfil" data-alvo>Perfil</button><button type="button" data-ang="traseira" data-alvo>Traseira</button><button type="button" data-ang="cima" data-alvo>Cima</button><button type="button" data-volta data-alvo>360°</button>
     </div>
     <button class="gyro-chip" id="gyroChip" type="button">◎ Girar inclinando o celular</button>
-    <p class="est-cred mono">Modelo 3D: 911 Carrera 4S (geração 991), por Karol Miklas, CC BY-SA 4.0. Estúdio claro desenhado em código; o da noite usa HDRI do Poly Haven (CC0). Cores aproximadas na tela.</p>
+    <p class="est-cred mono">Modelo 3D: 911 Carrera 4S (geração 991), por Karol Miklas, CC BY-SA 4.0. Os dois estúdios (claro e noite com tubos de luz) são desenhados em código. Cores aproximadas na tela.</p>
   </div>
 </section>
 
@@ -835,57 +804,29 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   </div>
 </section>
 
-<!-- 06 · LARGADA (minigame) -->
-<section id="largada" aria-labelledby="jogoTit">
-  <div class="jogo-cab">
-    <div>
-      <p class="mono rot"><b>[ 08 ]</b> Desafio</p>
-      <h2 class="imp" id="jogoTit" style="margin-top:18px">Largada <em>perfeita.</em></h2>
+<!-- 06 · CORES: a rolagem pinta o carro quadro a quadro e o estúdio muda de luz junto -->
+<section id="cores" aria-labelledby="coresTit">
+  <div class="fixo">
+    <canvas id="coresCv" aria-hidden="true"></canvas>
+    <img class="reserva" id="coresReserva" src="img/cores/c00.webp" alt="911 GT3 RS vermelho em estúdio escuro, de três quartos">
+    <div class="cores-cab">
+      <p class="mono rot"><b>[ 08 ]</b> Cores</p>
+      <h2 class="imp" id="coresTit">Uma cor <em>por vez.</em></h2>
     </div>
-    <ol>
-      <li>Espere as cinco luzes apagarem e toque. Antes disso, queima a largada.</li>
-      <li>Troque de marcha quando as luzes do painel ficarem azuis.</li>
-      <li>Chegue aos 100 km/h. A fábrica faz em 3,2 s.</li>
-    </ol>
-  </div>
-  <div class="pista" id="pista">
-    <div class="estrada"><img id="pistaCarro" src="img/giro-03.webp" alt=""></div>
-    <div class="riscos" id="riscos"></div>
-    <div class="painel-top">
-      <div class="semaforo" id="semaforo" aria-hidden="true"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div>
-      <div class="leds" id="leds" aria-hidden="true"></div>
-    </div>
-    <div>
-      <div class="mostrador">
-        <div class="vel" id="jVel" aria-hidden="true">0</div>
-        <div class="lado"><span class="marcha" id="jMarcha">N</span><span class="mono" id="jRpm">0 rpm</span><span class="mono">km/h</span></div>
+    <p class="mono cores-dica" id="coresDica">Role para pintar</p>
+    <div class="cores-pe">
+      <div class="cores-nome" aria-live="polite">
+        <span class="mono" id="coresNum">01 / 03</span>
+        <span class="nm"><span id="coresNome">Vermelho</span></span>
+        <span class="sub">Mesmo carro, mesmo estúdio. Só a cor muda.</span>
       </div>
-      <div class="conta" aria-hidden="true">
-        <div class="marcas"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
-        <div class="trilho"><span class="zona" id="jZona"></span><span class="limite" style="left:99%"></span></div>
-        <span class="agulha" id="jAgulha"></span>
-      </div>
-    </div>
-    <div class="controle">
-      <p class="aviso" id="jAviso" aria-live="polite">Pronto quando você estiver.</p>
-      <button class="btn-jogo" id="jBtn" type="button" data-alvo>Começar</button>
-      <p class="mono recorde" id="jRecorde">Recorde: —</p>
-    </div>
-    <div class="resultado" id="jRes" role="dialog" aria-labelledby="jResTit" aria-hidden="true">
-      <div class="cx">
-        <p class="mono" style="color:var(--fumaca)">Seu 0 a 100</p>
-        <p class="tempo"><span id="jTempo">0,00</span><small> s</small></p>
-        <h3 id="jResTit">—</h3>
-        <ul>
-          <li><span class="mono">Reação</span><b id="jReac">—</b></li>
-          <li><span class="mono">1ª troca</span><b id="jT1">—</b></li>
-          <li><span class="mono">2ª troca</span><b id="jT2">—</b></li>
-        </ul>
-        <p class="ref">Simulação com câmbio de 3 marchas. A Porsche declara 0 a 100 km/h em 3,2 s para o GT3 RS.</p>
-        <div class="bts"><button class="btn-linha cheio" id="jDeNovo" type="button" data-alvo>Tentar de novo</button><a class="btn-linha" href="#campo" data-alvo style="display:inline-flex;align-items:center">Seguir viagem ↓</a></div>
+      <div class="cores-trilho" aria-hidden="true">
+        <i style="--c:#7a2228"></i><i style="--c:#64676c"></i><i style="--c:#a8742f"></i>
+        <span class="barra"><span id="coresBarra"></span></span>
       </div>
     </div>
   </div>
+  <p class="cores-cred mono">Quadros de vídeo feito com IA (Google Flow), ampliados.</p>
 </section>
 
 <!-- 07 · CAMPO -->

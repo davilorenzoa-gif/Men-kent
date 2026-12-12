@@ -699,3 +699,8 @@ O Davi gravou o topo no celular: "está com delay pra mudar" e mandou o briefing
 
 ## 12/12/2026: 911 · Edições, auditoria do 3D
 O Davi achou o 3D "artificial", pediu auditoria completa e mandou 14 fotos de 992 de todos os ângulos. Diagnóstico: o modelo é **991**, não 992; a conversão jogava fora as texturas e a luz era genérica. O "grátis" do Rigmodels é o 992 do NLM Group vendido a US$ 39,99 no Sketchfab (pirata, não usado). O Davi mandou melhorar o 991: converter v2 (malha cheia, AO assada, texturas de volta), estúdio claro desenhado em código + botão Claro/Noite, crédito "geração 991". Pendente: comprar o 992 e converter. Palavras: auditoria 3D, 991 x 992, Rigmodels pirata, NLM Group, Sketchfab API, AO assada, voxels, estúdio sintético, ciclorama, Claro/Noite, reorderMesh.
+
+
+## 12/12/2026: 911 · Edições 3.1
+O Davi gostou do 3D (pediu "um pouco mais realista"), achou o jogo ruim, mandou 2 vídeos de bug (topo com atraso, túnel bagunçado com bloco bege no fim) e um vídeo do Google Flow do 911 mudando de cor. Feito: seção **Cores** com os quadros do vídeo na rolagem e o fundo mudando junto, cortina do topo só com transform, túnel limpo, estúdio noite com tubos de luz. Artifact: https://claude.ai/artifact/8dbA4uBLJCAqRroV1BCDjQ.
+Palavras: 911 cores, troca de cor na rolagem, quadro a quadro, Google Flow 911, largada removida, clip-path lento, tubos de luz, estúdio noite sintético.

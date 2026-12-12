@@ -53,3 +53,10 @@ Profitize: **Rastro** (já era nosso, sem cópia) deu o método: máscara com fo
 ## Antes de mostrar pra alguém
 - Imagens são de IA (vieram do Davi); a da folha tem pequenas diferenças entre as vistas (por isso o giro é por vistas com transição, não vídeo).
 - QA feito: Playwright 390/768/1024/1440, sem rolagem lateral, console limpo, lupa, menu, índice e troca de edição testados. **Não visto em celular de verdade** (o WebGL foi testado em software).
+
+## 3.1 (12/12/2026)
+- **Jogo da Largada removido** ("tá ruim"). No lugar: **06 · Cores** (`#cores`): 81 quadros do vídeo do Google Flow do Davi (`img/cores/c00–c80.webp`, 1200 px, ampliados com Real-ESRGAN, sem a tela de interface do 1º quadro) num canvas preso; a rolagem passa vermelho → grafite → bronze e o fundo da seção + luz ambiente seguem a cor média da pintura de cada quadro (tabela `COR` no `site.js`). Nome da cor troca com máscara.
+- **Topo:** a cortina virou só transform (camada entra de lado, foto dentro anda o contrário); o clip-path repintava a foto de 1200×2500 a cada quadro, era o atraso do vídeo. Textos saem em 0,12 s.
+- **Túnel:** no celular entra 1 foto de cada 2, menores e mais abertas; o fim escurece na cor da página (o clarão bege virava um bloco).
+- **3D:** estúdio noite novo desenhado em código (`ferramentas/estudio_sintetico.py saida.jpg noite`: paredes pretas, tubos em V, linha longa no teto, como no vídeo do Flow); o HDRI do Poly Haven saiu.
+- Arquivo único com 1 quadro de cada 2 (5,67 MB). As 4 fotos e o grid de 12 que o Davi mandou ficaram de fora: resolução baixa demais.
