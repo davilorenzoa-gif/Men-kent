@@ -60,3 +60,10 @@ Profitize: **Rastro** (já era nosso, sem cópia) deu o método: máscara com fo
 - **Túnel:** no celular entra 1 foto de cada 2, menores e mais abertas; o fim escurece na cor da página (o clarão bege virava um bloco).
 - **3D:** estúdio noite novo desenhado em código (`ferramentas/estudio_sintetico.py saida.jpg noite`: paredes pretas, tubos em V, linha longa no teto, como no vídeo do Flow); o HDRI do Poly Haven saiu.
 - Arquivo único com 1 quadro de cada 2 (5,67 MB). As 4 fotos e o grid de 12 que o Davi mandou ficaram de fora: resolução baixa demais.
+
+## 3.2 (12/12/2026)
+- **00 · Abertura** (`#abertura`, antes das Edições): vídeo do Google Flow do Davi (478×850, 15 s) em 200 quadros ampliados pra 900×1600 (`img/abertura/`, `ferramentas/quadros_abertura.py`). O loader espera os 54 quadros da lanterna; a faixa vermelha encolhe até a lanterna do carro na tela (y 49,2%, x 18–85% do quadro), o estúdio acende sozinho (24 q/s), a nav e os textos entram, e a rolagem dá a volta (graus e nome da cor embaixo).
+- **Fantasma fora:** os quadros 55–69 do vídeo (preto → vermelho com dois carros sobrepostos) não entram. No lugar, nos primeiros 7% da rolagem, uma faixa de luz de estúdio corre da direita pra esquerda e troca o quadro atrás dela.
+- PC: o vídeo em coluna no meio, com o próprio quadro borrado nas laterais (miniatura 18×32 esticada = desfoque barato) e bordas sumindo por máscara.
+- A entrada do topo das Edições agora roda quando ele aparece na tela.
+- Arquivo único 8,7 MB (volta com 1 quadro de cada 2): no celular, só o artifact.
