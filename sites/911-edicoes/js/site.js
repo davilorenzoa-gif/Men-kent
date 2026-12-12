@@ -503,7 +503,7 @@ addEventListener('keydown', e => {
  * 03 · ESTÚDIO 3D — 911 de verdade em WebGL2 (motor do AUREON), 360 com arrasto, giro do celular e troca de cor
  * ===================================================================== */
 { const sec = $('#estudio'), cv = $('#estCv');
-  /* cores de fábrica do 992 (nomes da Porsche; o tom na tela é aproximado) */
+  /* cores de fábrica da Porsche (o tom na tela é aproximado) */
   const CORES = [
     ['Giz', '#c9c3b7', .08], ['Vermelho Guards', '#a8121a', .05], ['Amarelo Racing', '#efbf0a', .05], ['Azul Gentian', '#1f325f', .6],
     ['Verde Python', '#5d9832', .1], ['Prata GT', '#a7abaf', .78], ['Preto', '#0c0c0d', 0],
@@ -512,10 +512,11 @@ addEventListener('keydown', e => {
   const cores = $('#estCores'), pincas = $('#estPincas');
   const graus = $('#estGraus'), dica = $('#estDica'), carrega = $('#estCarrega');
   const est = Estudio911(cv, {
-    carro: window.__CARRO911 || 'modelo/carro911.bin', hdri: 'modelo/estudio-hdri.jpg', sombra: 'modelo/sombra.png', giro,
-    fundo: [.039, .035, .031],
-    desloca: asp => asp > 1.25 ? .24 : 0, deslocaY: asp => asp > 1.25 ? 0 : .05,
-    folga: asp => asp < 1.1 ? .92 : 1.32,
+    carro: window.__CARRO911 || 'modelo/carro911.bin', hdri: 'modelo/estudio-hdri.jpg', hdriClaro: 'modelo/estudio-claro.jpg', sombra: 'modelo/sombra.png', giro,
+    texturas: { lanternaCor: 'modelo/lanterna-cor.webp', lanternaLuz: 'modelo/lanterna-luz.jpg', pneuNormal: 'modelo/pneu-normal.jpg', emblema: 'modelo/emblema.webp' },
+    tema: 'claro',
+    deslocaY: asp => asp > 1.25 ? .04 : .05,
+    folga: asp => asp < 1.1 ? 1.02 : 1.38,
     aoCarregar: () => carrega.classList.add('foi'),
     aoFalhar: msg => {
       console.warn('Estúdio 3D:', msg); sec.classList.add('sem3d'); carrega.classList.add('foi');
@@ -538,6 +539,13 @@ addEventListener('keydown', e => {
     pincas.appendChild(b);
   });
   marcar(cores, 0); marcar(pincas, 0);
+  /* estúdio claro (ciclorama de configurador) ou noite */
+  sec.classList.add('claro');
+  const temas = $$('#estTemas button');
+  temas.forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.tema; temas.forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    sec.classList.toggle('claro', t === 'claro'); $('#estTemaVal').textContent = b.textContent.trim(); est.tema && est.tema(t);
+  }));
   est.corImediata && est.corImediata(CORES[0][1], CORES[0][2]); est.pinca && est.pinca(PINCAS[0][1]);
   const angs = $$('#estAngulos button');
   angs.forEach(b => b.addEventListener('click', () => {

@@ -21,8 +21,9 @@ def script(m):
     js = ler(src).decode()
     if src.endswith('site.js'):
         js = js_img(js)
-        # modelo 3D, HDRI e sombra do Estúdio 3D: entram uma vez, como data URI (o estudio3d.js lê data: sem fetch)
-        for c in ('modelo/carro911.bin', 'modelo/estudio-hdri.jpg', 'modelo/sombra.png'):
+        # modelo 3D, estúdios (noite e claro), sombra e texturas do Estúdio 3D: entram uma vez, como data URI (o estudio3d.js lê data: sem fetch)
+        for c in ('modelo/carro911.bin', 'modelo/estudio-hdri.jpg', 'modelo/estudio-claro.jpg', 'modelo/sombra.png',
+                  'modelo/lanterna-cor.webp', 'modelo/lanterna-luz.jpg', 'modelo/pneu-normal.jpg', 'modelo/emblema.webp'):
             js = js.replace("'%s'" % c, "'%s'" % uri(c))
     return '<script>' + js.replace('</script', '<\\/script') + '</script>'
 

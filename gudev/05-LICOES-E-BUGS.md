@@ -476,3 +476,11 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - Modelo 3D de carro com licença aberta: `github.com/pmndrs/examples` tem o 911 Carrera 4S de Karol Miklas (CC BY-SA 4.0) em `examples/building-live-envmaps/src/911-transformed.glb` (baixa pelo `raw.githubusercontent.com`). Listar o repo: `git clone --depth 1 --filter=blob:none --no-checkout` + `ls-tree --name-only` (com `-l` ele baixa cada arquivo e trava).
 - O artifact não serve `.bin`: guardar o modelo em `.js` (`window.X='data:...base64'`) e ler com `atob` (sem `fetch` de data:).
 - Nesse modelo a frente do carro fica no **z positivo**; a câmera em giro 0° olha a traseira.
+
+## Auditoria do 3D do 911 (12/12/2026)
+- **Conferir a geração do modelo antes de usar:** o "(FREE) Porsche 911 Carrera 4S" do Karol Miklas é **991 (2013)**, não 992. Comparar com foto real (lanterna, grelha, para-choque) antes de escrever o nome no site.
+- **Rigmodels (e sites parecidos) = pirataria:** oferecem "free" modelos pagos do Sketchfab copiados do visualizador. Conferir sempre na API pública: `api.sketchfab.com/v3/models/<uid>` mostra `price`, `isDownloadable` e `license`. O 992 Carrera 4S do NLM Group custa US$ 39,99 (licença Standard, uso comercial). Opções legais de 992: comprar esse (melhor), CGTrader/TurboSquid, ou o 992 GT3 R CC BY do Sketchfab (carro de corrida).
+- `MeshoptEncoder.reorderMesh(indices)` **reescreve os índices no lugar** (já no espaço novo): não passar de novo pelo `remap` (deu adjacência errada e NaN na AO).
+- AO assada por voxels fica manchada na lataria: começar o raio a ~5 cm da superfície e alisar pela vizinhança da malha (3 passadas). Normais de origem podem vir zeradas: proteger com `Number.isFinite`.
+- **Carro em fundo claro: estúdio desenhado em código > HDRI real.** HDRI de estúdio fotografado reflete cabo, tripé e teto e a pintura parece suja; o configurador usa ciclorama + softbox grande + tubos de luz + bandeiras pretas (a linha escura no capô é o que dá volume).
+- Converter que descarta textura "porque o shader não usa UV" mata o realismo: lanterna virou bloco vermelho. Manter UV e textura nos grupos que têm (lanterna, emblema, pneu).

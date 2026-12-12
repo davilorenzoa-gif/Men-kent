@@ -472,7 +472,17 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 
 /* ===================== 3.0 · ESTÚDIO 3D ===================== */
 #estudio{position:relative;min-height:100svh;background:#0a0908;display:grid;grid-template-columns:minmax(330px,31vw) minmax(0,1fr);overflow:clip}
-.est-palco{position:absolute;inset:0;clip-path:inset(var(--ci,0%) round var(--cr,0px));background:#0a0908}
+.est-palco{position:absolute;inset:0 0 0 max(330px,31vw);clip-path:inset(var(--ci,0%) round var(--cr,0px));background:#0a0908;transition:background-color .6s}
+#estudio.claro .est-palco{background:#dcdcdd}
+#estudio.claro .est-graus{-webkit-text-stroke-color:rgba(20,18,16,.28)}
+#estudio.claro .est-dica,#estudio.claro .est-carrega{color:#55524d}
+#estudio.claro .est-carrega i{background:rgba(20,18,16,.15)}
+.est-temas{display:flex;gap:6px;margin-top:16px}
+.est-temas button{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 15px 0 11px;border-radius:99px;border:1px solid rgba(239,233,225,.22);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--osso);transition:background-color .3s,color .3s,border-color .3s}
+.est-temas i{width:14px;height:14px;border-radius:50%;background:linear-gradient(180deg,#f1f1f2,#c9cacc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.est-temas [data-tema=noite] i{background:linear-gradient(180deg,#2a2622,#0a0908);box-shadow:inset 0 0 0 1px rgba(239,233,225,.3)}
+.est-temas button[aria-checked=true]{background:var(--osso);color:var(--t900);border-color:var(--osso)}
+@media (hover:hover){.est-temas button:hover{border-color:var(--osso)}}
 #estCv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #estCv:active{cursor:grabbing}
 .est-reserva{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.est-reserva[hidden],#estCv[hidden]{display:none}
@@ -489,7 +499,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 .est-dica.foi{opacity:0}
 .est-ui{position:relative;z-index:2;align-self:center;padding:clamp(96px,14vh,140px) clamp(24px,3vw,56px) clamp(40px,8vh,80px) clamp(20px,3.6vw,64px);background:linear-gradient(90deg,rgba(10,9,8,.94) 0%,rgba(10,9,8,.78) 72%,rgba(10,9,8,0) 100%);pointer-events:none}
 .est-ui>*{pointer-events:auto}
-.est-ui h2{margin-top:18px;font-size:clamp(40px,4.4vw,82px)}
+.est-ui h2{margin-top:18px;font-size:clamp(38px,3.7vw,72px)}
 .est-txt{margin-top:20px;color:var(--fumaca);max-width:34ch;font-size:clamp(14px,1vw,16px);line-height:1.65}
 .est-linha{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-bottom:10px;border-bottom:1px solid rgba(239,233,225,.12);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fumaca)}
 .est-val{color:var(--osso);text-align:right}
@@ -508,7 +518,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 #estudio.sem3d .est-dica,#estudio.sem3d .est-graus,#estudio.sem3d .est-angulos{display:none}
 @media (max-width:900px){
   #estudio{display:block;min-height:0}
-  .est-palco{position:sticky;top:0;z-index:3;height:46svh;min-height:300px;box-shadow:0 18px 30px -12px rgba(10,9,8,.95)}
+  .est-palco{position:sticky;top:0;left:0;right:auto;bottom:auto;z-index:3;height:46svh;min-height:300px;box-shadow:0 18px 30px -12px rgba(10,9,8,.95)}
   .est-carrega,.est-dica{left:50%}
   .est-graus{top:auto;bottom:16px;right:var(--pad);font-size:40px}
   .est-dica{bottom:20px;left:var(--pad);transform:none}
@@ -733,11 +743,15 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
     <div class="est-cores" id="estCores" role="radiogroup" aria-label="Cor da pintura"></div>
     <div class="est-linha"><span class="mono">Pinças de freio</span><span class="mono est-val" id="estPincaVal">Amarelas</span></div>
     <div class="est-pincas" id="estPincas" role="radiogroup" aria-label="Cor das pinças de freio"></div>
+    <div class="est-linha"><span class="mono">Estúdio</span><span class="mono est-val" id="estTemaVal">Claro</span></div>
+    <div class="est-temas" id="estTemas" role="radiogroup" aria-label="Luz do estúdio">
+      <button type="button" role="radio" aria-checked="true" data-tema="claro" data-alvo><i></i>Claro</button><button type="button" role="radio" aria-checked="false" data-tema="noite" data-alvo><i></i>Noite</button>
+    </div>
     <div class="est-angulos" id="estAngulos" role="group" aria-label="Ângulo da câmera">
       <button type="button" data-ang="frente" data-alvo>Frente</button><button type="button" data-ang="perfil" data-alvo>Perfil</button><button type="button" data-ang="traseira" data-alvo>Traseira</button><button type="button" data-ang="cima" data-alvo>Cima</button><button type="button" data-volta data-alvo>360°</button>
     </div>
     <button class="gyro-chip" id="gyroChip" type="button">◎ Girar inclinando o celular</button>
-    <p class="est-cred mono">Modelo 3D: 911 Carrera 4S (992), por Karol Miklas, CC BY-SA 4.0. Cores aproximadas na tela.</p>
+    <p class="est-cred mono">Modelo 3D: 911 Carrera 4S (geração 991), por Karol Miklas, CC BY-SA 4.0. Estúdio claro desenhado em código; o da noite usa HDRI do Poly Haven (CC0). Cores aproximadas na tela.</p>
   </div>
 </section>
 
