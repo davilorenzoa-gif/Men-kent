@@ -19,7 +19,12 @@ Pra achar uma referência: buscar o nome entre aspas no Behance ou no Dribbble.
 Fontes prioritárias: Awwwards, Recent (ex-Godly), SiteInspire, CSS Design Awards, Codrops, GSAP Showcase, Three.js (exemplos e fórum), Spline, Poly Haven, Sketchfab, Behance, Dribbble, Mobbin, Land-book, One Page Love, Hoverstates. Também: Lapa Ninja, LottieFiles, React Three Fiber, Bruno Simon (experiência 3D), Scroll-driven Animations; docs técnicas: GSAP, Three.js, Lenis, MDN, Motion, web.dev.
 Regras antes de programar: (1) segmento e público; (2) pelo menos 5 referências relevantes; (3) analisar o site original quando der, não só print (daqui muitos bloqueiam robô: ver acima; o caminho é busca na web + MotionSites/Profitize/Originkit/React Bits + print do Davi); (4) olhar animação, transição, tipografia, composição, luz, profundidade e interação; (5) achar tutorial/doc pra cada efeito; (6) dizer o que se adapta. **Apresentar a análise das referências e as técnicas ao Davi antes de programar.** Nada de hero/cards/botões sempre iguais: cada projeto com identidade própria.
 
-## Os 10 padrões que mais aparecem nos melhores
+### Automotivo (12/12/2026, projeto 911 · Edições)
+- **Black Badge Wraith (Dribbble, vídeo do Davi):** tela dividida, estúdio branco com o carro + painel azul-marinho com traço vermelho, título fino espaçado, contador 01/06, "Discover models" em aba vertical, "Watch video" em miniatura. Virou o topo do 911 · Edições.
+- **Awwwards:** Porsche Motorsport Hub (AKQA, menção honrosa 08/2026) e WebGL Porsche (Damn Good Brands); Porsche Panamera. Webflow: "Porsche by Joao" (3D na rolagem com GSAP + Three.js). Contra: 911 GT3 RS com rolagem cinematográfica. Vistos pela busca (o Awwwards derruba a conexão daqui).
+- **Codrops:** cenas 3D guiadas pela rolagem (GSAP), galeria por caminho de câmera do Blender; fórum do Three.js: configuradores de carro.
+- **MotionSites car-configurator** (grátis, lido) e **Profitize Classe G / Rastro** (automotivo).
+
 1. **Palavra gigante como imagem.** O nome ou uma palavra ocupa a largura toda, e o produto recortado fica na frente, cobrindo parte das letras.
    - Exemplos: Poilâne (padaria), Golden Crust (padaria), "IS BACK" da Quick (hamburgueria), Mello (pizzaria), NAILS (manicure), SNAPCUT (barbearia), Barkly (pet shop), Fight Club (academia).
    - É o WOW de abertura mais comum e mais forte.

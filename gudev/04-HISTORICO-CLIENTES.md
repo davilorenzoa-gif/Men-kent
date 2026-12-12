@@ -170,6 +170,7 @@ Nenhum fechou ainda. **Clientes reais na seção de cases: nenhum.** Quando o pr
 - **Peçaí (o nome antigo de demo):** a Péçaí é uma loja **real** de Guarulhos (ver a seção dela acima). Não tratar mais como marca fictícia.
 - **Vértice e Vértice Reserva:** locadora premium fictícia, sites conceito que aparecem no site da GuDev (`sites/gudev-site/projetos/`).
 - **Porsche 911 GT3 RS:** conceito de portfólio (`sites/porsche-911/`).
+- **911 · Edições (12/12/2026):** `sites/911-edicoes/`, estudo a partir do vídeo Black Badge (tela dividida) + fotos de IA do Davi: edições com cortina medida, Estúdio 360 com lupa, ficha do GT3 RS, trigo em WebGL. Marca real: estudo, nunca case.
 - **Skyline Motors:** aluguel de JDM fictício com R34 GT-R, conceito de portfólio (`sites/skyline-motors/`).
 - **Lustro:** estética automotiva fictícia (`sites/lustro-estetica/`, v1 em `sites/estetica-lustro/`).
 - **Faixa Vermelha:** garagem de seminovos fictícia (`sites/faixa-vermelha/`).
