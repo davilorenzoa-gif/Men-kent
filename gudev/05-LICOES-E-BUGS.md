@@ -460,3 +460,11 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - Vídeo de TikTok de terceiro (marca d'água) serve só de referência, nunca entra no site.
 - **Atualização (mesmo dia): vídeo tocando num card também foi reprovado** ("o site não pode ir descendo com café? como se fosse um objeto 3D"). Quando o Davi manda um vídeo de produto, o que ele quer é **sequência de quadros presa na tela e controlada pela rolagem** (estilo Apple), não o vídeo dentro de uma caixa.
 - **Receita (Pingado v2):** 96 quadros iguais do vídeo, 432×768, WebP q48 (~800 KB); seção de ~760vh com `position:sticky` no palco; progresso `p = -rect.top/(altura - innerHeight)` suavizado com lerp .16; desenha o quadro `floor(p*95)` e o seguinte com alpha = parte fracionária (sem degrau); fundo sem emenda = colunas da borda esticadas num canvas 64×64 com `filter:blur(26px)` + o quadro nítido apagado nas laterais com gradiente `destination-in` (20%) e, no celular, embaixo; texto em capítulos com `data-de`/`data-ate` que somem nos dois sentidos. Botão flutuante só depois da sequência (no celular tampa os botões do capítulo).
+
+## Poly Haven pela API + modelos leves (12/12/2026, Oleira)
+- `api.polyhaven.com` e `dl.polyhaven.org` **abriram daqui em 12/12** (antes 403). Baixar o glTF 1k pela API (`/files/<id>` → `gltf.1k.gltf` + `include`).
+- Pra caber no HTML único: `npx gltf-transform copy` → `resize --width 320` → `jpeg --quality 65` → `meshopt` (~115 KB por vaso). No Three: `GLTFLoader().setMeshoptDecoder(MeshoptDecoder)` e `loader.parse(arrayBuffer)` com o `.glb` embutido pelo esbuild como `binary` (sem fetch, então a CSP do app não bloqueia).
+- Shader em cima de modelo quantizado: a posição no shader está no espaço quantizado; normalizar a altura pelo `boundingBox` da própria geometria (`uY0`, `uH`) em vez de usar metros.
+- `onBeforeCompile`: os `#include` ainda não foram expandidos. Pra mexer dentro de um chunk (ex.: `material.clearcoat = clearcoat;`), trocar o `#include <lights_physical_fragment>` pelo `THREE.ShaderChunk.lights_physical_fragment` já editado.
+- Disco claro visto rasante (câmera a ~11°) vira espelho branco pelo Fresnel: subir a câmera e usar rugosidade alta.
+- Teste em GPU de software roda a poucos quadros: animação com `dt` limitado (50 ms) fica mais lenta no teste; não é bug do site.

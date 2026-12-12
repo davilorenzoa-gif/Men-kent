@@ -92,3 +92,4 @@ Conector MCP ligado no claude.ai e funcionando desde 11/12/2026 (ferramentas `mc
 | cold-brew-can-slider | 11/12/2026 | Cap. 2 (vitrine com rastro + voo até a comanda) |
 | pancake-cafe | 11/12/2026 | Cap. 3 (raio-X por camadas); scrub de vídeo e mancha que tinge anotados aqui pra usar com vídeo do Flow |
 | soda-bottles | 11/12/2026 | Cap. 4 (título que decifra + comanda que acende) |
+| pottery-spiral | 12/12/2026 | Rodapé da Oleira: espiral de 3 voltas (Bézier com tangente exata, 34 peças, deriva 1%/s, 0,0043%/px, entrada de fora pra dentro) + palavra gigante cortada pela borda; adaptado pra não sequestrar a roda |

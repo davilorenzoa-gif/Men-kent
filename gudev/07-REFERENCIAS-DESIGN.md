@@ -239,3 +239,9 @@ TikTok "Como vender sites para cafeterias": landing **BODRIN** do Pinterest (fun
 ## Loja de roupa / vitrine com pinos (11/12/2026, HorizonX "Meridian Runway")
 Template pago da HorizonX que o Davi mandou em zip (licença **pessoal, não comercial**; nunca no repo, que é público). Seis looks numa roda sobre palco cinza-ardósia com grade fina e marcas de corte, modelo do meio em foco e os outros desfocados atrás, pinos quadrados numerados em cada peça, câmera que aproxima ~2,3x na peça tocada, painel "In this look" com tamanho, preço e "Complete the look" com 10% de desconto, sacola. Etiquetas em mono e caixinha de "dados" que muda com o look. Recriado do zero como `gudev/efeitos/vitrine-de-pinos/` (demo de hamburgueria). Pra loja de roupa de verdade: precisa de fotos de corpo inteiro com fundo liso (o cliente tira ou a gente recorta).
 
+
+## Cerâmica / ateliê de artesanato (12/12/2026, Oleira)
+- **Ōmbia Studio** (Awwwards SOTD, cerâmica escultural em Los Angeles), **Con.Creta Ceramics** (Awwwards, indicado 03/11/2026, WordPress sob medida a partir do logo), **CaiYawen Ceramics** (Framer, menção honrosa), **Big Sur** (coleção de cerâmica): só a ficha do Awwwards, os sites não abrem daqui.
+- MotionSites: `pottery-spiral` (grátis, lido), `ceramics-portfolio` e `ceramics-shop` (grátis, não lidos), `pottery-studio` (premium).
+- Profitize: nenhuma landing de cerâmica; as que servem pela estrutura são **Nook** (objeto 3D por seção), **Vulto** (peça 3D girando presa à rolagem) e **Veio** (ateliê claro, filme preso).
+- Poly Haven: `ceramic_vase_01..04`, `antique_ceramic_vase_01`, `ceramic_pot`, `jug_01` (CC0). Os brancos (01, 02, 04) funcionam como biscoito pra esmaltar em shader; HDRIs `artist_workshop` e `art_studio` servem de ateliê.

@@ -46,6 +46,7 @@ Formato: **sensação** · cor · tipo · fotografia · movimento · WOW típico
 | **Imobiliária** | Imaginar-se morando | Neutros + 1 acento institucional | Serifada de títulos + grotesca | Passeio (câmera), luz do dia que muda | "Um dia no imóvel" (luz manhã → noite na foto), planta que acende o cômodo ao passar o dedo, mapa com o trajeto até o que importa | Tour 360 pesado no 1º carregamento, preço sem confirmação |
 | **Institucional / empresa** | Solidez, clareza | Da marca, 2 cores | Grotesca séria | Pouco e preciso: números, linha do tempo real | Linha do tempo só com fatos, mapa de atuação, "como trabalhamos" preso na rolagem | Número inventado ("+1000 clientes"), banco de imagem de aperto de mão |
 | **Clínica / saúde** | Segurança, acolhimento | Claros + verde/azul calmo ou o "quiet luxury" (marfim, carvão, verde) | Serifada + grotesca legível | Calmo, nada que pisque | Prancha anatômica que acende a área, central de agendamento que mostra a mensagem antes (Renan) | Antes/depois, sintoma no formulário, especialidade sem RQE (regras CFM no `03`) |
+| **Ateliê / artesanato (cerâmica, marcenaria)** | Mão, tempo, matéria | Cor da matéria (barro, madeira) + osso + 1 escuro | Serifada macia (Fraunces) + grotesca | Processo na rolagem e gesto que modela | Torno na rolagem + arrastar a peça + esmalte/forno (Oleira) | Mão de banco de imagem, "feito à mão" sem mostrar o feito |
 | **Barbearia / salão** | Estilo, ritual | Escuro + metal ou cor da marca | Display com caráter | Ritmado, "corte" | Retrato falado / simulador de corte, ferramenta que segue o mouse (Tribunal, Checkpoint) | Navalha/bigode genérico, "estilo vintage" sem motivo |
 
 ---
@@ -157,5 +158,6 @@ Lista completa no `gudev/05-LICOES-E-BUGS.md`. Os que valem pra todo projeto:
 - **Arrastar em área com texto** seleciona tudo em azul: `user-select:none` nas áreas de gesto (CURVA).
 - **IntersectionObserver ignora alvo recortado pelo próprio `clip-path`:** máscara no filho (Renan).
 - **O Davi não quer "site normal com efeito":** o nível é cena de tela inteira sendo o site (Margarida, `00`).
+- **Modelo 3D de terceiro (Poly Haven) + shader próprio:** o modelo vira "matéria-prima" e o gesto do site muda ele (Oleira: vaso branco que esmalta e queima). Altura normalizada pelo `boundingBox`, `meshopt` pra caber no HTML único (`05`).
 
 **Ao terminar cada projeto:** acrescentar aqui só a lição que vale pra todos (o resto vai pro `05`).
