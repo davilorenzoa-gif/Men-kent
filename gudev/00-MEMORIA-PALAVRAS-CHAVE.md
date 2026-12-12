@@ -667,3 +667,7 @@ Palavras: aula, módulo 01, direção de arte, conceito, teste da frase, gesto d
 ## 12/12/2026: aulas do módulo 05 (UX e conversão) da academy
 `academy/05-ux-and-conversion/`: 6 aulas (uma ação principal; o WOW leva ao pedido; a mensagem do WhatsApp com código e o bug do pop-up; prova real e confiança; celular primeiro; o fim e depois do clique) + `exercicios.md` com gabarito do caso King Lanches. Resume master §7/§8, `03` (UX, 19 itens, jurídico), `05` (Celular, Silvani, King Lanches), `01` e `11`.
 Palavras: módulo 05, UX, conversão, ação principal, CTA, mensagem do WhatsApp, wa.me, encodeURIComponent, pop-up bloqueado, prova real, polegar, sticky, obrigado, FAQ, pico-fim, gabarito King Lanches.
+
+## 12/12/2026: aulas do módulo 02 (Tipografia e design) da academy
+`academy/02-typography-and-design/`: 6 aulas (par de fontes e os 3 testes de acento/traço/máscara; o título é desenho e os vícios de IA; paleta da marca com os hex reais do Renan 4.0; espaço, grade e ritmo; fotos; polimento e ordem do redesign) + `exercicios.md` com gabarito do Renan 4.0. Resume `03`, `05`, `06` e o `DESIGN-SYSTEM.md` do React Bits.
+Palavras: módulo 02, tipografia, par de fontes, opsz, clamp, text-wrap balance, paleta, contraste, grade 12 colunas, fotos, redesign, polimento, gabarito Renan.
