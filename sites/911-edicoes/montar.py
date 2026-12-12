@@ -22,7 +22,7 @@ def script(m):
     if src.endswith('site.js'):
         js = js_img(js)
         # modelo 3D, estúdios (noite e claro), sombra e texturas do Estúdio 3D: entram uma vez, como data URI (o estudio3d.js lê data: sem fetch)
-        for c in ('modelo/carro911.bin', 'modelo/estudio-hdri.jpg', 'modelo/estudio-claro.jpg', 'modelo/sombra.png',
+        for c in ('modelo/carro911.bin', 'modelo/estudio-noite.jpg', 'modelo/estudio-claro.jpg', 'modelo/sombra.png',
                   'modelo/lanterna-cor.webp', 'modelo/lanterna-luz.jpg', 'modelo/pneu-normal.jpg', 'modelo/emblema.webp'):
             js = js.replace("'%s'" % c, "'%s'" % uri(c))
     return '<script>' + js.replace('</script', '<\\/script') + '</script>'
@@ -38,6 +38,11 @@ def bg(m):
 html = re.sub(r'style="background-image:url\((' + IMG + r')\)"', bg, html)
 # fontes (só no CSS, uma vez cada)
 html = re.sub(r'(?<![\w/])(fonts/[\w\-.]+\.woff2)', lambda m: uri(m.group(1)), html)
+# 3.1: quadros da seção Cores (um a cada dois, pro arquivo não passar de ~6 MB; o artifact usa os 81)
+cores = ['img/cores/c%02d.webp' % (i - i % 2) for i in range(81)]
+mapa_cores = '<script>window.__CORES=(function(){var u={%s};return %s.map(function(c){return u[c]})})();</script>' % (
+    ','.join('"%s":"%s"' % (c, uri(c)) for c in sorted(set(cores))), str(cores).replace("'", '"'))
+html = html.replace('</head>', mapa_cores + '\n</head>', 1)
 mapa = '<script>window.__IMG={%s};</script>' % ','.join('"%s":"%s"' % (c, uri(c)) for c in sorted(usadas))
 preenche = ('<script>document.querySelectorAll("[data-im]").forEach(function(e){e.src=window.__IMG[e.dataset.im]});'
             'document.querySelectorAll("[data-bg]").forEach(function(e){e.style.backgroundImage="url("+window.__IMG[e.dataset.bg]+")"});</script>')

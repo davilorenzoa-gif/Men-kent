@@ -256,3 +256,5 @@ Cafeteria fictícia pro prompt "Web Designer Sênior e Copywriter" do vídeo do 
 
 ## Oleira · conceito (12/12/2026)
 Ateliê de cerâmica fictício (pedido "faça um site com tudo o que você sabe, escolha o nicho"). `sites/oleira/`, prévia `oleira-arquivo-unico.html` (1,88 MB, offline); no celular: https://claude.ai/artifact/EWv9DVKx25t7fFe1ybw8oV. Torno na rolagem, seu torno (arrastar), esmalte e forno (segurar), vasos 3D do Poly Haven, encomenda pro WhatsApp da GuDev. Conceito, nunca case. Falta o Davi ver no celular.
+
+- **911 · Edições 3.1 (12/12/2026):** jogo trocado pela seção Cores (vídeo do Flow quadro a quadro, fundo na cor da pintura), topo e túnel consertados, 3D com estúdio de tubos de luz. Estudo, nunca case.

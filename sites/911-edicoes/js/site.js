@@ -2,7 +2,7 @@
  * Topo em tela dividida (ref. Black Badge, Dribbble) com os tempos do MotionSites "Car Configurator"
  * e a costura com rótulo + arrasto 0,35x do MotionSites "Lookbook"; portal no número 911; túnel de fotos;
  * cartas holográficas (React Bits TiltedCard reescrito); ficha com odômetro (CountUp, kit GuDev);
- * minijogo de largada; trigo em WebGL só no primeiro plano; fecho que desmonta (React Bits FallingText
+ * carro que troca de cor quadro a quadro; trigo em WebGL só no primeiro plano; fecho que desmonta (React Bits FallingText
  * reescrito, Matter.js MIT). Método de máscara, curvas e Lenis do Profitize "Rastro". Tudo escrito do zero. */
 (() => {
 'use strict';
@@ -158,7 +158,7 @@ let atual = 0, tlTroca = null;
 
 /* 3.0: as 4 camadas nascem prontas (decodificadas) e só trocam de ordem: nada é criado na hora do toque */
 const camadas = ED.map((e, i) => {
-  const c = document.createElement('div'); c.className = 'camada'; c.style.visibility = i ? 'hidden' : 'visible';
+  const c = document.createElement('div'); c.className = 'camada'; c.style.zIndex = i ? 0 : 1; /* todas visíveis (já rasterizadas), só a ordem muda */
   const px = document.createElement('div'); px.className = 'px'; px.style.cssText = 'position:absolute;inset:-3%;will-change:transform';
   const im = document.createElement('img'); im.src = e.img; im.alt = `${e.titulo}, ${e.sub.toLowerCase()}`; im.decoding = 'async';
   if (i) im.setAttribute('aria-hidden', 'true');
@@ -205,18 +205,20 @@ function trocar(prox, dir) {
   if (prox === atual) { gsap.to(camAtual, { x: 0, rotate: 0, duration: .6, ease: 'expo.out' }); return; }
   if (dir === undefined) dir = prox > atual ? 1 : -1;
   const antiga = camAtual, nova = camadas[prox], W = palco.clientWidth;
-  const img = pxs[prox], imgVelha = antiga.querySelector('.px'), veuVelho = antiga.querySelector('.escurece');
-  const de = dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+  /* 3.1: a cortina é feita só de transform (camada entra de lado, a foto dentro anda o contrário e fica parada na tela).
+     O clip-path animado repintava a foto de 1200x2500 a cada quadro: no celular era o atraso que o Davi gravou. */
+  const pxNova = pxs[prox], img = nova.querySelector('img'), imgVelha = antiga.querySelector('img'), veuVelho = antiga.querySelector('.escurece');
   const slide = (mob() ? .14 : .26) * W * dir;
   nova.style.zIndex = ++zTopo; nova.style.visibility = 'visible'; nova.querySelector('img').removeAttribute('aria-hidden');
   antiga.querySelector('img').setAttribute('aria-hidden', 'true');
   aplicarCores(prox);
   const D = REDUZ ? .01 : 1;
   const tl = tlTroca = gsap.timeline({ onComplete: () => {
-    gsap.set(antiga, { visibility: 'hidden', x: 0, rotate: 0, clipPath: 'none' }); gsap.set(imgVelha, { x: 0, scale: 1 }); gsap.set(veuVelho, { opacity: 0 });
+    gsap.set(antiga, { x: 0, rotate: 0 }); gsap.set(imgVelha, { x: 0, scale: 1 }); gsap.set(veuVelho, { opacity: 0 });
   } });
-  tl.fromTo(nova, { clipPath: de, x: 0, rotate: 0 }, { clipPath: 'inset(0 0 0 0)', duration: .95 * D, ease: easeWipe }, 0)
-    .fromTo(img, { x: slide, scale: 1.05 }, { x: 0, scale: 1, duration: 1.25 * D, ease: 'power3.out' }, 0)
+  tl.fromTo(nova, { x: dir * W, rotate: 0 }, { x: 0, duration: .95 * D, ease: easeWipe, force3D: true }, 0)
+    .fromTo(pxNova, { x: -dir * W }, { x: 0, duration: .95 * D, ease: easeWipe, force3D: true }, 0)
+    .fromTo(img, { x: slide, scale: 1.05 }, { x: 0, scale: 1, duration: 1.25 * D, ease: 'power3.out', force3D: true }, 0)
     .to(imgVelha, { x: -slide * .22, scale: 1.03, duration: .95 * D, ease: easeWipe }, 0)
     .fromTo(veuVelho, { opacity: 0 }, { opacity: .5, duration: .95 * D, ease: easeWipe }, 0)
     .fromTo('#brilho', { xPercent: dir > 0 ? 70 : -70 }, { xPercent: dir > 0 ? -70 : 70, duration: .9 * D, ease: 'power2.inOut' }, 0);
@@ -227,22 +229,22 @@ function trocar(prox, dir) {
   tl.fromTo(costura, { left: dir > 0 ? W : 0, opacity: 1 }, { left: dir > 0 ? 0 : W, duration: .95 * D, ease: easeWipe }, 0)
     .to(costura, { opacity: 0, duration: .2 }, .8 * D);
   /* textos: saem em 0,2 s e os novos entram enquanto a cortina ainda corre */
-  tl.to(charsTitulo, { yPercent: -130, duration: .2 * D, ease: 'power3.in', stagger: .012 }, 0)
-    .to('#subEd', { yPercent: -130, duration: .2 * D, ease: 'power3.in' }, 0)
+  tl.to(charsTitulo, { yPercent: -130, duration: .12 * D, ease: 'power3.in', stagger: .006 }, 0)
+    .to('#subEd', { yPercent: -130, duration: .12 * D, ease: 'power3.in' }, 0)
     .add(() => {
       charsTitulo = letras($('#tituloEd'), ED[prox].titulo);
       $('#subEd').textContent = ED[prox].sub;
       gsap.fromTo(charsTitulo, { yPercent: 130 }, { yPercent: 0, duration: .75 * D, ease: 'expo.out', stagger: .028 });
       gsap.fromTo('#subEd', { yPercent: 130 }, { yPercent: 0, duration: .7 * D, ease: 'expo.out', delay: .06 });
-    }, .22 * D);
+    }, .13 * D);
   const linhas = ['#kick1', '#kick2', '#textoEd'];
-  tl.to(linhas, { yPercent: -110, opacity: 0, duration: .2 * D, ease: 'power3.in', stagger: .02 }, 0)
-    .to('.kicker', { '--k': 0, duration: .2 * D, ease: 'power3.in' }, 0)
+  tl.to(linhas, { yPercent: -110, opacity: 0, duration: .12 * D, ease: 'power3.in', stagger: .01 }, 0)
+    .to('.kicker', { '--k': 0, duration: .12 * D, ease: 'power3.in' }, 0)
     .add(() => {
       $('#kick1').textContent = ED[prox].k1; $('#kick2').textContent = ED[prox].k2; $('#textoEd').textContent = ED[prox].txt;
       gsap.fromTo(linhas, { yPercent: 120, opacity: 1 }, { yPercent: 0, duration: .7 * D, ease: 'expo.out', stagger: .05 });
       gsap.to('.kicker', { '--k': 1, duration: .7 * D, ease: 'expo.out', delay: .08 });
-    }, .26 * D);
+    }, .15 * D);
   atual = prox; camAtual = nova;
   $('#rodaNum').style.transform = `translateY(${-prox * 1.2}em)`;
   $('#barraEd').style.transform = `translateX(${prox * 100}%)`;
@@ -408,8 +410,10 @@ addEventListener('keydown', e => {
     const W = fixo.clientWidth, H = fixo.clientHeight, m = W < 700;
     cartas.forEach(c => carregar(c.src).then(im => {
       const ar = im ? im.width / im.height : 1.6;
-      c.w = (ar > 1 ? (m ? .66 : .32) : (m ? .4 : .17)) * W; c.h = c.w / ar;
-      c.x = Math.cos(c.ang) * c.raio * W * (m ? .42 : .5) - c.w / 2;
+      /* 3.1: no celular entra 1 foto de cada 2, menor e mais aberta pros lados (antes amontoava) */
+      c.pula = m && (cartas.indexOf(c) % 2 === 1);
+      c.w = (ar > 1 ? (m ? .56 : .32) : (m ? .36 : .17)) * W; c.h = c.w / ar;
+      c.x = Math.cos(c.ang) * c.raio * W * (m ? .62 : .5) - c.w / 2;
       c.y = Math.sin(c.ang) * c.raio * H * .42 - c.h / 2;
       c.fig.style.width = c.w + 'px'; c.fig.style.height = c.h + 'px';
     }));
@@ -434,7 +438,7 @@ addEventListener('keydown', e => {
     voo.style.transform = `rotateZ(${(ps * 24 - 6).toFixed(2)}deg)`;
     cartas.forEach(c => {
       const z = c.z0 + cz;
-      if (z > 860 || z < -LONGE) { if (c.on) { c.fig.style.visibility = 'hidden'; c.on = false; } return; }
+      if (c.pula || z > 860 || z < -LONGE) { if (c.on) { c.fig.style.visibility = 'hidden'; c.on = false; } return; }
       if (!c.on) { c.fig.style.visibility = 'visible'; c.on = true; }
       const a = smooth(-LONGE, -LONGE + 1200, z) * (1 - smooth(560, 820, z));
       c.fig.style.opacity = a.toFixed(3);
@@ -448,7 +452,7 @@ addEventListener('keydown', e => {
       f.style.filter = `blur(${((1 - a) * 8).toFixed(1)}px)`;
     });
     velEl.textContent = Math.min(299, Math.round(vel * 900));
-    flash.style.opacity = smooth(.93, 1, ps).toFixed(3);
+    flash.style.opacity = smooth(.9, .99, ps).toFixed(3); /* 3.1: some no escuro da página (o clarão bege parecia um bloco) */
   };
 }
 
@@ -512,7 +516,7 @@ addEventListener('keydown', e => {
   const cores = $('#estCores'), pincas = $('#estPincas');
   const graus = $('#estGraus'), dica = $('#estDica'), carrega = $('#estCarrega');
   const est = Estudio911(cv, {
-    carro: window.__CARRO911 || 'modelo/carro911.bin', hdri: 'modelo/estudio-hdri.jpg', hdriClaro: 'modelo/estudio-claro.jpg', sombra: 'modelo/sombra.png', giro,
+    carro: window.__CARRO911 || 'modelo/carro911.bin', hdri: 'modelo/estudio-noite.jpg', hdriClaro: 'modelo/estudio-claro.jpg', sombra: 'modelo/sombra.png', giro,
     texturas: { lanternaCor: 'modelo/lanterna-cor.webp', lanternaLuz: 'modelo/lanterna-luz.jpg', pneuNormal: 'modelo/pneu-normal.jpg', emblema: 'modelo/emblema.webp' },
     tema: 'claro',
     deslocaY: asp => asp > 1.25 ? .04 : .05,
@@ -726,123 +730,70 @@ GD.inView($('#tabela'), d => { if (d) $('#tabela').classList.add('on'); }, { thr
 GD.marquee($('.faixa-vel'), { vel: 46 });
 
 /* =====================================================================
- * 06 · LARGADA — luzes, reação, troca na luz azul, 0 a 100
+ * 06 · CORES — a rolagem pinta o carro quadro a quadro (vídeo do Google Flow do Davi, 81 quadros ampliados)
+ * e o estúdio muda de luz junto: o fundo da seção e a luz ambiente seguem a cor média da pintura de cada quadro.
+ * Receita do Pingado (05): canvas preso, quadros pré-carregados, desenha o mais perto que já chegou.
  * ===================================================================== */
-{ const btn = $('#jBtn'), aviso = $('#jAviso'), velEl = $('#jVel'), marchaEl = $('#jMarcha'), rpmEl = $('#jRpm');
-  const agulha = $('#jAgulha'), ledsEl = $('#leds'), luzes = $$('#semaforo span'), carro = $('#pistaCarro');
-  const res = $('#jRes'), riscos = $('#riscos'), sec = $('#largada');
-  const RPM_MAX = 9000, JANELA = [8500, 8950];
-  $('#jZona').style.cssText = `left:${JANELA[0] / RPM_MAX * 100}%;width:${(JANELA[1] - JANELA[0]) / RPM_MAX * 100}%`;
-  for (let i = 0; i < 15; i++) ledsEl.appendChild(document.createElement('i'));
-  const leds = [...ledsEl.children];
-  for (let i = 0; i < 18; i++) { const r = document.createElement('i'); r.style.top = (8 + Math.random() * 84) + '%'; r.style.width = (60 + Math.random() * 180) + 'px'; r.dataset.x = Math.random(); riscos.appendChild(r); }
-  const rs = [...riscos.children];
-  /* câmbio de 3 marchas calibrado: trocas a ~8.750 rpm dão 3,2 s, o número de fábrica */
-  const K = [0, 163.6, 100, 72], A = [0, 52.4, 34.3, 24.2];
-  const torque = r => r > 8000 ? 1 - (r - 8000) / 1000 * .55 : clamp(.6 + .4 * (r - 3500) / 4000, .6, 1);
-  let estado = 'pronto', timers = [], tApagou = 0, reac = 0, v = 0, g = 0, rpm = 0, tSim = 0, troca = 0, corte = false, trocas = [], ultimo = 0, raf = 0;
-  let recorde = null; try { recorde = parseFloat(localStorage.getItem('gudev-911-largada')) || null; } catch (e) {}
-  const fmt = (n, d = 2) => n.toFixed(d).replace('.', ',');
-  const mostrarRecorde = () => { $('#jRecorde').textContent = recorde ? `Recorde: ${fmt(recorde)} s` : 'Recorde: —'; };
-  mostrarRecorde();
-  const limpar = () => { timers.forEach(clearTimeout); timers = []; };
-  const rotulo = (t, cls = '') => { btn.textContent = t; btn.className = 'btn-jogo ' + cls; };
-  const dizer = (t, cls = '') => { aviso.textContent = t; aviso.className = 'aviso ' + cls; };
-  const pintarPainel = () => {
-    velEl.textContent = Math.floor(v);
-    marchaEl.textContent = g ? g : 'N';
-    rpmEl.textContent = Math.round(rpm / 10) * 10 + ' rpm';
-    agulha.style.left = clamp(rpm / RPM_MAX, 0, 1) * 100 + '%';
-    const na = g && g < 3 && rpm >= JANELA[0] && rpm <= JANELA[1];
-    ledsEl.classList.toggle('troca', !!na && Math.floor(performance.now() / 70) % 2 === 0);
-    ledsEl.classList.toggle('corte', corte);
-    leds.forEach((el, i) => { el.className = rpm >= 6000 + i * (2400 / 14) ? (i < 5 ? 'g' : i < 10 ? 'y' : 'r') : ''; });
-  };
-  const zerar = () => { limpar(); cancelAnimationFrame(raf); v = 0; g = 0; rpm = 0; tSim = 0; troca = 0; corte = false; trocas = []; luzes.forEach(l => l.classList.remove('on')); riscos.style.opacity = 0; carro.style.transform = ''; pintarPainel(); };
-  const comecar = () => {
-    zerar(); res.classList.remove('on'); res.setAttribute('aria-hidden', 'true');
-    estado = 'luzes'; rotulo('Espere as luzes…', 'espera'); dizer('Não toque antes de apagarem.');
-    g = 1; rpm = 3200;
-    luzes.forEach((l, i) => timers.push(setTimeout(() => { l.classList.add('on'); rpm = 3200 + i * 500; pintarPainel(); }, 700 * (i + 1))));
-    timers.push(setTimeout(() => { luzes.forEach(l => l.classList.remove('on')); estado = 'vai'; tApagou = performance.now(); rotulo('VAI!', 'vai'); dizer('Agora!', 'bom'); }, 700 * 5 + 600 + Math.random() * 1600));
-    const vibra = () => { if (estado !== 'luzes' && estado !== 'vai') return; rpm = 5600 + Math.random() * 500; pintarPainel(); carro.style.transform = `translate(-50%, ${(Math.random() - .5) * 1.4}px)`; timers.push(setTimeout(vibra, 60)); };
-    timers.push(setTimeout(vibra, 700 * 5));
-  };
-  const largar = () => {
-    reac = performance.now() - tApagou;
-    estado = 'corrida'; rotulo('Trocar marcha', ''); dizer(`Reação: ${Math.round(reac)} ms`, reac < 250 ? 'bom' : '');
-    ultimo = performance.now(); raf = requestAnimationFrame(passo);
-  };
-  let filaTroca = false, noCorte = 0;
-  const trocar = () => {
-    if (g >= 3) return;
-    if (troca > 0) { filaTroca = true; return; }
-    const r = rpm, cortou = corte;
-    trocas.push(cortou ? 'Corte' : Math.round(r / 10) * 10);
-    if (cortou || r > JANELA[1]) dizer('Tarde: bateu no corte.', 'mal');
-    else if (r >= JANELA[0]) dizer('Troca perfeita.', 'bom');
-    else dizer(`Cedo demais: ${Math.round(r).toLocaleString('pt-BR')} rpm.`, 'mal');
-    g++; troca = .08; corte = false;
-    if (g === 3) rotulo('Segura até 100!', 'espera');
-    gsap.fromTo(carro, { rotate: -.6 }, { rotate: 0, duration: .35, ease: 'power2.out' });
-  };
-  const passo = now => {
-    if (estado !== 'corrida') return;
-    raf = requestAnimationFrame(passo);
-    const dt = Math.min(.05, (now - ultimo) / 1000); ultimo = now;
-    const SUB = 1 / 240; let rest = dt;
-    while (rest > 1e-6 && v < 100) {
-      const h = Math.min(SUB, rest); rest -= h; tSim += h;
-      if (troca > 0) { troca -= h; if (troca <= 0 && filaTroca) { filaTroca = false; trocar(); } }
-      else {
-        const rr = v * K[g];
-        let a = A[g] * torque(Math.max(g === 1 ? 4500 : 1000, rr));
-        corte = rr >= RPM_MAX - 1;
-        if (corte) a = 0;
-        v += a * h;
-      }
-      rpm = Math.min(RPM_MAX, Math.max(g === 1 ? 4500 : 1000, v * K[g]));
+{ const sec = $('#cores'), cv = $('#coresCv'), ctx = cv.getContext('2d');
+  const N = 81, COR = [[82,43,46],[83,43,47],[83,43,47],[83,43,47],[84,44,47],[84,44,48],[84,44,48],[85,44,48],[84,44,48],[85,44,48],[85,44,48],[84,44,48],[85,44,48],[84,43,48],[85,44,48],[85,44,48],[86,44,49],[86,44,49],[86,44,49],[86,45,49],[85,45,49],[84,47,50],[82,49,51],[80,50,53],[77,52,54],[73,53,54],[69,54,55],[67,57,57],[67,60,61],[68,64,65],[70,68,70],[71,71,73],[71,72,73],[71,72,74],[71,72,74],[71,72,74],[72,73,75],[72,73,75],[72,73,75],[72,73,75],[72,73,75],[72,73,75],[72,73,75],[71,73,75],[72,73,75],[71,73,75],[71,73,75],[71,73,75],[71,73,76],[71,73,75],[74,75,76],[80,78,76],[85,79,74],[87,80,73],[91,81,73],[95,82,70],[100,83,68],[106,85,67],[111,87,65],[113,87,64],[113,87,64],[111,86,62],[108,82,60],[106,80,57],[106,79,56],[107,79,55],[109,79,56],[111,80,55],[115,81,55],[117,83,55],[117,83,55],[117,83,56],[118,84,56],[117,83,56],[117,83,56],[117,83,56],[117,83,56],[117,83,56],[116,82,56],[117,83,56],[116,83,56]];
+  const NOMES = [['Vermelho', 0, 26], ['Grafite', 26, 57], ['Bronze', 57, N]];
+  const src = i => (window.__CORES ? window.__CORES[i] : 'img/cores/c' + String(i).padStart(2, '0') + '.webp');
+  const im = new Array(N).fill(null);
+  const pegar = i => { if (im[i] !== null) return; im[i] = false; const x = new Image(); x.decoding = 'async'; x.onload = () => { im[i] = x; if (Math.abs(i - alvo) < 3) pedir(); }; x.src = src(i); };
+  let alvo = 0, mostrado = -1, nomeAtual = 0, W = 0, H = 0, dpr = 1, pedido = false;
+  pegar(0);
+  /* os outros só quando a seção chega perto (não pesa no topo) */
+  visivel(sec, v => { if (v) for (let i = 0; i < N; i += 4) pegar(i); if (v) setTimeout(() => { for (let i = 0; i < N; i++) pegar(i); }, 400); }, '150% 0px');
+  const medir = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); mostrado = -1; pedir(); };
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(desenhar); } };
+  const perto = i => { for (let d = 0; d < N; d++) { if (im[i - d]) return i - d; if (im[i + d]) return i + d; } return -1; };
+  function desenhar() {
+    pedido = false; const k = perto(alvo); if (k < 0 || (k === mostrado && cv.width)) return;
+    mostrado = k; const img = im[k], c = COR[k];
+    /* fundo = a cor da pintura bem escura; luz = a mesma cor clara */
+    const amb = c.map(v => Math.round(v * .3)), luz = c.map(v => Math.min(255, Math.round(v * 1.9)));
+    sec.style.setProperty('--amb', amb.join(' '));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = `rgb(${amb})`; ctx.fillRect(0, 0, W, H);
+    /* desktop: cobre a tela; celular: o carro ocupa 1,5x a largura e fica no meio */
+    const asp = W / H, ia = 16 / 9;
+    let dw, dh; if (asp >= 1) { dw = Math.max(W, H * ia); dh = dw / ia; } else { dw = W * 1.3; dh = dw / ia; }
+    const dx = W / 2 - dw * .52, dy = H * (asp >= 1 ? .5 : .5) - dh * .5;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    /* a luz do estúdio puxa a cor do carro (overlay leve) */
+    ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .35; ctx.fillStyle = `rgb(${luz})`; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'screen';
+    const g = ctx.createRadialGradient(W / 2, dy + dh * .42, 0, W / 2, dy + dh * .42, Math.max(W, dh) * .6);
+    g.addColorStop(0, `rgba(${luz},.14)`); g.addColorStop(1, `rgba(${luz},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    /* bordas do quadro somem na cor do fundo (sem emenda) */
+    ctx.globalCompositeOperation = 'source-over';
+    const fade = (x0, y0, x1, y1) => { const l = ctx.createLinearGradient(x0, y0, x1, y1); l.addColorStop(0, `rgba(${amb},1)`); l.addColorStop(1, `rgba(${amb},0)`); return l; };
+    const fy = dh * .2, fx = Math.min(dw * .08, W * .12);
+    ctx.fillStyle = fade(0, dy, 0, dy + fy); ctx.fillRect(0, dy - 1, W, fy + 1);
+    ctx.fillStyle = fade(0, dy + dh, 0, dy + dh - fy); ctx.fillRect(0, dy + dh - fy, W, fy + 1);
+    if (dx > -fx) { ctx.fillStyle = fade(Math.max(dx, 0), 0, Math.max(dx, 0) + fx, 0); ctx.fillRect(0, 0, Math.max(dx, 0) + fx, H); }
+    if (dx + dw < W + fx) { ctx.fillStyle = fade(Math.min(dx + dw, W), 0, Math.min(dx + dw, W) - fx, 0); ctx.fillRect(Math.min(dx + dw, W) - fx, 0, W, H); }
+    /* nome da cor troca com máscara (sobe e entra), números e bolinhas acompanham */
+    const n = NOMES.findIndex(([, a, b]) => k >= a && k < b);
+    if (n !== nomeAtual) {
+      const dir = n > nomeAtual ? 1 : -1; nomeAtual = n; const el = $('#coresNome');
+      gsap.killTweensOf(el);
+      gsap.to(el, { yPercent: -110 * dir, duration: .22, ease: 'power3.in', onComplete: () => {
+        el.textContent = NOMES[n][0]; $('#coresNum').textContent = `0${n + 1} / 03`;
+        gsap.fromTo(el, { yPercent: 110 * dir }, { yPercent: 0, duration: .7, ease: 'expo.out' }); } });
     }
-    noCorte = corte ? noCorte + dt : 0;
-    if (noCorte > 1.2 && g < 3) dizer('Troque a marcha! Está no corte.', 'mal');
-    pintarPainel();
-    const sh = corte ? (Math.random() - .5) * 3 : (Math.random() - .5) * .8;
-    carro.style.transform = `translate(calc(-50% + ${(v * .6).toFixed(1)}px), ${sh.toFixed(2)}px)`;
-    riscos.style.opacity = Math.min(1, v / 35);
-    rs.forEach(r => { let x = +r.dataset.x - dt * (v / 40); if (x < -.3) x += 1.3; r.dataset.x = x; r.style.transform = `translateX(${(x * riscos.clientWidth).toFixed(0)}px)`; });
-    if (v >= 100) fim();
-  };
-  const fim = () => {
-    estado = 'fim'; cancelAnimationFrame(raf); velEl.textContent = 100;
-    const t = tSim;
-    $('#jTempo').textContent = fmt(t);
-    $('#jResTit').textContent = t <= 3.26 ? 'Volta de piloto.' : t <= 3.45 ? 'Mão firme.' : t <= 3.8 ? 'Quase lá.' : 'Bora treinar.';
-    $('#jReac').textContent = Math.round(reac) + ' ms';
-    const f = x => x === undefined ? 'Não trocou' : typeof x === 'string' ? x : x.toLocaleString('pt-BR') + ' rpm';
-    $('#jT1').textContent = f(trocas[0]); $('#jT2').textContent = f(trocas[1]);
-    if (!recorde || t < recorde) { recorde = t; try { localStorage.setItem('gudev-911-largada', String(t)); } catch (e) {} $('#jResTit').textContent += ' Recorde novo.'; }
-    mostrarRecorde();
-    rotulo('Começar', ''); dizer('Chegou aos 100.', 'bom');
-    gsap.to(carro, { x: 0, duration: 1.2, ease: 'expo.out' });
-    setTimeout(() => { res.classList.add('on'); res.setAttribute('aria-hidden', 'false'); $('#jDeNovo').focus({ preventScroll: true }); }, 450);
-  };
-  const apertar = () => {
-    if (estado === 'pronto' || estado === 'fim' || estado === 'queimou') comecar();
-    else if (estado === 'luzes') { limpar(); estado = 'queimou'; luzes.forEach(l => l.classList.add('on')); dizer('Queimou a largada. Espere apagarem.', 'mal'); rotulo('Tentar de novo', ''); rpm = 0; pintarPainel(); }
-    else if (estado === 'vai') largar();
-    else if (estado === 'corrida') trocar();
-  };
-  btn.addEventListener('pointerdown', e => { e.preventDefault(); apertar(); });
-  btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); apertar(); } });
-  btn.addEventListener('click', e => { if (e.detail === 0) return; e.preventDefault(); }); /* o toque já foi tratado no pointerdown */
-  $('#jDeNovo').addEventListener('click', () => { res.classList.remove('on'); res.setAttribute('aria-hidden', 'true'); comecar(); btn.focus({ preventScroll: true }); });
-  /* espaço joga quando a pista está na tela */
-  let pistaVis = false; visivel($('#pista'), v2 => { pistaVis = v2; if (!v2 && estado !== 'pronto' && estado !== 'fim') { zerar(); estado = 'pronto'; rotulo('Começar'); dizer('Pronto quando você estiver.'); } });
-  addEventListener('keydown', e => {
-    if (!pistaVis || e.repeat || e.key !== ' ' || document.activeElement === btn || /input|textarea|button|a/i.test(document.activeElement.tagName)) return;
-    e.preventDefault(); apertar();
+    $$('.cores-trilho i').forEach((b, i) => b.classList.toggle('on', i === n));
+  }
+  addEventListener('resize', medir); medir();
+  if (!ctx) sec.classList.add('sem-cv');
+  progresso(sec, p => {
+    alvo = Math.round(Math.min(1, Math.max(0, p)) * (N - 1));
+    $('#coresBarra').style.transform = `scaleX(${p.toFixed(3)})`;
+    $('#coresDica').style.opacity = p > .04 ? 0 : 1;
+    pedir();
   });
-  gsap.from('#jogoTit', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%' } });
+  gsap.from('#coresTit', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%' } });
 }
 
 /* =====================================================================
