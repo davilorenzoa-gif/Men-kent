@@ -491,3 +491,8 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 
 - **"Fantasma" em vídeo do Google Flow (911 3.2):** na troca de cor/ângulo o Flow às vezes funde dois carros por ~0,6 s, e pedir de novo não resolve. Achar o trecho quadro a quadro (grade de miniaturas numeradas), cortar fora e trocar por uma transição que nunca mostra dois carros ao mesmo tempo: faixa de luz que corre a tela com corte seco atrás dela. Dissolve parece fantasma de novo.
 - **Loader que vira o objeto do vídeo:** medir onde a luz/objeto está no 1º quadro (fração do quadro), converter pra tela com a mesma conta do desenho (cover/coluna) e animar o elemento do loader até lá enquanto o vídeo começa por baixo. A emenda some.
+
+## Foto mole dentro de máscara de letra (12/12/2026, 911 3.3)
+- Foto que aparece por dentro de letra gigante fica em tela cheia no fim: precisa de **pelo menos 2x a largura da tela** (2560 px pra 1440) e **sem zoom extra** (no máximo 1,06x). Um recorte de folha de vistas (418 px) esticado e com zoom 1,3x ficou mole.
+- Fonte boa quando não há foto grande: um quadro limpo do vídeo do Flow ampliado 4x com `nitidez_ia.py` (dá 2560 px nítidos).
+- No celular em pé, foto deitada com `cover` vira zoom enorme: mostrar inteira (largura ~135vw, bordas somem com máscara no fundo escuro) e mexer na posição pra o texto não cobrir o carro.

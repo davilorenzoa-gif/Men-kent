@@ -709,3 +709,7 @@ Palavras: 911 cores, troca de cor na rolagem, quadro a quadro, Google Flow 911, 
 ## 12/12/2026: 911 · Edições 3.2
 O Davi mandou um 2º vídeo do Flow (911 vertical: lanterna acende, estúdio liga, volta trocando de cor) e pediu pra começar o site com ele, sem a parte do "fantasma" (o Flow não conseguiu tirar). Feito: abertura com a faixa do loader virando a lanterna, volta 360 na rolagem, fantasma trocado por passada de luz.
 Palavras: abertura 911, fantasma do Flow, loader lanterna, volta 360 na rolagem, quadros do vídeo vertical.
+
+## 12/12/2026: 911 · Edições 3.3
+O Davi achou a foto do Porsche dentro do "911" (portal) com zoom demais e sem qualidade. Trocada por um quadro do vídeo de cores do Flow ampliado 4x (2560 px), zoom 1,3x → 1,06x, inteira no celular. Artifact atualizado.
+Palavras: portal 911, foto mole, zoom na foto, portal-gt3rs.

@@ -67,3 +67,9 @@ Profitize: **Rastro** (já era nosso, sem cópia) deu o método: máscara com fo
 - PC: o vídeo em coluna no meio, com o próprio quadro borrado nas laterais (miniatura 18×32 esticada = desfoque barato) e bordas sumindo por máscara.
 - A entrada do topo das Edições agora roda quando ele aparece na tela.
 - Arquivo único 8,7 MB (volta com 1 quadro de cada 2): no celular, só o artifact.
+
+## 3.3 (12/12/2026) · portal do "911" nítido
+- O Davi achou a foto dentro do "911" ampliada demais. Causa: era a `giro-03` (um quadrinho de 418 px da folha de 16 vistas, esticado pra 1400) e ainda com zoom de 1,3x.
+- Agora é `img/portal-gt3rs.webp`: o quadro 86 do vídeo de cores do Flow (GT3 RS grafite, estúdio escuro com tubos de luz), ampliado 4x com Real-ESRGAN (2560×1440, 80 KB).
+- O zoom caiu de 1,3x pra 1,06x. No celular em pé a foto entra inteira (135vw de largura, bordas somem no escuro) e sobe 11vh no fim, pra frase não cobrir o carro.
+- QA: 390/768/1024/1440 sem erro e sem estouro (index e arquivo único). Arquivo único 8,8 MB: no celular, usar o artifact.
