@@ -1,21 +1,43 @@
 #!/usr/bin/env python3
 """Gera 911-edicoes-arquivo-unico.html com fotos, fontes e scripts DENTRO, sem reduzir a resolução
-(o arquivo_unico.py padrão corta as fotos em 560 px; aqui o Davi pediu nada de imagem fraca)."""
+(o arquivo_unico.py padrão corta as fotos em 560 px; aqui o Davi pediu nada de imagem fraca).
+Cada foto entra UMA vez (num mapa window.__IMG); HTML e JS apontam pra ela, sem repetir o base64."""
 import base64, os, re
 aqui = os.path.dirname(os.path.abspath(__file__))
 ler = lambda c: open(os.path.join(aqui, c), 'rb').read()
 mime = {'webp': 'image/webp', 'woff2': 'font/woff2', 'jpg': 'image/jpeg', 'png': 'image/png'}
 uri = lambda c: 'data:%s;base64,%s' % (mime[c.rsplit('.', 1)[1]], base64.b64encode(ler(c)).decode())
+IMG = r'img/[\w\-.]+\.(?:webp|jpg|png)'
 html = ler('index.html').decode()
-def troca_caminhos(txt):
-    return re.sub(r'(?<![\w/])((?:img|fonts)/[\w\-.]+\.(?:webp|woff2|jpg|png))', lambda m: uri(m.group(1)), txt)
+usadas = set()
+
+def js_img(txt):
+    def f(m):
+        usadas.add(m.group(2)); return 'window.__IMG[%s%s%s]' % (m.group(1), m.group(2), m.group(1))
+    return re.sub(r"(['\"])(" + IMG + r")\1", f, txt)
+
 def script(m):
     src = m.group(1)
     js = ler(src).decode()
-    if src.endswith('site.js'): js = troca_caminhos(js)
+    if src.endswith('site.js'): js = js_img(js)
     return '<script>' + js.replace('</script', '<\\/script') + '</script>'
+
 html = re.sub(r'<script src="([^"]+)"></script>', script, html)
-html = troca_caminhos(html)
+# <img src="img/..."> e style="background-image:url(img/...)" viram data-im / data-bg
+def attr(m):
+    usadas.add(m.group(1)); return 'data-im="%s"' % m.group(1)
+html = re.sub(r'src="(' + IMG + r')"', attr, html)
+def bg(m):
+    usadas.add(m.group(1)); return 'data-bg="%s"' % m.group(1)
+html = re.sub(r'style="background-image:url\((' + IMG + r')\)"', bg, html)
+# fontes (só no CSS, uma vez cada)
+html = re.sub(r'(?<![\w/])(fonts/[\w\-.]+\.woff2)', lambda m: uri(m.group(1)), html)
+mapa = '<script>window.__IMG={%s};</script>' % ','.join('"%s":"%s"' % (c, uri(c)) for c in sorted(usadas))
+preenche = ('<script>document.querySelectorAll("[data-im]").forEach(function(e){e.src=window.__IMG[e.dataset.im]});'
+            'document.querySelectorAll("[data-bg]").forEach(function(e){e.style.backgroundImage="url("+window.__IMG[e.dataset.bg]+")"});</script>')
+html = html.replace('</head>', mapa + '\n</head>', 1)
+primeiro = html.index('<script>', html.index('<body'))
+html = html[:primeiro] + preenche + '\n' + html[primeiro:]
 saida = os.path.join(aqui, '911-edicoes-arquivo-unico.html')
 open(saida, 'w', encoding='utf-8').write(html)
-print(saida, round(os.path.getsize(saida) / 1024 / 1024, 2), 'MB')
+print(saida, round(os.path.getsize(saida) / 1024 / 1024, 2), 'MB', len(usadas), 'fotos')
