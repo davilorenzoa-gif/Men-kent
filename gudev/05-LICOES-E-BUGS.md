@@ -468,3 +468,11 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - `onBeforeCompile`: os `#include` ainda não foram expandidos. Pra mexer dentro de um chunk (ex.: `material.clearcoat = clearcoat;`), trocar o `#include <lights_physical_fragment>` pelo `THREE.ShaderChunk.lights_physical_fragment` já editado.
 - Disco claro visto rasante (câmera a ~11°) vira espelho branco pelo Fresnel: subir a câmera e usar rugosidade alta.
 - Teste em GPU de software roda a poucos quadros: animação com `dt` limitado (50 ms) fica mais lenta no teste; não é bug do site.
+
+## 911 · Edições 3.0 (12/12/2026)
+- **"Delay pra mudar" no carrossel do topo:** criar `<img>` na hora do toque + `filter:brightness` em imagem de tela cheia + fila de trocas = atraso visível no celular. Conserto: camadas criadas e `decode()` no início, só trocar `z-index`/`visibility`; toque no meio de uma troca faz `timeline.progress(1)` e começa a próxima; escurecer com um `div` por opacidade.
+- `img{display:block}` do próprio CSS vence o `[hidden]` do navegador: a foto reserva cobriu o canvas 3D. Sempre `.classe[hidden]{display:none}`.
+- `overflow:hidden` num pai **mata o `position:sticky`** do filho (vira caixa de rolagem). Usar `overflow:clip`.
+- Modelo 3D de carro com licença aberta: `github.com/pmndrs/examples` tem o 911 Carrera 4S de Karol Miklas (CC BY-SA 4.0) em `examples/building-live-envmaps/src/911-transformed.glb` (baixa pelo `raw.githubusercontent.com`). Listar o repo: `git clone --depth 1 --filter=blob:none --no-checkout` + `ls-tree --name-only` (com `-l` ele baixa cada arquivo e trava).
+- O artifact não serve `.bin`: guardar o modelo em `.js` (`window.X='data:...base64'`) e ler com `atob` (sem `fetch` de data:).
+- Nesse modelo a frente do carro fica no **z positivo**; a câmera em giro 0° olha a traseira.

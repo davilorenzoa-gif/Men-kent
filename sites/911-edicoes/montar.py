@@ -5,7 +5,7 @@ Cada foto entra UMA vez (num mapa window.__IMG); HTML e JS apontam pra ela, sem 
 import base64, os, re
 aqui = os.path.dirname(os.path.abspath(__file__))
 ler = lambda c: open(os.path.join(aqui, c), 'rb').read()
-mime = {'webp': 'image/webp', 'woff2': 'font/woff2', 'jpg': 'image/jpeg', 'png': 'image/png'}
+mime = {'bin': 'application/octet-stream', 'webp': 'image/webp', 'woff2': 'font/woff2', 'jpg': 'image/jpeg', 'png': 'image/png'}
 uri = lambda c: 'data:%s;base64,%s' % (mime[c.rsplit('.', 1)[1]], base64.b64encode(ler(c)).decode())
 IMG = r'img/[\w\-.]+\.(?:webp|jpg|png)'
 html = ler('index.html').decode()
@@ -19,9 +19,14 @@ def js_img(txt):
 def script(m):
     src = m.group(1)
     js = ler(src).decode()
-    if src.endswith('site.js'): js = js_img(js)
+    if src.endswith('site.js'):
+        js = js_img(js)
+        # modelo 3D, HDRI e sombra do Estúdio 3D: entram uma vez, como data URI (o estudio3d.js lê data: sem fetch)
+        for c in ('modelo/carro911.bin', 'modelo/estudio-hdri.jpg', 'modelo/sombra.png'):
+            js = js.replace("'%s'" % c, "'%s'" % uri(c))
     return '<script>' + js.replace('</script', '<\\/script') + '</script>'
 
+html = html.replace('<script src="modelo/carro911.js"></script>\n', '')  # no arquivo único o modelo entra pelo site.js
 html = re.sub(r'<script src="([^"]+)"></script>', script, html)
 # <img src="img/..."> e style="background-image:url(img/...)" viram data-im / data-bg
 def attr(m):

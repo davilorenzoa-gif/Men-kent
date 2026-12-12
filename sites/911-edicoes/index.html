@@ -159,7 +159,7 @@ html.sem-loader #loader{display:none}
 .gd-marquee-trilho span.vaz{color:transparent;-webkit-text-stroke:1px rgba(239,233,225,.55)}
 
 /* ===================== 03 · FICHA ===================== */
-#ficha{position:relative;padding:clamp(100px,16vh,180px) var(--pad);background:var(--t900);overflow:hidden}
+#ficha{position:relative;background:var(--t900)}
 #ficha .fundo{position:absolute;inset:0;opacity:.18;background-size:cover;background-position:50% 40%;filter:grayscale(.3) contrast(1.1);mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%)}
 .ficha-grade{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,110px);align-items:start}
 .ficha-titulo .mono{color:var(--lanterna)}
@@ -240,7 +240,6 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   footer{grid-template-columns:1fr}
 }
 @media (max-width:520px){
-  .painel-corpo{grid-template-columns:minmax(0,1fr) 118px}
   .kicker{font-size:14px;letter-spacing:.1em;padding-left:16px}
   .painel-texto{font-size:13px}
 }
@@ -461,6 +460,163 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   .leds{gap:3px}.leds i{width:9px}
   .chip{height:36px;padding:0 13px;font-size:10.5px}
 }
+
+/* ===================== 3.0 · topo mais rápido e mais limpo ===================== */
+.palco .escurece{position:absolute;inset:0;background:#0b0705;opacity:0;pointer-events:none}
+@media (max-width:900px){
+  .palco{height:72svh;min-height:440px}
+  .painel-corpo{display:block}
+  .painel-texto{margin-top:12px}
+  .titulo h1{font-size:clamp(26px,8.4vw,40px)}
+}
+
+/* ===================== 3.0 · ESTÚDIO 3D ===================== */
+#estudio{position:relative;min-height:100svh;background:#0a0908;display:grid;grid-template-columns:minmax(330px,31vw) minmax(0,1fr);overflow:clip}
+.est-palco{position:absolute;inset:0;clip-path:inset(var(--ci,0%) round var(--cr,0px));background:#0a0908}
+#estCv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#estCv:active{cursor:grabbing}
+.est-reserva{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.est-reserva[hidden],#estCv[hidden]{display:none}
+.est-carrega{position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--fumaca);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .6s;pointer-events:none}
+.est-carrega i{width:120px;height:1px;background:rgba(239,233,225,.15);position:relative;overflow:hidden}
+.est-carrega i::after{content:"";position:absolute;inset:0;background:var(--bronze);transform:translateX(-100%);animation:estC 1.2s var(--io) infinite}
+@keyframes estC{to{transform:translateX(100%)}}
+.est-carrega.foi{opacity:0}
+.est-graus{position:absolute;right:var(--pad);top:clamp(86px,13vh,130px);font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(44px,6.4vw,110px);letter-spacing:-.04em;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(239,233,225,.3);font-variant-numeric:tabular-nums;pointer-events:none}
+.est-dica{position:absolute;left:62%;bottom:clamp(22px,5vh,44px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fumaca);pointer-events:none;transition:opacity .6s}
+.est-dica i{width:34px;height:1px;background:currentColor;position:relative}
+.est-dica i::before,.est-dica i::after{content:"";position:absolute;top:-3px;width:7px;height:7px;border:solid currentColor;border-width:0 0 1px 1px}
+.est-dica i::before{left:-1px;transform:rotate(45deg)}.est-dica i::after{right:-1px;transform:rotate(-135deg)}
+.est-dica.foi{opacity:0}
+.est-ui{position:relative;z-index:2;align-self:center;padding:clamp(96px,14vh,140px) clamp(24px,3vw,56px) clamp(40px,8vh,80px) clamp(20px,3.6vw,64px);background:linear-gradient(90deg,rgba(10,9,8,.94) 0%,rgba(10,9,8,.78) 72%,rgba(10,9,8,0) 100%);pointer-events:none}
+.est-ui>*{pointer-events:auto}
+.est-ui h2{margin-top:18px;font-size:clamp(40px,4.4vw,82px)}
+.est-txt{margin-top:20px;color:var(--fumaca);max-width:34ch;font-size:clamp(14px,1vw,16px);line-height:1.65}
+.est-linha{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-bottom:10px;border-bottom:1px solid rgba(239,233,225,.12);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fumaca)}
+.est-val{color:var(--osso);text-align:right}
+.est-cores,.est-pincas{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.est-cores button,.est-pincas button{position:relative;width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -9px 14px rgba(0,0,0,.38),inset 0 7px 10px rgba(255,255,255,.2);transition:transform .45s var(--expo)}
+.est-pincas button{width:30px;height:30px}
+.est-cores button::after,.est-pincas button::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--osso);opacity:0;transform:scale(.8);transition:opacity .4s,transform .45s var(--expo)}
+.est-cores button[aria-checked=true]::after,.est-pincas button[aria-checked=true]::after{opacity:1;transform:none}
+@media (hover:hover){.est-cores button:hover,.est-pincas button:hover{transform:translateY(-3px)}}
+.est-angulos{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.est-angulos button{height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(239,233,225,.22);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--osso);transition:background-color .3s,color .3s,border-color .3s}
+@media (hover:hover){.est-angulos button:hover{border-color:var(--osso)}}
+.est-angulos button[aria-pressed=true]{background:var(--osso);color:var(--t900);border-color:var(--osso)}
+#estudio .gyro-chip{position:relative;left:auto;bottom:auto;transform:none;margin-top:16px}
+.est-cred{margin-top:26px;font-size:10px;line-height:1.6;color:var(--apagado);max-width:44ch}
+#estudio.sem3d .est-dica,#estudio.sem3d .est-graus,#estudio.sem3d .est-angulos{display:none}
+@media (max-width:900px){
+  #estudio{display:block;min-height:0}
+  .est-palco{position:sticky;top:0;z-index:3;height:46svh;min-height:300px;box-shadow:0 18px 30px -12px rgba(10,9,8,.95)}
+  .est-carrega,.est-dica{left:50%}
+  .est-graus{top:auto;bottom:16px;right:var(--pad);font-size:40px}
+  .est-dica{bottom:20px;left:var(--pad);transform:none}
+  .est-ui{position:relative;z-index:1;background:none;padding:26px var(--pad) 56px}
+  .est-ui h2{font-size:clamp(38px,11vw,60px)}
+}
+
+/* ===================== 3.0 · GALERIA ===================== */
+#galeria{position:relative;background:var(--t900);padding:clamp(100px,15vh,180px) var(--pad) clamp(80px,12vh,150px)}
+.gal-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:18px 40px;align-items:end;margin-bottom:clamp(44px,9vh,100px)}
+.gal-cab .rot{grid-column:1/-1}
+.gal-cab h2{font-size:clamp(46px,7.2vw,132px)}
+.gal-txt{color:var(--fumaca);max-width:32ch;justify-self:end;line-height:1.6}
+.gal-grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.8vw,30px);align-items:start}
+.gal-item{position:relative;display:block;width:100%;text-align:left;cursor:zoom-in;color:inherit}
+.gal-item .q{position:relative;display:block;overflow:hidden;background:#0b0705;aspect-ratio:var(--ar,16/10)}
+.gal-item .q img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;object-position:var(--op,50% 50%);transition:scale 1.2s var(--expo)}
+@media (hover:hover){.gal-item:hover .q img{scale:1.045}}
+.gal-item .cap-g{display:flex;justify-content:space-between;gap:14px;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fumaca)}
+.gal-item .cap-g b{color:var(--osso);font-weight:500}
+.gal-item .cap-g i{font-style:normal;color:var(--lanterna)}
+.gal-item:focus-visible{outline:2px solid var(--osso);outline-offset:6px}
+.g1{grid-column:1/8;--ar:16/10}.g2{grid-column:9/13;--ar:3/4;margin-top:22vh}
+.g3{grid-column:2/6;--ar:5/4;margin-top:-6vh}.g4{grid-column:7/13;--ar:16/9;margin-top:10vh}
+.g5{grid-column:1/13;--ar:21/8;margin-top:6vh}
+.g6{grid-column:1/5;--ar:3/4;margin-top:4vh}.g7{grid-column:6/13;--ar:16/10;margin-top:18vh}
+.g8{grid-column:4/11;--ar:2/1;margin-top:6vh}
+@media (max-width:900px){
+  .gal-cab{grid-template-columns:1fr}
+  .gal-txt{justify-self:start}
+  .gal-grade{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:28px}
+  .g1,.g4,.g5,.g7{grid-column:1/-1;margin-top:0}
+  .g2,.g6{grid-column:1/5;margin-top:0}.g3,.g8{grid-column:2/-1;margin-top:0}
+}
+/* tela cheia */
+.visor{position:fixed;inset:0;z-index:95;background:#060504;visibility:hidden;clip-path:inset(50% 50% 50% 50%);touch-action:none}
+.visor.aberto{visibility:visible}
+.visor-palco{position:absolute;inset:0;overflow:hidden}
+.visor-slide{position:absolute;inset:0;overflow:hidden}
+.visor-slide .borrao{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(40px) brightness(.45);transform:scale(1.1)}
+.visor-slide .foto{position:absolute;inset:clamp(64px,10vh,96px) clamp(0px,4vw,80px) clamp(110px,16vh,150px);width:calc(100% - 2*clamp(0px,4vw,80px));height:calc(100% - clamp(64px,10vh,96px) - clamp(110px,16vh,150px));object-fit:contain;user-select:none;-webkit-user-drag:none}
+.visor-topo{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);font-size:11px;letter-spacing:.12em}
+.visor-fechar{height:44px;padding:0 6px;display:inline-flex;align-items:center;gap:10px;color:var(--osso);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.visor-fechar i{font-style:normal;font-size:14px}
+.visor-pe{position:absolute;left:0;right:0;bottom:clamp(64px,9vh,84px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 var(--pad)}
+.visor-leg{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(22px,3vw,48px);line-height:.95;overflow:hidden}
+.visor-leg span{display:block}
+.visor-setas{display:flex;gap:8px}
+.visor-setas button{width:50px;height:50px;border-radius:50%;border:1px solid rgba(239,233,225,.28);display:grid;place-items:center;color:var(--osso)}
+.visor-setas svg{width:18px;height:18px}
+.visor-fita{position:absolute;left:var(--pad);right:var(--pad);bottom:20px;display:flex;gap:6px;height:30px}
+.visor-fita button{flex:1;position:relative;overflow:hidden;opacity:.4;transition:opacity .4s}
+.visor-fita button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visor-fita button[aria-current=true]{opacity:1}
+.visor-fita button[aria-current=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lanterna)}
+
+/* ===================== 3.0 · FICHA em apresentação ===================== */
+.ficha-trilho{position:relative;height:560vh}
+.ficha-fixo{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0 clamp(20px,4vw,70px);padding:clamp(88px,13vh,128px) var(--pad) clamp(26px,5vh,48px)}
+.ficha-cab{position:relative;grid-column:1/-1}
+.ficha-cab .rot{color:var(--fumaca)}
+.ficha-cab h2{margin-top:14px;font-size:clamp(34px,4.6vw,80px)}
+.ficha-nav{position:relative;list-style:none;align-self:center;max-width:420px}
+.ficha-nav button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:baseline;width:100%;text-align:left;padding:14px 0 0;font-family:var(--wide);font-stretch:112%;text-transform:uppercase;font-size:clamp(13px,1.1vw,17px);letter-spacing:.06em;color:var(--apagado);transition:color .4s}
+.ficha-nav button small{font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.ficha-nav button em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+.ficha-nav button i{grid-column:1/-1;display:block;height:1px;margin-top:14px;background:rgba(239,233,225,.1);position:relative}
+.ficha-nav button i::after{content:"";position:absolute;inset:0;background:var(--lanterna);transform:scaleX(var(--p,0));transform-origin:left}
+.ficha-nav button[aria-current=true]{color:var(--osso)}
+.ficha-nav button[aria-current=true] small{color:var(--lanterna)}
+.ficha-show{position:relative;align-self:center;justify-self:center;width:min(100%,54vh,580px);margin-bottom:5vh;aspect-ratio:1;display:grid;place-items:center}
+.ficha-dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ficha-num{position:relative;display:flex;align-items:baseline;justify-content:center;gap:.12em;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(60px,min(8.4vw,13vh),150px);letter-spacing:-.05em;line-height:.82;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ficha-num .m{display:inline-block;overflow:hidden;padding:.06em .02em}
+.ficha-num .m>span{display:inline-block}
+.ficha-num small{font-size:.17em;letter-spacing:.06em;font-weight:500;color:var(--lanterna)}
+.ficha-rot{position:absolute;top:25%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fumaca)}
+.ficha-leg{position:absolute;top:calc(100% - 4%);left:8%;right:8%;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(17px,1.5vw,25px);line-height:1.2;color:var(--osso);opacity:.85}
+.ficha-prog{grid-column:1/-1;position:relative;height:1px;background:rgba(239,233,225,.12)}
+.ficha-prog i{position:absolute;inset:0;background:var(--osso);transform-origin:left;transform:scaleX(0)}
+.ficha-completa{position:relative;padding:clamp(40px,8vh,100px) var(--pad) clamp(90px,14vh,160px);max-width:1080px;margin-left:auto}
+.ficha-completa h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lanterna);font-weight:500;margin-bottom:6px}
+@media (max-width:900px){
+  .ficha-trilho{height:500vh}
+  .ficha-fixo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;padding-top:clamp(76px,11svh,100px)}
+  .ficha-nav{display:flex;gap:6px;max-width:none;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+  .ficha-nav::-webkit-scrollbar{display:none}
+  .ficha-nav li{flex:0 0 auto}
+  .ficha-nav button{display:flex;gap:6px;padding:9px 12px;border:1px solid rgba(239,233,225,.16);border-radius:99px;font-size:10.5px;white-space:nowrap}
+  .ficha-nav button em,.ficha-nav button i{display:none}
+  .ficha-nav button[aria-current=true]{border-color:var(--osso)}
+  .ficha-show{width:min(92vw,50svh)}
+  .ficha-num{font-size:clamp(56px,17vw,92px)}
+  .ficha-leg{left:2%;right:2%;font-size:16px}
+  .ficha-show{margin-bottom:40px}
+}
+
+/* 3.0 · miniaturas das edições no painel (navegação direta, sem espaço morto) */
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(26px,5vh,48px);max-width:400px}
+.minis button{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:#0b0705;opacity:.5;transition:opacity .4s}
+.minis button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--expo)}
+.minis button small{position:absolute;left:6px;bottom:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.minis button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lanterna);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--expo)}
+.minis button[aria-current=true]{opacity:1}.minis button[aria-current=true]::after{transform:none}
+@media (hover:hover){.minis button:hover{opacity:.9}.minis button:hover img{scale:1.06}}
+.cta-painel{display:inline-flex;align-items:center;margin-top:22px}
+@media (min-width:901px){.palco .btn-pilula{display:none}}
+@media (max-width:900px){.cta-painel{display:none}.minis{max-width:none;margin-top:20px;gap:6px}.minis button{aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -477,7 +633,8 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
     <span class="nav-marca so-pc" aria-hidden="true">911</span>
   </div>
   <nav class="nav-dir" aria-label="Atalhos">
-    <a href="#colecao" class="mono so-pc" data-alvo>Coleção</a>
+    <a href="#estudio" class="mono so-pc" data-alvo>Estúdio 3D</a>
+    <a href="#galeria" class="mono so-pc" data-alvo>Galeria</a>
     <a href="#largada" class="mono" data-alvo>Largada</a>
   </nav>
 </header>
@@ -487,10 +644,10 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   <p class="mono" style="color:var(--fumaca)">911 · Edições</p>
   <ol>
     <li><a href="#edicoes" data-alvo><small>01</small><span class="m"><span>Edições</span></span></a></li>
-    <li><a href="#portal" data-alvo><small>02</small><span class="m"><span>Silhueta</span></span></a></li>
-    <li><a href="#colecao" data-alvo><small>03</small><span class="m"><span>Coleção</span></span></a></li>
-    <li><a href="#largada" data-alvo><small>04</small><span class="m"><span>Largada</span></span></a></li>
-    <li><a href="#campo" data-alvo><small>05</small><span class="m"><span>Estrada</span></span></a></li>
+    <li><a href="#estudio" data-alvo><small>02</small><span class="m"><span>Estúdio 3D</span></span></a></li>
+    <li><a href="#galeria" data-alvo><small>03</small><span class="m"><span>Galeria</span></span></a></li>
+    <li><a href="#ficha" data-alvo><small>04</small><span class="m"><span>Ficha</span></span></a></li>
+    <li><a href="#largada" data-alvo><small>05</small><span class="m"><span>Largada</span></span></a></li>
     <li><a href="#fecho" data-alvo><small>06</small><span class="m"><span>Seu site</span></span></a></li>
   </ol>
   <div class="pe mono"><span>Estudo de design · GuDev</span><span>Esc fecha</span></div>
@@ -513,7 +670,6 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
     </div>
     <div class="brilho" id="brilho"></div>
     <div class="costura" id="costura"><span></span></div>
-    <button class="gyro-chip" id="gyroChip" type="button">◎ Ligar o giro do celular</button>
     <button class="aba" id="abaIndice" aria-label="Abrir índice das edições" data-alvo><span>Descubra <b>as edições</b></span></button>
     <a class="btn-pilula" href="#fecho" data-alvo>Quero um site assim</a>
   </div>
@@ -521,11 +677,9 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
     <div class="painel-corpo" id="painelCorpo">
       <h2 class="kicker"><span class="m"><span id="kick1">Feito para</span></span><span class="m"><span id="kick2">o tempo de volta</span></span></h2>
       <p class="painel-texto"><span class="m"><span id="textoEd"></span></span></p>
-      <a class="cartao-jogo" href="#largada" data-alvo aria-label="Ir para o desafio: largada perfeita">
-        <span class="qd"><img src="img/giro-03.webp" alt=""><span class="mini-leds" id="miniLeds"></span><span class="mini-vel"><span id="miniVel">0</span><small>km/h</small></span></span>
-        <span class="legenda mono"><span>Desafio</span><b>Largada perfeita →</b></span>
-      </a>
       <a class="link-ficha link-linha" href="#ficha" data-alvo><u>Conheça a ficha do RS</u></a>
+      <div class="minis" id="minis" role="group" aria-label="Escolher edição"></div>
+      <a class="btn-linha cta-painel" href="#fecho" data-alvo>Quero um site assim</a>
     </div>
     <div class="painel-pe">
       <div class="contador" aria-hidden="true"><span>0</span><span class="roda"><span id="rodaNum">1<br>2<br>3<br>4</span></span><small>/04</small></div>
@@ -562,11 +716,36 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   </div>
 </section>
 
-<!-- 03 · TÚNEL DE FOTOS -->
+<!-- 03 · ESTÚDIO 3D: configurador em WebGL2 com um 911 3D de verdade -->
+<section id="estudio" aria-labelledby="estTit">
+  <div class="est-palco" id="estPalco">
+    <canvas id="estCv" role="img" aria-label="911 em 3D. Arraste para girar."></canvas>
+    <img class="est-reserva" id="estReserva" src="img/giro-02.webp" alt="911 GT3 bronze em estúdio, de três quartos." hidden>
+    <div class="est-carrega mono" id="estCarrega" aria-hidden="true"><i></i><span>Montando o 911 em 3D</span></div>
+    <span class="est-graus mono" id="estGraus" aria-hidden="true">000°</span>
+    <span class="est-dica mono" id="estDica" aria-hidden="true"><i></i>Arraste pra girar</span>
+  </div>
+  <div class="est-ui">
+    <p class="mono rot"><b>[ 03 ]</b> Estúdio 3D</p>
+    <h2 class="imp" id="estTit">Gire. <em>Pinte.</em><br>Escolha.</h2>
+    <p class="est-txt">Um 911 em 3D de verdade, montado no seu navegador. Arraste pra dar a volta nele; toque numa cor e veja a tinta correr do capô até o motor.</p>
+    <div class="est-linha"><span class="mono">Pintura</span><span class="mono est-val" id="estCorVal">Giz</span></div>
+    <div class="est-cores" id="estCores" role="radiogroup" aria-label="Cor da pintura"></div>
+    <div class="est-linha"><span class="mono">Pinças de freio</span><span class="mono est-val" id="estPincaVal">Amarelas</span></div>
+    <div class="est-pincas" id="estPincas" role="radiogroup" aria-label="Cor das pinças de freio"></div>
+    <div class="est-angulos" id="estAngulos" role="group" aria-label="Ângulo da câmera">
+      <button type="button" data-ang="frente" data-alvo>Frente</button><button type="button" data-ang="perfil" data-alvo>Perfil</button><button type="button" data-ang="traseira" data-alvo>Traseira</button><button type="button" data-ang="cima" data-alvo>Cima</button><button type="button" data-volta data-alvo>360°</button>
+    </div>
+    <button class="gyro-chip" id="gyroChip" type="button">◎ Girar inclinando o celular</button>
+    <p class="est-cred mono">Modelo 3D: 911 Carrera 4S (992), por Karol Miklas, CC BY-SA 4.0. Cores aproximadas na tela.</p>
+  </div>
+</section>
+
+<!-- 04 · TÚNEL DE FOTOS -->
 <section id="tunel" aria-label="Túnel de fotos do 911">
   <div class="fixo" id="tunelFixo">
     <div class="voo" id="voo"></div>
-    <div class="tunel-cab mono"><span class="rot"><b>[ 03 ]</b> Ensaio</span><span class="so-pc">Arraste o mouse · role pra acelerar</span></div>
+    <div class="tunel-cab mono"><span class="rot"><b>[ 04 ]</b> Ensaio</span><span class="so-pc">Arraste o mouse · role pra acelerar</span></div>
     <div class="tunel-frase"><p class="imp">Cada <em>ângulo.</em></p></div>
     <div class="tunel-frase"><p class="imp">Cada <em>detalhe.</em></p></div>
     <div class="tunel-frase"><p class="imp">Um carro <em>só.</em></p></div>
@@ -575,11 +754,30 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
   </div>
 </section>
 
+<!-- 05 · GALERIA editorial + tela cheia -->
+<section id="galeria" aria-labelledby="galTit">
+  <div class="gal-cab">
+    <p class="mono rot"><b>[ 05 ]</b> Galeria</p>
+    <h2 class="imp" id="galTit">De perto, <em>sem pressa.</em></h2>
+    <p class="gal-txt">Toque numa foto pra abrir em tela cheia. Lá dentro, arraste pro lado ou use as setas.</p>
+  </div>
+  <div class="gal-grade" id="galGrade"></div>
+</section>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Galeria em tela cheia" aria-hidden="true">
+  <div class="visor-palco" id="visorPalco"></div>
+  <div class="visor-topo"><span class="mono" id="visorNum">01 / 08</span><button class="visor-fechar mono" id="visorFechar" type="button" data-alvo>Fechar <i>✕</i></button></div>
+  <div class="visor-pe">
+    <p class="visor-leg" id="visorLeg"></p>
+    <div class="visor-setas"><button id="visorAnt" type="button" aria-label="Foto anterior" data-alvo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button><button id="visorProx" type="button" aria-label="Próxima foto" data-alvo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="visor-fita" id="visorFita" aria-hidden="true"></div>
+</div>
+
 <!-- 04 · COLEÇÃO HOLOGRÁFICA -->
 <section id="colecao" aria-labelledby="colTit">
   <div class="col-cab">
     <div>
-      <p class="mono rot"><b>[ 04 ]</b> Coleção</p>
+      <p class="mono rot"><b>[ 06 ]</b> Coleção</p>
       <h2 class="imp" id="colTit" style="margin-top:18px">Quatro <em>edições.</em><br>Uma de cada.</h2>
     </div>
     <p>Cartas de colecionador com folha holográfica. <span class="so-toque">Incline o celular</span><span class="so-mouse">Passe o mouse</span> pra ver o brilho correr e toque pra virar a carta.</p>
@@ -590,28 +788,36 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 
 <!-- 05 · FICHA -->
 <section id="ficha" aria-labelledby="fichaTit">
-  <div class="fundo" style="background-image:url(img/close-15.webp)"></div>
-  <div class="ficha-grade">
-    <div class="ficha-titulo">
-      <p class="mono">[ 05 ] Ficha · 992 GT3 RS</p>
-      <h2 id="fichaTit" class="imp" style="font-size:clamp(38px,5vw,84px)"><span class="m"><span>Os números</span></span><span class="m"><span>do <em>RS.</em></span></span></h2>
-      <span class="grande" id="grande" aria-hidden="true">525</span>
-      <div class="grande-leg"><span class="serif">cavalos,</span><span class="mono" style="color:var(--fumaca)">aspirado · 8.500 rpm</span></div>
-      <p>Aspirado, seis cilindros contrapostos e uma asa maior que o teto. Os dados são os de fábrica, divulgados pela Porsche no lançamento.</p>
+  <div class="ficha-trilho" id="fichaTrilho">
+    <div class="ficha-fixo">
+      <div class="fundo" style="background-image:url(img/close-15.webp)"></div>
+      <div class="ficha-cab">
+        <p class="mono rot"><b>[ 07 ]</b> Ficha · 992 GT3 RS</p>
+        <h2 id="fichaTit" class="imp">Os números <em>do RS.</em></h2>
+      </div>
+      <ol class="ficha-nav" id="fichaNav" aria-label="Números da ficha"></ol>
+      <div class="ficha-show" aria-live="polite">
+        <svg class="ficha-dial" id="fichaDial" viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <div class="ficha-num"><span class="m"><span id="fichaNum">0</span></span><small id="fichaUn">cv</small></div>
+        <p class="ficha-rot mono" id="fichaRot">Potência</p>
+        <p class="ficha-leg" id="fichaLeg"></p>
+      </div>
+      <div class="ficha-prog" aria-hidden="true"><i id="fichaProg"></i></div>
     </div>
-    <div>
-      <ul class="tabela" id="tabela">
-        <li><span class="mono">Motor</span><span class="valor"><span data-count="4,0">4,0</span><small>L · 6 boxer</small></span></li>
-        <li class="destaque"><span class="mono">Potência</span><span class="valor"><span data-count="525">525</span><small>cv</small></span></li>
-        <li><span class="mono">Torque</span><span class="valor"><span data-count="465">465</span><small>Nm</small></span></li>
-        <li class="destaque"><span class="mono">Giro máximo</span><span class="valor"><span data-count="9.000">9.000</span><small>rpm</small></span></li>
-        <li><span class="mono">0 a 100 km/h</span><span class="valor"><span data-count="3,2">3,2</span><small>s</small></span></li>
-        <li><span class="mono">Velocidade máxima</span><span class="valor"><span data-count="296">296</span><small>km/h</small></span></li>
-        <li class="destaque"><span class="mono">Pressão aerodinâmica</span><span class="valor"><span data-count="860">860</span><small>kg a 285 km/h</small></span></li>
-        <li><span class="mono">Peso (DIN)</span><span class="valor"><span data-count="1.450">1.450</span><small>kg</small></span></li>
-      </ul>
-      <p class="fonte mono">Fonte: Porsche AG, apresentação do 911 GT3 RS (geração 992), 2022.</p>
-    </div>
+  </div>
+  <div class="ficha-completa">
+    <h3 class="mono">Ficha completa</h3>
+    <ul class="tabela" id="tabela">
+      <li><span class="mono">Motor</span><span class="valor"><span data-count="4,0">4,0</span><small>L · 6 boxer</small></span></li>
+      <li class="destaque"><span class="mono">Potência</span><span class="valor"><span data-count="525">525</span><small>cv</small></span></li>
+      <li><span class="mono">Torque</span><span class="valor"><span data-count="465">465</span><small>Nm</small></span></li>
+      <li class="destaque"><span class="mono">Giro máximo</span><span class="valor"><span data-count="9.000">9.000</span><small>rpm</small></span></li>
+      <li><span class="mono">0 a 100 km/h</span><span class="valor"><span data-count="3,2">3,2</span><small>s</small></span></li>
+      <li><span class="mono">Velocidade máxima</span><span class="valor"><span data-count="296">296</span><small>km/h</small></span></li>
+      <li class="destaque"><span class="mono">Pressão aerodinâmica</span><span class="valor"><span data-count="860">860</span><small>kg a 285 km/h</small></span></li>
+      <li><span class="mono">Peso (DIN)</span><span class="valor"><span data-count="1.450">1.450</span><small>kg</small></span></li>
+    </ul>
+    <p class="fonte mono">Fonte: Porsche AG, apresentação do 911 GT3 RS (geração 992), 2022.</p>
   </div>
 </section>
 
@@ -619,7 +825,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 <section id="largada" aria-labelledby="jogoTit">
   <div class="jogo-cab">
     <div>
-      <p class="mono rot"><b>[ 06 ]</b> Desafio</p>
+      <p class="mono rot"><b>[ 08 ]</b> Desafio</p>
       <h2 class="imp" id="jogoTit" style="margin-top:18px">Largada <em>perfeita.</em></h2>
     </div>
     <ol>
@@ -674,7 +880,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
     <img class="reserva" id="campoReserva" src="img/trigo.webp" alt="911 preto parado na estrada, entre um campo de trigo, visto de trás." >
     <canvas id="campoGL" aria-hidden="true"></canvas>
     <div class="capitulos">
-      <div class="cap" data-de="0" data-ate=".36"><p class="mono">[ 07 ] Fora do estúdio</p><h2 class="imp" data-palavras>Onde ele <em>mora</em> de verdade.</h2><p>Passe o dedo no trigo da frente. Ele abre caminho.</p></div>
+      <div class="cap" data-de="0" data-ate=".36"><p class="mono">[ 09 ] Fora do estúdio</p><h2 class="imp" data-palavras>Onde ele <em>mora</em> de verdade.</h2><p>Passe o dedo no trigo da frente. Ele abre caminho.</p></div>
       <div class="cap dir" data-de=".38" data-ate=".7"><p class="mono">Lanterna de ponta a ponta</p><h2 class="imp" data-palavras>A luz que você vê <em>indo embora.</em></h2><p>Na geração 992, a lanterna atravessa a traseira inteira numa faixa só.</p></div>
       <div class="cap" data-de=".72" data-ate="1.1"><p class="mono">Um desenho, seis décadas</p><h2 class="imp" data-palavras>O resto é <em>estrada.</em></h2><p>Seis cilindros atrás, tração atrás e um teto que desce numa linha só.</p></div>
     </div>
@@ -685,7 +891,7 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 <!-- 08 · FECHO: a página desmonta -->
 <section id="fecho" aria-labelledby="fechoTit">
   <div class="mesa" id="mesa">
-    <p class="mono">[ 08 ] GuDev · Sites que vendem.</p>
+    <p class="mono">[ 10 ] GuDev · Sites que vendem.</p>
     <h2 id="fechoTit" class="imp">Sua loja merece uma vitrine assim.</h2>
     <div class="mesa-bts">
       <button class="btn-linha" id="desmontar" type="button" data-alvo>Desmontar a página</button>
@@ -716,6 +922,9 @@ footer a.topo{font-family:var(--mono);font-size:12px;color:var(--fumaca)}
 <script src="js/lenis.min.js"></script>
 <script src="js/matter.min.js"></script>
 <script src="js/gudev-motion-kit.js"></script>
+<script src="js/meshopt_decoder_js.js"></script>
+<script src="js/estudio3d.js"></script>
+<script src="modelo/carro911.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
