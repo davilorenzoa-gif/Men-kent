@@ -679,3 +679,7 @@ Palavras: módulo 03, módulo 04, módulo 06, motion, mola, scrub, sticky, Flip,
 ## 12/12/2026: GSAP 3.13.0 virou o padrão no 03 e no 06
 O `03` (Técnica e referência do gsap.com) e o `06` (tabela de conflitos) ainda mandavam GSAP 3.12.5; o master e os sites recentes (CURVA) já usavam 3.13. O Davi aprovou: padrão agora é **3.13.0 + plugins da mesma versão**, hashes SRI no guia de motion §1. Sites antigos em 3.12.5 ficam como estão; nunca misturar versões. Skills de terceiros (video2html, remotion-to-hyperframes) não foram mexidas.
 Palavras: GSAP 3.13, 3.12.5, versão, SRI, ScrollTrigger, plugins, padrão.
+
+## 12/12/2026: exercícios do módulo 01 resolvidos
+`academy/01-art-direction/respostas-exercicios.md`: teste da frase (Mestre das Motos: "Toda moto sai diplomada pelo mestre", o conceito atual "painel da moto" reprova; Péçaí atacado: "1,4 mil avaliações, agora em balde de 10 litros", conferir o número no Maps antes de usar), **açougue fictício "Dois Dedos"** ("Aqui a carne se pede em dedos": papel manteiga que desembrulha, peça fatiada na rolagem, pinça de dois dedos que define a espessura e vai pro WhatsApp; paleta papel/carvão/vermelho/azulejo verde com contraste medido; linha de açougue proposta pro master §2) e a **Drive Burguer v1 reprovada** pelos prints em 390 px (meio com 7 telas iguais, tela quase vazia depois do topo, rótulos em caixa alta e " · ").
+Palavras: exercícios módulo 01, respostas, teste da frase, diplomada pelo mestre, Dois Dedos, açougue, pinça, papel manteiga, Drive Burguer v1, reprovar.

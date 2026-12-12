@@ -10,7 +10,7 @@
 5. [Referências sem copiar](aula-05-referencias-sem-copiar.md): onde olhar, a ficha, a roupa nova, licença
 6. [Autocrítica de direção](aula-06-autocritica-de-direcao.md): as reprovações do Davi viradas em regra
 
-[Exercícios + gabarito do caso Tribunal](exercicios.md)
+[Exercícios + gabarito do caso Tribunal](exercicios.md) · [Respostas resolvidas](respostas-exercicios.md) (Mestre das Motos, Péçaí, açougue fictício, Drive Burguer v1)
 
 ## Fonte (as aulas resumem, quem manda são estes)
 - `GUDEV_MASTER_KNOWLEDGE.md` §1 (as 10 fases) e §2 (direção por nicho)
