@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oleira · ateliê de cerâmica</title>
+<meta name="claude:search" content="Site conceito de um ateliê de cerâmica fictício. A rolagem transforma uma bola de barro em vaso no torno, você deforma a peça arrastando, mergulha no esmalte, segura um botão pra queimar no forno a 1250 °C e encomenda pelo WhatsApp. Visual claro em osso e terracota, vasos 3D com luz de estúdio e uma espiral de peças no rodapé. Parece um configurador de produto em 3D.">
+<meta name="description" content="Oleira, ateliê de cerâmica feita no torno. Modele sua peça, escolha o esmalte, queime no forno e encomende pelo WhatsApp. Conceito GuDev, ateliê fictício.">
+<meta name="theme-color" content="#ece4d6">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a5512f'/%3E%3Cpath d='M24 14h16c0 6-6 7-6 12 0 4 10 7 10 18 0 7-5 8-12 8s-12-1-12-8c0-11 10-14 10-18 0-5-6-6-6-12z' fill='%23ece4d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --osso:#ece4d6; --papel:#f4efe6; --barro:#a5512f; --barro-esc:#6e3220; --carvao:#1d1916; --tinta:#2a2420;
+  --cinza:#6b6259; --linha:rgba(29,25,22,.14); --celadon:#7f9f8c;
+  --serif:'Fraunces',Georgia,serif; --sans:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --pad:clamp(18px,3.2vw,48px); --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--osso);color:var(--carvao);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--barro);outline-offset:3px;border-radius:4px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+
+/* ---------- fundo, forno e palco 3D ---------- */
+#fundo{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 90% at 50% 38%,#f3ece0 0%,var(--osso) 55%,#e2d8c7 100%)}
+#forno{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 55%,#ffb35c 0%,#e2561c 30%,#7a1d08 62%,#1a0703 100%);transition:opacity .2s linear}
+#palco{position:fixed;inset:0;z-index:1;width:100%;height:100%;display:block;pointer-events:none}
+#grao{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:3}
+
+/* ---------- cabeçalho ---------- */
+.topo{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);transition:transform .45s var(--ease),background .3s}
+.topo.some{transform:translateY(-110%)}
+.topo.claro{background:rgba(236,228,214,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em}
+.marca svg{width:26px;height:26px}
+.topo nav{display:flex;gap:26px}
+.topo nav a{text-decoration:none;font-size:14px;color:var(--tinta);position:relative}
+.topo nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.topo nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--carvao);color:var(--osso);text-decoration:none;font-weight:500;font-size:15px;transition:background .25s,transform .25s var(--ease);white-space:nowrap}
+.btn:hover{background:var(--barro)}
+.btn.claro{background:transparent;color:var(--carvao);box-shadow:inset 0 0 0 1px var(--linha)}
+.btn.claro:hover{background:var(--carvao);color:var(--osso)}
+.btn .seta{transition:transform .3s var(--ease)}
+.btn:hover .seta{transform:translateX(4px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+@media (max-width:760px){.topo nav{display:none}.topo .btn{min-height:40px;padding:0 16px;font-size:14px}}
+
+/* ---------- 1. abertura: o barro sobe no torno ---------- */
+#abertura{position:relative;height:430svh}
+.abertura-fixa{position:sticky;top:0;height:100svh;overflow:hidden}
+.selo{position:absolute;left:var(--pad);top:88px;max-width:340px}
+.selo p{font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.2;font-weight:300}
+.selo .mono{display:block;color:var(--cinza);margin-bottom:12px}
+.etapas{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);width:min(300px,30vw);list-style:none}
+.etapas li{padding:14px 0;border-top:1px solid var(--linha);opacity:.28;transition:opacity .5s var(--ease)}
+.etapas li.ativa{opacity:1}
+.etapas b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
+.etapas span{font-size:14px;color:var(--cinza)}
+.etapas .mono{color:var(--barro);font-size:11px;display:block;margin-bottom:4px}
+.dica-rolar{position:absolute;left:var(--pad);bottom:calc(var(--fs,200px)*.78 + 46px);display:flex;align-items:center;gap:10px;color:var(--cinza);transition:opacity .4s}
+.dica-rolar i{width:1px;height:28px;background:var(--cinza);display:block;transform-origin:top;animation:desce 1.8s var(--ease) infinite}
+@keyframes desce{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.palavra{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.palavra text{font-family:var(--serif);font-weight:500;fill:var(--carvao);letter-spacing:-.03em}
+.rotulo-palavra{position:absolute;color:var(--cinza)}
+.temp-abertura{position:absolute;left:var(--pad);bottom:calc(var(--fs,200px)*.78 + 18px);display:flex;gap:18px;color:var(--cinza)}
+.temp-abertura b{color:var(--carvao);font-weight:400}
+@media (max-width:760px){
+  .selo{top:76px;max-width:none;right:var(--pad)}
+  .selo p{font-size:19px}
+  .etapas{top:auto;bottom:calc(var(--fs,90px)*.78 + 56px);right:var(--pad);left:var(--pad);width:auto;transform:none}
+  .etapas li{display:none;border:0;padding:0}
+  .etapas li.ativa{display:block}
+  .etapas b{font-size:22px}
+  .temp-abertura{display:none}
+  .dica-rolar{display:none}
+}
+
+/* ---------- títulos de seção ---------- */
+.secao{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
+.kicker{display:flex;gap:14px;align-items:center;color:var(--barro);margin-bottom:18px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6.2vw,96px);line-height:.95;letter-spacing:-.035em}
+h2 em{font-style:italic;font-weight:300;color:var(--barro)}
+.lead{font-size:clamp(16px,1.25vw,19px);color:var(--tinta);max-width:44ch;margin-top:22px}
+[data-reveal] .gd-p{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*45ms)}
+[data-reveal].is-in .gd-p{opacity:1;transform:none}
+.gd-w{display:inline-block;white-space:nowrap}
+
+/* ---------- 2. seu torno ---------- */
+#torno{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:var(--pad)}
+.painel{position:relative;z-index:2;max-width:520px}
+.zona{position:absolute;z-index:1;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}
+.dedo{position:fixed;z-index:30;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:1px solid var(--carvao);pointer-events:none;opacity:0;transition:opacity .25s,width .25s,height .25s,margin .25s;display:grid;place-items:center}
+.dedo span{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.04em;background:var(--carvao);color:var(--osso);padding:3px 7px;border-radius:99px;transform:translateY(40px);white-space:nowrap}
+.dedo.on{opacity:1}
+.dedo.aperta{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(165,81,47,.15)}
+.formas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linha);font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background .25s,box-shadow .25s,color .25s;background:rgba(244,239,230,.6)}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--carvao)}
+.chip[aria-pressed="true"]{background:var(--carvao);color:var(--osso);box-shadow:none}
+.chip svg{width:14px;height:16px}
+.ficha{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.ficha div{padding:14px 0}
+.ficha div+div{padding-left:16px;border-left:1px solid var(--linha)}
+.ficha .mono{color:var(--cinza);font-size:11px;display:block}
+.ficha b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tipo{margin-top:18px;font-family:var(--serif);font-size:22px;font-style:italic;font-weight:300}
+.tipo b{font-style:normal;font-weight:500;color:var(--barro)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.velocidade{display:flex;align-items:center;gap:12px;margin-top:22px;color:var(--cinza)}
+.velocidade input{flex:1;max-width:220px;accent-color:var(--barro)}
+@media (max-width:900px){
+  #torno{grid-template-columns:minmax(0,1fr);align-items:end;padding-top:56svh}
+  .painel{max-width:none;background:rgba(236,228,214,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:22px;padding:22px;margin:0 calc(var(--pad)*-.4)}
+  .zona{cursor:default}
+}
+
+/* ---------- 3. esmalte e forno ---------- */
+#esmalte{min-height:110svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:var(--pad);transition:color .4s}
+#esmalte.queimando{color:#fff3e6}
+#torno h2,#esmalte h2{font-size:clamp(36px,4.6vw,72px)}
+#esmalte .lead{margin-top:14px}
+#esmalte .grupo{margin-top:18px}
+#esmalte.queimando .lead,#esmalte.queimando .mono{color:#ffd9b8}
+#esmalte.queimando .btn.claro,#esmalte.queimando .chip{color:#fff3e6;box-shadow:inset 0 0 0 1px rgba(255,243,230,.35);background:transparent}
+#esmalte.queimando .chip[aria-pressed="true"]{background:#fff3e6;color:var(--carvao)}
+.grupo{margin-top:26px}
+.grupo>.mono{color:var(--cinza);display:block;margin-bottom:10px}
+.pecas{display:flex;flex-wrap:wrap;gap:8px}
+.esmaltes{display:flex;flex-wrap:wrap;gap:10px}
+.amostra{width:58px;text-align:left;font-size:12px;line-height:1.25}
+.amostra i{display:block;width:58px;height:58px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;margin-bottom:8px;box-shadow:inset -8px -10px 18px rgba(0,0,0,.25),inset 6px 8px 14px rgba(255,255,255,.35);transition:transform .35s var(--ease),box-shadow .35s}
+.amostra[aria-pressed="true"] i{transform:translateY(-4px);box-shadow:inset -8px -10px 18px rgba(0,0,0,.25),inset 6px 8px 14px rgba(255,255,255,.35),0 0 0 2px var(--osso),0 0 0 4px var(--carvao)}
+.passos{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.segurar{position:relative;overflow:hidden;min-height:52px;padding:0 24px;border-radius:999px;background:var(--carvao);color:var(--osso);font-weight:500;user-select:none;-webkit-user-select:none;touch-action:none}
+.segurar::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#7a1d08,#e2561c,#ffb35c);transform:scaleX(var(--fill,0));transform-origin:left}
+.segurar span{position:relative}
+.segurar[disabled]{opacity:.4;pointer-events:none}
+.pirometro{display:flex;align-items:flex-end;gap:16px;margin-top:24px}
+.pirometro .graus{font-family:var(--serif);font-size:clamp(44px,5vw,72px);font-weight:300;line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.pirometro .graus small{font-size:.4em}
+.cones{display:flex;gap:6px;align-items:flex-end;height:46px}
+.cones svg{width:16px;height:46px;overflow:visible}
+.cones path{fill:#d9cbb4;stroke:rgba(0,0,0,.25);stroke-width:.6}
+.aviso-forno{margin-top:14px;font-size:14px;color:var(--cinza);min-height:1.5em}
+@media (max-width:900px){
+  #esmalte{grid-template-columns:minmax(0,1fr);align-items:end;padding-top:54svh}
+  #esmalte .painel{transition:background .4s}
+  #esmalte.queimando .painel{background:rgba(40,12,4,.72)}
+}
+
+/* ---------- manifesto ---------- */
+#manifesto{background:var(--carvao);color:var(--osso);padding:clamp(110px,18vh,200px) var(--pad);z-index:4}
+#manifesto p{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.4vw,68px);line-height:1.06;letter-spacing:-.025em;max-width:20ch}
+#manifesto p em{color:#d98a5f}
+#manifesto .mono{color:#a69a8a;margin-bottom:30px;display:block}
+.dados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pad);margin-top:clamp(60px,10vh,110px);border-top:1px solid rgba(236,228,214,.16);padding-top:24px}
+.dados b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(36px,4vw,60px);letter-spacing:-.03em}
+.dados span{color:#a69a8a;font-size:14px}
+@media (max-width:700px){.dados{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- aulas: cartas que empilham ---------- */
+#aulas{background:var(--papel);z-index:4}
+.pilha{margin-top:56px;position:relative}
+.aula{position:sticky;top:calc(90px + var(--i)*18px);min-height:min(68svh,560px);border-radius:28px;padding:clamp(24px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--pad);margin-bottom:28px;box-shadow:0 -1px 0 rgba(255,255,255,.4) inset,0 30px 60px -40px rgba(29,25,22,.45);transform-origin:50% 0;will-change:transform}
+.aula:nth-child(1){background:#d9c2a3}
+.aula:nth-child(2){background:#a5512f;color:var(--osso)}
+.aula:nth-child(3){background:#2d3a33;color:var(--osso)}
+.aula h3{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.6vw,72px);line-height:.95;letter-spacing:-.03em;margin:10px 0 18px}
+.aula p{max-width:40ch;opacity:.86}
+.aula ul{list-style:none;margin-top:22px;display:grid;gap:8px}
+.aula li{display:flex;gap:10px;font-size:15px}
+.aula li::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;margin-top:9px;flex:none;opacity:.6}
+.aula .btn{margin-top:28px;background:var(--osso);color:var(--carvao)}
+.aula .btn:hover{background:var(--carvao);color:var(--osso)}
+.aula figure{display:grid;place-items:center;border-radius:20px;background:rgba(255,255,255,.12)}
+.aula figure svg{width:min(78%,300px);height:auto;overflow:visible}
+.aula figure path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.aula .num{font-family:var(--mono);font-size:12px;opacity:.7}
+.nota{margin-top:24px;color:var(--cinza);font-size:13px}
+@media (max-width:760px){.aula{grid-template-columns:minmax(0,1fr);min-height:0}.aula figure{display:none}}
+
+/* ---------- encomenda ---------- */
+#encomenda{background:var(--osso);z-index:4;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.cartao-peca{position:sticky;top:100px;border-radius:26px;background:var(--papel);padding:22px;box-shadow:0 30px 60px -40px rgba(29,25,22,.5)}
+.cartao-peca .foto{aspect-ratio:1;border-radius:18px;background:radial-gradient(80% 80% at 50% 40%,#f6f0e5,#ddd1bd);display:grid;place-items:center;overflow:hidden}
+.cartao-peca img{width:100%;height:100%;object-fit:cover}
+.cartao-peca .vazio{font-family:var(--serif);font-style:italic;color:var(--cinza);padding:30px;text-align:center}
+.cartao-peca dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:18px;font-size:14px}
+.cartao-peca dt{color:var(--cinza)}
+.cartao-peca dd{text-align:right}
+.form{display:grid;gap:26px;margin-top:34px}
+.form label,.form .rot{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--cinza);margin-bottom:8px}
+.form input[type=text]{width:100%;min-height:52px;border:0;border-bottom:1px solid var(--carvao);background:transparent;font-family:var(--serif);font-size:24px;padding:4px 0}
+.form input[type=text]:focus{outline:none;border-color:var(--barro)}
+.qtd{display:flex;align-items:center;gap:6px}
+.qtd button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--linha);font-size:20px}
+.qtd button:hover{background:var(--carvao);color:var(--osso)}
+.qtd output{min-width:64px;text-align:center;font-family:var(--serif);font-size:32px;font-variant-numeric:tabular-nums}
+.msg{border-radius:18px;background:#dcf3d5;color:#1d2b1a;padding:16px 18px;font-size:15px;line-height:1.45;position:relative;max-width:520px;white-space:pre-wrap}
+.msg::after{content:"";position:absolute;right:-6px;top:14px;border:8px solid transparent;border-left-color:#dcf3d5;border-right:0}
+.zap{background:#1f7a44}
+.zap:hover{background:#155c32}
+@media (max-width:900px){#encomenda{grid-template-columns:minmax(0,1fr)}.cartao-peca{position:relative;top:0}}
+
+/* ---------- rodapé: espiral de peças (MotionSites Pottery Spiral) ---------- */
+#rodape{position:relative;z-index:4;height:100svh;min-height:560px;background:#fff;overflow:hidden}
+.orbita{position:absolute;inset:0;z-index:1}
+.tile{position:absolute;top:0;left:0;border-radius:4px;background:#e8e2d4 center/cover no-repeat;offset-rotate:auto;opacity:0;will-change:offset-distance,opacity}
+.desbota{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 38%,rgba(255,255,255,.88) 66%,#fff 100%)}
+#rodape .palavra{z-index:3}
+#rodape .rotulo-palavra{z-index:3;font-family:var(--mono)}
+.rodape-info{position:absolute;z-index:3;top:28px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--cinza)}
+.rodape-info p{max-width:46ch}
+.rodape-info a{color:var(--carvao)}
+@media (max-width:760px){.rodape-info{flex-direction:column;gap:8px;font-size:12px}}
+
+/* ---------- botão flutuante ---------- */
+.flutua{position:fixed;z-index:19;right:16px;bottom:16px;transform:translateY(140%);transition:transform .5s var(--ease);box-shadow:0 14px 30px -12px rgba(29,25,22,.6)}
+.flutua.on{transform:none}
+
+
+@media (max-width:900px){
+  #torno,#esmalte{min-height:100svh;padding-top:47svh;padding-bottom:28px}
+  #torno .lead,#esmalte .lead,#esmalte .kicker,#torno .kicker{display:none}
+  #torno h2,#esmalte h2{font-size:28px;line-height:1.02}
+  .painel{padding:16px 16px 18px}
+  .formas{margin-top:14px}
+  .ficha{margin-top:14px}.ficha div{padding:8px 0}.ficha b{font-size:22px}
+  .tipo{margin-top:8px;font-size:18px}
+  .acoes{margin-top:12px;gap:8px}
+  .acoes .btn{min-height:40px;padding:0 14px;font-size:14px}
+  #esmalte .grupo{margin-top:12px}.grupo>.mono{margin-bottom:6px}
+  .pecas,.esmaltes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px}
+  .pecas .chip{flex:none;min-height:36px}
+  .amostra{width:50px;flex:none;font-size:11px}.amostra i{width:50px;height:50px;margin-bottom:4px}
+  .passos{margin-top:14px;flex-wrap:nowrap}
+  .passos .btn,.segurar{min-height:46px;padding:0 16px;font-size:14px;flex:1}
+  .pirometro{margin-top:10px}.pirometro .graus{font-size:40px}
+  .aviso-forno{font-size:13px;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-reveal] .gd-p{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="fundo"></div>
+<div id="forno"></div>
+<canvas id="palco" aria-hidden="true"></canvas>
+<div id="grao" aria-hidden="true"></div>
+<div class="dedo" aria-hidden="true"><span>puxar</span></div>
+
+<header class="topo">
+  <a class="marca" href="#abertura" aria-label="Oleira, início">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 10h16c0 7-6 8-6 13 0 4 12 8 12 20 0 9-6 11-14 11s-14-2-14-11c0-12 12-16 12-20 0-5-6-6-6-13z" fill="#a5512f"/></svg>
+    Oleira
+  </a>
+  <nav aria-label="Seções">
+    <a href="#torno">Torno</a><a href="#esmalte">Esmalte</a><a href="#aulas">Aulas</a><a href="#encomenda">Encomendar</a>
+  </nav>
+  <a class="btn" href="#encomenda" data-cta>Encomendar peça</a>
+</header>
+
+<main>
+  <h1 class="sr">Oleira, ateliê de cerâmica feita no torno</h1>
+
+  <!-- 1. abertura -->
+  <section id="abertura" aria-label="O barro sobe no torno">
+    <div class="abertura-fixa">
+      <div class="selo">
+        <span class="mono">Ateliê de cerâmica · torno e esmalte</span>
+        <p>Cerâmica feita no torno, uma peça de cada vez. Role e veja o barro virar vaso.</p>
+      </div>
+      <ol class="etapas" aria-label="Etapas do torno">
+        <li class="ativa"><span class="mono">01</span><b>Centrar</b><span>O barro gira até achar o meio.</span></li>
+        <li><span class="mono">02</span><b>Abrir</b><span>O polegar desce até o fundo.</span></li>
+        <li><span class="mono">03</span><b>Puxar</b><span>A parede sobe entre os dedos.</span></li>
+        <li><span class="mono">04</span><b>Dar forma</b><span>Barriga, pescoço e boca.</span></li>
+      </ol>
+      <div class="temp-abertura mono" aria-hidden="true"><span>Torno <b id="rpm">0</b> rpm</span><span>Altura <b id="alt0">0</b> cm</span></div>
+      <div class="dica-rolar mono" aria-hidden="true"><i></i>role devagar</div>
+      <svg class="palavra" id="palavraTopo" aria-hidden="true"><text>Oleira</text></svg>
+    </div>
+  </section>
+
+  <!-- 2. seu torno -->
+  <section id="torno" class="secao" aria-labelledby="t-torno">
+    <div class="painel">
+      <div class="kicker mono">Sua vez no torno</div>
+      <h2 id="t-torno" data-reveal="words">Arraste na peça. <em>O barro obedece.</em></h2>
+      <p class="lead">Pra fora alarga, pra dentro aperta. A altura em que o dedo encosta é a altura que muda. No teclado: setas sobem, descem, alargam e apertam.</p>
+      <div class="formas" role="group" aria-label="Começar de uma forma">
+        <button class="chip" data-forma="tigela" aria-pressed="false">Tigela</button>
+        <button class="chip" data-forma="caneca" aria-pressed="false">Caneca</button>
+        <button class="chip" data-forma="vaso" aria-pressed="true">Vaso</button>
+        <button class="chip" data-forma="garrafa" aria-pressed="false">Garrafa</button>
+      </div>
+      <div class="ficha" aria-live="polite">
+        <div><span class="mono">Altura</span><b id="fAlt">25</b> <span>cm</span></div>
+        <div><span class="mono">Boca</span><b id="fBoca">9</b> <span>cm</span></div>
+        <div><span class="mono">Barriga</span><b id="fBar">16</b> <span>cm</span></div>
+      </div>
+      <p class="tipo">Isso aqui é <b id="fTipo">um vaso</b>.</p>
+      <div class="acoes">
+        <button class="btn claro" id="alisar">Alisar</button>
+        <button class="btn claro" id="desfazer">Desfazer</button>
+        <a class="btn" href="#esmalte">Levar pro esmalte <span class="seta">→</span></a>
+      </div>
+    </div>
+    <div class="zona" id="zonaTorno" tabindex="0" role="application" aria-label="Peça no torno. Setas pra cima e pra baixo escolhem a altura, pros lados alargam ou apertam."></div>
+  </section>
+
+  <!-- 3. esmalte e forno -->
+  <section id="esmalte" class="secao" aria-labelledby="t-esm">
+    <div class="painel">
+      <div class="kicker mono">Esmalte e forno</div>
+      <h2 id="t-esm" data-reveal="words">Mergulhe. Queime. <em>Abra o forno.</em></h2>
+      <p class="lead">A peça já saiu do biscoito (a 1ª queima, a 900 °C). Escolha o esmalte, mergulhe e segure o botão pro forno subir até 1250 °C.</p>
+      <div class="grupo">
+        <span class="mono">Peça</span>
+        <div class="pecas" role="group" aria-label="Peça">
+          <button class="chip" data-peca="sua" aria-pressed="true">A sua</button>
+          <button class="chip" data-peca="ceramic_vase_01" aria-pressed="false">Garrafa</button>
+          <button class="chip" data-peca="ceramic_vase_02" aria-pressed="false">Pote</button>
+          <button class="chip" data-peca="ceramic_vase_04" aria-pressed="false">Moringa</button>
+        </div>
+      </div>
+      <div class="grupo">
+        <span class="mono">Esmalte</span>
+        <div class="esmaltes" role="group" aria-label="Esmalte" id="esmaltes"></div>
+      </div>
+      <div class="passos">
+        <button class="btn claro" id="mergulhar">Mergulhar</button>
+        <button class="segurar" id="queimar" disabled><span>Segure pra queimar</span></button>
+      </div>
+      <div class="pirometro" aria-live="off">
+        <div class="graus"><span id="graus">20</span><small> °C</small></div>
+        <div class="cones" aria-hidden="true">
+          <svg viewBox="0 0 16 46"><path data-cone="1220" d="M5 46 L8 6 L11 46 Z"/></svg>
+          <svg viewBox="0 0 16 46"><path data-cone="1250" d="M5 46 L8 6 L11 46 Z"/></svg>
+          <svg viewBox="0 0 16 46"><path data-cone="1280" d="M5 46 L8 6 L11 46 Z"/></svg>
+        </div>
+      </div>
+      <p class="aviso-forno" id="avisoForno" aria-live="polite">Cones de referência: 1220, 1250 e 1280 °C. O do meio tem que deitar.</p>
+      <div class="acoes"><a class="btn" href="#encomenda" id="levar">Encomendar essa peça <span class="seta">→</span></a></div>
+    </div>
+    <div class="zona" id="zonaEsmalte" aria-hidden="true"></div>
+  </section>
+
+  <!-- manifesto -->
+  <section id="manifesto" aria-label="Sobre o ateliê">
+    <span class="mono">O ateliê</span>
+    <p data-scrollwords>Nenhuma peça sai igual à outra. O barro guarda a marca do dedo, o esmalte escorre do jeito dele e o forno decide o resto. <em>A gente só não tem pressa.</em></p>
+    <div class="dados">
+      <div><b>2 queimas</b><span>Biscoito a 900 °C, esmalte a 1250 °C.</span></div>
+      <div><b>Grés</b><span>Barro de alta temperatura: vai à mesa, à lava-louças e ao micro-ondas.</span></div>
+      <div><b>Uma por vez</b><span>Cada peça é torneada à mão. Medidas variam alguns milímetros.</span></div>
+    </div>
+  </section>
+
+  <!-- aulas -->
+  <section id="aulas" class="secao" aria-labelledby="t-aulas">
+    <div class="kicker mono">Aulas</div>
+    <h2 id="t-aulas" data-reveal="words">Senta no torno <em>com a gente.</em></h2>
+    <div class="pilha">
+      <article class="aula" style="--i:0">
+        <div>
+          <span class="num">01 · iniciante</span>
+          <h3>Torno do zero</h3>
+          <p>Centrar, abrir, puxar e tirar a peça do torno. Em quatro encontros você sai com as suas primeiras peças esmaltadas.</p>
+          <ul><li>4 encontros de 2 horas</li><li>Turma pequena, um torno por pessoa</li><li>Barro, esmalte e queima inclusos</li></ul>
+          <a class="btn" href="#" data-aula="Torno do zero">Quero essa turma <span class="seta">→</span></a>
+        </div>
+        <figure aria-hidden="true"><svg viewBox="0 0 200 220"><path d="M40 200h120M70 200c-20-10-24-50-20-90 3-30 20-40 20-60h60c0 20 17 30 20 60 4 40 0 80-20 90"/><path d="M60 50h80" /></svg></figure>
+      </article>
+      <article class="aula" style="--i:1">
+        <div>
+          <span class="num">02 · sem torno</span>
+          <h3>Mão na massa</h3>
+          <p>Modelagem manual: placa, rolinho e beliscão. Pra quem quer começar devagar ou fazer algo com as crianças.</p>
+          <ul><li>1 sábado, manhã inteira</li><li>Sai com 2 peças</li><li>Boa pra presente e aniversário</li></ul>
+          <a class="btn" href="#" data-aula="Mão na massa">Quero essa turma <span class="seta">→</span></a>
+        </div>
+        <figure aria-hidden="true"><svg viewBox="0 0 200 220"><path d="M50 190c0-50 10-90 50-90s50 40 50 90z"/><path d="M60 160c25 6 55 6 80 0M56 130c28 7 60 7 88 0"/></svg></figure>
+      </article>
+      <article class="aula" style="--i:2">
+        <div>
+          <span class="num">03 · quem já tornea</span>
+          <h3>Ateliê aberto</h3>
+          <p>Bancada, torno, esmaltes e forno à disposição. Você traz a ideia, a gente cuida da queima.</p>
+          <ul><li>Por hora ou pacote mensal</li><li>Prateleira própria</li><li>Queima toda semana</li></ul>
+          <a class="btn" href="#" data-aula="Ateliê aberto">Quero saber mais <span class="seta">→</span></a>
+        </div>
+        <figure aria-hidden="true"><svg viewBox="0 0 200 220"><path d="M30 200h140M60 200V120h80v80M70 120c0-30 8-50 30-50s30 20 30 50"/><path d="M100 70V40"/></svg></figure>
+      </article>
+    </div>
+    <p class="nota">Ateliê fictício: carga horária e turmas são exemplo. Valores sob consulta.</p>
+  </section>
+
+  <!-- encomenda -->
+  <section id="encomenda" class="secao" aria-labelledby="t-enc">
+    <aside class="cartao-peca" aria-label="Sua peça">
+      <div class="foto" id="fotoPeca"><p class="vazio">Faça sua peça no torno e ela aparece aqui.</p></div>
+      <dl>
+        <dt>Peça</dt><dd id="cPeca">Vaso</dd>
+        <dt>Medidas</dt><dd id="cMed">25 × 16 cm</dd>
+        <dt>Esmalte</dt><dd id="cEsm">a escolher</dd>
+      </dl>
+    </aside>
+    <div>
+      <div class="kicker mono">Encomenda</div>
+      <h2 id="t-enc" data-reveal="words">A peça que você fez <em>pode existir.</em></h2>
+      <p class="lead">A gente torneia a partir do que você modelou aqui. Manda pelo WhatsApp e a gente responde com valor e prazo.</p>
+      <form class="form" id="form" novalidate>
+        <div><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="given-name" placeholder="Como te chamamos?"></div>
+        <div>
+          <span class="rot" id="r-qtd">Quantas peças</span>
+          <div class="qtd" role="group" aria-labelledby="r-qtd"><button type="button" id="menos" aria-label="Menos uma">−</button><output id="qtd" aria-live="polite">1</output><button type="button" id="mais" aria-label="Mais uma">+</button></div>
+        </div>
+        <div>
+          <span class="rot">Pra quê</span>
+          <div class="formas" role="group" aria-label="Pra quê" id="usos" style="margin-top:0">
+            <button type="button" class="chip" aria-pressed="true">Pra casa</button>
+            <button type="button" class="chip" aria-pressed="false">Presente</button>
+            <button type="button" class="chip" aria-pressed="false">Café ou restaurante</button>
+            <button type="button" class="chip" aria-pressed="false">Casamento ou evento</button>
+          </div>
+        </div>
+        <div><span class="rot">A mensagem que vai</span><p class="msg" id="msg"></p></div>
+        <div><a class="btn zap" id="enviar" href="#" target="_blank" rel="noopener">Mandar no WhatsApp <span class="seta">→</span></a></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- rodapé -->
+  <footer id="rodape" aria-label="Rodapé">
+    <div class="orbita" id="orbita" aria-hidden="true"></div>
+    <div class="desbota" aria-hidden="true"></div>
+    <div class="rodape-info">
+      <p><b>Oleira</b> é um ateliê fictício, conceito da <a href="https://wa.me/5511964650141" target="_blank" rel="noopener">GuDev</a>. As peças da espiral foram renderizadas ao vivo pelo site.</p>
+      <p>Modelos 3D (vasos) e luz de estúdio: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, CC0.</p>
+    </div>
+    <svg class="palavra" id="palavraRodape" aria-hidden="true"><text>Oleira</text></svg>
+    <p class="rotulo-palavra" id="rotuloRodape" aria-hidden="true">Cerâmica feita no torno</p>
+  </footer>
+</main>
+
+<a class="btn flutua" href="#encomenda" data-cta>Encomendar peça</a>
+<!--APP-->
+</body>
+</html>
