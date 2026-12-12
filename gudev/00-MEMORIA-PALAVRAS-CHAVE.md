@@ -663,3 +663,7 @@ Palavras: academy, academia, curso, módulos, art direction, typography, motion,
 ## 12/12/2026: aulas do módulo 01 (Direção de arte) da academy
 `academy/01-art-direction/`: 6 aulas (conceito nasce do negócio e teste da frase; plano de direção; os 3 WOWs + "site de 10 mil"; direção por nicho; referências sem copiar; autocrítica com as reprovações do Davi em tabela) + `exercicios.md` com gabarito do caso Tribunal. Tudo resume `master`, `03`, `05`, `07`, `15`, `16`, `17`; se a regra mudar lá, atualizar a aula.
 Palavras: aula, módulo 01, direção de arte, conceito, teste da frase, gesto do ofício, plano de direção, 3 WOWs, roupa nova, autocrítica, exercícios, gabarito Tribunal.
+
+## 12/12/2026: aulas do módulo 05 (UX e conversão) da academy
+`academy/05-ux-and-conversion/`: 6 aulas (uma ação principal; o WOW leva ao pedido; a mensagem do WhatsApp com código e o bug do pop-up; prova real e confiança; celular primeiro; o fim e depois do clique) + `exercicios.md` com gabarito do caso King Lanches. Resume master §7/§8, `03` (UX, 19 itens, jurídico), `05` (Celular, Silvani, King Lanches), `01` e `11`.
+Palavras: módulo 05, UX, conversão, ação principal, CTA, mensagem do WhatsApp, wa.me, encodeURIComponent, pop-up bloqueado, prova real, polegar, sticky, obrigado, FAQ, pico-fim, gabarito King Lanches.
