@@ -659,3 +659,7 @@ Palavras: HorizonX, Meridian Runway, runway, vitrine de pinos, pinos numerados, 
 ## 12/12/2026: estrutura academy / references / experiments / quality-control
 O Davi mandou só a árvore de pastas (`academy/` com 01-art-direction a 06-frontend-engineering, `references/`, `experiments/`, `quality-control/`). Escolheu "índice sem mover": cada pasta tem um README que aponta pros arquivos que já existem (`gudev/03`, `05`, `06`, `07`, `17`, master, efeitos, labs, ferramentas), com ideia central, o que ler, o que ver funcionando, lições e um exercício. Nada mudou de lugar.
 Palavras: academy, academia, curso, módulos, art direction, typography, motion, 3D, WebGL, UX, conversão, frontend, references, experiments, quality-control, QA, índice, estrutura de pastas.
+
+## 12/12/2026: aulas do módulo 01 (Direção de arte) da academy
+`academy/01-art-direction/`: 6 aulas (conceito nasce do negócio e teste da frase; plano de direção; os 3 WOWs + "site de 10 mil"; direção por nicho; referências sem copiar; autocrítica com as reprovações do Davi em tabela) + `exercicios.md` com gabarito do caso Tribunal. Tudo resume `master`, `03`, `05`, `07`, `15`, `16`, `17`; se a regra mudar lá, atualizar a aula.
+Palavras: aula, módulo 01, direção de arte, conceito, teste da frase, gesto do ofício, plano de direção, 3 WOWs, roupa nova, autocrítica, exercícios, gabarito Tribunal.
