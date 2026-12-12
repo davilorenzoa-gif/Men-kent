@@ -36,11 +36,11 @@ const ED = [
     fundo: '#24161a', tinta: '#f3ece3', pos: '50% 64%', mpos: '50% 62%', cor: 'Bronze' },
 ];
 const TUNEL = [
-  ['img/close-13.webp', 'Farol de quatro pontos'], ['img/giro-00.webp', 'Três quartos, frente'], ['img/e1-perfil.webp', 'GT3 RS · branco'],
-  ['img/close-14.webp', 'Porca central'], ['img/giro-04.webp', 'Asa em pescoço de cisne'], ['img/giro-03.webp', 'De lado'],
+  ['img/close-13.webp', 'Frente baixa'], ['img/giro-00.webp', 'Três quartos, frente'], ['img/e1-perfil.webp', 'GT3 RS · branco'],
+  ['img/close-14.webp', 'Ombro traseiro'], ['img/giro-04.webp', 'Asa em pescoço de cisne'], ['img/giro-03.webp', 'De lado'],
   ['img/close-16.webp', 'Lanterna inteira'], ['img/e3-tabaco.webp', 'Tabaco'], ['img/giro-06.webp', 'Traseira'],
-  ['img/close-15.webp', 'Asa'], ['img/giro-01.webp', 'Frente baixa'], ['img/trigo.webp', 'Na estrada'],
-  ['img/giro-08.webp', 'Três quartos, trás'], ['img/e2-farol.webp', 'Farol'], ['img/giro-02.webp', 'Três quartos'],
+  ['img/close-15.webp', 'Difusor'], ['img/giro-01.webp', 'Frente baixa'], ['img/trigo.webp', 'Na estrada'],
+  ['img/giro-08.webp', 'Três quartos'], ['img/e2-farol.webp', 'Farol'], ['img/giro-02.webp', 'Três quartos'],
   ['img/giro-07.webp', 'Perfil, trás'], ['img/e4-frente.webp', 'GT3 de frente'], ['img/giro-05.webp', 'Quase de trás'], ['img/giro-09.webp', 'Volta completa'],
 ];
 const zap = `https://wa.me/${WHATS}?text=${encodeURIComponent(MSG)}`;
@@ -154,23 +154,30 @@ const giro = { x: 0, y: 0, ativo: false };
 const palco = $('#palco');
 const WIPE = [[0, 0], [.03, .03], [.086, .26], [.157, .53], [.229, .68], [.3, .77], [.371, .85], [.443, .895], [.57, .945], [.72, .975], [1, 1]];
 const easeWipe = t => { for (let i = 1; i < WIPE.length; i++) if (t <= WIPE[i][0]) { const [a, va] = WIPE[i - 1], [b, vb] = WIPE[i]; return va + (vb - va) * (t - a) / (b - a); } return 1; };
-let atual = 0, ocupado = false, fila = null;
+let atual = 0, tlTroca = null;
 
-function camada(i) {
-  const c = document.createElement('div'); c.className = 'camada';
+/* 3.0: as 4 camadas nascem prontas (decodificadas) e só trocam de ordem: nada é criado na hora do toque */
+const camadas = ED.map((e, i) => {
+  const c = document.createElement('div'); c.className = 'camada'; c.style.visibility = i ? 'hidden' : 'visible';
   const px = document.createElement('div'); px.className = 'px'; px.style.cssText = 'position:absolute;inset:-3%;will-change:transform';
-  const im = document.createElement('img'); im.src = ED[i].img; im.alt = `${ED[i].titulo}, ${ED[i].sub.toLowerCase()}`; im.decoding = 'async';
-  im.style.setProperty('--pos', mob() ? ED[i].mpos : ED[i].pos);
-  px.appendChild(im); c.appendChild(px);
+  const im = document.createElement('img'); im.src = e.img; im.alt = `${e.titulo}, ${e.sub.toLowerCase()}`; im.decoding = 'async';
+  if (i) im.setAttribute('aria-hidden', 'true');
+  im.style.setProperty('--pos', mob() ? e.mpos : e.pos);
+  const veu = document.createElement('div'); veu.className = 'escurece';
+  px.appendChild(im); c.append(px, veu);
   palco.insertBefore(c, palco.querySelector('.titulo'));
   return c;
-}
+});
+const pxs = camadas.map(c => c.querySelector('.px'));
+addEventListener('resize', () => camadas.forEach((c, i) => c.querySelector('img').style.setProperty('--pos', mob() ? ED[i].mpos : ED[i].pos)));
+let zTopo = 1;
 function aplicarCores(i) {
   root.style.setProperty('--tinta', ED[i].tinta);
   palco.classList.toggle('escuro', ED[i].tinta !== ED[0].tinta);
   palco.style.setProperty('--fundo', ED[i].fundo);
 }
-let camAtual = camada(0); aplicarCores(0);
+let camAtual = camadas[0]; aplicarCores(0);
+Promise.all(camadas.map(c => { const im = c.querySelector('img'); return im.decode ? im.decode().catch(() => {}) : 0; }));
 let charsTitulo = letras($('#tituloEd'), ED[0].titulo);
 $('#subEd').textContent = ED[0].sub;
 $('#kick1').textContent = ED[0].k1; $('#kick2').textContent = ED[0].k2; $('#textoEd').textContent = ED[0].txt;
@@ -182,49 +189,60 @@ ED.forEach((e, i) => {
   b.addEventListener('click', () => { fecharIndice(); trocar(i); });
   lista.appendChild(b);
 });
-function marcarIndice() { $$('#listaIndice .item').forEach((b, i) => b.setAttribute('aria-current', i === atual)); }
+const minis = ED.map((e, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.alvo = ''; b.setAttribute('aria-label', `Edição ${i + 1}: ${e.titulo}`);
+  b.innerHTML = `<img src="${e.img}" alt="" style="object-position:${e.mpos}"><small>0${i + 1}</small>`;
+  b.addEventListener('click', () => trocar(i)); $('#minis').appendChild(b); return b;
+});
+function marcarIndice() { $$('#listaIndice .item').forEach((b, i) => b.setAttribute('aria-current', i === atual)); minis.forEach((b, i) => b.setAttribute('aria-current', String(i === atual))); }
 marcarIndice();
 
 const costura = $('#costura');
 function trocar(prox, dir) {
   prox = (prox + ED.length) % ED.length;
-  if (prox === atual && !ocupado) { gsap.to(camAtual, { x: 0, rotate: 0, duration: .7, ease: 'expo.out' }); return; }
-  if (ocupado) { fila = prox; return; }
+  /* toque no meio de uma troca: a anterior termina na hora e a nova começa já (antes ficava numa fila) */
+  if (tlTroca && tlTroca.isActive()) tlTroca.progress(1);
+  if (prox === atual) { gsap.to(camAtual, { x: 0, rotate: 0, duration: .6, ease: 'expo.out' }); return; }
   if (dir === undefined) dir = prox > atual ? 1 : -1;
-  ocupado = true;
-  const antiga = camAtual, nova = camada(prox), W = palco.clientWidth;
-  const img = nova.querySelector('.px'), imgVelha = antiga.querySelector('.px');
+  const antiga = camAtual, nova = camadas[prox], W = palco.clientWidth;
+  const img = pxs[prox], imgVelha = antiga.querySelector('.px'), veuVelho = antiga.querySelector('.escurece');
   const de = dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
-  const slide = (mob() ? .16 : .3125) * W * dir;
+  const slide = (mob() ? .14 : .26) * W * dir;
+  nova.style.zIndex = ++zTopo; nova.style.visibility = 'visible'; nova.querySelector('img').removeAttribute('aria-hidden');
+  antiga.querySelector('img').setAttribute('aria-hidden', 'true');
   aplicarCores(prox);
-  const tl = gsap.timeline({ onComplete: () => { antiga.remove(); ocupado = false; if (fila !== null) { const f = fila; fila = null; trocar(f); } } });
   const D = REDUZ ? .01 : 1;
-  tl.fromTo(nova, { clipPath: de }, { clipPath: 'inset(0 0 0 0)', duration: 1.4 * D, ease: easeWipe }, 0)
-    .fromTo(img, { x: slide, scale: 1.06 }, { x: 0, scale: 1, duration: 1.8 * D, ease: 'power3.out' }, 0)
-    .to(imgVelha, { x: -slide * .22, scale: 1.04, filter: 'brightness(.55)', duration: 1.4 * D, ease: easeWipe }, 0)
-    .fromTo('#brilho', { xPercent: dir > 0 ? 70 : -70 }, { xPercent: dir > 0 ? -70 : 70, duration: 1.3 * D, ease: 'power2.inOut' }, .05);
+  const tl = tlTroca = gsap.timeline({ onComplete: () => {
+    gsap.set(antiga, { visibility: 'hidden', x: 0, rotate: 0, clipPath: 'none' }); gsap.set(imgVelha, { x: 0, scale: 1 }); gsap.set(veuVelho, { opacity: 0 });
+  } });
+  tl.fromTo(nova, { clipPath: de, x: 0, rotate: 0 }, { clipPath: 'inset(0 0 0 0)', duration: .95 * D, ease: easeWipe }, 0)
+    .fromTo(img, { x: slide, scale: 1.05 }, { x: 0, scale: 1, duration: 1.25 * D, ease: 'power3.out' }, 0)
+    .to(imgVelha, { x: -slide * .22, scale: 1.03, duration: .95 * D, ease: easeWipe }, 0)
+    .fromTo(veuVelho, { opacity: 0 }, { opacity: .5, duration: .95 * D, ease: easeWipe }, 0)
+    .fromTo('#brilho', { xPercent: dir > 0 ? 70 : -70 }, { xPercent: dir > 0 ? -70 : 70, duration: .9 * D, ease: 'power2.inOut' }, 0);
   /* costura com rótulo correndo junto da cortina (Lookbook, MotionSites) */
-  costura.querySelector('span').textContent = `${String(prox + 1).padStart(2, '0')} — ${ED[prox].titulo.toUpperCase()}`;
-  costura.querySelector('span').style.left = dir > 0 ? '10px' : 'auto';
-  costura.querySelector('span').style.right = dir > 0 ? 'auto' : '10px';
-  tl.fromTo(costura, { left: dir > 0 ? W : 0, opacity: 1 }, { left: dir > 0 ? 0 : W, duration: 1.4 * D, ease: easeWipe }, 0)
-    .to(costura, { opacity: 0, duration: .25 }, 1.15 * D);
-  tl.to(charsTitulo, { yPercent: -130, duration: .38 * D, ease: 'power3.in', stagger: .02 }, 0)
-    .to('#subEd', { yPercent: -130, duration: .35 * D, ease: 'power3.in' }, 0)
+  const rot = costura.querySelector('span');
+  rot.textContent = `${String(prox + 1).padStart(2, '0')} — ${ED[prox].titulo.toUpperCase()}`;
+  rot.style.left = dir > 0 ? '10px' : 'auto'; rot.style.right = dir > 0 ? 'auto' : '10px';
+  tl.fromTo(costura, { left: dir > 0 ? W : 0, opacity: 1 }, { left: dir > 0 ? 0 : W, duration: .95 * D, ease: easeWipe }, 0)
+    .to(costura, { opacity: 0, duration: .2 }, .8 * D);
+  /* textos: saem em 0,2 s e os novos entram enquanto a cortina ainda corre */
+  tl.to(charsTitulo, { yPercent: -130, duration: .2 * D, ease: 'power3.in', stagger: .012 }, 0)
+    .to('#subEd', { yPercent: -130, duration: .2 * D, ease: 'power3.in' }, 0)
     .add(() => {
       charsTitulo = letras($('#tituloEd'), ED[prox].titulo);
       $('#subEd').textContent = ED[prox].sub;
-      gsap.fromTo(charsTitulo, { yPercent: 130 }, { yPercent: 0, duration: 1.05 * D, ease: 'expo.out', stagger: .045 });
-      gsap.fromTo('#subEd', { yPercent: 130 }, { yPercent: 0, duration: .9 * D, ease: 'expo.out', delay: .12 });
-    }, .45);
+      gsap.fromTo(charsTitulo, { yPercent: 130 }, { yPercent: 0, duration: .75 * D, ease: 'expo.out', stagger: .028 });
+      gsap.fromTo('#subEd', { yPercent: 130 }, { yPercent: 0, duration: .7 * D, ease: 'expo.out', delay: .06 });
+    }, .22 * D);
   const linhas = ['#kick1', '#kick2', '#textoEd'];
-  tl.to(linhas, { yPercent: -110, opacity: 0, duration: .35 * D, ease: 'power3.in', stagger: .04 }, 0)
-    .to('.kicker', { '--k': 0, duration: .3 * D, ease: 'power3.in' }, 0)
+  tl.to(linhas, { yPercent: -110, opacity: 0, duration: .2 * D, ease: 'power3.in', stagger: .02 }, 0)
+    .to('.kicker', { '--k': 0, duration: .2 * D, ease: 'power3.in' }, 0)
     .add(() => {
       $('#kick1').textContent = ED[prox].k1; $('#kick2').textContent = ED[prox].k2; $('#textoEd').textContent = ED[prox].txt;
-      gsap.fromTo(linhas, { yPercent: 120, opacity: 1 }, { yPercent: 0, duration: .9 * D, ease: 'expo.out', stagger: .08 });
-      gsap.to('.kicker', { '--k': 1, duration: .9 * D, ease: 'expo.out', delay: .15 });
-    }, .5);
+      gsap.fromTo(linhas, { yPercent: 120, opacity: 1 }, { yPercent: 0, duration: .7 * D, ease: 'expo.out', stagger: .05 });
+      gsap.to('.kicker', { '--k': 1, duration: .7 * D, ease: 'expo.out', delay: .08 });
+    }, .26 * D);
   atual = prox; camAtual = nova;
   $('#rodaNum').style.transform = `translateY(${-prox * 1.2}em)`;
   $('#barraEd').style.transform = `translateX(${prox * 100}%)`;
@@ -235,7 +253,7 @@ $('#prox').addEventListener('click', () => trocar(atual + 1, 1));
 $('#ant').addEventListener('click', () => trocar(atual - 1, -1));
 /* arrastar: o carro segue a 0,35x com leve giro; passou de 70 px, troca (números do Lookbook) */
 { let x0 = null, y0 = 0, dx = 0, horizontal = null;
-  palco.addEventListener('pointerdown', e => { if (e.target.closest('a,button') || ocupado) return; x0 = e.clientX; y0 = e.clientY; dx = 0; horizontal = null; });
+  palco.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; if (tlTroca && tlTroca.isActive()) tlTroca.progress(1); x0 = e.clientX; y0 = e.clientY; dx = 0; horizontal = null; });
   addEventListener('pointermove', e => {
     if (x0 === null) return;
     dx = e.clientX - x0; const dy = e.clientY - y0;
@@ -251,7 +269,7 @@ $('#ant').addEventListener('click', () => trocar(atual - 1, -1));
 }
 /* parallax: mouse no computador, inclinação no celular */
 if (!REDUZ) {
-  const alvo = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+  const alvo = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, tituloEl = $('.titulo', palco);
   if (FINO) {
     palco.addEventListener('pointermove', e => { const r = palco.getBoundingClientRect(); alvo.x = (e.clientX - r.left) / r.width - .5; alvo.y = (e.clientY - r.top) / r.height - .5; });
     palco.addEventListener('pointerleave', () => { alvo.x = alvo.y = 0; });
@@ -261,8 +279,9 @@ if (!REDUZ) {
     if (giro.ativo) { alvo.x = giro.x * .5; alvo.y = giro.y * .5; }
     const k = 1 - Math.exp(-(dtms / 1000) / .35);
     cur.x += (alvo.x - cur.x) * k; cur.y += (alvo.y - cur.y) * k;
-    $$('.px', palco).forEach(p => { p.style.translate = `${(-cur.x * 22).toFixed(2)}px ${(-cur.y * 14).toFixed(2)}px`; });
-    $('.titulo', palco).style.translate = `${(cur.x * 10).toFixed(2)}px ${(cur.y * 6).toFixed(2)}px`;
+    if (Math.abs(alvo.x - cur.x) + Math.abs(alvo.y - cur.y) < .0005) return;
+    const tr = `${(-cur.x * 22).toFixed(2)}px ${(-cur.y * 14).toFixed(2)}px`; pxs.forEach(p => { p.style.translate = tr; });
+    tituloEl.style.translate = `${(cur.x * 10).toFixed(2)}px ${(cur.y * 6).toFixed(2)}px`;
   });
 }
 
@@ -300,22 +319,6 @@ addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') trocar(atual - 1, -1);
   }
 });
-
-/* mini painel do desafio no cartão do topo: as luzes de troca sobem e o número corre */
-{ const leds = $('#miniLeds'), vel = $('#miniVel'); const N = 10;
-  for (let i = 0; i < N; i++) leds.appendChild(document.createElement('i'));
-  const is = [...leds.children]; let vis = true; visivel(leds, v => vis = v);
-  const t0 = performance.now();
-  const quadro = now => {
-    requestAnimationFrame(quadro);
-    if (!vis) return;
-    const c = REDUZ ? .7 : ((now - t0) / 2600) % 1, r = smooth(0, .82, c);
-    const azul = c > .82 && c < .95 && Math.floor(now / 90) % 2 === 0;
-    is.forEach((el, i) => { el.className = azul ? 'b' : r * N > i + .3 ? (i < 4 ? 'g' : i < 7 ? 'y' : 'r') : ''; });
-    vel.textContent = Math.round(c < .95 ? c / .95 * 100 : 100);
-  };
-  requestAnimationFrame(quadro);
-}
 
 /* =====================================================================
  * 02 · PORTAL — o carro mora dentro do "911"; a rolagem atravessa o número
@@ -497,12 +500,221 @@ addEventListener('keydown', e => {
 }
 
 /* =====================================================================
- * 05 · FICHA — odômetro + o 525 que enche de vermelho na rolagem
+ * 03 · ESTÚDIO 3D — 911 de verdade em WebGL2 (motor do AUREON), 360 com arrasto, giro do celular e troca de cor
  * ===================================================================== */
+{ const sec = $('#estudio'), cv = $('#estCv');
+  /* cores de fábrica do 992 (nomes da Porsche; o tom na tela é aproximado) */
+  const CORES = [
+    ['Giz', '#c9c3b7', .08], ['Vermelho Guards', '#a8121a', .05], ['Amarelo Racing', '#efbf0a', .05], ['Azul Gentian', '#1f325f', .6],
+    ['Verde Python', '#5d9832', .1], ['Prata GT', '#a7abaf', .78], ['Preto', '#0c0c0d', 0],
+  ];
+  const PINCAS = [['Amarelas', '#d5a21c'], ['Vermelhas', '#b3121b'], ['Pretas', '#141414'], ['Prata', '#9da2a8']];
+  const cores = $('#estCores'), pincas = $('#estPincas');
+  const graus = $('#estGraus'), dica = $('#estDica'), carrega = $('#estCarrega');
+  const est = Estudio911(cv, {
+    carro: window.__CARRO911 || 'modelo/carro911.bin', hdri: 'modelo/estudio-hdri.jpg', sombra: 'modelo/sombra.png', giro,
+    fundo: [.039, .035, .031],
+    desloca: asp => asp > 1.25 ? .24 : 0, deslocaY: asp => asp > 1.25 ? 0 : .05,
+    folga: asp => asp < 1.1 ? .92 : 1.32,
+    aoCarregar: () => carrega.classList.add('foi'),
+    aoFalhar: msg => {
+      console.warn('Estúdio 3D:', msg); sec.classList.add('sem3d'); carrega.classList.add('foi');
+      cv.hidden = true; $('#estReserva').hidden = false;
+      $('.est-txt', sec).textContent = 'Neste navegador o 3D não abriu, então fica a foto de estúdio. Num celular ou computador recente, o 911 aparece em 3D pra girar e pintar.';
+    },
+    aoGirar: g => { const t = String(Math.round(g) % 360).padStart(3, '0') + '°'; if (graus.textContent !== t) graus.textContent = t; },
+  });
+  const marcar = (box, i) => [...box.children].forEach((b, k) => b.setAttribute('aria-checked', String(k === i)));
+  CORES.forEach(([nome, hex, metal], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.alvo = '';
+    b.setAttribute('aria-label', nome); b.title = nome; b.style.setProperty('--c', hex);
+    b.addEventListener('click', () => { if (b.getAttribute('aria-checked') === 'true') return; marcar(cores, i); $('#estCorVal').textContent = nome; est.cor && est.cor(hex, metal); });
+    cores.appendChild(b);
+  });
+  PINCAS.forEach(([nome, hex], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.alvo = '';
+    b.setAttribute('aria-label', 'Pinças ' + nome.toLowerCase()); b.title = nome; b.style.setProperty('--c', hex);
+    b.addEventListener('click', () => { marcar(pincas, i); $('#estPincaVal').textContent = nome; est.pinca && est.pinca(hex); });
+    pincas.appendChild(b);
+  });
+  marcar(cores, 0); marcar(pincas, 0);
+  est.corImediata && est.corImediata(CORES[0][1], CORES[0][2]); est.pinca && est.pinca(PINCAS[0][1]);
+  const angs = $$('#estAngulos button');
+  angs.forEach(b => b.addEventListener('click', () => {
+    if (b.hasAttribute('data-volta')) est.girar && est.girar(360);
+    else est.angulo && est.angulo(b.dataset.ang);
+    angs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  cv.addEventListener('pointerdown', () => { dica.classList.add('foi'); angs.forEach(x => x.setAttribute('aria-pressed', 'false')); }, { once: false });
+  visivel(sec, v => est.visivel && est.visivel(v), '200px');
+  /* entrada de cinema: a moldura abre e o carro chega girando junto da rolagem */
+  if (!REDUZ) {
+    ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'top top', scrub: true,
+      onUpdate: s => { const e = 1 - s.progress; $('#estPalco').style.setProperty('--ci', (e * 9).toFixed(2) + '%'); $('#estPalco').style.setProperty('--cr', (e * 28).toFixed(1) + 'px'); est.rolagem && est.rolagem(-e * 70); } });
+    gsap.from('#estudio .est-ui > *', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: sec, start: 'top 55%' } });
+  }
+}
+
+/* =====================================================================
+ * 05 · GALERIA — grade editorial assimétrica + tela cheia com transição
+ * ===================================================================== */
+{ const GAL = [
+    ['img/close-13.webp', 'Frente baixa, três quartos', 'Frente', '50% 50%'],
+    ['img/e3-tabaco.webp', 'Couro caramelo', 'Tabaco', '50% 62%'],
+    ['img/close-14.webp', 'O ombro traseiro', 'Lateral', '50% 50%'],
+    ['img/giro-04.webp', 'Asa em pescoço de cisne', 'Traseira', '50% 55%'],
+    ['img/close-16.webp', 'Lanterna inteira', 'Traseira', '50% 50%'],
+    ['img/e2-farol.webp', 'O farol de 1963, em LED', 'Estúdio', '50% 70%'],
+    ['img/giro-08.webp', 'Três quartos, de frente', 'Estúdio', '50% 55%'],
+    ['img/close-15.webp', 'Lanterna e difusor', 'Traseira', '50% 50%'],
+  ];
+  const grade = $('#galGrade'), visor = $('#visor'), palcoV = $('#visorPalco'), fita = $('#visorFita');
+  const itens = GAL.map(([src, leg, tag, op], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = `gal-item g${i + 1}`; b.dataset.alvo = '';
+    b.setAttribute('aria-label', `Abrir em tela cheia: ${leg}`);
+    b.innerHTML = `<span class="q"><img src="${src}" alt="" loading="lazy" decoding="async" style="--op:${op}"></span><span class="cap-g"><b>${String(i + 1).padStart(2, '0')} · ${leg}</b><i>${tag}</i></span>`;
+    b.addEventListener('click', () => abrir(i));
+    grade.appendChild(b);
+    const t = document.createElement('button'); t.type = 'button'; t.tabIndex = -1; t.innerHTML = `<img src="${src}" alt="">`;
+    t.addEventListener('click', () => ir(i)); fita.appendChild(t);
+    return b;
+  });
+  /* revelação: a foto abre de baixo pra cima e o recheio desliza (parallax) */
+  if (!REDUZ) itens.forEach(b => {
+    const q = b.querySelector('.q'), im = q.querySelector('img');
+    gsap.fromTo(q, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 88%' } });
+    gsap.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  gsap.from('.gal-cab > *', { y: 36, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#galeria', start: 'top 70%' } });
+
+  let atualG = 0, aberto = false, tlG = null, slideAtual = null;
+  const slide = i => {
+    const d = document.createElement('div'); d.className = 'visor-slide';
+    d.innerHTML = `<img class="borrao" src="${GAL[i][0]}" alt=""><img class="foto" src="${GAL[i][0]}" alt="${GAL[i][1]}" draggable="false">`;
+    palcoV.appendChild(d); return d;
+  };
+  const legenda = i => {
+    $('#visorNum').textContent = `${String(i + 1).padStart(2, '0')} / ${String(GAL.length).padStart(2, '0')}`;
+    $('#visorLeg').innerHTML = `<span>${GAL[i][1]}</span>`;
+    [...fita.children].forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
+    if (!REDUZ) gsap.fromTo('#visorLeg span', { yPercent: 110 }, { yPercent: 0, duration: .8, ease: 'expo.out' });
+  };
+  const insetDe = el => { const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    return `inset(${Math.max(r.top, 0)}px ${Math.max(W - r.right, 0)}px ${Math.max(H - r.bottom, 0)}px ${Math.max(r.left, 0)}px)`; };
+  let ultimoFoco = null;
+  function abrir(i) {
+    if (aberto) return; aberto = true; atualG = i; ultimoFoco = document.activeElement;
+    palcoV.innerHTML = ''; slideAtual = slide(i); legenda(i);
+    visor.classList.add('aberto'); visor.setAttribute('aria-hidden', 'false'); lenis && lenis.stop();
+    const q = itens[i].querySelector('.q');
+    gsap.fromTo(visor, { clipPath: insetDe(q) }, { clipPath: 'inset(0px 0px 0px 0px)', duration: REDUZ ? .01 : .9, ease: 'expo.inOut' });
+    gsap.fromTo(slideAtual.querySelector('.foto'), { scale: 1.12 }, { scale: 1, duration: REDUZ ? .01 : 1.2, ease: 'expo.out' });
+    gsap.fromTo(['.visor-topo', '.visor-pe', '.visor-fita'], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .7, ease: 'expo.out', delay: REDUZ ? 0 : .45, stagger: .06 });
+    setTimeout(() => $('#visorFechar').focus(), 50);
+  }
+  function fechar() {
+    if (!aberto) return; aberto = false;
+    const q = itens[atualG].querySelector('.q'), r = q.getBoundingClientRect(), naTela = r.bottom > 0 && r.top < innerHeight;
+    const fim = () => { visor.classList.remove('aberto'); visor.setAttribute('aria-hidden', 'true'); palcoV.innerHTML = ''; lenis && lenis.start(); ultimoFoco && ultimoFoco.focus && ultimoFoco.focus({ preventScroll: true }); };
+    if (REDUZ) return fim();
+    gsap.to(visor, naTela ? { clipPath: insetDe(q), duration: .8, ease: 'expo.inOut', onComplete: fim } : { clipPath: 'inset(50% 0% 50% 0%)', duration: .6, ease: 'expo.in', onComplete: fim });
+  }
+  function ir(i, dir) {
+    if (!aberto) return; i = (i + GAL.length) % GAL.length; if (i === atualG) return;
+    if (tlG && tlG.isActive()) tlG.progress(1);
+    if (dir === undefined) dir = i > atualG ? 1 : -1;
+    const velho = slideAtual, novo = slide(i); slideAtual = novo; atualG = i; legenda(i);
+    const D = REDUZ ? .01 : 1;
+    tlG = gsap.timeline({ onComplete: () => velho.remove() })
+      .fromTo(novo, { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0%)', duration: .85 * D, ease: easeWipe }, 0)
+      .fromTo(novo.querySelector('.foto'), { xPercent: 14 * dir, scale: 1.06 }, { xPercent: 0, scale: 1, duration: 1.1 * D, ease: 'power3.out' }, 0)
+      .to(velho.querySelector('.foto'), { xPercent: -8 * dir, opacity: .35, duration: .85 * D, ease: easeWipe }, 0);
+  }
+  $('#visorFechar').addEventListener('click', fechar);
+  $('#visorProx').addEventListener('click', () => ir(atualG + 1, 1));
+  $('#visorAnt').addEventListener('click', () => ir(atualG - 1, -1));
+  addEventListener('keydown', e => {
+    if (!aberto) return;
+    if (e.key === 'Escape') fechar(); else if (e.key === 'ArrowRight') ir(atualG + 1, 1); else if (e.key === 'ArrowLeft') ir(atualG - 1, -1);
+    else if (e.key === 'Tab') { const f = $$('#visor button:not([tabindex="-1"])'); const k = f.indexOf(document.activeElement);
+      if (e.shiftKey && k <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && k === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  }, true);
+  /* arrastar pro lado passa a foto (a foto acompanha a 0,35x, como no topo) */
+  { let x0 = null, dx = 0;
+    palcoV.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; });
+    palcoV.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; slideAtual && gsap.set(slideAtual.querySelector('.foto'), { x: dx * .35 }); });
+    const solta = () => { if (x0 === null) return; x0 = null; const f = slideAtual && slideAtual.querySelector('.foto');
+      if (Math.abs(dx) > 60) { f && gsap.set(f, { x: 0 }); dx < 0 ? ir(atualG + 1, 1) : ir(atualG - 1, -1); }
+      else f && gsap.to(f, { x: 0, duration: .6, ease: 'expo.out' }); };
+    palcoV.addEventListener('pointerup', solta); palcoV.addEventListener('pointercancel', solta);
+  }
+}
+
+/* =====================================================================
+ * 07 · FICHA — os 5 números do RS como apresentação presa à rolagem
+ * ===================================================================== */
+{ const STATS = [
+    { rot: 'Potência', v: 525, un: 'cv', esc: 600, marcas: [0, 100, 200, 300, 400, 500, 600], leg: 'Aspirado, sem turbo. Os 525 cv chegam a 8.500 rpm.' },
+    { rot: 'Giro máximo', v: 9000, un: 'rpm', esc: 10000, marcas: [0, 2, 4, 6, 8, 10].map(x => x * 1000), rotulo: x => x / 1000, verm: 8500, leg: 'Seis cilindros contrapostos que só cortam aos 9.000 giros.' },
+    { rot: '0 a 100 km/h', v: 3.2, un: 's', dec: 1, esc: 100, marcas: [0, 20, 40, 60, 80, 100], tempo: true, leg: 'O ponteiro chega a 100 km/h enquanto o relógio marca 3,2 s.' },
+    { rot: 'Velocidade máxima', v: 296, un: 'km/h', esc: 320, marcas: [0, 80, 160, 240, 320], leg: 'Com a asa no lugar e a pressão lá em cima, ele para nos 296.' },
+    { rot: 'Pressão aerodinâmica', v: 860, un: 'kg', esc: 1000, marcas: [0, 250, 500, 750, 1000], leg: 'A força que a asa e o assoalho fazem pra baixo a 285 km/h.' },
+  ];
+  const N = STATS.length, nav = $('#fichaNav'), dial = $('#fichaDial'), num = $('#fichaNum'), un = $('#fichaUn'), rot = $('#fichaRot'), leg = $('#fichaLeg'), prog = $('#fichaProg');
+  const fmt = (x, d) => x.toLocaleString('pt-BR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const botoes = STATS.map((s, i) => {
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.alvo = '';
+    b.innerHTML = `<small>0${i + 1}</small><span>${s.rot}</span><em>${fmt(s.v, s.dec)} ${s.un}</em><i></i>`;
+    b.addEventListener('click', () => { const tr = $('#fichaTrilho'), y = tr.getBoundingClientRect().top + scrollY + (tr.offsetHeight - innerHeight) * ((i + .62) / N);
+      lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: REDUZ ? 'auto' : 'smooth' }); });
+    li.appendChild(b); nav.appendChild(li); return b;
+  });
+  /* mostrador: arco de 270° com marcas da escala de cada número (a escala é só régua, não é dado) */
+  const C = 200, R = 168, A0 = 135, A1 = 405;
+  const pt = (f, r) => { const a = (A0 + (A1 - A0) * f) * Math.PI / 180; return [C + Math.cos(a) * r, C + Math.sin(a) * r]; };
+  const arco = (f0, f1, r) => { const [x0, y0] = pt(f0, r), [x1, y1] = pt(f1, r); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${(f1 - f0) * 270 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  const COMPR = 2 * Math.PI * R * .75;
+  function desenhaDial(s) {
+    let h = `<path d="${arco(0, 1, R)}" fill="none" stroke="rgba(239,233,225,.12)" stroke-width="1.5"/>`;
+    if (s.verm) h += `<path d="${arco(s.verm / s.esc, 1, R - 7)}" fill="none" stroke="#d4271c" stroke-width="6"/>`;
+    for (let k = 0; k <= 40; k++) { const f = k / 40, gr = k % 8 === 0, [x0, y0] = pt(f, R - (gr ? 16 : 9)), [x1, y1] = pt(f, R - 2);
+      h += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="rgba(239,233,225,${gr ? .55 : .2})" stroke-width="${gr ? 1.6 : 1}"/>`; }
+    s.marcas.forEach(m => { const [x, y] = pt(m / s.esc, R - 34); h += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" fill="#9a8b7f" font-family="JB Mono, monospace" font-size="11">${s.rotulo ? s.rotulo(m) : m}</text>`; });
+    h += `<path id="fichaArco" d="${arco(0, 1, R + 14)}" fill="none" stroke="#efe9e1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${COMPR + 30} ${COMPR + 30}" stroke-dashoffset="${COMPR + 30}"/>`;
+    h += `<g id="fichaPont"><line x1="${C + R - 46}" y1="${C}" x2="${C + R + 6}" y2="${C}" stroke="#d4271c" stroke-width="4" stroke-linecap="round"/></g>`;
+    dial.innerHTML = h;
+  }
+  let passoAtual = -1, mostrado = -1;
+  function mostra(i, t) {
+    const s = STATS[i];
+    if (i !== passoAtual) {
+      const dir = i > passoAtual ? 1 : -1; passoAtual = i; desenhaDial(s);
+      un.textContent = s.un; rot.textContent = s.rot; leg.textContent = s.leg;
+      botoes.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      if (!REDUZ) { gsap.fromTo(num, { yPercent: 105 * dir }, { yPercent: 0, duration: .7, ease: 'expo.out' });
+        gsap.fromTo([rot, leg], { opacity: 0, y: 12 * dir }, { opacity: 1, y: 0, duration: .7, ease: 'expo.out', stagger: .05 }); }
+      mostrado = -1;
+    }
+    const e = REDUZ ? 1 : 1 - Math.pow(1 - clamp(t / .55, 0, 1), 3);
+    const val = s.v * e; const txt = fmt(val, s.dec);
+    if (txt !== mostrado) { num.textContent = txt; mostrado = txt; }
+    const f = s.tempo ? e : (s.v / s.esc) * e;
+    const arcoEl = $('#fichaArco'); if (arcoEl) arcoEl.setAttribute('stroke-dashoffset', ((COMPR + 30) * (1 - f * 1.0) + 0).toFixed(1));
+    const pont = $('#fichaPont'); if (pont) pont.setAttribute('transform', `rotate(${(A0 + 270 * f).toFixed(2)} ${C} ${C})`);
+  }
+  ScrollTrigger.create({ trigger: '#fichaTrilho', start: 'top top', end: 'bottom bottom',
+    onUpdate: sc => {
+      const p = sc.progress * N, i = Math.min(N - 1, Math.floor(p)), t = p - i;
+      mostra(i, i === N - 1 ? Math.min(1, t * 1.6) : t);
+      prog.style.transform = `scaleX(${sc.progress.toFixed(4)})`;
+      botoes.forEach((b, k) => b.style.setProperty('--p', clamp(p - k, 0, 1).toFixed(3)));
+    } });
+  mostra(0, REDUZ ? 1 : 0);
+  gsap.from('#ficha .ficha-cab > *', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#ficha', start: 'top 70%' } });
+}
 $$('#tabela [data-count]').forEach(el => GD.counter(el));
 GD.inView($('#tabela'), d => { if (d) $('#tabela').classList.add('on'); }, { threshold: .2 });
-gsap.from('#fichaTit .m>span', { yPercent: 130, duration: 1.05, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#ficha', start: 'top 70%' } });
-ScrollTrigger.create({ trigger: '#grande', start: 'top 85%', end: 'bottom 35%', onUpdate: s => $('#grande').style.setProperty('--f', (s.progress * 100).toFixed(1) + '%') });
+
 GD.marquee($('.faixa-vel'), { vel: 46 });
 
 /* =====================================================================
@@ -853,7 +1065,7 @@ Promise.all([fontes, carregar(ED[0].img)]).then(() => {
   gsap.fromTo('#subEd', { yPercent: 130 }, { yPercent: 0, duration: .9, ease: 'expo.out', delay: .5 });
   gsap.fromTo(['#kick1', '#kick2', '#textoEd'], { yPercent: 120 }, { yPercent: 0, duration: .95, ease: 'expo.out', stagger: .08, delay: .35 });
   gsap.fromTo('.kicker', { '--k': 0 }, { '--k': 1, duration: 1, ease: 'expo.out', delay: .4 });
-  gsap.from(['.cartao-jogo', '.link-ficha', '.painel-pe', '.aba', '.btn-pilula'], { opacity: 0, y: 16, duration: .9, ease: 'expo.out', stagger: .06, delay: .6, clearProps: 'transform,opacity' });
+  gsap.from(['.link-ficha', '.minis', '.cta-painel', '.painel-pe', '.aba', '.btn-pilula'], { opacity: 0, y: 16, duration: .9, ease: 'expo.out', stagger: .06, delay: .6, clearProps: 'transform,opacity' });
   gsap.fromTo('#brilho', { xPercent: -70 }, { xPercent: 70, duration: 1.6, ease: 'power2.inOut', delay: .2 });
 });
 addEventListener('load', () => ScrollTrigger.refresh());
