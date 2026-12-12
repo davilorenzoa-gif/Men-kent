@@ -92,4 +92,5 @@ Conector MCP ligado no claude.ai e funcionando desde 11/12/2026 (ferramentas `mc
 | cold-brew-can-slider | 11/12/2026 | Cap. 2 (vitrine com rastro + voo até a comanda) |
 | pancake-cafe | 11/12/2026 | Cap. 3 (raio-X por camadas); scrub de vídeo e mancha que tinge anotados aqui pra usar com vídeo do Flow |
 | soda-bottles | 11/12/2026 | Cap. 4 (título que decifra + comanda que acende) |
+| car-configurator | 12/12/2026 | **911 · Edições**: curva da cortina (tabela de 11 pontos, 1,4 s), deslize 0,3125×largura em 1,8 s, fila de 1 pedido, nada avança sozinho, disco que abre do cubo com raio em escala log (virou a lupa do Estúdio 360) |
 | pottery-spiral | 12/12/2026 | Rodapé da Oleira: espiral de 3 voltas (Bézier com tangente exata, 34 peças, deriva 1%/s, 0,0043%/px, entrada de fora pra dentro) + palavra gigante cortada pela borda; adaptado pra não sequestrar a roda |

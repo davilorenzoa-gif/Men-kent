@@ -252,6 +252,12 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
     - **som do site sintetizado** (Web Audio: chuva = ruído filtrado em loop, batida do limpador, bip), desligado por padrão, um módulo `SOM` e qualquer `[data-som]` liga/desliga.
   - **Repintar carro branco de preto** (`sites/vereda/ferramentas/preparar_fotos.py`, `pintar_preto`): máscara da pintura por luminância e saturação baixa (incluir o tom azulado da sombra, senão fica cinza), base quase preta + luz de cima + `lum^7` borrado (reflexos) + bordas + especular, tom frio. Passa em ~1000 px; ampliado mostra manchas: não usar em banner grande.
 
+- **911 · Edições** (estudo, `sites/911-edicoes`, 12/12/2026):
+  - **tela dividida estúdio/painel** (ref. Black Badge, Dribbble): foto vertical em "cover" no palco de 62% + painel escuro com traço vermelho; troca com cortina `clip-path` na tabela medida do MotionSites (1,4 s) e o carro deslizando 0,3125×largura com `power3.out` 1,8 s, a antiga recuando e escurecendo; escurecido em cima/embaixo só nas edições de fundo escuro;
+  - **Estúdio 360 com folha de vistas de IA:** ordenar as vistas pela volta (conferir de que lado está o nariz), canvas com 2 vistas misturadas + deslocamento de 2% + cópias borradas pela velocidade, máscara radial no canvas pra fundir no fundo; pinos só perto da vista deles; **lupa** = disco que abre do pino com o raio em escala log (tabela do MotionSites) e o close ampliado de 3x → 1x;
+  - **trigo em WebGL1 na frente de uma foto:** hastes como faixas de 5 segmentos num buffer só (ordenadas de trás pra frente, sem depth), vento no vertex shader, 8 pontos de rastro do dedo como `uniform vec3[8]` que dobram as hastes pra fora, rajada fantasma na entrada pra ensinar o gesto; a rolagem empurra as hastes pra baixo/pros lados (câmera avançando).
+  - Montador próprio `montar.py` (arquivo único sem reduzir foto). Lição: IntersectionObserver com `threshold` > 0 nunca dispara em seção mais alta que (1/threshold) telas; usar 0.
+
 ## Repertório de efeitos prontos (testados, ainda não usados em cliente)
 Código em `efeitos/particulas-coracao-botao-fugitivo.html`: um arquivo só, JS puro em canvas, sem biblioteca. Testado no celular (09/11/2026). O Davi gostou. Ponto de partida pra variar, nunca pra colar igual.
 - **Nome em partículas:** o texto se forma com ~2.000 pontinhos que voam de todo lado. O dedo empurra e o toque explode, e eles voltam pro lugar.
