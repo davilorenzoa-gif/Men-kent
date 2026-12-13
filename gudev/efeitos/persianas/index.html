@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seis em Ponto · placa de prismas (estudo GuDev)</title>
+<meta name="claude:search" content="Estudo de efeito para uma padaria fictícia: a tela é uma placa de vitrine feita de prismas de três faces, como os outdoors que giram. Ao rolar, os prismas viram um a um e trocam a foto em fatias, do pão francês na cesta para a vitrine e para o pão na chapa, com um relógio que anda das 6h em diante. Azul de azulejo, creme e amarelo de gema.">
+<style>
+/* ===== TROQUE AQUI: cores e fontes ===== */
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--azul:#16307a;--azul-escuro:#0b1a45;--creme:#f7f0e3;--gema:#f4b630}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--azul-escuro)}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--creme);background:var(--azul-escuro);-webkit-font-smoothing:antialiased}
+
+/* ===== a placa: seção alta + palco preso ===== */
+#placa{position:relative;height:440svh}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--azul-escuro);perspective:1600px;perspective-origin:50% 50%}
+.prismas{position:absolute;inset:0;display:flex;transform-style:preserve-3d}
+.prisma{position:relative;height:100%;flex:1 0 0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face::after{content:"";position:absolute;inset:0;background:#050b20;opacity:var(--s,0)}
+/* fresta entre os prismas (o vão do outdoor) */
+.face::before{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(5,11,32,.55);z-index:1}
+.sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(8,16,44,.82),rgba(8,16,44,0) 50%),linear-gradient(to bottom,rgba(8,16,44,.55),rgba(8,16,44,0) 22%)}
+
+.topo{position:absolute;z-index:3;left:clamp(18px,4vw,48px);right:clamp(18px,4vw,48px);top:clamp(16px,3vw,30px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.marca{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.marca span{color:var(--gema)}
+.relogio{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:rgba(247,240,227,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.relogio b{color:var(--gema)}
+
+.legendas{position:absolute;z-index:3;left:clamp(18px,4vw,48px);right:clamp(18px,4vw,48px);bottom:clamp(30px,7vh,70px);pointer-events:none}
+.legenda{position:absolute;left:0;bottom:0;right:56px}
+.legenda .pal{display:inline-block;white-space:nowrap}
+.legenda .nota{font-family:"Caveat",cursive;font-size:clamp(26px,3vw,36px);color:var(--gema);display:block;margin-bottom:4px;transform:rotate(-2deg);transform-origin:left}
+.legenda h2{font-weight:800;font-size:clamp(48px,9vw,132px);line-height:.9;letter-spacing:-.04em;perspective:600px}
+.legenda h2 .l{display:inline-block;transform-origin:50% 50% -.2em;backface-visibility:hidden;will-change:transform,opacity}
+.legenda p{margin-top:14px;font-size:clamp(16px,1.4vw,19px);line-height:1.5;max-width:36ch;text-shadow:0 1px 16px rgba(0,0,0,.6)}
+
+.pontos{position:absolute;z-index:4;right:clamp(8px,3vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px}
+.pontos button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pontos button i{width:10px;height:10px;border-radius:50%;border:2px solid var(--creme);transition:transform .3s,background .3s}
+.pontos button[aria-current="true"] i{background:var(--gema);border-color:var(--gema);transform:scale(1.3)}
+.pontos button:focus-visible{outline:2px solid var(--gema);outline-offset:-4px;border-radius:50%}
+
+/* fim */
+.fim{background:var(--creme);color:var(--azul-escuro);padding:clamp(70px,12vh,140px) clamp(18px,4vw,48px);display:grid;gap:28px;justify-items:start;max-width:1240px;margin:0 auto}
+.fim-wrap{background:var(--creme)}
+.fim .nota{font-family:"Caveat",cursive;font-size:32px;color:var(--azul)}
+.fim h2{font-weight:800;font-size:clamp(42px,7vw,96px);line-height:.92;letter-spacing:-.04em}
+.fim p{font-size:18px;line-height:1.6;max-width:54ch}
+.fim ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2px;width:100%;background:var(--azul-escuro);border:2px solid var(--azul-escuro)}
+.fim li{background:var(--creme);padding:20px}
+.fim li b{display:block;font-size:22px;letter-spacing:-.02em}
+.fim li span{color:#4b5577}
+.voltar{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:var(--azul);color:var(--creme);font:700 16px "Manrope",sans-serif;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.voltar:hover{transform:translateY(-2px) scale(1.03)}
+.voltar:focus-visible{outline:3px solid var(--gema);outline-offset:4px}
+.creditos{font-size:12.5px;line-height:1.7;color:#5a6280;max-width:80ch}
+.creditos a{color:inherit}
+</style>
+</head>
+<body>
+
+<section id="placa" aria-label="Placa da vitrine: pão francês, vitrine e pão na chapa">
+  <div class="palco">
+    <div class="prismas" id="prismas" aria-hidden="true"></div>
+    <div class="sombra"></div>
+    <header class="topo">
+      <div class="marca">Seis <span>em</span> Ponto</div>
+      <div class="relogio" aria-hidden="true">Agora <b id="hora">06:00</b></div>
+    </header>
+    <div class="legendas" id="legendas"></div>
+    <nav class="pontos" id="pontos" aria-label="Ir para a placa"></nav>
+  </div>
+</section>
+
+<div class="fim-wrap">
+<section class="fim">
+  <span class="nota">o de sempre?</span>
+  <h2>Pão quente<br>às 6h em ponto.</h2>
+  <p>Padaria de bairro, do jeito que ela é: cesta cheia cedo, vitrine arrumada e a chapa ligada até o almoço.</p>
+  <ul>
+    <li><b>Pão francês</b><span>fornadas ao longo da manhã</span></li>
+    <li><b>Pão na chapa</b><span>na manteiga, do jeito que pedir</span></li>
+    <li><b>Café coado</b><span>no copo americano</span></li>
+  </ul>
+  <button class="voltar" id="voltar" type="button">Virar a placa de novo ↑</button>
+  <p class="creditos">
+    Estudo de efeito da GuDev (persianas / placa de prismas, nº 28 do mapa de 130 efeitos). Marca e textos fictícios.<br>
+    Fotos: “Bread in baskets, Salvador, Brazil, 2011”, Rosino, <a href="https://commons.wikimedia.org/wiki/File:Bread_in_baskets,_Salvador,_Brazil,_2011.jpg">CC BY-SA 2.0</a> ·
+    “Pão francês carioca”, Gabriel Del Cima, <a href="https://commons.wikimedia.org/wiki/File:P%C3%A3o_franc%C3%AAs_carioca.jpg">CC BY-SA 4.0</a> ·
+    “Pão na chapa 1”, Melsj, <a href="https://commons.wikimedia.org/wiki/File:P%C3%A3o_na_chapa_1.jpg">CC BY-SA 4.0</a>.
+  </p>
+</section>
+</div>
+
+<script>
+{
+/* ====================================================================
+   PLACA DE PRISMAS (persianas / shutter reveal), GuDev 13/12/2026
+   A tela é cortada em fatias verticais. Cada fatia é um prisma de 3
+   faces de verdade (3D em CSS), cada face com o pedaço certo de uma
+   foto. A rolagem gira os prismas 120° por passo, um de cada vez da
+   esquerda pra direita: a foto troca em fatias, sem fade. Entre os
+   passos a placa para e a foto fica inteira pra ler. Tudo depende da
+   posição da rolagem: rolar pra cima gira de volta.
+   ==================================================================== */
+
+/* ===== TROQUE AQUI ===== */
+const FOTOS = [
+  { src: 'img/cestas.webp',  fx: .5,  fy: .55 },
+  { src: 'img/vitrine.webp', fx: .45, fy: .45 },
+  { src: 'img/chapa.webp',   fx: .5,  fy: .5  },
+];
+const LEGENDAS = [   // uma por passo; a última volta pra 1ª foto
+  { nota: 'saindo agora',   titulo: 'Pão francês', texto: 'A cesta enche cedo e esvazia rápido.' },
+  { nota: 'na vitrine',     titulo: 'Casquinha',   texto: 'Estala por fora, puxa por dentro.' },
+  { nota: 'pede na chapa',  titulo: 'Manteiga',    texto: 'Até a borda. Com café, é o café da manhã.' },
+  { nota: 'amanhã cedo',    titulo: 'De novo.',    texto: 'A placa vira, a fornada sai, todo dia.' },
+];
+const PASSOS = 3;          // giros de 120° (o 3º volta pra 1ª foto)
+const HORA_INICIO = 6 * 60, MINUTOS_NA_ROLAGEM = 150;
+/* ======================= */
+
+const palco = document.querySelector('.palco'), caixa = document.getElementById('prismas');
+const secao = document.getElementById('placa');
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const imgs = FOTOS.map(f => { const i = new Image(); i.src = f.src; return i; });
+
+let N = 0, W = 0, H = 0, apo = 0, prismas = [];
+
+function monta() {
+  W = palco.clientWidth; H = palco.clientHeight;
+  N = W < 560 ? 7 : W < 1000 ? 9 : 12;
+  const larg = W / N;
+  apo = larg / (2 * Math.tan(Math.PI / 3));          // apótema do triângulo
+  caixa.innerHTML = Array.from({ length: N }, () =>
+    `<div class="prisma">${FOTOS.map(() => '<div class="face"></div>').join('')}</div>`).join('');
+  prismas = [...caixa.children].map((el, i) => ({ el, faces: [...el.children], i }));
+  // cada face: gira k·120° e sai pra frente; mostra o pedaço i da foto k
+  prismas.forEach(p => p.faces.forEach((f, k) => {
+    f.style.transform = `rotateY(${k * 120}deg) translateZ(${apo}px)`;
+    f.style.backgroundImage = `url(${FOTOS[k].src})`;
+  }));
+  enquadra();
+}
+
+/* recorte "cover" de cada foto pra tela inteira, fatiado por prisma */
+function enquadra() {
+  const larg = W / N;
+  FOTOS.forEach((f, k) => {
+    const im = imgs[k], a = (im.naturalWidth || 16) / (im.naturalHeight || 10);
+    const cw = Math.max(W, H * a), ch = cw / a;
+    const ox = (W - cw) * f.fx, oy = (H - ch) * f.fy;
+    prismas.forEach(p => {
+      const s = p.faces[k].style;
+      s.backgroundSize = `${cw}px ${ch}px`;
+      s.backgroundPosition = `${ox - p.i * larg}px ${oy}px`;
+    });
+  });
+}
+
+const fac = (a, b, t) => Math.min(Math.max((t - a) / (b - a), 0), 1);
+const vaiVolta = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // sai acelerando, chega freando
+
+function giraPlaca(u) {                    // u: 0..PASSOS
+  const s = Math.min(Math.floor(u), PASSOS - 1), local = u - s;
+  prismas.forEach(p => {
+    const ordem = N > 1 ? p.i / (N - 1) : 0;
+    const t = vaiVolta(fac(0.12 + ordem * 0.38, 0.12 + ordem * 0.38 + 0.42, local));
+    const ang = 120 * (s + t);
+    const salto = Math.sin(Math.PI * t) * apo * 0.9;      // o prisma "sai" um pouco da placa ao girar
+    p.el.style.transform = `translateZ(${salto - apo}px) rotateY(${-ang}deg)`;
+    // luz: a face de frente fica clara, a que vira escurece
+    p.faces.forEach((f, k) => {
+      const c = Math.cos((k * 120 - ang) * Math.PI / 180);
+      f.style.setProperty('--s', (0.62 * (1 - Math.max(c, 0))).toFixed(3));
+    });
+  });
+}
+
+/* ===== legendas: letras que viram como plaquinhas, em scrub ===== */
+const leg = document.getElementById('legendas');
+leg.innerHTML = LEGENDAS.map(l => `<div class="legenda"><span class="nota">${l.nota}</span><h2>${l.titulo.split(' ').map(w => `<span class="pal">${[...w].map(c => `<span class="l">${c}</span>`).join('')}</span>`).join(' ')}</h2><p>${l.texto}</p></div>`).join('');
+const legs = [...leg.children].map(el => ({ el, letras: [...el.querySelectorAll('.l')], nota: el.querySelector('.nota'), p: el.querySelector('p') }));
+
+function legendas(u) {
+  legs.forEach((g, k) => {
+    // legenda k aparece quando a placa para na foto k e sai quando ela começa a girar
+    const entra = k === 0 ? 1 : fac(k - 0.25, k + 0.02, u);
+    const sai = k === LEGENDAS.length - 1 ? 0 : fac(k + 0.02, k + 0.3, u);
+    const v = entra * (1 - sai);
+    g.el.style.visibility = v > 0.001 ? 'visible' : 'hidden';
+    if (v <= 0.001) return;
+    const n = g.letras.length;
+    g.letras.forEach((l, i) => {
+      const a = fac(i / n * 0.5, i / n * 0.5 + 0.5, entra), b = fac(i / n * 0.5, i / n * 0.5 + 0.5, sai);
+      const ang = (1 - a) * -90 + b * 90;
+      l.style.transform = `rotateX(${ang}deg)`;
+      l.style.opacity = Math.min(a, 1 - b);
+    });
+    g.nota.style.opacity = v; g.p.style.opacity = v;
+    g.p.style.transform = `translate3d(0,${(1 - v) * 16}px,0)`;
+  });
+}
+
+/* ===== relógio e pontos ===== */
+const hora = document.getElementById('hora');
+const pontos = document.getElementById('pontos');
+pontos.innerHTML = LEGENDAS.map((l, k) => `<button type="button" aria-label="${l.titulo}"><i></i></button>`).join('');
+const botoes = [...pontos.children];
+botoes.forEach((b, k) => b.addEventListener('click', () => {
+  const topo = secao.offsetTop, alt = secao.offsetHeight - innerHeight;
+  scrollTo({ top: topo + alt * (k / PASSOS), behavior: reduz ? 'auto' : 'smooth' });
+}));
+
+/* ===== rolagem → progresso (inércia leve) ===== */
+let alvo = 0, atual = 0, pedido = 0, ultimo = 0;
+function leRolagem() {
+  const topo = secao.offsetTop, alt = secao.offsetHeight - innerHeight;
+  alvo = Math.min(Math.max((scrollY - topo) / alt, 0), 1) * PASSOS;
+  pede();
+}
+function pede() { if (!pedido) pedido = requestAnimationFrame(quadro); }
+function quadro(agora) {
+  pedido = 0;
+  const dt = Math.min((agora - (ultimo || agora)) / 1000, 0.05); ultimo = agora;
+  atual = reduz ? alvo : atual + (alvo - atual) * (1 - Math.exp(-dt * 10));
+  if (Math.abs(alvo - atual) < 0.0005) atual = alvo;
+  giraPlaca(atual); legendas(atual);
+  const m = Math.round(HORA_INICIO + atual / PASSOS * MINUTOS_NA_ROLAGEM);
+  hora.textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const perto = Math.round(atual);
+  botoes.forEach((b, k) => b.setAttribute('aria-current', k === perto ? 'true' : 'false'));
+  if (atual !== alvo) pede(); else ultimo = 0;
+}
+
+let largAntes = 0;
+addEventListener('resize', () => {
+  if (Math.abs(palco.clientWidth - largAntes) > 40 || Math.abs(palco.clientHeight - H) > 120) { largAntes = palco.clientWidth; monta(); }
+  else { W = palco.clientWidth; H = palco.clientHeight; enquadra(); }
+  leRolagem(); giraPlaca(atual);
+});
+addEventListener('scroll', leRolagem, { passive: true });
+imgs.forEach(i => i.addEventListener('load', enquadra));
+document.getElementById('voltar').addEventListener('click', () => scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' }));
+largAntes = palco.clientWidth; monta(); leRolagem(); giraPlaca(0); legendas(0);
+}
+</script>
+</body>
+</html>

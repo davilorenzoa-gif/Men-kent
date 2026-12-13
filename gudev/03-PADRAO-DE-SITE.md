@@ -494,6 +494,10 @@ Prontos pra usar em cliente (ainda não usados). Receitas e números no `16`.
 - Cada foto nasce num portal circular dentro da anterior e a rolagem mergulha até ela virar a tela; zoom em volta de ponto fixo, sem corte nem fade, e volta rolando pra cima. Régua "Zoom ×" e capítulos letra a letra em scrub.
 - Usar pra história de fora pra dentro: fachada → balcão → produto (oficina, açaí, ótica, arquitetura). Fotos ≥ 1920 px; marcar o ponto onde a próxima nasce. Detalhe no README da pasta.
 
+### Placa de prismas / persianas (13/12/2026, pronto em `gudev/efeitos/persianas/`, CSS 3D puro)
+- A tela vira fatias que são prismas de 3 faces (outdoor que gira); a rolagem gira um a um e troca a foto em fatias, com luz no giro e parada entre passos. Legendas que viram como plaquinha. Detalhe e como trocar no README da pasta.
+- Usar em cardápio, antes/depois (estética automotiva), coleção de roupa, obras. Pode ser horizontal (persiana).
+
 ### Vitrine de pinos (11/12/2026, pronta em `gudev/efeitos/vitrine-de-pinos/`, JS puro)
 Ideia do template Meridian Runway (HorizonX, zip do Davi com licença pessoal), feita do zero. Ainda não usada em cliente.
 - **Pino que leva a câmera:** pinos numerados em cada parte do produto recortado; o toque aproxima 2,3x (2x no celular) centrando o ponto na mira, com leitura X/Y e nome. Conta: `origin 0 0`, `tx = centroDoPalco − base.left − Z·base.width·x%` (base medida sem transform). Os pinos dividem a escala por `--z` pra não crescer.
