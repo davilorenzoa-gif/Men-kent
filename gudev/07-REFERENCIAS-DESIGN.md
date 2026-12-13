@@ -260,3 +260,15 @@ Template pago da HorizonX que o Davi mandou em zip (licença **pessoal, não com
 - Profitize **Scoopie**, **Purpa** e **Cherry** (só vistos): capítulo por sabor com fundo da cor do produto.
 - Ideia de nicho que funcionou: em sorvete de fruta, **a cor é a prova** (fruta → paleta em partículas, rótulo que risca aditivo).
 
+
+## Áudio / fones pelo Pinterest (13/12/2026, 1ª busca no Pinterest; estudo ORBIT · referências)
+Busca "music audio headphones website design landing page" (40 pins). As 8 escolhidas e o que vale de cada uma (imagens delas **nunca** no site):
+- **Audix:** fundo preto, título serifado centralizado, fone saindo de baixo da tela.
+- **Fynite Echo:** nome da marca gigante vazado atrás do produto + linhas finas apontando peças (callouts).
+- **OCRA:** quase vazio, "Pure sound. No distractions.", fone cortado na borda. O mais "caro".
+- **Marshall:** a página inteira no tom do material (couro marrom).
+- **Volt:** grade editorial com números enormes (40h, −35 dB) e legenda curta.
+- **AirPods Max:** cinza claro, texto fantasma gigante, blocos produto/pessoa.
+- **Apple cards (animação):** trocar a cor troca fone e fundo juntos. Melhor ideia de movimento da busca.
+- **Soniqo:** rosto + fone, rosa/preto. Descartada (neon briga com couro; sem foto de pessoa).
+Lição: a maioria dos pins é print parado de Dribbble/Behance; pra movimento, buscar com "animation"/"motion" no termo.
