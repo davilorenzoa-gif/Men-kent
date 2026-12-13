@@ -17,6 +17,8 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
 - Feito para converter: **toda seção leva para o WhatsApp**, com mensagem pronta e personalizada.
 
 ## Régua mínima: 911 · Edições (desde 13/12/2026, pedido do Davi)
+
+> **Piso, não teto (13/12/2026, Davi: "esses tipos de site é o básico que quero de você, ouviu?").** O nível dos laboratórios `sites/orbit-animacoes/` e `sites/911-animacoes/` é o **mínimo** de qualquer entrega: cada seção tem um movimento de verdade (card que cresce, objeto que atravessa o texto, trilho horizontal, palavra em rolos, pilha, FLIP, texto que abre…), cada movimento vem de uma referência estudada e tem números (duração, curva, trecho da rolagem), tudo de rolagem volta ao subir, fotos boas (nunca as do ORBIT) e QA em 390/1440. Site de cliente soma isso aos 3 WOWs próprios do nicho.
 O `sites/911-edicoes/` (versão 3.3) é **o modelo de todo site novo da GuDev**, de cliente ou conceito. Regra do Davi: "desse site pra cima, nunca pra baixo". Antes de começar qualquer site, abrir o 911 (README da pasta + artifact https://claude.ai/artifact/8dbA4uBLJCAqRroV1BCDjQ) e conferir se o novo bate cada item abaixo, adaptado ao nicho:
 1. **Abertura que já é cena:** nada de "carregando" genérico. No 911 o loader vira a lanterna do carro e o estúdio acende (vídeo do Flow em quadros). No novo: o carregamento termina dentro do produto do cliente.
 2. **Topo sem atraso:** a troca de imagem leva menos de 1 s, só com transform, pode ser interrompida e as camadas já estão carregadas.
