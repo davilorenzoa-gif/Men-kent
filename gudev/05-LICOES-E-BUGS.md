@@ -496,3 +496,13 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - Foto que aparece por dentro de letra gigante fica em tela cheia no fim: precisa de **pelo menos 2x a largura da tela** (2560 px pra 1440) e **sem zoom extra** (no máximo 1,06x). Um recorte de folha de vistas (418 px) esticado e com zoom 1,3x ficou mole.
 - Fonte boa quando não há foto grande: um quadro limpo do vídeo do Flow ampliado 4x com `nitidez_ia.py` (dá 2560 px nítidos).
 - No celular em pé, foto deitada com `cover` vira zoom enorme: mostrar inteira (largura ~135vw, bordas somem com máscara no fundo escuro) e mexer na posição pra o texto não cobrir o carro.
+
+## Fotos de referência e partículas (13/12/2026, Sabor da Cor)
+- **Busca de fotos livres:** a API do Openverse (`api.openverse.org`, `license=cc0`, `source=rawpixel`) abre daqui; Commons deu 429 na busca, stocksnap 403, Unsplash bloqueado.
+- **Rawpixel:** a URL `image_1300` vem com **marca d'água**; usar a `editor_1024` (sem marca) e ampliar 4x com `nitidez_ia.py` depois do recorte (`recortar_fundo.py`). Limpar pedaço solto do recorte com `scipy.ndimage.label` (fica só o maior componente).
+- **Canvas que lê foto (`getImageData`) não funciona em `file://`** (canvas sujo): testar por `python3 -m http.server`. No arquivo único as fotos viram data URL e funciona.
+- **`arquivo_unico.py` converte foto pra RGB:** recorte perde a transparência. Site com recortes usa `montar.py` próprio que salva WebP com alfa (`sites/sabor-da-cor/montar.py`).
+- **Logo vetorizado pelo potrace** sai como um path só com buracos: precisa de `fill-rule:evenodd`, senão vira mancha branca.
+- **SVG com `width:%` dentro de flex column com `align-items:center` fica 0×0:** a % não tem base. Dar largura fixa (clamp em px/vw).
+- **Imagem `loading=lazy` contada no carregamento da abertura trava em 90%** (ela nunca carrega fora da tela): contar só as que não são lazy.
+

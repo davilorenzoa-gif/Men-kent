@@ -260,3 +260,9 @@ Ateliê de cerâmica fictício (pedido "faça um site com tudo o que você sabe,
 - **911 · Edições 3.1 (12/12/2026):** jogo trocado pela seção Cores (vídeo do Flow quadro a quadro, fundo na cor da pintura), topo e túnel consertados, 3D com estúdio de tubos de luz. Estudo, nunca case.
 
 - **911 · Edições 3.2 (12/12/2026):** abertura com o vídeo do Flow (lanterna → estúdio → volta 360 trocando de cor), sem o trecho do fantasma. Estudo, nunca case.
+
+## Sorveteria Sabor da Cor · lead (13/12/2026)
+- Radar: Açaiteria, só Instagram, ★5,0 (707) no card (conferir no Google). Gonzaguinha, São Vicente-SP: Av. Embaixador Pedro de Toledo, 507, CEP 11320-440. @sorveteriasabordacor, WhatsApp (11) 98505-9975.
+- Bio: "Saúde & qualidade / Sorvetes de frutas / Paletas sem açúcar". Fazem feiras (Gram Bazar de Natal no Santos Convention Center, Feira Preta Ocupa SP: "Sorvete sem aditivos é tecnologia afro-indígena").
+- Prévia em `sites/sabor-da-cor/` (arquivo único 1,62 MB; celular: https://claude.ai/artifact/WR4BvXGU9C4KYHESrS5CU5). Fotos todas ilustrativas (Rawpixel CC0). Faltam fotos reais, sabores por cor, preços, horário, entrega e confirmar o "sem aditivos" em todos os sabores. O Davi ia mandar um site de sorveteria de exemplo e não chegou.
+

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html class="abrindo" lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabor da Cor · Sorveteria · Gonzaguinha, São Vicente</title>
+<meta name="claude:search" content="Prévia de site para uma sorveteria de frutas: sorvete colorido que mexe com o dedo, frutas que viram paletas em partículas, roda de cores para escolher o sabor e pedido montado para o WhatsApp. Site de sorveteria em estilo cartaz, azul e cores de frutas.">
+<meta name="description" content="Sorveteria Sabor da Cor, na Gonzaguinha em São Vicente: sorvetes de frutas e paletas sem açúcar. A cor vem da fruta. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#0535ac">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%230535ac'/%3E%3Cpath d='M32 52 14 32a10 10 0 0 1 18-12 10 10 0 0 1 18 12z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage-var.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Outfit";src:url(fonts/outfit-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{
+  /* TROQUE AQUI: cores da marca (azul do selo) e das frutas */
+  --azul:#0535ac;--azul-2:#0a44d1;--azul-noite:#041a57;--tinta:#0b1640;
+  --creme:#f7f1e6;--papel:#fffaf1;
+  --manga:#ffb21c;--morango:#e8304a;--amora:#6a2370;--melancia:#f2577a;--limao:#97c93d;--coco:#f1e6d4;
+  --pad:clamp(18px,3vw,48px);
+  --expo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.65,0,.35,1);--mola:cubic-bezier(.34,1.56,.64,1);
+  --gira:cubic-bezier(.42,0,.58,1); /* MotionSites Gelatolab: giro de 500 ms */
+  --disp:"Bricolage",system-ui,sans-serif;--sans:"Outfit",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--azul);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--creme);color:var(--tinta);font-family:var(--sans);font-size:clamp(15px,1.05vw,18px);line-height:1.5;-webkit-font-smoothing:antialiased}
+html.abrindo body{overflow:hidden}
+img{display:block;max-width:100%}
+.marca-path,#ab-cheio,#ab-contorno{fill-rule:evenodd}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--manga);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.olho{font-family:var(--sans);font-weight:600;font-size:clamp(11px,.78vw,13px);letter-spacing:.22em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-height:.9;font-stretch:88%}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.m{display:block;overflow:hidden;padding:.12em 0 .2em;margin:-.12em 0 -.2em}.m>span{display:block}
+.foto-tag{position:absolute;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:99px;background:rgba(255,255,255,.72);color:var(--tinta);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn{display:inline-flex;align-items:center;gap:.6em;height:54px;padding:0 26px;border-radius:99px;font-weight:700;font-size:16px;letter-spacing:.01em;transition:transform .35s var(--mola),background .3s,color .3s;will-change:transform}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-zap{background:var(--manga);color:var(--tinta)}
+.btn-zap:hover{background:#ffc94d}
+.btn-linha{border:2px solid currentColor}
+.btn:active{transform:scale(.96)}
+
+/* ============ ABERTURA: a espiral do selo se desenha e a tela vira o selo ============ */
+#abertura{position:fixed;inset:0;z-index:300;background:var(--azul);display:grid;place-items:center;will-change:clip-path}
+#abertura svg{width:min(34vw,190px);height:auto;overflow:visible}
+#abertura .contorno{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#abertura .cheio{fill:#fff;opacity:0}
+#abertura .carga{position:absolute;left:50%;bottom:max(9vh,60px);transform:translateX(-50%);color:rgba(255,255,255,.72);text-align:center}
+#abertura .carga b{display:block;font:800 clamp(28px,3vw,40px)/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums;margin-bottom:6px}
+
+/* ============ TOPO: o sorvete que você mexe ============ */
+#topo{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#f3d9b0;color:#fff}
+#sorvete{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#topo .veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,26,87,.42) 0%,rgba(4,26,87,0) 26%,rgba(4,26,87,0) 52%,rgba(4,26,87,.68) 100%)}
+.nav{position:fixed;z-index:120;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);pointer-events:none;transition:transform .5s var(--expo)}
+.nav>*{pointer-events:auto}
+.nav.some{transform:translateY(-110%)}
+.nav .marca-mini{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 10px;border-radius:99px;background:var(--azul);color:#fff;box-shadow:0 8px 24px rgba(4,26,87,.25)}
+.nav .marca-mini svg{width:24px;height:28px}
+.nav .marca-mini span{font:800 15px/1 var(--disp);letter-spacing:-.01em}
+.nav .acoes{display:flex;gap:8px}
+.nav .pill{height:46px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--tinta);font-weight:700;font-size:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(4,26,87,.16)}
+.nav .so-cel{display:none}
+.nav .pill i{font-style:normal;min-width:22px;height:22px;border-radius:99px;background:var(--azul);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px;transition:transform .4s var(--mola)}
+.nav .pill i.pula{transform:scale(1.35)}
+
+.selo{position:absolute;left:var(--pad);top:50%;transform:translateY(-54%);width:clamp(230px,24vw,380px);aspect-ratio:.6;border-radius:999px;background:var(--azul);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;padding:0 12%;box-shadow:0 30px 80px rgba(4,26,87,.45),inset 0 0 0 1px rgba(255,255,255,.08);will-change:transform}
+.selo svg{width:clamp(110px,11vw,175px);height:auto;aspect-ratio:1020/1200;flex:none;display:block}
+.selo svg path{fill:#fff}
+.selo .nome{font:800 clamp(34px,3.6vw,58px)/.88 var(--disp);letter-spacing:-.02em;text-align:center;color:#fff}
+.selo .nome small{display:block;font:500 clamp(13px,1.1vw,18px)/1 var(--sans);letter-spacing:.02em;margin-top:.55em;opacity:.86}
+.topo-txt{position:absolute;right:var(--pad);bottom:clamp(28px,7vh,80px);width:min(560px,44vw);text-shadow:0 2px 24px rgba(4,26,87,.35)}
+.topo-txt h1{font:800 clamp(44px,5.4vw,92px)/.9 var(--disp);letter-spacing:-.04em;font-stretch:85%}
+.topo-txt h1 .it{font-size:1.06em;letter-spacing:-.02em}
+.topo-txt p{margin:18px 0 26px;font-size:clamp(16px,1.2vw,20px);max-width:30em;opacity:.95}
+.topo-txt .linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.topo-txt .btn-linha{color:#fff}
+.dica{position:absolute;left:50%;top:clamp(84px,14vh,130px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:99px;background:rgba(4,26,87,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:600;font-size:14px;transition:opacity .6s}
+.dica .dedo{width:20px;height:20px;border-radius:50%;border:2px solid #fff;animation:dedo 2.2s var(--io) infinite}
+@keyframes dedo{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+.dica.foi{opacity:0}
+.fatos{position:absolute;left:var(--pad);bottom:clamp(20px,4vh,36px);display:flex;gap:8px;flex-wrap:wrap;max-width:40vw}
+.fatos span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--tinta);font-weight:600;font-size:13px}
+.fatos span b{color:var(--azul)}
+
+/* ============ MANIFESTO ============ */
+#manifesto{background:var(--azul);color:#fff;padding:clamp(90px,16vh,180px) var(--pad);position:relative;overflow:hidden}
+#manifesto .olho{color:rgba(255,255,255,.7);margin-bottom:28px;display:flex;align-items:center;gap:14px}
+#manifesto .olho::before{content:"";width:46px;height:2px;background:currentColor}
+#manifesto .frase{font:800 clamp(38px,6.2vw,108px)/.98 var(--disp);letter-spacing:-.04em;font-stretch:85%;max-width:14em}
+#manifesto .frase .it{color:var(--manga)}
+#manifesto .espiral-fundo{position:absolute;right:-8vw;top:50%;width:min(52vw,640px);transform:translateY(-50%);opacity:.12;pointer-events:none}
+#manifesto .espiral-fundo path{fill:none;stroke:#fff;stroke-width:2.2;vector-effect:non-scaling-stroke}
+
+/* ============ DA FRUTA À PALETA (partículas) ============ */
+#fruta{position:relative;height:640vh;background:var(--c-fundo,#fff1d6)}
+#fruta .palco{position:sticky;top:0;height:100svh;overflow:hidden}
+#particulas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fruta .img-real{position:absolute;left:50%;top:50%;max-width:none;object-fit:contain;pointer-events:none;opacity:0;will-change:opacity}
+#fruta .cap{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(430px,36vw);color:var(--c-tinta,#4a2b00)}
+#fruta .cap .olho{opacity:.75;margin-bottom:16px}
+#fruta .cap h2{font:800 clamp(40px,5vw,86px)/.9 var(--disp);letter-spacing:-.04em;font-stretch:85%}
+#fruta .cap h2 .it{display:block;font-size:.8em;margin-top:.12em}
+#fruta .cap p{margin-top:18px;max-width:24em;font-size:clamp(15px,1.1vw,18px)}
+#fruta .etapas{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;color:var(--c-tinta,#4a2b00)}
+#fruta .etapas li{list-style:none;display:flex;align-items:center;gap:12px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.4;transition:opacity .4s}
+#fruta .etapas li i{width:12px;height:12px;border-radius:50%;background:var(--cor);transform:scale(.7);transition:transform .5s var(--mola)}
+#fruta .etapas li.on{opacity:1}#fruta .etapas li.on i{transform:scale(1.25)}
+#fruta .estado{position:absolute;left:50%;bottom:clamp(22px,5vh,48px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--c-tinta,#4a2b00);white-space:nowrap}
+#fruta .estado .barra{width:120px;height:3px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden}
+#fruta .estado .barra i{display:block;height:100%;background:currentColor;transform-origin:left;transform:scaleX(var(--p,0))}
+#fruta .foto-tag{right:var(--pad);bottom:clamp(86px,12vh,112px)}
+
+/* ============ RÓTULO ============ */
+#rotulo{position:relative;height:260vh;background:var(--papel)}
+#rotulo .palco{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;padding:0 var(--pad)}
+.etiqueta{width:min(880px,100%);border:3px solid var(--tinta);border-radius:22px;padding:clamp(22px,3.4vw,46px);background:#fff;box-shadow:10px 10px 0 var(--tinta);position:relative}
+.etiqueta .topo-et{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--tinta);padding-bottom:14px;margin-bottom:20px;gap:16px}
+.etiqueta .topo-et h2{font:800 clamp(22px,2.4vw,36px)/1 var(--disp);letter-spacing:-.02em}
+.etiqueta .topo-et span{font-size:13px;font-weight:600;opacity:.6;text-align:right}
+.ingr{font:700 clamp(22px,3vw,48px)/1.22 var(--disp);letter-spacing:-.02em;font-stretch:90%}
+.ingr .x{display:inline-block;position:relative;margin-right:.32em;will-change:transform,opacity;color:#8d93a8}
+.ingr .x::after{content:"";position:absolute;left:-.06em;right:-.06em;top:54%;height:.12em;border-radius:9px;background:var(--morango);transform:scaleX(var(--s,0));transform-origin:left}
+.ingr .fica{display:inline-block;color:var(--tinta);position:relative}
+.ingr .fica b{display:inline-block;font:400 1.5em/1 var(--serif);font-style:italic;background:linear-gradient(90deg,var(--manga),var(--morango),var(--amora),var(--limao),var(--manga));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:arco 6s linear infinite}
+@keyframes arco{to{background-position:300% 0}}
+.etiqueta .rodape-et{margin-top:24px;border-top:3px solid var(--tinta);padding-top:14px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.etiqueta .rodape-et em{font-style:normal;opacity:.6;font-weight:500}
+
+/* ============ FAIXA ============ */
+.faixa{background:var(--tinta);color:#fff;overflow:hidden;padding:20px 0;border-block:1px solid rgba(255,255,255,.1)}
+.gd-marquee-trilho{display:flex;width:max-content;will-change:transform}
+.faixa span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;font:800 clamp(28px,3.4vw,54px)/1 var(--disp);letter-spacing:-.03em;font-stretch:85%;white-space:nowrap}
+.faixa span i{width:.62em;height:.62em;border-radius:50%;background:var(--c)}
+
+/* ============ RODA DAS CORES (Gelatolab: anel que gira 60°) ============ */
+#cores{position:relative;min-height:100svh;overflow:hidden;background:var(--r-fundo,#ffd77a);color:var(--r-tinta,#4a2b00);transition:none}
+#cores .ondas{position:absolute;inset:0;opacity:.45;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(30,20,50,0.16)' stroke-width='1.1'/%3E%3C/svg%3E");background-size:120px 28px}
+#cores .vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,rgba(20,10,40,.2) 100%)}
+#cores .anel{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+#cores .anel:active{cursor:grabbing}
+#cores .item{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+#cores .item img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(25,12,45,.28))}
+#cores .item .gota{position:absolute;left:50%;bottom:-6%;width:72%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(25,12,45,.28),transparent)}
+#cores .roda-bg{position:absolute;border-radius:50%;pointer-events:none;border:clamp(40px,6vw,90px) solid rgba(255,255,255,.28);will-change:transform}
+#cores .cab{position:absolute;left:var(--pad);top:clamp(86px,13vh,140px);z-index:150;pointer-events:none;max-width:380px}
+#cores .cab h2{font:800 clamp(34px,3.8vw,64px)/.92 var(--disp);letter-spacing:-.04em;font-stretch:85%}
+#cores .cab p{margin-top:12px;font-size:15px;max-width:22em}
+#cores .titulo-cor{position:absolute;left:50%;bottom:clamp(108px,15vh,150px);transform:translateX(-50%);z-index:3;font:800 clamp(64px,13vw,220px)/.8 var(--disp);letter-spacing:-.05em;font-stretch:80%;white-space:nowrap;pointer-events:none;color:var(--r-tinta)}
+#cores .rotulo-cor{position:absolute;left:var(--pad);bottom:clamp(110px,16vh,170px);z-index:6;width:min(300px,30vw)}
+#cores .rotulo-cor .olho{display:flex;gap:14px;align-items:center}
+#cores .rotulo-cor .olho::before,#cores .rotulo-cor .olho::after{content:"";width:40px;height:1.5px;background:currentColor}
+#cores .rotulo-cor .nome-cor{font:700 clamp(18px,1.6vw,24px)/1.25 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:10px;will-change:transform,opacity}
+#cores .rotulo-cor .frutas{font-size:14px;margin-top:6px;opacity:.8;will-change:transform,opacity}
+#cores .controles{position:absolute;left:0;right:0;bottom:clamp(20px,4vh,38px);z-index:7;display:flex;justify-content:center;align-items:center;gap:10px;padding:0 var(--pad);flex-wrap:wrap}
+#cores .seta{width:52px;height:52px;border-radius:16px;border:2px solid currentColor;display:grid;place-items:center;transition:background .25s,color .25s}
+#cores .seta:hover{background:var(--r-tinta);color:var(--r-fundo)}
+#cores .seta svg{width:22px;height:22px}
+#cores .quero{height:52px;padding:0 24px;border-radius:16px;background:var(--r-tinta);color:var(--r-fundo);font-weight:800;font-size:15px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:10px;transition:transform .35s var(--mola)}
+#cores .quero:active{transform:scale(.95)}
+#cores .bolinhas{display:flex;gap:7px;margin:0 6px}
+#cores .bolinhas button{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--r-tinta);opacity:.55;transition:transform .3s var(--mola),opacity .3s}
+#cores .bolinhas button[aria-current="true"]{opacity:1;transform:scale(1.3)}
+#cores .foto-tag{right:var(--pad);top:clamp(92px,13vh,140px);z-index:6}
+
+/* ============ TECNOLOGIA AFRO-INDÍGENA ============ */
+#raiz{position:relative;background:var(--azul-noite);color:#fff;padding:clamp(100px,16vh,190px) var(--pad);overflow:hidden}
+#raiz .grafismo{position:absolute;inset:0;pointer-events:none;opacity:.5}
+#raiz .grafismo path{fill:none;stroke:var(--manga);stroke-width:1.4;vector-effect:non-scaling-stroke}
+#raiz .conteudo{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:end}
+#raiz blockquote{font:800 clamp(40px,5.6vw,100px)/.95 var(--disp);letter-spacing:-.04em;font-stretch:85%}
+#raiz blockquote .it{color:var(--manga)}
+#raiz cite{display:block;margin-top:24px;font-style:normal;font-size:14px;opacity:.7;letter-spacing:.06em}
+#raiz .pilares{display:grid;gap:14px}
+.pilar{border-radius:22px;padding:22px 24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;will-change:transform}
+.pilar .bola{width:54px;height:54px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.pilar .bola svg{width:26px;height:26px;stroke:#0b1640;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pilar{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.pilar h3{font:800 22px/1.05 var(--disp);letter-spacing:-.02em}
+.pilar p{font-size:14px;opacity:.78;margin-top:4px}
+#raiz .evento{margin-top:clamp(60px,10vh,110px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:34px;border-top:1px solid rgba(255,255,255,.18)}
+#raiz .evento h3{font:800 clamp(26px,2.6vw,42px)/1 var(--disp);letter-spacing:-.03em;max-width:18em}
+#raiz .evento p{opacity:.75;margin-top:8px;max-width:34em}
+
+/* ============ PEDIDO ============ */
+#pedido{background:var(--creme);padding:clamp(90px,14vh,160px) var(--pad)}
+#pedido .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:start}
+#pedido h2{font:800 clamp(42px,5vw,88px)/.9 var(--disp);letter-spacing:-.04em;font-stretch:85%}
+#pedido .sub{margin:18px 0 30px;max-width:28em}
+.monta{display:grid;gap:22px}
+.monta fieldset{border:0}
+.monta legend{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:46px;padding:0 16px;border-radius:99px;border:2px solid var(--tinta);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s,transform .35s var(--mola)}
+.chip i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+.chip[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.chip:active{transform:scale(.95)}
+.qtd{display:inline-flex;align-items:center;border:2px solid var(--tinta);border-radius:99px;height:46px}
+.qtd button{width:46px;height:42px;font-size:22px;font-weight:700}
+.qtd output{min-width:34px;text-align:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.monta .add{justify-self:start;height:54px;padding:0 26px;border-radius:99px;background:var(--azul);color:#fff;font-weight:800;transition:transform .35s var(--mola)}
+.monta .add:active{transform:scale(.95)}
+/* comanda: casquinha de papel */
+.comanda{background:#fff;border-radius:28px;padding:28px;box-shadow:0 30px 70px rgba(11,22,64,.14);position:relative;overflow:hidden}
+.comanda::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--manga) 0 20%,var(--morango) 0 40%,var(--amora) 0 60%,var(--melancia) 0 80%,var(--limao) 0)}
+.comanda h3{font:800 26px/1 var(--disp);letter-spacing:-.02em;margin:8px 0 16px;display:flex;justify-content:space-between;align-items:baseline}
+.comanda h3 small{font:600 13px var(--sans);opacity:.55;letter-spacing:.04em}
+.comanda ul{list-style:none;min-height:110px;display:grid;gap:8px;align-content:start}
+.comanda li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--creme);font-weight:600;animation:entra .5s var(--mola)}
+@keyframes entra{from{transform:translateY(12px) scale(.96);opacity:0}}
+.comanda li i{width:22px;height:22px;border-radius:50%;background:var(--c)}
+.comanda li button{width:30px;height:30px;border-radius:50%;font-size:18px;opacity:.6}
+.comanda li button:hover{opacity:1;background:#fff}
+.comanda .vazio{opacity:.55;font-size:15px;padding:18px 4px}
+.comanda .campo{display:grid;gap:6px;margin-top:16px}
+.comanda .campo span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.comanda .campo input,.comanda .campo select{height:48px;border-radius:14px;border:2px solid #e3dccd;padding:0 14px;font:inherit;background:#fff;color:inherit}
+.comanda .campo input:focus,.comanda .campo select:focus{outline:none;border-color:var(--azul)}
+.comanda .previa{margin-top:16px;padding:14px;border-radius:14px;background:#e9f9ef;font-size:14px;white-space:pre-wrap;line-height:1.45;border:1px dashed #6cc58a;color:#173a24}
+.comanda .enviar{margin-top:16px;width:100%;justify-content:center}
+.comanda .enviar[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+/* ============ VISITE (onda que revela a praia) ============ */
+#visite{position:relative;height:220vh;background:var(--creme)}
+#visite .palco{position:sticky;top:0;height:100svh;overflow:hidden}
+#visite .foto{position:absolute;inset:0;clip-path:url(#onda-clip);-webkit-clip-path:url(#onda-clip)}
+#visite .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);will-change:transform}
+#visite .cartao{position:absolute;right:var(--pad);bottom:clamp(24px,6vh,60px);width:min(440px,calc(100% - 2*var(--pad)));background:var(--azul);color:#fff;border-radius:28px;padding:28px;box-shadow:0 30px 80px rgba(4,26,87,.4);will-change:transform,opacity}
+#visite .cartao h2{font:800 clamp(34px,3.4vw,54px)/.92 var(--disp);letter-spacing:-.04em;font-stretch:85%}
+#visite .cartao address{font-style:normal;margin:14px 0 18px;opacity:.92}
+#visite .cartao .nota{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:18px}
+#visite .cartao .nota .estrelas{color:var(--manga);letter-spacing:2px}
+#visite .cartao .linha{display:flex;flex-wrap:wrap;gap:10px}
+#visite .cartao .btn-linha{color:#fff;height:48px}
+#visite .cartao .btn-zap{height:48px}
+#visite .titulo-praia{position:absolute;left:var(--pad);top:clamp(90px,14vh,150px);color:#fff;font:800 clamp(48px,8vw,150px)/.85 var(--disp);letter-spacing:-.05em;font-stretch:80%;text-shadow:0 4px 40px rgba(4,26,87,.35)}
+#visite .titulo-praia .it{display:block;font-size:.62em;letter-spacing:-.02em}
+#visite .foto-tag{left:var(--pad);bottom:clamp(24px,6vh,60px)}
+
+/* ============ FIM: letras que derretem ============ */
+#fim{background:var(--azul);color:#fff;padding:clamp(80px,12vh,140px) var(--pad) 40px;overflow:hidden;position:relative}
+#fim .chamada{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,8vh,90px)}
+#fim .chamada h2{font:800 clamp(36px,4.4vw,76px)/.92 var(--disp);letter-spacing:-.04em;font-stretch:85%;max-width:12em}
+#fim .derrete{display:flex;justify-content:center;font:800 clamp(88px,17vw,300px)/.8 var(--disp);letter-spacing:-.05em;font-stretch:80%;user-select:none}
+#fim .derrete .l{position:relative;display:inline-block}
+#fim .derrete .pingo{position:absolute;top:62%;width:.13em;border-radius:0 0 99px 99px;background:currentColor;transform-origin:top;transform:scaleY(var(--d,0));height:var(--h,1em)}
+#fim .derrete .pingo::after{content:"";position:absolute;left:50%;bottom:-.06em;width:.17em;height:.17em;border-radius:50%;background:inherit;transform:translateX(-50%)}
+#fim .derrete .l:nth-child(1){color:var(--manga)}#fim .derrete .l:nth-child(2){color:var(--morango)}#fim .derrete .l:nth-child(3){color:#fff}#fim .derrete .l:nth-child(4){color:var(--melancia)}#fim .derrete .l:nth-child(5){color:var(--limao)}
+#fim .creditos{margin-top:clamp(120px,18vh,200px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.72;border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+#fim .creditos a{text-decoration:underline;text-underline-offset:3px}
+
+/* botão flutuante */
+.flutua{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:110;transition:transform .5s var(--expo),opacity .4s;box-shadow:0 14px 34px rgba(4,26,87,.3)}
+.flutua.escondido{transform:translateY(140%);opacity:0;pointer-events:none}
+/* cursor */
+.cursor{position:fixed;left:0;top:0;z-index:400;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--cur,#fff);mix-blend-mode:difference;pointer-events:none;transition:width .3s var(--expo),height .3s var(--expo),margin .3s var(--expo);display:none}
+@media (hover:hover) and (pointer:fine){.cursor{display:block}}
+.cursor.grande{width:64px;height:64px;margin:-32px 0 0 -32px}
+
+/* ============ CELULAR ============ */
+@media (max-width:820px){
+  .selo{left:50%;top:clamp(84px,14svh,120px);transform:translateX(-50%);width:clamp(150px,42vw,210px)}
+  .selo svg{width:clamp(70px,19vw,96px)}
+  .topo-txt{left:var(--pad);right:var(--pad);width:auto;bottom:clamp(20px,4svh,40px)}
+  .topo-txt h1{font-size:clamp(38px,11vw,64px)}
+  .topo-txt p{margin:12px 0 18px;font-size:16px}
+  .fatos{display:none}
+  .dica{top:auto;bottom:calc(100% - clamp(84px,14svh,120px) - clamp(150px,42vw,210px)/.6 - 50px)}
+  #fruta .cap{left:var(--pad);right:var(--pad);top:clamp(80px,12svh,110px);transform:none;width:auto}
+  #fruta .cap h2{font-size:clamp(34px,10vw,52px)}
+  #fruta .cap p{display:none}
+  #fruta .etapas{top:auto;bottom:clamp(64px,10svh,90px);right:auto;left:var(--pad);flex-direction:row;gap:12px;transform:none}
+  #fruta .etapas li span{display:none}
+  #fruta .estado{left:auto;right:var(--pad);transform:none;bottom:clamp(68px,10.5svh,94px)}
+  #fruta .estado .barra{width:70px}
+  #fruta .foto-tag{top:clamp(74px,10svh,92px);bottom:auto}
+  #cores .cab{right:var(--pad);top:clamp(76px,11svh,100px)}
+  #cores .cab p{display:none}
+  #cores .rotulo-cor{left:0;right:0;width:auto;text-align:center;bottom:clamp(96px,14svh,130px)}
+  #cores .rotulo-cor .olho{justify-content:center}
+  #cores .titulo-cor{bottom:clamp(150px,22svh,200px);font-size:clamp(60px,21vw,120px)}
+  #cores .foto-tag{display:none}
+  #cores .bolinhas{order:-1;width:100%;justify-content:center;margin-bottom:6px}
+  #raiz .conteudo{grid-template-columns:minmax(0,1fr)}
+  #pedido .grade{grid-template-columns:minmax(0,1fr)}
+  #visite .titulo-praia{font-size:clamp(46px,14vw,80px)}
+  .nav .pill .txt{display:none}
+  .nav .so-cel{display:inline}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#pedido">Pular para o pedido</a>
+
+<!-- abertura: o contorno do selo se desenha pelo carregamento real -->
+<div id="abertura" aria-hidden="true">
+  <svg viewBox="0 0 1020 1200"><path class="contorno" id="ab-contorno"/><path class="cheio" id="ab-cheio"/></svg>
+  <div class="carga olho"><b id="ab-pct">0%</b>misturando as cores</div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="marca-mini" href="#topo" aria-label="Sabor da Cor, início"><svg viewBox="0 0 1020 1200" aria-hidden="true"><path class="marca-path" fill="#fff"/></svg><span>Sabor da Cor</span></a>
+  <div class="acoes">
+    <a class="pill" href="#cores"><span class="txt">Escolher pela cor</span><span aria-hidden="true" class="so-cel">Cores</span></a>
+    <a class="pill" href="#pedido" id="nav-pedido"><span class="txt">Pedido</span><i id="nav-qtd">0</i></a>
+  </div>
+</header>
+
+<main>
+<!-- 01 · TOPO -->
+<section id="topo" aria-label="Sabor da Cor">
+  <canvas id="sorvete" aria-label="Sorvete de frutas em faixas de cor. Arraste o dedo para mexer." role="img"></canvas>
+  <div class="veu"></div>
+  <div class="selo" id="selo" aria-hidden="true">
+    <svg viewBox="0 0 1020 1200"><path class="marca-path"/></svg>
+    <div class="nome">SABOR<br>da COR<small>sorveteria</small></div>
+  </div>
+  <div class="dica" id="dica" aria-hidden="true"><span class="dedo"></span>arraste pra mexer o sorvete</div>
+  <div class="topo-txt">
+    <h1><span class="m"><span>A cor vem</span></span><span class="m"><span>da <span class="it">fruta.</span></span></span></h1>
+    <p>Sorvetes de frutas e paletas sem açúcar na Gonzaguinha, em São Vicente. Saúde e qualidade numa casquinha.</p>
+    <div class="linha">
+      <a class="btn btn-zap" data-zap="topo" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.1z"/></svg>Pedir no WhatsApp</a>
+      <a class="btn btn-linha" href="#cores">Escolher pela cor</a>
+    </div>
+  </div>
+  <div class="fatos"><span><b>★ 5,0</b> no Google</span><span>Gonzaguinha · São Vicente</span><span>Paletas sem açúcar</span></div>
+</section>
+
+<!-- 02 · MANIFESTO -->
+<section id="manifesto">
+  <svg class="espiral-fundo" viewBox="0 0 1020 1200" aria-hidden="true"><path class="marca-path"/></svg>
+  <p class="olho">Sabor da Cor</p>
+  <p class="frase" id="frase">Aqui a cor do sorvete não sai de um vidrinho. Sai da <span class="it">manga,</span> do <span class="it">morango,</span> da <span class="it">amora.</span> Se é amarelo, é porque a fruta é amarela.</p>
+</section>
+
+<!-- 03 · DA FRUTA À PALETA -->
+<section id="fruta" aria-label="Da fruta à paleta">
+  <div class="palco">
+    <canvas id="particulas" aria-hidden="true"></canvas>
+    <div class="cap">
+      <p class="olho" id="fr-olho">01 · Manga</p>
+      <h2><span class="m"><span id="fr-titulo">A fruta</span></span><span class="m"><span class="it" id="fr-sub">vira a cor.</span></span></h2>
+      <p>Role devagar: cada pedacinho de cor da fruta viaja até virar o sorvete. Sem corante no caminho.</p>
+    </div>
+    <ol class="etapas" id="fr-etapas">
+      <li style="--cor:var(--manga)"><i></i><span>Manga</span></li>
+      <li style="--cor:var(--morango)"><i></i><span>Morango</span></li>
+      <li style="--cor:var(--amora)"><i></i><span>Amora</span></li>
+      <li style="--cor:var(--melancia)"><i></i><span>Melancia</span></li>
+    </ol>
+    <div class="estado" aria-hidden="true"><span id="fr-estado">fruta</span><span class="barra"><i id="fr-barra"></i></span></div>
+    <span class="foto-tag">Fotos ilustrativas</span>
+  </div>
+</section>
+
+<!-- 04 · RÓTULO -->
+<section id="rotulo" aria-label="O que não entra no sorvete">
+  <div class="palco">
+    <div class="etiqueta">
+      <div class="topo-et"><h2>Ingredientes</h2><span>rótulo de um sorvete<br>qualquer, de mercado</span></div>
+      <p class="ingr" id="ingr"><span class="x">corante artificial,</span><span class="x">aromatizante,</span><span class="x">estabilizante,</span><span class="x">emulsificante,</span><span class="x">espessante,</span><span class="x">gordura vegetal,</span><span class="x">conservante,</span><span class="fica"><b>fruta.</b></span></p>
+      <div class="rodape-et"><span>Sorvete sem aditivos.</span><em>Receita de cada sabor: pergunte no balcão.</em></div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" id="faixa" aria-hidden="true"><div class="gd-marquee-trilho">
+  <span><i style="--c:var(--manga)"></i>amarelo manga</span><span><i style="--c:var(--morango)"></i>vermelho morango</span><span><i style="--c:var(--amora)"></i>roxo amora</span><span><i style="--c:var(--limao)"></i>verde limão</span><span><i style="--c:var(--melancia)"></i>rosa melancia</span><span><i style="--c:var(--coco)"></i>branco coco</span>
+</div></div>
+
+<!-- 05 · RODA DAS CORES -->
+<section id="cores" aria-label="Escolha pela cor">
+  <div class="ondas"></div>
+  <div class="roda-bg" id="roda-bg"></div>
+  <div class="anel" id="anel" aria-hidden="true"></div>
+  <div class="titulo-cor" id="titulo-cor" aria-hidden="true">AMARELO</div>
+  <div class="vinheta"></div>
+  <div class="cab"><h2>Escolha<br>pela <span class="it">cor.</span></h2><p>Arraste a roda. A cor que você escolher vai pro pedido, e a casa diz quais sabores dessa cor tem hoje.</p></div>
+  <div class="rotulo-cor" aria-live="polite"><p class="olho">a cor</p><p class="nome-cor" id="nome-cor">Amarelo</p><p class="frutas" id="frutas-cor">manga, maracujá, abacaxi…</p></div>
+  <div class="controles">
+    <button class="seta" id="cor-ant" aria-label="Cor anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="bolinhas" id="bolinhas" role="group" aria-label="Cores"></div>
+    <button class="quero" id="quero"><span>Quero essa cor</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="seta" id="cor-prox" aria-label="Próxima cor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <span class="foto-tag">Fotos ilustrativas</span>
+</section>
+
+<!-- 06 · RAIZ -->
+<section id="raiz" aria-label="Tecnologia afro-indígena">
+  <svg class="grafismo" id="grafismo" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="conteudo">
+    <div>
+      <blockquote><span class="m"><span>Sorvete sem</span></span><span class="m"><span>aditivos é</span></span><span class="m"><span class="it">tecnologia</span></span><span class="m"><span class="it">afro-indígena.</span></span></blockquote>
+      <cite>— Sabor da Cor, na Feira Preta Ocupa SP</cite>
+    </div>
+    <div class="pilares">
+      <div class="pilar" style="--c:var(--limao)"><span class="bola"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><div><h3>Saúde e qualidade</h3><p>O que a casa coloca em primeiro lugar, logo na apresentação.</p></div></div>
+      <div class="pilar" style="--c:var(--manga)"><span class="bola"><svg viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0"/><path d="M6 10h12l-6 11z"/></svg></span><div><h3>Sorvetes de frutas</h3><p>A fruta dá o sabor e dá a cor.</p></div></div>
+      <div class="pilar" style="--c:var(--melancia)"><span class="bola"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="13" rx="5"/><path d="M12 16v5"/></svg></span><div><h3>Paletas sem açúcar</h3><p>Pra quem quer sobremesa sem açúcar.</p></div></div>
+    </div>
+  </div>
+  <div class="evento">
+    <div><h3>Leve a Sabor da Cor pro seu evento.</h3><p>A casa já leva o sorvete pra feiras e bazares da Baixada. Conte a data e o lugar pelo WhatsApp.</p></div>
+    <a class="btn btn-zap" data-zap="evento" href="#" target="_blank" rel="noopener">Chamar pra um evento</a>
+  </div>
+</section>
+
+<!-- 07 · PEDIDO -->
+<section id="pedido" aria-label="Monte seu pedido">
+  <div class="grade">
+    <div>
+      <h2>Monte seu<br><span class="it">pedido.</span></h2>
+      <p class="sub">Escolha o jeito e a cor. A mensagem sai pronta pro WhatsApp da casa, perguntando os sabores do dia.</p>
+      <div class="monta">
+        <fieldset><legend>Jeito</legend><div class="chips" id="ch-jeito">
+          <button class="chip" aria-pressed="true" data-v="paleta">Paleta</button>
+          <button class="chip" aria-pressed="false" data-v="paleta sem açúcar">Paleta sem açúcar</button>
+          <button class="chip" aria-pressed="false" data-v="sorvete no copinho">Sorvete no copinho</button>
+          <button class="chip" aria-pressed="false" data-v="sorvete na casquinha">Casquinha</button>
+        </div></fieldset>
+        <fieldset><legend>Cor</legend><div class="chips" id="ch-cor"></div></fieldset>
+        <fieldset><legend>Quantidade</legend><div class="qtd"><button id="q-menos" aria-label="Menos">−</button><output id="q-n">1</output><button id="q-mais" aria-label="Mais">+</button></div></fieldset>
+        <button class="add" id="add">Pôr no pedido</button>
+      </div>
+    </div>
+    <div class="comanda" id="comanda">
+      <h3>Seu pedido <small id="c-total">0 itens</small></h3>
+      <ul id="c-lista"><li class="vazio" style="display:block;background:none;animation:none">Nada ainda. Escolha um jeito e uma cor.</li></ul>
+      <label class="campo"><span>Seu nome</span><input id="c-nome" autocomplete="given-name" placeholder="Como te chamamos?"></label>
+      <label class="campo"><span>Como vai ser?</span><select id="c-modo"><option value="retirar aí na Gonzaguinha">Vou retirar na loja</option><option value="saber se vocês entregam">Quero saber se entregam</option></select></label>
+      <div class="previa" id="c-previa" aria-live="polite"></div>
+      <a class="btn btn-zap enviar" id="c-enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Mandar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · VISITE -->
+<section id="visite" aria-label="Onde fica">
+  <div class="palco">
+    <div class="foto"><img src="img/praia-sorvete.webp" alt="Dois potes de sorvete num muro de frente para o mar (foto ilustrativa)" loading="lazy"></div>
+    <h2 class="titulo-praia">Pé na areia,<span class="it">sorvete na mão.</span></h2>
+    <div class="cartao" id="cartao">
+      <h2>Na Gonzaguinha.</h2>
+      <address>Av. Embaixador Pedro de Toledo, 507<br>Gonzaguinha · São Vicente · SP · 11320-440</address>
+      <div class="nota"><span class="estrelas" aria-hidden="true">★★★★★</span><span>5,0 no Google</span></div>
+      <div class="linha">
+        <a class="btn btn-zap" data-zap="visite" href="#" target="_blank" rel="noopener">Perguntar o horário</a>
+        <a class="btn btn-linha" href="https://www.google.com/maps/search/?api=1&query=Av.+Embaixador+Pedro+de+Toledo%2C+507+-+Gonzaguinha%2C+S%C3%A3o+Vicente+-+SP" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+    <span class="foto-tag">Foto ilustrativa</span>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="onda-clip" clipPathUnits="objectBoundingBox"><path id="onda-path" d="M0,1 L0,1 L1,1 L1,1 Z"/></clipPath></svg>
+</section>
+</main>
+
+<footer id="fim">
+  <div class="chamada">
+    <h2>Qual é a cor do seu sorvete hoje?</h2>
+    <a class="btn btn-zap" data-zap="fim" href="#" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+  </div>
+  <div class="derrete" id="derrete" aria-label="Sabor da Cor">
+    <span class="l">S</span><span class="l">A</span><span class="l">B</span><span class="l">O</span><span class="l">R</span>
+  </div>
+  <div class="creditos">
+    <span>Sorveteria Sabor da Cor · @sorveteriasabordacor · (11) 98505-9975</span>
+    <span>Fotos ilustrativas (Rawpixel, domínio público) até a casa mandar as dela · Site: GuDev</span>
+  </div>
+</footer>
+
+<a class="btn btn-zap flutua escondido" id="flutua" data-zap="flutua" href="#" target="_blank" rel="noopener" aria-label="Pedir no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Pedir</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script src="js/marca.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/gudev-motion-kit.js"></script>
+<script src="js/sorvete-gl.js"></script>
+<script src="js/particulas.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
