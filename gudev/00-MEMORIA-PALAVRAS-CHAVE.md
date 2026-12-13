@@ -733,3 +733,8 @@ Palavras: zoom infinito, infinite zoom, foto dentro da foto, portal circular, Dr
 ## 13/12/2026: persianas / placa de prismas ("faça mais um site aí pra eu ver")
 O Davi gostou do zoom infinito e pediu mais um. Feito o nº 28 do mapa (Image Shutter Reveal): `gudev/efeitos/persianas/`, padaria fictícia "Seis em Ponto". A tela é uma placa de prismas de 3 faces (outdoor que gira) em CSS 3D; a rolagem gira em fatias da cesta de pão → vitrine → pão na chapa → cesta, legendas que viram como plaquinha, relógio 06:00 → 08:30. Fotos do Commons pela API de busca (`generator=search`, abre daqui) + miniatura 1920 com fila; fachadas com nome de padaria real descartadas. Artifact: https://claude.ai/artifact/BQyCNtavREouEEySMBk2Zh
 Palavras: persianas, placa de prismas, trivision, outdoor que gira, shutter reveal, fatias 3D, padaria, Seis em Ponto, pão francês, pão na chapa, Commons API search.
+
+## 13/12/2026: Sorveteria Sabor da Cor (lead, "não quero menos que o site da Porsche")
+Prints do Radar, do Instagram e do logo. Feito `sites/sabor-da-cor/`: sorvete em fluido no topo, fruta → paleta em partículas, rótulo que risca aditivos, roda das cores (MotionSites Gelatolab), pedido pro WhatsApp que pergunta sabores e preço, onda que revela a praia, SABOR que derrete. Fotos Rawpixel CC0 via Openverse, só ilustrativas. Artifact: https://claude.ai/artifact/WR4BvXGU9C4KYHESrS5CU5. O site de sorveteria de exemplo do Davi não veio.
+Palavras: Sabor da Cor, sorveteria, São Vicente, Gonzaguinha, paleta, sem aditivos, Feira Preta, fruta vira paleta, partículas, sorvete fluido, roda das cores, Gelatolab, Openverse, Rawpixel, potrace.
+

@@ -254,3 +254,9 @@ Template pago da HorizonX que o Davi mandou em zip (licença **pessoal, não com
 - MotionSites: `pottery-spiral` (grátis, lido), `ceramics-portfolio` e `ceramics-shop` (grátis, não lidos), `pottery-studio` (premium).
 - Profitize: nenhuma landing de cerâmica; as que servem pela estrutura são **Nook** (objeto 3D por seção), **Vulto** (peça 3D girando presa à rolagem) e **Veio** (ateliê claro, filme preso).
 - Poly Haven: `ceramic_vase_01..04`, `antique_ceramic_vase_01`, `ceramic_pot`, `jug_01` (CC0). Os brancos (01, 02, 04) funcionam como biscoito pra esmaltar em shader; HDRIs `artist_workshop` e `art_studio` servem de ateliê.
+
+## Sorveteria (13/12/2026, Sabor da Cor)
+- MotionSites **Gelatolab** (grátis, lido): roda de sabores com produto no centro, nome gigante e fundo que troca de cor. Números: quadro 1440×900, R 430, item grande 470 / pequeno 292, parado 1400 ms + giro 500 ms cubic-bezier(.42,0,.58,1).
+- Profitize **Scoopie**, **Purpa** e **Cherry** (só vistos): capítulo por sabor com fundo da cor do produto.
+- Ideia de nicho que funcionou: em sorvete de fruta, **a cor é a prova** (fruta → paleta em partículas, rótulo que risca aditivo).
+
