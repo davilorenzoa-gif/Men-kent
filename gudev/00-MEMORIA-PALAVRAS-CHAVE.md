@@ -713,3 +713,7 @@ Palavras: abertura 911, fantasma do Flow, loader lanterna, volta 360 na rolagem,
 ## 12/12/2026: 911 · Edições 3.3
 O Davi achou a foto do Porsche dentro do "911" (portal) com zoom demais e sem qualidade. Trocada por um quadro do vídeo de cores do Flow ampliado 4x (2560 px), zoom 1,3x → 1,06x, inteira no celular. Artifact atualizado.
 Palavras: portal 911, foto mole, zoom na foto, portal-gt3rs.
+
+## 13/12/2026: o 911 virou a régua
+O Davi pediu que o 911 · Edições seja o modelo de todo site futuro: "desse pra cima, nunca pra baixo". Quer muita animação e pesquisa no Profitize, React Bits, Awwwards ("AnyWords" no áudio) e na internet em todo site. Os 8 itens da régua estão no topo do `03`, com chamada no CLAUDE.md e no documento mestre.
+Palavras: régua 911, modelo de site, desse pra cima, nível mínimo.
