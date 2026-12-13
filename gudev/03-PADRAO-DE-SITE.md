@@ -490,6 +490,10 @@ Prontos pra usar em cliente (ainda não usados). Receitas e números no `16`.
 - **Raio-X por camadas:** faixas da foto que apagam as outras no toque, com etiqueta. Lanche, bolo, piso, colchão, qualquer produto em camadas.
 - **Título que decifra + comanda que acende:** passos presos à rolagem. Diferenciais, horário, como funciona.
 
+### Zoom infinito (13/12/2026, pronto em `gudev/efeitos/zoom-infinito/`, canvas 2D puro)
+- Cada foto nasce num portal circular dentro da anterior e a rolagem mergulha até ela virar a tela; zoom em volta de ponto fixo, sem corte nem fade, e volta rolando pra cima. Régua "Zoom ×" e capítulos letra a letra em scrub.
+- Usar pra história de fora pra dentro: fachada → balcão → produto (oficina, açaí, ótica, arquitetura). Fotos ≥ 1920 px; marcar o ponto onde a próxima nasce. Detalhe no README da pasta.
+
 ### Vitrine de pinos (11/12/2026, pronta em `gudev/efeitos/vitrine-de-pinos/`, JS puro)
 Ideia do template Meridian Runway (HorizonX, zip do Davi com licença pessoal), feita do zero. Ainda não usada em cliente.
 - **Pino que leva a câmera:** pinos numerados em cada parte do produto recortado; o toque aproxima 2,3x (2x no celular) centrando o ponto na mira, com leitura X/Y e nome. Conta: `origin 0 0`, `tx = centroDoPalco − base.left − Z·base.width·x%` (base medida sem transform). Os pinos dividem a escala por `--z` pra não crescer.

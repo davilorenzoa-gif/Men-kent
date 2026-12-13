@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do pé à xícara · zoom infinito (estudo GuDev)</title>
+<meta name="claude:search" content="Estudo de efeito de zoom infinito na rolagem para uma cafeteria fictícia. Ao rolar, a câmera mergulha de uma foto de cafezal para um torrador e dele para uma mesa de prova de café, cada foto nascendo num círculo dentro da anterior, sem corte, e voltando ao cafezal. Fotos reais, tons de café escuro e cobre.">
+<meta name="description" content="Estudo de efeito: zoom infinito na rolagem. Do cafezal à torra e da torra à prova, sem corte.">
+<style>
+/* ===== TROQUE AQUI: cores e fontes ===== */
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic-latin.woff2) format("woff2");font-style:italic;font-weight:300 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--fundo:#140d09;--creme:#f3e9dc;--cobre:#d98a4e;--apagado:rgba(243,233,220,.62)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--fundo)}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--creme);background:var(--fundo);-webkit-font-smoothing:antialiased}
+.serif{font-family:"Newsreader",Georgia,serif}
+
+/* ===== o mergulho: seção alta + palco preso ===== */
+#mergulho{position:relative;height:calc(var(--niveis) * 100svh)}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vinheta{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,6,4,.72),rgba(10,6,4,0) 46%),linear-gradient(to bottom,rgba(10,6,4,.45),rgba(10,6,4,0) 18%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(10,6,4,.5) 100%)}
+
+/* marca + abertura */
+.topo{position:absolute;left:clamp(18px,4vw,48px);right:clamp(18px,4vw,48px);top:clamp(16px,3vw,32px);display:flex;justify-content:space-between;align-items:baseline;z-index:3;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--apagado)}
+.topo b{font-family:"Newsreader",serif;font-weight:600;font-size:20px;letter-spacing:.02em;text-transform:none;color:var(--creme)}
+.abertura{position:absolute;inset:0;display:grid;align-content:start;justify-content:center;text-align:center;z-index:2;pointer-events:none;padding:clamp(70px,13vh,130px) 20px 0}
+.abertura .dica{position:absolute;left:0;right:0;bottom:clamp(26px,5vh,48px)}
+.abertura h1{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(46px,9vw,128px);line-height:.92;letter-spacing:-.02em;text-shadow:0 2px 40px rgba(0,0,0,.45)}
+.abertura h1 i{font-weight:300;color:var(--cobre)}
+.abertura p{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--creme);opacity:.85}
+.seta{display:block;margin:14px auto 0;width:1px;height:44px;background:linear-gradient(var(--creme),transparent);transform-origin:top;animation:seta 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes seta{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* capítulos (scrub: vão e voltam com a rolagem) */
+.capitulo{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(84px,12vh,120px);z-index:2;max-width:min(560px,86vw);pointer-events:none}
+.capitulo .num{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cobre);display:block;margin-bottom:10px}
+.capitulo h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(44px,7.4vw,104px);line-height:.95;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.capitulo h2 .l{display:inline-block;will-change:transform,opacity}
+.capitulo p{margin-top:12px;font-size:clamp(15px,1.3vw,18px);line-height:1.5;color:var(--creme);text-shadow:0 1px 14px rgba(0,0,0,.7);max-width:38ch}
+
+/* régua do zoom */
+.regua{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(24px,4vh,40px);z-index:3;text-align:right;font-variant-numeric:tabular-nums}
+.regua .rot{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--apagado)}
+.regua .val{font-family:"Newsreader",serif;font-size:clamp(26px,3vw,40px);line-height:1}
+.marcas{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.marcas i{width:18px;height:2px;background:rgba(243,233,220,.22);overflow:hidden;position:relative}
+.marcas i::after{content:"";position:absolute;inset:0;background:var(--cobre);transform:scaleX(var(--p,0));transform-origin:left}
+
+/* fim */
+.fim{min-height:100svh;display:grid;place-content:center;text-align:center;padding:80px 24px;gap:22px;background:var(--fundo)}
+.fim h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.02em}
+.fim h2 i{color:var(--cobre);font-weight:300}
+.fim p{color:var(--apagado);max-width:46ch;margin:0 auto;line-height:1.6}
+.botao{justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:var(--creme);color:var(--fundo);font:600 15px "Manrope",sans-serif;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s}
+.botao:hover{transform:translateY(-2px) scale(1.03);background:#fff}
+.botao:focus-visible{outline:2px solid var(--cobre);outline-offset:4px}
+.creditos{font-size:12px;color:rgba(243,233,220,.45);line-height:1.7;max-width:70ch;margin:30px auto 0}
+.creditos a{color:inherit}
+@media (prefers-reduced-motion:reduce){.seta{animation:none}}
+</style>
+</head>
+<body>
+
+<section id="mergulho" aria-label="Do cafezal à xícara, em zoom contínuo">
+  <div class="palco">
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <div class="vinheta"></div>
+    <header class="topo"><b>Curva</b><span>Café de montanha · conceito</span></header>
+    <div class="abertura" id="abertura">
+      <h1>Do pé<br><i>à xícara.</i></h1>
+      <div class="dica"><p>Role para mergulhar</p><span class="seta"></span></div>
+    </div>
+    <div id="capitulos"></div>
+    <div class="regua" aria-hidden="true">
+      <div class="rot">Zoom</div>
+      <div class="val" id="zoom">×1</div>
+      <div class="marcas" id="marcas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fim">
+  <h2>Não tem fim.<br><i>É só café.</i></h2>
+  <p>Cada xícara leva de volta ao pé. Três fotos, uma dentro da outra, sem nenhum corte no caminho.</p>
+  <button class="botao" id="denovo" type="button">Mergulhar de novo ↑</button>
+  <p class="creditos">
+    Estudo de efeito da GuDev (zoom infinito, nº 2 do mapa de 130 efeitos). Marca fictícia.<br>
+    Fotos: “Carmo de Minas MG Brasil · Cafezal”, Josue Marinho, <a href="https://commons.wikimedia.org/wiki/File:Carmo_de_Minas_MG_Brasil_-_Cafezal_-_panoramio.jpg">CC BY 3.0</a> (cortada) ·
+    “A Toper coffee roasting machine”, Robert-brook, <a href="https://commons.wikimedia.org/wiki/File:A_Toper_coffee_roasting_machine.jpg">CC0</a> ·
+    “Coffee Cupping-1”, Visitor7, <a href="https://commons.wikimedia.org/wiki/File:Coffee_Cupping-1.jpg">CC BY-SA 3.0</a>.
+  </p>
+</section>
+
+<script>
+/* ====================================================================
+   ZOOM INFINITO NA ROLAGEM (GuDev, 13/12/2026)
+   Cada foto mora dentro da anterior, num círculo em cima do "ponto de
+   interesse" (fx, fy). A câmera dá zoom em volta de um ponto fixo, de
+   modo que, quando o zoom chega a ×S, o círculo já cobriu a tela inteira
+   e a foto de dentro vira a foto de fora. Nenhum fade, nenhuma troca:
+   é a mesma imagem que cresce. Tudo depende só da posição da rolagem,
+   então rolar pra cima desfaz o caminho.
+   ==================================================================== */
+
+/* ===== TROQUE AQUI ===== */
+const ESCALA = 3.2;            // quanto cada nível é menor que o de fora
+const NIVEIS = 7;              // quantas telas de mergulho (repete as cenas em ciclo)
+const CENAS = [
+  { src: 'img/cafezal.webp',  fx: .47, fy: .50, num: '01 · Origem', titulo: 'O pé',     texto: 'Carmo de Minas, MG. O café começa no alto da serra.' },
+  { src: 'img/torrador.webp', fx: .44, fy: .47, num: '02 · Torra',  titulo: 'A torra',  texto: 'O grão verde entra no tambor. O calor decide o sabor.' },
+  { src: 'img/prova.webp',    fx: .80, fy: .73, num: '03 · Prova',  titulo: 'A prova',  texto: 'Antes de chegar à sua xícara, cada lote é provado.' },
+];
+/* ======================= */
+
+const tela = document.getElementById('tela');
+const ctx = tela.getContext('2d', { alpha: false });
+const secao = document.getElementById('mergulho');
+secao.style.setProperty('--niveis', NIVEIS);
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let W = 0, H = 0, DPR = 1;
+const imgs = CENAS.map(c => { const i = new Image(); i.decoding = 'async'; i.src = c.src; return i; });
+
+/* recorte "cover" de cada foto pra proporção da tela, puxado pro ponto de interesse */
+let recortes = [];
+function calculaRecortes() {
+  const A = W / H, m = 0.5 / ESCALA + 0.035;
+  recortes = imgs.map((im, i) => {
+    const iw = im.naturalWidth || 1, ih = im.naturalHeight || 1;
+    let cw, ch;
+    if (iw / ih > A) { ch = ih; cw = ih * A; } else { cw = iw; ch = iw / A; }
+    const px = CENAS[i].fx * iw, py = CENAS[i].fy * ih;
+    const x0 = Math.min(Math.max(px - cw / 2, 0), iw - cw);
+    const y0 = Math.min(Math.max(py - ch / 2, 0), ih - ch);
+    // ponto de interesse dentro do recorte (0..1), com folga pra o filho caber
+    const cx = Math.min(Math.max((px - x0) / cw, m), 1 - m);
+    const cy = Math.min(Math.max((py - y0) / ch, m), 1 - m);
+    return { x0, y0, cw, ch, cx, cy };
+  });
+}
+
+function redimensiona() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = tela.clientWidth; H = tela.clientHeight;
+  tela.width = Math.round(W * DPR); tela.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.imageSmoothingQuality = 'high';
+  calculaRecortes();
+  pedeQuadro();
+}
+
+/* desenha só o pedaço do quadro (x,y,w,h na tela) que aparece */
+function desenhaFoto(n, x, y, w, h) {
+  const im = imgs[n], r = recortes[n];
+  if (!im.complete || !im.naturalWidth) { ctx.fillStyle = '#2a1c14'; ctx.fillRect(Math.max(x,0), Math.max(y,0), Math.min(w, W), Math.min(h, H)); return; }
+  const ix0 = Math.max(x, 0), iy0 = Math.max(y, 0), ix1 = Math.min(x + w, W), iy1 = Math.min(y + h, H);
+  if (ix1 <= ix0 || iy1 <= iy0) return;
+  const sx = r.x0 + (ix0 - x) / w * r.cw, sy = r.y0 + (iy0 - y) / h * r.ch;
+  const sw = (ix1 - ix0) / w * r.cw, sh = (iy1 - iy0) / h * r.ch;
+  ctx.drawImage(im, sx, sy, sw, sh, ix0, iy0, ix1 - ix0, iy1 - iy0);
+}
+
+const suave = (a, b, t) => { t = Math.min(Math.max((t - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+
+/* nível k (cena k % 3) ocupando o quadro q; f = quanto o filho já cresceu (0..1, pode ser < 0) */
+function desenhaNivel(k, q, f, prof) {
+  const n = k % CENAS.length, r = recortes[n];
+  desenhaFoto(n, q.x, q.y, q.w, q.h);
+  // a foto de fora escurece enquanto o portal cresce (olho vai pro centro e esconde a ampliação)
+  if (f > 0) { ctx.fillStyle = `rgba(12,7,4,${0.42 * suave(0, 1, f)})`; ctx.fillRect(Math.max(q.x,0), Math.max(q.y,0), Math.min(q.w, W), Math.min(q.h, H)); }
+  if (prof >= 4) return;
+  // quadro do filho dentro deste
+  const fw = q.w / ESCALA, fh = q.h / ESCALA;
+  const filho = { x: q.x + r.cx * q.w - fw / 2, y: q.y + r.cy * q.h - fh / 2, w: fw, h: fh };
+  if (fw < 6) return;
+  const cx = filho.x + fw / 2, cy = filho.y + fh / 2;
+  const e = suave(0.25, 1, f);
+  const R = (0.44 * Math.min(fw, fh)) * (1 - e) + (0.5 * Math.hypot(fw, fh) + 2) * e;
+  // sombra em volta do portal (profundidade)
+  const g = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.35);
+  g.addColorStop(0, 'rgba(8,4,2,.55)'); g.addColorStop(1, 'rgba(8,4,2,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.35, 0, Math.PI * 2); ctx.fill();
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+  desenhaNivel(k + 1, filho, f - 1, prof + 1);
+  ctx.restore();
+  // aro de luz quente, some quando o portal vira a tela
+  const a = (1 - e) * 0.9;
+  if (a > 0.01) {
+    ctx.lineWidth = Math.max(1, R * 0.012);
+    ctx.strokeStyle = `rgba(255,214,170,${a})`;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+function desenha(p) {
+  const k0 = Math.min(Math.floor(p), NIVEIS - 1), f = p - k0;
+  const r = recortes[k0 % CENAS.length];
+  // zoom em volta do ponto fixo: em f=1 a vista é exatamente o quadro do filho
+  const z = Math.pow(ESCALA, f);
+  const qx = (r.cx * ESCALA - 0.5) / (ESCALA - 1), qy = (r.cy * ESCALA - 0.5) / (ESCALA - 1);
+  const q = { w: W * z, h: H * z, x: -qx * (1 - 1 / z) * W * z, y: -qy * (1 - 1 / z) * H * z };
+  desenhaNivel(k0, q, f, 0);
+}
+
+/* ===== capítulos: letras que entram e saem pela posição da rolagem ===== */
+const caixa = document.getElementById('capitulos');
+const caps = [];
+for (let k = 0; k < NIVEIS; k++) {
+  const c = CENAS[k % CENAS.length];
+  const el = document.createElement('div');
+  el.className = 'capitulo';
+  el.innerHTML = `<span class="num">${c.num}</span><h2>${[...c.titulo].map(l => `<span class="l">${l === ' ' ? '&nbsp;' : l}</span>`).join('')}</h2><p>${c.texto}</p>`;
+  caixa.appendChild(el);
+  caps.push({ el, letras: [...el.querySelectorAll('.l')], num: el.querySelector('.num'), p: el.querySelector('p') });
+}
+const marcas = document.getElementById('marcas');
+for (let k = 1; k < NIVEIS; k++) marcas.appendChild(document.createElement('i'));
+const tracos = [...marcas.children];
+const zoomEl = document.getElementById('zoom'), abertura = document.getElementById('abertura');
+
+function atualizaTexto(p) {
+  caps.forEach((c, k) => {
+    const d = p - k;                                  // 0 = este nível ocupa a tela
+    const visivel = k === 0 ? d > -0.01 && d < 0.6 && p > 0.12 : d > -0.3 && d < 0.6;
+    c.el.style.visibility = visivel ? 'visible' : 'hidden';
+    if (!visivel) return;
+    const entra = k === 0 ? suave(0.12, 0.3, p) : suave(-0.3, 0.02, d);
+    const sai = suave(0.32, 0.58, d);
+    c.letras.forEach((l, i) => {
+      const t = Math.min(Math.max(entra * 1.5 - i * 0.08, 0), 1) * (1 - sai);
+      l.style.transform = `translate3d(0,${(1 - t) * 0.6}em,0)`;
+      l.style.opacity = t;
+    });
+    const o = entra * (1 - sai);
+    c.num.style.opacity = o; c.p.style.opacity = o;
+    c.p.style.transform = `translate3d(0,${(1 - o) * 14}px,0)`;
+  });
+  const z = Math.pow(ESCALA, p);
+  zoomEl.textContent = '×' + (z < 10 ? z.toFixed(1).replace('.', ',') : Math.round(z).toLocaleString('pt-BR'));
+  tracos.forEach((t, i) => t.style.setProperty('--p', Math.min(Math.max(p - i, 0), 1)));
+  abertura.style.opacity = 1 - suave(0, 0.14, p);
+  abertura.style.transform = `scale(${1 + p * 0.25})`;
+}
+
+/* ===== rolagem → progresso (com inércia leve) ===== */
+let alvo = 0, atual = 0, pedido = 0, ultimo = 0;
+function leRolagem() {
+  const topo = secao.offsetTop, alt = secao.offsetHeight - innerHeight;
+  const t = Math.min(Math.max((scrollY - topo) / alt, 0), 1);
+  alvo = t * (NIVEIS - 1);
+  pedeQuadro();
+}
+function pedeQuadro() { if (!pedido) pedido = requestAnimationFrame(quadro); }
+function quadro(agora) {
+  pedido = 0;
+  const dt = Math.min((agora - (ultimo || agora)) / 1000, 0.05); ultimo = agora;
+  atual = reduz ? alvo : atual + (alvo - atual) * (1 - Math.exp(-dt * 9));
+  if (Math.abs(alvo - atual) < 0.0005) atual = alvo;
+  desenha(atual); atualizaTexto(atual);
+  if (atual !== alvo) pedeQuadro(); else ultimo = 0;
+}
+
+addEventListener('scroll', leRolagem, { passive: true });
+addEventListener('resize', () => { redimensiona(); leRolagem(); });
+imgs.forEach(i => i.addEventListener('load', () => { calculaRecortes(); pedeQuadro(); }));
+document.getElementById('denovo').addEventListener('click', () => scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' }));
+redimensiona(); leRolagem();
+</script>
+</body>
+</html>
