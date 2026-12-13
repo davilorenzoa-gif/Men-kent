@@ -28,6 +28,17 @@ O `sites/911-edicoes/` (versão 3.3) é **o modelo de todo site novo da GuDev**,
 8. **Versões até ficar no nível:** entregar, ouvir o Davi e subir de versão (o 911 foi da 1.0 à 3.3 num dia). Cada reprovação vira lição no `05`.
 Se o site novo ficar abaixo do 911 em algum item, ele não está pronto. Avisar o Davi e dizer o que falta.
 
+## Padrão de motion de estúdio (13/12/2026, prompt "Creative Frontend & Motion Design Standards" do Davi)
+Vale junto com a régua do 911, em todo site e efeito novo. Pensar como dev front sênior + diretor criativo (nível Awwwards, Codrops, lançamento da Apple).
+- **Visual:** autoral, nunca template; hierarquia tipográfica consistente; transições com continuidade (o que sai vira o que entra); microinterações que respondem ao toque; movimento com aceleração e desaceleração orgânicas (mola ou curva, nunca linear).
+- **Tecnologia só a necessária:** GSAP + ScrollTrigger, Lenis (só quando precisar), Three.js/R3F (3D), Motion (interface), WebGL/GLSL (efeito avançado), Canvas (sequência de imagens), SVG/CSS (máscara e microinteração).
+- **Continuidade nunca vira fade:** se o pedido é uma transformação contínua (cor, forma, objeto que vira outro), não trocar por duas imagens com fade. Usar quadros de vídeo, 3D, shader ou máscara.
+- **Zero defeito entre quadros:** sem ghosting (o "fantasma" do Flow no 911), objeto duplicado, corte brusco, deformação involuntária ou salto entre quadros.
+- **Rolagem manda:** efeito ligado à rolagem tem o progresso sincronizado com a posição e volta naturalmente quando a pessoa rola pra cima (scrub, nunca animação que só toca uma vez).
+- **Prioridades:** desempenho (só transform/opacity, 60 fps), acessibilidade (`prefers-reduced-motion`), responsivo e celular.
+- **Antes de mexer:** ler o código que existe e preservar o que já funciona. **Antes de "pronto":** testar a animação no Playwright e corrigir o que travar.
+- **Teste final:** parece feito por estúdio criativo, não por gerador de template? Se não, não está pronto.
+
 ## WOWs já usados (não repetir igual; dá pra se inspirar e variar)
 - **Oleira (12/12/2026, conceito, `sites/oleira`):** barro que sobe no torno com a rolagem (perfil de 56 raios → `LatheGeometry`, bola → cone → aberto → cilindro → vaso, ida e volta); **seu torno**: arrastar na peça alarga/aperta na altura do dedo e a ficha diz o que virou; **mergulhar + segurar pra queimar** (linha do esmalte em gotas, esmalte cru fosco, forno a 1250 °C com cones pirométricos, abre vidrado) num shader só que serve também pros vasos do Poly Haven; espiral do rodapé com peças renderizadas pelo próprio site. Kit: `GD.clickSpark` (barbotina), `GD.reveal`, `GD.scrollWords`.
 - **Pingado (11/12/2026, conceito, `sites/pingado`):** v2: **a rolagem derrama o café** (sequência de 96 quadros do vídeo do Davi presa na tela, estilo Apple, com capítulos que entram e saem nos dois sentidos e fundo esticado das bordas do quadro); **nome do cliente escrito à mão na foto do copo** (vai no pedido); quiz "Qual é o seu café?" que **despeja uma camada no copo em corte** a cada resposta. Rodapé em retícula e leque de avaliações (Profitize grátis). O vídeo num card e o copo 3D em código foram reprovados.

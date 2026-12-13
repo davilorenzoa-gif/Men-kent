@@ -717,3 +717,7 @@ Palavras: portal 911, foto mole, zoom na foto, portal-gt3rs.
 ## 13/12/2026: o 911 virou a régua
 O Davi pediu que o 911 · Edições seja o modelo de todo site futuro: "desse pra cima, nunca pra baixo". Quer muita animação e pesquisa no Profitize, React Bits, Awwwards ("AnyWords" no áudio) e na internet em todo site. Os 8 itens da régua estão no topo do `03`, com chamada no CLAUDE.md e no documento mestre.
 Palavras: régua 911, modelo de site, desse pra cima, nível mínimo.
+
+## 13/12/2026: padrão de motion de estúdio
+O Davi mandou 8 buscas temáticas (TikTok/YouTube: scroll 3D, GSAP, WebGL, Apple scroll, zoom infinito, túnel de imagens, transições na rolagem) e o prompt "Creative Frontend & Motion Design Standards". O prompt virou a seção "Padrão de motion de estúdio" no `03` (logo abaixo da régua do 911); as buscas foram pro `17` (seção 4, TikTok). A lista dos "130 efeitos" citada não veio.
+Palavras: Creative Frontend & Motion Design Standards, padrão de motion, continuidade sem fade, ghosting, scrub reversível, buscas TikTok, image tunnel, infinite zoom, Apple scroll, 130 efeitos.

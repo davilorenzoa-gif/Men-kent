@@ -196,6 +196,11 @@ Todos confirmados pela busca (título + URL). Não assisti. Canal só quando con
 ### TikTok / Instagram / X / Behance
 Não abrem daqui. Os criadores que já chegaram via Davi e funcionam: **@o.yagorocha** (10 efeitos, virou o padrão "site de 10 mil" no `03`), **@textura.eu** e **MotionSites** (Reels de "3D websites"). Busca recomendada no celular: `#creativedeveloper`, `#threejs`, `#gsap`, "awwwards breakdown", e as contas dos estúdios premiados (abeto, OFF+BRAND, LayerTwo, Lusion, Active Theory).
 
+**Buscas temáticas do Davi (13/12/2026).** São termos de pesquisa, não vídeos verificados nem confirmados como virais. Rodar no celular quando precisar de referência:
+- TikTok: "3D Scroll Animation Website", "GSAP Creative Web Design", "WebGL Website Effects", "Claude Code Website Animation", "Apple Style Scroll Animation", "Infinite Zoom Website".
+- YouTube: "Image Tunnel GSAP", "Scroll Image Transitions".
+A mesma pesquisa falava em "130 efeitos" (parte é nome descritivo de técnica, não nome consolidado de animação); a lista não veio na conversa. Se o Davi mandar, conferir com os 32 efeitos da seção 3 e o repertório do `03` antes de registrar.
+
 ---
 
 ## 5. Catálogo de ferramentas (avaliação honesta)
