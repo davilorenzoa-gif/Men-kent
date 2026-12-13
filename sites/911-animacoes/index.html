@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911 · animações do Pinterest, parte 2</title>
+<meta name="claude:search" content="Laboratório de animações com fotos de um 911 em estúdio marrom: card que cresce até a tela cheia, carro que atravessa um título gigante empurrando as letras, volta pelo carro em rolagem horizontal, palavra que troca por etapa e pilha de cards. Estudo de movimentos vistos em vídeos de sites, com os números de cada um no fim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d0a;--bg2:#1c1410;--ink:#f1e8de;--mute:#a1938a;--line:#2d231d;--cobre:#d0905e;--verm:#e0402c;
+  --disp:"Archivo",Impact,sans-serif;--sans:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block}
+.pino{position:sticky;top:0;height:100svh;overflow:hidden}
+.tag{position:absolute;left:24px;bottom:24px;z-index:9;display:inline-flex;gap:.5em;font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.6em .9em;background:rgba(18,13,10,.6);backdrop-filter:blur(6px)}
+.tag b{color:var(--cobre)}
+.big{font-family:var(--disp);font-weight:800;font-stretch:72%;text-transform:uppercase;letter-spacing:-.02em;line-height:.82}
+
+/* 1 · CARD QUE CRESCE (Lassie) */
+#cresce{height:260svh}
+#cresce .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}
+#cresce .t .big{font-size:clamp(48px,12.5vw,240px);white-space:nowrap}
+#cresce .t .big span{display:inline-block;will-change:transform}
+#cresce .t p{position:absolute;left:0;right:0;bottom:14svh;color:var(--mute);font-size:15px}
+#cresce .card{position:absolute;inset:0;z-index:2;will-change:clip-path}
+#cresce .card img{width:100%;height:100%;object-fit:cover;will-change:transform}
+#cresce .leg{position:absolute;left:6vw;bottom:10svh;z-index:3;max-width:30ch;opacity:0}
+#cresce .leg h2{font:800 clamp(36px,5vw,72px)/.9 var(--disp);font-stretch:72%;text-transform:uppercase}
+#cresce .leg p{color:#d9cfc6;margin-top:10px}
+
+/* 2 · CARRO ATRAVESSA O TÍTULO (United Carriers) */
+#passa{height:300svh;background:var(--bg2)}
+#passa .chao{position:absolute;left:0;right:0;top:62%;height:38%;background:linear-gradient(#2a1d16,#120d0a)}
+#passa .titulo{position:absolute;left:0;right:0;top:50%;translate:0 -64%;display:flex;justify-content:center;font-size:clamp(150px,34vw,560px);color:#3a2a21}
+#passa .titulo span{display:block;will-change:transform}
+#passa .carro{position:absolute;left:0;top:62%;width:min(78vw,1100px);translate:0 -86%;will-change:transform}
+#passa .carro img{width:100%}
+#passa .carro::after{content:"";position:absolute;left:6%;right:4%;bottom:-2%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);z-index:-1}
+#passa .vento{position:absolute;inset:0;pointer-events:none}
+#passa .vento i{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(241,232,222,.5));will-change:transform,opacity}
+#passa .txt{position:absolute;right:6vw;top:12svh;text-align:right;max-width:30ch}
+#passa .txt b{display:block;font:800 22px/1 var(--disp);font-stretch:72%;text-transform:uppercase;letter-spacing:.04em;color:var(--cobre)}
+#passa .txt p{color:var(--mute);margin-top:8px}
+
+/* 3 · VOLTA PELO CARRO (rolagem horizontal) */
+#volta{height:420svh}
+#volta .trilho{position:absolute;left:0;top:50%;translate:0 -50%;display:flex;gap:2.4vw;padding-left:8vw;will-change:transform}
+#volta figure{flex:none;width:min(58vw,820px);aspect-ratio:1200/667;border-radius:6px;overflow:hidden;position:relative;transition:filter .4s}
+#volta figure img{width:100%;height:100%;object-fit:cover;will-change:transform}
+#volta figcaption{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--sans);letter-spacing:.14em;color:#e9dfd5}
+#volta .hud{position:absolute;left:8vw;top:10svh;right:8vw;display:flex;justify-content:space-between;align-items:end;gap:24px}
+#volta .hud .big{font-size:clamp(56px,9vw,140px)}
+#volta .hud .big small{font-size:.32em;color:var(--mute);letter-spacing:0;margin-left:.2em}
+#volta .barra{position:absolute;left:8vw;right:8vw;bottom:13svh;height:2px;background:var(--line)}
+#volta .barra i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--cobre);transform-origin:0 50%;transform:scaleX(0)}
+#volta .hud p{color:var(--mute);max-width:28ch;text-align:right}
+
+/* 4 · PALAVRA QUE TROCA POR ETAPA (POUR / PLAY) */
+#etapas{height:340svh}
+#etapas .pino{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;padding:0 6vw;gap:4vw}
+#etapas .palavra{font-size:clamp(72px,12vw,210px);display:flex;height:.92em;line-height:.92}
+#etapas .palavra .slot{display:block;height:.92em;overflow:hidden}
+#etapas .palavra .rolo{display:flex;flex-direction:column;will-change:transform}
+#etapas .palavra .rolo b{display:block;height:.92em;font-weight:inherit;text-align:center}
+#etapas .num{font:500 12px/1 var(--sans);letter-spacing:.14em;color:var(--cobre);margin-bottom:18px}
+#etapas .desc{color:var(--mute);max-width:34ch;margin-top:26px;min-height:4.8em}
+#etapas .fotos{position:relative;height:78svh;border-radius:6px;overflow:hidden}
+#etapas .fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:clip-path,transform}
+
+/* 5 · PILHA DE CARDS (stacked scroll) */
+#pilha{padding:18svh 0 30svh}
+#pilha .cab{width:min(1200px,100% - 48px);margin:0 auto 8svh;display:flex;justify-content:space-between;align-items:end;gap:24px}
+#pilha .cab .big{font-size:clamp(56px,8vw,130px)}
+#pilha .cab p{color:var(--mute);max-width:30ch}
+#pilha .c{position:sticky;width:min(1200px,100% - 48px);margin:0 auto 10svh;aspect-ratio:16/8.4;border-radius:8px;overflow:hidden;transform-origin:50% 0;will-change:transform,filter}
+#pilha .c img{width:100%;height:100%;object-fit:cover}
+#pilha .c div{position:absolute;left:0;right:0;bottom:0;padding:26px 28px;display:flex;justify-content:space-between;align-items:end;background:linear-gradient(transparent,rgba(10,7,5,.8))}
+#pilha .c h3{font:800 clamp(34px,5vw,72px)/.9 var(--disp);font-stretch:72%;text-transform:uppercase}
+#pilha .c span{font:500 12px/1 var(--sans);letter-spacing:.14em;color:var(--cobre)}
+#pilha .tagp{position:relative;left:auto;bottom:auto;margin:0 auto;display:flex;width:max-content}
+
+/* QUADRO */
+.quadro{padding:16svh 0 12svh;border-top:1px solid var(--line)}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.quadro .big{font-size:clamp(48px,7vw,110px);margin:18px 0}
+.quadro .int{color:var(--mute);max-width:64ch;margin-bottom:40px}
+.pill{display:inline-flex;font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.6em .9em}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.item .k{font:700 12px/1.4 var(--sans);color:var(--cobre)}
+.item h3{font:800 30px/1 var(--disp);font-stretch:72%;text-transform:uppercase}
+.item .ref{color:var(--mute);font-size:13px;margin-top:6px}
+.item p{color:#d6ccc3;font-size:14.5px}
+.item code{font:500 12.5px/1.6 ui-monospace,monospace;color:var(--cobre)}
+footer{padding:40px 0;color:#76685f;font-size:12.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:800px){
+  #etapas .pino{grid-template-columns:minmax(0,1fr);align-content:center;gap:4svh}
+  #etapas .fotos{height:42svh;order:-1}
+  #etapas .desc{min-height:6.4em}
+  #volta figure{width:78vw}
+  #volta .hud{flex-direction:column;align-items:start}#volta .hud p{text-align:left}
+  #passa .carro{width:110vw}
+  #passa .txt{left:6vw;right:6vw;text-align:left}
+  #pilha .c{aspect-ratio:4/5}
+  #pilha .cab{flex-direction:column;align-items:start}
+  .item{grid-template-columns:40px minmax(0,1fr)}.item>p,.item>code{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section id="cresce">
+  <div class="pino">
+    <div class="t"><div class="big"><span>Nove</span> <span>onze</span></div><p>Role devagar: a foto sai de dentro do título.</p></div>
+    <div class="card"><img src="img/portal.webp" alt="911 GT3 RS grafite de traseira, num estúdio escuro com faixas de luz no teto"></div>
+    <div class="leg"><h2>Do tamanho de um selo à tela inteira.</h2><p>O card começa pequeno entre as palavras e cresce até virar o fundo.</p></div>
+    <span class="tag"><b>01</b> Lassie · feature scroll</span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="passa">
+  <div class="pino">
+    <div class="chao"></div>
+    <div class="titulo big" aria-label="GT3"><span>G</span><span>T</span><span>3</span></div>
+    <div class="vento" aria-hidden="true"></div>
+    <div class="carro"><img src="img/corte-dir.webp" alt="911 GT3 de perfil, cor tabaco, andando pra direita"></div>
+    <div class="txt"><b>Passou.</b><p>O carro cruza na frente do título, e as letras saem do caminho quando ele chega perto.</p></div>
+    <span class="tag"><b>02</b> United Carriers</span>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="volta">
+  <div class="pino">
+    <div class="hud"><div class="big"><span id="vGrau">0</span><small>°</small></div><p>A rolagem vertical vira um trilho de lado. Dez fotos, uma volta inteira em volta do carro.</p></div>
+    <div class="trilho" id="trilho"></div>
+    <div class="barra"><i id="vBarra"></i></div>
+    <span class="tag"><b>03</b> Top 5 horizontal scroll</span>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="etapas">
+  <div class="pino">
+    <div>
+      <div class="num" id="eNum">01 / 03</div>
+      <div class="palavra big" id="palavra" aria-live="polite"></div>
+      <p class="desc" id="eDesc"></p>
+    </div>
+    <div class="fotos" id="eFotos"></div>
+    <span class="tag"><b>04</b> POUR / PLAY · Grind, Pour, Sip</span>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="pilha">
+  <div class="cab"><div class="big">Em pilha</div><p>Cada card para no topo e o próximo sobe por cima. O de baixo encolhe e escurece, sem sumir.</p></div>
+  <div id="cards"></div>
+  <span class="tag tagp"><b>05</b> Sunny's · Horeca stacked scroll</span>
+</section>
+
+<section class="quadro">
+  <div class="wrap">
+    <span class="pill">Parte 2 · mesmos 48 vídeos do Pinterest · técnicas que ficaram de fora da 1ª</span>
+    <div class="big">O que mais eu aprendi.</div>
+    <p class="int">Fotos do 911 do Davi (Google Flow), com dois perfis recortados por IA. Nada do Pinterest entrou na página: só o movimento, refeito em JavaScript puro. Tudo na rolagem volta quando você sobe.</p>
+    <div id="lista"></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Estudo de animação · Porsche é marca real: só estudo, nunca case · fotos geradas pelo Davi</span><span>GuDev · 13/12/2026</span></div></footer>
+
+<script>
+{
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fx=(p,a,b)=>cl((p-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,3);
+const prog=s=>{const r=s.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const $=id=>document.getElementById(id);
+
+/* 1 · CARD QUE CRESCE */
+const C=$('cresce'),card=C.querySelector('.card'),cimg=card.querySelector('img'),pal=[...C.querySelectorAll('.t .big span')],cleg=C.querySelector('.leg');
+function cresce(p){
+  const t=eio(fx(p,.05,.7)),W=innerWidth,H=innerHeight;
+  const w0=Math.min(W*.2,280),h0=w0*.62;               // selo entre as palavras
+  const ix=lerp((W-w0)/2,0,t),iy=lerp((H-h0)/2,0,t);
+  card.style.clipPath=`inset(${iy}px ${ix}px ${iy}px ${ix}px round ${lerp(6,0,t)}px)`;
+  cimg.style.transform=`scale(${lerp(1.35,1,t)})`;
+  const abre=eo(fx(p,0,.45))*W*.08;                       // as palavras se afastam pra abrir espaço
+  pal[0].style.transform=`translateX(${-abre-w0*.5-8}px)`;pal[1].style.transform=`translateX(${abre+w0*.5+8}px)`;
+  cleg.style.opacity=fx(p,.75,.9);cleg.style.transform=`translateY(${(1-fx(p,.75,.9))*24}px)`;
+}
+
+/* 2 · CARRO ATRAVESSA */
+const P=$('passa'),carro=P.querySelector('.carro'),letras=[...P.querySelectorAll('.titulo span')],vento=P.querySelector('.vento');
+vento.innerHTML=Array.from({length:14},(_,i)=>`<i style="top:${30+Math.random()*40}%;width:${8+Math.random()*18}vw"></i>`).join('');
+const fios=[...vento.children];
+function passa(p){
+  const W=innerWidth,cw=carro.offsetWidth,t=fx(p,.05,.9);
+  const xs=lerp(-cw-40,W+40,t);
+  const vel=Math.abs(p-(P._p??p));P._p=p;
+  carro.style.transform=`translateX(${xs}px) skewX(${-cl(vel*600,0,6)}deg)`;
+  const meio=xs+cw*.5;
+  letras.forEach(l=>{const r=l.getBoundingClientRect(),c=r.left+r.width/2,d=(c-meio)/(cw*.55);
+    const empurra=Math.exp(-d*d)*1;l.style.transform=`translateY(${-empurra*14}%) rotate(${d*-empurra*4}deg)`;
+    l.style.color=empurra>.4?'#5a4234':''});
+  fios.forEach((f,i)=>{const fase=(i*.13+t*3)%1;f.style.transform=`translateX(${lerp(W,-W*.4,fase)}px)`;f.style.opacity=cl(vel*900,0,.8)*(.4+.6*Math.sin(fase*Math.PI))});
+}
+
+/* 3 · VOLTA PELO CARRO */
+const GIRO=['img/giro-0.webp','img/giro-1.webp','img/giro-2.webp','img/giro-3.webp','img/giro-4.webp','img/giro-5.webp','img/giro-6.webp','img/giro-7.webp','img/giro-8.webp','img/giro-9.webp'];
+const V=$('volta'),trilho=$('trilho');
+trilho.innerHTML=Array.from({length:10},(_,i)=>`<figure><img src="${GIRO[i]}" alt="911 visto a ${i*36} graus" loading="lazy"><figcaption>${String(i+1).padStart(2,'0')} · ${i*36}°</figcaption></figure>`).join('');
+const figs=[...trilho.children];
+function volta(p){
+  const max=trilho.scrollWidth-innerWidth+innerWidth*.08,t=fx(p,.04,.96);
+  trilho.style.transform=`translateX(${-t*max}px)`;
+  $('vGrau').textContent=Math.round(t*360);$('vBarra').style.transform=`scaleX(${t})`;
+  const cx=innerWidth/2;figs.forEach(f=>{const r=f.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cx)/innerWidth;f.firstChild.style.transform=`scale(${1.12-cl(d,0,.5)*.2}) translateX(${(r.left+r.width/2-cx)/innerWidth*-6}%)`;f.style.filter=`brightness(${1-cl(d-.15,0,.5)})`});
+}
+
+/* 4 · PALAVRA QUE TROCA POR ETAPA */
+const E=[{w:'FAROL',d:'Quatro pontos de luz no farol. Primeiro o detalhe, depois o carro.',i:'img/e2-farol.webp'},
+ {w:'TABACO',d:'A cor que muda de marrom pra cobre quando a luz bate de lado.',i:'img/e3-tabaco.webp'},
+ {w:'FRENTE',d:'De frente, baixo e largo. A última etapa mostra o carro inteiro.',i:'img/e4-frente.webp'}];
+const N=Math.max(...E.map(e=>e.w.length)),palavra=$('palavra'),fotos=$('eFotos');
+palavra.innerHTML=Array.from({length:N},(_,k)=>`<span class="slot"><span class="rolo">${E.map(e=>`<b>${e.w[k]||'&nbsp;'}</b>`).join('')}</span></span>`).join('');
+const rolos=[...palavra.querySelectorAll('.rolo')];
+fotos.innerHTML=E.map((e,i)=>`<img src="${e.i}" alt="911, etapa ${e.w.toLowerCase()}" style="z-index:${i}">`).join('');
+const fimgs=[...fotos.children];let ultimo=-1;
+function etapas(p){
+  const pos=fx(p,.05,.9)*(E.length-1);                       // 0..2 contínuo
+  rolos.forEach((r,k)=>{const atraso=k*.05,q=cl(pos-atraso,0,E.length-1),base=Math.floor(q),fr=eio(cl((q-base-.35)/.3));
+    r.style.transform=`translateY(${-(base+fr)*0.92}em)`});
+  fimgs.forEach((im,i)=>{if(!i)return;const q=eio(cl((pos-(i-1)-.3)/.45));im.style.clipPath=`inset(${(1-q)*100}% 0 0 0)`;im.style.transform=`scale(${lerp(1.2,1,q)})`});
+  const at=Math.round(pos);if(at!==ultimo){ultimo=at;$('eDesc').textContent=E[at].d;$('eNum').textContent=`0${at+1} / 03`}
+}
+
+/* 5 · PILHA */
+const K=[['Frente','Faróis de quatro pontos e para-choque baixo.','img/close-13.webp'],['Lateral','A linha do teto descendo até a asa.','img/close-14.webp'],['Asa','A asa traseira vista de baixo.','img/close-15.webp'],['Traseira','Lanterna inteira de lado a lado.','img/close-16.webp']];
+$('cards').innerHTML=K.map((k,i)=>`<article class="c" style="top:${12+i*2.2}svh"><img src="${k[2]}" alt="911, ${k[0].toLowerCase()}" loading="lazy"><div><h3>${k[0]}</h3><span>${String(i+1).padStart(2,'0')} · ${k[1]}</span></div></article>`).join('');
+const pcs=[...document.querySelectorAll('#pilha .c')];
+function pilha(){
+  pcs.forEach((c,i)=>{const prox=pcs[i+1];if(!prox){c.style.transform='';c.style.filter='';return}
+    const rc=c.getBoundingClientRect(),rn=prox.getBoundingClientRect();
+    const cobre=cl(1-(rn.top-rc.top)/rc.height);                   // quanto o próximo já subiu por cima
+    c.style.transform=`scale(${1-cobre*.08})`;c.style.filter=`brightness(${1-cobre*.55})`});
+}
+
+const cenas=[[C,cresce],[P,passa],[V,volta],[$('etapas'),etapas]];
+function quadro(){
+  for(const [s,f] of cenas){const r=s.getBoundingClientRect();if(r.bottom<-80||r.top>innerHeight+80)continue;f(prog(s))}
+  pilha();
+  requestAnimationFrame(quadro);
+}
+cenas.forEach(([s,f])=>f(prog(s)));requestAnimationFrame(quadro);
+
+/* QUADRO */
+const Q=[
+ ['01','Card que cresce até a tela','Lassie · feature scroll','A foto começa como um selo entre as duas palavras do título. A rolagem afasta as palavras e recorta cada vez menos a foto, até ela virar o fundo, com um zoom de 135% a 100% por dentro.','260svh · recorte 5–70% · palavras se afastam até 16% da largura'],
+ ['02','Objeto atravessa o título','United Carriers','O carro recortado cruza a tela na frente de um "GT3" gigante. Cada letra mede a distância até o meio do carro e sobe quando ele passa. A velocidade da rolagem entorta o carro e acende fios de vento.','300svh · empurrão = e^(−d²), sobe até 14% · inclinação até 6°'],
+ ['03','Volta pelo carro de lado','Top 5 horizontal scroll','A rolagem pra baixo move um trilho de 10 fotos pro lado. O grau da volta e a barra contam junto; a foto do centro fica mais clara e maior.','420svh · 10 fotos = 360° · 36° por foto'],
+ ['04','Palavra que troca por etapa','POUR / PLAY (Grind · Pour · Sip)','Cada letra é um rolo com as três palavras empilhadas. A rolagem gira os rolos com um pequeno atraso por letra, e a foto nova sobe de baixo cobrindo a anterior.','340svh · atraso 5% por letra · foto entra em 45% de cada etapa'],
+ ['05','Pilha de cards','Sunny\'s · Horeca stacked scroll','Cards presos no topo com 2,2% de altura de diferença. Quando o próximo sobe por cima, o de baixo encolhe 8% e escurece, sem sumir.','position: sticky · escala 1 → 0,92 · brilho 1 → 0,45'],
+];
+$('lista').innerHTML=Q.map(q=>`<div class="item"><span class="k">${q[0]}</span><div><h3>${q[1]}</h3><div class="ref">${q[2]}</div></div><p>${q[3]}</p><code>${q[4]}</code></div>`).join('');
+}
+</script>
+</body>
+</html>
