@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-600.ttf);font-weight:600}
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-400.ttf);font-weight:400}
+@font-face{font-family:IT;src:url(assets/fonts/InterTight-300.ttf);font-weight:300}
+@font-face{font-family:IS;src:url(assets/fonts/InstrumentSerif-Italic.ttf);font-style:italic}
+@font-face{font-family:IS;src:url(assets/fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:JB;src:url(assets/fonts/JetBrainsMono-Regular.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#ov{position:absolute;inset:0;pointer-events:none}
+.ln{text-shadow:0 6px 40px rgba(0,0,0,.75);position:absolute;left:0;right:0;text-align:center;color:#f2efe9;font-family:IT;font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.ln .w{display:inline-block;will-change:transform,opacity,filter}
+.s{font-family:IS;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.o{color:#e8622c}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 48%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.09;mix-blend-mode:overlay}
+#flash{position:absolute;inset:0;opacity:0}
+#bub{position:absolute;opacity:0;transform-origin:0% 100%;font-family:IT;font-weight:500;font-size:34px;color:#111;background:#f5f2ec;padding:20px 28px;border-radius:30px 30px 30px 6px;box-shadow:0 20px 60px rgba(232,98,44,.45);white-space:nowrap}
+#bub small{display:block;font-family:JB;font-size:20px;color:#e8622c;margin-bottom:6px;letter-spacing:.04em}
+#logo{position:absolute;left:50%;top:1400px;width:620px;transform:translateX(-50%);opacity:0}
+#tag{position:absolute;top:1580px;left:0;right:0;text-align:center;font-family:IS;font-style:italic;font-size:76px;color:#f2efe9;opacity:0}
+#cta{position:absolute;top:1710px;left:0;right:0;text-align:center;font-family:JB;font-size:30px;color:#cfc9bf;letter-spacing:.06em;opacity:0}
+#cta b{color:#e8622c;font-weight:400}
+#lbl{position:absolute;top:1720px;left:0;right:0;text-align:center;font-family:JB;font-size:26px;letter-spacing:.12em;color:#d8d2c8;opacity:0}
+#lbl b{color:#e8622c;font-weight:400}
+</style></head><body>
+<canvas id=c width=1080 height=1920></canvas>
+<div id=ov><div id=vig></div><div id=bot style="position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0"></div><canvas id=grain width=540 height=960></canvas><div id=lines></div>
+<div id=bub><small>NOVA MENSAGEM</small>Oi! Achei vocês pelo site.</div>
+<div id=lbl>KATRAKA · ANDRADE · PÉÇAÍ<br><br><b>FEITOS PELA GUDEV</b></div>
+<img id=logo src="assets/logo.png"><div id=tag>Sites que vendem.</div><div id=cta><b>@gudev.ofc</b> &nbsp;·&nbsp; (11) 96465-0141</div>
+<div id=flash></div></div>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module src="film.js"></script>
+</body></html>
