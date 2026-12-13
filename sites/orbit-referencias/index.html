@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT One · estudo de referências</title>
+<meta name="claude:search" content="Página de estudo de um fone de ouvido fictício, ORBIT One, montada a partir de 8 referências de sites de áudio. Tem topo escuro com título serifado, anatomia com linhas apontando as peças, números grandes e troca de acabamento em que a cor cobre a seção. No fim, um quadro mostra de qual referência veio cada decisão. Landing page de produto, moodboard aplicado.">
+<meta name="description" content="Estudo da GuDev: 8 referências de sites de áudio do Pinterest aplicadas numa página só.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0e10; --ink:#e9e6df; --mute:#8b8f94; --line:#26292d;
+  --luz:#5fb4ff; --couro:#6b4a33; --laranja:#ff5a00;
+  --serif:"Newsreader",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.ref{display:inline-flex;align-items:center;gap:.5em;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:.6em .9em}
+.ref b{color:var(--laranja);font-weight:700}
+.ref:hover{border-color:var(--mute);color:var(--ink)}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;mix-blend-mode:difference}
+nav .logo{font:400 20px/1 var(--serif);letter-spacing:.3em}
+nav a.cta{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid}
+
+/* 1 · HERO  (Audix + Fynite) */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;place-items:center}
+.hero .fantasma{position:absolute;inset:auto 0 50% 0;transform:translateY(50%);text-align:center;font:300 clamp(120px,30vw,460px)/.8 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px #3b4046;white-space:nowrap;will-change:transform;user-select:none}
+.hero .foto{position:absolute;inset:0;background:url(img/hero-rotunda-poster.webp) center 60%/cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s cubic-bezier(.2,.7,.2,1),transform 2.4s cubic-bezier(.2,.7,.2,1);
+  -webkit-mask:radial-gradient(60% 70% at 50% 58%,#000 40%,transparent 85%);mask:radial-gradient(60% 70% at 50% 58%,#000 40%,transparent 85%)}
+.pronto .hero .foto{opacity:1;transform:none}
+.hero .txt{position:relative;text-align:center;align-self:start;padding-top:18svh}
+.hero h1{font:300 clamp(40px,6.4vw,92px)/1 var(--serif);letter-spacing:-.02em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.hero h1 span:nth-child(2) i{transition-delay:.12s;font-style:italic;color:#b9b4aa}
+.pronto .hero h1 i{transform:none}
+.hero p{margin:22px auto 0;max-width:34ch;color:var(--mute);font-size:15px}
+.hero .refs{position:absolute;left:24px;bottom:24px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .rolar{position:absolute;right:24px;bottom:28px;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* 2 · SILÊNCIO  (OCRA) */
+.calma{padding:28svh 0 24svh}
+.calma .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:48px}
+.calma h2{font:300 clamp(44px,7vw,110px)/.95 var(--serif);letter-spacing:-.03em}
+.calma h2 em{color:var(--mute)}
+.calma p{max-width:30ch;color:var(--mute)}
+.calma .lado{display:grid;gap:28px;justify-items:start}
+
+/* 3 · ANATOMIA  (Fynite callouts) */
+.anat{position:relative}
+.anat figure{position:relative;width:min(1200px,100%);margin-inline:auto;aspect-ratio:16/9;overflow:hidden}
+.anat figure img{width:100%;height:100%;object-fit:cover}
+.anat svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.anat line{stroke:var(--ink);stroke-width:1;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.2s cubic-bezier(.6,0,.2,1)}
+.anat circle{fill:var(--bg);stroke:var(--luz);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.anat .rot{position:absolute;font:500 12px/1.35 var(--sans);opacity:0;transform:translateY(8px);transition:.6s .9s;max-width:20ch}
+.anat .rot b{display:block;font:400 22px/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:4px;color:var(--ink)}
+.anat .rot{color:var(--mute)}
+.anat.vis line{stroke-dashoffset:0}.anat.vis circle{transform:scale(1)}.anat.vis .rot{opacity:1;transform:none}
+.anat .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.anat h2{font:300 clamp(32px,4vw,56px)/1 var(--serif)}
+
+/* 4 · NÚMEROS  (Volt) */
+.nums{padding:22svh 0 12svh}
+.nums .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.nums .c{padding:28px 20px 32px 0;border-right:1px solid var(--line)}
+.nums .c:last-child{border-right:0}
+.nums .n{font:300 clamp(48px,6vw,96px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums .n small{font-size:.38em;color:var(--mute);margin-left:4px}
+.nums .l{margin-top:10px;color:var(--mute);font-size:14px;max-width:20ch}
+.nums .cab{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:24px}
+.nums h2{font:300 clamp(32px,4vw,56px)/1 var(--serif)}
+.aviso{font-size:12px;color:#5d6166;margin-top:16px}
+
+/* 5 · ACABAMENTOS  (Apple card + Marshall material) */
+.cores{position:relative;overflow:hidden;padding:16svh 0;transition:color .6s}
+.cores .onda{position:absolute;inset:0;z-index:0;pointer-events:none}
+.cores .onda i{position:absolute;inset:0;clip-path:circle(0 at var(--x,50%) var(--y,80%));transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.cores .onda i.on{clip-path:circle(150% at var(--x,50%) var(--y,80%))}
+.cores .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.cores .prod{position:relative;aspect-ratio:1100/618;border-radius:4px;overflow:hidden}
+.cores .prod img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.cores .prod .tinta{position:absolute;inset:0;mix-blend-mode:color;background:var(--tinta,#3a4f66);transition:background .9s}
+.cores .prod .luz{position:absolute;inset:0;mix-blend-mode:soft-light;background:radial-gradient(70% 80% at 30% 20%,rgba(255,255,255,.35),transparent 60%)}
+.cores h2{font:300 clamp(36px,4.6vw,68px)/1 var(--serif);letter-spacing:-.02em}
+.cores .nome{font:italic 300 22px/1 var(--serif);margin:18px 0 6px}
+.cores .desc{color:currentColor;opacity:.7;max-width:34ch;min-height:3.2em}
+.cores .bolas{display:flex;gap:14px;margin:28px 0}
+.cores .bolas button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:var(--c);cursor:pointer;position:relative;transition:transform .3s}
+.cores .bolas button::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid currentColor;opacity:0;transition:.3s}
+.cores .bolas button[aria-pressed=true]::after{opacity:.8}
+.cores .bolas button:hover{transform:scale(1.08)}
+.cores .refs{display:flex;gap:8px;flex-wrap:wrap}
+.cores.claro .ref{border-color:rgba(0,0,0,.2);color:rgba(0,0,0,.55)}
+
+/* 6 · QUADRO DAS REFERÊNCIAS */
+.quadro{padding:20svh 0 14svh;border-top:1px solid var(--line)}
+.quadro .cab{max-width:60ch;margin-bottom:48px}
+.quadro h2{font:300 clamp(36px,5vw,72px)/1 var(--serif);letter-spacing:-.02em;margin:16px 0}
+.quadro .cab p{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:80px}
+.card .num{font:700 11px/1 var(--sans);letter-spacing:.14em;color:var(--laranja)}
+.card h3{font:400 24px/1.05 var(--serif)}
+.card svg{width:100%;aspect-ratio:4/3;background:#121417;border-radius:3px}
+.card svg *{fill:none;stroke:#4a4f55;stroke-width:1.2}
+.card svg .f{fill:#2a2e33;stroke:none}
+.card svg .a{stroke:var(--laranja)}
+.card svg .af{fill:var(--laranja);stroke:none}
+.card dl{display:grid;gap:8px;font-size:13.5px}
+.card dt{font:700 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.card dd{color:#c9c5bd}
+.card .ir{margin-top:auto;font:500 12px/1 var(--sans);color:var(--luz);text-decoration:none}
+.card.fora{opacity:.6}
+
+footer{padding:60px 0 40px;color:#5d6166;font-size:12.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .calma .wrap,.cores .wrap{grid-template-columns:minmax(0,1fr)}
+  .nums .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums .c:nth-child(2){border-right:0}
+  .nums .c:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .nums .c{padding-left:0}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .anat .cab,.nums .cab{flex-direction:column;align-items:start}
+  .anat figure{aspect-ratio:4/5}
+  .anat .rot b{font-size:17px}.anat .rot{font-size:11px;max-width:14ch}
+}
+@media (max-width:540px){.cards{grid-template-columns:minmax(0,1fr)}.hero .refs{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><span class="logo">ORBIT</span><a class="cta" href="#quadro">As referências</a></nav>
+
+<!-- 1 · HERO -->
+<header class="hero" id="topo">
+  <div class="fantasma" aria-hidden="true">ORBIT</div>
+  <div class="foto" role="img" aria-label="Fone ORBIT One flutuando numa rotunda de concreto escura"></div>
+  <div class="txt">
+    <h1><span><i>O silêncio</i></span><span><i>tem forma.</i></span></h1>
+    <p>ORBIT One. Cancelamento ativo, couro de verdade e um anel de luz que mostra o que você está ouvindo.</p>
+  </div>
+  <div class="refs"><a class="ref" href="#r1"><b>01</b> Audix</a><a class="ref" href="#r2"><b>02</b> Fynite Echo</a><a class="ref" href="#r6"><b>06</b> AirPods Max</a></div>
+  <span class="rolar">Role ↓</span>
+</header>
+
+<!-- 2 · CALMA -->
+<section class="calma">
+  <div class="wrap">
+    <h2>Som puro.<br><em>Nada em volta.</em></h2>
+    <div class="lado">
+      <p>Uma frase, muito espaço e nenhum botão disputando atenção. Quando o produto é silêncio, a página também precisa ser.</p>
+      <a class="ref" href="#r3"><b>03</b> OCRA</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · ANATOMIA -->
+<section class="anat" id="anat">
+  <div class="wrap cab"><h2>Cada parte, apontada.</h2><a class="ref" href="#r2"><b>02</b> Fynite Echo</a></div>
+  <figure>
+    <img src="img/detail-5.webp" alt="ORBIT One de três quartos, com o anel de luz azul aceso na concha" loading="lazy">
+    <svg viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="345" y1="95" x2="200" y2="70"/><circle cx="345" cy="95" r="6"/>
+      <line x1="612" y1="445" x2="820" y2="250"/><circle cx="612" cy="445" r="6"/>
+      <line x1="250" y1="400" x2="140" y2="470"/><circle cx="250" cy="400" r="6"/>
+    </svg>
+    <div class="rot" style="left:4%;top:5%"><b>Arco de alumínio</b>escovado, ajuste com clique</div>
+    <div class="rot" style="right:4%;top:30%"><b>Anel de luz</b>muda de cor com o modo de som</div>
+    <div class="rot" style="left:4%;bottom:6%"><b>Almofada de couro</b>espuma com memória</div>
+  </figure>
+</section>
+
+<!-- 4 · NÚMEROS -->
+<section class="nums">
+  <div class="wrap">
+    <div class="cab"><h2>Os números falam baixo.</h2><a class="ref" href="#r5"><b>05</b> Volt</a></div>
+    <div class="grade">
+      <div class="c"><div class="n"><span data-conta="40">0</span><small>h</small></div><p class="l">de bateria com o cancelamento ligado</p></div>
+      <div class="c"><div class="n"><span data-conta="-35">0</span><small>dB</small></div><p class="l">de ruído a menos no metrô</p></div>
+      <div class="c"><div class="n"><span data-conta="10">0</span><small>min</small></div><p class="l">na tomada rendem 5 horas</p></div>
+      <div class="c"><div class="n"><span data-conta="268">0</span><small>g</small></div><p class="l">o peso inteiro, com o couro</p></div>
+    </div>
+    <p class="aviso">Ficha de conceito: a ORBIT é uma marca fictícia da GuDev.</p>
+  </div>
+</section>
+
+<!-- 5 · ACABAMENTOS -->
+<section class="cores" id="cores">
+  <div class="onda" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="prod"><img src="img/jelly-g9.webp" alt="ORBIT One flutuando de frente" loading="lazy"><div class="tinta"></div><div class="luz"></div></div>
+    <div>
+      <h2>Escolha o acabamento.<br>O resto acompanha.</h2>
+      <p class="nome" id="cNome">Grafite</p>
+      <p class="desc" id="cDesc">Alumínio escuro e couro preto. O clássico de estúdio.</p>
+      <div class="bolas" role="group" aria-label="Acabamentos"></div>
+      <div class="refs"><a class="ref" href="#r7"><b>07</b> Apple cards</a><a class="ref" href="#r4"><b>04</b> Marshall</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · QUADRO -->
+<section class="quadro" id="quadro">
+  <div class="wrap">
+    <div class="cab">
+      <span class="ref">Busca no Pinterest · “music audio headphones website design landing page” · 40 pins</span>
+      <h2>De onde veio cada decisão.</h2>
+      <p>Separei 8 das 40 referências. Nenhuma imagem delas está nesta página: de cada uma eu tirei só a ideia e refiz do zero com as fotos do ORBIT. O desenho de cada card é o esqueleto do layout original.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>ORBIT One · conceito GuDev, marca fictícia · fotos geradas pelo Davi no Google Flow</span><span>Estudo de referências · 13/12/2026</span></div></footer>
+
+<script>
+(()=>{
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+requestAnimationFrame(()=>document.body.classList.add('pronto'));
+
+/* fantasma do hero: sobe mais devagar que a página (profundidade) */
+const fant=document.querySelector('.fantasma');
+let tick=false;
+addEventListener('scroll',()=>{if(tick||reduz)return;tick=true;requestAnimationFrame(()=>{const y=scrollY;if(y<innerHeight*1.2)fant.style.transform=`translateY(calc(50% + ${y*.35}px))`;tick=false})},{passive:true});
+
+/* aparecer: anatomia + contadores */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  if(e.target.id==='anat')e.target.classList.add('vis');
+  if(e.target.dataset.conta!==undefined)conta(e.target);
+  io.unobserve(e.target);
+}),{threshold:.35});
+io.observe(document.getElementById('anat'));
+document.querySelectorAll('[data-conta]').forEach(el=>io.observe(el));
+function conta(el){
+  const fim=+el.dataset.conta,t0=performance.now(),d=reduz?0:1400;
+  const f=t=>{const p=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(1-p,4);el.textContent=(fim<0?'−':'')+Math.round(Math.abs(fim)*e);if(p<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+
+/* acabamentos: a cor cobre a seção a partir da bolinha (ref 07) */
+const CORES=[
+  {n:'Grafite',c:'#3a4f66',fundo:'#0c0e10',tx:'#e9e6df',d:'Alumínio escuro e couro preto. O clássico de estúdio.'},
+  {n:'Conhaque',c:'#8a5a3a',fundo:'#2a1d15',tx:'#efe4d6',d:'Couro marrom curtido, costura aparente. O couro é a estrela.'},
+  {n:'Sálvia',c:'#7f9a86',fundo:'#c9d3c8',tx:'#1d2420',d:'Verde acinzentado com couro areia. Calmo de propósito.'},
+  {n:'Coral',c:'#d9776a',fundo:'#f0c9c0',tx:'#2a1715',d:'Coral fosco. Pra quem quer que vejam o fone de longe.'},
+  {n:'Névoa',c:'#9aa3c9',fundo:'#d9dcea',tx:'#191b26',d:'Lavanda clara, alumínio perolado. O mais leve da linha.'}
+];
+const sec=document.getElementById('cores'),onda=sec.querySelector('.onda'),bolas=sec.querySelector('.bolas'),prod=sec.querySelector('.prod');
+let atual=0;
+CORES.forEach((c,i)=>{const b=document.createElement('button');b.style.setProperty('--c',c.c);b.setAttribute('aria-label',c.n);b.setAttribute('aria-pressed',i===0);b.onclick=()=>troca(i,b);bolas.appendChild(b)});
+sec.style.background=CORES[0].fundo;
+function troca(i,b){
+  if(i===atual)return;atual=i;const c=CORES[i];
+  bolas.querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));
+  const r=sec.getBoundingClientRect(),q=b.getBoundingClientRect();
+  const camada=document.createElement('i');camada.style.background=c.fundo;
+  camada.style.setProperty('--x',(q.left+q.width/2-r.left)+'px');camada.style.setProperty('--y',(q.top+q.height/2-r.top)+'px');
+  onda.appendChild(camada);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>camada.classList.add('on')));
+  setTimeout(()=>{sec.style.background=c.fundo;[...onda.children].slice(0,-1).forEach(x=>x.remove())},reduz?0:1000);
+  sec.style.color=c.tx;sec.classList.toggle('claro',['Sálvia','Coral','Névoa'].includes(c.n));
+  prod.style.setProperty('--tinta',c.c);
+  document.getElementById('cNome').textContent=c.n;document.getElementById('cDesc').textContent=c.d;
+}
+
+/* quadro das referências: esqueleto de cada layout em SVG */
+const R=[
+ {t:'Audix',vi:'Fundo preto, título serifado centralizado e o fone saindo de baixo da tela.',pg:'Serifa fina e centralizada no topo, produto subindo por baixo do texto.',onde:'#topo',
+  s:'<rect class="f" x="0" y="0" width="160" height="120"/><line x1="50" y1="34" x2="110" y2="34" class="a"/><line x1="40" y1="44" x2="120" y2="44" class="a"/><circle cx="80" cy="120" r="36"/><circle cx="80" cy="120" r="24"/>'},
+ {t:'Fynite Echo',vi:'Nome da marca gigante e apagado atrás do produto + linhas finas apontando as peças.',pg:'"ORBIT" vazado atrás do fone (sobe mais devagar na rolagem) e a seção de anatomia com linhas que se desenham.',onde:'#anat',
+  s:'<text x="8" y="78" font-size="52" font-family="Georgia" class="f" style="fill:#24282c">ECHO</text><circle cx="100" cy="64" r="26"/><line x1="100" y1="40" x2="140" y2="24" class="a"/><circle cx="140" cy="24" r="2.5" class="af"/><line x1="78" y1="80" x2="40" y2="100" class="a"/><circle cx="40" cy="100" r="2.5" class="af"/>'},
+ {t:'OCRA',vi:'Quase nada na tela: "Pure sound. No distractions." e o fone cortado na borda.',pg:'Uma seção só de respiro, sem foto, com a frase grande e um parágrafo curto.',onde:'.calma',
+  s:'<line x1="16" y1="70" x2="70" y2="70" class="a"/><line x1="16" y1="80" x2="62" y2="80" class="a"/><line x1="16" y1="92" x2="44" y2="92"/><path d="M130 10 a40 40 0 0 1 0 100"/>'},
+ {t:'Marshall',vi:'A página inteira no tom do produto: couro marrom, fundo marrom.',pg:'Cada acabamento traz o fundo e o texto da sua cor. O "Conhaque" é o Marshall.',onde:'#cores',
+  s:'<rect x="0" y="0" width="160" height="120" style="fill:#3a2a1e;stroke:none"/><rect x="30" y="30" width="100" height="62" rx="4" style="stroke:#8a5a3a"/><circle cx="58" cy="62" r="18" style="stroke:#8a5a3a"/><line x1="86" y1="54" x2="120" y2="54" class="a"/>'},
+ {t:'Volt',vi:'Grade editorial com números enormes (40h, −35 dB) e legenda curta.',pg:'Quatro números em serifa grande, linhas finas separando, contagem ao entrar na tela.',onde:'.nums',
+  s:'<line x1="0" y1="40" x2="160" y2="40"/><line x1="40" y1="40" x2="40" y2="110"/><line x1="80" y1="40" x2="80" y2="110"/><line x1="120" y1="40" x2="120" y2="110"/><text x="6" y="72" font-size="18" font-family="Georgia" class="af">40</text><text x="46" y="72" font-size="18" font-family="Georgia" class="af">35</text><text x="86" y="72" font-size="18" font-family="Georgia" class="af">10</text>'},
+ {t:'AirPods Max',vi:'Cinza claro, texto fantasma gigante, blocos alternando produto e pessoa.',pg:'O texto fantasma do topo. Os blocos com pessoa ficaram de fora: não temos foto de gente com o fone.',onde:'#topo',
+  s:'<rect x="0" y="0" width="160" height="120" style="fill:#d8d8d8;stroke:none"/><text x="6" y="56" font-size="40" font-family="Arial" style="fill:#c4c4c4;stroke:none">Air</text><path d="M110 20 q20 0 20 30" style="stroke:#999"/><line x1="70" y1="40" x2="100" y2="40" class="a"/>'},
+ {t:'Apple cards (animação)',vi:'Cards coloridos: trocar a cor troca o fone e o fundo juntos.',pg:'A cor nova cobre a seção num círculo que nasce da bolinha tocada, e o fone ganha a mesma cor.',onde:'#cores',
+  s:'<rect x="10" y="24" width="70" height="72" rx="4" style="fill:#7d93b3;stroke:none"/><rect x="82" y="24" width="20" height="72" style="fill:#e8a7a0;stroke:none"/><rect x="104" y="24" width="20" height="72" style="fill:#b9c4b4;stroke:none"/><rect x="126" y="24" width="20" height="72" style="fill:#aab0d8;stroke:none"/><circle cx="45" cy="56" r="18" style="stroke:#fff"/>'},
+ {t:'Soniqo',vi:'Rosto com fone, rosa e preto, linhas ligando às funções.',pg:'Nada. Ficou de fora: o rosa/neon briga com o couro e não temos foto de pessoa. Saber o que não usar também é decisão.',onde:null,
+  s:'<rect x="10" y="14" width="140" height="92" rx="6" style="fill:#1a1015;stroke:none"/><circle cx="80" cy="62" r="22" style="stroke:#c2477a"/><line x1="102" y1="56" x2="130" y2="40" style="stroke:#c2477a"/><line x1="20" y1="34" x2="60" y2="34" style="stroke:#c2477a"/>'}
+];
+document.getElementById('cards').innerHTML=R.map((r,i)=>`
+ <article class="card${r.onde?'':' fora'}" id="r${i+1}">
+  <span class="num">REF ${String(i+1).padStart(2,'0')}</span>
+  <h3>${r.t}</h3>
+  <svg viewBox="0 0 160 120" aria-hidden="true">${r.s}</svg>
+  <dl><dt>O que eu vi</dt><dd>${r.vi}</dd><dt>O que eu peguei</dt><dd>${r.pg}</dd></dl>
+  ${r.onde?`<a class="ir" href="${r.onde.startsWith('#')?r.onde:'#'}" data-alvo="${r.onde}">Ver na página ↑</a>`:''}
+ </article>`).join('');
+document.querySelectorAll('.ir').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.dataset.alvo).scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'})}));
+})();
+</script>
+</body>
+</html>
