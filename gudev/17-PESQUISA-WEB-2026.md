@@ -199,7 +199,7 @@ Não abrem daqui. Os criadores que já chegaram via Davi e funcionam: **@o.yagor
 **Buscas temáticas do Davi (13/12/2026).** São termos de pesquisa, não vídeos verificados nem confirmados como virais. Rodar no celular quando precisar de referência:
 - TikTok: "3D Scroll Animation Website", "GSAP Creative Web Design", "WebGL Website Effects", "Claude Code Website Animation", "Apple Style Scroll Animation", "Infinite Zoom Website".
 - YouTube: "Image Tunnel GSAP", "Scroll Image Transitions".
-A mesma pesquisa falava em "130 efeitos" (parte é nome descritivo de técnica, não nome consolidado de animação); a lista não veio na conversa. Se o Davi mandar, conferir com os 32 efeitos da seção 3 e o repertório do `03` antes de registrar.
+A lista dos 130 efeitos da mesma pesquisa (parte é nome descritivo de técnica) está mapeada no `18-MAPA-130-EFEITOS.md`: o que já temos, onde, e o que falta.
 
 ---
 

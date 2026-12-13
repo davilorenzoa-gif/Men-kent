@@ -23,5 +23,8 @@
 
 Se uma regra mudar nesses arquivos, atualizar a aula junto.
 
+## Mapa geral
+`gudev/18-MAPA-130-EFEITOS.md`: os 130 efeitos com onde já temos cada um e o que falta.
+
 ## Ver funcionando
 `gudev/aprendizados/fusca-lab/`, `gudev/aprendizados/motionsites-lab/`, `gudev/biblioteca-efeitos/`, `gudev/reactbits-knowledge/examples/lab/`, `sites/curva/`, `sites/vereda/`

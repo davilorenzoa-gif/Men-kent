@@ -721,3 +721,7 @@ Palavras: régua 911, modelo de site, desse pra cima, nível mínimo.
 ## 13/12/2026: padrão de motion de estúdio
 O Davi mandou 8 buscas temáticas (TikTok/YouTube: scroll 3D, GSAP, WebGL, Apple scroll, zoom infinito, túnel de imagens, transições na rolagem) e o prompt "Creative Frontend & Motion Design Standards". O prompt virou a seção "Padrão de motion de estúdio" no `03` (logo abaixo da régua do 911); as buscas foram pro `17` (seção 4, TikTok). A lista dos "130 efeitos" citada não veio.
 Palavras: Creative Frontend & Motion Design Standards, padrão de motion, continuidade sem fade, ghosting, scrub reversível, buscas TikTok, image tunnel, infinite zoom, Apple scroll, 130 efeitos.
+
+## 13/12/2026: mapa dos 130 efeitos
+O Davi mandou a lista dos 130 efeitos (rolagem, imagem, cursor, 3D, tipografia, fundo, abertura, interface). Virou o `18-MAPA-130-EFEITOS.md`: 86 já temos (com o site/bloco), 24 parciais, 20 faltam; prioridade dos que faltam: zoom infinito, persianas, cáusticas, velocity skew, galeria cilindro/esfera, page fold.
+Palavras: 130 efeitos, mapa de efeitos, infinite zoom, shutter reveal, water caustics, velocity skew, cylinder gallery, page fold, bento grid, floating dock.
