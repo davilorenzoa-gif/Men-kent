@@ -11,7 +11,7 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 | # | Efeito | Status | Onde / observação |
 |---|---|---|---|
 | 1 | 3D Image Tunnel (túnel de fotos) | ✅ | 911 2.0 (CSS 3D), ORBIT 2.0, Atelier NØR 2.0 (WebGL1) |
-| 2 | Infinite Zoom Scroll | ❌ | candidato: uma foto dentro da outra, sem corte (respeitar "continuidade nunca vira fade") |
+| 2 | Infinite Zoom Scroll | ✅ | `gudev/efeitos/zoom-infinito/` (13/12/2026: foto dentro da foto em portal circular, zoom em ponto fixo, sem corte) |
 | 3 | Parallax Scrolling | ✅ | `biblioteca-efeitos` `parallax-css` |
 | 4 | Horizontal Scroll | ✅ | `galeria-horizontal` (pin só ≥ 901 px) |
 | 5 | Sticky Scroll | ✅ | CURVA (torra), VEREDA 2.0 (estrada), 911 (ficha presa) |
@@ -170,9 +170,9 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 | 130 | Animated SVG Drawing | ✅ | King Lanches (coroa de maionese), Silvani (bico de confeitar) |
 
 ## Resumo
-- **Temos 86 de 130** prontos em algum site ou bloco; 24 parciais; 20 faltam.
+- **Temos 87 de 130** prontos em algum site ou bloco; 24 parciais; 19 faltam (o zoom infinito foi feito em 13/12).
 - **Faltam e valem a pena** (WOW novo pra comércio local, ordem de prioridade):
-  1. **Infinite Zoom Scroll** (2): entrar de foto em foto sem corte. Fachada → balcão → produto.
+  1. ~~Infinite Zoom Scroll~~ (2): **feito**, `gudev/efeitos/zoom-infinito/`.
   2. **Image Shutter Reveal** (28): persianas, a cara da porta de aço de oficina e loja.
   3. **Water Caustics** (108): piscina, açaí/bebida, aquário.
   4. **Velocity Skew + Image Stretch** (8, 27): galerias com peso na rolagem rápida.

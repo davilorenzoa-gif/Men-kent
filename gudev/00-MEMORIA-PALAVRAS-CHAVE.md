@@ -725,3 +725,7 @@ Palavras: Creative Frontend & Motion Design Standards, padrão de motion, contin
 ## 13/12/2026: mapa dos 130 efeitos
 O Davi mandou a lista dos 130 efeitos (rolagem, imagem, cursor, 3D, tipografia, fundo, abertura, interface). Virou o `18-MAPA-130-EFEITOS.md`: 86 já temos (com o site/bloco), 24 parciais, 20 faltam; prioridade dos que faltam: zoom infinito, persianas, cáusticas, velocity skew, galeria cilindro/esfera, page fold.
 Palavras: 130 efeitos, mapa de efeitos, infinite zoom, shutter reveal, water caustics, velocity skew, cylinder gallery, page fold, bento grid, floating dock.
+
+## 13/12/2026: zoom infinito ("monta um site simples pra ver um efeito que você aprendeu")
+Feito o nº 2 do mapa dos 130 (era o 1º da lista do que falta): `gudev/efeitos/zoom-infinito/`, "Do pé à xícara" (Curva fictícia). Cafezal → torrador → prova → cafezal, cada foto num portal circular dentro da anterior, zoom em ponto fixo, sem corte (diferença < 1/255 na troca). Fotos do Commons em 1920 (fila de 25 s; a da prova ampliada 4x com `nitidez_ia.py`, precisou de `pip install onnx`). Arquivo único 1,94 MB com `montar.py` próprio (o `arquivo_unico.py` reduz pra 560 px). Artifact: https://claude.ai/artifact/U7U6yF4BcVhJG3ud4RGem4
+Palavras: zoom infinito, infinite zoom, foto dentro da foto, portal circular, Droste, ponto fixo, do pé à xícara, cafezal, torrador, prova de café.
