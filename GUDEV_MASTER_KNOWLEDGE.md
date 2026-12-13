@@ -126,6 +126,8 @@ Não inventar biblioteca: se não foi testado no repo, dizer "não testado".
 
 ## 8. Padrão de qualidade
 
+**Régua mínima desde 13/12/2026: o 911 · Edições (`sites/911-edicoes/`).** Nenhum site novo sai abaixo dele. Os 8 itens estão no topo do `gudev/03-PADRAO-DE-SITE.md`.
+
 **Técnico** (detalhe no `03` e `06`):
 - Mobile-first; testar 390/768/1024/1440; `html{overflow-x:clip}`; `minmax(0,1fr)` em grid.
 - Animar só `transform` e `opacity`; render de WebGL dorme fora da tela (IntersectionObserver).

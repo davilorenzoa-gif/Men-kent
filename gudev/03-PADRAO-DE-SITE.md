@@ -16,6 +16,18 @@ Os sites em `exemplos/` são o **nível mínimo**. Todo site novo tem que ser ig
   - o 3º interativo (algo que a pessoa usa).
 - Feito para converter: **toda seção leva para o WhatsApp**, com mensagem pronta e personalizada.
 
+## Régua mínima: 911 · Edições (desde 13/12/2026, pedido do Davi)
+O `sites/911-edicoes/` (versão 3.3) é **o modelo de todo site novo da GuDev**, de cliente ou conceito. Regra do Davi: "desse site pra cima, nunca pra baixo". Antes de começar qualquer site, abrir o 911 (README da pasta + artifact https://claude.ai/artifact/8dbA4uBLJCAqRroV1BCDjQ) e conferir se o novo bate cada item abaixo, adaptado ao nicho:
+1. **Abertura que já é cena:** nada de "carregando" genérico. No 911 o loader vira a lanterna do carro e o estúdio acende (vídeo do Flow em quadros). No novo: o carregamento termina dentro do produto do cliente.
+2. **Topo sem atraso:** a troca de imagem leva menos de 1 s, só com transform, pode ser interrompida e as camadas já estão carregadas.
+3. **O produto de verdade em destaque:** 3D real (WebGL2, giro com inércia e pelo celular) ou foto/vídeo real. Nunca desenhado em código.
+4. **A rolagem conta uma história em 6 a 10 momentos, cada um com movimento próprio.** No 911: volta 360 em quadros de vídeo trocando de cor, portal dentro da letra, túnel de fotos, cartas holográficas, ficha presa com mostrador e letras que caem com física no fim.
+5. **Imagem sempre nítida:** pelo menos 2x a largura da tela (ampliar com `nitidez_ia.py`) e zoom de no máximo 1,06x. Nada de foto mole.
+6. **Pesquisa antes de programar:** Profitize (estrutura e gesto), React Bits (kit + MCP), MotionSites (os números), Originkit, Awwwards e vídeos de referência. Mostrar pelo menos 5 referências (`07`) e dizer de qual veio cada efeito.
+7. **Liso no celular e conferido:** QA em 390/768/1024/1440, sem erro, sem estouro de tela, toque e giro do celular funcionando. Licença de todo 3D e foto conferida (o 911 recusou um modelo pirata).
+8. **Versões até ficar no nível:** entregar, ouvir o Davi e subir de versão (o 911 foi da 1.0 à 3.3 num dia). Cada reprovação vira lição no `05`.
+Se o site novo ficar abaixo do 911 em algum item, ele não está pronto. Avisar o Davi e dizer o que falta.
+
 ## WOWs já usados (não repetir igual; dá pra se inspirar e variar)
 - **Oleira (12/12/2026, conceito, `sites/oleira`):** barro que sobe no torno com a rolagem (perfil de 56 raios → `LatheGeometry`, bola → cone → aberto → cilindro → vaso, ida e volta); **seu torno**: arrastar na peça alarga/aperta na altura do dedo e a ficha diz o que virou; **mergulhar + segurar pra queimar** (linha do esmalte em gotas, esmalte cru fosco, forno a 1250 °C com cones pirométricos, abre vidrado) num shader só que serve também pros vasos do Poly Haven; espiral do rodapé com peças renderizadas pelo próprio site. Kit: `GD.clickSpark` (barbotina), `GD.reveal`, `GD.scrollWords`.
 - **Pingado (11/12/2026, conceito, `sites/pingado`):** v2: **a rolagem derrama o café** (sequência de 96 quadros do vídeo do Davi presa na tela, estilo Apple, com capítulos que entram e saem nos dois sentidos e fundo esticado das bordas do quadro); **nome do cliente escrito à mão na foto do copo** (vai no pedido); quiz "Qual é o seu café?" que **despeja uma camada no copo em corte** a cada resposta. Rodapé em retícula e leque de avaliações (Profitize grátis). O vídeo num card e o copo 3D em código foram reprovados.
