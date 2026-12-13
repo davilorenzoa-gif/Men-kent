@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOLA · Gira, pinta, é seu.</title>
+<meta name="claude:search" content="Vitrine espacial de uma loja de tênis fictícia: um tênis 3D sobre um anel de luz âmbar num estúdio escuro, com painéis de vidro flutuando. A pessoa arrasta para girar 360 graus, vira para ver a sola e pinta cada parte (cabedal, detalhes, sola, cadarço) ao vivo. Escolhe a numeração, põe na sacola e fecha o pedido pelo WhatsApp. Lembra um configurador de tênis.">
+<meta name="description" content="SOLA Run: monte seu tênis em 3D, peça por peça, e feche o pedido pelo WhatsApp. Loja fictícia, demonstração da GuDev.">
+<meta name="theme-color" content="#110f0e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110f0e'/%3E%3Cellipse cx='32' cy='40' rx='22' ry='6' fill='none' stroke='%23ffb25e' stroke-width='3'/%3E%3Ctext x='32' y='33' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='20' fill='%23ece6da'%3ES%3C/text%3E%3C/svg%3E">
+<!--
+  SOLA · loja de tênis FICTÍCIA · conceito da GuDev (13/12/2026). Nunca case.
+  Base: método do "Vellum" (MotionSites, turntable-shop, grátis), recriado do zero, sem código, imagem ou vídeo deles.
+  Tênis 3D: "Materials Variants Shoe", Shopify, Khronos glTF Sample Assets, CC BY 4.0 (crédito no rodapé).
+  HDRI: Poly Haven (CC0). Preço "de exemplo". WhatsApp é o da GuDev.
+-->
+<style>
+@font-face{font-family:'Archivo';src:url(fonts/archivo-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono.woff2) format('woff2');font-weight:400 600;font-display:swap}
+:root{
+  --fundo:#110f0e;--fundo2:#1b1816;--osso:#ece6da;--osso2:rgba(236,230,218,.62);--ambar:#ffb25e;
+  --tinta:#ECE6DA;--tinta2:#F0661E;--anel-y:70vh;--anel-x:50vw;
+  --vidro:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 60%,rgba(255,255,255,.07));
+  --curva:cubic-bezier(.22,.8,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--fundo);color:var(--osso)}
+html{overflow-x:clip}
+body{font-family:'Archivo',system-ui,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:.6rem}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+
+/* fundo: brilho quente que pega a cor do cabedal + palavra gigante atrás do tênis */
+.ceu{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(60% 46% at var(--anel-x) calc(var(--anel-y) - 18vh),color-mix(in oklab,var(--tinta) 16%,transparent),transparent 70%),
+   radial-gradient(90% 70% at 50% 40%,#211d1a,var(--fundo) 70%);
+  transition:background 0s}
+.palavra{position:fixed;left:var(--anel-x);top:calc(var(--anel-y) - 30vh);transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+  font-weight:900;font-stretch:125%;font-size:31rem;line-height:.8;letter-spacing:-.04em;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(236,230,218,.09);
+  background:linear-gradient(180deg,color-mix(in oklab,var(--tinta) 22%,transparent),transparent 75%);-webkit-background-clip:text;background-clip:text;
+  opacity:0;transition:opacity 1.2s var(--curva) .2s}
+.pronto .palavra{opacity:1}
+#cena{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:1;display:block;cursor:grab;touch-action:none}
+.girando #cena{cursor:grabbing}
+
+/* quadro de desenho 140 × 78,5 rem (método do Vellum) */
+.quadro{position:fixed;left:50%;top:50%;width:140rem;height:78.5rem;transform:translate(-50%,-50%);z-index:2;pointer-events:none;perspective:1400px}
+.quadro>*{pointer-events:auto}
+
+/* vidro */
+.vidro{position:absolute;border-radius:2.4rem;background:var(--vidro);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.42),0 2.6rem 5rem -2rem rgba(0,0,0,.65);
+  overflow:hidden}
+.vidro::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 68%,rgba(255,255,255,.06) 100%)}
+[data-painel]{--px:0px;--py:0px;--gx:0deg;--gy:0deg;
+  transform:translate3d(var(--px),var(--py),0) rotateX(var(--gx)) rotateY(calc(var(--ry,0deg) + var(--gy))) rotateZ(var(--rz,0deg));
+  will-change:transform;touch-action:none;cursor:grab;
+  opacity:0;translate:0 1.4rem;transition:opacity 1s var(--curva),translate 1s var(--curva)}
+[data-painel].preso{cursor:grabbing}
+.pronto [data-painel]{opacity:1;translate:0 0}
+.pronto .nav{transition-delay:.15s}.pronto .cartao-texto{transition-delay:.3s}.pronto .cartao-monte{transition-delay:.42s}
+.pronto .cartao-compra{transition-delay:.54s}.pronto .tira-vidro{transition-delay:.66s}
+
+/* navegação */
+.nav{left:25.5rem;right:26rem;top:3rem;height:5.3rem;border-radius:5rem;display:flex;align-items:center;padding:0 1.4rem 0 2.6rem;cursor:default}
+.logo{font-weight:800;font-stretch:125%;font-size:2.1rem;letter-spacing:.16em;text-decoration:none}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:3.6rem}
+.links button{font-size:1.05rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:.6rem 0;position:relative;color:var(--osso2);transition:color .3s}
+.links button:hover,.links button[aria-pressed=true]{color:var(--osso)}
+.links button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--curva)}
+.links button:hover::after,.links button[aria-pressed=true]::after{transform:scaleX(1)}
+.btn-sacola{margin-left:auto;width:4rem;height:4rem;display:grid;place-items:center;border-radius:50%;position:relative;transition:background .3s}
+.btn-sacola:hover{background:rgba(255,255,255,.08)}
+.btn-sacola svg{width:2.2rem;height:2.2rem}
+.contador{position:absolute;top:.2rem;right:.1rem;min-width:1.7rem;height:1.7rem;border-radius:1rem;background:var(--osso);color:var(--fundo);font:600 1rem/1.7rem 'Geist Mono',monospace;text-align:center;padding:0 .3rem;scale:0}
+.contador:not(:empty){scale:1}
+.contador.pula{animation:pula .5s var(--curva)}
+@keyframes pula{0%{scale:0}55%{scale:1.35}100%{scale:1}}
+
+/* cartão do texto */
+.cartao-texto{left:15rem;top:19rem;width:31.7rem;height:31rem;--ry:13deg;--rz:-1.2deg;padding:3.4rem 3.2rem}
+.etiqueta{font-size:.95rem;color:var(--ambar);display:flex;align-items:center;gap:.8rem}
+.etiqueta::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--ambar);box-shadow:0 0 1.2rem var(--ambar)}
+.cartao-texto h1{margin-top:2rem;font-weight:700;font-stretch:118%;font-size:4.5rem;line-height:.98;letter-spacing:-.02em}
+.cartao-texto h1 em{font-style:normal;background:linear-gradient(var(--tinta2),var(--tinta2)) no-repeat 0 94%/100% .1em;padding-bottom:.06em}
+.cartao-texto p{margin-top:2rem;font-size:1.55rem;line-height:1.45;color:var(--osso2);max-width:24rem}
+.cartao-texto p span{color:var(--osso);border-bottom:1px solid rgba(236,230,218,.35)}
+.cartao-texto hr{border:0;height:1px;width:9.6rem;background:rgba(236,230,218,.4);margin-top:2.4rem}
+.cartao-texto small{display:block;margin-top:1.2rem;font-size:.85rem;color:rgba(236,230,218,.45)}
+
+/* cartão "monte o seu" */
+.cartao-monte{left:89rem;top:12.5rem;width:32.5rem;height:24rem;--ry:-6deg;padding:2.6rem 2.8rem}
+.cartao-monte.chama{animation:chama .9s var(--curva)}
+@keyframes chama{30%{box-shadow:inset 0 0 0 2px var(--ambar),0 0 4rem -1rem var(--ambar)}}
+.topo-c{display:flex;justify-content:space-between;align-items:baseline}
+.topo-c .mono{font-size:.95rem;color:var(--osso2)}
+.parte-cor{font-weight:600;font-size:1.6rem}
+.abas{position:relative;display:flex;gap:2.1rem;margin-top:1.8rem;border-bottom:1px solid rgba(255,255,255,.14)}
+.aba{font-size:1.25rem;font-weight:500;padding:.5rem 0 1rem;color:var(--osso2);transition:color .3s}
+.aba.on,.aba:hover{color:var(--osso)}
+.sublinha{position:absolute;left:0;bottom:-1px;height:2px;border-radius:2px;background:var(--osso);transition:transform .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1);pointer-events:none}
+.amostras{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:2.4rem}
+.amostra{aspect-ratio:1;border-radius:50%;background:var(--c);position:relative;transition:transform .35s var(--curva);
+  box-shadow:inset 0 -.5rem 1rem rgba(0,0,0,.25),inset 0 .3rem .6rem rgba(255,255,255,.25)}
+.amostra:hover{transform:scale(1.14)}
+.amostra::after{content:"";position:absolute;inset:-.45rem;border-radius:50%;border:2px solid var(--osso);opacity:0;transform:scale(.8);transition:.35s var(--curva)}
+.amostra.on::after{opacity:1;transform:scale(1)}
+.dica-parte{margin-top:2rem;font-size:.9rem;color:rgba(236,230,218,.5)}
+
+/* cartão de compra */
+.cartao-compra{left:92rem;top:40rem;width:31rem;height:24.5rem;--ry:-11deg;--rz:2.2deg;padding:2.6rem 2.8rem}
+.preco{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap}
+.preco b{font-weight:600;font-size:3.4rem;letter-spacing:-.01em}
+.combo{font-size:1.2rem;color:var(--osso2)}
+.preco small{width:100%;font-size:.8rem;color:rgba(236,230,218,.45);margin-top:.2rem}
+.rot{margin-top:1.6rem;font-size:.95rem;color:var(--osso2)}
+.numeros{display:flex;gap:.6rem;margin-top:.9rem}
+.numeros button{flex:1;height:3.4rem;border-radius:2rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:1.25rem;font-weight:500;transition:background .25s,color .25s,box-shadow .25s}
+.numeros button:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.numeros button.on{background:var(--osso);color:var(--fundo)}
+.comprar{margin-top:1.8rem;width:100%;height:4.8rem;border-radius:3rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;gap:1rem;font-size:1.4rem;font-weight:600;letter-spacing:.02em;transition:background .35s,color .35s,transform .2s}
+.comprar:hover{background:rgba(255,255,255,.1)}
+.comprar:active{transform:scale(.98)}
+.comprar.ok{background:var(--osso);color:var(--fundo)}
+.comprar svg{width:2rem;height:2rem}
+
+/* dica e tira de ângulos: presas ao anel (posição vem do 3D) */
+.sob-anel{position:fixed;left:var(--anel-x);top:var(--anel-y);transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.dica{display:flex;align-items:center;gap:1.2rem;white-space:nowrap;margin-top:1.4rem;font-size:1.15rem;color:var(--osso2);transition:opacity .4s}
+.dica svg{width:3.2rem;height:1.6rem}
+.girando .dica,.vendo-sola .dica{opacity:0}
+.carregando{position:fixed;left:var(--anel-x);top:calc(var(--anel-y) - 13rem);transform:translateX(-50%);z-index:3;font-size:1rem;color:var(--osso2);transition:opacity .6s}
+.carregando b{color:var(--ambar);font-weight:500}
+.pousando .carregando,.pronto .carregando{opacity:0}
+.tira-vidro{position:relative;margin-top:1.6rem;height:9.6rem;padding:1.1rem 1.4rem;border-radius:2rem;display:flex;gap:.9rem;pointer-events:auto;cursor:default}
+.tira{display:flex;gap:.9rem}
+.tira button{position:relative;width:6.8rem;height:7.4rem;border-radius:1.3rem;background:rgba(0,0,0,.18);transition:transform .35s var(--curva),box-shadow .35s}
+.tira button:hover{transform:translateY(-.4rem)}
+.tira button.on{box-shadow:inset 0 0 0 2px var(--osso)}
+.tira canvas{width:100%;height:5.8rem;object-fit:contain;display:block}
+.tira span{display:block;font:500 .78rem 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--osso2);margin-top:-.2rem}
+.btn-sola{width:7.4rem;height:7.4rem;border-radius:1.3rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;background:rgba(255,178,94,.12);box-shadow:inset 0 0 0 1px rgba(255,178,94,.45);color:var(--ambar);font-size:1rem;font-weight:600;transition:background .3s}
+.btn-sola:hover{background:rgba(255,178,94,.22)}
+.btn-sola svg{width:2.4rem;height:2.4rem;transition:transform .6s var(--curva)}
+.vendo-sola .btn-sola svg{transform:rotate(180deg)}
+
+/* aviso e gaveta da sacola */
+.aviso{position:fixed;left:50%;top:9.6rem;z-index:20;transform:translate(-50%,calc(-100% - 12rem));padding:1.2rem 2.2rem;border-radius:3rem;background:var(--osso);color:var(--fundo);font-size:1.3rem;font-weight:600;box-shadow:0 1.6rem 3rem -1rem rgba(0,0,0,.6);transition:transform .6s var(--curva);white-space:nowrap;pointer-events:none}
+.aviso.on{transform:translate(-50%,0)}
+.veu{position:fixed;inset:0;z-index:15;background:rgba(8,7,6,.5);opacity:0;pointer-events:none;transition:opacity .5s}
+.sacola-aberta .veu{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;top:1.6rem;right:1.6rem;bottom:1.6rem;width:min(40rem,calc(100vw - 3.2rem));z-index:16;padding:3rem 2.8rem;display:flex;flex-direction:column;
+  transform:translateX(calc(100% + 3rem));transition:transform .7s var(--curva);background:rgba(28,24,22,.72)}
+.sacola-aberta .gaveta{transform:none}
+.gaveta h2{font-weight:700;font-stretch:118%;font-size:2.8rem}
+.gaveta .fechar{position:absolute;top:2.4rem;right:2.4rem;width:4rem;height:4rem;border-radius:50%;font-size:2.2rem;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.itens{list-style:none;margin-top:2.4rem;flex:1;overflow:auto;display:flex;flex-direction:column;gap:1.2rem}
+.itens li{display:flex;gap:1.4rem;align-items:center;padding:1.4rem;border-radius:1.6rem;background:rgba(255,255,255,.05)}
+.itens li.vazio{color:var(--osso2);font-size:1.3rem;background:none;padding:0}
+.itens strong{display:block;font-size:1.4rem;font-weight:600}
+.itens small{display:block;margin-top:.4rem;font-size:1.1rem;color:var(--osso2);line-height:1.4}
+.itens li>div{flex:1}
+.itens li>button{width:3rem;height:3rem;border-radius:50%;font-size:1.8rem;color:var(--osso2)}
+.bolas{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;flex:none}
+.bolas b{width:1.6rem;height:1.6rem;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.zap{margin-top:2rem;height:5.4rem;border-radius:3rem;background:var(--osso);color:var(--fundo);display:flex;align-items:center;justify-content:center;gap:1rem;font-size:1.5rem;font-weight:700;text-decoration:none;transition:transform .2s,opacity .3s}
+.zap:active{transform:scale(.98)}
+.zap.off{opacity:.45}
+.zap svg{width:2.2rem;height:2.2rem}
+.nota{margin-top:1.4rem;font-size:.95rem;color:rgba(236,230,218,.45);line-height:1.5}
+.credito{position:fixed;left:2rem;bottom:1.4rem;z-index:3;font-size:.8rem;color:rgba(236,230,218,.35);max-width:44rem;line-height:1.4}
+.credito a{color:inherit}
+
+/* tablet / janelas mais quadradas */
+[data-modo=medio] .nav{left:4rem;right:4rem}
+[data-modo=medio] .cartao-texto{left:5rem;top:12rem;height:auto;width:30rem;padding:2.6rem}
+[data-modo=medio] .cartao-texto p,[data-modo=medio] .cartao-texto hr,[data-modo=medio] .cartao-texto small{display:none}
+[data-modo=medio] .quadro{width:104rem}
+[data-modo=medio] .cartao-monte{left:auto;right:4rem;top:13rem}
+[data-modo=medio] .cartao-compra{left:auto;right:4rem;top:40rem}
+[data-modo=medio] .credito{max-width:30rem}
+
+/* celular */
+[data-modo=cel] .quadro{inset:0;width:auto;height:auto;transform:none;perspective:none}
+[data-modo=cel] [data-painel]{--ry:0deg!important;--rz:0deg!important;cursor:default}
+[data-modo=cel] .nav{left:max(1.6rem,calc(50% - 30rem));right:max(1.6rem,calc(50% - 30rem));top:calc(1.4rem + env(safe-area-inset-top));height:5.4rem;padding:0 .8rem 0 2rem}
+[data-modo=cel] .links{display:none}
+[data-modo=cel] .cartao-texto{display:none}
+[data-modo=cel] .cartao-monte{left:max(1.6rem,calc(50% - 30rem));right:max(1.6rem,calc(50% - 30rem));width:auto;top:auto;bottom:calc(22rem + env(safe-area-inset-bottom));height:auto;padding:1.8rem 2rem 2rem;border-radius:2.4rem}
+[data-modo=cel] .abas{gap:0;justify-content:space-between}
+[data-modo=cel] .aba{font-size:1.45rem}
+[data-modo=cel] .amostras{gap:1.4rem;margin-top:1.8rem}
+[data-modo=cel] .dica-parte{display:none}
+[data-modo=cel] .topo-c .mono{font-size:1.1rem}
+[data-modo=cel] .cartao-compra{left:max(1.6rem,calc(50% - 30rem));right:max(1.6rem,calc(50% - 30rem));width:auto;top:auto;bottom:calc(1.6rem + env(safe-area-inset-bottom));height:auto;padding:1.6rem 2rem 2rem;border-radius:2.4rem}
+[data-modo=cel] .preco b{font-size:2.6rem}
+[data-modo=cel] .rot{display:none}
+[data-modo=cel] .numeros{margin-top:1rem}
+[data-modo=cel] .numeros button{height:3.8rem;font-size:1.4rem}
+[data-modo=cel] .comprar{margin-top:1.2rem;height:5rem;font-size:1.6rem}
+[data-modo=cel] .tira button{display:none}
+[data-modo=cel] .tira-vidro{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;height:auto;margin-top:.6rem}
+[data-modo=cel] .tira-vidro::before{display:none}
+[data-modo=cel] .btn-sola{width:auto;height:3.8rem;flex-direction:row;padding:0 1.6rem;border-radius:3rem;font-size:1.25rem}
+[data-modo=cel] .btn-sola svg{width:1.8rem;height:1.8rem}
+[data-modo=cel] .dica{font-size:1.3rem;margin-top:1rem}
+[data-modo=cel] .palavra{font-size:16rem}
+[data-modo=cel] .credito{display:none}
+[data-modo=cel] .aviso{top:calc(8rem + env(safe-area-inset-top));font-size:1.35rem}
+[data-modo=cel] .gaveta{top:auto;left:1rem;right:1rem;bottom:1rem;width:auto;height:72vh;transform:translateY(calc(100% + 2rem));border-radius:2.4rem}
+[data-modo=cel] .sacola-aberta .gaveta,.sacola-aberta[data-modo=cel] .gaveta{transform:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body class="carregando-on">
+<div class="ceu" aria-hidden="true"></div>
+<div class="palavra" aria-hidden="true">SOLA</div>
+<canvas id="cena" aria-label="Tênis SOLA Run em 3D. Arraste pra girar; dê dois toques pra ver a sola." role="img"></canvas>
+
+<div class="carregando mono" role="status">Preparando o 360° · <b>0%</b></div>
+
+<main class="quadro">
+  <header class="nav vidro" data-painel="1.3">
+    <a class="logo" href="#" aria-label="SOLA, início">SOLA</a>
+    <nav class="links" aria-label="Vitrine">
+      <button type="button" class="btn-360">Girar 360°</button>
+      <button type="button" class="btn-monte">Monte o seu</button>
+      <button type="button" class="btn-ver-sola" onclick="document.querySelector('.btn-sola').click()">A sola</button>
+    </nav>
+    <button type="button" class="btn-sacola" aria-label="Abrir a sacola">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="contador" aria-live="polite"></span>
+    </button>
+  </header>
+
+  <section class="cartao-texto vidro" data-painel="2.2" aria-label="Sobre o SOLA Run">
+    <span class="etiqueta mono">SOLA Run · nº 01</span>
+    <h1>Gira. Pinta.<br><em>É seu.</em></h1>
+    <p>Malha que respira, cabedal <span data-cor="cab">osso</span> e sola <span data-cor="sol">crua</span>. Feito pra rua, do primeiro passo ao último ônibus.</p>
+    <hr>
+    <small class="mono">Loja fictícia · demonstração GuDev</small>
+  </section>
+
+  <section class="cartao-monte vidro" data-painel="1.6" aria-label="Monte o seu">
+    <div class="topo-c"><span class="mono">Monte o seu · <span class="parte-nome">Cabedal</span></span><span class="parte-cor">Osso</span></div>
+    <div class="abas" role="tablist" aria-label="Parte do tênis"><span class="sublinha" aria-hidden="true"></span></div>
+    <div class="amostras"></div>
+    <p class="dica-parte mono">Escolha a parte, toque na cor. Cada peça pinta na hora.</p>
+  </section>
+
+  <section class="cartao-compra vidro" data-painel="1.9" aria-label="Comprar">
+    <div class="preco"><b>R$ 389</b><span class="combo">Osso · Laranja</span><small class="mono">preço de exemplo</small></div>
+    <p class="rot mono">Numeração</p>
+    <div class="numeros" role="group" aria-label="Numeração"></div>
+    <button type="button" class="comprar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span>Pôr na sacola</span>
+    </button>
+  </section>
+</main>
+
+<div class="sob-anel">
+  <p class="dica mono" aria-hidden="true">
+    <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 4C22 13 10 13 3 6"/><path d="M3 11V6h5"/></svg>
+    Arraste pra girar 360°
+    <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M30 4C22 13 10 13 3 6"/><path d="M3 11V6h5"/></svg>
+  </p>
+  <div class="tira-vidro vidro" data-painel="1.1">
+    <div class="tira" role="group" aria-label="Vistas"></div>
+    <button type="button" class="btn-sola" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/></svg>
+      <span>Ver a sola</span>
+    </button>
+  </div>
+</div>
+
+<div class="aviso" role="status" aria-live="polite"></div>
+<div class="veu"></div>
+<aside class="gaveta vidro" aria-label="Sacola" aria-hidden="true">
+  <h2>Sacola</h2>
+  <button type="button" class="fechar" aria-label="Fechar a sacola">×</button>
+  <ul class="itens"></ul>
+  <a class="zap off" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+    Fechar pelo WhatsApp
+  </a>
+  <p class="nota">O pedido vai montado: modelo, numeração e a cor de cada parte. Loja fictícia: a mensagem vai pra GuDev.</p>
+</aside>
+
+<p class="credito">Tênis 3D: “Materials Variants Shoe”, Shopify, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noopener">Khronos glTF Sample Assets</a>, CC BY 4.0 (cores alteradas). Luz: Poly Haven, CC0. SOLA é uma marca fictícia.</p>
+
+<script src="js/app.js"></script>
+</body>
+</html>
