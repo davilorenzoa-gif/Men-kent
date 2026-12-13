@@ -41,7 +41,7 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 | 25 | Pixel Dissolve | ❌ | shader simples |
 | 26 | Noise Dissolve | ➖ | 911 3.0 (estúdio que queima/reaparece no Kimi); sem bloco pronto |
 | 27 | Image Stretch | ❌ | combina com Velocity Skew |
-| 28 | Image Shutter Reveal | ❌ | persianas; ótimo pra oficina/porta de aço |
+| 28 | Image Shutter Reveal | ✅ | `gudev/efeitos/persianas/` (13/12/2026: placa de prismas de 3 faces que giram em fatias na rolagem) |
 | 29 | Film Strip Transition | ➖ | Drive Burguer ("Em cartaz", película puxada) |
 | 30 | Image Portal | ✅ | 911 2.0 (portal no "911"), ORBIT 2.0 |
 | 31 | Image Slice Transition | ❌ | |
@@ -170,10 +170,10 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 | 130 | Animated SVG Drawing | ✅ | King Lanches (coroa de maionese), Silvani (bico de confeitar) |
 
 ## Resumo
-- **Temos 87 de 130** prontos em algum site ou bloco; 24 parciais; 19 faltam (o zoom infinito foi feito em 13/12).
+- **Temos 88 de 130** prontos em algum site ou bloco; 24 parciais; 18 faltam (zoom infinito e persianas feitos em 13/12).
 - **Faltam e valem a pena** (WOW novo pra comércio local, ordem de prioridade):
   1. ~~Infinite Zoom Scroll~~ (2): **feito**, `gudev/efeitos/zoom-infinito/`.
-  2. **Image Shutter Reveal** (28): persianas, a cara da porta de aço de oficina e loja.
+  2. ~~Image Shutter Reveal~~ (28): **feito**, `gudev/efeitos/persianas/`.
   3. **Water Caustics** (108): piscina, açaí/bebida, aquário.
   4. **Velocity Skew + Image Stretch** (8, 27): galerias com peso na rolagem rápida.
   5. **3D Cylinder/Sphere Gallery** (75, 76): portfólio e cardápio grande.

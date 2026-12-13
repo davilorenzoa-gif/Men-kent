@@ -38,6 +38,7 @@ Como ler a ficha: **Dif.** = dificuldade de implementar (1 fácil a 5 difícil).
 | Storytelling preso | Seção alta + palco sticky + **uma timeline GSAP** guiada pela rolagem | GSAP timeline + ScrollTrigger (`animation: tl, scrub`) sem pin | 3 | médio | igual (sticky) | CURVA "a torra em 12 min" (`sites/curva/src/torra.js`) | quando o conteúdo não tem uma sequência de verdade |
 | Palavras que acendem | Cada palavra acende na rolagem | kit `GD.scrollWords` | 1 | baixo | igual | manifesto | — |
 | Moldura que vira tela cheia | Foto cresce até a tela inteira | kit `GD.scrollExpand` | 2 | baixo | igual | abertura de seção | — |
+| Placa de prismas (persianas) | Fatias da tela são prismas 3D que giram e trocam a foto em fatias | CSS 3D + JS (`gudev/efeitos/persianas/`) | 3 | baixo/médio (36 camadas com transform) | 7 fatias | cardápio, antes/depois, coleção | foto com rosto ou texto importante cortado pelas fatias |
 | Zoom infinito | Foto dentro da foto (portal circular), a rolagem mergulha sem corte e volta | canvas 2D (`gudev/efeitos/zoom-infinito/`) | 3 | médio (canvas por quadro, só o pedaço visível) | igual; fotos ≥ 1920 px | fachada → balcão → produto | fotos pequenas ou sem um ponto natural pra próxima nascer |
 
 ## Mouse
