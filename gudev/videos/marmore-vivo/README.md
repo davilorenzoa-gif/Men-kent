@@ -1,4 +1,17 @@
-# MÁRMORE VIVO (13/12/2026) · 2.0 (14/12/2026, versão principal)
+# MÁRMORE VIVO (13/12/2026) · 3.0 (14/12/2026, versão principal)
+
+## 3.0 — Cada cena leva à outra (14/12/2026, versão principal)
+Pedido do Davi depois da 2.1: tirar o som da estátua rachando, o livro estava longo demais, "uns sons estranhos" e faltava dinamismo e "um encaixe mais coerente entre os clipes, como se um levasse ao outro".
+- `gudev-marmore-vivo-3.mp4` (38 s, 9:16), `gudev-marmore-vivo-3-15s.mp4`, `-3-mix.m4a`, `-3-efeitos.m4a`. O final alternativo continua o da 2.x (`-2-final-alternativo.mp4`).
+- **Transições motivadas** (`projeto/film3.js`):
+  1. A câmera **mergulha no olho** do busto (desfoque radial) e o livro **abre a partir desse zoom** (sai de 1,9x pra 1x).
+  2. Livro com **3,1 s** (era ~5 s): 1º plano das páginas, virada rápida com desfoque lateral pro macro, e **mergulho na dobra escura** entre as folhas.
+  3. Do escuro da dobra **acende o estoico** (a câmera recua com o mesmo desfoque radial).
+  4. **Chicote** (whip pan com desfoque direcional) do estoico pro cérebro, que entra no mesmo movimento.
+  5. A câmera **mergulha nas dobras do cérebro** e **sai da testa do busto**, onde a rachadura começa.
+  6. Pequeno tranco de câmera nos acentos (9,75 / 14,2 / 21 s).
+- **Som novo** (`projeto/audio3.py`): nada sintetizado, nada de estalo de pedra nem clique de caco. Efeitos reais do **Mixkit** (licença grátis, inclusive comercial; os arquivos não entram no repo), presos às transições: túnel no mergulho do olho (1486), whoosh na abertura do livro (1492), páginas correndo e folha virando (1102, 1105, 1101), sucção de ar nos mergulhos (2608), impacto grave quando o estoico acende (563), swoosh no chicote (1464), crescendo sem racha até a quebra (786) + impacto grave (1143), swooshes no voo pelos cacos (1481, 1482, 1468), brilho nas partículas (2350) e impacto de logo (2900). Cama de vento grave (1177) bem baixa. −14 LUFS.
+
 
 ## 2.0 — Reconstrução cinematográfica (brief "PROJETO GUDEV 2.0")
 - `gudev-marmore-vivo-2.mp4`: principal, 38 s, 1080×1920, 30 q/s com desfoque de movimento, ~−14 LUFS.

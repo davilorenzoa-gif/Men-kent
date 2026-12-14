@@ -511,3 +511,9 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - Filmagem 720p horizontal cortada pra 9:16 = 405 px de largura: ampliar 4x com `gudev/ferramentas/nitidez_ia.py` antes (70 quadros ≈ 4 min).
 - Filme com várias cenas no mesmo mundo 3D: cada cena esconde as outras, senão o objeto da próxima aparece ao fundo.
 
+
+## Transição de filme: um plano tem que levar ao outro (14/12/2026, Mármore Vivo 3.0)
+- O Davi sentiu os clipes "soltos" na 2.1 mesmo com cada cena bonita. Corte seco ou fade entre cenas parece slideshow.
+- Regra: toda troca de cena tem um **motivo visual** que continua do outro lado: mergulho num detalhe (olho, dobra, cavidade) que vira o escuro/zoom de onde a cena seguinte sai; chicote (whip pan) com desfoque direcional que entra na próxima no mesmo movimento; sair da cena nova pelo mesmo detalhe onde a anterior terminou.
+- O som segue a transição (túnel no mergulho, swoosh no chicote, impacto na chegada) e precisa ser **real** (Mixkit): ruído sintetizado soa "estranho". Estalo de pedra rachando incomodou: tensão com crescendo + 1 impacto grave resolve melhor.
+- Uma cena filmada (livro) não passa de ~3 s num filme de 38 s.
