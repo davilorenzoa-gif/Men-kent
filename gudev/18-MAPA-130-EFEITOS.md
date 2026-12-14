@@ -180,4 +180,5 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
   6. **Page Fold** (117): cardápio dobrado, folheto, papel de pão.
   7. **Reverse Scroll** (12) e **Text Wave** (93): baratos, bons de preenchimento.
 - **Só com motivo forte:** Particle Network, Gradient Mesh, Aurora, Animated Grid, Glitch, Cursor Chromatic Aberration (cara de template tech).
+- **Vídeo de IA na rolagem, 10 estilos (14/12/2026):** Flame Assembly, Architectural Assembly, Living Print, X-Ray Reveal, Clay World etc. Todos usam a receita do Pingado; o que muda é o vídeo do Flow. Qual serve pra qual nicho em `gudev/aprendizados/10-estilos-3d-rashad.md`.
 - Quando um "falta" for feito, mudar pra ✅ aqui, pôr o bloco na `biblioteca-efeitos/` e registrar o WOW no `03`.
