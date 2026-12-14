@@ -1,4 +1,45 @@
-# MÁRMORE VIVO (13/12/2026)
+# MÁRMORE VIVO (13/12/2026) · 2.0 (14/12/2026, versão principal)
+
+## 2.0 — Reconstrução cinematográfica (brief "PROJETO GUDEV 2.0")
+- `gudev-marmore-vivo-2.mp4`: principal, 38 s, 1080×1920, 30 q/s com desfoque de movimento, ~−14 LUFS.
+- `gudev-marmore-vivo-2-15s.mp4`: corte de 15 s (abertura → estilhaço → assinatura, música de 23,08 a 38,08).
+- `gudev-marmore-vivo-2-final-alternativo.mp4`: final alternativo de 8 s (busto inteiro com kintsugi, luz de cima, "vendem." em ouro atrás).
+- `gudev-marmore-vivo-2-mix.m4a` e `-2-efeitos.m4a` (só efeitos).
+
+### O que estava fraco na 1.0
+1. Abertura: o busto acendia de uma vez; faltava a luz revelando aos poucos e a poeira dando volume.
+2. Livro: era uma foto 2.5D com um clarão roxo; nada de página de verdade.
+3. Estátuas 2.5D trocando a cada 2 s: muitos cortes, cada uma com uma luz diferente, parecia slideshow.
+4. Cérebro: era uma foto; o brief pedia escultura com luz lateral e órbita.
+5. Estilhaço: cacos eram fatias finas da casca (sem volume), todos do mesmo tamanho, saindo juntos; a câmera não atravessava.
+6. Logo: aparecia por cima, sem transição própria.
+
+### Roteiro 2.0 (6 cenas, acentos da música em 9,75 / 14,2 / 18,65 / 23,1 / 27,5 / 32)
+| Tempo | Cena |
+|---|---|
+| 0–7 | **01 Memória:** poeira no escuro, feixe volumétrico acende e revela o busto (scan do Poly Haven), câmera orbita e aproxima com profundidade de campo; mergulho até o olho e escurece. "Há 2.000 anos, quem queria ser *lembrado* virava *estátua.*" |
+| 7–11,97 | **02 Conhecimento:** livro 3D com 14 páginas que dobram de verdade (curvatura por página, viradas escalonadas na batida); câmera recua do papel, orbita e a última página sobe até a lente e vira a transição. "Ou virava *livro.*" |
+| 11,97–15,3 | **03 Presença:** a página sai da lente e revela o estoico no celular (2.5D com profundidade, 3 luzes), arco de câmera, troca de foco no fim. "Hoje, quem quer ser lembrado precisa ser *encontrado.*" |
+| 15,3–18,65 | **04 Inteligência:** cérebro escultural em mármore (feito em código), num pedestal, luz lateral que corre, câmera em órbita. "Uma boa ideia precisa de *vitrine.*" |
+| 18,65–27,5 | **05 Transformação:** rachadura de ouro nasce num ponto e corre pela geometria; no drop o busto se parte em 64 cacos **com volume** (face interna e paredes), tamanhos diferentes, soltando do ponto de origem pra fora, com giro e gravidade; a câmera atravessa a nuvem de cacos. "Pare de ser *estátua.*" |
+| 27,5–38 | **06 Assinatura:** os cacos voltam e as emendas viram kintsugi; o busto se dissolve em brasa e vira 24 mil partículas de ouro que escrevem o logo; um cursor de luz passa revelando o logo nítido (fiel ao PNG), o "_" pisca como cursor. "Sites que vendem." + @gudev.ofc · (11) 96465-0141. |
+
+### Técnicas (`projeto/film2.*`)
+- `film2.js` (Three.js r170, `seek(t)` desenha qualquer quadro; `?modo=alt` = final alternativo), `film2.html` (textos), `render2.js` (Playwright, quadros a 60 q/s → ffmpeg `tmix` = 30 q/s com rastro).
+- `shards.js`: cacos com volume (cada triângulo vira prisma; casca de fora = mármore, de dentro = pedra crua), Voronoi com peso (64 sementes, mais densas perto da origem = cacos menores ali), física no vertex shader (deslocamento, giro, gravidade, atraso pela distância), rachadura e kintsugi desenhados na fronteira das células, dissolução com borda em brasa.
+- `brain.js`: cérebro procedural (esfera bem dividida + ruído de Perlin com domínio torcido; giros = faixas do ruído, fissuras, cerebelo e tronco); oclusão nas cores dos vértices.
+- Profundidade de campo própria (render com textura de profundidade, foca até geometria mexida no shader) + bloom + grão, vinheta, aberração e grade quente.
+- Logo: `logo-pts.json` = 24 mil pontos amostrados do `logo.png` (alfa), ordenados da esquerda pra direita; alvo de cada partícula = ponto da tela "desprojetado" pela câmera.
+- `audio2.py`: mesma base do `audio.py` com os eventos novos (páginas, rachadura, estilhaço, cacos voltando, tilintar, pancada do logo, tique do cursor).
+
+### Pesquisa e limites (dito com honestidade)
+- Consultados: exemplos do Three.js, vitrine do GSAP, API do Poly Haven, pasta "uyyy" do Davi no Pinterest. **Codrops deu 403 e Awwwards não abre daqui**; busca pública do Pinterest precisa de liberação do Davi.
+- Não existem aqui: Blender, Ghost, Muse. Google Flow só o Davi usa. Akool/MotionSites geram vídeo só com plano pago. Tudo foi feito em código (Three.js quadro a quadro).
+- O cérebro é procedural (não é scan); a estátua da cena 3 continua 2.5D (foto com profundidade), não 3D completo.
+
+---
+
+# 1.0 (13/12/2026)
 
 Filme da GuDev, 9:16, **38 s**, na música do vídeo de referência do Davi (slowed, ~108 bpm). Proposta e direção em `PROPOSTA.md`.
 
