@@ -6,6 +6,13 @@
 - `gudev-marmore-vivo-2-final-alternativo.mp4`: final alternativo de 8 s (busto inteiro com kintsugi, luz de cima, "vendem." em ouro atrás).
 - `gudev-marmore-vivo-2-mix.m4a` e `-2-efeitos.m4a` (só efeitos).
 
+### 2.1 (14/12/2026, versão principal): livro e cérebro de verdade
+O Davi achou o livro 3D e o cérebro procedural "muito irreais". Trocados:
+- **Livro:** filmagem real, não mais 3D. Mixkit 17384 "Turning the pages by night" (páginas virando no escuro, ampliada 4x com Real-ESRGAN pro 9:16) + Mixkit 42937 "Pages of a book closing" (vertical 1080, macro das páginas), as duas graduadas em ouro dentro do próprio render (`film2.js`, quadro a quadro). Licença Mixkit: grátis, inclusive comercial; **os clipes não entram no repo** (não pode redistribuir o arquivo). A saída do livro é um mergulho na dobra escura entre as páginas, que vira o escuro de onde a estátua acende.
+- **Cérebro:** modelo anatômico real **"Detailed Human Brain Model (3D)", Johnson J, NIH 3D 3DPX-021161, CC BY** (crédito obrigatório: pôr na legenda do post), em mármore com veios sutis, de perfil, girando no pedestal.
+- Pesquisa: Mixkit (419 clipes de livro), Pexels e Pixabay bloqueados daqui (403), NIH 3D (4 cérebros reais; o de RM com medula é CC BY-SA e pesado). O Pinterest não foi preciso: foto de lá não tem licença e não folheia.
+- Mesma correção: objetos de outras cenas apareciam ao fundo (busto atrás do cérebro, cérebro atrás do estoico): agora cada cena esconde as outras.
+
 ### O que estava fraco na 1.0
 1. Abertura: o busto acendia de uma vez; faltava a luz revelando aos poucos e a poeira dando volume.
 2. Livro: era uma foto 2.5D com um clarão roxo; nada de página de verdade.
@@ -18,9 +25,9 @@
 | Tempo | Cena |
 |---|---|
 | 0–7 | **01 Memória:** poeira no escuro, feixe volumétrico acende e revela o busto (scan do Poly Haven), câmera orbita e aproxima com profundidade de campo; mergulho até o olho e escurece. "Há 2.000 anos, quem queria ser *lembrado* virava *estátua.*" |
-| 7–11,97 | **02 Conhecimento:** livro 3D com 14 páginas que dobram de verdade (curvatura por página, viradas escalonadas na batida); câmera recua do papel, orbita e a última página sobe até a lente e vira a transição. "Ou virava *livro.*" |
+| 7–11,97 | **02 Conhecimento (2.1):** livro de verdade filmado, páginas virando no escuro, graduado em ouro; na batida de 9,75 corta pro macro das páginas e mergulha na dobra escura. "Ou virava *livro.*" |
 | 11,97–15,3 | **03 Presença:** a página sai da lente e revela o estoico no celular (2.5D com profundidade, 3 luzes), arco de câmera, troca de foco no fim. "Hoje, quem quer ser lembrado precisa ser *encontrado.*" |
-| 15,3–18,65 | **04 Inteligência:** cérebro escultural em mármore (feito em código), num pedestal, luz lateral que corre, câmera em órbita. "Uma boa ideia precisa de *vitrine.*" |
+| 15,3–18,65 | **04 Inteligência (2.1):** cérebro anatômico real (NIH 3D) em mármore, de perfil, num pedestal, luz lateral que corre, câmera em órbita. "Uma boa ideia precisa de *vitrine.*" |
 | 18,65–27,5 | **05 Transformação:** rachadura de ouro nasce num ponto e corre pela geometria; no drop o busto se parte em 64 cacos **com volume** (face interna e paredes), tamanhos diferentes, soltando do ponto de origem pra fora, com giro e gravidade; a câmera atravessa a nuvem de cacos. "Pare de ser *estátua.*" |
 | 27,5–38 | **06 Assinatura:** os cacos voltam e as emendas viram kintsugi; o busto se dissolve em brasa e vira 24 mil partículas de ouro que escrevem o logo; um cursor de luz passa revelando o logo nítido (fiel ao PNG), o "_" pisca como cursor. "Sites que vendem." + @gudev.ofc · (11) 96465-0141. |
 

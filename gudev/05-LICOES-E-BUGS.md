@@ -506,3 +506,8 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - **SVG com `width:%` dentro de flex column com `align-items:center` fica 0×0:** a % não tem base. Dar largura fixa (clamp em px/vw).
 - **Imagem `loading=lazy` contada no carregamento da abertura trava em 90%** (ela nunca carrega fora da tela): contar só as que não são lazy.
 
+## Objeto orgânico feito em código parece falso (14/12/2026, Mármore Vivo 2.1)
+- Livro com páginas 3D dobrando e cérebro com ruído procedural foram reprovados ("muito irreais"). Em coisa que todo mundo conhece de perto (papel folheando, cérebro, comida), usar **filmagem real** (Mixkit abre daqui e libera uso comercial) ou **scan/modelo real** (Poly Haven, NIH 3D) e graduar dentro do render pra casar com o resto. Código fica pro que é abstrato (luz, partículas, cacos, interface).
+- Filmagem 720p horizontal cortada pra 9:16 = 405 px de largura: ampliar 4x com `gudev/ferramentas/nitidez_ia.py` antes (70 quadros ≈ 4 min).
+- Filme com várias cenas no mesmo mundo 3D: cada cena esconde as outras, senão o objeto da próxima aparece ao fundo.
+

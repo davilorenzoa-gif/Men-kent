@@ -147,10 +147,24 @@ const coverMat = new T.MeshPhysicalMaterial({ color: 0x2a1a10, roughness: .55, c
 for (const s of [-1, 1]) { const b = new T.Mesh(new T.BoxGeometry(PW, .035, PH), blockMat); b.position.set(BOOK.x + s * PW / 2, BOOK.y - .02, BOOK.z); b.rotation.z = -s * .05; b.castShadow = b.receiveShadow = true; WORLD.add(b);
   const cv = new T.Mesh(new T.BoxGeometry(PW + .02, .012, PH + .03), coverMat); cv.position.set(BOOK.x + s * (PW / 2 + .005), BOOK.y - .043, BOOK.z); cv.rotation.z = -s * .05; WORLD.add(cv); }
 const plB = new T.Mesh(new T.BoxGeometry(1.4, .9, 1.0), plinthMat); plB.position.set(BOOK.x, BOOK.y - .5, BOOK.z); plB.receiveShadow = true; WORLD.add(plB);
+[...pages, plB].forEach(m => m.visible = false); WORLD.children.filter(o => o.geometry && o.geometry.type === 'BoxGeometry' && Math.abs(o.position.z - BZ) < .01).forEach(o => o.visible = false);
 const dustB = dust(2600, BOOK.clone().add(v3(0, .4, 0)), v3(2.4, 1.6, 2), 7);
 const beamB = beam(BOOK.clone().add(v3(.3, 2.6, .5)), BOOK.clone().add(v3(0, -.05, 0)), .03, .55, 0xffd9a8, 0);
 // página gigante que vira na frente da lente (transição B→C)
 const wipePage = new T.Mesh(new T.PlaneGeometry(PW, PH, 36, 1), paperMat); wipePage.visible = false; WORLD.add(wipePage);
+
+
+// ---------- B (2.1): livro de verdade, filmado. Mixkit 17384 "Turning the pages by night" + 42937 "Pages of a book closing" (Mixkit License), graduados pro ouro do filme
+const FT = { uMap: { value: null }, uMono: { value: 1 }, uZoom: { value: 1 }, uO: { value: 0 }, uPan: { value: new T.Vector2() } };
+const footQ = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({ uniforms: FT, depthTest: false, depthWrite: false, fog: false, toneMapped: false,
+  vertexShader: `varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy*2.,0.,1.);}`,
+  fragmentShader: `uniform sampler2D uMap;uniform float uMono;uniform float uZoom;uniform float uO;uniform vec2 uPan;varying vec2 vU;
+  void main(){vec2 uv=(vU-.5)/uZoom+.5+uPan;vec3 c=texture2D(uMap,uv).rgb;
+  float l=mix(dot(c,vec3(.3,.59,.11)),max(c.b,max(c.r,c.g))*.92,uMono);l=pow(clamp(l,0.,1.),1.35);
+  vec3 g=mix(vec3(0.),vec3(.34,.2,.08),smoothstep(0.,.32,l));g=mix(g,vec3(.86,.66,.4),smoothstep(.25,.72,l));g=mix(g,vec3(1.,.93,.8),smoothstep(.7,1.,l));
+  float top=smoothstep(.55,.95,vU.y);g*=1.-.55*top;gl_FragColor=vec4(g*uO,1.);}` }));
+footQ.frustumCulled = false; footQ.renderOrder = -10; footQ.visible = false; WORLD.add(footQ);
+const FC = new Map(); const footTex = async (dir, i) => { const k = dir + i; if (!FC.has(k)) { const t = await tex(`${dir}/${String(i).padStart(3, '0')}.jpg`); t.anisotropy = 1; FC.set(k, t); if (FC.size > 12) { const f = FC.keys().next().value; FC.get(f).dispose(); FC.delete(f); } } return FC.get(k); };
 
 // ---------- C: presença (estátua da referência em 2.5D com luz de verdade) ----------
 const CZ = -18;
@@ -178,10 +192,26 @@ const beamC = beam(v3(.9, 3, CZ + .6), v3(-.1, -1.1, CZ), .04, .7, 0xffd9a8, 0);
 
 // ---------- D: inteligência (cérebro escultural 3D, procedural) ----------
 const DZ = -26, DC = v3(0, .05, DZ);
-const brainMat = new T.MeshPhysicalMaterial({ color: 0xe8e0d2, roughness: .4, vertexColors: true, clearcoat: .12, clearcoatRoughness: .45 });
-const brain = new T.Group(); for (const g of makeBrain(120)) { const me = new T.Mesh(g, brainMat); me.castShadow = me.receiveShadow = true; brain.add(me); }
-brain.scale.setScalar(.34); brain.position.copy(DC); brain.rotation.y = -.5; WORLD.add(brain);
-const plD = new T.Mesh(new T.CylinderGeometry(.2, .22, .9, 96), plinthMat); plD.position.set(DC.x, DC.y - .26 - .45, DC.z); plD.receiveShadow = true; WORLD.add(plD);
+// cérebro anatômico de verdade: "Detailed Human Brain Model (3D)", Johnson J, NIH 3D 3DPX-021161 (CC BY), em mármore
+const brainMat = new T.MeshPhysicalMaterial({ color: 0xdcd5c9, roughness: .36, clearcoat: .18, clearcoatRoughness: .4, sheen: .25, sheenColor: new T.Color(0xfff1dc), sheenRoughness: .6 });
+brainMat.onBeforeCompile = sh => {
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP=position;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vOP;
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n3(p);p*=2.03;a*=.5;}return s;}`)
+  .replace('#include <color_fragment>', `#include <color_fragment>
+vec3 q=vOP*.018;float w=fb(q*1.3);float v=abs(sin((q.x*1.7+q.y*.6+q.z*1.1+w*3.2)*3.14159));float vein=1.-smoothstep(0.,.06,v);
+float spk=fb(vOP*.35);diffuseColor.rgb*=mix(vec3(1.),vec3(.72,.70,.68),vein*.55)*(.94+.1*spk)*mix(vec3(1.),vec3(.97,.94,.9),fb(q*4.));`);
+};
+const brain = new T.Group();
+{ const bg = await new GLTFLoader().loadAsync('assets/brain-nih.glb'); bg.scene.updateMatrixWorld(true); const box = new T.Box3();
+  bg.scene.traverse(o => { if (o.isMesh) { o.geometry.deleteAttribute('color'); const g = o.geometry.clone().applyMatrix4(o.matrixWorld); g.computeBoundingBox(); box.union(g.boundingBox); const me = new T.Mesh(g, brainMat); me.castShadow = me.receiveShadow = true; brain.add(me); } });
+  const c = box.getCenter(v3()), sz = box.getSize(v3()), s = .5 / Math.max(sz.x, sz.z); brain.children.forEach(m => { m.geometry.translate(-c.x, -c.y, -c.z); m.geometry.scale(s, s, s); });
+  brain.userData.h = sz.y * s; }
+brain.position.copy(DC); brain.rotation.y = 1.05; WORLD.add(brain);
+const plD = new T.Mesh(new T.CylinderGeometry(.2, .22, .9, 96), plinthMat); plD.position.set(DC.x, DC.y - brain.userData.h * .5 + .02 - .45, DC.z); plD.receiveShadow = true; WORLD.add(plD);
 const dustD = dust(2400, DC.clone().add(v3(0, .2, .3)), v3(2.6, 2.4, 2.4), 13);
 
 // ---------- F: partículas douradas que formam o logo ----------
@@ -255,7 +285,7 @@ const pageState = t => { // 14 páginas: viram depois da batida das 7 s, em lequ
 };
 let SIM = { conv: 0 };
 function shot(t) {
-  hideAll(); dof.aperture = 0; dof.maxCoc = 26; cam.fov = 32; fin.uniforms.uV.value = .55; bloom.strength = .35;
+  hideAll(); footQ.visible = false; if (window._hid) { _hid.forEach(o => o.visible = true); window._hid = null; } shards.visible = plE.visible = true; brain.visible = plD.visible = true; dof.aperture = 0; dof.maxCoc = 26; cam.fov = 32; fin.uniforms.uV.value = .55; bloom.strength = .35;
   if (MODO === 'alt') return altShot(t);
   // 1. MEMÓRIA — partículas no escuro, a luz acha o busto, câmera chega perto
   if (t < 7.0) {
@@ -272,24 +302,19 @@ function shot(t) {
     look(p, tg); dof.focus = cam.position.distanceTo(tg); dof.aperture = mix(.0042, .0028, u) + .02 * dive; fin.uniforms.uFade.value = sm(6.45, 6.95, t) + (1 - sm(0, .5, t));
     return;
   }
-  // 2. CONHECIMENTO — o livro ganha vida
+  // 2. CONHECIMENTO — o livro de verdade, folheando (filmagem graduada)
   if (t < 11.97) {
-    pageState(t);
-    rig(BOOK, v3(.35, 2.6, .5), v3(-1.4, .7, -1.2), 36, 14, .08, v3(.5, .4, .9));
-    beamB.material.uniforms.uO.value = .16; beamB.material.uniforms.uT.value = t;
-    setDust(dustB, t, 1, BOOK.clone().add(v3(0, .25, 0)), .7, .35 * eo(lin(7, 10, t)));
-    const pull = eo5(lin(7.0, 8.4, t)), u = eio(lin(7.6, 11.6, t));
-    const p0 = BOOK.clone().add(v3(.08, .05, .08)); // começa colado no papel
-    let p = orbit(v3(BOOK.x, BOOK.y, BOOK.z), mix(.55, -.25, u), mix(.95, .42, u), mix(1.55, .82, u)); p.lerp(p0, 1 - pull);
-    let tg = BOOK.clone().add(v3(mix(.0, -.06, u), .03, 0));
-    // última página sobe na lente
-    const w = lin(11.35, 11.97, t);
-    if (w > 0) { wipePage.visible = true; const th = mix(.25, 2.2, eio(w)); bendPage(wipePage, th, .9 * Math.sin(th), .02); wipePage.position.copy(BOOK); }
-    look(p, tg); dof.focus = p.distanceTo(tg); dof.aperture = .0035 + .012 * (1 - pull); fin.uniforms.uFade.value = (1 - sm(7.0, 7.35, t)) * .6;
-    return;
+    window._hid = WORLD.children.filter(o => o.visible && o !== footQ); _hid.forEach(o => o.visible = false);
+    footQ.visible = true; const b1 = t < 9.75;
+    FT.uMono.value = b1 ? 1 : 0; FT.uO.value = b1 ? sm(7.0, 7.45, t) : 1 - sm(11.45, 11.97, t);
+    FT.uZoom.value = b1 ? mix(1.0, 1.1, eio(lin(7.0, 9.75, t))) : mix(1.04, 1.16, eio(lin(9.75, 11.4, t))) + 1.4 * Math.pow(lin(11.3, 11.97, t), 2.2);
+    FT.uPan.value.set(b1 ? 0 : .04 * eio(lin(11.0, 11.97, t)), b1 ? 0 : mix(.0, -.02, lin(9.75, 11.97, t)));
+    look(v3(0, 0, BZ + 3), v3(0, 0, BZ)); fin.uniforms.uFade.value = 0; bloom.strength = .2;
+    return { foot: b1 ? ['fb1', Math.min(70, 1 + Math.floor((t - 7.0) * 25))] : ['fb2', Math.min(58, 1 + Math.floor((t - 9.75) * 24))] };
   }
   // 3. PRESENÇA — a figura surge com luz dramática
   if (t < 15.3) {
+    brain.visible = plD.visible = false;
     const u = eio(lin(11.97, 15.3, t)), on = sm(11.97, 13.0, t);
     const face = stC.uv2w(.6, .27), phone = stC.uv2w(.86, .65);
     setL(stC, 0, v3(1.3, 1.6, CZ + 1.0), WARM, 2.6 * on); setL(stC, 1, phone.clone().add(v3(-.12, .12, .4)), 0xffa850, 2.2 * sm(12.6, 13.4, t)); setL(stC, 2, v3(-1.5, .9, CZ - .4), AMBER, 1.5);
@@ -297,19 +322,17 @@ function shot(t) {
     beamC.material.uniforms.uO.value = .12 * on; beamC.material.uniforms.uT.value = t; setDust(dustC, t, .9 * on, phone, .7);
     const a = mix(.22, -.12, u), r = mix(3.9, 2.55, u);
     const p = v3(Math.sin(a) * r + .15, mix(-.2, .25, u), CZ + Math.cos(a) * r), tg = v3(.15, mix(.05, .2, u), CZ);
-    // a página da cena anterior sai da frente da lente
-    const w = 1 - lin(11.97, 12.55, t); if (w > 0) { wipePage.visible = true; bendPage(wipePage, mix(2.2, 3.1, 1 - w), .5, 0); wipePage.position.copy(p).add(v3(-.12, -.05, -.18)); wipePage.lookAt(tg); wipePage.rotateY(Math.PI / 2); wipePage.rotateZ(-Math.PI / 2 * (1 - w)); }
     look(p, tg); dof.focus = p.distanceTo(face); dof.aperture = .0022 + .02 * sm(14.85, 15.3, t);
     return;
   }
   // 4. INTELIGÊNCIA — o cérebro em órbita, luz lateral
   if (t < 18.65) {
-    const u = eio(lin(15.3, 18.65, t));
+    shards.visible = plE.visible = false; const u = eio(lin(15.3, 18.65, t));
     rig(DC, v3(1.4, .7, .2), v3(-1.1, 1.1, -1.0), 40 - 16 * u, 16, .04, v3(-.5, -.2, .8));
     kick.position.copy(DC).add(v3(0, 2.2, .3)); kick.target.position.copy(DC); kick.intensity = 3 * (1 - u);
     setDust(dustD, t, .9, DC.clone().add(v3(.6, .2, 0)), .9);
-    brain.rotation.y = -.5 + .35 * u;
-    const p = orbit(DC, mix(-.95, .55, u), mix(.12, .3, u), mix(1.3, 1.12, u));
+    brain.rotation.y = 1.05 + .35 * u;
+    const p = orbit(DC, mix(-.95, .55, u), mix(.12, .3, u), mix(1.62, 1.4, u));
     look(p, DC.clone().add(v3(0, .1, 0))); dof.focus = p.distanceTo(DC) - .12; dof.aperture = .0035 + .02 * (1 - sm(15.3, 15.9, t));
     fin.uniforms.uFade.value = sm(18.25, 18.65, t);
     return;
@@ -371,8 +394,8 @@ function altShot(t) {
   fin.uniforms.uFade.value = (1 - sm(0, .8, t)) + sm(7.4, 8, t);
 }
 
-window.seek = t => {
-  fin.uniforms.uT.value = t; shot(t); cam.updateProjectionMatrix(); comp.render();
+window.seek = async t => {
+  fin.uniforms.uT.value = t; const r = shot(t); if (r && r.foot) FT.uMap.value = await footTex(...r.foot); cam.updateProjectionMatrix(); comp.render();
   drawText(t); shade.style.opacity = sm(12.2, 12.9, t) * (1 - sm(14.9, 15.3, t)) + sm(21.0, 21.6, t) * (1 - sm(24.3, 24.8, t)) * .7;
   if (MODO === 'alt') { logoEl.style.top = '1560px'; logoEl.style.opacity = sm(2.6, 3.6, t); logoEl.style.clipPath = 'none'; tag.style.opacity = 0; cta.style.top = '1790px'; cta.style.opacity = sm(3.4, 4.2, t); cursor.style.opacity = 0; blink.style.opacity = 0; return; }
   // assinatura: o cursor de luz varre e revela o logo exatamente onde o ouro pousou
