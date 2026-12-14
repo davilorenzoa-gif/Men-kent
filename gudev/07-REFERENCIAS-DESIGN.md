@@ -272,3 +272,6 @@ Busca "music audio headphones website design landing page" (40 pins). As 8 escol
 - **Apple cards (animação):** trocar a cor troca fone e fundo juntos. Melhor ideia de movimento da busca.
 - **Soniqo:** rosto + fone, rosa/preto. Descartada (neon briga com couro; sem foto de pessoa).
 Lição: a maioria dos pins é print parado de Dribbble/Behance; pra movimento, buscar com "animation"/"motion" no termo.
+
+## Vídeo de IA amarrado à rolagem, 10 estilos (14/12/2026, Reels do @rashad.ashur mandado pelo Davi)
+"10 3D Website Styles": Flame Assembly (burger que se monta com chamas), Liquid Glass, Clay World, Paper-Cut Depth, Cinematic Journey, Architectural Assembly (casa que se constrói), X-Ray Reveal (fone fica transparente com rótulos), Particle Formation (pó de ouro vira frasco), Macro Luxury (safira), Living Print (estampa que ganha vida). **Todos são a mesma técnica** (vídeo de IA quadro inicial → final rodando pela rolagem, receita do Pingado) com texto trocando por capítulo e, no X-Ray, um painel de cor que varre junto. Análise, nicho de cada um e ordem de prioridade em `gudev/aprendizados/10-estilos-3d-rashad.md`. Prompts dele fora do repo.
