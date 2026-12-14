@@ -517,3 +517,8 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - Regra: toda troca de cena tem um **motivo visual** que continua do outro lado: mergulho num detalhe (olho, dobra, cavidade) que vira o escuro/zoom de onde a cena seguinte sai; chicote (whip pan) com desfoque direcional que entra na próxima no mesmo movimento; sair da cena nova pelo mesmo detalhe onde a anterior terminou.
 - O som segue a transição (túnel no mergulho, swoosh no chicote, impacto na chegada) e precisa ser **real** (Mixkit): ruído sintetizado soa "estranho". Estalo de pedra rachando incomodou: tensão com crescendo + 1 impacto grave resolve melhor.
 - Uma cena filmada (livro) não passa de ~3 s num filme de 38 s.
+
+## Vídeo da GuDev tem que mostrar o site (14/12/2026, Mármore Vivo 4.0)
+- O Gu achou a 3.0 bonita mas "enrolando nas imagens": em vídeo de venda, o site funcionando precisa ocupar boa parte do tempo (na 4.0, ~15 dos 38 s), e não só os 3 clientes: os conceitos da GuDev entram com "conceito GuDev" na legenda.
+- Estátua grega 3D sem problema de direito: **Three D Scans** (threedscans.com, Oliver Laric, scans de museu sem restrição). Baixar o STL/OBJ, reduzir pra ~200 mil triângulos (`fast-simplification`) e conferir em 4 ângulos antes de usar: alguns scans vêm de cabeça pra baixo, de lado ou com faces invertidas (o Netuno ficou com manchas douradas), e Acteão e Aion têm cabeça de bicho.
+- A interação que funciona sem animar a estátua: o site nasce em mármore e acende por uma rachadura de ouro, a luz da tela pinta a pedra na cor do site e o busto gira pra "olhar" o celular. Luz da tela forte demais estoura o mármore: intensidade ~1,5 com o celular a 40 cm da estátua.
