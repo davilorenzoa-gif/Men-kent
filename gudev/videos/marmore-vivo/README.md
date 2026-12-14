@@ -1,4 +1,14 @@
-# MÁRMORE VIVO (13/12/2026) · 3.0 (14/12/2026, versão principal)
+# MÁRMORE VIVO (13/12/2026) · 4.0 (14/12/2026, versão principal)
+
+## 4.0 — Os sites com as estátuas (14/12/2026, versão principal)
+Pedido do Davi (o Gu achou que a 3.0 "não apresentou muito o site, ficou enrolando nas imagens"): mostrar os sites que a GuDev faz, não só Katraka, Andrade e Péçaí, um atrás do outro, com estátuas gregas interagindo com eles.
+- `gudev-marmore-vivo-4.mp4` (38 s, 9:16), `-4-15s.mp4` (toque → Fornalha → Curva → roda → logo), `-4-mix.m4a`, `-4-efeitos.m4a`.
+- **Roteiro:** busto na luz ("Há 2.000 anos, quem queria ser lembrado virava estátua.") → chicote → **Mercúrio sentado segura o celular**: o site do 911 está em mármore e uma rachadura de ouro o acende ("Hoje, quem é lembrado é encontrado.") → mergulho na tela → **um site atrás do outro**, cada um na frente de uma estátua, nascendo em mármore e ganhando vida, com a luz da tela pintando a pedra na cor do site (Fornalha + Vênus e Cupido; Curva + Platão, que vira a cabeça pro site; Oleira + Afrodite, que também vira; Atelier NØR + Marte; SOLA + Hermes amarrando a sandália) → **os seis sites giram em volta do busto** ("Quem não aparece, vira pedra.") → o busto estilhaça e os sites voam junto → "Pare de ser estátua." → logo.
+- **Sites gravados funcionando** (`projeto/capturar-sites4.js`, relógio da página controlado, 30 q/s, celular 390 px @2x): cada um no trecho que se mexe na rolagem (911 dando a volta e trocando de cor, Fornalha das 23:40 às 6:00, Curva torrando, vaso subindo no torno, túnel de obras do NØR, tênis do SOLA trocando de cor). Os quadros não entram no repo: regravar com o script.
+- Cada site aparece com "conceito GuDev" na legenda: são demos, nunca case. **O 911 é estudo de design com marca real (Porsche)**: em post orgânico ok; pra anúncio pago, melhor trocar por outro conceito.
+- **Estátuas: Three D Scans (Oliver Laric, threedscans.com), scans de peças de museu em domínio público, "sem restrição de direitos"**: Mercury (Lincoln), Venus kissing Cupid (Lincoln), Herm of Plato, Aphrodite (Lincoln), Mars (Lincoln), Hermes fastening his sandals (Viena). Baixar pelo site, reduzir com `projeto/estatuas-reduzir.py <arquivo> <saida>.glb 200000` e pôr em pé com `projeto/estatuas-preparar.py`. Mármore com veios procedurais no shader. O Netuno saiu (faces invertidas no scan); Acteão e Aion têm cabeça de bicho, ficaram de fora.
+- Som (`projeto/audio4.py`): os mesmos efeitos reais do Mixkit da 3.0, presos aos novos tempos (chicote, toque, mergulho em cada tela, brilho quando cada site acende); sem estalo de pedra. −14 LUFS.
+
 
 ## 3.0 — Cada cena leva à outra (14/12/2026, versão principal)
 Pedido do Davi depois da 2.1: tirar o som da estátua rachando, o livro estava longo demais, "uns sons estranhos" e faltava dinamismo e "um encaixe mais coerente entre os clipes, como se um levasse ao outro".
