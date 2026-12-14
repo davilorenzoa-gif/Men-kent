@@ -359,10 +359,10 @@ function shot(t) {
 let altText = null;
 function altShot(t) {
   if (!altText) { const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 2048, 512); x.font = 'italic 300px IS'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#d9b77c'; x.fillText('vendem.', 1024, 270);
-    const tt = new T.CanvasTexture(c); tt.colorSpace = T.SRGBColorSpace; altText = new T.Mesh(new T.PlaneGeometry(2.4, .6), new T.MeshBasicMaterial({ map: tt, blending: T.AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false })); WORLD.add(altText); }
+    const tt = new T.CanvasTexture(c); tt.colorSpace = T.SRGBColorSpace; altText = new T.Mesh(new T.PlaneGeometry(.92, .23), new T.MeshBasicMaterial({ map: tt, blending: T.AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false })); WORLD.add(altText); }
   const EC = v3(BC.x, BC.y, BC.z + EZ);
   SU.uSim.value = 0; SU.uConv.value = 0; SU.uSeam.value = 1; SU.uCrack.value = 0; SU.uGrow.value = 0; SU.uHot.value = 0; SU.uDis.value = 0;
-  altText.position.set(EC.x, BB.min.y + BS.y * .62, EC.z - .9); altText.material.opacity = sm(.8, 2.4, t);
+  altText.position.set(EC.x - .05, BB.max.y + BS.y * .2, EC.z - .35); altText.lookAt(cam.position); altText.material.opacity = sm(.8, 2.4, t);
   rig(EC, v3(.0, 2.4, .25), v3(-1.0, .3, -1.0), 55, 10 * sm(1, 3, t), .05, v3(.5, -.1, .6));
   beamE.material.uniforms.uO.value = .2; beamE.material.uniforms.uT.value = t; setDust(dustE, t, 1, EC, .9);
   const u = eio(lin(0, 8, t));
