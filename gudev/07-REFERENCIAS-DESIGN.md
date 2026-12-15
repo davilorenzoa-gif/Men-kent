@@ -275,3 +275,17 @@ Lição: a maioria dos pins é print parado de Dribbble/Behance; pra movimento, 
 
 ## Vídeo de IA amarrado à rolagem, 10 estilos (14/12/2026, Reels do @rashad.ashur mandado pelo Davi)
 "10 3D Website Styles": Flame Assembly (burger que se monta com chamas), Liquid Glass, Clay World, Paper-Cut Depth, Cinematic Journey, Architectural Assembly (casa que se constrói), X-Ray Reveal (fone fica transparente com rótulos), Particle Formation (pó de ouro vira frasco), Macro Luxury (safira), Living Print (estampa que ganha vida). **Todos são a mesma técnica** (vídeo de IA quadro inicial → final rodando pela rolagem, receita do Pingado) com texto trocando por capítulo e, no X-Ray, um painel de cor que varre junto. Análise, nicho de cada um e ordem de prioridade em `gudev/aprendizados/10-estilos-3d-rashad.md`. Prompts dele fora do repo.
+
+## TikTok: vídeos de site com animação (15/12/2026, busca pelo conector HasData)
+Só descrição, números e link (o vídeo não abre daqui; capa e transcrição sim). Nenhum assistido ainda.
+- @webloved "Claude + 3D animation" (965 mil plays): plano de animação cinematográfica na rolagem pedido ao Claude. https://www.tiktok.com/@webloved/video/7636095739738737952
+- @webloved, desmonte de um site real (646 mil): GSAP + Shopify headless, produto flutuando. https://www.tiktok.com/@webloved/video/7653149652379897110
+- @webforge6, fluxo "site 3D preso à rolagem" (271 mil): animação do produto gerada por IA → sequência de quadros. https://www.tiktok.com/@webforge6/video/7673176970087173408
+- @webforge6, site Pear (12 mil): sequência de imagens controlada pela rolagem (= receita do Pingado). https://www.tiktok.com/@webforge6/video/7674668344519249184
+- @steve8708, rolagem 3D estilo Apple com GSAP + Veo 3 (245 mil, 4:41). https://www.tiktok.com/@steve8708/video/7556420018041343287
+- @wearebrand.io "Crazy website animation" (785 mil). https://www.tiktok.com/@wearebrand.io/video/7647153776352120097
+- @vixcee.design, hotel de luxo com rolagem animada (11 mil). https://www.tiktok.com/@vixcee.design/video/7686105755031784724
+- @originaldr.c, site animado de restaurante (28 mil). https://www.tiktok.com/@originaldr.c/video/7681348875617062176
+- @settigation, skincare com problema → solução animado (14 mil). https://www.tiktok.com/@settigation/video/7702211966592486676
+- @charles.unemployed, nomes dos efeitos de rolagem (IB: Shohei Ohtaki). https://www.tiktok.com/@charles.unemployed/video/7715897304170941702
+- PT: @ph_paivads, animação com código escrito pelo Claude (171 mil). https://www.tiktok.com/@ph_paivads/video/7704421841926065416 · @sujeitoprogramador, skills pra sites animados. https://www.tiktok.com/@sujeitoprogramador/video/7712919956509166869
