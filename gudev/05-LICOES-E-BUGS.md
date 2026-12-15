@@ -548,3 +548,10 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - **Cuidado:** código que escuta `load` pode rodar depois do evento. Usar `document.readyState === 'complete' ? faz() : addEventListener('load', faz)`.
 - **Carrossel com `scroll-snap` e padding lateral:** sem `scroll-padding-inline` igual ao padding, o snap empurra o 1º cartão e o `scrollLeft` começa em 18 px (a seta "anterior" nunca desliga).
 - **Hover no celular:** `:hover` fica preso depois do toque. Estado de hover só dentro de `@media (hover:hover)`.
+
+## Sequência de rolagem renderizada no Blender no lugar do vídeo de IA (15/12/2026, PRENSA)
+- O formato viral do TikTok (produto que se monta preso à rolagem) dá pra fazer **sem Flow/Veo**: cena no Blender com modelos CC0 do Poly Haven, Cycles CPU, `film_transparent` + `film_transparent_glass`, 96 quadros 1000 px / 40 amostras ≈ 19 s cada em 4 núcleos (30 min). Sem fantasma, sem objeto mudando de forma, qualquer sabor re-renderiza com outra cor.
+- Fundo transparente = a página troca a cor por trás (painel que varre) sem re-render.
+- **Normais do `bmesh.ops.spin` saem pra dentro**: o `SOLIDIFY` com `offset=-1` engrossou pra fora e cobriu o rótulo (faixa de reflexo do vidro por cima do texto). `recalc_face_normals` depois do spin.
+- Poly Haven pela API: `urllib` toma 403; `curl -sfL` funciona.
+- Pra encher a garrafa no site sem 3D: render em 2 camadas (garrafa sem suco + suco neutro sozinho, mesma câmera), o canvas tinge o suco (`multiply` + `destination-in`) e recorta pelo nível.

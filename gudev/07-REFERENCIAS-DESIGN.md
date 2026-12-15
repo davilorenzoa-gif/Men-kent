@@ -290,6 +290,11 @@ Só descrição, números e link (o vídeo não abre daqui; capa e transcrição
 - @charles.unemployed, nomes dos efeitos de rolagem (IB: Shohei Ohtaki). https://www.tiktok.com/@charles.unemployed/video/7715897304170941702
 - PT: @ph_paivads, animação com código escrito pelo Claude (171 mil). https://www.tiktok.com/@ph_paivads/video/7704421841926065416 · @sujeitoprogramador, skills pra sites animados. https://www.tiktok.com/@sujeitoprogramador/video/7712919956509166869
 
+## Suco/bebida engarrafada (15/12/2026, PRENSA)
+- Formato viral do TikTok (lista acima) + estilos 01/08 do @rashad.ashur → sequência presa feita no Blender.
+- Profitize **Pomo** (sucos: fila de garrafas que gira) e **Taboa** (cachaça: garrafa no centro, fundo/líquido/rótulo trocam por versão; virou a vitrine de sabores). Só olhados, sem cópia.
+- MotionSites **Blendy** (smoothie-slider): números da cortina e do parallax por camada. Também achados: Juno (chá gelado proteico), Sunbrew (kombucha), Mint Tin (grátis).
+
 ## Estúdio/agência digital premium (15/12/2026, GuDev Digital Experience 2.0)
 - CSS Design Awards (site do dia 14/12: **The Fold**, OFF+BRAND, jornal editorial em 3D). Vistos ao vivo: **latentelight.com** (escultura escura com luz quente, "Editor's Note" em serifa itálica, hora no canto: a direção mais próxima do "Dev" itálico), **unanim.studio** (marca gigante, painéis de info pequenos no canto: virou o `.heroi-info`), **viziom.si** (robô 3D no centro, escuro, acento vermelho), **emblematica.agency** (personagens 3D em fundo claro). ardor.cloud bloqueado (Cloudflare).
 - **One Page Love tem MCP grátis e sem chave** (`https://api.onepagelove.com/mcp`, ferramentas `search_inspiration` com filtros de cor/estilo/tecnologia e `search_sections`). Testado com color=dark, style=3d: premotio, wowww.art, mathiasadolfsson.dev, duocase.lol, Swash, congrue.ai. **Não está no `.mcp.json`** (pedir ok do Davi pra ligar).
