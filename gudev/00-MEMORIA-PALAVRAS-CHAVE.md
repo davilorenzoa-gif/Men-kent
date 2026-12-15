@@ -827,3 +827,7 @@ Palavras: FACETA, lapidação, gema, turmalina paraíba, topázio imperial, amet
 
 ### 15/12/2026 · FACETA 2.0 (som + foto real de gema)
 "Faz uma 2.0 com som e foto real de gema." Som do ateliê sintetizado em `sites/faceta/src/som.js` (laser, estalo, casca, vidro, lanterna; botão Som) e seção 05 · Na lupa (`src/fotos.js`): Paraíba (Mauro Cateb), topázio imperial (Em-hai), geodo de ametista (James St. John), Esmeralda de Gachalá (greyloch), todas de licença livre e ampliadas 4x; abre num círculo de dentro da gema 3D, lupa 10x. Mesmo link do celular. Palavras: FACETA 2.0, som sintetizado, Web Audio, lupa 10x, foto real de gema, Openverse, Gachalá.
+
+### 15/12/2026 · Prospecção inteligente + Quintal Burger 375
+Pesquisa só de leitura ("GUDEV — INTELLIGENT PROSPECTING"): oportunidades ALTA/MÉDIA/BAIXA (Quintal Burger 375, Beicons, Burguer de Garagem, Zunny no TikTok, posts anônimos do 99Freelas). Telefones públicos achados; posts anônimos não foram desanonimizados. Depois o Davi mandou prints das fotos do Google do Quintal e pediu o site + mensagem genérica: `sites/quintal-burger/` (varal de luz, passeio do portão à mesa, plaquinha "Você é especial" na reserva). MotionSites `get_prompt` falhou ("Could not load this prompt").
+Palavras: prospecção, Quintal Burger, Guaianases, Zona Leste, varal de luz, plaquinha Você é especial, reserva pelo WhatsApp, polaroide no varal, Beicons, Burguer de Garagem, 99Freelas, mensagem genérica.

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quintal Burger 375 · Hambúrguer artesanal em Guaianases</title>
+<meta name="description" content="Hambúrguer artesanal num quintal de verdade, em Guaianases, Zona Leste de SP. Quarta a sábado, a partir das 18h. Reserve sua mesa pelo WhatsApp.">
+<meta name="theme-color" content="#170f0b">
+<meta property="og:title" content="Quintal Burger 375">
+<meta property="og:description" content="Hambúrguer artesanal num quintal de verdade. Reserve sua mesa pelo WhatsApp.">
+<meta property="og:image" content="img/varal.webp">
+<link rel="preload" as="image" href="img/varal.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Quintal Burger 375","servesCuisine":"Hambúrguer artesanal",
+"telephone":"+55 11 94118-0403",
+"address":{"@type":"PostalAddress","streetAddress":"Rua Hipólito de Camargo, 375","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"08410-030","addressCountry":"BR"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday"],"opens":"18:00","closes":"22:00"}],
+"acceptsReservations":true}
+</script>
+<style>
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --noite:#170f0b; --noite2:#22160f; --tijolo:#b0533a; --tijolo2:#8c3d29; --folha:#34512e; --folha2:#22381f;
+  --madeira:#7a5134; --kraft:#d8b48a; --creme:#f4e7d3; --luz:#ffc76e; --luz2:#ffdf9e; --tinta:#2b1d15;
+  --curva:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--noite);color:var(--creme);font-family:"Manrope",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mao{font-family:"Caveat",cursive;font-weight:700}
+.serif{font-family:"Fraunces",Georgia,serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px;border-radius:6px}
+
+/* ---------- abertura ---------- */
+#abertura{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 0%,#2a1a12 0%,var(--noite) 60%);display:grid;place-items:center;transition:transform 1.1s var(--curva),visibility 0s 1.1s}
+#abertura.saiu{transform:translateY(-102%);visibility:hidden}
+#abertura .conta{font-family:"Caveat";font-size:clamp(26px,4vw,38px);color:var(--luz2);opacity:.9;text-align:center;margin-top:18vh}
+#abertura .conta b{font-family:"Manrope";font-weight:800;font-size:.55em;letter-spacing:.2em;display:block;color:#a98a6c;margin-top:6px}
+
+/* ---------- varal (SVG) ---------- */
+.varal{position:absolute;left:0;right:0;top:0;height:170px;pointer-events:none;overflow:visible}
+.varal svg{width:100%;height:100%;overflow:visible}
+.fio{fill:none;stroke:#0d0805;stroke-width:2.2}
+.lamp .vidro{fill:#5a4630;transition:fill .5s}
+.lamp .brilho{opacity:0;transition:opacity .6s}
+.lamp.acesa .vidro{fill:var(--luz2)}
+.lamp.acesa .brilho{opacity:1}
+#abertura .varal{top:0;height:190px}
+
+/* ---------- topo ---------- */
+header.barra{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);transition:background .4s,backdrop-filter .4s,transform .5s var(--curva)}
+header.barra.solida{background:rgba(23,15,11,.82);backdrop-filter:blur(10px)}
+.marca{font-family:"Fraunces";font-weight:800;font-size:19px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:baseline;gap:7px}
+.marca small{font-family:"Caveat";font-size:21px;color:var(--luz)}
+nav.links{display:flex;gap:26px;font-size:14px;font-weight:600}
+nav.links a{text-decoration:none;opacity:.8}
+nav.links a:hover{opacity:1}
+.bt{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .35s var(--curva),background .3s,box-shadow .3s;will-change:transform}
+.bt-luz{background:var(--luz);color:var(--tinta);box-shadow:0 0 0 0 rgba(255,199,110,.0)}
+.bt-luz:hover{box-shadow:0 0 34px 2px rgba(255,199,110,.45)}
+.bt-fio{border:1.5px solid rgba(244,231,211,.35)}
+.bt-fio:hover{border-color:var(--creme)}
+.bt svg{width:18px;height:18px}
+header .bt{padding:10px 18px;font-size:14px}
+
+#topo{position:relative;min-height:100svh;padding:160px clamp(18px,5vw,72px) 60px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,80px);align-items:center;overflow:hidden;isolation:isolate}
+#topo::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 75% 40%,rgba(255,199,110,.12),transparent 70%),linear-gradient(180deg,#120b08 0%,var(--noite) 100%)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--kraft);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:1.5px;background:var(--luz)}
+h1{font-family:"Fraunces";font-weight:800;font-size:clamp(44px,6.6vw,104px);line-height:.95;letter-spacing:-.025em;margin:22px 0 22px}
+h1 em{font-style:normal;font-family:"Caveat";font-weight:700;color:var(--luz);font-size:1.08em;letter-spacing:0;display:inline-block;transform:rotate(-3deg)}
+h1 .linha{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .linha>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--curva)}
+.pronto h1 .linha>span{transform:none}
+.pronto h1 .linha:nth-child(2)>span{transition-delay:.12s}
+.sub{max-width:520px;color:#d9c6ad;font-size:clamp(16px,1.3vw,19px)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.selos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:34px;font-size:13px;color:#b89c80;font-weight:600}
+.selos span::before{content:"●";color:var(--luz);font-size:8px;vertical-align:middle;margin-right:8px}
+.arco{position:relative;justify-self:center;width:min(100%,470px);aspect-ratio:.66;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,223,158,.12);clip-path:inset(100% 0 0 0 round 999px 999px 26px 26px);transition:clip-path 1.3s var(--curva) .15s}
+.pronto .arco{clip-path:inset(0 0 0 0 round 999px 999px 26px 26px)}
+.arco img{width:100%;height:110%;object-fit:cover;transform:translateY(var(--py,0px));will-change:transform}
+.arco .etq{position:absolute;left:18px;bottom:18px;background:rgba(23,15,11,.72);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.rabisco{position:absolute;right:-6px;top:22%;font-family:"Caveat";font-size:28px;color:var(--luz2);transform:rotate(8deg);text-align:center;line-height:1;pointer-events:none}
+.rabisco svg{width:70px;display:block;margin:4px auto 0;stroke:var(--luz2);fill:none;stroke-width:2.4;stroke-linecap:round}
+
+/* ---------- passeio ---------- */
+#passeio{position:relative;height:560vh}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden;background:#0c0806}
+.cena{position:absolute;inset:0;will-change:clip-path}
+.cena img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,6,.55) 0%,rgba(12,8,6,0) 28%,rgba(12,8,6,0) 45%,rgba(12,8,6,.9) 100%);pointer-events:none}
+.cena .sombra{position:absolute;inset:0;background:#0c0806;opacity:0;pointer-events:none;z-index:1}
+.legendas{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:clamp(28px,7vh,80px);z-index:5;pointer-events:none}
+.leg{position:absolute;left:0;bottom:0;max-width:640px;opacity:0;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.leg .n{font-family:"Caveat";font-size:30px;color:var(--luz)}
+.leg h3{font-family:"Fraunces";font-weight:800;font-size:clamp(34px,5vw,72px);line-height:.98;letter-spacing:-.02em;margin:2px 0 10px}
+.leg p{color:#e8d8c2;max-width:460px}
+.passos{position:absolute;right:clamp(18px,4vw,48px);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px}
+.passos i{width:10px;height:10px;border-radius:50%;background:#4a3a2c;transition:background .4s,box-shadow .4s}
+.passos i.on{background:var(--luz2);box-shadow:0 0 16px 4px rgba(255,199,110,.55)}
+.titulo-passeio{position:absolute;top:clamp(84px,12vh,120px);left:clamp(18px,5vw,72px);z-index:5;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--kraft)}
+
+/* ---------- cardápio no varal ---------- */
+#cardapio{position:relative;background:linear-gradient(180deg,#0c0806 0%,var(--noite2) 18%,var(--noite2) 100%)}
+.cab{padding:120px clamp(18px,5vw,72px) 0;max-width:1300px}
+h2{font-family:"Fraunces";font-weight:800;font-size:clamp(38px,5.4vw,84px);line-height:.98;letter-spacing:-.02em;margin:16px 0 14px}
+h2 em{font-style:normal;font-family:"Caveat";color:var(--luz);font-size:1.1em}
+.cab p{color:#cdb79c;max-width:560px}
+.trilho-sec{position:relative}
+.trilho-palco{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.trilho{position:relative;display:flex;gap:clamp(28px,4vw,64px);padding:0 clamp(18px,5vw,72px);will-change:transform;align-items:flex-start;padding-top:70px}
+.trilho .corda{position:absolute;left:0;top:0;height:120px;overflow:visible;pointer-events:none}
+.trilho .corda path{fill:none;stroke:#c9ad86;stroke-width:2;opacity:.75}
+.foto{position:relative;flex:0 0 auto;width:clamp(240px,26vw,360px);transform-origin:50% -8px;will-change:transform}
+.foto .pregador{position:absolute;left:50%;top:-30px;width:16px;height:42px;margin-left:-8px;border-radius:3px;background:linear-gradient(90deg,#9c7350,#c8a07a 50%,#8a6243);box-shadow:0 3px 6px rgba(0,0,0,.4);z-index:2}
+.foto .pregador::after{content:"";position:absolute;left:3px;right:3px;top:16px;height:5px;background:#6d4a30;border-radius:2px}
+.foto figure{background:#f3e9da;padding:12px 12px 16px;border-radius:3px;box-shadow:0 30px 50px -20px rgba(0,0,0,.75)}
+.foto img{width:100%;aspect-ratio:.82;object-fit:cover;border-radius:2px}
+.foto figcaption{color:var(--tinta);font-family:"Caveat";font-size:24px;line-height:1.05;margin-top:10px;min-height:2.1em}
+.foto .tipo{position:absolute;top:22px;left:22px;background:rgba(23,15,11,.78);color:var(--creme);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.quero{position:absolute;right:20px;bottom:64px;width:46px;height:46px;border-radius:50%;background:var(--luz);color:var(--tinta);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .35s var(--curva),background .3s}
+.quero svg{width:20px;height:20px;transition:transform .35s var(--curva)}
+.quero[aria-pressed="true"]{background:var(--tijolo);color:var(--creme)}
+.quero[aria-pressed="true"] svg{transform:rotate(45deg)}
+.quero:active{transform:scale(.9)}
+.nota-trilho{position:absolute;left:clamp(18px,5vw,72px);right:18px;bottom:clamp(20px,5vh,46px);font-size:13px;color:#a98d70;max-width:560px}
+.barra-prog{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:clamp(64px,10vh,96px);height:2px;background:rgba(244,231,211,.12)}
+.barra-prog i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--luz);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- reserva / plaquinha ---------- */
+#reservar{position:relative;padding:130px clamp(18px,5vw,72px) 130px;background:radial-gradient(70% 60% at 30% 40%,rgba(52,81,46,.35),transparent 70%),var(--noite)}
+.res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;max-width:1300px;margin:0 auto}
+.cavalete{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:.8;perspective:900px}
+.moldura{position:absolute;inset:0;border-radius:6px;padding:20px;background:linear-gradient(135deg,#c59a6b,#a77a4f 40%,#c99f72 70%,#9d6f46);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12),0 50px 80px -30px rgba(0,0,0,.8)}
+.cortica{position:relative;width:100%;height:100%;border-radius:3px;overflow:hidden;background-color:#b98a5c;
+  background-image:radial-gradient(circle at 20% 30%,rgba(90,55,25,.35) 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(90,55,25,.3) 0 1px,transparent 2px),radial-gradient(circle at 40% 80%,rgba(240,200,150,.25) 0 1px,transparent 2px);
+  background-size:9px 11px,13px 7px,7px 9px;box-shadow:inset 0 0 30px rgba(60,30,10,.45)}
+.cortica .frase{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:"Caveat";font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1;color:#2a1a10;opacity:.88}
+.cortica .frase small{display:block;font-size:.6em;margin:2px 0}
+.cartao{position:absolute;left:-7%;top:8%;width:68%;min-height:42%;padding:18px 18px 16px;background:linear-gradient(160deg,#dcb88f,#cfa57a);border-radius:3px;box-shadow:0 18px 30px -10px rgba(0,0,0,.55);transform:rotate(-9deg);transform-origin:70% 0;transition:transform .9s var(--curva);color:#fffaf0}
+.cartao.firme{transform:rotate(-4deg)}
+.cartao .nomes{font-family:"Caveat";font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.02;min-height:1em;text-shadow:0 1px 0 rgba(120,80,40,.25)}
+.cartao .nomes .vazio{opacity:.5}
+.cartao .nomes span.c{display:inline-block;animation:escreve .32s var(--curva) both}
+@keyframes escreve{from{clip-path:inset(0 100% 0 0);transform:translateY(3px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.cartao .quando{font-family:"Caveat";font-size:24px;color:#5b3a1e;margin-top:10px;line-height:1.1}
+.cartao .olho{font-family:"Caveat";font-size:20px;color:#5b3a1e;margin-top:6px;line-height:1.1}
+.tacha{position:absolute;left:54%;top:-14px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d7a,#c2412a 60%,#7c2213);box-shadow:0 6px 8px rgba(0,0,0,.45);opacity:0;transform:translateY(-120px) scale(1.4)}
+.tacha.caiu{animation:tacha .7s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes tacha{0%{opacity:1;transform:translateY(-120px) scale(1.4)}60%{opacity:1;transform:translateY(4px) scale(.94)}100%{opacity:1;transform:none}}
+.pe{position:absolute;bottom:-34px;width:14px;height:60px;background:linear-gradient(90deg,#9d6f46,#c59a6b,#9d6f46);border-radius:2px;z-index:-1}
+.pe.e{left:12%;transform:rotate(9deg)} .pe.d{right:12%;transform:rotate(-9deg)}
+.form label.rot{display:block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--kraft);margin:26px 0 10px}
+.form input[type=text]{width:100%;background:rgba(244,231,211,.06);border:1.5px solid rgba(244,231,211,.18);border-radius:14px;padding:15px 16px;color:var(--creme);font:inherit;font-size:17px}
+.form input[type=text]:focus{outline:none;border-color:var(--luz)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 15px;border-radius:12px;border:1.5px solid rgba(244,231,211,.2);font-weight:700;font-size:14px;line-height:1.15;text-align:center;transition:background .25s,border-color .25s,color .25s,transform .3s var(--curva)}
+.chip small{display:block;font-weight:600;font-size:11px;opacity:.7}
+.chip[aria-pressed="true"]{background:var(--luz);border-color:var(--luz);color:var(--tinta)}
+.chip:active{transform:scale(.95)}
+.passo-n{display:flex;align-items:center;gap:16px}
+.passo-n button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(244,231,211,.25);font-size:22px;font-weight:700}
+.passo-n output{font-family:"Fraunces";font-weight:800;font-size:30px;min-width:2ch;text-align:center}
+.cadeiras{display:flex;flex-wrap:wrap;gap:4px;margin-left:6px;max-width:220px}
+.cadeiras i{width:9px;height:12px;border-radius:2px 2px 1px 1px;background:var(--kraft);animation:cad .35s var(--curva) both}
+@keyframes cad{from{transform:scale(0)}to{transform:none}}
+.segura{position:relative;overflow:hidden;margin-top:34px;width:100%;justify-content:center;padding:19px 22px;font-size:16px;user-select:none;-webkit-user-select:none;touch-action:none}
+.segura .enche{position:absolute;inset:0;background:var(--tijolo);transform-origin:0 50%;transform:scaleX(0);z-index:0}
+.segura span,.segura svg{position:relative;z-index:1}
+.aviso{font-size:13px;color:#a98d70;margin-top:12px}
+.erro{color:#ffb39a;font-size:14px;margin-top:10px;min-height:1.2em}
+
+/* ---------- onde ---------- */
+#onde{position:relative;padding:120px clamp(18px,5vw,72px);background:var(--noite2)}
+.onde-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,90px);max-width:1300px;margin:0 auto;align-items:center}
+.semana{display:flex;gap:clamp(8px,1.6vw,18px);margin:26px 0 12px;flex-wrap:wrap}
+.dia{text-align:center;font-size:12px;font-weight:800;letter-spacing:.1em;color:#7f6a56}
+.dia .b{width:34px;height:44px;margin:0 auto 8px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:#3b2c20;position:relative;transition:background .5s,box-shadow .5s}
+.dia .b::before{content:"";position:absolute;left:50%;top:-12px;width:12px;height:12px;margin-left:-6px;background:#1a110c;border-radius:2px}
+.dia.aberto{color:var(--creme)}
+.dia.aberto.on .b{background:var(--luz2);box-shadow:0 0 24px 6px rgba(255,199,110,.45)}
+.dia.hoje{color:var(--luz)}
+.hoje-txt{font-family:"Caveat";font-size:28px;color:var(--luz2)}
+.end{margin-top:26px;font-size:18px}
+.end strong{font-family:"Fraunces";font-size:24px;display:block;margin-bottom:4px}
+.foto-onde{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1.35;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.foto-onde img{width:100%;height:100%;object-fit:cover}
+.foto-onde .placa{position:absolute;right:16px;top:16px;background:rgba(23,15,11,.78);backdrop-filter:blur(6px);padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px}
+
+/* ---------- fim ---------- */
+footer{position:relative;padding:150px clamp(18px,5vw,72px) 120px;background:var(--noite);overflow:hidden;text-align:center}
+footer .varal{top:24px}
+.grande{font-family:"Fraunces";font-weight:800;font-size:clamp(70px,17vw,260px);line-height:.85;letter-spacing:-.04em;color:var(--creme);position:relative}
+.grande .num{font-family:"Caveat";color:var(--luz);font-size:.42em;vertical-align:top;letter-spacing:0;margin-left:.08em}
+.tchau{font-family:"Caveat";font-size:clamp(28px,3.6vw,44px);color:var(--luz2);margin-top:20px}
+.creditos{margin-top:60px;font-size:12px;color:#86705c;line-height:1.7}
+.creditos a{color:#b99d82}
+
+/* ---------- barra celular ---------- */
+.zap-cel{display:none}
+@media (max-width:860px){
+  nav.links{display:none}
+  header .bt-fio{display:none}
+  #topo{grid-template-columns:minmax(0,1fr);padding-top:150px;gap:34px;text-align:left}
+  .arco{width:min(86%,380px)}
+  .rabisco{display:none}
+  .res-grid,.onde-grid{grid-template-columns:minmax(0,1fr)}
+  .cavalete{width:min(92%,400px)}
+  .foto{width:min(72vw,300px)}
+  .zap-cel{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;gap:8px;transform:translateY(140%);transition:transform .5s var(--curva)}
+  .zap-cel.mostra{transform:none}
+  .zap-cel .bt{flex:1;justify-content:center;padding:15px 14px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  .zap-cel .bt-zap{flex:0 0 54px;padding:0;background:#25d366;color:#08311a}
+  .passos{display:none}
+  footer{padding-bottom:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  #passeio{height:auto}
+  #passeio .palco{position:relative;height:auto;display:grid;gap:2px}
+  #passeio .cena{position:relative;height:70vh;clip-path:none!important}
+  #passeio .leg{position:relative;opacity:1!important;transform:none!important}
+  #passeio .legendas{display:none}
+}
+@media (max-width:700px){.legendas{bottom:110px}.nota-trilho{bottom:96px;font-size:12px}}
+</style>
+</head>
+<body>
+
+<div id="abertura" aria-hidden="true">
+  <div class="varal" data-varal="abertura"></div>
+  <div class="conta"><span id="conta-txt">acendendo o quintal</span><b id="conta-n">0%</b></div>
+</div>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#topo" aria-label="Quintal Burger 375, início">QUINTAL BURGER <small>375</small></a>
+  <nav class="links" aria-label="Seções">
+    <a href="#passeio">O quintal</a><a href="#cardapio">Da chapa</a><a href="#reservar">Reservar</a><a href="#onde">Como chegar</a>
+  </nav>
+  <div style="display:flex;gap:10px">
+    <a class="bt bt-fio" data-zap="topo" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="bt bt-luz" href="#reservar">Reservar mesa</a>
+  </div>
+</header>
+
+<main>
+<section id="topo">
+  <div class="varal" data-varal="topo"></div>
+  <div>
+    <p class="kicker">Guaianases · Zona Leste de SP</p>
+    <h1><span class="linha"><span>Hambúrguer artesanal</span></span><span class="linha"><span>num <em>quintal</em> de verdade.</span></span></h1>
+    <p class="sub">Mesa no meio das plantas, varal de luz aceso e burger feito na hora. De quarta a sábado, a partir das 18h.</p>
+    <div class="acoes">
+      <a class="bt bt-luz" href="#reservar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reservar minha mesa</a>
+      <a class="bt bt-fio" data-zap="topo" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>Chamar no WhatsApp</a>
+    </div>
+    <div class="selos"><span>Quarta a sábado · 18h às 22h</span><span>Rua Hipólito de Camargo, 375</span></div>
+  </div>
+  <div class="arco" id="arco">
+    <img src="img/varal.webp" alt="Burger com bacon numa mesa de madeira do Quintal, com o varal de luzes aceso ao fundo" fetchpriority="high">
+    <span class="etq">Foto do Quintal, à noite</span>
+  </div>
+  <div class="rabisco" aria-hidden="true">o varal acende<br>às 18h<svg viewBox="0 0 70 40"><path d="M60 4C46 10 20 8 10 30M10 30l2-11M10 30l10-5"/></svg></div>
+</section>
+
+<section id="passeio" aria-label="Passeio pelo quintal">
+  <div class="palco" id="palco">
+    <p class="titulo-passeio">Do portão à sua mesa</p>
+    <div class="cena"><img src="img/entrada.webp" alt="Entrada do Quintal: casa de tijolo com telhado, mesas de madeira e trepadeira"><div class="sombra"></div></div>
+    <div class="cena"><img src="img/salao.webp" alt="Salão de paredes cor de tijolo, com plantas penduradas e mesas de madeira"><div class="sombra"></div></div>
+    <div class="cena"><img src="img/salao-verde.webp" alt="Salão com plantas penduradas no teto e mesas de madeira"><div class="sombra"></div></div>
+    <div class="cena"><img src="img/cozinha.webp" alt="Balcão da cozinha com a placa: retire o pedido aqui"><div class="sombra"></div></div>
+    <div class="cena"><img src="img/na-mao.webp" alt="Burger na mão, com o letreiro do Quintal Burger na parede de folhas"><div class="sombra"></div></div>
+    <div class="legendas">
+      <div class="leg"><span class="n">01 · o portão</span><h3>Parece casa de vó.<br>E é pra parecer.</h3><p>Tijolo, telhado, mesa de madeira e planta pra todo lado.</p></div>
+      <div class="leg"><span class="n">02 · o salão</span><h3>Tijolo, planta<br>e luz amarela.</h3><p>Mesa de madeira, planta pendurada. Escolhe a mesa e se acomoda.</p></div>
+      <div class="leg"><span class="n">03 · debaixo das plantas</span><h3>Teto de folha,<br>conversa longa.</h3><p>Lugar pra ir com a família, com os amigos ou a dois.</p></div>
+      <div class="leg"><span class="n">04 · a chapa</span><h3>Retire<br>o pedido aqui.</h3><p>A cozinha fica à vista. O burger sai da chapa direto pra sua mão.</p></div>
+      <div class="leg"><span class="n">05 · a sua mesa</span><h3>Pronto.<br>Agora é com você.</h3><p>Só falta reservar.</p></div>
+    </div>
+    <div class="passos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="cardapio" aria-label="O que sai da chapa">
+  <div class="cab">
+    <p class="kicker">Da chapa</p>
+    <h2>Pendurado no varal,<br>do jeito que <em>chega na mesa.</em></h2>
+    <p>Gostou de algum? Toque no <b>+</b> e ele vai junto na sua reserva, pra cozinha já saber.</p>
+  </div>
+  <div class="trilho-sec" id="trilho-sec">
+    <div class="trilho-palco">
+      <div class="trilho" id="trilho"><svg class="corda" id="corda"><path/></svg></div>
+      <div class="barra-prog"><i id="prog-trilho"></i></div>
+      <p class="nota-trilho">Fotos do perfil do Quintal no Google. Os nomes e preços de cada lanche entram aqui assim que o cardápio for confirmado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reservar" aria-label="Reservar mesa">
+  <div class="res-grid">
+    <div class="cavalete" id="cavalete">
+      <div class="moldura"><div class="cortica">
+        <div class="frase">VOCÊ<small>é</small>ESPECIAL</div>
+      </div></div>
+      <div class="cartao" id="cartao">
+        <div class="tacha" id="tacha"></div>
+        <div class="nomes" id="p-nomes"><span class="vazio">seu nome aqui</span></div>
+        <div class="quando" id="p-quando"></div>
+        <div class="olho" id="p-olho"></div>
+      </div>
+      <i class="pe e"></i><i class="pe d"></i>
+    </div>
+    <div>
+      <p class="kicker">Reservar</p>
+      <h2>A plaquinha da<br>sua mesa <em>já fica pronta.</em></h2>
+      <p style="color:#cdb79c;max-width:520px">No Quintal, a mesa reservada ganha uma plaquinha com o nome de quem vem. Monte a sua aqui: a mensagem chega pronta no WhatsApp da casa.</p>
+      <form class="form" id="form" novalidate>
+        <label class="rot" for="nomes">Quem vem?</label>
+        <input type="text" id="nomes" maxlength="60" autocomplete="off" placeholder="Ex.: Ana, Bruno e Carla">
+        <span class="rot" style="display:block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--kraft);margin:26px 0 10px">Que dia?</span>
+        <div class="chips" id="dias" role="group" aria-label="Dia"></div>
+        <span class="rot" style="display:block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--kraft);margin:26px 0 10px">Que horas?</span>
+        <div class="chips" id="horas" role="group" aria-label="Horário"></div>
+        <span class="rot" style="display:block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--kraft);margin:26px 0 10px">Quantas pessoas?</span>
+        <div class="passo-n">
+          <button type="button" id="menos" aria-label="Menos uma pessoa">−</button>
+          <output id="qtd" aria-live="polite">2</output>
+          <button type="button" id="mais" aria-label="Mais uma pessoa">+</button>
+          <div class="cadeiras" id="cadeiras" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="bt bt-luz segura" id="segura"><i class="enche" id="enche"></i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><span id="segura-txt">Segure pra pregar a plaquinha</span></button>
+        <p class="erro" id="erro" role="alert"></p>
+        <p class="aviso">A reserva só vale depois que a casa confirmar pelo WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="onde" aria-label="Como chegar e horário">
+  <div class="onde-grid">
+    <div>
+      <p class="kicker">Como chegar</p>
+      <h2>O varal acende<br><em>quatro noites</em> por semana.</h2>
+      <div class="semana" id="semana"></div>
+      <p class="hoje-txt" id="hoje-txt"></p>
+      <p class="end"><strong>Rua Hipólito de Camargo, 375</strong>Vila Lourdes, Guaianases · São Paulo – SP · 08410-030</p>
+      <div class="acoes">
+        <a class="bt bt-luz" href="https://www.google.com/maps/search/?api=1&query=Rua+Hip%C3%B3lito+de+Camargo%2C+375+S%C3%A3o+Paulo+SP+08410-030" target="_blank" rel="noopener">Abrir no Maps</a>
+        <a class="bt bt-fio" data-zap="onde" href="#" target="_blank" rel="noopener">(11) 94118-0403</a>
+      </div>
+    </div>
+    <div class="foto-onde"><img src="img/caminho.webp" alt="Caminho de pedra com grama entre as mesas do quintal" loading="lazy"><span class="placa">Quarta a sábado · 18h–22h</span></div>
+  </div>
+</section>
+</main>
+
+<footer id="fim">
+  <div class="varal" data-varal="fim"></div>
+  <div class="grande">QUINTAL<span class="num">375</span></div>
+  <p class="tchau" id="tchau">A gente deixa a luz acesa.</p>
+  <div class="acoes" style="justify-content:center"><a class="bt bt-luz" href="#reservar">Reservar mesa</a></div>
+  <p class="creditos">Quintal Burger 375 · Rua Hipólito de Camargo, 375 · Guaianases, São Paulo – SP<br>Fotos do perfil do Quintal Burger 375 no Google · Prévia feita pela <a href="https://wa.me/5511964650141" target="_blank" rel="noopener">GuDev</a></p>
+</footer>
+
+<div class="zap-cel" id="zap-cel">
+  <a class="bt bt-luz" href="#reservar">Reservar mesa</a>
+  <a class="bt bt-zap" data-zap="barra" href="#" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg></a>
+</div>
+
+<script>
+/* ===================== DADOS · TROQUE AQUI ===================== */
+const CASA = {
+  zap: "5511941180403",              // WhatsApp do BaresSP (jan/2026). Confirmar com o dono.
+  diasAbertos: [3,4,5,6],            // 0=dom … 6=sáb. Quarta a sábado.
+  horas: ["18h","19h","20h","21h"],  // aberto 18h às 22h
+};
+const LANCHES = [ // nomes e preços: trocar quando o dono mandar o cardápio
+  {img:"img/bacon-coca.webp", tipo:"Burger", txt:"Bacon, queijo derretido e pão brioche"},
+  {img:"img/cheddar.webp",    tipo:"Burger", txt:"Molho de queijo, bacon e cebolinha"},
+  {img:"img/tora.webp",       tipo:"Burger", txt:"Molho de tomate, queijo e folhas verdes"},
+  {img:"img/trio.webp",       tipo:"Burgers", txt:"Os da casa, lado a lado"},
+  {img:"img/alface.webp",     tipo:"Burger", txt:"Alface fresca e pão alto"},
+  {img:"img/rustica.webp",    tipo:"Combo",  txt:"Burger com batata rústica"},
+  {img:"img/batata.webp",     tipo:"Porção", txt:"Batata com cheddar, bacon e cebolinha"},
+  {img:"img/pudim.webp",      tipo:"Sobremesa", txt:"Pudim"},
+  {img:"img/brownie.webp",    tipo:"Sobremesa", txt:"Brownie com sorvete e calda"},
+];
+/* =============================================================== */
+
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const ease = t => 1 - Math.pow(1 - t, 3);
+const zap = txt => `https://wa.me/${CASA.zap}?text=${encodeURIComponent(txt)}`;
+
+/* ---------- links de WhatsApp com mensagem pronta ---------- */
+const MSG = {
+  topo:"Oi, Quintal Burger! Vi o site de vocês e queria saber mais 🙂",
+  onde:"Oi, Quintal Burger! Queria tirar uma dúvida sobre como chegar / horário.",
+  barra:"Oi, Quintal Burger! Vi o site de vocês e queria saber mais 🙂",
+};
+$$("[data-zap]").forEach(a => a.href = zap(MSG[a.dataset.zap] || MSG.topo));
+
+/* ======================= VARAL DE LUZES ======================= */
+const varais = [];
+function montaVaral(el){
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns,"svg");
+  svg.setAttribute("aria-hidden","true");
+  svg.innerHTML = `<defs><radialGradient id="halo-${el.dataset.varal}"><stop offset="0" stop-color="#ffd890" stop-opacity=".75"/><stop offset=".35" stop-color="#ffb84d" stop-opacity=".22"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient></defs><path class="fio"/><g class="lamps"></g>`;
+  el.appendChild(svg);
+  const v = {el, svg, fio:svg.querySelector(".fio"), g:svg.querySelector(".lamps"), lamps:[], aceso:0, alvo:0, larg:0};
+  varais.push(v);
+  desenhaVaral(v);
+  return v;
+}
+function desenhaVaral(v){
+  const w = v.el.clientWidth || innerWidth, h = 70, sag = Math.min(70, w*.06);
+  v.larg = w;
+  const nSeg = w < 700 ? 2 : 3;          // o fio cai em barrigas entre os postes
+  const segW = w / nSeg;
+  let d = "";
+  const ptos = [];
+  for (let s=0; s<nSeg; s++){
+    const x0 = s*segW, x1 = x0+segW;
+    d += (s? "":"M"+x0+" 18 ") + `Q${x0+segW/2} ${18+sag*2} ${x1} 18 `;
+    const nl = w < 700 ? 4 : 5;
+    for (let k=1; k<=nl; k++){
+      const t = k/(nl+1), x = x0 + t*segW;
+      const y = (1-t)*(1-t)*18 + 2*(1-t)*t*(18+sag*2) + t*t*18;
+      ptos.push([x,y]);
+    }
+  }
+  v.fio.setAttribute("d", d);
+  const comp = v.fio.getTotalLength();
+  v.fio.style.strokeDasharray = comp; v.comp = comp;
+  v.g.innerHTML = "";
+  v.lamps = ptos.map(([x,y],i) => {
+    const g = document.createElementNS("http://www.w3.org/2000/svg","g");
+    g.setAttribute("class","lamp");
+    g.innerHTML = `<circle class="brilho" cx="0" cy="26" r="46" fill="url(#halo-${v.el.dataset.varal})"/><line x1="0" y1="0" x2="0" y2="9" stroke="#0d0805" stroke-width="2"/><rect x="-4.5" y="7" width="9" height="7" rx="1.5" fill="#1d130d"/><path class="vidro" d="M0 13c-6 0-8.5 5.5-8.5 10.5S-4 34 0 34s8.5-5.5 8.5-10.5S6 13 0 13Z"/>`;
+    v.g.appendChild(g);
+    return {g, x, y, a:0, va:0, fase:i*.7};
+  });
+  pintaVaral(v, v.aceso);
+}
+function pintaVaral(v, p){ // p 0..1 = quanto do fio já está desenhado e aceso
+  v.fio.style.strokeDashoffset = v.comp * (1 - p);
+  v.lamps.forEach(l => l.g.classList.toggle("acesa", l.x <= p * v.larg + 2));
+}
+let ponteiro = {x:-999, y:-999, vx:0};
+addEventListener("pointermove", e => { ponteiro.vx = e.movementX || 0; ponteiro.x = e.clientX; ponteiro.y = e.clientY; }, {passive:true});
+let ultRolagem = scrollY, velRol = 0;
+function balancaVarais(dt){
+  const vr = clamp(velRol*0.02, -2, 2);
+  varais.forEach(v => {
+    const r = v.el.getBoundingClientRect();
+    if (r.bottom < -50 || r.top > innerHeight+50) return;
+    v.lamps.forEach(l => {
+      const dx = ponteiro.x - (r.left + l.x), dy = ponteiro.y - (r.top + l.y + 22);
+      if (dx*dx + dy*dy < 70*70) l.va += ponteiro.vx * 0.9;
+      l.va += vr*0.6;
+      const brisa = reduz ? 0 : Math.sin(perf/1300 + l.fase) * 0.35;
+      l.va += (-(l.a - brisa) * 42 - l.va * 3.6) * dt;
+      l.a += l.va * dt;
+      l.a = clamp(l.a, -32, 32);
+      l.g.setAttribute("transform", `translate(${l.x} ${l.y}) rotate(${l.a.toFixed(2)})`);
+    });
+  });
+  ponteiro.vx *= .5;
+}
+
+/* ======================= ABERTURA ======================= */
+const vAbre = montaVaral($('[data-varal="abertura"]'));
+const vTopo = montaVaral($('[data-varal="topo"]'));
+const vFim  = montaVaral($('[data-varal="fim"]'));
+const criticas = ["img/varal.webp","img/entrada.webp","img/salao.webp"];
+let carregadas = 0, progAbre = 0, abriu = false;
+const t0 = performance.now();
+criticas.forEach(src => { const i = new Image(); i.onload = i.onerror = () => carregadas++; i.src = src; });
+function fechaAbertura(){
+  if (abriu) return; abriu = true;
+  $("#conta-txt").textContent = "pode entrar";
+  setTimeout(() => { $("#abertura").classList.add("saiu"); document.body.classList.add("pronto"); }, reduz ? 0 : 380);
+}
+setTimeout(fechaAbertura, 4500); // nunca prende ninguém
+function passoAbertura(){
+  if (abriu) return;
+  const real = carregadas / criticas.length;
+  const tempo = clamp((performance.now() - t0) / 1100); // no mínimo ~1,1 s de cena
+  const alvo = Math.min(real, tempo);
+  progAbre += (alvo - progAbre) * 0.12;
+  if (alvo >= 1 && progAbre > .985) progAbre = 1;
+  pintaVaral(vAbre, progAbre);
+  $("#conta-n").textContent = Math.round(progAbre*100) + "%";
+  if (progAbre >= 1) fechaAbertura();
+}
+if (reduz) { pintaVaral(vAbre,1); fechaAbertura(); }
+
+/* ======================= TOPO: parallax da foto ======================= */
+const arcoImg = $("#arco img"), barra = $("#barra"), zapCel = $("#zap-cel");
+
+/* ======================= PASSEIO (rolagem presa) ======================= */
+const passeio = $("#passeio"), cenas = $$(".cena"), legs = $$(".leg"), passos = $$(".passos i");
+function passoPasseio(){
+  if (reduz) return;
+  const r = passeio.getBoundingClientRect();
+  const total = passeio.offsetHeight - innerHeight;
+  const p = clamp(-r.top / total) * (cenas.length - 1 + .35); // 0 … 4,35
+  const cel = innerWidth < 860;
+  const jw = cel ? 62 : 30, jh = cel ? 34 : 40; // janela inicial (% da tela)
+  cenas.forEach((c,k) => {
+    const img = c.firstElementChild, sombra = c.querySelector(".sombra");
+    if (k === 0) { c.style.clipPath = "none"; }
+    else {
+      const t = ease(clamp((p - (k - 1) - .45) / .55)); // cada cena fica parada antes da próxima abrir
+      const ix = (100 - jw) / 2 * (1 - t), iy = (100 - jh) / 2 * (1 - t);
+      const raio = 26 * (1 - t);
+      c.style.clipPath = t <= 0 ? "inset(50% 50% 50% 50%)" : `inset(${iy}% ${ix}% ${iy}% ${ix}% round ${raio}px)`;
+      c.style.visibility = t <= 0 ? "hidden" : "visible";
+    }
+    // a cena de baixo avança um pouco (zoom máx. 1,06) e escurece enquanto a próxima abre
+    const saida = clamp((p - k - .45) / .55);
+    img.style.transform = `scale(${1 + .06*saida})`;
+    sombra.style.opacity = (saida * .55).toFixed(3);
+  });
+  const atual = Math.min(cenas.length - 1, Math.floor(p + .5));
+  legs.forEach((l,k) => {
+    const d = (p - k);                 // -1..1 em volta do centro
+    const vis = d < -.05 ? clamp((d + .25) / .2) : d > .35 ? clamp(1 - (d - .35) / .2) : 1;
+    l.style.opacity = vis.toFixed(3);
+    l.style.transform = `translateY(${(d < -.05 ? (d + .05) * 90 : d > .35 ? (d - .35) * -90 : 0).toFixed(1)}px)`;
+  });
+  passos.forEach((i,k) => i.classList.toggle("on", k === atual));
+}
+
+/* ======================= CARDÁPIO NO VARAL ======================= */
+const trilho = $("#trilho"), trilhoSec = $("#trilho-sec"), corda = $("#corda");
+const escolhidos = new Set();
+const fotos = LANCHES.map((l,i) => {
+  const el = document.createElement("div");
+  el.className = "foto";
+  el.innerHTML = `<span class="pregador"></span><figure><img src="${l.img}" alt="${l.txt}" loading="lazy"><figcaption>${l.txt}</figcaption></figure><span class="tipo">${l.tipo}</span>
+  <button class="quero" type="button" aria-pressed="false" aria-label="Quero provar: ${l.txt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
+  el.style.marginTop = (i % 2 ? 34 : 0) + "px";
+  trilho.appendChild(el);
+  const bt = el.querySelector(".quero");
+  bt.addEventListener("click", () => {
+    const on = bt.getAttribute("aria-pressed") !== "true";
+    bt.setAttribute("aria-pressed", on);
+    on ? escolhidos.add(l.txt) : escolhidos.delete(l.txt);
+    el.va = (el.va || 0) + (on ? 90 : -60);    // a foto balança quando você escolhe
+    atualizaPlaca();
+  });
+  return {el, a:0, va:0, k: 30 + (i%3)*8};
+});
+let trilhoExtra = 0;
+function medeTrilho(){
+  trilhoExtra = Math.max(0, trilho.scrollWidth - innerWidth);
+  trilhoSec.style.height = (innerHeight + trilhoExtra * 1.1) + "px";
+  // corda passando pelo topo de cada pregador, com barriga entre eles
+  const w = trilho.scrollWidth;
+  corda.setAttribute("width", w); corda.setAttribute("height", 120);
+  corda.style.width = w + "px";
+  const tops = fotos.map(f => [f.el.offsetLeft + f.el.offsetWidth/2, 70 + parseFloat(f.el.style.marginTop) - 22]);
+  let d = `M0 ${tops[0][1]-10}`;
+  let px = 0, py = tops[0][1]-10;
+  tops.forEach(([x,y]) => { d += ` Q${(px+x)/2} ${Math.max(py,y)+26} ${x} ${y}`; px = x; py = y; });
+  d += ` Q${(px+w)/2} ${py+26} ${w} ${py-10}`;
+  corda.querySelector("path").setAttribute("d", d);
+}
+let trilhoX = 0;
+function passoTrilho(dt){
+  const r = trilhoSec.getBoundingClientRect();
+  const total = trilhoSec.offsetHeight - innerHeight;
+  const p = total > 0 ? clamp(-r.top / total) : 0;
+  const alvo = -p * trilhoExtra;
+  const vel = alvo - trilhoX;
+  trilhoX = reduz ? alvo : trilhoX + vel * Math.min(1, dt * 9);
+  trilho.style.transform = `translate3d(${trilhoX.toFixed(1)}px,0,0)`;
+  $("#prog-trilho").style.transform = `scaleX(${p.toFixed(4)})`;
+  if (reduz) return;
+  // cada foto é um pêndulo: a velocidade do trilho empurra, a mola traz de volta
+  fotos.forEach(f => {
+    f.va += (vel * -0.9) * dt * 6 + (f.el.va || 0); f.el.va = 0;
+    f.va += (-f.a * f.k - f.va * 3.2) * dt;
+    f.a = clamp(f.a + f.va * dt, -14, 14);
+    f.el.style.transform = `rotate(${f.a.toFixed(2)}deg)`;
+  });
+}
+
+/* ======================= PLAQUINHA (reserva) ======================= */
+const SEM = ["dom","seg","ter","qua","qui","sex","sáb"];
+const SEM_LONGO = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const hojeD = new Date();
+const proximos = [];
+for (let i=0; proximos.length<4 && i<14; i++){
+  const d = new Date(hojeD); d.setDate(hojeD.getDate()+i);
+  if (CASA.diasAbertos.includes(d.getDay())) proximos.push(d);
+}
+const estado = {dia:null, hora:null, qtd:2, nomes:""};
+const diasEl = $("#dias"), horasEl = $("#horas");
+const fmtDia = d => `${SEM[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`;
+proximos.forEach((d,i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","false");
+  const rot = i===0 && d.toDateString()===hojeD.toDateString() ? "hoje" : SEM_LONGO[d.getDay()];
+  b.innerHTML = `${rot}<small>${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}</small>`;
+  b.onclick = () => { $$("#dias .chip").forEach(c=>c.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); estado.dia = d; atualizaPlaca(); };
+  diasEl.appendChild(b);
+});
+CASA.horas.forEach(h => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = h; b.setAttribute("aria-pressed","false");
+  b.onclick = () => { $$("#horas .chip").forEach(c=>c.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); estado.hora = h; atualizaPlaca(); };
+  horasEl.appendChild(b);
+});
+const qtdEl = $("#qtd"), cadEl = $("#cadeiras");
+function pintaQtd(){
+  qtdEl.textContent = estado.qtd;
+  while (cadEl.children.length < estado.qtd) cadEl.appendChild(document.createElement("i"));
+  while (cadEl.children.length > estado.qtd) cadEl.lastChild.remove();
+  atualizaPlaca();
+}
+$("#menos").onclick = () => { estado.qtd = Math.max(1, estado.qtd-1); pintaQtd(); };
+$("#mais").onclick  = () => { estado.qtd = Math.min(30, estado.qtd+1); pintaQtd(); };
+
+const nomesEl = $("#p-nomes");
+let escrito = "";
+$("#nomes").addEventListener("input", e => {
+  const novo = e.target.value.trim();
+  estado.nomes = novo;
+  if (!novo){ nomesEl.innerHTML = '<span class="vazio">seu nome aqui</span>'; escrito = ""; return; }
+  // só as letras novas são "escritas" a caneta; o que já estava fica parado
+  let comum = 0; while (comum < escrito.length && escrito[comum] === novo[comum]) comum++;
+  if (escrito === "" ) nomesEl.innerHTML = "";
+  [...nomesEl.querySelectorAll("span.c")].slice(comum).forEach(s => s.remove());
+  nomesEl.querySelector(".vazio")?.remove();
+  [...novo.slice(comum)].forEach((ch,i) => {
+    const s = document.createElement("span");
+    s.className = "c"; s.textContent = ch === " " ? " " : ch;
+    s.style.animationDelay = (i*45) + "ms";
+    nomesEl.appendChild(s);
+  });
+  escrito = novo;
+  $("#cartao").classList.remove("firme");
+});
+function atualizaPlaca(){
+  const q = [];
+  if (estado.dia) q.push(fmtDia(estado.dia));
+  if (estado.hora) q.push(estado.hora);
+  q.push(estado.qtd + (estado.qtd === 1 ? " pessoa" : " pessoas"));
+  $("#p-quando").textContent = q.join(" · ");
+  $("#p-olho").textContent = escolhidos.size ? "de olho: " + [...escolhidos].map(t=>t.toLowerCase()).join(", ") : "";
+}
+pintaQtd();
+
+function mensagemReserva(){
+  let m = `Oi, Quintal Burger! Queria reservar uma mesa 🙂\n\n`;
+  m += `• Nome(s): ${estado.nomes}\n`;
+  m += `• Dia: ${SEM_LONGO[estado.dia.getDay()]}, ${fmtDia(estado.dia).split(" ")[1]}\n`;
+  m += `• Horário: ${estado.hora}\n`;
+  m += `• Pessoas: ${estado.qtd}\n`;
+  if (escolhidos.size) m += `• De olho em: ${[...escolhidos].join("; ")}\n`;
+  m += `\nVocês confirmam?`;
+  return m;
+}
+function validar(){
+  const falta = [];
+  if (!estado.nomes) falta.push("quem vem");
+  if (!estado.dia) falta.push("o dia");
+  if (!estado.hora) falta.push("o horário");
+  $("#erro").textContent = falta.length ? "Falta escolher " + falta.join(", ").replace(/, ([^,]*)$/," e $1") + "." : "";
+  return !falta.length;
+}
+const segura = $("#segura"), enche = $("#enche");
+let segIni = 0, segRAF = 0, enviado = false;
+const SEG_MS = reduz ? 1 : 850;
+function soltaSegura(){ cancelAnimationFrame(segRAF); segIni = 0; if (!enviado) enche.style.transition = "transform .35s", enche.style.transform = "scaleX(0)"; }
+function completa(){
+  enviado = true;
+  $("#tacha").classList.remove("caiu"); void $("#tacha").offsetWidth; $("#tacha").classList.add("caiu");
+  $("#cartao").classList.add("firme");
+  $("#segura-txt").textContent = "Plaquinha pregada! Abrindo o WhatsApp…";
+  const url = zap(mensagemReserva());
+  setTimeout(() => { window.open(url, "_blank", "noopener"); }, reduz ? 0 : 650);
+  setTimeout(() => { enviado = false; enche.style.transition = "transform .5s"; enche.style.transform = "scaleX(0)"; $("#segura-txt").textContent = "Segure pra pregar a plaquinha"; }, 3200);
+}
+segura.addEventListener("pointerdown", e => {
+  if (enviado) return;
+  if (!validar()) { $("#cartao").animate([{transform:"rotate(-9deg)"},{transform:"rotate(-13deg)"},{transform:"rotate(-6deg)"},{transform:"rotate(-9deg)"}],{duration:420}); return; }
+  segura.setPointerCapture(e.pointerId);
+  enche.style.transition = "none"; segIni = performance.now();
+  const loop = () => {
+    const t = clamp((performance.now() - segIni) / SEG_MS);
+    enche.style.transform = `scaleX(${t})`;
+    if (t >= 1) { completa(); return; }
+    segRAF = requestAnimationFrame(loop);
+  };
+  loop();
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev => segura.addEventListener(ev, soltaSegura));
+segura.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !enviado){ e.preventDefault(); if (validar()) { enche.style.transform="scaleX(1)"; completa(); } } });
+
+/* ======================= SEMANA (horário) ======================= */
+const semEl = $("#semana");
+[0,1,2,3,4,5,6].forEach(d => {
+  const ab = CASA.diasAbertos.includes(d);
+  const el = document.createElement("div");
+  el.className = "dia" + (ab ? " aberto" : "") + (d === hojeD.getDay() ? " hoje" : "");
+  el.innerHTML = `<div class="b"></div>${SEM[d]}`;
+  el.setAttribute("aria-label", SEM_LONGO[d] + (ab ? ": aberto das 18h às 22h" : ": fechado"));
+  semEl.appendChild(el);
+});
+(function(){
+  const d = hojeD.getDay(), h = hojeD.getHours();
+  let t;
+  if (CASA.diasAbertos.includes(d) && h < 22) t = h >= 18 ? "Hoje tá aceso: até as 22h." : "Hoje acende às 18h.";
+  else { let k=1; while(!CASA.diasAbertos.includes((d+k)%7)) k++; t = `Hoje tá apagado. Acende ${k===1?"amanhã":SEM_LONGO[(d+k)%7]} às 18h.`; }
+  $("#hoje-txt").textContent = t;
+})();
+let semanaAcesa = false;
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !semanaAcesa){ semanaAcesa = true; $$(".dia.aberto").forEach((el,i) => setTimeout(() => el.classList.add("on"), reduz?0:300 + i*220)); }
+}), {threshold:.5}).observe(semEl);
+
+/* ======================= RODAPÉ: as luzes apagam ======================= */
+const fim = $("#fim");
+function passoFim(){
+  const r = fim.getBoundingClientRect();
+  const p = clamp((innerHeight - r.top) / (r.height + innerHeight * .2)); // 0 entrando … 1 no fim
+  // acende inteiro quando entra e vai apagando da direita pra esquerda no fim da página
+  const ac = p < .55 ? clamp(p / .3) : 1 - clamp((p - .55) / .45) * .7;
+  pintaVaral(vFim, ac);
+}
+
+/* ======================= LAÇO ÚNICO ======================= */
+let perf = performance.now(), ultimo = perf;
+function quadro(t){
+  perf = t;
+  const dt = Math.min(.05, (t - ultimo) / 1000); ultimo = t;
+  velRol = (scrollY - ultRolagem) / Math.max(dt, .001) * .016; ultRolagem = scrollY;
+  passoAbertura();
+  if (abriu && vTopo.aceso < 1){ vTopo.aceso = Math.min(1, vTopo.aceso + dt*1.1); pintaVaral(vTopo, reduz ? 1 : ease(vTopo.aceso)); }
+  const y = scrollY;
+  if (!reduz && y < innerHeight * 1.2) arcoImg.style.setProperty("--py", (-y * .08).toFixed(1) + "px");
+  barra.classList.toggle("solida", y > 40);
+  zapCel.classList.toggle("mostra", y > innerHeight * .6);
+  passoPasseio();
+  passoTrilho(dt);
+  passoFim();
+  balancaVarais(dt);
+  requestAnimationFrame(quadro);
+}
+function medir(){ varais.forEach(v => desenhaVaral(v)); medeTrilho(); }
+addEventListener("resize", () => { clearTimeout(medir.t); medir.t = setTimeout(medir, 150); });
+addEventListener("load", medeTrilho);
+document.fonts?.ready.then(medeTrilho);
+medeTrilho();
+requestAnimationFrame(quadro);
+</script>
+</body>
+</html>
