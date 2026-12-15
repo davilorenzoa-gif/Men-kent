@@ -21,4 +21,17 @@ for nome,cor,ing in [("VERDE","#2f4a1c","kiwi · limão · maçã · gengibre ·
         d.text((cx,360),ing,font=xs,fill="#3a362e",anchor="mm")
         d.text((cx,430),"PRENSADO A FRIO · 300 ml",font=xs,fill="#3a362e",anchor="mm")
     im.save(f"label_{nome.lower()}.png")
+# rótulo com faixa vazia pro nome (e a máscara da faixa em magenta)
+for arq,cor_faixa in (("label_nome.png",None),("label_mascara.png","#ff00ff")):
+    im=Image.new("RGB",(W,H),"#e9dcc3"); d=ImageDraw.Draw(im)
+    random.seed(1)
+    for i in range(9000):
+        x,y=random.randrange(W),random.randrange(H); c=random.randint(205,235); d.point((x,y),(c,c-12,c-35))
+    big=f(["LiberationSerif-Bold"],120); xs=f(["LiberationSans-Regular"],30)
+    for cx in (W*0.25, W*0.75):
+        d.text((cx,105),"PRENSA",font=big,fill="#1b1a17",anchor="mm")
+        d.line((cx-230,185,cx+230,185),fill="#2b2a24",width=3)
+        if cor_faixa: d.rectangle((cx-250,205,cx+250,405),fill=cor_faixa)
+        d.text((cx,450),"PRENSADO A FRIO · 300 ml",font=xs,fill="#3a362e",anchor="mm")
+    im.save(arq)
 print(fonts[:5])

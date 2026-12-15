@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRENSA · sucos prensados a frio</title>
-<meta name="claude:search" content="Site conceito de uma marca fictícia de sucos prensados a frio. Ao rolar, frutas 3D giram em volta de uma garrafa de vidro, mergulham nela e o suco sobe; depois a pessoa vê os sabores, monta o próprio suco escolhendo frutas e segurando um botão pra prensar. Estilo de site animado que viraliza no TikTok, com cena renderizada em 3D.">
-<meta name="description" content="Sete frutas inteiras numa garrafa de 300 ml. Sucos prensados a frio, sem água e sem açúcar. Conceito da GuDev.">
+<meta name="claude:search" content="Site conceito de uma marca fictícia de sucos prensados a frio. Ao rolar, frutas 3D com etiquetas giram em volta de uma garrafa de vidro, mergulham nela e o suco sobe; depois a pessoa vê os sabores, monta o próprio suco escolhendo frutas e segurando um botão pra prensar, com o próprio nome escrito no rótulo; as garrafas dos sabores giram com o dedo. Estilo de site animado que viraliza no TikTok, com cena renderizada em 3D.">
+<meta name="description" content="Seis frutas inteiras numa garrafa de 300 ml. Sucos prensados a frio, sem água e sem açúcar. Conceito da GuDev.">
 <meta name="theme-color" content="#0e1a10">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1a10'/%3E%3Cpath d='M11 6h10v4l2 4v13a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V14l2-4z' fill='%2378c13a'/%3E%3C/svg%3E">
@@ -85,6 +85,13 @@ header nav a{text-decoration:none}
 .regua{position:absolute;right:clamp(18px,3.5vw,44px);top:50%;transform:translateY(-50%);height:42vh;width:2px;background:rgba(239,228,207,.18)}
 .regua i{position:absolute;left:0;right:0;bottom:0;height:var(--n,0%);background:var(--verde)}
 .regua span{position:absolute;right:12px;white-space:nowrap;transform:translateY(50%);color:rgba(239,228,207,.5)}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;color:var(--creme);white-space:nowrap;will-change:transform,opacity;opacity:0}
+.tag i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--creme);flex:none;box-shadow:0 0 0 4px rgba(239,228,207,.12)}
+.tag s{display:block;width:46px;height:1px;background:rgba(239,228,207,.6);text-decoration:none}
+.tag span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(14,26,16,.55);padding:4px 8px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tag.esq{flex-direction:row-reverse}
+@media (max-width:720px){.tag s{width:22px}.tag span{font-size:10px;padding:3px 6px}}
 .dica{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:rgba(239,228,207,.5);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
 .dica i{width:1px;height:34px;background:linear-gradient(var(--creme),transparent);animation:desce 1.8s var(--ease) infinite}
 @keyframes desce{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -114,7 +121,9 @@ header nav a{text-decoration:none}
 .sabor{position:absolute;inset:0}
 .sabor .palavra{position:absolute;left:50%;top:50%;font-family:var(--serif);font-weight:900;font-size:clamp(120px,27vw,420px);letter-spacing:-.06em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.16);transform:translate(-50%,-50%);font-variation-settings:"SOFT" 100;will-change:transform}
 .sabor .garrafa{position:absolute;left:50%;top:50%;height:min(76vh,860px);transform:translate(-50%,-48%);will-change:transform}
-.sabor .garrafa img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 40px 40px rgba(0,0,0,.28))}
+.sabor .garrafa{cursor:grab;touch-action:pan-y;z-index:2}
+.sabor .garrafa:active{cursor:grabbing}
+.sabor .garrafa img{height:100%;width:auto;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none;filter:drop-shadow(0 40px 40px rgba(0,0,0,.28))}
 .sabor .fruta{position:absolute;will-change:transform}
 .sabor .fruta img{width:100%;animation:boia var(--d,4s) ease-in-out infinite alternate}
 @keyframes boia{from{transform:translateY(-10px) rotate(-6deg)}to{transform:translateY(12px) rotate(5deg)}}
@@ -122,6 +131,9 @@ header nav a{text-decoration:none}
 .sabor .info h3{font-family:var(--serif);font-weight:800;font-size:clamp(36px,4vw,60px);letter-spacing:-.03em;line-height:1;font-variation-settings:"SOFT" 100}
 .sabor .info p{margin-top:10px;opacity:.85}
 .sabor .info .btn{margin-top:18px}
+.gira{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);color:#fff;opacity:.8;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.gira b{display:inline-block;animation:vai 1.6s ease-in-out infinite alternate}
+@keyframes vai{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
 .sabores-topo{position:absolute;top:84px;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);display:flex;justify-content:space-between;color:#fff;z-index:3;pointer-events:none}
 .contagem{font-family:var(--serif);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
 @media (max-width:720px){
@@ -164,6 +176,10 @@ header nav a{text-decoration:none}
 .copo{position:relative;display:flex;flex-direction:column;align-items:center}
 .garrafa-monte{position:relative;height:min(460px,56vh);aspect-ratio:var(--ar,.45)}
 .garrafa-monte canvas,.garrafa-monte img{position:absolute;inset:0;width:100%;height:100%}
+#gmRot{mix-blend-mode:multiply}
+.nomeRot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.nomeRot input{font:600 17px var(--sans);text-align:center;width:230px;padding:11px 16px;border-radius:999px;border:1.5px solid rgba(23,24,15,.25);background:rgba(255,255,255,.5);color:var(--tinta)}
+.nomeRot input:focus{outline:none;border-color:var(--tinta);background:rgba(255,255,255,.8)}
 .garrafa-monte .bolhas{position:absolute;inset:0;pointer-events:none}
 .garrafa-monte .bolhas i{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.7);animation:bolha 1.4s linear forwards}
 @keyframes bolha{to{transform:translateY(-120px);opacity:0}}
@@ -212,7 +228,7 @@ footer{background:var(--mata);border-top:1px solid rgba(239,228,207,.1);padding:
 
 <main id="topo">
   <!-- 1. Frutas inteiras entram na garrafa: 96 quadros renderizados no Blender, presos à rolagem -->
-  <section id="seq" aria-label="Sete frutas numa garrafa">
+  <section id="seq" aria-label="Seis frutas numa garrafa">
     <div class="palco">
       <div class="brilho"></div>
       <div class="painel" id="painel"></div>
@@ -220,8 +236,8 @@ footer{background:var(--mata);border-top:1px solid rgba(239,228,207,.1);padding:
       <div class="caps">
         <div class="cap" data-de="0" data-ate=".2">
           <span class="mono">PRENSA · Verde Nº1</span>
-          <h1><span class="linha"><span>Sete frutas</span></span><span class="linha"><span><em>inteiras.</em></span></span></h1>
-          <p>Kiwi, limão, maçã, gengibre e pera. Nada de polpa congelada, nada de pó.</p>
+          <h1><span class="linha"><span>Seis frutas</span></span><span class="linha"><span><em>inteiras.</em></span></span></h1>
+          <p>Kiwi, limão, maçã, gengibre, pera e siciliano. Nada de polpa congelada, nada de pó.</p>
         </div>
         <div class="cap" data-de=".24" data-ate=".5">
           <span class="mono">01 · a prensa</span>
@@ -241,10 +257,11 @@ footer{background:var(--mata);border-top:1px solid rgba(239,228,207,.1);padding:
         </div>
       </div>
       <div class="hud mono" id="hud">
-        <div>Frutas na garrafa<b><span id="nFrutas">0</span>/7</b><div class="frutinhas" id="bolinhas"></div></div>
+        <div>Frutas na garrafa<b><span id="nFrutas">0</span>/6</b><div class="frutinhas" id="bolinhas"></div></div>
         <div>Suco<b><span id="nMl">0</span> ml</b></div>
       </div>
       <div class="regua" aria-hidden="true"><i id="reguaN"></i><span class="mono" style="bottom:100%">300 ml</span><span class="mono" style="bottom:0">0</span></div>
+      <div class="tags" id="tags" aria-hidden="true"></div>
       <div class="dica mono" id="dica">role<i></i></div>
     </div>
   </section>
@@ -286,12 +303,14 @@ footer{background:var(--mata);border-top:1px solid rgba(239,228,207,.1);padding:
         <div class="garrafa-monte" id="gm">
           <canvas id="gmSuco" aria-hidden="true"></canvas>
           <img src="img/camada-vazia.webp" alt="Garrafa de vidro PRENSA com o suco que você montou">
+          <canvas id="gmRot" aria-hidden="true"></canvas>
           <div class="bolhas" id="bolhas"></div>
         </div>
         <div class="ficha" aria-live="polite">
           <div class="nome" id="gmNome">Sua garrafa</div>
           <div class="lista" id="gmLista">Toque nas frutas ao lado.</div>
           <div class="ml"><span id="gmMl">0</span> / 300 ml</div>
+          <label class="nomeRot"><span class="mono">Nome no rótulo</span><input id="nomeIn" maxlength="12" placeholder="Seu nome" autocomplete="off" spellcheck="false"></label>
         </div>
         <button class="segura" id="segura" disabled><i></i><span id="seguraTxt">Escolha uma fruta</span></button>
         <div class="acoes"><button id="limpa" type="button">Começar de novo</button><a id="gmPedir" href="#" hidden>Pedir esse no WhatsApp →</a></div>
@@ -318,9 +337,11 @@ footer{background:var(--mata);border-top:1px solid rgba(239,228,207,.1);padding:
   <span>Frutas 3D: Poly Haven (CC0). Garrafa e cenas renderizadas no Blender pela GuDev.</span>
 </footer>
 
+<script src="img/posicoes.js"></script>
 <script>
 /*QUADROS*/
-window.QUADROS = window.QUADROS || Array.from({length:96},(_,i)=>'img/q/q'+String(i+1).padStart(3,'0')+'.webp');
+window.GIRO = window.GIRO || null;
+window.QUADROS = window.QUADROS || Array.from({length:144},(_,i)=>'img/q/q'+String(i+1).padStart(3,'0')+'.webp');
 </script>
 <script>
 (()=>{
@@ -355,14 +376,14 @@ setTimeout(()=>{if(document.body.contains(abre)&&!abre.classList.contains('prens
 /* ================= 1. sequência ================= */
 const seq=$('#seq'), tela=$('#tela'), ctx=tela.getContext('2d');
 const painel=$('#painel'), caps=[...document.querySelectorAll('#seq .cap')], hud=$('#hud');
-const bol=$('#bolinhas'); for(let i=0;i<7;i++)bol.appendChild(document.createElement('i'));
+const bol=$('#bolinhas'); for(let i=0;i<6;i++)bol.appendChild(document.createElement('i'));
 let atual=0, alvo=0, dpr=1;
 function tam(){dpr=Math.min(devicePixelRatio||1,2);tela.width=innerWidth*dpr;tela.height=innerHeight*dpr;desenhaSeq(true)}
 function rect(){
   const W=tela.width,H=tela.height, cel=innerWidth<=720;
   let s, x, y;
   if(cel){s=Math.min(W*1.4,H*.74);x=(W-s)/2;y=H*.02}
-  else{s=Math.min(H*1.08,W*.62);x=W*.64-s/2;y=(H-s)/2+H*.01}
+  else{s=Math.min(H*1.04,W*.58);x=W*.69-s/2;y=(H-s)/2+H*.01}
   return [x,y,s];
 }
 let ultimoDesenho=-1;
@@ -375,12 +396,38 @@ function desenhaSeq(forca){
   const A=quadros[i0]||perto(i0), B=quadros[i1];
   if(A){ctx.globalAlpha=1;ctx.drawImage(A,x,y,s,s)}
   if(B&&a>.02&&quadros[i0]){ctx.globalAlpha=a;ctx.drawImage(B,x,y,s,s);ctx.globalAlpha=1}
+  // borda do quadro some suave (no close do começo as frutas encostam na borda)
+  const gr=ctx.createRadialGradient(x+s/2,y+s/2,s*.36,x+s/2,y+s/2,s*.5);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.globalCompositeOperation='destination-in';ctx.fillStyle=gr;ctx.fillRect(x-2,y-2,s+4,s+4);ctx.globalCompositeOperation='source-over';
+}
+/* etiquetas presas às frutas: posição de cada fruta em cada quadro, exportada do Blender (POS3D) */
+const NOMES=['Kiwi','Limão','Maçã','Gengibre','Pera','Siciliano'];
+const tagBox=$('#tags');
+const tags=NOMES.map(n=>{const d=document.createElement('div');d.className='tag';d.innerHTML='<i></i><s></s><span>'+n+'</span>';tagBox.appendChild(d);return d});
+let pSeq=0, limiteTxt=0;
+const mede=()=>{const c=document.querySelector('#seq .caps');limiteTxt=c.getBoundingClientRect().right};addEventListener('resize',mede);requestAnimationFrame(mede);
+function tagsQuadro(){
+  const P=window.POS3D;if(!P)return;
+  const [x,y,s]=rect(), f=atual/(N-1)*(P.length-1), i0=Math.floor(f), i1=Math.min(P.length-1,i0+1), a=f-i0;
+  const porta=suave((pSeq-.05)/.04)*(1-suave((pSeq-.6)/.05));
+  tags.forEach((t,j)=>{
+    const A=P[i0][j],B=P[i1][j];
+    const px=A[0]+(B[0]-A[0])*a, py=A[1]+(B[1]-A[1])*a, v=A[2]+(B[2]-A[2])*a;
+    const op=clamp((v-.55)/.3,0,1)*porta*(px>.04&&px<.96&&py>.04&&py<.96?1:0);
+    t.style.opacity=op;
+    if(op<.01)return;
+    const cx=(x+px*s)/dpr, cy=(y+py*s)/dpr;
+    let esq=px<.5; if(innerWidth>720&&cx<limiteTxt+170)esq=false; if(cx+190>innerWidth)esq=true; if(cx<190&&innerWidth<=720)esq=false;
+    t.classList.toggle('esq',esq);
+    const off=s/dpr*.055;
+    t.style.transform=`translate(${esq?cx-off:cx+off}px,${cy}px) translate(${esq?'-100%':'0'},-50%)`;
+  });
 }
 function perto(i){for(let d=1;d<N;d++){if(quadros[i-d])return quadros[i-d];if(quadros[i+d])return quadros[i+d]}return null}
 // mesmo relógio do Blender: fruta i termina de entrar em t = .22 + i*.065 + .2
-function estado(t){let n=0,nivel=0;for(let i=0;i<7;i++){const k=(t-(.22+i*.065))/.2;if(k>=1)n++;nivel+=suave((k-.55)/.5)/7}return[n,nivel]}
+function estado(t){let n=0,nivel=0;for(let i=0;i<6;i++){const k=(t-(.22+i*.065))/.2;if(k>=1)n++;nivel+=suave((k-.55)/.5)/6}return[n,nivel]}
 function seqScroll(){
-  const p=prog(seq);
+  const p=prog(seq);pSeq=p;
   alvo=p*(N-1);
   // capítulos: entram de baixo e saem pra cima, nos dois sentidos
   caps.forEach(c=>{
@@ -411,18 +458,19 @@ let fx=0, velRol=0, ultY=scrollY;
 
 /* ================= 2. sabores ================= */
 const SAB=[
-  {id:'verde',nome:'Verde Nº1',cor:'#4f8f1d',fundo:'#5c9e24',palavra:'VERDE',txt:'Kiwi, limão, maçã, gengibre e pera. Ácido na frente, gengibre no fim.',frutas:['kiwi','limao','gengibre']},
+  {id:'verde',nome:'Verde Nº1',cor:'#4f8f1d',fundo:'#5c9e24',palavra:'VERDE',txt:'Kiwi, limão, maçã, gengibre, pera e siciliano. Ácido na frente, gengibre no fim.',frutas:['kiwi','limao','gengibre']},
   {id:'rubi',nome:'Rubi Nº2',cor:'#a3203a',fundo:'#a81f3b',palavra:'RUBI',txt:'Romã, lichia e maçã. Doce da fruta, cor de vinho, sem açúcar nenhum.',frutas:['roma','lichia','maca']},
   {id:'sol',nome:'Sol Nº3',cor:'#d98d12',fundo:'#de9517',palavra:'SOL',txt:'Limão-siciliano, pera e gengibre. O mais leve dos três, bom de manhã.',frutas:['siciliano','pera','gengibre']},
 ];
 const sabPalco=$('#saboresPalco');
+const giroSrc=(id,k)=>window.GIRO?GIRO[id][Math.floor(k*GIRO[id].length/24)]:`img/giro/${id}/g${String(k).padStart(2,'0')}.webp`;
 // posições das frutas (fração da tela) e o fator de parallax de cada camada (Blendy: palavra .40, garrafa .15, fruta .55, canto .75)
 const POS=innerWidth<=720?[{x:.02,y:.2,w:.13,f:.55,d:3.6},{x:.7,y:.4,w:.12,f:.55,d:4.4},{x:.78,y:.17,w:.09,f:.75,d:5}]:[{x:.2,y:.2,w:.15,f:.55,d:3.6},{x:.72,y:.62,w:.13,f:.55,d:4.4},{x:.86,y:.16,w:.09,f:.75,d:5}];
 const camadas=SAB.map((s,i)=>{
   const c=document.createElement('div');c.className='cortina';c.style.background=s.fundo;c.style.zIndex=i+1;
   c.innerHTML=`<div class="sabor"><div class="palavra" data-f=".40">${s.palavra}</div>`+
     s.frutas.map((fr,j)=>`<div class="fruta" data-f="${POS[j].f}" style="left:${POS[j].x*100}%;top:${POS[j].y*100}%;width:${POS[j].w*100}vmax;max-width:${j==2?120:240}px;--d:${POS[j].d}s"><img src="${fimg(fr)}" alt="" loading="lazy"></div>`).join('')+
-    `<div class="garrafa" data-f=".15"><img src="img/garrafa-${s.id}.webp" alt="Garrafa PRENSA ${s.nome}" loading="lazy"></div>`+
+    `<div class="garrafa" data-f=".15" data-i="${i}"><img src="${giroSrc(s.id,0)}" alt="Garrafa PRENSA ${s.nome}, arraste pra girar"><span class="gira mono"><b>←</b> arraste pra girar <b>→</b></span></div>`+
     `<div class="info"><span class="mono">0${i+1} · 300 ml · R$ 18 (exemplo)</span><h3>${s.nome}</h3><p>${s.txt}</p><a class="btn claro" href="#">Quero o ${s.nome.split(' ')[0]} →</a></div></div>`;
   sabPalco.appendChild(c);
   ligaWa(c.querySelector('.btn'),`Oi! Quero o ${s.nome} da PRENSA.`);
@@ -444,6 +492,27 @@ function sabScroll(){
   });
   const ativo=trocas[1]>.5?3:trocas[0]>.5?2:1;
   $('#sabN').textContent='0'+ativo;
+  sabAtivo=ativo-1;
+}
+/* giro 360°: 24 vistas renderizadas; arrasto com inércia, a rolagem também gira */
+let sabAtivo=0;
+const giros=SAB.map((s,i)=>{
+  const el=camadas[i].querySelector('.garrafa'), im=el.querySelector('img');
+  const pre=Array.from({length:24},(_,k)=>{const x=new Image();x.src=giroSrc(s.id,k);return x});
+  const g={ang:0,vel:0,arr:false,lx:0,idx:0,im,pre};
+  el.addEventListener('pointerdown',e=>{g.arr=true;g.lx=e.clientX;g.vel=0;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!g.arr)return;const d=e.clientX-g.lx;g.lx=e.clientX;g.ang-=d*.6;g.vel=-d*.6});
+  ['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{g.arr=false}));
+  return g;
+});
+function giraQuadro(){
+  giros.forEach((g,i)=>{
+    if(!g.arr){g.ang+=g.vel;g.vel*=.94;if(i===sabAtivo)g.ang+=velRol*.12;
+      // parado, volta devagar pro rótulo de frente
+      if(Math.abs(g.vel)<.4&&Math.abs(velRol)<1)g.ang+=(Math.round(g.ang/360)*360-g.ang)*.04}
+    const k=((Math.round(g.ang/15)%24)+24)%24;
+    if(k!==g.idx){g.idx=k;g.im.src=g.pre[k].src}
+  });
 }
 
 /* ================= 3. trilho ================= */
@@ -483,6 +552,8 @@ function quadro(){
   // a sequência persegue a rolagem com mola leve (sem salto entre quadros)
   const d=alvo-atual; atual+=reduz?d:d*.18; if(Math.abs(d)<.001)atual=alvo;
   desenhaSeq();
+  tagsQuadro();
+  giraQuadro();
   // faixas: andam sozinhas e aceleram com a rolagem
   fx+=1+Math.min(Math.abs(velRol),60)*.25; velRol*=.9;
   faixas.forEach(t=>{const w=t.scrollWidth/4;const v=+t.dataset.vel;t.style.transform=`translateX(${v>0?-(fx%w):-(w-(fx%w))}px)`});
@@ -532,6 +603,42 @@ function pintaSuco(){
   sctx.globalCompositeOperation='destination-in';sctx.drawImage(mascara,0,0,W,H);
   sctx.restore();
 }
+/* nome no rótulo: a faixa vazia do rótulo foi renderizada em magenta (camada-mascara); o nome é escrito
+   num papel reto e enrolado no cilindro coluna por coluna (asin), depois recortado pela máscara */
+const rotCv=$('#gmRot'), rctx=rotCv.getContext('2d'), masc=new Image(), nomeIn=$('#nomeIn');
+let mCv=null, caixa=null;
+masc.onload=()=>{
+  const W=masc.width,H=masc.height;rotCv.width=W;rotCv.height=H;
+  mCv=document.createElement('canvas');mCv.width=W;mCv.height=H;const g=mCv.getContext('2d');g.drawImage(masc,0,0);
+  const id=g.getImageData(0,0,W,H),d=id.data;let x0=W,y0=H,x1=0,y1=0;
+  for(let i=0;i<W*H;i++){const r=d[i*4],gg=d[i*4+1],b=d[i*4+2];const m=r-gg>45&&b-gg>45;d[i*4+3]=m?255:0;if(m){const x=i%W,y=(i/W)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  g.putImageData(id,0,0);
+  if(x1>x0)caixa={x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};
+  escreveNome();
+};
+masc.src='img/camada-mascara.webp';
+function escreveNome(){
+  if(!caixa)return;
+  rctx.clearRect(0,0,rotCv.width,rotCv.height);
+  const nome=(nomeIn.value.trim()||'Seu nome'), sub=esc.length?esc.map(f=>f.nome.toLowerCase()).join(' · '):'suas frutas aqui';
+  const TM=1.12, tw=Math.round(caixa.w*TM/Math.sin(TM)), th=caixa.h;
+  const pap=document.createElement('canvas');pap.width=tw;pap.height=th;const g=pap.getContext('2d');
+  g.fillStyle=nomeIn.value.trim()?'#1b1a17':'rgba(27,26,23,.35)';g.textAlign='center';g.textBaseline='middle';
+  let fs=th*.46;g.font=`800 ${fs}px Fraunces, Georgia, serif`;
+  while(g.measureText(nome).width>tw*.62&&fs>8){fs-=1;g.font=`800 ${fs}px Fraunces, Georgia, serif`}
+  g.fillText(nome,tw/2,th*.4);
+  g.fillStyle='rgba(27,26,23,.7)';let fs2=th*.13;g.font=`500 ${fs2}px Geist, sans-serif`;
+  while(g.measureText(sub).width>tw*.6&&fs2>6){fs2-=.5;g.font=`500 ${fs2}px Geist, sans-serif`}
+  g.fillText(sub,tw/2,th*.8);
+  for(let sx=0;sx<caixa.w;sx++){
+    const u=(sx+.5)/caixa.w*2-1, th0=Math.asin(u*Math.sin(TM)), tx=(th0/TM*.5+.5)*tw;
+    const dx=Math.cos(th0)*.9+.1; // escurece de leve na curva
+    rctx.globalAlpha=dx;rctx.drawImage(pap,tx,0,Math.max(1,tw/caixa.w),th,caixa.x+sx,caixa.y,1,caixa.h);
+  }
+  rctx.globalAlpha=1;rctx.globalCompositeOperation='destination-in';rctx.drawImage(mCv,0,0);rctx.globalCompositeOperation='source-over';
+}
+nomeIn.addEventListener('input',()=>{escreveNome();atualiza()});
+document.fonts&&document.fonts.ready.then(escreveNome);
 const segura=$('#segura'), sTxt=$('#seguraTxt');
 function nomeDo(){if(!esc.length)return'Sua garrafa';const p=esc.map(f=>f.nome);return p.length==1?p[0]+' puro':p.slice(0,-1).join(', ')+' e '+p[p.length-1]}
 function atualiza(){
@@ -543,7 +650,8 @@ function atualiza(){
   segura.style.setProperty('--cor',`rgb(${corAlvo})`);
   sTxt.textContent=!esc.length?'Escolha uma fruta':nivelAlvo>=1?'Prensado!':'Segure pra prensar';
   const ped=$('#gmPedir');ped.hidden=nivelAlvo<1;
-  if(nivelAlvo>=1)ligaWa(ped,`Oi! Montei um suco no site da PRENSA: ${esc.map(f=>f.nome).join(', ')} (300 ml). Dá pra fazer?`);
+  if(nivelAlvo>=1)ligaWa(ped,`Oi! Montei um suco no site da PRENSA: ${esc.map(f=>f.nome).join(', ')} (300 ml)${nomeIn.value.trim()?`, com "${nomeIn.value.trim()}" no rótulo`:''}. Dá pra fazer?`);
+  escreveNome();
 }
 function escolhe(fr,b){
   const i=esc.indexOf(fr);

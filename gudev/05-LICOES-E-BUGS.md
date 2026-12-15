@@ -555,3 +555,6 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - **Normais do `bmesh.ops.spin` saem pra dentro**: o `SOLIDIFY` com `offset=-1` engrossou pra fora e cobriu o rótulo (faixa de reflexo do vidro por cima do texto). `recalc_face_normals` depois do spin.
 - Poly Haven pela API: `urllib` toma 403; `curl -sfL` funciona.
 - Pra encher a garrafa no site sem 3D: render em 2 camadas (garrafa sem suco + suco neutro sozinho, mesma câmera), o canvas tinge o suco (`multiply` + `destination-in`) e recorta pelo nível.
+- **Etiqueta que segue o objeto do render:** `bpy_extras.object_utils.world_to_camera_view` em cada quadro (modo `json`, sem renderizar, segundos) dá x/y de tela; o site interpola entre quadros igual à imagem. Vale pra qualquer "raio-X com rótulos" em vídeo renderizado.
+- **Texto do usuário "impresso" no objeto renderizado:** renderizar de novo com a área do texto pintada de magenta (máscara), achar a caixa no canvas e desenhar o texto coluna por coluna com `asin` (cilindro). Com AgX o magenta sai rosa claro: detectar por `r-g>45 && b-g>45`, não por valor fixo.
+- **Não repetir a mesma fruta/objeto na cena:** dois kiwis lado a lado no 1º quadro pareceram duplicação (a régua proíbe). Cada objeto da órbita tem que ser diferente.
