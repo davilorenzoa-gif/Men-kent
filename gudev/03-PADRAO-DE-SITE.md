@@ -294,6 +294,12 @@ Vale junto com a régua do 911, em todo site e efeito novo. Pensar como dev fron
   - **segure o queimador**: `acel = aceso ? 62 : -24`, amortecimento `.55^dt`, meta 300 m, som sintetizado. Pointerdown no botão, pointerup/cancel/blur na janela.
   - Parecido com o "céu que amanhece" da Fornalha e as horas do Poente/Margarida: a diferença é ser só CSS. Não repetir em cliente sem variar.
 
+- **GuDev · Digital Experience 2.0** (demo da própria GuDev, `sites/gudev-experience`, 15/12/2026):
+  - **logo da marca em 3D (Blender → Three.js) com pôster do Cycles na frente:** SVG do logo extrudado no Blender (`blender/logo3d.py`), GLB com meshopt (984 → 268 KB); o pôster renderizado com a **mesma câmera** do Three.js é o LCP e o fallback, e troca pelo 3D ao vivo sem pular. Reflexo no chão = cópia espelhada sob um piso semitransparente (barato, sem Reflector). Luz que segue o mouse = `scene.environmentRotation` (os reflexos escorregam no cromo sem refazer o PMREM).
+  - **rolo curvo dos trabalhos** (números do Norro do MotionSites: 0,95 rad, faixa de 49% da altura a 45,5%, borda 1/cos, desfoque ∝ |x|^2,4, escurece a 55%): atlas 4×2 das telas, rolagem presa com snap (delay 0,38 s), arrastar vira rolagem, nome que rola em 3 cópias. Só no computador; no celular, cartas com rolagem lateral.
+  - **laboratório:** a mesma peça desmonta na rolagem com rótulos que seguem as peças, troca de acabamento (cromo, ouro, grafite, osso), malha do Blender (wireframe) e girar.
+  - **painel "Medido ao vivo":** fps, triângulos, tempo de carga e DPR lidos pelo navegador (nada inventado).
+
 ## Repertório de efeitos prontos (testados, ainda não usados em cliente)
 Código em `efeitos/particulas-coracao-botao-fugitivo.html`: um arquivo só, JS puro em canvas, sem biblioteca. Testado no celular (09/11/2026). O Davi gostou. Ponto de partida pra variar, nunca pra colar igual.
 - **Nome em partículas:** o texto se forma com ~2.000 pontinhos que voam de todo lado. O dedo empurra e o toque explode, e eles voltam pro lugar.

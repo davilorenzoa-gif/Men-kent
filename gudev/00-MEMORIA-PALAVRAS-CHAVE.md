@@ -804,3 +804,7 @@ Lighthouse (celular) em clientes e leads: Andrade 97/100/96/100, Katraka 75/94/1
 Palavras: Lighthouse, notas dos sites, Blender sem tela, Blender headless, Sketchfab API, PySceneDetect, axe, pixelmatch, Overpass, OpenStreetMap, HasData Google Maps, HasData Instagram, prospecção automática, fase 2.
 Blender no ambiente aprovado (15/12): setup script instala o Blender 4.5.17 em toda sessão nova (`blender -b`). Awwwards: o bloqueio é do site, não da nossa rede (já liberada); não teve pedido.
 Palavras: setup script, Blender instalado, blender -b, Awwwards bloqueado.
+
+### 15/12/2026 · GuDev Digital Experience 2.0 (Three.js + Blender)
+Pedido: site institucional premium da GuDev, nível agência premiada, com Three.js + Blender, testes obrigatórios (Agent Browser, Lighthouse, verificação) e relatório com evidências. `sites/gudev-experience/`: logo da GuDev extrudado no Blender (cromo/laranja/cursor aceso), pôster Cycles com a mesma câmera do Three.js, 3D só no 1º gesto, rolo curvo dos trabalhos (Norro do MotionSites), laboratório que desmonta a peça, painel com medidas ao vivo. Lighthouse celular 89–94/100/100/100, computador 99–100/100/100/100; axe 0 em 6 larguras. Arquivo único 1,90 MB.
+Palavras: GuDev Experience, Digital Experience 2.0, logo 3D, Blender pro Three.js, pôster Cycles, rolo curvo, Norro, laboratório 3D, Lighthouse 100, One Page Love MCP, environmentRotation, meshopt.
