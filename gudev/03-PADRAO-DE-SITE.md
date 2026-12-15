@@ -288,6 +288,12 @@ Vale junto com a régua do 911, em todo site e efeito novo. Pensar como dev fron
   - Lição do trigo: efeito na frente de foto tem que morar **no espaço da foto** (uv da imagem), não da tela; aí dá pra limitar onde nasce (abaixo das rodas) em qualquer recorte de tela. Senão vira "mato saindo do carro".
   - Lição do montador: no arquivo único, foto repetida em vários lugares duplica o base64 (2,9 MB). Pôr cada foto uma vez num mapa `window.__IMG` e trocar `src` por `data-im` (1,83 MB).
 
+- **Alva** (conceito, `sites/alva`, 15/12/2026, "céu em CSS puro"):
+  - **céu inteiro em CSS**: cores como `@property` (`<color>` e `<number>`) animadas por um `@keyframes`, presas à rolagem com `animation-timeline: scroll(root block)`; fallback = animação pausada + JS só escrevendo `animationDelay = -p+'s'`. Estrelas em `box-shadow`, sol `radial-gradient`, morros `clip-path`, mar de nuvens com bolhas de tamanho em `max(vw,vh)` (tamanho igual vira "dente").
+  - **mar de nuvens com véu**: o balão some na neblina e sai por cima; HUD de relógio e altímetro que some no fim e não pega clique (`pointer-events:none`).
+  - **segure o queimador**: `acel = aceso ? 62 : -24`, amortecimento `.55^dt`, meta 300 m, som sintetizado. Pointerdown no botão, pointerup/cancel/blur na janela.
+  - Parecido com o "céu que amanhece" da Fornalha e as horas do Poente/Margarida: a diferença é ser só CSS. Não repetir em cliente sem variar.
+
 ## Repertório de efeitos prontos (testados, ainda não usados em cliente)
 Código em `efeitos/particulas-coracao-botao-fugitivo.html`: um arquivo só, JS puro em canvas, sem biblioteca. Testado no celular (09/11/2026). O Davi gostou. Ponto de partida pra variar, nunca pra colar igual.
 - **Nome em partículas:** o texto se forma com ~2.000 pontinhos que voam de todo lado. O dedo empurra e o toque explode, e eles voltam pro lugar.
