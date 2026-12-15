@@ -18,4 +18,4 @@ Estilo escolhido pela pesquisa no TikTok: o 3D tipo Pixar/Disney é o que mais a
 Imagens do Figma (`gpt-image-2.5-flare`, créditos de IA do plano), 864×1536. As do Canva ficam na conta do Canva (aqui só chega miniatura).
 Arquivo do Figma: https://www.figma.com/design/1qePbwuA3xm6w0g5y7lavZ
 
-Próximo passo natural: animar cada cena (Google Flow/Veo) e montar com narração.
+Prompts do Flow (7 clipes) e narração com tempos: `FLOW-E-NARRACAO.md`.
