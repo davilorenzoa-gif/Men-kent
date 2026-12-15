@@ -106,8 +106,8 @@ main,.rodape{position:relative;z-index:1}
 .heroi-titulo em{font-size:1.1em;letter-spacing:-.03em;padding-right:.06em}
 .ln{display:block;overflow:hidden;padding-bottom:.04em;margin-bottom:-.04em}
 .ln>span{display:block}
-.heroi-sub{max-width:460px;margin-top:22px;font-size:clamp(16px,1.25vw,19px);color:#d6d2cc}
-.heroi-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.heroi-sub{max-width:540px;margin-top:22px;font-size:clamp(16px,1.25vw,19px);color:#d6d2cc}
+.heroi-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .heroi-rodape{position:absolute;right:var(--pad);bottom:clamp(28px,6vh,64px);z-index:1;display:flex;align-items:center;gap:12px;color:var(--mute)}
 .trilho{width:90px;height:1px;background:var(--line);position:relative;overflow:hidden}
 .trilho i{position:absolute;inset:0;background:var(--or);transform:scaleX(0);transform-origin:left}
@@ -276,15 +276,104 @@ section:not(.heroi){position:relative;background:var(--bg);padding:clamp(88px,14
 :root{--pad:clamp(64px,5vw,120px)}
 body{font-size:18px}
 }
+.heroi-prova{margin-top:16px;font-size:14px;color:#d6d2cc;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.heroi-prova .ui{margin-right:4px}
+.heroi-prova i{font-style:normal;color:var(--or)}
+.heroi .heroi-prova{animation-delay:.41s}
+.cartas{padding-bottom:22px;scroll-padding-inline:var(--pad)}
+.cartas-guia{display:flex;align-items:center;gap:14px;padding-bottom:clamp(88px,14vh,160px)}
+.cartas-trilho{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.cartas-trilho i{position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(var(--p,.125));transition:transform .3s var(--out)}
+.seta{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:18px;transition:background .3s,color .3s}
+@media (hover:hover){.seta:hover:not(:disabled){background:var(--fg);color:var(--bg)}}
+.seta:disabled{opacity:.3;cursor:default;background:none;color:var(--fg)}
+.com-rolo .cartas-guia{display:none}
+.como{border-top:1px solid var(--line)}
+.como-intro{color:var(--mute);max-width:44ch}
+.passos-wrap{position:relative}
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);position:relative}
+.passos li{display:grid;gap:18px;align-content:start}
+.passo-n{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--serif);font-size:26px;line-height:1;transition:background .5s var(--out),color .5s var(--out),box-shadow .5s}
+.passos li.feito .passo-n{background:var(--or);color:#0a0a0b;box-shadow:none}
+.passos h3{font-size:clamp(20px,1.7vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.passos p{color:var(--mute);margin-top:8px;max-width:34ch}
+.passos-linha{position:absolute;left:25px;right:0;top:25px;height:1px;background:var(--line);overflow:hidden}
+.passos-linha i{position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(var(--p,0))}
+.como>.btn{margin-top:clamp(40px,7vh,72px)}
+.pra-voce{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,48px);margin-bottom:clamp(40px,7vh,72px)}
+.pra-voce li{display:grid;gap:6px;padding:18px 0;border-top:1px solid var(--or)}
+.pra-voce b{font-size:clamp(20px,1.7vw,26px);font-weight:500;letter-spacing:-.03em}
+.pra-voce span{color:var(--mute)}
+.duvidas{border-top:1px solid var(--line)}
+.lista-duv{border-top:1px solid var(--line);max-width:1000px}
+.duv{border-bottom:1px solid var(--line)}
+.duv summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;padding:14px 0;cursor:pointer;font-size:clamp(19px,2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.15;transition:color .3s}
+.duv summary::-webkit-details-marker{display:none}
+.duv[open] summary{color:var(--or)}
+@media (hover:hover){.duv summary:hover{color:var(--or)}}
+.duv summary i{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.duv summary i::before,.duv summary i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;background:var(--fg);transform:translate(-50%,-50%);transition:transform .5s var(--ease)}
+.duv summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.duv[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.duv p{padding:0 56px 26px 0;max-width:64ch;color:#d6d2cc;font-size:clamp(16px,1.2vw,18px)}
+.monta{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:start}
+.monta-campos{display:grid;gap:26px}
+.monta fieldset{border:0;min-width:0}
+.monta legend{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+label.chip{position:relative;cursor:pointer;user-select:none}
+label.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+label.chip.on{box-shadow:inset 0 0 0 1.5px var(--or);background:rgba(255,91,10,.12)}
+label.chip:focus-within{outline:2px solid var(--or);outline-offset:2px}
+.campo{display:grid;gap:12px}
+.campo input{width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font:inherit;font-size:16px;transition:border-color .3s}
+.campo input::placeholder{color:#6f6b65}
+.campo input:focus{outline:none;border-color:var(--or)}
+.monta-saida{display:grid;gap:16px;justify-items:start;position:sticky;top:calc(var(--topo) + 24px)}
+.bolha{background:#103d2c;color:#eef6f1;border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:16px;line-height:1.45;max-width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.barra-wa{display:none}
+@media (max-width:767px){
+.barra-wa{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 20px;border-radius:999px;background:var(--or);color:#0a0a0b;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .55s var(--out)}
+.js .barra-wa{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom)))}
+.js .barra-wa.on{transform:none}
+.barra-wa span:not([aria-hidden]){flex:1;display:grid;line-height:1.2}
+.barra-wa b{font-size:16px;font-weight:600}
+.barra-wa small{font-size:12px;opacity:.78}
+.rodape{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.heroi-prova{font-size:13px;margin-top:14px}
+.heroi-prova .ui{flex-basis:100%}
+.serv-cab{grid-template-columns:36px minmax(0,1fr) 44px;row-gap:6px}
+.serv-tag{display:block;grid-column:2;grid-row:2;color:var(--or)}
+.serv-mais{grid-column:3;grid-row:1/3}
+.serv-n{grid-row:1/3}
+.passos{grid-template-columns:minmax(0,1fr);gap:30px}
+.passos li{grid-template-columns:50px minmax(0,1fr);gap:16px}
+.passos-linha{left:25px;right:auto;top:25px;bottom:25px;width:1px;height:auto}
+.passos-linha i{transform-origin:top;transform:scaleY(var(--p,0))}
+.pra-voce{grid-template-columns:minmax(0,1fr)}
+.duv p{padding-right:0}
+.monta{grid-template-columns:minmax(0,1fr)}
+.monta-saida{position:static}
+.monta-saida .btn{width:100%;justify-content:center}
+.menu{overflow-y:auto}
+.menu nav a{font-size:clamp(34px,9.5vw,56px)}
+}
+.menu.aberto nav a:nth-child(7){transition-delay:.55s}
+@media (min-width:768px) and (max-width:1100px){
+.passos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+.passos-linha{display:none}
+}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 .heroi [data-linha],.heroi [data-entra]{animation:none}.js .contato [data-linha-cta]{transform:none}
 .manifesto .p{opacity:1}
+.passos-linha i{transform:none}
 }
 </style><!--/css-->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"GuDev","slogan":"Sites que vendem.","description":"Criação de sites sob medida para comércios locais, com pedido e atendimento pelo WhatsApp.","url":"https://gudev-sites.netlify.app/","image":"https://gudev-sites.netlify.app/img/og.jpg","telephone":"+55-11-96465-0141","areaServed":{"@type":"City","name":"São Paulo"},"address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/gudev.ofc/"],"founder":[{"@type":"Person","name":"Gustavo"},{"@type":"Person","name":"Davi"}],"knowsAbout":["Criação de sites","Google Meu Negócio","Three.js","GSAP"]}
 </script>
+<!--faq--><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa um site?","acceptedAnswer":{"@type":"Answer","text":"Depende do que o seu negócio precisa, então a gente passa o valor pelo WhatsApp depois de entender o seu caso. O pagamento é por Pix: metade pra começar e metade quando o site vai pro ar."}},{"@type":"Question","name":"Vou ver o site antes de pagar?","acceptedAnswer":{"@type":"Answer","text":"Vai. A gente monta uma prévia com a cara do seu negócio, você abre no celular e pede os ajustes. Os ajustes da prévia não são cobrados à parte."}},{"@type":"Question","name":"Já tenho Instagram. Preciso de site?","acceptedAnswer":{"@type":"Answer","text":"O Instagram não aparece bem no Google e não organiza cardápio, serviços e preços. O site é a vitrine que recebe quem te procura no Google e manda direto pro seu WhatsApp."}},{"@type":"Question","name":"Já vendo pelo iFood. Pra que um site?","acceptedAnswer":{"@type":"Answer","text":"O app fica com uma parte de cada pedido. Pelo site, o pedido chega direto no seu WhatsApp, sem taxa. Dá pra manter o app e colocar os botões dele no site também."}},{"@type":"Question","name":"O site fica no meu nome?","acceptedAnswer":{"@type":"Answer","text":"O domínio (o endereço, tipo seunegocio.com.br) é registrado no seu nome, com o seu CPF ou CNPJ. A hospedagem e as alterações ficam com a gente no plano mensal; se um dia cancelar, a gente entrega os arquivos do site."}},{"@type":"Question","name":"E se eu precisar mudar preço, foto ou horário?","acceptedAnswer":{"@type":"Answer","text":"No plano mensal de R$ 60 entram até umas 4 alterações pequenas por mês. Coisa maior, como uma seção nova, a gente orça à parte."}},{"@type":"Question","name":"Preciso entender de internet?","acceptedAnswer":{"@type":"Answer","text":"Não. É tudo pelo WhatsApp: você manda fotos, cardápio ou lista de serviços, e a gente cuida do resto."}},{"@type":"Question","name":"Dá pra anunciar no Google com o site?","acceptedAnswer":{"@type":"Answer","text":"Dá. O site já sai pronto pra isso: abre rápido e todo botão leva pro seu WhatsApp. Com o domínio próprio, a gente instala a contagem do Google pra você ver quantas pessoas vieram do anúncio."}}]}</script><!--/faq-->
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -295,12 +384,13 @@ body{font-size:18px}
     <a href="#estudio">Estúdio</a>
     <a href="#servicos">Serviços</a>
     <a href="#trabalhos">Trabalhos</a>
-    <a href="#tecnologia">Tecnologia</a>
+    <a href="#como">Como funciona</a>
     <a href="#laboratorio">Laboratório</a>
+    <a href="#duvidas">Dúvidas</a>
   </nav>
   <div class="topo-dir">
     <span class="relogio ui" aria-label="Horário em São Paulo"><span class="ponto" aria-hidden="true"></span>SP <time data-relogio>--:--</time></span>
-    <a class="btn btn-mini" href="https://wa.me/5511964650141?text=Oi%2C%20vim%20pelo%20site%20da%20GuDev%20e%20quero%20um%20site." target="_blank" rel="noopener" data-magnetico>Falar no WhatsApp</a>
+    <a class="btn btn-mini" href="https://wa.me/5511964650141?text=Oi%2C%20vim%20pelo%20site%20da%20GuDev%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-magnetico data-evento="wa_topo">Pedir orçamento</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Abrir menu</span><i></i><i></i></button>
   </div>
 </header>
@@ -310,12 +400,13 @@ body{font-size:18px}
     <a href="#estudio"><span class="ui">01</span>Estúdio</a>
     <a href="#servicos"><span class="ui">02</span>Serviços</a>
     <a href="#trabalhos"><span class="ui">03</span>Trabalhos</a>
-    <a href="#tecnologia"><span class="ui">04</span>Tecnologia</a>
+    <a href="#como"><span class="ui">04</span>Como funciona</a>
     <a href="#laboratorio"><span class="ui">05</span>Laboratório 3D</a>
-    <a href="#contato"><span class="ui">06</span>Contato</a>
+    <a href="#duvidas"><span class="ui">06</span>Dúvidas</a>
+    <a href="#contato"><span class="ui">07</span>Pedir orçamento</a>
   </nav>
   <div class="menu-pe ui">
-    <a href="https://wa.me/5511964650141" target="_blank" rel="noopener">WhatsApp (11) 96465-0141</a>
+    <a href="https://wa.me/5511964650141" target="_blank" rel="noopener" data-evento="wa_menu">WhatsApp (11) 96465-0141</a>
     <a href="https://www.instagram.com/gudev.ofc/" target="_blank" rel="noopener">@gudev.ofc</a>
   </div>
 </div>
@@ -336,8 +427,9 @@ body{font-size:18px}
 
   <div class="heroi-info ui" aria-hidden="false">
     <p><span class="mute">Estúdio</span> GuDev, Zona Leste de São Paulo</p>
-    <p><span class="mute">Atendimento</span> 100% pelo WhatsApp</p>
-    <p><span class="mute">Peça 3D</span> modelada no Blender, ao vivo em Three.js</p>
+    <p><span class="mute">Atendimento</span> 100% pelo WhatsApp, sem reunião</p>
+      <p><span class="mute">Antes de fechar</span> você vê a prévia do seu site</p>
+      <p><span class="mute">Peça 3D</span> modelada no Blender, ao vivo em Three.js</p>
   </div>
 
   <div class="heroi-txt">
@@ -346,11 +438,12 @@ body{font-size:18px}
       <span class="ln"><span data-linha>Sites que</span></span>
       <span class="ln"><span data-linha><em>vendem.</em></span></span>
     </h1>
-    <p class="heroi-sub" data-entra>Do zero, com a cara do seu negócio. Rápido no celular e com o pedido indo direto pro WhatsApp.</p>
+    <p class="heroi-sub" data-entra>Feito do zero, com a cara do seu negócio. Abre rápido no celular e leva o cliente direto pro seu WhatsApp, sem taxa de app.</p>
     <div class="heroi-acoes" data-entra>
-      <a class="btn" href="https://wa.me/5511964650141?text=Oi%2C%20vim%20pelo%20site%20da%20GuDev%20e%20quero%20come%C3%A7ar%20um%20projeto." target="_blank" rel="noopener" data-magnetico>Começar um projeto <span aria-hidden="true">→</span></a>
-      <a class="btn btn-linha" href="#trabalhos">Ver trabalhos</a>
-    </div>
+      <a class="btn" href="https://wa.me/5511964650141?text=Oi%2C%20vim%20pelo%20site%20da%20GuDev%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" data-magnetico data-evento="wa_heroi">Pedir orçamento no WhatsApp <span aria-hidden="true">→</span></a>
+        <a class="btn btn-linha" href="#trabalhos">Ver trabalhos</a>
+      </div>
+      <p class="heroi-prova" data-entra><span class="ui mute">Já feitos pra</span> Katraka <i aria-hidden="true">·</i> Andrade Ferro e Aço <i aria-hidden="true">·</i> Péçaí</p>
   </div>
 
   <div class="heroi-rodape ui" aria-hidden="true">
@@ -380,16 +473,16 @@ body{font-size:18px}
   </div>
   <ol class="lista-serv">
     <li class="serv" data-serv>
-      <button class="serv-cab" type="button" aria-expanded="false"><span class="ui serv-n">01</span><span class="serv-nome">Site sob medida</span><span class="serv-tag ui">Página única</span><span class="serv-mais" aria-hidden="true"></span></button>
-      <div class="serv-corpo"><div><p>Feito do zero, com cardápio ou serviços, botão que monta o pedido no WhatsApp, mapa com “Como chegar”, perguntas frequentes, SEO pro Google, página 404 e política de privacidade.</p></div></div>
+      <button class="serv-cab" type="button" aria-expanded="false"><span class="ui serv-n">01</span><span class="serv-nome">Site sob medida</span><span class="serv-tag ui">Orçamento no WhatsApp</span><span class="serv-mais" aria-hidden="true"></span></button>
+      <div class="serv-corpo"><div><p>Feito do zero, com cardápio ou serviços, botão que monta o pedido no WhatsApp, mapa com “Como chegar”, perguntas frequentes, SEO pro Google, página 404 e política de privacidade. O domínio fica no seu nome.</p></div></div>
     </li>
     <li class="serv" data-serv>
-      <button class="serv-cab" type="button" aria-expanded="false"><span class="ui serv-n">02</span><span class="serv-nome">Google em Dia</span><span class="serv-tag ui">Perfil no Maps</span><span class="serv-mais" aria-hidden="true"></span></button>
-      <div class="serv-corpo"><div><p>Arrumamos o perfil do seu negócio no Google Maps: fotos, horário, categorias, descrição e respostas. Você vê pronto antes de pagar.</p></div></div>
+      <button class="serv-cab" type="button" aria-expanded="false"><span class="ui serv-n">02</span><span class="serv-nome">Google em Dia</span><span class="serv-tag ui">R$ 97 · paga depois</span><span class="serv-mais" aria-hidden="true"></span></button>
+      <div class="serv-corpo"><div><p>Arrumamos o perfil do seu negócio no Google Maps: fotos, horário, categorias, descrição e respostas às avaliações. Custa R$ 97, e você só paga depois de ver pronto.</p></div></div>
     </li>
     <li class="serv" data-serv>
-      <button class="serv-cab" type="button" aria-expanded="false"><span class="ui serv-n">03</span><span class="serv-nome">Plano mensal</span><span class="serv-tag ui">Opcional</span><span class="serv-mais" aria-hidden="true"></span></button>
-      <div class="serv-corpo"><div><p>Hospedagem, site sempre no ar e pequenas alterações todo mês: trocar preço, foto, horário, texto ou banner de promoção.</p></div></div>
+      <button class="serv-cab" type="button" aria-expanded="false"><span class="ui serv-n">03</span><span class="serv-nome">Plano mensal</span><span class="serv-tag ui">R$ 60/mês · opcional</span><span class="serv-mais" aria-hidden="true"></span></button>
+      <div class="serv-corpo"><div><p>R$ 60 por mês: hospedagem, site sempre no ar e até umas 4 alterações pequenas por mês, como trocar preço, foto, horário, texto ou banner de promoção.</p></div></div>
     </li>
     <li class="serv" data-serv>
       <button class="serv-cab" type="button" aria-expanded="false"><span class="ui serv-n">04</span><span class="serv-nome">Experiências 3D</span><span class="serv-tag ui">Sob orçamento</span><span class="serv-mais" aria-hidden="true"></span></button>
@@ -415,15 +508,45 @@ body{font-size:18px}
     </div>
   </div>
   <ul class="cartas" data-cartas aria-label="Trabalhos"></ul>
-</section>
+    <div class="cartas-guia" data-cartas-guia>
+      <button type="button" class="seta" data-cartas-seta="-1" aria-label="Trabalho anterior">←</button>
+      <span class="cartas-trilho" aria-hidden="true"><i data-cartas-prog></i></span>
+      <span class="ui mute" data-cartas-n>1 / 8</span>
+      <button type="button" class="seta" data-cartas-seta="1" aria-label="Próximo trabalho">→</button>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="como" id="como" aria-labelledby="como-titulo">
+    <div class="cab">
+      <p class="ui num">04 — Como funciona</p>
+      <h2 id="como-titulo" class="titulo-sec">Do primeiro oi ao site <em>no ar</em></h2>
+      <p class="como-intro">Sem reunião e sem pagar no escuro. Tudo acontece numa conversa de WhatsApp.</p>
+    </div>
+    <div class="passos-wrap">
+      <span class="passos-linha" aria-hidden="true"><i data-passos-linha></i></span>
+      <ol class="passos" data-passos>
+        <li><span class="passo-n" aria-hidden="true">1</span><div><h3>Você chama no WhatsApp</h3><p>Manda o nome do negócio, o Instagram ou o Google Maps, e o que quer vender pelo site.</p></div></li>
+        <li><span class="passo-n" aria-hidden="true">2</span><div><h3>A gente monta uma prévia</h3><p>Um site de verdade, com a cara do seu negócio, pra você abrir no celular e mostrar pra quem quiser.</p></div></li>
+        <li><span class="passo-n" aria-hidden="true">3</span><div><h3>Você pede os ajustes</h3><p>Troca foto, texto, preço, cor. Os ajustes da prévia fazem parte do serviço, sem custo extra.</p></div></li>
+        <li><span class="passo-n" aria-hidden="true">4</span><div><h3>Vai pro ar</h3><p>Pix de metade pra começar e a outra metade quando o site estiver no ar, com o domínio no seu nome.</p></div></li>
+      </ol>
+    </div>
+    <a class="btn" href="https://wa.me/5511964650141?text=Oi%2C%20vim%20pelo%20site%20da%20GuDev%20e%20quero%20uma%20pr%C3%A9via%20do%20meu%20site." target="_blank" rel="noopener" data-magnetico data-evento="wa_como">Quero a minha prévia <span aria-hidden="true">→</span></a>
+  </section>
 
 <!-- 5. TECNOLOGIA -->
 <section class="tecnologia" id="tecnologia" aria-labelledby="tec-titulo">
   <div class="cab">
-    <p class="ui num">04 — Tecnologia</p>
+    <p class="ui num">05 — Tecnologia</p>
     <h2 id="tec-titulo" class="titulo-sec">Medido <em>ao vivo</em>, nesta página</h2>
-    <p class="tec-intro">Os números abaixo não são promessa: são lidos agora, pelo seu navegador.</p>
-  </div>
+    <p class="tec-intro">Site lento perde cliente antes de abrir. Os números abaixo não são promessa: são lidos agora, pelo seu navegador.</p>
+    </div>
+    <ul class="pra-voce">
+      <li><b>Abre rápido no 4G</b><span>Fotos comprimidas, código dividido e nada pesado antes da hora.</span></li>
+      <li><b>O Google entende</b><span>Título, descrição e dados do negócio no formato que o Google lê.</span></li>
+      <li><b>Qualquer celular</b><span>Testado de 390 a 1920 px de largura, com leitor de tela e teclado.</span></li>
+    </ul>
   <div class="painel" data-painel>
     <div class="med"><span class="ui mute">Quadros por segundo</span><b data-med="fps">—</b><small class="ui">medido enquanto o 3D roda</small></div>
     <div class="med"><span class="ui mute">Peça 3D</span><b data-med="kb">268 KB</b><small class="ui">984 KB no Blender → compressão meshopt</small></div>
@@ -446,7 +569,7 @@ body{font-size:18px}
 <section class="lab" id="laboratorio" aria-labelledby="lab-titulo" data-lab>
   <div class="lab-fixo">
     <div class="cab cab-lab">
-      <p class="ui num">05 — Laboratório</p>
+      <p class="ui num">06 — Laboratório</p>
       <h2 id="lab-titulo" class="titulo-sec">Mexa na <em>peça</em></h2>
       <p class="lab-dica" data-lab-dica>Arraste para girar. Role para desmontar.</p>
     </div>
@@ -475,15 +598,42 @@ body{font-size:18px}
   </div>
 </section>
 
-<!-- 7. CONTATO -->
-<section class="contato" id="contato" aria-labelledby="cont-titulo">
-  <p class="ui num">06 — Contato</p>
-  <h2 id="cont-titulo" class="cont-titulo"><span class="ln"><span data-linha-cta>Bora abrir a porta</span></span><span class="ln"><span data-linha-cta>do seu negócio <em>pro digital?</em></span></span></h2>
-  <div class="cont-acoes">
-    <a class="btn btn-grande" href="https://wa.me/5511964650141?text=Oi%2C%20vim%20pelo%20site%20da%20GuDev%20e%20quero%20um%20site%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-magnetico>Chamar no WhatsApp <span aria-hidden="true">→</span></a>
-    <p class="cont-num">(11) 96465-0141 · resposta pelo Davi</p>
-  </div>
-</section>
+<!-- DÚVIDAS -->
+  <section class="duvidas" id="duvidas" aria-labelledby="duv-titulo">
+    <div class="cab">
+      <p class="ui num">07 — Dúvidas</p>
+      <h2 id="duv-titulo" class="titulo-sec">O que todo dono <em>pergunta</em></h2>
+    </div>
+    <div class="lista-duv" data-duvidas>
+      <details class="duv"><summary><span>Quanto custa um site?</span><i aria-hidden="true"></i></summary><div><p>Depende do que o seu negócio precisa, então a gente passa o valor pelo WhatsApp depois de entender o seu caso. O pagamento é por Pix: metade pra começar e metade quando o site vai pro ar.</p></div></details>
+      <details class="duv"><summary><span>Vou ver o site antes de pagar?</span><i aria-hidden="true"></i></summary><div><p>Vai. A gente monta uma prévia com a cara do seu negócio, você abre no celular e pede os ajustes. Os ajustes da prévia não são cobrados à parte.</p></div></details>
+      <details class="duv"><summary><span>Já tenho Instagram. Preciso de site?</span><i aria-hidden="true"></i></summary><div><p>O Instagram não aparece bem no Google e não organiza cardápio, serviços e preços. O site é a vitrine que recebe quem te procura no Google e manda direto pro seu WhatsApp.</p></div></details>
+      <details class="duv"><summary><span>Já vendo pelo iFood. Pra que um site?</span><i aria-hidden="true"></i></summary><div><p>O app fica com uma parte de cada pedido. Pelo site, o pedido chega direto no seu WhatsApp, sem taxa. Dá pra manter o app e colocar os botões dele no site também.</p></div></details>
+      <details class="duv"><summary><span>O site fica no meu nome?</span><i aria-hidden="true"></i></summary><div><p>O domínio (o endereço, tipo seunegocio.com.br) é registrado no seu nome, com o seu CPF ou CNPJ. A hospedagem e as alterações ficam com a gente no plano mensal; se um dia cancelar, a gente entrega os arquivos do site.</p></div></details>
+      <details class="duv"><summary><span>E se eu precisar mudar preço, foto ou horário?</span><i aria-hidden="true"></i></summary><div><p>No plano mensal de R$ 60 entram até umas 4 alterações pequenas por mês. Coisa maior, como uma seção nova, a gente orça à parte.</p></div></details>
+      <details class="duv"><summary><span>Preciso entender de internet?</span><i aria-hidden="true"></i></summary><div><p>Não. É tudo pelo WhatsApp: você manda fotos, cardápio ou lista de serviços, e a gente cuida do resto.</p></div></details>
+      <details class="duv"><summary><span>Dá pra anunciar no Google com o site?</span><i aria-hidden="true"></i></summary><div><p>Dá. O site já sai pronto pra isso: abre rápido e todo botão leva pro seu WhatsApp. Com o domínio próprio, a gente instala a contagem do Google pra você ver quantas pessoas vieram do anúncio.</p></div></details>
+    </div>
+  </section>
+
+  <!-- 7. CONTATO -->
+  <section class="contato" id="contato" aria-labelledby="cont-titulo">
+    <p class="ui num">08 — Pedir orçamento</p>
+    <h2 id="cont-titulo" class="cont-titulo"><span class="ln"><span data-linha-cta>Bora abrir a porta</span></span><span class="ln"><span data-linha-cta>do seu negócio <em>pro digital?</em></span></span></h2>
+    <div class="monta" data-monta>
+      <div class="monta-campos">
+        <fieldset><legend class="ui mute">1 · Qual é o seu negócio?</legend><div class="chips"><label class="chip"><input type="radio" name="ramo" value="Restaurante ou lanchonete"><span>Restaurante ou lanchonete</span></label><label class="chip"><input type="radio" name="ramo" value="Açaí ou sorveteria"><span>Açaí ou sorveteria</span></label><label class="chip"><input type="radio" name="ramo" value="Padaria ou confeitaria"><span>Padaria ou confeitaria</span></label><label class="chip"><input type="radio" name="ramo" value="Oficina ou autopeças"><span>Oficina ou autopeças</span></label><label class="chip"><input type="radio" name="ramo" value="Barbearia ou salão"><span>Barbearia ou salão</span></label><label class="chip"><input type="radio" name="ramo" value="Saúde ou estética"><span>Saúde ou estética</span></label><label class="chip"><input type="radio" name="ramo" value="Loja"><span>Loja</span></label><label class="chip"><input type="radio" name="ramo" value="Outro"><span>Outro</span></label></div></fieldset>
+        <fieldset><legend class="ui mute">2 · O que você quer?</legend><div class="chips"><label class="chip"><input type="radio" name="quer" value="Um site" checked><span>Um site</span></label><label class="chip"><input type="radio" name="quer" value="Arrumar o Google Maps"><span>Arrumar o Google Maps</span></label><label class="chip"><input type="radio" name="quer" value="Os dois"><span>Os dois</span></label><label class="chip"><input type="radio" name="quer" value="Ainda não sei"><span>Ainda não sei</span></label></div></fieldset>
+        <label class="campo"><span class="ui mute">3 · Nome do negócio (opcional)</span><input type="text" name="nome" maxlength="60" autocomplete="organization" placeholder="Ex.: Padaria do Bairro"></label>
+      </div>
+      <div class="monta-saida">
+        <p class="ui mute">A mensagem que vai pro WhatsApp</p>
+        <p class="bolha" data-monta-msg aria-live="polite">Oi! Vim pelo site da GuDev e quero um site pro meu negócio.</p>
+        <a class="btn btn-grande" data-monta-link data-evento="wa_contato" href="https://wa.me/5511964650141?text=Oi!%20Vim%20pelo%20site%20da%20GuDev%20e%20quero%20um%20site%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-magnetico>Mandar no WhatsApp <span aria-hidden="true">→</span></a>
+        <p class="cont-num">(11) 96465-0141 · quem responde é o Davi</p>
+      </div>
+    </div>
+  </section>
 
 </main>
 
@@ -492,12 +642,12 @@ body{font-size:18px}
   <div class="rod-grade">
     <div>
       <p class="ui mute">Contato</p>
-      <a href="https://wa.me/5511964650141" target="_blank" rel="noopener">WhatsApp (11) 96465-0141</a>
+      <a href="https://wa.me/5511964650141" target="_blank" rel="noopener" data-evento="wa_rodape">WhatsApp (11) 96465-0141</a>
       <a href="https://www.instagram.com/gudev.ofc/" target="_blank" rel="noopener">Instagram @gudev.ofc</a>
     </div>
     <div>
       <p class="ui mute">Páginas</p>
-      <a href="#estudio">Estúdio</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#laboratorio">Laboratório</a>
+      <a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a>
     </div>
     <div>
       <p class="ui mute">Feito com</p>
@@ -515,7 +665,14 @@ body{font-size:18px}
   </div>
 </footer>
 
+<a class="barra-wa" data-barra href="https://wa.me/5511964650141?text=Oi%2C%20vim%20pelo%20site%20da%20GuDev%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" data-evento="wa_barra">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+  <span><b>Pedir orçamento</b><small>WhatsApp · resposta do Davi</small></span><span aria-hidden="true">→</span>
+</a>
 <noscript><style>.contato [data-linha-cta]{transform:none!important}</style></noscript>
-<script src="js/main.js" defer></script>
+<!--main--><script>
+// o JS do site entra depois da 1ª pintura: o título e o pôster aparecem sem esperar 130 KB de GSAP
+(function(){function vai(){var s=document.createElement('script');s.src='js/main.js';document.body.appendChild(s)}requestAnimationFrame(function(){setTimeout(vai,0)})})();
+</script><!--/main-->
 </body>
 </html>

@@ -15,5 +15,12 @@ for (const [e, s] of [['src/main.js', 'js/main.js'], ['src/cena3d.js', 'js/cena3
 import fs from 'fs';
 const css = fs.readFileSync(aqui('css/site.css'), 'utf8').replace(/url\(\.\.\/fonts\//g, 'url(fonts/').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n');
 const idx = fs.readFileSync(aqui('index.html'), 'utf8').replace(/<!--css-->[\s\S]*?<!--\/css-->/, '<!--css--><style>' + css + '</style><!--/css-->');
-fs.writeFileSync(aqui('index.html'), idx);
+// FAQ do HTML vira dados estruturados (o Google e as IAs leem as perguntas e respostas)
+const des = (t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+const qa = [...idx.matchAll(/<details class="duv"><summary><span>([\s\S]*?)<\/span>[\s\S]*?<p>([\s\S]*?)<\/p><\/div><\/details>/g)]
+  .map((m) => ({ '@type': 'Question', name: des(m[1]), acceptedAnswer: { '@type': 'Answer', text: des(m[2]) } }));
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa }).replace(/</g, '\\u003c');
+const idx2 = idx.replace(/<!--faq-->[\s\S]*?<!--\/faq-->/, '<!--faq--><script type="application/ld+json">' + ld + '</script><!--/faq-->');
+fs.writeFileSync(aqui('index.html'), idx2);
+console.log('faq', qa.length, 'perguntas');
 console.log('css inline', (css.length / 1024).toFixed(1) + ' KB');

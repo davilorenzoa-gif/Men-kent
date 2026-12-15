@@ -30,10 +30,11 @@ function abreMenu(v) {
   menuAberto = v;
   mBtn.setAttribute('aria-expanded', String(v));
   mBtn.querySelector('.sr').textContent = v ? 'Fechar menu' : 'Abrir menu';
+  atualizaBarra?.();
   if (v) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('aberto')); document.body.style.overflow = 'hidden'; setTimeout(() => menu.querySelector('a')?.focus(), 350); }
   else { menu.classList.remove('aberto'); document.body.style.overflow = ''; setTimeout(() => { if (!menuAberto) menu.hidden = true; }, 820); }
 }
-mBtn.addEventListener('click', () => abreMenu(!menuAberto));
+mBtn.addEventListener('click', () => { abreMenu(!menuAberto); atualizaBarra(); });
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) abreMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuAberto) { abreMenu(false); mBtn.focus(); } });
 addEventListener('resize', () => { if (menuAberto && innerWidth > 1100) abreMenu(false); });
@@ -129,10 +130,13 @@ if (podeRolo()) {
 /* ---------- tecnologia: medidas de verdade ---------- */
 const med = (k, v) => { const e = $(`[data-med="${k}"]`); if (e) e.textContent = v; };
 med('dpr', (Math.min(devicePixelRatio || 1, 1.5)).toFixed(2).replace('.', ',') + '×');
-addEventListener('load', () => setTimeout(() => {
+// o main.js agora entra depois da 1ª pintura: se o load já passou, mede na hora
+const medeLoad = () => setTimeout(() => {
   const n = performance.getEntriesByType('navigation')[0];
   if (n && n.loadEventEnd > 0) med('load', (n.loadEventEnd / 1000).toFixed(2).replace('.', ',') + ' s');
-}, 0));
+  else setTimeout(medeLoad, 300);
+}, 0);
+if (document.readyState === 'complete') medeLoad(); else addEventListener('load', medeLoad);
 if (!reduz) gsap.from('.med', { opacity: 0, y: 20, duration: 0.8, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: '.painel', start: 'top 85%' } });
 
 /* ---------- 3D sob demanda ---------- */
@@ -270,14 +274,110 @@ if (fino && !reduz) {
 /* ---------- contato e rodapé ---------- */
 if (!reduz) {
   gsap.to('.contato [data-linha-cta]', { yPercent: 0, y: 0, duration: 1.1, stagger: 0.12, ease: 'expo.out', startAt: { yPercent: 105 }, scrollTrigger: { trigger: '.cont-titulo', start: 'top 80%' } });
-  gsap.from('.cont-acoes', { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.cont-acoes', start: 'top 90%' } });
+  gsap.from('.monta', { opacity: 0, y: 24, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.monta', start: 'top 88%' } });
   gsap.fromTo('.rod-marca em', { '--enche': '0%' }, { '--enche': '100%', ease: 'none', scrollTrigger: { trigger: '.rod-marca', start: 'top bottom', end: 'bottom 70%', scrub: true } });
 } else {
   gsap.set('.contato [data-linha-cta]', { clearProps: 'all' });
 }
 $('[data-topo]').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' }); $('.marca').focus(); });
 
-addEventListener('load', () => ScrollTrigger.refresh());
+if (document.readyState === 'complete') ScrollTrigger.refresh(); else addEventListener('load', () => ScrollTrigger.refresh());
 // fonte que troca e acordeão que abre mudam as alturas: recalcula as posições da rolagem
 document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 $('.lista-serv').addEventListener('transitionend', (e) => { if (e.propertyName === 'grid-template-rows') ScrollTrigger.refresh(); });
+
+
+/* ===================== auditoria de conversão (15/12/2026) ===================== */
+
+/* cliques no WhatsApp viram evento (pronto pra tag do Google Ads/Analytics quando o cliente tiver uma) */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-evento]'); if (!a) return;
+  const ev = { event: 'whatsapp_clique', origem: a.dataset.evento };
+  (window.dataLayer = window.dataLayer || []).push(ev);
+  if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_clique', { origem: ev.origem });
+});
+
+/* barra de WhatsApp do celular: aparece depois do herói, some no laboratório, no contato e com o menu aberto */
+function atualizaBarra() {
+  const barra = $('[data-barra]'); if (!barra) return;
+  const vh = innerHeight;
+  const lab = $('.lab').getBoundingClientRect(), cont = $('#contato').getBoundingClientRect();
+  const noLab = lab.top < vh * 0.5 && lab.bottom > vh * 0.5;
+  const mostra = scrollY > vh * 0.8 && !noLab && cont.top > vh * 0.92 && !menuAberto;
+  barra.classList.toggle('on', mostra);
+  barra.toggleAttribute('inert', !mostra);
+  barra.setAttribute('aria-hidden', String(!mostra));
+}
+addEventListener('scroll', atualizaBarra, { passive: true });
+addEventListener('resize', atualizaBarra);
+atualizaBarra();
+
+/* carrossel de trabalhos (celular/tablet): setas, contador e progresso */
+{
+  const guia = $('[data-cartas-guia]');
+  const n = TRABALHOS.length;
+  const passo = () => { const c = cartas.querySelector('.carta'); return c ? c.getBoundingClientRect().width + 14 : 300; };
+  const atual = () => Math.min(n - 1, Math.round(cartas.scrollLeft / passo()));
+  const pinta = () => {
+    const max = cartas.scrollWidth - cartas.clientWidth;
+    const p = max > 0 ? cartas.scrollLeft / max : 0;
+    guia.style.setProperty('--p', (1 / n + p * (1 - 1 / n)).toFixed(3));
+    const i = atual();
+    $('[data-cartas-n]').textContent = `${i + 1} / ${n}`;
+    $('[data-cartas-seta="-1"]').disabled = cartas.scrollLeft < 4;
+    $('[data-cartas-seta="1"]').disabled = cartas.scrollLeft > max - 4;
+  };
+  $$('[data-cartas-seta]').forEach((b) => b.addEventListener('click', () => {
+    cartas.scrollBy({ left: Number(b.dataset.cartasSeta) * passo(), behavior: reduz ? 'auto' : 'smooth' });
+  }));
+  cartas.addEventListener('scroll', pinta, { passive: true });
+  addEventListener('resize', pinta);
+  pinta();
+}
+
+/* como funciona: a linha enche com a rolagem e cada passo acende (scrub, volta ao subir) */
+{
+  const wrap = $('.passos-wrap'), itens = $$('.passos li');
+  const marca = (p) => {
+    wrap.style.setProperty('--p', p.toFixed(3));
+    itens.forEach((li, i) => li.classList.toggle('feito', p >= i / (itens.length - 1) - 0.001));
+  };
+  if (reduz) marca(1);
+  else {
+    marca(0);
+    ScrollTrigger.create({ trigger: '.passos', start: 'top 72%', end: 'bottom 55%', onUpdate: (st) => marca(st.progress) });
+    gsap.from('.passos li', { y: 30, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.passos', start: 'top 85%' } });
+  }
+}
+
+/* dúvidas: uma aberta por vez; abrir muda a altura, então a rolagem recalcula */
+$$('.duv').forEach((d) => d.addEventListener('toggle', () => {
+  if (d.open) $$('.duv').forEach((o) => { if (o !== d) o.open = false; });
+  ScrollTrigger.refresh();
+}));
+if (!reduz) gsap.from('.duv', { y: 24, opacity: 0, duration: 0.8, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: '.lista-duv', start: 'top 85%' } });
+
+/* contato: monte a sua mensagem (o texto é o que chega no WhatsApp do Davi) */
+{
+  const box = $('[data-monta]'), saida = $('[data-monta-msg]'), link = $('[data-monta-link]');
+  const QUER = {
+    'Um site': 'Quero um orçamento de site.',
+    'Arrumar o Google Maps': 'Quero arrumar o perfil do meu negócio no Google Maps.',
+    'Os dois': 'Quero um site e também arrumar o perfil no Google Maps.',
+    'Ainda não sei': 'Ainda não sei do que preciso. Me ajuda?',
+  };
+  const monta = () => {
+    const ramo = box.querySelector('input[name=ramo]:checked')?.value;
+    const quer = box.querySelector('input[name=quer]:checked')?.value || 'Um site';
+    const nome = box.querySelector('input[name=nome]').value.trim().replace(/\s+/g, ' ');
+    const r = ramo && ramo !== 'Outro' ? ramo.toLowerCase() : '';
+    const neg = nome && r ? `${nome} (${r})` : nome || r;
+    const txt = ['Oi! Vim pelo site da GuDev.', neg ? `Meu negócio: ${neg}.` : '', QUER[quer]].filter(Boolean).join(' ');
+    saida.textContent = txt;
+    link.href = 'https://wa.me/5511964650141?text=' + encodeURIComponent(txt);
+    box.querySelectorAll('label.chip').forEach((l) => l.classList.toggle('on', l.querySelector('input').checked));
+  };
+  box.addEventListener('input', monta);
+  box.addEventListener('change', monta);
+  monta();
+}

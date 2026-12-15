@@ -26,7 +26,10 @@ mapa = {f: uri(f) for f in fotos}
 glb = base64.b64encode(ler('modelo/gudev-logo.glb')).decode()
 cena = ler('js/cena3d.js').decode().replace('</script', '<\\/script')
 main = ler('js/main.js').decode().replace('</script', '<\\/script')
-html = html.replace('<script src="js/main.js" defer></script>',
+import re
+html = re.sub(r'<!--main-->[\s\S]*?<!--/main-->', lambda m: '%%MAIN%%', html)
+assert '%%MAIN%%' in html
+html = html.replace('%%MAIN%%',
                     '<script>window.__ASSET=%s;window.__GLB_B64="%s";</script>\n'
                     '<script>%s</script>\n<script>%s</script>'
                     % (json.dumps(mapa), glb, cena, main))
