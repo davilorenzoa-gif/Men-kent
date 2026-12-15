@@ -786,3 +786,7 @@ Ligado e testado (15/12): o 1º login não segurou ("needs you to sign in again"
 Palavras: HasData conectado, TikTok funcionando, carwow, capa do TikTok, transcrição TikTok.
 Lição (15/12, transcrição dos 2 do @webloved): **vídeo de "mostra o site" no TikTok quase sempre só tem música; a transcrição vem com a letra da música.** O passo a passo fica na **descrição** (que já vem de graça na busca). Antes de gastar consulta em transcrição, ler a descrição; transcrição só pra vídeo falado (tutorial, review). Stack do 2º (site de produto flutuando, 646 mil plays): sequência de quadros num canvas mapeada pelo ScrollTrigger + abertura numa timeline GSAP com stagger (título, menu, produto) + céu em CSS puro (linear-gradient azul-marinho→lavanda + radial-gradient de brilho) + Swiper + som só depois do clique + React com Shopify headless.
 Palavras: webloved, transcrição TikTok só música, descrição tem o passo a passo, sequência de quadros, céu em CSS.
+
+### 15/12/2026 · Alva, céu em CSS puro
+Pedido "Faz um site com o céu em CSS puro": `sites/alva/` (voos de balão fictícios em Boituva). Céu com `@property` + `animation-timeline: scroll()`, mar de nuvens, segure o queimador, reserva pro WhatsApp. Fotos CC0 do Image Catalog. Celular: https://claude.ai/artifact/U2pQdsg7RFhFvmWYjJ2Aci
+Palavras: Alva, balão, céu em CSS, @property, scroll-timeline, queimador, Boituva, mar de nuvens.

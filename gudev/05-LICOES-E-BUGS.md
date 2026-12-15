@@ -530,3 +530,5 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - **Cortar na batida medida, não na estimada:** tirar os picos de grave da música (FFT 30–150 Hz, derivada positiva) e prender cada corte num deles. Nessa música o intervalo é irregular (3,92 / 7,81 / 8,37 / 8,93 / 11,7...), e a conta pelo BPM erraria.
 - **Render SwiftShader usa 1 núcleo por navegador:** com 4 núcleos, 4 renderizadores em paralelo (cada um num trecho, pulando quadro que já existe) renderam ~4x mais rápido (o `top` mostrava 71% ocioso com 1 só). A nota antiga de "paralelo não acelera" valia pra outra máquina; conferir no `top`.
 - Mixkit passou a responder "Just a moment" (Cloudflare) pro `curl`; a lista abre pelo Playwright e os arquivos `assets.mixkit.co/active_storage/sfx/<id>/<id>-preview.mp3` baixam direto.
+- **`arquivo_unico.py` reduz foto a 560 px e tira o alfa** (vira JPG). Site com PNG/WebP transparente (balão recortado da Alva) precisa de `montar.py` próprio que embute o arquivo como está.
+- Teste de "segurar botão" no Playwright: rolar o botão pra tela antes (`scrollIntoViewIfNeeded`); com o botão fora da tela o teste dá 0 e parece bug do site.

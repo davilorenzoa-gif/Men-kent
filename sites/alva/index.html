@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alva · Voos de balão ao nascer do sol</title>
+<meta name="description" content="Alva: voo de balão ao nascer do sol em Boituva, SP. Conceito GuDev: o céu inteiro do site é feito só com CSS.">
+<meta name="theme-color" content="#070b1f">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* ===================== O CÉU (só CSS) =====================
+   Cada cor e cada número do céu é uma variável registrada (@property),
+   assim o navegador sabe misturar uma cor na outra. A rolagem da página
+   é a linha do tempo da animação "amanhecer": topo = 04:40, fim = 07:20. */
+@property --zenite{syntax:"<color>";inherits:true;initial-value:#070b1f}
+@property --meio{syntax:"<color>";inherits:true;initial-value:#121a3d}
+@property --horizonte{syntax:"<color>";inherits:true;initial-value:#2a2350}
+@property --nuvem{syntax:"<color>";inherits:true;initial-value:#2b2f55}
+@property --sombra{syntax:"<color>";inherits:true;initial-value:#141833}
+@property --relevo{syntax:"<color>";inherits:true;initial-value:#05071a}
+@property --texto{syntax:"<color>";inherits:true;initial-value:#f4f1ea}
+@property --sol-cor{syntax:"<color>";inherits:true;initial-value:#ff8a4c}
+@property --estrelas{syntax:"<number>";inherits:true;initial-value:1}
+@property --sol{syntax:"<number>";inherits:true;initial-value:62}
+@property --brilho{syntax:"<number>";inherits:true;initial-value:0}
+@property --luz{syntax:"<number>";inherits:true;initial-value:.32}
+@property --chao{syntax:"<number>";inherits:true;initial-value:0}
+@property --mar{syntax:"<number>";inherits:true;initial-value:-130}
+@property --veu{syntax:"<number>";inherits:true;initial-value:0}
+
+@keyframes amanhecer{
+  0%  {--zenite:#060a1c;--meio:#101836;--horizonte:#251f49;--nuvem:#262a4f;--sombra:#11152d;--relevo:#04061a;--texto:#f4f1ea;--sol-cor:#ff7a3d;--estrelas:1;--sol:62;--brilho:0;--luz:.3;--chao:0;--mar:-130;--veu:0}
+  16% {--zenite:#0a1230;--meio:#1d2a5c;--horizonte:#5a3f74;--nuvem:#4a4577;--sombra:#211f45;--relevo:#070a22;--estrelas:.75;--sol:58;--brilho:.25;--luz:.42}
+  32% {--zenite:#14275e;--meio:#4a4f93;--horizonte:#e08a78;--nuvem:#d58f95;--sombra:#4f4679;--relevo:#121330;--texto:#f6efe6;--sol-cor:#ff8f52;--estrelas:.2;--sol:50;--brilho:.85;--luz:.68;--chao:4}
+  44% {--zenite:#2a5aa4;--meio:#8ea6d6;--horizonte:#ffc98a;--nuvem:#ffd9bd;--sombra:#9a86aa;--relevo:#2a2c48;--sol-cor:#ffb65e;--estrelas:0;--sol:34;--brilho:1;--luz:.9;--chao:22}
+  52% {--mar:-70;--veu:0}
+  60% {--zenite:#3576c6;--meio:#a8c8ea;--horizonte:#ffe7c4;--nuvem:#fff3e6;--sombra:#b9b3c8;--relevo:#3c4360;--texto:#122040;--sol-cor:#ffd27a;--sol:20;--brilho:.7;--luz:1;--chao:70;--mar:-12;--veu:1}
+  68% {--mar:30;--veu:0}
+  100%{--zenite:#2f7fd6;--meio:#8cc3ef;--horizonte:#e4f2fb;--nuvem:#ffffff;--sombra:#bfd0e3;--relevo:#4a5878;--texto:#0f1b38;--sol-cor:#fff1c2;--estrelas:0;--sol:6;--brilho:.3;--luz:1.04;--chao:100;--mar:58;--veu:0}
+}
+@keyframes subida-m{
+  0%  {transform:translate3d(24vw,24vh,0) scale(.42)}
+  13% {transform:translate3d(30vw,26vh,0) scale(.44)}
+  30% {transform:translate3d(34vw,22vh,0) scale(.5)}
+  46% {transform:translate3d(30vw,16vh,0) scale(.62)}
+  60% {transform:translate3d(6vw,14vh,0) scale(.86)}
+  67% {transform:translate3d(4vw,10vh,0) scale(.9)}
+  73% {transform:translate3d(6vw,-125vh,0) scale(.9)}
+  100%{transform:translate3d(6vw,-125vh,0) scale(.9)}
+}
+@keyframes subida{                       /* o balão principal, no mesmo relógio da rolagem */
+  0%  {transform:translate3d(22vw,30vh,0) scale(.40)}
+  13% {transform:translate3d(20vw,30vh,0) scale(.44)}
+  30% {transform:translate3d(16vw,16vh,0) scale(.56)}
+  46% {transform:translate3d(10vw,0vh,0) scale(.74)}
+  62% {transform:translate3d(7vw,-6vh,0) scale(.88)}
+  74% {transform:translate3d(6vw,-10vh,0) scale(.92)}
+  80% {transform:translate3d(8vw,-125vh,0) scale(.9)}
+  100%{transform:translate3d(8vw,-125vh,0) scale(.9)}
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--texto);background:#060a1c;
+  font:400 17px/1.55 "Geist",system-ui,sans-serif;
+  animation:amanhecer 1s linear both paused;
+}
+@supports (animation-timeline: scroll()){
+  body{animation:amanhecer linear both;animation-timeline:scroll(root block)}
+  .balao{animation:subida linear both!important;animation-timeline:scroll(root block)!important}
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+.ceu{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% calc(var(--sol)*1% + 40%), color-mix(in oklab,var(--sol-cor) calc(var(--brilho)*60%),transparent) 0%, transparent 62%),
+    linear-gradient(to bottom,var(--zenite) 0%,var(--meio) 52%,var(--horizonte) 100%);
+}
+.estrelas{position:absolute;inset:0;opacity:var(--estrelas)}
+.estrelas::before,.estrelas::after{content:"";position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;box-shadow:32.4vw 9.4vh 0 0 rgba(220,230,255,.95),82.1vw 5.8vh 0 .5px rgba(220,230,255,.95),21.5vw 5.3vh 0 0 rgba(255,240,220,.95),9.1vw 26.3vh 0 0 rgba(220,230,255,.95),63.1vw 36.1vh 0 0 rgba(255,255,255,.45),97.6vw 2.9vh 0 0 rgba(255,255,255,.6),14.4vw 7.3vh 0 0 rgba(255,240,220,.8),58.2vw 39.6vh 0 .5px rgba(255,240,220,.95),71.2vw 35.0vh 0 0 rgba(220,230,255,.8),68.0vw 26.5vh 0 .5px rgba(255,240,220,.45),92.3vw 22.4vh 0 .5px rgba(255,255,255,.8),78.0vw 5.1vh 0 0 rgba(255,240,220,.45),72.9vw 17.9vh 0 .5px rgba(255,255,255,.95),41.8vw 46.9vh 0 0 rgba(255,255,255,.45),3.9vw 41.4vh 0 0 rgba(220,230,255,.6),69.5vw 36.9vh 0 0 rgba(220,230,255,.45),84.0vw 58.6vh 0 0 rgba(255,240,220,.95),73.1vw 19.2vh 0 0 rgba(220,230,255,.45),71.7vw 55.0vh 0 0 rgba(255,240,220,.95),35.5vw 37.9vh 0 0 rgba(255,240,220,.95),76.8vw 8.0vh 0 0 rgba(255,255,255,.45),91.7vw 30.8vh 0 0 rgba(255,255,255,.45),54.9vw 54.8vh 0 .5px rgba(255,240,220,.6),41.5vw 22.2vh 0 0 rgba(255,240,220,.8),8.3vw 9.4vh 0 0 rgba(220,230,255,.8),48.5vw 36.5vh 0 0 rgba(255,240,220,.6),14.6vw 33.1vh 0 0 rgba(220,230,255,.6),69.0vw 32.0vh 0 0 rgba(220,230,255,.95),90.0vw 48.4vh 0 0 rgba(220,230,255,.45),39.9vw 6.4vh 0 0 rgba(220,230,255,.45),19.1vw 61.0vh 0 0 rgba(255,240,220,.8),34.0vw 3.3vh 0 .5px rgba(255,255,255,.8),10.1vw 22.5vh 0 0 rgba(255,255,255,.95),61.4vw 9.2vh 0 .5px rgba(255,240,220,.6),36.4vw 7.6vh 0 0 rgba(255,240,220,.45),48.4vw 5.3vh 0 .5px rgba(255,255,255,.6),26.5vw 51.4vh 0 0 rgba(255,255,255,.95),95.1vw 32.8vh 0 .5px rgba(255,255,255,.95),29.8vw 39.9vh 0 .5px rgba(255,255,255,.6),36.7vw 10.4vh 0 .5px rgba(255,255,255,.6),22.3vw 50.3vh 0 0 rgba(255,255,255,.8),74.0vw 14.1vh 0 0 rgba(220,230,255,.45),73.1vw 61.4vh 0 0 rgba(255,240,220,.45),19.4vw 37.5vh 0 .5px rgba(255,240,220,.45),98.8vw 59.2vh 0 0 rgba(255,240,220,.95),10.2vw 29.1vh 0 0 rgba(255,240,220,.8),62.4vw 55.8vh 0 .5px rgba(255,255,255,.45),34.4vw 39.9vh 0 0 rgba(220,230,255,.95),78.2vw 46.5vh 0 0 rgba(255,240,220,.8),78.9vw 20.6vh 0 0 rgba(220,230,255,.45),40.1vw 58.7vh 0 0 rgba(220,230,255,.8),99.3vw 1.7vh 0 .5px rgba(220,230,255,.45),14.6vw 51.2vh 0 0 rgba(255,240,220,.6),54.9vw 8.1vh 0 .5px rgba(255,255,255,.95),74.9vw 8.6vh 0 0 rgba(255,255,255,.8),25.2vw 18.2vh 0 0 rgba(255,255,255,.6),54.4vw 51.7vh 0 0 rgba(255,255,255,.6),66.2vw 50.5vh 0 .5px rgba(220,230,255,.45),13.1vw 9.4vh 0 0 rgba(220,230,255,.95),77.7vw 37.7vh 0 0 rgba(255,255,255,.8),47.3vw 45.0vh 0 0 rgba(220,230,255,.95),68.2vw 32.9vh 0 .5px rgba(255,240,220,.95),5.7vw 11.9vh 0 .5px rgba(255,255,255,.95),45.2vw 1.7vh 0 0 rgba(255,255,255,.45),61.3vw 31.3vh 0 .5px rgba(220,230,255,.8),27.7vw 31.5vh 0 .5px rgba(255,240,220,.8),52.3vw 54.3vh 0 0 rgba(255,240,220,.8),13.7vw 7.5vh 0 0 rgba(255,240,220,.6),67.1vw 26.6vh 0 0 rgba(255,255,255,.6),89.7vw 9.6vh 0 0 rgba(220,230,255,.6),25.3vw 8.5vh 0 .5px rgba(255,240,220,.8),95.3vw 24.7vh 0 .5px rgba(255,240,220,.8),83.2vw 10.0vh 0 0 rgba(255,240,220,.45),42.1vw 22.1vh 0 0 rgba(255,255,255,.6),33.8vw 28.4vh 0 0 rgba(220,230,255,.95),33.1vw 38.7vh 0 0 rgba(220,230,255,.95),98.5vw 48.9vh 0 0 rgba(255,255,255,.95),27.2vw 56.2vh 0 0 rgba(255,255,255,.6),82.0vw 52.7vh 0 0 rgba(220,230,255,.6),14.9vw 57.0vh 0 .5px rgba(220,230,255,.45),32.7vw 17.3vh 0 0 rgba(220,230,255,.8),89.5vw 16.7vh 0 0 rgba(255,255,255,.95),8.4vw 53.1vh 0 0 rgba(255,255,255,.6),45.4vw 21.0vh 0 0 rgba(220,230,255,.45),62.2vw 2.7vh 0 0 rgba(220,230,255,.8),96.9vw 16.2vh 0 0 rgba(255,255,255,.8),62.9vw 32.9vh 0 0 rgba(255,255,255,.6),50.0vw 11.0vh 0 0 rgba(255,240,220,.95),3.7vw 1.1vh 0 .5px rgba(220,230,255,.8),47.5vw 57.9vh 0 .5px rgba(255,255,255,.45),49.5vw 51.7vh 0 .5px rgba(255,240,220,.6),21.5vw 14.2vh 0 0 rgba(255,255,255,.8),98.9vw 60.9vh 0 0 rgba(255,255,255,.95),62.5vw 54.6vh 0 0 rgba(255,240,220,.8),8.4vw 52.2vh 0 .5px rgba(220,230,255,.6),24.2vw 18.2vh 0 0 rgba(255,240,220,.8),26.9vw 0.2vh 0 .5px rgba(255,240,220,.6),32.4vw 2.1vh 0 0 rgba(255,240,220,.8),18.3vw 20.8vh 0 0 rgba(255,255,255,.45),50.3vw 12.5vh 0 0 rgba(220,230,255,.95),26.4vw 5.6vh 0 0 rgba(255,240,220,.95),2.2vw 18.9vh 0 .5px rgba(255,255,255,.95),95.8vw 52.9vh 0 0 rgba(255,255,255,.45),72.1vw 30.6vh 0 0 rgba(255,240,220,.8),82.5vw 44.3vh 0 .5px rgba(220,230,255,.45),70.1vw 31.3vh 0 .5px rgba(220,230,255,.95),58.4vw 55.4vh 0 0 rgba(220,230,255,.8),3.1vw 8.3vh 0 0 rgba(255,240,220,.95),83.6vw 34.6vh 0 .5px rgba(220,230,255,.95),53.1vw 15.2vh 0 0 rgba(255,240,220,.95)}
+.estrelas::after{width:1px;height:1px;box-shadow:79.8vw 52.4vh 0 .5px rgba(255,255,255,.95),73.7vw 17.7vh 0 0 rgba(255,255,255,.6),72.9vw 14.4vh 0 0 rgba(230,235,255,.45),7.7vw 63.7vh 0 .5px rgba(230,235,255,.95),63.3vw 13.9vh 0 0 rgba(255,255,255,.6),65.2vw 48.5vh 0 0 rgba(255,255,255,.95),6.1vw 18.8vh 0 .5px rgba(255,255,255,.8),49.0vw 49.6vh 0 0 rgba(230,235,255,.45),46.6vw 8.3vh 0 0 rgba(255,255,255,.6),93.6vw 1.2vh 0 .5px rgba(230,235,255,.95),96.8vw 31.5vh 0 0 rgba(230,235,255,.45),91.7vw 65.1vh 0 0 rgba(255,255,255,.95),74.7vw 18.3vh 0 .5px rgba(230,235,255,.8),82.0vw 35.6vh 0 0 rgba(255,255,255,.6),49.8vw 61.3vh 0 0 rgba(230,235,255,.95),0.4vw 34.4vh 0 0 rgba(230,235,255,.45),72.7vw 29.1vh 0 0 rgba(230,235,255,.6),84.0vw 0.1vh 0 0 rgba(230,235,255,.45),94.0vw 13.7vh 0 0 rgba(255,255,255,.6),37.2vw 27.5vh 0 0 rgba(255,255,255,.6),75.6vw 59.8vh 0 0 rgba(230,235,255,.95),83.5vw 20.0vh 0 0 rgba(255,255,255,.8),43.6vw 22.1vh 0 0 rgba(230,235,255,.45),81.2vw 44.2vh 0 0 rgba(255,255,255,.95),93.3vw 28.8vh 0 0 rgba(255,255,255,.6),4.9vw 64.9vh 0 0 rgba(255,255,255,.8),41.5vw 19.7vh 0 0 rgba(230,235,255,.6),65.6vw 21.1vh 0 0 rgba(230,235,255,.95),64.3vw 5.3vh 0 0 rgba(230,235,255,.8),90.6vw 69.8vh 0 0 rgba(230,235,255,.45),54.8vw 17.1vh 0 .5px rgba(255,255,255,.6),9.1vw 16.7vh 0 0 rgba(230,235,255,.8),75.0vw 28.9vh 0 0 rgba(230,235,255,.8),27.0vw 52.6vh 0 .5px rgba(230,235,255,.6),96.8vw 8.8vh 0 0 rgba(255,255,255,.95),89.7vw 26.9vh 0 0 rgba(230,235,255,.45),84.9vw 61.1vh 0 0 rgba(255,255,255,.8),42.5vw 53.5vh 0 0 rgba(230,235,255,.45),7.3vw 65.1vh 0 0 rgba(230,235,255,.45),78.3vw 15.7vh 0 .5px rgba(255,255,255,.95),70.1vw 59.3vh 0 .5px rgba(230,235,255,.95),77.7vw 0.1vh 0 .5px rgba(255,255,255,.8),92.0vw 45.2vh 0 .5px rgba(230,235,255,.8),25.2vw 44.5vh 0 0 rgba(255,255,255,.95),30.0vw 66.0vh 0 0 rgba(255,255,255,.45),22.4vw 42.1vh 0 0 rgba(255,255,255,.6),27.9vw 22.1vh 0 .5px rgba(255,255,255,.45),23.5vw 17.3vh 0 0 rgba(230,235,255,.6),2.2vw 34.9vh 0 0 rgba(230,235,255,.95),22.8vw 29.7vh 0 0 rgba(230,235,255,.8),3.4vw 23.7vh 0 .5px rgba(230,235,255,.6),39.6vw 0.5vh 0 0 rgba(230,235,255,.95),49.6vw 14.0vh 0 0 rgba(255,255,255,.8),22.1vw 53.2vh 0 .5px rgba(230,235,255,.95),49.6vw 13.1vh 0 0 rgba(255,255,255,.45),91.0vw 3.9vh 0 0 rgba(255,255,255,.45),21.3vw 68.2vh 0 0 rgba(255,255,255,.45),71.0vw 12.9vh 0 .5px rgba(230,235,255,.6),11.3vw 5.6vh 0 0 rgba(255,255,255,.6),18.6vw 65.5vh 0 0 rgba(230,235,255,.95),66.4vw 26.5vh 0 0 rgba(230,235,255,.6),16.9vw 0.2vh 0 0 rgba(230,235,255,.95),42.0vw 62.0vh 0 0 rgba(255,255,255,.45),76.9vw 21.6vh 0 0 rgba(230,235,255,.95),70.5vw 13.7vh 0 0 rgba(230,235,255,.8),36.4vw 62.8vh 0 0 rgba(255,255,255,.45),81.2vw 53.7vh 0 0 rgba(255,255,255,.45),46.4vw 56.2vh 0 0 rgba(255,255,255,.6),74.7vw 62.9vh 0 0 rgba(230,235,255,.6),33.5vw 66.8vh 0 .5px rgba(255,255,255,.6),71.7vw 22.2vh 0 0 rgba(230,235,255,.6),72.2vw 41.7vh 0 0 rgba(255,255,255,.95),10.7vw 50.1vh 0 0 rgba(230,235,255,.45),91.4vw 57.0vh 0 0 rgba(255,255,255,.45),0.9vw 65.2vh 0 .5px rgba(230,235,255,.8),23.6vw 60.3vh 0 .5px rgba(230,235,255,.6),7.9vw 13.8vh 0 0 rgba(255,255,255,.8),6.5vw 2.4vh 0 0 rgba(230,235,255,.8),88.3vw 69.1vh 0 0 rgba(230,235,255,.95),9.6vw 34.9vh 0 0 rgba(230,235,255,.8),13.3vw 32.3vh 0 0 rgba(255,255,255,.95),29.4vw 39.7vh 0 .5px rgba(230,235,255,.6),26.0vw 30.8vh 0 0 rgba(255,255,255,.8),15.3vw 61.9vh 0 0 rgba(255,255,255,.6),39.6vw 69.5vh 0 .5px rgba(255,255,255,.95),46.4vw 2.6vh 0 0 rgba(255,255,255,.45),84.1vw 64.0vh 0 0 rgba(255,255,255,.6),11.9vw 13.3vh 0 0 rgba(255,255,255,.95),51.3vw 12.4vh 0 0 rgba(230,235,255,.95),63.7vw 49.7vh 0 0 rgba(230,235,255,.8),36.9vw 9.9vh 0 0 rgba(255,255,255,.6),59.9vw 45.6vh 0 0 rgba(255,255,255,.95),40.9vw 26.0vh 0 0 rgba(230,235,255,.95),3.1vw 34.7vh 0 0 rgba(230,235,255,.95),10.1vw 27.7vh 0 .5px rgba(255,255,255,.95),16.4vw 48.7vh 0 .5px rgba(230,235,255,.6),30.8vw 66.7vh 0 0 rgba(230,235,255,.6),41.6vw 60.5vh 0 0 rgba(230,235,255,.8),72.8vw 14.3vh 0 0 rgba(255,255,255,.45),42.4vw 57.4vh 0 0 rgba(230,235,255,.6),77.3vw 9.1vh 0 .5px rgba(255,255,255,.8),80.6vw 27.8vh 0 0 rgba(230,235,255,.8),34.8vw 11.3vh 0 0 rgba(255,255,255,.95),38.4vw 52.7vh 0 0 rgba(255,255,255,.6),83.7vw 3.0vh 0 0 rgba(230,235,255,.6),60.8vw 44.5vh 0 .5px rgba(255,255,255,.8),78.6vw 15.5vh 0 0 rgba(230,235,255,.8),18.3vw 15.3vh 0 0 rgba(230,235,255,.8),35.9vw 10.5vh 0 .5px rgba(255,255,255,.95),84.2vw 47.1vh 0 0 rgba(230,235,255,.95),60.0vw 38.5vh 0 0 rgba(230,235,255,.45),58.3vw 29.8vh 0 .5px rgba(230,235,255,.45),43.8vw 1.6vh 0 0 rgba(230,235,255,.45),44.7vw 43.3vh 0 0 rgba(230,235,255,.8),40.0vw 4.7vh 0 0 rgba(230,235,255,.45),9.2vw 30.9vh 0 .5px rgba(255,255,255,.95),13.0vw 64.5vh 0 0 rgba(230,235,255,.95),75.2vw 62.6vh 0 0 rgba(255,255,255,.95),99.6vw 51.2vh 0 0 rgba(255,255,255,.8),98.2vw 34.4vh 0 0 rgba(255,255,255,.8),83.3vw 42.7vh 0 0 rgba(230,235,255,.8),89.7vw 19.2vh 0 0 rgba(230,235,255,.8),50.2vw 64.4vh 0 .5px rgba(255,255,255,.6),50.6vw 22.3vh 0 0 rgba(255,255,255,.8),40.3vw 44.6vh 0 0 rgba(230,235,255,.6),16.9vw 54.9vh 0 .5px rgba(255,255,255,.95),85.8vw 67.6vh 0 0 rgba(230,235,255,.95),99.3vw 44.1vh 0 0 rgba(230,235,255,.6),37.6vw 25.8vh 0 0 rgba(255,255,255,.6),76.5vw 31.0vh 0 0 rgba(255,255,255,.95),82.0vw 17.8vh 0 .5px rgba(230,235,255,.95),3.4vw 10.5vh 0 .5px rgba(230,235,255,.45),36.4vw 3.3vh 0 .5px rgba(230,235,255,.8),65.3vw 1.6vh 0 0 rgba(255,255,255,.6),10.6vw 25.0vh 0 .5px rgba(255,255,255,.45),30.1vw 9.4vh 0 0 rgba(230,235,255,.45),13.5vw 65.6vh 0 0 rgba(255,255,255,.8),9.6vw 44.7vh 0 0 rgba(230,235,255,.45),96.7vw 3.9vh 0 .5px rgba(230,235,255,.45),93.7vw 51.3vh 0 0 rgba(255,255,255,.8),4.4vw 37.2vh 0 0 rgba(230,235,255,.8),15.9vw 63.8vh 0 .5px rgba(255,255,255,.95),55.1vw 65.9vh 0 0 rgba(255,255,255,.45),51.8vw 45.0vh 0 .5px rgba(230,235,255,.8),30.9vw 21.0vh 0 .5px rgba(255,255,255,.45),53.8vw 26.3vh 0 0 rgba(230,235,255,.45),74.2vw 31.7vh 0 0 rgba(255,255,255,.95),23.2vw 2.7vh 0 .5px rgba(230,235,255,.6),5.3vw 44.5vh 0 0 rgba(230,235,255,.6),64.2vw 67.6vh 0 .5px rgba(255,255,255,.95),1.5vw 18.2vh 0 0 rgba(255,255,255,.8),74.6vw 22.9vh 0 .5px rgba(230,235,255,.6),23.9vw 63.5vh 0 .5px rgba(230,235,255,.45),69.8vw 60.0vh 0 .5px rgba(230,235,255,.8),88.5vw 55.2vh 0 .5px rgba(230,235,255,.95),91.1vw 10.1vh 0 0 rgba(255,255,255,.95),62.2vw 11.3vh 0 0 rgba(255,255,255,.95),4.2vw 48.5vh 0 .5px rgba(255,255,255,.95),4.7vw 60.0vh 0 .5px rgba(230,235,255,.8),89.1vw 4.6vh 0 0 rgba(230,235,255,.95);animation:piscar 3.2s ease-in-out infinite alternate}
+@keyframes piscar{to{opacity:.35}}
+
+.sol{position:absolute;left:62%;top:0;width:min(24vw,190px);aspect-ratio:1;border-radius:50%;
+  transform:translate3d(-50%,calc(var(--sol)*1vh + 22vh),0);
+  background:radial-gradient(circle,#fffaf0 0 34%,var(--sol-cor) 36%,color-mix(in oklab,var(--sol-cor) 40%,transparent) 48%,transparent 70%);
+  opacity:calc(var(--brilho)*1.4)}
+.sol::after{content:"";position:absolute;inset:-160%;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in oklab,var(--sol-cor) 35%,transparent),transparent 60%)}
+
+.nuvem{position:absolute;width:var(--w);height:calc(var(--w)*.34);left:var(--x);top:var(--y);
+  background:
+    radial-gradient(38% 60% at 30% 62%,var(--nuvem) 0 55%,transparent 72%),
+    radial-gradient(30% 70% at 52% 48%,var(--nuvem) 0 55%,transparent 72%),
+    radial-gradient(34% 58% at 74% 64%,var(--nuvem) 0 52%,transparent 72%),
+    radial-gradient(70% 40% at 50% 96%,var(--sombra) 0 50%,transparent 72%);
+  opacity:var(--o,.9);animation:deriva var(--t,140s) linear infinite alternate}
+@keyframes deriva{to{translate:var(--d,8vw) 0}}
+
+/* relevo e chão: afundam enquanto o balão sobe */
+.relevo{position:absolute;left:-5vw;right:-5vw;bottom:0;height:34vh;
+  transform:translate3d(0,calc(var(--chao)*.5vh),0)}
+.relevo i{position:absolute;inset:0;display:block}
+.relevo .longe{background:color-mix(in oklab,var(--relevo) 62%,var(--horizonte));
+  clip-path:polygon(0 52%,6% 46%,13% 49%,21% 40%,29% 45%,36% 38%,44% 44%,52% 36%,60% 42%,68% 35%,76% 41%,84% 37%,92% 44%,100% 40%,100% 100%,0 100%)}
+.relevo .perto{background:var(--relevo);
+  clip-path:polygon(0 70%,5% 66%,9% 68%,14% 61%,18% 63%,24% 58%,31% 64%,38% 60%,44% 67%,51% 62%,58% 66%,63% 59%,70% 63%,77% 60%,83% 66%,90% 61%,95% 64%,100% 60%,100% 100%,0 100%)}
+/* pontos de luz da cidade no horizonte (somem com o dia) */
+.relevo .luzes{inset:auto 0 22% 0;height:2px;opacity:var(--estrelas);
+  background:repeating-linear-gradient(90deg,transparent 0 11px,#ffcf8a 11px 12px,transparent 12px 29px,#fff2c4 29px 30px,transparent 30px 53px)}
+
+/* mar de nuvens: desce de cima, passa por você e fica embaixo */
+.mar{position:absolute;left:-10vw;right:-10vw;height:70vh;top:0;
+  transform:translate3d(0,calc(var(--mar)*1vh),0)}
+.mar::before,.mar::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(max(8.9vw,11.6vh) max(6.1vw,7.9vh) at -4.0% 12.6%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(12.0vw,15.6vh) max(6.8vw,8.8vh) at 4.4% 10.1%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(9.1vw,11.8vh) max(5.5vw,7.2vh) at 16.8% 17.0%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(13.7vw,17.8vh) max(9.2vw,11.9vh) at 24.9% 14.5%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(12.1vw,15.7vh) max(9.3vw,12.0vh) at 35.3% 13.7%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(12.4vw,16.1vh) max(7.0vw,9.1vh) at 47.3% 15.3%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(9.4vw,12.2vh) max(5.2vw,6.8vh) at 58.9% 16.1%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(12.8vw,16.6vh) max(9.8vw,12.8vh) at 67.3% 15.0%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(10.2vw,13.2vh) max(7.6vw,9.9vh) at 80.9% 13.1%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(14.0vw,18.2vh) max(8.1vw,10.5vh) at 91.8% 11.0%,var(--nuvem) 60%,transparent 62%),
+    radial-gradient(max(14.7vw,19.1vh) max(9.7vw,12.6vh) at 102.8% 14.4%,var(--nuvem) 60%,transparent 62%),
+    linear-gradient(to bottom,transparent 13%,var(--nuvem) 18%,color-mix(in oklab,var(--nuvem) 70%,var(--sombra)) 62%,var(--sombra))}
+.mar::after{transform:translate3d(-6vw,-4vh,0) scale(1.12,1);opacity:.5}
+/* véu: o momento em que o balão está dentro da nuvem */
+.veu{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:calc(var(--veu)*.82);
+  background:radial-gradient(80% 70% at 50% 50%,color-mix(in oklab,var(--nuvem) 70%,transparent),var(--nuvem))}
+
+/* ===================== Balão principal ===================== */
+.balao{position:fixed;z-index:2;left:50%;top:50%;width:clamp(200px,36vw,500px);margin:calc(clamp(200px,36vw,500px)*-.72) 0 0 calc(clamp(200px,36vw,500px)*-.5);
+  pointer-events:none;transform-origin:50% 50%;will-change:transform;animation:subida 1s linear both paused}
+.balao .flutua{animation:flutua 6s ease-in-out infinite alternate}
+.balao img{width:100%;height:auto;filter:brightness(var(--luz)) saturate(calc(.5 + var(--luz)*.5))}
+@keyframes flutua{from{translate:0 -1.2%;rotate:-.8deg}to{translate:0 1.2%;rotate:.8deg}}
+
+/* ===================== HUD: relógio e altímetro ===================== */
+.hud{position:fixed;z-index:6;pointer-events:none;right:clamp(12px,3vw,32px);top:clamp(12px,3vw,28px);display:flex;gap:6px;
+  font:500 12px/1 "Geist Mono",monospace;letter-spacing:.04em;color:var(--texto)}
+.hud span{padding:9px 12px;border-radius:99px;border:1px solid color-mix(in oklab,var(--texto) 22%,transparent);
+  background:color-mix(in oklab,var(--zenite) 30%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.hud{transition:opacity .4s}.hud.fora{opacity:0}
+.marca{position:fixed;z-index:6;left:clamp(16px,3vw,36px);top:clamp(14px,3vw,30px);font:italic 400 26px/1 "Instrument Serif",serif;text-decoration:none;color:var(--texto)}
+
+/* ===================== Abertura ===================== */
+.abertura{position:fixed;inset:0;z-index:20;background:#060a1c;display:grid;place-items:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.abertura i{display:block;width:min(70vw,520px);height:1px;background:linear-gradient(90deg,transparent,#ffb07a,transparent);transform:scaleX(var(--carga,.04));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.abertura b{position:absolute;bottom:calc(50% + 18px);font:500 11px/1 "Geist Mono",monospace;letter-spacing:.3em;color:#ffcfa8;opacity:.8}
+.aberta .abertura{transform:translate3d(0,-101%,0)}
+
+/* ===================== Conteúdo ===================== */
+section{position:relative;z-index:4}
+.dentro{width:min(1180px,100% - 2*clamp(18px,5vw,64px));margin-inline:auto}
+.kicker{font:500 12px/1.2 "Geist Mono",monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.82}
+h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(44px,7.2vw,104px);line-height:.92}
+h2 em,h1 em{font-style:italic}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:99px;border:0;cursor:pointer;
+  font:600 15px/1 "Geist",sans-serif;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.cheio{background:#ffb27a;color:#1a1020}
+.btn.linha{background:transparent;color:var(--texto);border:1px solid color-mix(in oklab,var(--texto) 40%,transparent)}
+:focus-visible{outline:2px solid #ffb27a;outline-offset:3px}
+
+/* topo */
+.topo{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:clamp(40px,9vh,96px)}
+.topo h1{font-size:clamp(108px,24vw,340px);line-height:.78;margin:.12em 0 .08em -.04em}
+.topo h1 span{display:inline-block;translate:0 110%;transition:translate 1.2s cubic-bezier(.16,1,.3,1)}
+.aberta .topo h1 span{translate:0 0}
+.topo p.lead{font-size:clamp(19px,2.1vw,26px);line-height:1.3;max-width:24ch;margin:0 0 26px}
+.topo .acoes{display:flex;gap:10px;flex-wrap:wrap}
+.topo .entra{opacity:0;translate:0 14px;transition:opacity .9s .5s,translate .9s .5s cubic-bezier(.16,1,.3,1)}
+.aberta .topo .entra{opacity:1;translate:0 0}
+
+/* roteiro: preso na tela, a régua acompanha o relógio do céu */
+.roteiro{height:300vh}
+.roteiro .preso{position:sticky;top:0;height:100vh;display:grid;align-items:center}
+.roteiro .grade{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.regua{list-style:none;margin:26px 0 0;padding:0 0 0 22px;position:relative}
+.regua::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:color-mix(in oklab,var(--texto) 28%,transparent)}
+.regua .ponto{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:#ffb27a;box-shadow:0 0 0 6px color-mix(in oklab,#ffb27a 25%,transparent);
+  transform:translate3d(0,var(--py,8px),0)}
+.regua li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:12px 0;opacity:.34;transform:translate3d(0,0,0);transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}
+.regua li.agora{opacity:1;transform:translate3d(8px,0,0)}
+.regua time{font:500 13px/1.6 "Geist Mono",monospace}
+.regua strong{display:block;font:400 clamp(24px,2.6vw,34px)/1.05 "Instrument Serif",serif}
+.regua p{margin:4px 0 0;font-size:15px;line-height:1.45;max-width:38ch}
+.fotos{position:relative;height:min(66vh,560px)}
+.foto{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transform:translate3d(var(--fx,0),var(--fy,0),0) rotate(var(--fr,0deg))}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto figcaption{position:absolute;left:12px;bottom:10px;font:500 10px/1 "Geist Mono",monospace;letter-spacing:.12em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.foto.a{width:68%;aspect-ratio:4/3;right:0;top:4%}
+.foto.b{width:58%;aspect-ratio:3/2;left:0;bottom:2%}
+.exemplo{font:500 11px/1.4 "Geist Mono",monospace;letter-spacing:.06em;opacity:.6;margin-top:14px}
+
+/* acima das nuvens */
+.nuvens{height:240vh}
+.nuvens .preso{position:sticky;top:0;height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+.nuvens .bloco{max-width:560px}
+.nuvens p{font-size:clamp(17px,1.6vw,20px);max-width:40ch}
+.fala{transform:translate3d(0,calc((1 - var(--fp,0))*30px),0);opacity:var(--fp,0)}
+
+/* queimador */
+.queimador{min-height:110vh;display:grid;align-items:center;padding:12vh 0}
+.queimador .grade{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.janela{position:relative;height:min(74vh,620px);border-radius:26px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(to bottom,var(--zenite),var(--meio) 60%,var(--horizonte));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 40px 80px -30px rgba(10,20,50,.45);touch-action:none;user-select:none;-webkit-user-select:none}
+.janela .nuvem{--o:.95}
+.janela .chao{position:absolute;left:-5%;right:-5%;bottom:0;height:24%;background:var(--relevo);
+  clip-path:polygon(0 40%,8% 34%,17% 40%,27% 30%,38% 37%,49% 29%,61% 36%,72% 28%,84% 35%,93% 30%,100% 34%,100% 100%,0 100%);transform:translate3d(0,var(--qc,0%),0)}
+.mini{position:absolute;left:50%;bottom:6%;width:min(34%,190px);transform:translate3d(-50%,var(--qy,0px),0)}
+.mini img{width:100%;height:auto}
+.chama{position:absolute;left:50%;top:83.6%;width:16%;aspect-ratio:.5;translate:-50% -100%;transform-origin:50% 100%;
+  transform:scale(var(--fogo,0));border-radius:50% 50% 40% 40%/70% 70% 30% 30%;
+  background:radial-gradient(60% 70% at 50% 85%,#fff7d6 0 18%,#ffd166 34%,#ff7a2e 60%,transparent 74%);filter:blur(.4px);mix-blend-mode:screen}
+.calor{position:absolute;inset:6% 8% 30% 8%;border-radius:50%;background:radial-gradient(circle at 50% 80%,rgba(255,150,60,.55),transparent 62%);opacity:var(--fogo,0);mix-blend-mode:screen}
+.painel{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;font:500 12px/1 "Geist Mono",monospace;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.meta{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.7);top:var(--meta,30%)}
+.meta span{position:absolute;right:14px;top:-22px;font:500 11px/1 "Geist Mono",monospace;color:#fff}
+.segurar{position:absolute;left:50%;bottom:18px;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:10px;padding:14px 20px 14px 14px;border-radius:99px;border:0;
+  background:rgba(14,18,40,.78);color:#fff;font:600 15px/1 "Geist",sans-serif;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.segurar i{width:30px;height:30px;border-radius:50%;background:conic-gradient(#ffb27a calc(var(--carga2,0)*1turn),rgba(255,255,255,.18) 0);display:grid;place-items:center}
+.segurar i::after{content:"";width:12px;height:16px;border-radius:50% 50% 40% 40%/70% 70% 30% 30%;background:#ffb27a}
+.segurar[aria-pressed="true"]{background:rgba(120,40,10,.85)}
+.decolou{transform:translate3d(0,16px,0);opacity:0;transition:.7s cubic-bezier(.16,1,.3,1)}
+.decolou.on{transform:none;opacity:1}
+
+/* reserva */
+.reserva{min-height:110vh;padding:14vh 0 10vh}
+.reserva .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:start}
+fieldset{border:0;margin:26px 0 0;padding:0}
+legend{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.passo button{font:500 15px/1 "Geist",sans-serif;padding:13px 16px;border-radius:14px;cursor:pointer;color:var(--texto);
+  background:color-mix(in oklab,#fff 40%,transparent);border:1px solid color-mix(in oklab,var(--texto) 18%,transparent);transition:transform .25s,background .25s}
+.chips button[aria-pressed="true"]{background:#0f1b38;color:#fff;border-color:#0f1b38}
+.chips button small{display:block;font:500 11px/1 "Geist Mono",monospace;opacity:.7;margin-top:6px}
+.passo{display:flex;align-items:center;gap:14px}
+.passo output{font:400 44px/1 "Instrument Serif",serif;min-width:2ch;text-align:center}
+.passo button{width:48px;height:48px;padding:0;font-size:22px}
+.bilhete{position:relative;border-radius:22px;background:#fffaf2;color:#1a1d30;padding:26px 26px 22px;box-shadow:0 40px 80px -30px rgba(15,27,56,.5);transform:rotate(-1.2deg);
+  -webkit-mask:radial-gradient(14px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(14px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(14px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(14px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.bilhete .topo-b{display:flex;justify-content:space-between;font:500 11px/1 "Geist Mono",monospace;letter-spacing:.14em;opacity:.7}
+.bilhete h3{font-size:46px;line-height:1;margin:14px 0 18px}
+.bilhete dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:0}
+.bilhete dt{font:500 10px/1 "Geist Mono",monospace;letter-spacing:.14em;opacity:.6;text-transform:uppercase}
+.bilhete dd{margin:5px 0 0;font:600 17px/1.2 "Geist",sans-serif}
+.bilhete hr{border:0;border-top:2px dashed #d9d2c4;margin:22px -26px 18px}
+.bilhete .msg{font-size:14px;line-height:1.45;opacity:.85;margin:0 0 16px}
+.bilhete .btn{width:100%;justify-content:center;background:#25d366;color:#06240f}
+.bilhete .carimbo{position:absolute;right:20px;top:58px;font:500 11px/1.1 "Geist Mono",monospace;letter-spacing:.12em;color:#c2411b;border:1.5px solid #c2411b;border-radius:8px;padding:7px 9px;rotate:8deg;opacity:.85;text-align:center}
+.bilhete.imprime{animation:imprime .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes imprime{from{translate:0 -10px;scale:.985}}
+
+footer{position:relative;z-index:4;padding:8vh 0 6vh;font-size:13px;line-height:1.6}
+footer .dentro{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;border-top:1px solid color-mix(in oklab,var(--texto) 22%,transparent);padding-top:22px;opacity:.82}
+
+@media (max-width:820px){
+  .roteiro .grade,.queimador .grade,.reserva .grade{grid-template-columns:minmax(0,1fr)}
+  .roteiro .preso{align-items:start;padding-top:76px}
+  .fotos{display:none}
+  .regua li{padding:9px 0}
+  .regua p{font-size:14px}
+  .janela{height:62vh}
+  .hud{top:auto;bottom:14px;right:50%;translate:50% 0}
+  .balao{animation-name:subida-m!important;width:clamp(200px,58vw,320px);margin:calc(clamp(200px,58vw,320px)*-.72) 0 0 calc(clamp(200px,58vw,320px)*-.5)}
+  .topo h1{font-size:clamp(96px,30vw,180px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .nuvem,.estrelas::after,.balao .flutua{animation:none}
+  .topo h1 span,.topo .entra{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="abertura" aria-hidden="true"><b>04:40 · BOITUVA</b><i></i></div>
+
+<div class="ceu" aria-hidden="true">
+  <div class="estrelas"></div>
+  <div class="sol"></div>
+  <div class="nuvem" style="--w:34vw;--x:-6vw;--y:18vh;--t:160s;--d:10vw;--o:.8"></div>
+  <div class="nuvem" style="--w:26vw;--x:58vw;--y:9vh;--t:130s;--d:-8vw;--o:.7"></div>
+  <div class="nuvem" style="--w:42vw;--x:30vw;--y:34vh;--t:190s;--d:6vw;--o:.85"></div>
+  <div class="nuvem" style="--w:22vw;--x:80vw;--y:44vh;--t:120s;--d:-6vw;--o:.75"></div>
+  <div class="relevo"><i class="longe"></i><i class="perto"></i><i class="luzes"></i></div>
+  <div class="mar"></div>
+</div>
+<div class="veu" aria-hidden="true"></div>
+
+<div class="balao" aria-hidden="true"><div class="flutua"><img src="img/balao.webp" alt="" width="1100" height="1591" fetchpriority="high"></div></div>
+
+<a class="marca" href="#topo" aria-label="Alva, voltar ao início">Alva</a>
+<div class="hud" aria-live="off"><span id="hora">04:40</span><span id="alt">0 m</span></div>
+
+<main>
+  <section class="topo" id="topo">
+    <div class="dentro">
+      <p class="kicker entra">Voos de balão · Boituva, SP</p>
+      <h1><span>Alva</span></h1>
+      <p class="lead entra">O céu abre às cinco. A gente sobe antes dele.</p>
+      <div class="acoes entra">
+        <a class="btn cheio" href="#reserva">Reservar uma manhã</a>
+        <a class="btn linha" href="#roteiro">Ver o roteiro ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="roteiro" id="roteiro">
+    <div class="preso">
+      <div class="dentro grade">
+        <div>
+          <p class="kicker">Roteiro de uma manhã</p>
+          <h2>Do escuro<br>ao <em>dourado</em>.</h2>
+          <ol class="regua" id="regua">
+            <span class="ponto" aria-hidden="true"></span>
+            <li data-t="290"><time>04:50</time><div><strong>Encontro no campo</strong><p>Café quente, conversa de segurança e o piloto lê o vento do dia.</p></div></li>
+            <li data-t="320"><time>05:20</time><div><strong>Inflar</strong><p>Primeiro o ar frio do ventilador, depois a chama. O envelope levanta sozinho.</p></div></li>
+            <li data-t="350"><time>05:50</time><div><strong>Decolagem</strong><p>Sem tranco. Quando você percebe, o chão já ficou pequeno.</p></div></li>
+            <li data-t="380"><time>06:20</time><div><strong>O sol nasce a bordo</strong><p>Lá de cima ele aparece antes de chegar na cidade.</p></div></li>
+            <li data-t="420"><time>07:00</time><div><strong>Pouso e brinde</strong><p>A equipe segue o balão por terra e te espera onde ele descer.</p></div></li>
+          </ol>
+          <p class="exemplo">Horários de exemplo: mudam com a estação e o vento.</p>
+        </div>
+        <div class="fotos" aria-hidden="true">
+          <figure class="foto a" id="fotoA"><img src="img/amanhecer.webp" alt="" loading="lazy" width="1600" height="1200"><figcaption>05:20 · INFLANDO</figcaption></figure>
+          <figure class="foto b" id="fotoB"><img src="img/inflar.webp" alt="" loading="lazy" width="1600" height="1067"><figcaption>A CHAMA DO QUEIMADOR</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nuvens" id="nuvens">
+    <div class="preso">
+      <div class="dentro">
+        <div class="bloco fala" id="fala">
+          <p class="kicker">Acima das nuvens</p>
+          <h2>Em manhã de neblina,<br>o chão <em>some</em>.</h2>
+          <p>O balão atravessa a camada e o mar de nuvens fica embaixo de você. Lá em cima não bate vento no rosto: o balão anda junto com ele.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="queimador" id="queimador">
+    <div class="dentro grade">
+      <div>
+        <p class="kicker">Agora é com você</p>
+        <h2>Segure a <em>chama</em>.</h2>
+        <p>Segure o botão pra acender o queimador. Solte pro ar esfriar. Leve o balão até a linha dos 300 m.</p>
+        <div class="decolou" id="decolou">
+          <p><strong>Decolou.</strong> Agora falta só escolher a manhã de verdade.</p>
+          <a class="btn cheio" href="#reserva">Escolher minha manhã</a>
+        </div>
+      </div>
+      <div class="janela" id="janela">
+        <div class="nuvem" style="--w:60%;--x:-12%;--y:14%;--t:70s;--d:12%"></div>
+        <div class="nuvem" style="--w:44%;--x:62%;--y:38%;--t:60s;--d:-10%"></div>
+        <div class="meta" id="meta"><span>300 m</span></div>
+        <div class="chao" id="qchao"></div>
+        <div class="mini" id="mini"><div class="calor"></div><img src="img/balao.webp" alt="Balão de ar quente colorido" width="1100" height="1591"><div class="chama"></div></div>
+        <div class="painel"><span id="qalt">0 m</span><span id="qstatus">no chão</span></div>
+        <button class="segurar" id="segurar" type="button" aria-pressed="false"><i></i><span>Segure o queimador</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserva" id="reserva">
+    <div class="dentro grade">
+      <div>
+        <p class="kicker">Reserva</p>
+        <h2>Escolha sua <em>manhã</em>.</h2>
+        <fieldset><legend>Dia do voo</legend><div class="chips" id="dias"></div></fieldset>
+        <fieldset><legend>Pessoas</legend>
+          <div class="passo"><button type="button" id="menos" aria-label="Menos uma pessoa">−</button><output id="pessoas">2</output><button type="button" id="mais" aria-label="Mais uma pessoa">+</button></div>
+        </fieldset>
+        <fieldset><legend>Tipo de voo</legend><div class="chips" id="tipos">
+          <button type="button" aria-pressed="true" data-v="compartilhado">Compartilhado<small>cesto com outras pessoas</small></button>
+          <button type="button" aria-pressed="false" data-v="exclusivo">Exclusivo<small>só vocês e o piloto</small></button>
+        </div></fieldset>
+      </div>
+      <div>
+        <article class="bilhete" id="bilhete" aria-live="polite">
+          <div class="topo-b"><span>CARTÃO DE EMBARQUE</span><span>ALVA-01</span></div>
+          <h3 id="bDia">Sábado</h3>
+          <dl>
+            <div><dt>Data</dt><dd id="bData">—</dd></div>
+            <div><dt>Encontro</dt><dd>04:50</dd></div>
+            <div><dt>Passageiros</dt><dd id="bPess">2</dd></div>
+            <div><dt>Voo</dt><dd id="bTipo">Compartilhado</dd></div>
+          </dl>
+          <span class="carimbo">SUJEITO<br>AO VENTO</span>
+          <hr>
+          <p class="msg" id="bMsg"></p>
+          <a class="btn" id="zap" href="#" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+        </article>
+        <p class="exemplo">Valor e ponto de encontro são confirmados na conversa. Conceito: o botão abre o WhatsApp da GuDev.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="dentro">
+    <span><em>Alva</em> é uma marca fictícia: conceito GuDev. O céu inteiro deste site é feito só com CSS.</span>
+    <span>Fotos: Image Catalog (Flickr, CC0), ampliadas.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const raiz = document.documentElement, corpo = document.body, balao = document.querySelector('.balao');
+  const temTimeline = CSS.supports('animation-timeline: scroll()');
+  const INI = 280, FIM = 440;                      // 04:40 → 07:20, em minutos
+  const hud = document.querySelector('.hud'), hora = document.getElementById('hora'), alt = document.getElementById('alt');
+  const regua = document.getElementById('regua'), itens = [...regua.querySelectorAll('li')], ponto = regua.querySelector('.ponto');
+  const fala = document.getElementById('fala'), nuvens = document.getElementById('nuvens'), roteiro = document.getElementById('roteiro');
+  const fotoA = document.getElementById('fotoA'), fotoB = document.getElementById('fotoB');
+  const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0');
+  const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const local = el => { const r = el.getBoundingClientRect(); return lim(-r.top / (r.height - innerHeight)); };
+
+  let pend = false;
+  function quadro() {
+    pend = false;
+    const max = raiz.scrollHeight - innerHeight, p = max > 0 ? lim(scrollY / max) : 0;
+    if (!temTimeline) { corpo.style.animationDelay = balao.style.animationDelay = (-p) + 's'; }
+    const m = INI + p * (FIM - INI);
+    hora.textContent = hhmm(m);
+    hud.classList.toggle('fora', p > .8);
+    const a = p < .30 ? 0 : p < .78 ? Math.round(((p - .30) / .48) ** 1.3 * 1000 / 10) * 10 : 1000;
+    alt.textContent = (a >= 1000 ? '1.000' : a) + ' m';
+    // régua do roteiro: o ponto vai até o horário do céu
+    let atual = 0;
+    itens.forEach((li, i) => { if (m >= +li.dataset.t - 12) atual = i; });
+    itens.forEach((li, i) => li.classList.toggle('agora', i === atual));
+    const li = itens[atual], prox = itens[atual + 1];
+    let y = li.offsetTop + 14;
+    if (prox) { const t0 = +li.dataset.t, t1 = +prox.dataset.t; y += lim((m - t0) / (t1 - t0)) * (prox.offsetTop - li.offsetTop); }
+    ponto.style.setProperty('--py', y + 'px');
+    // fotos do roteiro: entram em diagonal presas à rolagem (voltam quando sobe)
+    const q = local(roteiro);
+    fotoA.style.setProperty('--fy', ((1 - lim(q * 2.2)) * 60) + 'vh');
+    fotoA.style.setProperty('--fr', (3 - lim(q * 2.2) * 5) + 'deg');
+    fotoB.style.setProperty('--fy', ((1 - lim(q * 2.2 - .5)) * 70) + 'vh');
+    fotoB.style.setProperty('--fr', (-4 + lim(q * 2.2 - .5) * 6) + 'deg');
+    fala.style.setProperty('--fp', lim(local(nuvens) * 3 - .9).toFixed(3));
+  }
+  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(quadro); } };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  quadro();
+
+  // abertura: a linha do horizonte enche com o carregamento
+  const ab = document.querySelector('.abertura i'), esperar = [document.fonts.ready, ...[...document.images].filter(i => !i.loading || i.loading !== 'lazy').map(i => i.decode().catch(() => {}))];
+  let feitos = 0; esperar.forEach(pr => pr.then(() => ab.style.setProperty('--carga', .04 + .96 * (++feitos / esperar.length))));
+  Promise.race([Promise.all(esperar), new Promise(r => setTimeout(r, 2200))]).then(() => {
+    ab.style.setProperty('--carga', 1);
+    setTimeout(() => raiz.classList.add('aberta'), 420);
+  });
+
+  // ===== queimador =====
+  const jan = document.getElementById('janela'), btn = document.getElementById('segurar'), mini = document.getElementById('mini');
+  const qalt = document.getElementById('qalt'), qst = document.getElementById('qstatus'), qchao = document.getElementById('qchao'), dec = document.getElementById('decolou');
+  const META = 300, TOPO = 420;
+  let fogo = 0, aceso = false, h = 0, v = 0, ult = 0, rodando = false, venceu = false, audio = null;
+  function som(on) {
+    try {
+      if (!audio) {
+        const c = new (window.AudioContext || window.webkitAudioContext)(), n = c.createBufferSource(), b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        n.buffer = b; n.loop = true;
+        const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 520; f.Q.value = .7;
+        const g = c.createGain(); g.gain.value = 0; n.connect(f).connect(g).connect(c.destination); n.start();
+        audio = { c, g };
+      }
+      audio.c.resume(); audio.g.gain.setTargetAtTime(on ? .22 : 0, audio.c.currentTime, on ? .05 : .18);
+    } catch (e) {}
+  }
+  function acender(on) {
+    if (aceso === on) return; aceso = on; btn.setAttribute('aria-pressed', on);
+    if (on && navigator.vibrate) navigator.vibrate(12);
+    som(on); if (!rodando) { rodando = true; ult = performance.now(); requestAnimationFrame(passo); }
+  }
+  function passo(t) {
+    const dt = Math.min(.05, (t - ult) / 1000); ult = t;
+    fogo += ((aceso ? 1 : 0) - fogo) * (1 - Math.exp(-dt * (aceso ? 14 : 6)));
+    const acel = aceso ? 62 : -24;                    // m/s² de mentirinha: subir pede paciência
+    v = (v + acel * dt) * Math.pow(.55, dt);          // o ar segura
+    h = lim(h + v * dt, 0, TOPO); if (h === 0 && v < 0) v = 0; if (h === TOPO && v > 0) v = 0;
+    const H = jan.clientHeight, sobe = h / TOPO;
+    mini.style.setProperty('--qy', (-sobe * H * .6) + 'px');
+    qchao.style.setProperty('--qc', (sobe * 90) + '%');
+    jan.style.setProperty('--fogo', fogo.toFixed(3));
+    btn.style.setProperty('--carga2', lim(h / META).toFixed(3));
+    qalt.textContent = Math.round(h) + ' m';
+    qst.textContent = aceso ? 'queimador aceso' : h < 1 ? 'no chão' : v < -1 ? 'esfriando' : 'planando';
+    if (!venceu && h >= META) { venceu = true; dec.classList.add('on'); if (navigator.vibrate) navigator.vibrate([20, 40, 20]); }
+    if (aceso || fogo > .01 || h > 0.5 || Math.abs(v) > .05) requestAnimationFrame(passo); else rodando = false;
+  }
+  function metaPos() { document.getElementById('meta').style.setProperty('--meta', (100 - (6 + (META / TOPO) * 60 + 22)) + '%'); }
+  metaPos();
+  btn.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); acender(true); });
+  ['pointerup', 'pointercancel', 'blur'].forEach(ev => addEventListener(ev, () => acender(false)));
+  btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); acender(true); } });
+  btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') acender(false); });
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+
+  // ===== reserva =====
+  const NUM = '5511964650141';
+  const diasEl = document.getElementById('dias'), tiposEl = document.getElementById('tipos');
+  const semana = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const hoje = new Date(); hoje.setHours(12, 0, 0, 0);
+  const opcoes = [];
+  for (let i = 1; opcoes.length < 4 && i < 30; i++) { const d = new Date(hoje); d.setDate(d.getDate() + i); if (d.getDay() === 6 || d.getDay() === 0) opcoes.push(d); }
+  const ddmm = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+  let dia = opcoes[0], n = 2, tipo = 'compartilhado';
+  opcoes.forEach((d, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', i === 0);
+    b.innerHTML = semana[d.getDay()][0].toUpperCase() + semana[d.getDay()].slice(1) + '<small>' + ddmm(d) + '</small>';
+    b.onclick = () => { dia = d; [...diasEl.children].forEach(x => x.setAttribute('aria-pressed', x === b)); atualizar(); };
+    diasEl.appendChild(b);
+  });
+  [...tiposEl.children].forEach(b => b.onclick = () => { tipo = b.dataset.v; [...tiposEl.children].forEach(x => x.setAttribute('aria-pressed', x === b)); if (tipo === 'exclusivo' && n > 4) n = 4; atualizar(); });
+  document.getElementById('menos').onclick = () => { n = Math.max(1, n - 1); atualizar(); };
+  document.getElementById('mais').onclick = () => { n = Math.min(tipo === 'exclusivo' ? 4 : 8, n + 1); atualizar(); };
+  const bil = document.getElementById('bilhete');
+  function atualizar() {
+    const nomeDia = semana[dia.getDay()], cap = nomeDia[0].toUpperCase() + nomeDia.slice(1);
+    document.getElementById('pessoas').textContent = n;
+    document.getElementById('bDia').textContent = cap;
+    document.getElementById('bData').textContent = ddmm(dia);
+    document.getElementById('bPess').textContent = n + (n === 1 ? ' pessoa' : ' pessoas');
+    document.getElementById('bTipo').textContent = tipo === 'exclusivo' ? 'Exclusivo' : 'Compartilhado';
+    const msg = `Olá! Quero reservar um voo de balão na Alva: ${nomeDia}, ${ddmm(dia)}, ${n} ${n === 1 ? 'pessoa' : 'pessoas'}, voo ${tipo}. Qual o valor e o ponto de encontro?`;
+    document.getElementById('bMsg').textContent = '“' + msg + '”';
+    document.getElementById('zap').href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
+    bil.classList.remove('imprime'); void bil.offsetWidth; bil.classList.add('imprime');
+  }
+  atualizar();
+})();
+</script>
+</body>
+</html>
