@@ -20,7 +20,7 @@ O formato que mais viraliza no TikTok de site (`07`, seção "TikTok: vídeos de
 - `img/q/`: 96 quadros da sequência (1000 px, WebP com alfa).
 - `img/garrafa-*.webp`, `img/camada-*.webp`, `img/frutas/*.webp`: renders.
 - `preparar.py`: converte os PNG do Blender nesses arquivos.
-- `montar.py`: gera `prensa-arquivo-unico.html` (quadros em 560 px pra caber em ~2 MB).
+- `montar.py`: gera `prensa-arquivo-unico.html` (quadros em 520 px, qualidade 50: 1,8 MB).
 - `blender/cena.py` (cena da garrafa: `seq` / `still`, camadas `CAMADA=vazia|suco`), `blender/fruta.py` (fruta recortada), `blender/rotulo.py` (rótulos kraft). Os modelos ficam fora do repo: baixar pela API do Poly Haven (`food_kiwi_01`, `food_lime_01`, `lemon`, `food_apple_01`, `food_pomegranate_01`, `food_ginger_01`, `food_pears_asian_01`, `food_lychee_01`, glTF 2k).
 - Render: ~19 s por quadro de 1000 px / 40 amostras em 4 núcleos (96 quadros ≈ 30 min).
 
