@@ -790,3 +790,7 @@ Palavras: webloved, transcrição TikTok só música, descrição tem o passo a 
 ### 15/12/2026 · Alva, céu em CSS puro
 Pedido "Faz um site com o céu em CSS puro": `sites/alva/` (voos de balão fictícios em Boituva). Céu com `@property` + `animation-timeline: scroll()`, mar de nuvens, segure o queimador, reserva pro WhatsApp. Fotos CC0 do Image Catalog. Celular: https://claude.ai/artifact/U2pQdsg7RFhFvmWYjJ2Aci
 Palavras: Alva, balão, céu em CSS, @property, scroll-timeline, queimador, Boituva, mar de nuvens.
+
+### 15/12/2026 · Desenho da história de Noé (estilo IA em alta)
+Pedido: "faz um desenho da história de Noé no estilo de desenho de IA que está em alta". Pesquisa no TikTok (HasData, 2 buscas, ~44 vídeos): o estilo dominante em histórias bíblicas com IA é **3D tipo Pixar/Disney** (olhos grandes, luz dourada, raios de sol, tempestade dramática); o vídeo mais visto (20 mi, @vlogbiblico) é **"POV: Noé faz vlog do dilúvio" no Veo 3**. Cenas geradas no **Canva `generate-image`** (só 1 por vez; depois de 3 imagens passou a recusar, parece limite diário): 1 Noé com o martelo na frente da arca (MAHdwv2DZFo), 2 animais subindo na arca (MAHdwogM2-k), 3 arca no dilúvio (MAHdwmKgU1s), usando a 1 como referência pro rosto. Faltam 4 (pomba com o ramo) e 5 (arco-íris). OpenAI segue sem crédito. O Canva só devolve miniatura pra cá: a imagem cheia fica na conta do Canva do Davi.
+Palavras: Noé, arca de Noé, desenho bíblico, Pixar com IA, estilo em alta, POV vlog bíblico, Canva generate-image, limite do Canva.
