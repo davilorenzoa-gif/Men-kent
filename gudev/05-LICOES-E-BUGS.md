@@ -540,3 +540,11 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - **Peça dentro de um grupo girado 90° em X:** no espaço dele, `z` vira altura e `y` vira profundidade. A desmontagem "pra trás" estava subindo o Gu e afundando o Dev no chão.
 - **Palavra "apagada" em revelação na rolagem reprova contraste** (axe/Lighthouse): mínimo 38% de opacidade em texto claro grande e 65% no laranja, pra passar 3:1.
 - **Pôster de Blender igual ao 3D:** câmera com `sensor_fit='HORIZONTAL'` e `lens = 18/tan(fovH/2)`; Blender (x, y, z) = Three (x, −z, y). Luz de estúdio refletindo no chão do pôster de retrato: `visible_glossy=False` na luz ou escurecer a parte de baixo (fica sob o texto).
+
+
+## JS do site segurando a 1ª pintura (15/12/2026, auditoria da GuDev Experience)
+- **Sintoma:** Lighthouse celular com LCP 3,2–3,5 s e "Render Delay" de 2,7–3 s, com a 1ª pintura observada só depois do DOMContentLoaded. O `<script defer>` de 130 KB (GSAP) entrava no caminho da pintura do título.
+- **Conserto:** carregar o JS do site depois da 1ª pintura: `requestAnimationFrame(() => setTimeout(() => { const s = document.createElement('script'); s.src = 'js/main.js'; document.body.appendChild(s) }, 0))`. O que aparece no 1º quadro (título, pôster, entradas) tem que ser CSS puro. Resultado: LCP 2,1 s, nota 98 (5 rodadas: 98, 92, 98, 98, 98).
+- **Cuidado:** código que escuta `load` pode rodar depois do evento. Usar `document.readyState === 'complete' ? faz() : addEventListener('load', faz)`.
+- **Carrossel com `scroll-snap` e padding lateral:** sem `scroll-padding-inline` igual ao padding, o snap empurra o 1º cartão e o `scrollLeft` começa em 18 px (a seta "anterior" nunca desliga).
+- **Hover no celular:** `:hover` fica preso depois do toque. Estado de hover só dentro de `@media (hover:hover)`.
