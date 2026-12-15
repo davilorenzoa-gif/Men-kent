@@ -277,3 +277,9 @@ Ateliê de cerâmica fictício (pedido "faça um site com tudo o que você sabe,
 
 ## FACETA · lapidação brasileira (conceito, 15/12/2026) · nunca case
 Teste de capacidade do `CLAUDE-ULTIMATE` pedido pelo Davi. Ateliê **fictício**; mensagem vai pro WhatsApp da GuDev. `sites/faceta/` (README, DIRECAO com os 5 papéis, AUDITORIA). Celular: https://claude.ai/artifact/DgxJqnEy8hZURMHn1y5saF. Lighthouse celular 99/100/100/100 (LCP 2,0 s), computador 100 x4, axe 0. Falta o Davi ver no celular.
+
+## Quintal Burger 375 (lead, 15/12/2026)
+Achado na pesquisa de prospecção de 15/12 (sem site). Hamburgueria artesanal num quintal com varal de luz: Rua Hipólito de Camargo, 375, Vila Lourdes, Guaianases-SP (08410-030). WhatsApp (11) 94118-0403, tel. (11) 94048-4564, @quintalburger375. Quarta a sábado, 18h às 22h; BaresSP diz que é só com reserva (confirmar). Instagram não abriu daqui (429).
+- Prévia em `sites/quintal-burger/` (JS puro, fotos do perfil do Google ampliadas 4x): varal que acende com o carregamento e balança no dedo, passeio "Do portão à sua mesa" preso à rolagem, cardápio em polaroides no varal, **reserva que vira a plaquinha "VOCÊ é ESPECIAL"** e abre o WhatsApp da casa. Prévia `quintal-burger-arquivo-unico.html` (1,58 MB).
+- Mensagem genérica de 1º contato escrita pro Davi (sem preço, sem link de cara). Status: **não enviada**.
+- Faltam: só com reserva?, nomes e preços, entrega, ok das fotos, WhatsApp de reserva.
