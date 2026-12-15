@@ -566,3 +566,11 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - **`const` no topo de um bundle do esbuild (IIFE) pode virar `var`:** chamar uma função que usa a variável antes da linha dela dá `undefined`, não erro de TDZ. Inicializar tudo dentro de `inicia()`.
 - **Pôster do 3D:** tirar da própria cena (`?poster=1` esconde a interface) e só tirar o pôster quando o 1º quadro já foi desenhado (`api.pronto`), senão pisca vazio enquanto os shaders compilam. `renderer.compileAsync` baixou a maior tarefa do 1º gesto de 647 pra 402 ms (SwiftShader).
 - **Objeto preso à direita do texto:** posição x em fração da meia-largura visível (`f · 1,876 · aspecto` com câmera a 7 u e fov 30°), não em unidades fixas, senão invade o título em 4:3.
+
+## 15/12/2026: FACETA 2.0 (fotos reais e som)
+- **Commons com 429 "robot policy" de novo:** a fila paciente (25 s depois de acerto, 75 s depois de erro, várias passadas) pegou 2 de 8 fotos em ~10 min. **Não trocar o User-Agent pra passar pelo bloqueio** (é contornar o limite; foi barrado). Flickr direto também deu 429.
+- **Openverse:** a miniatura `api.openverse.org/v1/images/<id>/thumb/?full_size=true&compressed=false` entrega fotos do **Flickr** a 1024 px (das do Wikimedia dá erro). A busca anônima trava por horas depois de ~5 buscas: buscar tudo de uma vez, com 20 por página, e anotar os ids.
+- Foto de 1024 px vira tela cheia + lupa depois do `nitidez_ia.py` 4x (precisa `pip install onnx` na 1ª vez); webp 2000 px q74 = 30 a 250 KB.
+- **Foto atrás de seção presa:** se a foto sobe junto com a seção, a borda reta aparece na transição em círculo. Deixar a foto `position: fixed` e mover com `translateY(min(0, bottom − altura da tela))` na saída.
+- **Imagem que só aparece lá embaixo não pode baixar com a página:** subiu o LCP do celular de 2,0 pra 2,2 s. Liberar o `src` com `IntersectionObserver` a 1,5 tela de distância.
+- **Teste de som sem ouvir:** um `AnalyserNode` depois do compressor e uma função `nivel()` (RMS) deixam o Playwright conferir que cada som toca e que o mudo zera.
