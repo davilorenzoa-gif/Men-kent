@@ -835,3 +835,7 @@ Palavras: prospecção, Quintal Burger, Guaianases, Zona Leste, varal de luz, pl
 ### 15/12/2026 · meta-mcp (Instagram pela API oficial)
 O Davi mandou o link do alissonjcdev/meta-mcp. Código lido inteiro (MIT, só graph.facebook.com, sem telemetria), testes 3/3, copiado pra `gudev/ferramentas/meta-mcp/` (o `npx github:` falha na nuvem) e ligado no `.mcp.json` como `meta` com token falso; o real vai como segredo de rede de `graph.facebook.com` (sem App Secret, senão o appsecret_proof quebra). 17 ferramentas; a útil pra prospecção é `ig_business_discovery`. Falta o Davi criar o app/token (passo a passo no `LEIA-GUDEV.md`).
 Palavras: meta-mcp, Instagram API, Graph API, business discovery, token de 60 dias, Explorador da Graph API, appsecret_proof, @gudev.ofc números.
+
+### 15/12/2026 · Pesquisa de clientes "no Instagram"
+O buscador daqui não indexa perfis do Instagram (`site:instagram.com` volta vazio) e o Instagram dá 429. O que funcionou: **Fresha** (lista de salões/estúdios por bairro com telefone; página de "brow lamination" de Cidade Tiradentes trouxe ~30 negócios de Guaianases, Cidade Tiradentes, Lajeado e Itaquera) e **jim.com/a/<@>/llms.txt** (link na bio: mostra @, endereço e se tem site). Ex.: Matias Barbearia (Itaquera, @matiasbarbeariaoficial, sem site). Pra ler o perfil de verdade: token do meta-mcp (`ig_business_discovery`).
+Palavras: pesquisa Instagram, Fresha, jim.com, link na bio, Cidade Tiradentes, Guaianases, estúdio de sobrancelha, Matias Barbearia.
