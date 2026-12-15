@@ -7,6 +7,27 @@ Legenda: ✅ conferido na fonte (clonei o repo e li os `SKILL.md` e a licença) 
 
 ---
 
+## Central de produção por área (15/12/2026)
+Pacote instalado e testado em 15/12 (detalhe, commits e testes no `.claude/skills/README.md`). O que usar pra cada coisa:
+
+| Área | Usar | Observação |
+|---|---|---|
+| 1. Site premium | `impeccable` (processo), `frontend-design` (direção por assunto), `design-taste-frontend` 2.5.0, `motion-gudev` | Em conflito vale o `03` |
+| 2. 3D e interação | `threejs-*` (13, three r186), `shader-dev`, Poly Haven, React Bits (MCP shadcn) | `threejs-asset-pipeline` = comprimir GLB (gltf-transform) |
+| 3. Animação de cinema | `gsap-*` (8 oficiais), `motion-gudev`, MotionSites, Profitize | — |
+| 4. Vídeo com IA / por código | `hyperframes` (padrão), `remotion-best-practices` (só se for React), `wan-2-2-video-generation` | Aqui não gera vídeo de IA (sem GPU/chave) |
+| 5. Referências visuais | MotionSites, Profitize, Originkit, Pinterest (Zapier), YouTube e TikTok (HasData), `agent-browser` pra navegar | Biblioteca de referências no `07` |
+| 6. SEO e marketing | `seo-audit` (tem SEO local), `schema`, `ai-seo`, `cro`, `copywriting`, `marketing-psychology`, `social` + `.claude/product-marketing.md` | Texto sempre em PT-BR e sem prova social inventada |
+| 7. Automação | Zapier (conector), agendamentos do Claude Code, scripts de `gudev/ferramentas/` | — |
+| 8. Testes e otimização | QA em Playwright do `06`, `agent-browser.sh` (clicar e ler a página), `lighthouse.sh` (notas + LCP/CLS/TBT), `verification-before-completion`, `systematic-debugging` | Nota de performance de site WebGL aqui é pessimista (sem GPU) |
+
+**Precisam de autorização do Davi (não liguei):**
+- **Context7** (documentação sempre atualizada de GSAP, Three.js, Remotion...): criar chave grátis em context7.com/dashboard e salvar como **segredo de rede** do host `mcp.context7.com` (cabeçalho `CONTEXT7_API_KEY`) pelo formulário do ambiente (no computador; no app do celular o formulário não abre). Depois eu ponho no `.mcp.json`.
+- **PageSpeed Insights** (nota do Google com dado real de celulares): chave grátis do Google Cloud, segredo de rede do host `www.googleapis.com`. Opcional: o Lighthouse local já cobre.
+- **Google Search Console / Google Business Profile** pelo Zapier: só se quiser ler dados de busca e do perfil dos clientes do Google em Dia; precisa logar a conta do Google da GuDev no Zapier.
+
+---
+
 ## Regras antes de instalar uma skill
 
 1. **Ler o código inteiro antes** (SKILL.md + scripts). Skill é instrução que o Claude obedece e script que roda aqui. Skill de terceiro pode ter instrução maliciosa.

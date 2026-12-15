@@ -73,12 +73,19 @@ Rodar no Playwright (já instalado no ambiente na nuvem):
 | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance`, `gsap-react`, `gsap-frameworks`, `gsap-utils` | greensock/gsap-skills (oficial), MIT | Automático ao animar com GSAP (sites e vídeos). Em conflito, vale o `03` |
 | `shader-dev` | MiniMax-AI/skills, MIT | Automático em shader/WebGL (fluido, partículas, ray marching, procedural) |
 | `hyperframes` (+ `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `remotion-to-hyperframes`, `figma`, `slideshow`) | heygen-com/hyperframes (oficial), Apache 2.0 | Vídeo feito de HTML/GSAP renderizado em MP4 (Reels, comerciais, recriar vídeo de referência). **Nunca mandar feedback/nota de uso pra HeyGen** |
+| `frontend-design` | anthropics/skills (oficial), Apache 2.0 | Direção de arte própria por assunto (15/12/2026). Curta; soma com a `impeccable`. Em conflito, vale o `03` |
+| `threejs-*` (13: fundamentals, geometry, materials, lighting, textures, loaders, animation, interaction, shaders, postprocessing, performance, asset-pipeline, react-three-fiber) | CloudAI-X/threejs-skills, MIT, three r186 | Automático em cena 3D (15/12/2026) |
+| `remotion-best-practices` | remotion-dev/skills (oficial), licença Remotion (grátis até 3 pessoas) | Só vídeo em React. **HyperFrames continua o padrão de vídeo por código** (15/12/2026) |
+| `agent-browser` | vercel-labs/agent-browser, Apache 2.0 | QA clicando no site pelo terminal: `gudev/ferramentas/agent-browser.sh` (15/12/2026) |
+| `systematic-debugging`, `verification-before-completion` | obra/superpowers, MIT | Bug: achar a causa antes de mexer. "Pronto": só com o teste rodado (15/12/2026) |
+| `seo-audit`, `ai-seo`, `schema`, `cro`, `copywriting`, `marketing-psychology`, `social` | coreyhaines31/marketingskills, MIT | SEO local, JSON-LD, conversão, texto, posts. Leem `.claude/product-marketing.md` (contexto da GuDev). Em PT-BR o filtro de texto é o do `03` (15/12/2026) |
 
 Detalhes, versões e como atualizar: `.claude/skills/README.md`.
 
 ### Não instaladas, e por quê
 - `redesign-existing-projects`: aposentada pelo autor; virou parte da `design-taste-frontend`.
 - `full-output-enforcement`: removida pelo autor na 2.1.1. A regra "entregar completo" está no `CLAUDE.md` e na `impeccable` ("Finish the job").
+- **Avaliadas em 15/12/2026 e deixadas de fora** (relatório completo no `.claude/skills/README.md`): taste-skill 2.5.1 (põe um gancho de parada que trava o fim da resposta até o verificador dele passar, com regras em inglês e "zero WebGL em comércio", contra os 3 WOWs: ficamos na 2.5.0), o resto do Superpowers (gancho de início que obriga skill em toda resposta, TDD e subagentes que não combinam com HTML único nem com a regra de não abrir agente sem pedir), `webapp-testing` da Anthropic (pede Playwright em Python, que não temos; o nosso QA em Node faz o mesmo), `remotion-license` (fluxo de compra), `skill-creator` (já vem pelo plugin da Anthropic nesta conta; testado o validador).
 - `image-to-code` (agora em Leonxlnx/imagegen-skills): exige gerar imagem antes de codar, feita para o Codex. O Claude Code não gera imagem, então não funciona aqui. Se tiver print ou mockup, é só mandar: o Claude lê a imagem direto.
 
 ## React Bits pelo MCP (09/12/2026)
