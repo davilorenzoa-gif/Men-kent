@@ -28,6 +28,26 @@ Pacote instalado e testado em 15/12 (detalhe, commits e testes no `.claude/skill
 
 ---
 
+## Fase 2 da infraestrutura: pesquisa e testes (15/12/2026)
+Pedido: integrações que trabalham de verdade (não só documentação), grátis primeiro, nada instalado sem teste. **Nada foi instalado nesta fase**: os testes rodaram numa pasta temporária.
+
+**Testado e funcionando aqui:**
+- **Blender 4.5.17 LTS sem tela** (download oficial, sha256 conferido, ~1 GB descompactado): abriu o `fusca.glb`, renderizou em Cycles com o HDRI `apartment.exr` (800×500, 32 amostras, 7,3 s no processador) e exportou com Draco e malha reduzida (1,6 MB → 826 KB). O GLB com meshopt (Poly Haven, Fusca) não abre direto: antes passa por `npx @gltf-transform/cli copy` (também testado). Serve pra: foto de estúdio de produto 3D, girar 360 em quadros, otimizar GLB, assar luz. Pra ter em toda sessão precisa de setup script no ambiente (autorização).
+- **Sketchfab API sem chave:** busca funciona (`api.sketchfab.com/v3/search?type=models&downloadable=true`, 24 resultados de "porsche 911" com licença CC). Baixar exige token grátis da conta.
+- **Poly Haven API:** já funcionava (12/12).
+- **PySceneDetect 0.6.4** (BSD-3, pip): achou os 4 cortes do `gudev-passa-reto.mp4` (900 quadros em 2,3 s). Junto com ffmpeg (quadros) e a leitura de imagem do Claude = analisar vídeo de referência quadro a quadro nos cortes certos.
+- **axe-core 4 + pixelmatch 7 no Playwright:** Katraka em 390/1440: contraste (24/33 elementos) e 1 `aria-prohibited-attr`, sem rolagem lateral, sem erro de console; pixelmatch entre 2 capturas iguais = 257 px de 329 mil (animação). Base pra um QA automático completo.
+- **OpenStreetMap (Overpass) sem chave:** os espelhos `overpass.private.coffee` e `maps.mail.ru` funcionam (o oficial e o kumi não). Guarulhos: 171 restaurantes/lanchonetes/cafés com nome, 157 sem site cadastrado, mas só 10 com telefone. Dado fraco no Brasil: serve de complemento.
+- **HasData (conector que já temos):** o mesmo servidor tem **Google Maps** (busca com telefone, site, nota, nº de avaliações, horário; lugar, avaliações, fotos, posts), **Instagram** (perfil, posts, reels, local) e **Google SERP**. Testado: `?apis=tiktok,google-maps,instagram` lista 19 ferramentas. Gasta os mesmos créditos grátis.
+- **BrasilAPI (CNPJ)**: abre sem chave.
+- **Galerias que abrem:** CSS Design Awards e One Page Love (no navegador de verdade, com fotos e links). Pinterest pelo Zapier (já ligado).
+
+**Bloqueado daqui:** Awwwards (a rede do ambiente corta a conexão), Behance (desafio anti-robô, sem API pública), Dribbble (desafio anti-robô; a API só lê os próprios shots), Land-book/Lapa (Cloudflare), Godly. Nominatim recusa.
+
+**Precisa de chave ou é pago (não testado de verdade):** Gemini API (analisa vídeo com tempo; plano grátis no AI Studio, mas no grátis o Google pode usar os dados), Google Places (cota grátis mensal, mas pede cartão no Google Cloud), MiniMax/Hailuo e Kling (pagos por uso), Veo pela API (pago; o Google Flow não tem API), ElevenLabs (grátis 10 mil créditos/mês), Pexels/Pixabay (vídeo e foto de banco, chave grátis), Freesound (efeitos, chave grátis), Blender MCP (ahujasid, precisa do Blender aberto no computador do Davi; aqui o Blender sem tela resolve o mesmo).
+
+---
+
 ## Regras antes de instalar uma skill
 
 1. **Ler o código inteiro antes** (SKILL.md + scripts). Skill é instrução que o Claude obedece e script que roda aqui. Skill de terceiro pode ter instrução maliciosa.
