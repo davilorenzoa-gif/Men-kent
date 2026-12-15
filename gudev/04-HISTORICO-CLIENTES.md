@@ -268,3 +268,9 @@ Ateliê de cerâmica fictício (pedido "faça um site com tudo o que você sabe,
 - Bio: "Saúde & qualidade / Sorvetes de frutas / Paletas sem açúcar". Fazem feiras (Gram Bazar de Natal no Santos Convention Center, Feira Preta Ocupa SP: "Sorvete sem aditivos é tecnologia afro-indígena").
 - Prévia em `sites/sabor-da-cor/` (arquivo único 1,62 MB; celular: https://claude.ai/artifact/WR4BvXGU9C4KYHESrS5CU5). Fotos todas ilustrativas (Rawpixel CC0). Faltam fotos reais, sabores por cor, preços, horário, entrega e confirmar o "sem aditivos" em todos os sabores. O Davi ia mandar um site de sorveteria de exemplo e não chegou.
 
+
+## GuDev · Digital Experience 2.0 · demo da própria GuDev (15/12/2026)
+- Pedido do Davi: site institucional premium da GuDev nível agência premiada, com Three.js + Blender, testado com Agent Browser e Lighthouse. Pasta `sites/gudev-experience/`; arquivo único `gudev-experience-arquivo-unico.html` (1,90 MB, abre offline).
+- Logo da GuDev em 3D (Gu cromo, Dev laranja anodizado, `_` aceso), rolo curvo com Katraka, Andrade e Péçaí (clientes) + 911, Oleira, Curva, NØR e Sola (rotulados "Conceito"), serviços sem preço, painel com medidas ao vivo, laboratório da peça.
+- Lighthouse (local, com rede e CPU simuladas): celular 89 a 94 / 100 / 100 / 100; computador 99 a 100 / 100 / 100 / 100. axe: 0 violações em 390, 430, 768, 1024, 1440 e 1920. Evidências em `qa/`.
+- **Não é o site oficial** (decidir com o Gu se vira). Falta ver no celular de verdade.

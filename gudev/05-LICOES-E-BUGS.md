@@ -532,3 +532,11 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - Mixkit passou a responder "Just a moment" (Cloudflare) pro `curl`; a lista abre pelo Playwright e os arquivos `assets.mixkit.co/active_storage/sfx/<id>/<id>-preview.mp3` baixam direto.
 - **`arquivo_unico.py` reduz foto a 560 px e tira o alfa** (vira JPG). Site com PNG/WebP transparente (balão recortado da Alva) precisa de `montar.py` próprio que embute o arquivo como está.
 - Teste de "segurar botão" no Playwright: rolar o botão pra tela antes (`scrollIntoViewIfNeeded`); com o botão fora da tela o teste dá 0 e parece bug do site.
+
+## 3D carregando sozinho derruba a nota; animação de entrada atrasa o LCP (15/12/2026, GuDev Experience)
+- **O Three.js carregando "com a página parada" (1,8 s depois do load) deu TBT de 42 s no Lighthouse do celular** (CPU 4x mais lenta e sem GPU: compilar shader + cada quadro viram tarefas longas). Regra: 3D pesado só baixa com **gesto real** (mouse, toque, roda, tecla) ou ao chegar na seção dele; até lá, pôster renderizado. Nota foi de 52 para 89–94.
+- **LCP é o elemento que aparece por último entre os grandes:** título que entra pelo GSAP só "pinta" depois que o JS roda. Entrada do herói em **CSS puro** (`@keyframes` começando na 1ª pintura) e CSS inline no HTML (build) tiraram ~1 s.
+- **GSAP + `transform` no CSS:** se o CSS já tem `translateY(105%)`, o GSAP lê como `y` em px e o `yPercent` soma em cima; a linha parava 116 px abaixo. Sempre animar `{ yPercent: 0, y: 0 }`.
+- **Peça dentro de um grupo girado 90° em X:** no espaço dele, `z` vira altura e `y` vira profundidade. A desmontagem "pra trás" estava subindo o Gu e afundando o Dev no chão.
+- **Palavra "apagada" em revelação na rolagem reprova contraste** (axe/Lighthouse): mínimo 38% de opacidade em texto claro grande e 65% no laranja, pra passar 3:1.
+- **Pôster de Blender igual ao 3D:** câmera com `sensor_fit='HORIZONTAL'` e `lens = 18/tan(fovH/2)`; Blender (x, y, z) = Three (x, −z, y). Luz de estúdio refletindo no chão do pôster de retrato: `visible_glossy=False` na luz ou escurecer a parte de baixo (fica sob o texto).

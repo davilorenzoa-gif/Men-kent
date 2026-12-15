@@ -289,3 +289,9 @@ Só descrição, números e link (o vídeo não abre daqui; capa e transcrição
 - @settigation, skincare com problema → solução animado (14 mil). https://www.tiktok.com/@settigation/video/7702211966592486676
 - @charles.unemployed, nomes dos efeitos de rolagem (IB: Shohei Ohtaki). https://www.tiktok.com/@charles.unemployed/video/7715897304170941702
 - PT: @ph_paivads, animação com código escrito pelo Claude (171 mil). https://www.tiktok.com/@ph_paivads/video/7704421841926065416 · @sujeitoprogramador, skills pra sites animados. https://www.tiktok.com/@sujeitoprogramador/video/7712919956509166869
+
+## Estúdio/agência digital premium (15/12/2026, GuDev Digital Experience 2.0)
+- CSS Design Awards (site do dia 14/12: **The Fold**, OFF+BRAND, jornal editorial em 3D). Vistos ao vivo: **latentelight.com** (escultura escura com luz quente, "Editor's Note" em serifa itálica, hora no canto: a direção mais próxima do "Dev" itálico), **unanim.studio** (marca gigante, painéis de info pequenos no canto: virou o `.heroi-info`), **viziom.si** (robô 3D no centro, escuro, acento vermelho), **emblematica.agency** (personagens 3D em fundo claro). ardor.cloud bloqueado (Cloudflare).
+- **One Page Love tem MCP grátis e sem chave** (`https://api.onepagelove.com/mcp`, ferramentas `search_inspiration` com filtros de cor/estilo/tecnologia e `search_sections`). Testado com color=dark, style=3d: premotio, wowww.art, mathiasadolfsson.dev, duocase.lol, Swash, congrue.ai. **Não está no `.mcp.json`** (pedir ok do Davi pra ligar).
+- Pinterest (pasta "uyyy" do Davi): estátuas de mármore e asas cromadas. O gosto dele é clássico + cromo: virou o cromo do "Gu".
+- MotionSites **Norro** (`curved-reel`, grátis): parede curva de vídeos; os números viraram o rolo dos trabalhos. `cast-and-render` (3D) não abriu ("Could not load this prompt").
