@@ -831,3 +831,7 @@ Palavras: FACETA, lapidação, gema, turmalina paraíba, topázio imperial, amet
 ### 15/12/2026 · Prospecção inteligente + Quintal Burger 375
 Pesquisa só de leitura ("GUDEV — INTELLIGENT PROSPECTING"): oportunidades ALTA/MÉDIA/BAIXA (Quintal Burger 375, Beicons, Burguer de Garagem, Zunny no TikTok, posts anônimos do 99Freelas). Telefones públicos achados; posts anônimos não foram desanonimizados. Depois o Davi mandou prints das fotos do Google do Quintal e pediu o site + mensagem genérica: `sites/quintal-burger/` (varal de luz, passeio do portão à mesa, plaquinha "Você é especial" na reserva). MotionSites `get_prompt` falhou ("Could not load this prompt").
 Palavras: prospecção, Quintal Burger, Guaianases, Zona Leste, varal de luz, plaquinha Você é especial, reserva pelo WhatsApp, polaroide no varal, Beicons, Burguer de Garagem, 99Freelas, mensagem genérica.
+
+### 15/12/2026 · meta-mcp (Instagram pela API oficial)
+O Davi mandou o link do alissonjcdev/meta-mcp. Código lido inteiro (MIT, só graph.facebook.com, sem telemetria), testes 3/3, copiado pra `gudev/ferramentas/meta-mcp/` (o `npx github:` falha na nuvem) e ligado no `.mcp.json` como `meta` com token falso; o real vai como segredo de rede de `graph.facebook.com` (sem App Secret, senão o appsecret_proof quebra). 17 ferramentas; a útil pra prospecção é `ig_business_discovery`. Falta o Davi criar o app/token (passo a passo no `LEIA-GUDEV.md`).
+Palavras: meta-mcp, Instagram API, Graph API, business discovery, token de 60 dias, Explorador da Graph API, appsecret_proof, @gudev.ofc números.
