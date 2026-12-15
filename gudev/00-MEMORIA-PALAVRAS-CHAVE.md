@@ -802,4 +802,5 @@ Palavras: central de produção, infraestrutura de IA, skills novas, Superpowers
 ### 15/12/2026 · Lighthouse nos 17 sites + fase 2 da infraestrutura
 Lighthouse (celular) em clientes e leads: Andrade 97/100/96/100, Katraka 75/94/100/100, Péçaí 83/96/100/100, GuDev 87; piores Reis e Reis 26 e Fusca Itamar 34 (3D). Problema mais comum: primeira tela lenta e contraste. Fase 2 (só pesquisa e teste, nada instalado): Blender sem tela renderiza e otimiza GLB aqui, Sketchfab busca sem chave, PySceneDetect acha cortes, axe + pixelmatch, Overpass (mapa aberto) acha comércio sem site, HasData tem Google Maps e Instagram no mesmo conector. Awwwards/Behance/Dribbble bloqueados. Detalhe no `14`.
 Palavras: Lighthouse, notas dos sites, Blender sem tela, Blender headless, Sketchfab API, PySceneDetect, axe, pixelmatch, Overpass, OpenStreetMap, HasData Google Maps, HasData Instagram, prospecção automática, fase 2.
-
+Blender no ambiente aprovado (15/12): setup script instala o Blender 4.5.17 em toda sessão nova (`blender -b`). Awwwards: o bloqueio é do site, não da nossa rede (já liberada); não teve pedido.
+Palavras: setup script, Blender instalado, blender -b, Awwwards bloqueado.
