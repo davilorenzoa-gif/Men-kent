@@ -24,6 +24,17 @@
         "git+https://github.com/Anarcyst/youtube-mcp-server@df4e30ccd05b998192f9557c74218325bb5bc7aa",
         "youtube-mcp-server"
       ]
+    },
+    "meta": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "-c",
+        "cd gudev/ferramentas/meta-mcp && { test -d node_modules || npm ci --silent --ignore-scripts --no-audit --no-fund >&2; } && exec node server.mjs"
+      ],
+      "env": {
+        "META_ACCESS_TOKEN": "EAAfalso_o_proxy_troca_pelo_token_real"
+      }
     }
   }
 }
