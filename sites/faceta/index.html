@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FACETA · Lapidação brasileira (conceito GuDev)</title>
+<meta name="claude:search" content="Experiência 3D de um ateliê fictício de lapidação: a rolagem corta uma pedra bruta com laser até a gema aparecer, mostra a anatomia de um brilhante e compara turmalina, topázio, ametista e esmeralda. Dá pra segurar um botão e ver o fogo da pedra e montar uma peça. Site escuro com serifa leve, estilo joalheria de luxo.">
+<meta name="description" content="Da pedra bruta à gema: veja o corte em 3D, aprenda a anatomia de um brilhante, compare quatro pedras do Brasil e monte a sua peça. Conceito de experiência digital da GuDev.">
+<meta name="theme-color" content="#08090b">
+<meta property="og:title" content="FACETA · A luz já estava lá dentro">
+<meta property="og:description" content="Uma experiência em 3D sobre lapidação de pedras brasileiras. Conceito da GuDev.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/spectral-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Spectral';font-weight:300;font-display:swap;src:url(fonts/spectral-300.woff2) format('woff2')}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:300;font-display:swap;src:url(fonts/spectral-300-italic.woff2) format('woff2')}
+@font-face{font-family:'Geist';font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:100 900;font-display:swap;src:url(fonts/geist-mono.woff2) format('woff2')}
+:root{
+  --bg:#08090b;--bg2:#0e1013;--ink:#ece7de;--mute:#9a958c;--line:rgba(236,231,222,.13);
+  --acc:#35e0d2;
+  --out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.77,0,.18,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --pad:max(20px,4.4vw);
+  --serif:'Spectral',Georgia,serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+.pular{position:absolute;left:12px;top:-60px;z-index:99;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;text-decoration:none}
+.pular:focus{top:12px}
+.rotulo{font:500 11px/1.2 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.rotulo b{color:var(--acc);font-weight:500}
+em{font-style:italic}
+
+/* palco 3D fixo atrás de tudo */
+.palco{position:fixed;inset:0;z-index:0;pointer-events:none}
+.palco canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .9s var(--out)}
+.palco.vivo canvas{opacity:1}
+.fundo{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60vmax 50vmax at 72% 45%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 70%),
+  radial-gradient(80vmax 60vmax at 20% 110%,#14171b,transparent 70%),var(--bg)}
+.grao{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer,header{position:relative;z-index:2}
+
+/* nav (MotionSites Aperture: 84 → 70 px depois de 40 px) */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:height .5s var(--out),background .5s,border-color .5s;border-bottom:1px solid transparent}
+.nav.solida{height:70px;background:rgba(8,9,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca svg{width:26px;height:26px;color:var(--acc);transition:color .6s}
+.marca span{font:300 22px/1 var(--serif);letter-spacing:.26em}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--mute);transition:color .3s}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font:500 14px/1 var(--sans);letter-spacing:.02em;text-decoration:none;transition:transform .5s var(--spring),background .3s,color .3s,border-color .3s}
+.btn:active{transform:scale(.97)}
+.btn.cheio{background:var(--ink);color:var(--bg)}
+.btn.cheio:hover{background:var(--acc)}
+.btn.linha{border:1px solid var(--line)}
+.btn.linha:hover{border-color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px}
+
+/* 01 abertura */
+.abertura{min-height:100svh;display:grid;align-items:center;padding:120px var(--pad) 90px;position:relative;overflow:hidden}
+.poster{position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .9s var(--out)}
+.poster img{width:100%;height:100%;object-fit:cover}
+.vivo-3d .poster{opacity:0}
+.abertura .txt{max-width:min(680px,52vw)}
+.abertura h1{font:300 clamp(52px,8.2vw,148px)/.92 var(--serif);letter-spacing:-.03em;margin:22px 0 26px}
+.abertura h1 em{background:linear-gradient(100deg,var(--ink) 0 38%,#fff 46%,var(--acc) 50%,var(--ink) 58%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 2.6s .5s var(--io) both}
+@keyframes brilho{from{background-position:100% 0}to{background-position:0 0}}
+.abertura p.lead{font-size:clamp(16px,1.25vw,19px);color:#c9c3b8;max-width:44ch}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.laser-intro{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--acc),#fff,var(--acc),transparent);box-shadow:0 0 24px var(--acc);opacity:0;animation:varre 1.5s .15s var(--io) both;pointer-events:none}
+@keyframes varre{0%{opacity:1;transform:translateY(0)}85%{opacity:1}100%{opacity:0;transform:translateY(100svh)}}
+.fatos{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:flex;justify-content:space-between;gap:20px;align-items:end}
+.fatos dl{display:flex;gap:34px}
+.fatos dt{font:300 30px/1 var(--serif)}
+.fatos dd{margin-top:6px}
+.dica{display:flex;align-items:center;gap:10px}
+.dica i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulsa 1.8s infinite}
+@keyframes pulsa{50%{opacity:.25}}
+
+/* capítulos presos */
+.cap{position:relative}
+.fixo{position:sticky;top:0;height:100svh;display:grid;align-items:center;padding:90px var(--pad) 40px;overflow:hidden}
+.bruto{height:230svh}
+.corte{height:440svh}
+.anatomia{height:330svh}
+.col{max-width:min(470px,40vw)}
+.cap h2,.sec h2{font:300 clamp(40px,5.4vw,92px)/.95 var(--serif);letter-spacing:-.025em;margin:16px 0 22px}
+.passo{position:absolute;max-width:min(430px,38vw);opacity:0;transform:translateY(24px);transition:opacity .6s var(--out),transform .8s var(--out)}
+.passo.on{opacity:1;transform:none}
+.passo p{color:#c9c3b8;font-size:clamp(16px,1.2vw,18px)}
+.passos{position:relative;min-height:190px}
+.contador{display:flex;gap:28px;align-items:end;margin:26px 0 30px}
+.contador b{display:block;font:300 clamp(56px,6vw,104px)/.9 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.contador small{font:500 11px/1 var(--mono);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.barra{height:2px;background:var(--line);width:min(340px,100%);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.marcas-corte{display:flex;gap:6px;margin-top:14px}
+.marcas-corte i{width:22px;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.marcas-corte i.on{background:var(--acc)}
+
+/* anatomia */
+.anatomia .fixo{align-items:start}
+.anatomia .cab{text-align:center;margin:0 auto;max-width:720px}
+.rotulos{position:absolute;inset:0;pointer-events:none}
+.rot{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s var(--out)}
+.rot.on{opacity:1}
+.rot .pt{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 30%,transparent)}
+.rot .fio{position:absolute;height:1px;background:linear-gradient(90deg,var(--ink),transparent);transform-origin:0 0}
+.rot .cx{position:absolute;width:min(230px,42vw);padding:12px 14px;border-left:1px solid var(--acc);background:rgba(8,9,11,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rot .cx strong{display:block;font:300 24px/1.1 var(--serif)}
+.rot .cx span{font-size:13.5px;color:#c9c3b8;line-height:1.45;display:block;margin-top:4px}
+.lista-anat{display:none}
+
+/* seções normais */
+.sec{position:relative;padding:clamp(100px,14vh,160px) var(--pad)}
+.pedras{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 34px}
+.aba{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;transition:border-color .3s,background .3s}
+.aba i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.aba[aria-selected=true]{border-color:var(--ink);background:rgba(236,231,222,.06)}
+.ficha .masc{overflow:hidden}
+.ficha h3{font:300 clamp(40px,4.6vw,78px)/1 var(--serif);letter-spacing:-.02em;transition:transform .6s var(--io)}
+.ficha .some{transition:opacity .45s var(--out),filter .45s,transform .45s var(--out)}
+.ficha.troca h3{transform:translateY(-108%)}
+.ficha.troca .some{opacity:0;filter:blur(6px);transform:translateY(10px)}
+.ficha.entra h3{transform:translateY(108%);transition:none}
+.ficha p.desc{color:#c9c3b8;max-width:46ch;margin:16px 0 26px}
+.dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);max-width:520px}
+.dados div{padding:14px 0;border-bottom:1px solid var(--line)}
+.dados div:nth-child(odd){padding-right:16px}
+.dados dt{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.dados dd{font:300 24px/1.2 var(--serif);margin-top:6px;font-variant-numeric:tabular-nums}
+.arrasta{position:relative;height:min(78svh,760px);touch-action:pan-y;cursor:grab;display:grid;place-items:end center;padding-bottom:10px}
+.arrasta:active{cursor:grabbing}
+.semgl .arrasta::before{content:"";position:absolute;inset:18% 22%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff8,var(--acc) 30%,#0000 70%);filter:blur(2px)}
+
+.luz{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;text-align:center;justify-items:center;overflow:hidden}
+.luz .clarao{position:absolute;inset:0;background:radial-gradient(50vmax 40vmax at 50% 52%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 70%);opacity:var(--h,0);pointer-events:none}
+.luz .cab{max-width:640px}
+.segura{position:relative;margin-top:20px;width:min(340px,86vw);min-height:64px;border-radius:99px;border:1px solid var(--line);font-size:15px;letter-spacing:.02em;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.segura::before{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:0 50%;transform:scaleX(var(--h,0))}
+.segura span{position:relative;transition:color .3s}
+.segura.acesa span{color:var(--bg)}
+.leitura{margin-top:14px;font:500 12px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.leitura b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.explica{max-width:52ch;color:#e6e1d8;text-shadow:0 1px 12px #000,0 0 3px #000;padding:12px 16px;border-radius:14px;background:rgba(8,9,11,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin:12px auto 0;opacity:0;transform:translateY(10px);transition:.7s var(--out)}
+.explica.on{opacity:1;transform:none}
+
+.encomenda{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.campo{margin-top:26px}
+.campo legend{margin-bottom:12px}
+fieldset{border:0}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.op{position:relative}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.op span{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-size:14px;transition:.3s}
+.op span i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.op input:checked+span{border-color:var(--ink);background:rgba(236,231,222,.07)}
+.op input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
+.quilate{display:flex;align-items:center;gap:18px}
+.quilate output{font:300 34px/1 var(--serif);min-width:4.2ch;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--acc);height:44px}
+.palco-enc{min-height:min(70svh,640px);display:grid;place-items:end center;position:sticky;top:12svh}
+.cartao{border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);background:rgba(14,16,19,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cartao .msg{font:300 clamp(20px,1.7vw,25px)/1.4 var(--serif);margin:14px 0 24px;min-height:5.6em}
+.cartao small{display:block;color:var(--mute);font-size:13px;margin-top:14px}
+
+footer{padding:90px var(--pad) 40px;overflow:hidden;border-top:1px solid var(--line)}
+.nome-gigante{font:300 clamp(80px,23vw,400px)/.8 var(--serif);letter-spacing:.04em;text-align:center;background:linear-gradient(100deg,#2a2c30 0 40%,var(--ink) 47%,var(--acc) 50%,var(--ink) 53%,#2a2c30 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;background-position:calc(100% - var(--p,0)*100%) 0;margin:20px 0 40px}
+.rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute)}
+.rodape a{color:var(--ink)}
+
+/* HUD do lapidômetro (computador) */
+.hud{position:fixed;left:var(--pad);bottom:24px;z-index:30;display:flex;gap:18px;align-items:center;opacity:0;transition:opacity .5s}
+.hud.on{opacity:1}
+.hud .rotulo{color:var(--ink)}
+
+.revela{opacity:0;transform:translateY(40px);transition:opacity .9s var(--out),transform 1.1s var(--out)}
+.revela.on{opacity:1;transform:none}
+
+/* modo de captura do pôster: só o 3D */
+.modo-poster main,.modo-poster header,.modo-poster footer,.modo-poster .hud,.modo-poster .grao{visibility:hidden}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .abertura{align-items:start;padding-top:108px}
+  .abertura .txt,.col,.passo{max-width:none}
+  .abertura h1{margin:16px 0 18px}
+  .fatos{flex-direction:column;align-items:start;padding-top:40px;background:linear-gradient(transparent,var(--bg) 45%);left:0;right:0;padding-inline:var(--pad);bottom:0;padding-bottom:22px}
+  .fatos dl{gap:24px}
+  .fixo{align-items:start;padding-top:96px}
+  .passo{left:0;right:0}
+  .contador{margin:14px 0 18px}
+  .pedras,.encomenda{grid-template-columns:minmax(0,1fr)}
+  .palco-enc{display:none}
+  .pedras .arrasta{order:-1;height:44svh}
+  .hud{display:none}
+  .rot .cx{width:min(180px,44vw);padding:9px 10px}
+  .rot .cx strong{font-size:19px}
+  .rot .cx span{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .laser-intro{display:none}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="fundo" aria-hidden="true"></div>
+<div class="palco" aria-hidden="true"><canvas id="cv"></canvas></div>
+<div class="grao" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="marca" href="#topo" aria-label="FACETA, início">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 12 11 6h10l5 6-10 15z"/><path d="M6 12h20M11 6l2 6 3-6 3 6 2-6M13 12l3 15 3-15"/></svg>
+    <span>FACETA</span>
+  </a>
+  <nav aria-label="Seções"><ul>
+    <li><a href="#corte">O corte</a></li>
+    <li><a href="#pedras">As pedras</a></li>
+    <li><a href="#luz">A luz</a></li>
+  </ul></nav>
+  <a class="btn cheio" href="#encomenda">Encomendar</a>
+</header>
+
+<main id="conteudo">
+  <section class="abertura" id="topo" aria-labelledby="t1">
+    <picture class="poster" data-poster>
+      <source media="(max-aspect-ratio: 9/10)" srcset="img/poster-mobile.webp">
+      <img src="img/poster-desktop.webp" width="1920" height="1080" alt="" fetchpriority="high">
+    </picture>
+    <div class="laser-intro" aria-hidden="true"></div>
+    <div class="txt">
+      <p class="rotulo">Lapidação brasileira · <b>ateliê-conceito</b></p>
+      <h1 id="t1">A luz já estava <em>lá dentro.</em></h1>
+      <p class="lead">Toda pedra bruta guarda uma gema. O trabalho do lapidário é abrir as janelas certas pra luz entrar, uma faceta de cada vez.</p>
+      <div class="acoes">
+        <a class="btn cheio" href="#corte">Ver o corte <span aria-hidden="true">↓</span></a>
+        <a class="btn linha" href="#encomenda">Montar uma peça</a>
+      </div>
+    </div>
+    <div class="fatos">
+      <dl>
+        <div><dt>4</dt><dd class="rotulo">pedras do Brasil</dd></div>
+        <div><dt>57</dt><dd class="rotulo">facetas no brilhante</dd></div>
+        <div><dt>6</dt><dd class="rotulo">cortes até a gema</dd></div>
+      </dl>
+      <p class="rotulo dica"><i aria-hidden="true"></i><span data-dica>Mova o cursor: você é a luz.</span></p>
+    </div>
+  </section>
+
+  <section class="cap bruto" id="bruto" aria-labelledby="t2">
+    <div class="fixo">
+      <div class="col">
+        <p class="rotulo"><b>01</b> · O bruto</p>
+        <h2 id="t2">Fosca, opaca, <em>promissora.</em></h2>
+        <div class="passos">
+          <div class="passo" data-passo-bruto="0"><p>Assim chega uma turmalina: casca escura e um veio de cor que só aparece contra a luz.</p></div>
+          <div class="passo" data-passo-bruto="1"><p>Antes do primeiro corte, o lapidário estuda a pedra: onde está a cor, onde estão as fraturas, qual é a melhor janela.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cap corte" id="corte" aria-labelledby="t3">
+    <div class="fixo">
+      <div class="col">
+        <p class="rotulo"><b>02</b> · O corte</p>
+        <h2 id="t3">Seis cortes até <em>a gema.</em></h2>
+        <div class="contador" aria-live="polite">
+          <div><b data-n-corte>0/6</b><small>cortes</small></div>
+          <div><b data-n-faceta>00</b><small>facetas</small></div>
+        </div>
+        <div class="barra" aria-hidden="true"><i data-barra-corte></i></div>
+        <div class="marcas-corte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="passos" style="margin-top:30px">
+          <div class="passo" data-passo-corte="0"><p><strong>1.</strong> Tirar a casca e achar a cor.</p></div>
+          <div class="passo" data-passo-corte="1"><p><strong>2.</strong> Abrir uma janela de frente pro veio.</p></div>
+          <div class="passo" data-passo-corte="2"><p><strong>3.</strong> Contornar a fratura sem perder peso.</p></div>
+          <div class="passo" data-passo-corte="3"><p><strong>4.</strong> Por baixo: o lado que vai virar espelho.</p></div>
+          <div class="passo" data-passo-corte="4"><p><strong>5.</strong> Alinhar o eixo da cor com a mesa.</p></div>
+          <div class="passo" data-passo-corte="5"><p><strong>6.</strong> Último corte. A gema aparece inteira.</p></div>
+          <div class="passo" data-passo-corte="6"><p>A casca se desfaz. Sobra o que estava lá dentro.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cap anatomia" id="anatomia" aria-labelledby="t4">
+    <div class="fixo">
+      <div class="cab">
+        <p class="rotulo"><b>03</b> · Anatomia de um brilhante</p>
+        <h2 id="t4">Cada faceta tem <em>um trabalho.</em></h2>
+      </div>
+      <div class="rotulos" data-rotulos aria-hidden="true"></div>
+      <ul class="lista-anat" data-lista-anat></ul>
+    </div>
+  </section>
+
+  <section class="sec pedras" id="pedras" aria-labelledby="t5">
+    <div>
+      <p class="rotulo"><b>04</b> · Quatro pedras do Brasil</p>
+      <h2 id="t5">Mesmo corte, <em>outra luz.</em></h2>
+      <div class="abas" role="tablist" aria-label="Escolha a pedra" data-abas></div>
+      <div class="ficha" data-ficha role="tabpanel" aria-live="polite">
+        <div class="masc"><h3 data-f-nome>Turmalina Paraíba</h3></div>
+        <p class="desc some" data-f-desc></p>
+        <dl class="dados some">
+          <div><dt>Origem</dt><dd data-f-origem></dd></div>
+          <div><dt>Dureza (Mohs)</dt><dd data-f-mohs></dd></div>
+          <div><dt>Índice de refração</dt><dd data-f-ir></dd></div>
+          <div><dt>Dispersão</dt><dd data-f-disp></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="arrasta" data-arrasta aria-label="Área para girar a pedra arrastando">
+      <p class="rotulo">⟷ Arraste pra girar · setas trocam a pedra</p>
+    </div>
+  </section>
+
+  <section class="sec luz" id="luz" aria-labelledby="t6">
+    <div class="clarao" aria-hidden="true"></div>
+    <div class="cab">
+      <p class="rotulo"><b>05</b> · O teste da luz</p>
+      <h2 id="t6">Segure e veja <em>o fogo.</em></h2>
+    </div>
+    <div aria-hidden="true"></div>
+    <div>
+      <button class="segura" data-segura type="button" aria-describedby="leitura"><span>Segure pra acender a lanterna</span></button>
+      <p class="leitura" id="leitura">Fogo <b data-fogo>0%</b></p>
+      <p class="explica" data-explica>Isso é a dispersão: cada cor dobra num ângulo um pouco diferente ao atravessar a pedra, e a luz branca sai separada em arco-íris. A lapidação existe pra mandar essa luz de volta pro seu olho.</p>
+    </div>
+  </section>
+
+  <section class="sec encomenda" id="encomenda" aria-labelledby="t7">
+    <div>
+      <p class="rotulo"><b>06</b> · Encomenda</p>
+      <h2 id="t7">Monte <em>a sua.</em></h2>
+      <fieldset class="campo"><legend class="rotulo">A pedra</legend><div class="opcoes" data-enc-pedra></div></fieldset>
+      <fieldset class="campo"><legend class="rotulo">A peça</legend>
+        <div class="opcoes">
+          <label class="op"><input type="radio" name="peca" value="anel" checked><span>Anel</span></label>
+          <label class="op"><input type="radio" name="peca" value="pingente"><span>Pingente</span></label>
+          <label class="op"><input type="radio" name="peca" value="par de brincos"><span>Par de brincos</span></label>
+        </div>
+      </fieldset>
+      <div class="campo"><label class="rotulo" for="ct">O tamanho</label>
+        <div class="quilate"><input id="ct" type="range" min="0.5" max="3" step="0.25" value="1.5"><output for="ct" data-ct>1,50 ct</output></div>
+      </div>
+    <div class="cartao revela" style="margin-top:34px">
+      <p class="rotulo">A mensagem que vai pro WhatsApp</p>
+      <p class="msg" data-msg></p>
+      <a class="btn cheio" data-zap href="#" target="_blank" rel="noopener">Pedir no WhatsApp <span aria-hidden="true">→</span></a>
+      <small>FACETA é um ateliê fictício: este site é um conceito da GuDev. A mensagem vai pro WhatsApp da GuDev, que faz experiências assim pro seu negócio.</small>
+    </div>
+    </div>
+    <div class="palco-enc" aria-hidden="true"><p class="rotulo">A pedra cresce com os quilates</p></div>
+  </section>
+</main>
+
+<footer>
+  <p class="rotulo" style="text-align:center">Fim da lapidação</p>
+  <p class="nome-gigante" aria-hidden="true">FACETA</p>
+  <div class="rodape">
+    <span>Conceito fictício da <a href="https://wa.me/5511964650141" target="_blank" rel="noopener">GuDev</a> · Sites que vendem.</span>
+    <span>Pedras, cortes e luz feitos em código (Three.js). Nenhuma foto de banco.</span>
+  </div>
+</footer>
+
+<div class="hud" data-hud aria-hidden="true">
+  <span class="rotulo">Facetas <b data-hud-f>00</b>/57</span>
+  <span class="rotulo">Cortes <b data-hud-c>0</b>/6</span>
+</div>
+
+<!--main--><script src="js/main.js" defer></script><!--/main-->
+</body>
+</html>

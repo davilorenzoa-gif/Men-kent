@@ -558,3 +558,11 @@ A coroa de café em Three.js (parede com pontas + gotas instanciadas) foi reprov
 - **Etiqueta que segue o objeto do render:** `bpy_extras.object_utils.world_to_camera_view` em cada quadro (modo `json`, sem renderizar, segundos) dá x/y de tela; o site interpola entre quadros igual à imagem. Vale pra qualquer "raio-X com rótulos" em vídeo renderizado.
 - **Texto do usuário "impresso" no objeto renderizado:** renderizar de novo com a área do texto pintada de magenta (máscara), achar a caixa no canvas e desenhar o texto coluna por coluna com `asin` (cilindro). Com AgX o magenta sai rosa claro: detectar por `r-g>45 && b-g>45`, não por valor fixo.
 - **Não repetir a mesma fruta/objeto na cena:** dois kiwis lado a lado no 1º quadro pareceram duplicação (a régua proíbe). Cada objeto da órbita tem que ser diferente.
+
+## 15/12/2026: FACETA (3D procedural, 13 achados na auditoria)
+- **Canvas transparente + brilho somado (`AdditiveBlending`) = quadrado escuro** em volta do efeito, porque a soma escreve no alfa e o navegador compõe o canvas por cima do fundo CSS. Usar `CustomBlending` com `blendSrc/Dst = One` e `blendSrcAlpha = Zero`, `blendDstAlpha = One` (soma a cor, não mexe no alfa).
+- **Hash por faceta com `dFdx/dFdy` da posição = chuvisco de TV:** a derivada muda um tiquinho por pixel e o `fract(sin()*43758)` amplifica. Usar a normal da face (atributo, geometria não indexada) e quantizar antes do hash.
+- **Caleidoscópio com `floor(atan)` = costura pontilhada:** o mipmap pula entre pixels vizinhos na fronteira. `textureLod` com nível fixo resolve.
+- **`const` no topo de um bundle do esbuild (IIFE) pode virar `var`:** chamar uma função que usa a variável antes da linha dela dá `undefined`, não erro de TDZ. Inicializar tudo dentro de `inicia()`.
+- **Pôster do 3D:** tirar da própria cena (`?poster=1` esconde a interface) e só tirar o pôster quando o 1º quadro já foi desenhado (`api.pronto`), senão pisca vazio enquanto os shaders compilam. `renderer.compileAsync` baixou a maior tarefa do 1º gesto de 647 pra 402 ms (SwiftShader).
+- **Objeto preso à direita do texto:** posição x em fração da meia-largura visível (`f · 1,876 · aspecto` com câmera a 7 u e fov 30°), não em unidades fixas, senão invade o título em 4:3.

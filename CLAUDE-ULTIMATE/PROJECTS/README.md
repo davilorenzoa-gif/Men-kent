@@ -10,7 +10,7 @@ Os projetos de verdade continuam em `sites/<nome>/` (o Netlify e os scripts depe
 | Péçaí | `sites/pecai/` | Atacado B2B + fidelidade |
 | Mestre das Motos, Vivian Modolo, Academia Paulo de Souza, Fusca Itamar, Silvani Vaz, King Lanches, Oliveira, Reis e Reis, Renan Varginha, Tribunal, Drive Burguer, Sabor da Cor | `sites/<nome>/` | Leads com prévia; o que falta no README de cada pasta |
 
-Demos e conceitos (911, NØR, ORBIT, SOLA, PRENSA...): nunca case. Lista completa: `gudev/04-HISTORICO-CLIENTES.md`.
+Demos e conceitos (911, NØR, ORBIT, SOLA, PRENSA, FACETA...): nunca case. **FACETA** (`sites/faceta/`, 15/12/2026) é o 1º projeto feito passando pelos 5 papéis: ver `DIRECAO.md` e `AUDITORIA.md` dela como exemplo. Lista completa: `gudev/04-HISTORICO-CLIENTES.md`.
 
 ## Cliente novo
 Copiar `_modelo/` pra `sites/<nome>/` e preencher o README.
