@@ -5,7 +5,7 @@ Ordem: **gancho vlog → história em 5 cenas → fecho vlog**. Quem para no gan
 
 ## Como usar no Flow
 - Modo **Frames to Video**, com a imagem da cena como **primeiro quadro** (cenas 1, 2 e 3: baixar do Canva; 4, 5 e vlogs: os `.jpg` desta pasta).
-- Proporção **9:16**, modelo **Veo 3.1 Lite** (Fast e Quality saíram do Flow em 05/12/2026; Lite custa ~10 créditos por clipe e faz Frames to Video de 8 s). Testar primeiro o clipe 1: se a voz do Noé sair ruim, gerar os vlogs sem fala e o Davi dubla no CapCut.
+- Proporção **9:16**, modelo **Veo 3.1 Lite** (Fast e Quality saíram do Flow em 05/12/2026; Lite custa ~10 créditos por clipe e faz Frames to Video de 8 s). Omni Flash 1.2 cobra por segundo (~24 créditos num clipe de 8 s em 720p) e é o único que edita ou estende clipe: usar só pra consertar um clipe que saiu quase bom. Testar primeiro o clipe 1 (vale gerar nos dois e comparar a voz): se a voz do Noé sair ruim, gerar os vlogs sem fala e o Davi dubla no CapCut.
 - Prompt sempre em inglês (o Veo entende melhor). Nas cenas da história o prompt pede **sem fala**: a narração entra depois, por cima. Nos 2 vlogs o Noé **fala** (o Veo faz a voz e a boca).
 - Gere 2 vezes cada um e fique com o melhor. Confira quadro a quadro: o Flow às vezes troca o rosto do Noé, põe texto ou funde bichos (lições do `gudev/05`).
 
