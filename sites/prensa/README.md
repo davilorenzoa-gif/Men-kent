@@ -1,4 +1,4 @@
-# PRENSA · sucos prensados a frio (conceito, 15/12/2026)
+# PRENSA · sucos prensados a frio (conceito, 15/12/2026) · versão 2.0
 
 Pedido do Davi: "um site estilo os que viralizam no TikTok, use o que for necessário".
 Marca **fictícia** (nunca case). Preços, prazos e sabores são de exemplo e estão marcados.
@@ -15,14 +15,21 @@ O formato que mais viraliza no TikTok de site (`07`, seção "TikTok: vídeos de
 6. **Monte o seu (interativo):** toca até 4 frutas, cada uma voa até o gargalo; **segura pra prensar** enche a garrafa (render em 2 camadas: vidro/rótulo + suco neutro tingido no canvas com a média das cores), com onda no topo e bolhas; pronto → pedido pro WhatsApp com as frutas.
 7. **Fecho:** a placa desce e prensa a palavra PRENSA pela rolagem; o suco pinga das letras.
 
+## 2.0 (mesmo dia, "faz uma 2.0 ainda melhor")
+- **Cena nova, 144 quadros:** abre num close do kiwi (teleobjetiva 100 mm, f/2.2) e recua até a garrafa; 6 frutas diferentes (a 1.0 tinha kiwi e limão repetidos, parecia duplicado); cada fruta que entra **espirra 12 gotas de suco** com física (gravidade, 6 s de "tempo de filme"); no fim a garrafa **sua de gelada** (650 gotinhas no vidro) e dá uma volta inteira enquanto a tampa rosqueia.
+- **Etiquetas presas às frutas:** o Blender exporta a posição de cada fruta na tela em todos os quadros (`blender -b -P cena.py -- json pos.json verde` → `img/posicoes.js`); o site prende "Kiwi", "Limão"... com ponto e linha, que somem quando a fruta mergulha. No computador nunca ficam por cima do texto.
+- **Sabores com giro 360°:** 24 vistas por sabor (lente 72 mm, 900 px), arrastar gira com inércia e a rolagem também gira a garrafa da vez.
+- **Seu nome no rótulo:** o rótulo da garrafa do "Monte o seu" tem uma faixa vazia; uma 2ª renderização com a faixa em magenta vira a máscara. O nome digitado é escrito num papel reto e **enrolado no cilindro coluna por coluna** (`asin`), com as frutas escolhidas embaixo, e vai junto no pedido do WhatsApp.
+
 ## Arquivos
 - `index.html`: o site (JS puro, sem biblioteca).
-- `img/q/`: 96 quadros da sequência (1000 px, WebP com alfa).
+- `img/q/`: 144 quadros da sequência (1000 px, WebP com alfa). `img/posicoes.js`: posição das frutas por quadro.
+- `img/giro/<sabor>/g00..g23.webp`: as 24 vistas de cada sabor.
 - `img/garrafa-*.webp`, `img/camada-*.webp`, `img/frutas/*.webp`: renders.
 - `preparar.py`: converte os PNG do Blender nesses arquivos.
-- `montar.py`: gera `prensa-arquivo-unico.html` (quadros em 520 px, qualidade 50: 1,8 MB).
-- `blender/cena.py` (cena da garrafa: `seq` / `still`, camadas `CAMADA=vazia|suco`), `blender/fruta.py` (fruta recortada), `blender/rotulo.py` (rótulos kraft). Os modelos ficam fora do repo: baixar pela API do Poly Haven (`food_kiwi_01`, `food_lime_01`, `lemon`, `food_apple_01`, `food_pomegranate_01`, `food_ginger_01`, `food_pears_asian_01`, `food_lychee_01`, glTF 2k).
-- Render: ~19 s por quadro de 1000 px / 40 amostras em 4 núcleos (96 quadros ≈ 30 min).
+- `montar.py`: gera `prensa-arquivo-unico.html` (1 quadro a cada 2, 460 px, e 12 vistas por sabor, pra caber em ~2 MB).
+- `blender/cena.py` (modos `seq`, `still`, `giro` (com `LENTE=72`) e `json`; camadas `CAMADA=vazia|suco`, rótulo `ROTULO=label_nome.png|label_mascara.png`), `blender/fruta.py` (fruta recortada), `blender/rotulo.py` (rótulos kraft). Os modelos ficam fora do repo: baixar pela API do Poly Haven (`food_kiwi_01`, `food_lime_01`, `lemon`, `food_apple_01`, `food_pomegranate_01`, `food_ginger_01`, `food_pears_asian_01`, `food_lychee_01`, glTF 2k).
+- Render: ~22 s por quadro de 1000 px / 40 amostras em 4 núcleos (144 quadros ≈ 55 min); giro ≈ 12 s por vista.
 
 ## Pra virar cliente de verdade
 Trocar garrafa, rótulo (`rotulo.py`) e frutas pelos produtos reais (casa de suco, açaí, drinks, cosmético em frasco), cor do suco em `SABORES` do `cena.py`, re-renderizar e trocar textos, preços e WhatsApp (`WA` no `index.html`, hoje o da GuDev).

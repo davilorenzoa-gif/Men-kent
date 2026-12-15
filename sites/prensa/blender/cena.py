@@ -14,10 +14,10 @@ RES = int(A[5]) if len(A) > 5 else 1000
 SAMP = int(A[6]) if len(A) > 6 else 40
 DIR = os.environ.get("MODELOS", os.path.dirname(os.path.abspath(__file__)))
 HDRI = "/home/user/Men-kent/gudev/efeitos/hdri/studio.exr"
-N = 96
+N = 144
 
 SABORES = {
-    "verde": dict(cor=(0.035, 0.18, 0.008), frutas=["food_kiwi_01", "food_lime_01", "food_apple_01", "food_ginger_01", "food_pears_asian_01", "food_kiwi_01", "food_lime_01"]),
+    "verde": dict(cor=(0.035, 0.18, 0.008), frutas=["food_kiwi_01", "food_lime_01", "food_apple_01", "food_ginger_01", "food_pears_asian_01", "lemon"]),
     "rubi": dict(cor=(0.42, 0.02, 0.06), frutas=["food_pomegranate_01", "food_lychee_01", "food_apple_01", "food_lychee_01", "food_pomegranate_01", "food_lychee_01", "food_apple_01"]),
     "sol": dict(cor=(0.85, 0.48, 0.03), frutas=["lemon", "food_pears_asian_01", "food_ginger_01", "lemon", "food_pears_asian_01", "lemon", "food_ginger_01"]),
 }
@@ -40,6 +40,7 @@ sc.cycles.film_transparent_glass = True
 sc.render.resolution_x = sc.render.resolution_y = RES
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_mode = "RGBA"
+sc.render.image_settings.compression = 30
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - Punchy"
 sc.frame_start, sc.frame_end = F0, F1
@@ -115,7 +116,7 @@ for poly in me.polygons:
             if uv.data[li].uv[0] < 0.5: uv.data[li].uv[0] += 1
 ml = bpy.data.materials.new("rot"); ml.use_nodes = True
 pl = ml.node_tree.nodes["Principled BSDF"]; pl.inputs["Roughness"].default_value = 0.95; pl.inputs["Specular IOR Level"].default_value = 0.15
-tx = ml.node_tree.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(f"{DIR}/label_{SABOR}.png")
+tx = ml.node_tree.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(f"{DIR}/" + os.environ.get("ROTULO", f"label_{SABOR}.png"))
 ml.node_tree.links.new(tx.outputs[0], pl.inputs["Base Color"])
 rot.data.materials.append(ml)
 
@@ -164,6 +165,7 @@ for i, nome in enumerate(S["frutas"]):
     o["base"] = alvo / max(o.dimensions)
     frutas.append(o)
 
+
 random.seed(7)
 K = len(frutas)
 par = []
@@ -172,17 +174,60 @@ for i in range(K):
                     z=0.04 + (i % 3) * 0.065 + random.uniform(-0.01, 0.01),
                     rot=Euler((random.uniform(0, 6), random.uniform(0, 6), random.uniform(0, 6))),
                     spin=Vector((random.uniform(-1, 1), random.uniform(-1, 1), random.uniform(-1, 1))) * 1.6))
+# a 1ª fruta (kiwi) começa bem na frente da câmera: o filme abre nela
+par[0].update(th=math.radians(-104), r=0.175, z=0.125)
 
 def suave(x): x = max(0, min(1, x)); return x * x * (3 - 2 * x)
-def entra(x): x = max(0, min(1, x)); return x * x * x  # sai devagar, acelera
+def entra(x): x = max(0, min(1, x)); return x * x * x
 
+# --- gotas do respingo (12 por fruta), material de suco sem subsuperfície
+mg = bpy.data.materials.new("gota"); mg.use_nodes = True
+pg = mg.node_tree.nodes["Principled BSDF"]
+pg.inputs["Base Color"].default_value = (*S["cor"], 1); pg.inputs["Roughness"].default_value = 0.05
+pg.inputs["Transmission Weight"].default_value = 0.6; pg.inputs["IOR"].default_value = 1.34
+bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1)
+gota0 = bpy.context.object; gota0.data.materials.append(mg)
+for p in gota0.data.polygons: p.use_smooth = True
+GOTAS = []
+for i in range(K):
+    for j in range(12):
+        g = gota0 if (i == 0 and j == 0) else gota0.copy()
+        if g is not gota0: sc.collection.objects.link(g)
+        fi = random.uniform(0, math.tau); h = random.uniform(0.18, 0.42)
+        GOTAS.append(dict(o=g, i=i, v=Vector((h * math.cos(fi), h * math.sin(fi), random.uniform(0.55, 1.05))), r=random.uniform(0.003, 0.0058)))
+
+# --- condensação: gotinhas no vidro (uma malha só, some/aparece pelo material)
+bm = bmesh.new()
+random.seed(11)
+for _ in range(650):
+    z = random.uniform(0.008, 0.132)
+    if 0.043 < z < 0.114 and random.random() < 0.85: continue   # quase nada em cima do rótulo
+    a = random.uniform(0, math.tau); rr = random.uniform(0.0007, 0.0019)
+    res = bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=5, radius=rr)
+    vs = res["verts"]
+    n = Vector((math.cos(a), math.sin(a), 0))
+    for v in vs:
+        # achata na direção da normal do vidro e encosta na superfície
+        d = v.co.dot(n); v.co = v.co - n * d * 0.55 + n * (0.0347 + 0.0002) + Vector((0, 0, z))
+bm.to_mesh(me2 := bpy.data.meshes.new("cond")); bm.free()
+for p in me2.polygons: p.use_smooth = True
+cond = bpy.data.objects.new("cond", me2); sc.collection.objects.link(cond)
+mc = bpy.data.materials.new("cond"); mc.use_nodes = True
+ntc = mc.node_tree; pc = ntc.nodes["Principled BSDF"]
+pc.inputs["Transmission Weight"].default_value = 1; pc.inputs["IOR"].default_value = 1.33; pc.inputs["Roughness"].default_value = 0.04
+tr = ntc.nodes.new("ShaderNodeBsdfTransparent"); mix = ntc.nodes.new("ShaderNodeMixShader")
+out = ntc.nodes["Material Output"]
+ntc.links.new(tr.outputs[0], mix.inputs[1]); ntc.links.new(pc.outputs[0], mix.inputs[2]); ntc.links.new(mix.outputs[0], out.inputs[0])
+cond.data.materials.append(mc)
+
+T_SEG = 6.0   # a sequência "dura" 6 s pra física das gotas
 FIM_ENCHE = 0.135
+def janela(i): return 0.22 + i * 0.065, 0.2
+
 def pose(t):
-    """t de 0 a 1 na sequência."""
     nivel = 0.004
     for i, o in enumerate(frutas):
-        P = par[i]
-        ini = 0.22 + i * 0.065; dur = 0.2
+        P = par[i]; ini, dur = janela(i)
         k = (t - ini) / dur
         th = P["th"] + t * 1.6 + entra(k) * 4.0
         if k <= 0:
@@ -198,48 +243,83 @@ def pose(t):
         sc_ = max(s, 0.0001) * o["base"]
         o.scale = (sc_, sc_, sc_)
         o.hide_render = s <= 0.001
+        o["vis"] = s
         nivel += (FIM_ENCHE - 0.004) / K * suave((k - 0.55) / 0.5)
     suco.scale = (1, 1, max(nivel, 0.002))
-    # tampa: desce girando depois do enche
+    # respingo: quando a fruta some no gargalo (k = 0.82)
+    for G in GOTAS:
+        ini, dur = janela(G["i"]); te = ini + 0.82 * dur
+        dt = (t - te) * T_SEG
+        o = G["o"]
+        if 0 < dt < 0.34:
+            p = Vector((0, 0, 0.208)) + G["v"] * dt + Vector((0, 0, -4.9 * dt * dt))
+            if p.z < 0.0: o.hide_render = True; continue
+            o.location = p; rr = G["r"] * (1 - 0.5 * dt / 0.34)
+            o.scale = (rr, rr, rr * 1.25); o.hide_render = False
+        else:
+            o.hide_render = True
+    # tampa rosqueando
     kt = suave((t - 0.8) / 0.17)
     tampa.location = (0, 0, 0.2105 + 0.12 * (1 - kt))
     tampa.rotation_euler = (0, 0, -(1 - kt) * math.tau * 1.2)
-    for ob in [tampa]+list(tampa.children): ob.hide_render = t < 0.74
-    # garrafa gira devagar (rótulo aparece de frente no fim)
-    giro = math.radians(-50) * (1 - suave(t))
-    for ob in (garrafa, rot, suco):
+    for ob in [tampa] + list(tampa.children): ob.hide_render = t < 0.74
+    # garrafa: gira devagar e, no fim, dá uma volta inteira
+    giro = math.radians(-50) * (1 - suave(t)) - math.tau * suave((t - 0.8) / 0.2)
+    for ob in (garrafa, rot, suco, cond):
         ob.rotation_euler.z = giro
+    mix.inputs[0].default_value = suave((t - 0.84) / 0.14)
+    cond.hide_render = t < 0.84
 
-# --- câmera
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
-cam.data.lens = 55
-cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 4.0
+cam.data.dof.use_dof = True
 def camera(t):
     a = math.radians(-90 - 18 + 26 * suave(t))
     dist = 0.64 - 0.17 * suave((t - 0.55) / 0.45)
     alt = 0.19 - 0.05 * suave(t)
     cam.location = (dist * math.cos(a), dist * math.sin(a), alt)
-    alvo = Vector((0, 0, 0.115))
+    # abre no kiwi (teleobjetiva, foco raso) e recua até a garrafa
+    kr = suave(t / 0.17)
+    alvo = frutas[0].matrix_world.translation.copy().lerp(Vector((0, 0, 0.115)), kr) if t < 0.17 else Vector((0, 0, 0.115))
+    cam.data.lens = 100 + (55 - 100) * kr
+    cam.data.dof.aperture_fstop = 2.2 + (4.0 - 2.2) * kr
     cam.rotation_euler = (alvo - cam.location).to_track_quat("-Z", "Y").to_euler()
     cam.data.dof.focus_distance = (alvo - cam.location).length
 
 def quadro(f):
     t = (f - 1) / (N - 1)
-    pose(t); camera(t)
+    pose(t); bpy.context.view_layer.update(); camera(t)
 
-if MODO == "still":
-    pose(1.0); camera(1.0)
+from bpy_extras.object_utils import world_to_camera_view
+if MODO == "json":
+    import json
+    dados = []
+    for f in range(1, N + 1):
+        quadro(f); bpy.context.view_layer.update()
+        q = []
+        for o in frutas:
+            p = world_to_camera_view(sc, cam, o.matrix_world.translation)
+            q.append([round(p.x, 4), round(1 - p.y, 4), round(o["vis"], 3)])
+        dados.append(q)
+    json.dump(dados, open(OUT, "w"))
+elif MODO in ("still", "giro"):
+    pose(1.0); bpy.context.view_layer.update(); camera(1.0)
     for o in frutas: o.hide_render = True
     CAM = os.environ.get("CAMADA")
     if CAM == "vazia":
         suco.hide_render = True
     elif CAM == "suco":
-        for ob in [garrafa, rot, tampa] + list(tampa.children): ob.hide_render = True
+        for ob in [garrafa, rot, tampa, cond] + list(tampa.children): ob.hide_render = True
         ps.inputs["Base Color"].default_value = (0.8, 0.8, 0.78, 1)
         ps.inputs["Subsurface Radius"].default_value = (1, 1, 1)
-        suco.scale = (1, 1, 0.135)
-    sc.render.filepath = OUT
-    bpy.ops.render.render(write_still=True)
+    if MODO == "still":
+        sc.render.filepath = OUT; bpy.ops.render.render(write_still=True)
+    else:
+        cam.data.lens = float(os.environ.get("LENTE", "55"))
+        os.makedirs(OUT, exist_ok=True)
+        for f in range(24):
+            for ob in (garrafa, rot, suco, cond): ob.rotation_euler.z = f / 24 * math.tau
+            sc.render.filepath = f"{OUT}/g{f:02d}.png"; bpy.ops.render.render(write_still=True)
+            print("GIRO", f, flush=True)
 else:
     os.makedirs(OUT, exist_ok=True)
     for f in range(F0, F1 + 1):
