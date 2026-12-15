@@ -179,6 +179,39 @@ footer{padding:90px var(--pad) 40px;overflow:hidden;border-top:1px solid var(--l
 .rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute)}
 .rodape a{color:var(--ink)}
 
+/* 05 na lupa: foto real que abre a partir da gema */
+.lupa{height:260svh}
+.lupa .fixo{padding:0;display:block}
+.foto{position:fixed;inset:0;margin:0;background:#050506;visibility:hidden;transform:translateY(var(--ty,0px));clip-path:circle(calc(var(--ab,0)*var(--ab,0)*118vmax + var(--ab,0)*4vmin) at var(--cx,67.5%) var(--cy,50%));cursor:none;touch-action:pan-y}
+.foto img{position:absolute;top:0;bottom:0;right:0;left:26%;width:74%;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%);object-fit:cover;object-position:calc(var(--fx,.5)*100%) calc(var(--fy,.5)*100%);display:block;transform:scale(calc(1.18 - var(--ab,0)*.18));transition:opacity .32s var(--out),filter .32s}
+.foto.troca img{opacity:0;filter:blur(8px)}
+.foto::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(5,5,6,.7),transparent 26%)}
+.lente{position:absolute;left:0;top:0;width:clamp(150px,19vmax,260px);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:3;background-repeat:no-repeat;background-color:#050506;box-shadow:0 0 0 1.5px rgba(236,231,222,.85),0 0 0 7px rgba(8,9,11,.55),0 0 0 8px rgba(236,231,222,.25),0 30px 80px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.55);opacity:0;transition:opacity .5s var(--out)}
+.lente::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.22),transparent 34%),repeating-conic-gradient(from 0deg,transparent 0 89.6deg,rgba(236,231,222,.35) 89.6deg 90.4deg);-webkit-mask:radial-gradient(circle,transparent 0 6%,#000 6.5% 30%,transparent 30.5%);mask:radial-gradient(circle,transparent 0 6%,#000 6.5% 30%,transparent 30.5%)}
+.lente::after{content:"10×";position:absolute;right:-6px;bottom:8%;font:500 11px/1 var(--mono);letter-spacing:.14em;background:var(--ink);color:var(--bg);padding:5px 7px;border-radius:99px}
+.lupa.aberta .lente{opacity:1}
+.lupa.ativa .foto{visibility:visible}
+.lupa .txt{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);max-width:min(440px,36vw);z-index:2;pointer-events:none;opacity:calc((var(--ab,0) - .6)*2.5);transform:translateY(calc(-50% + (1 - var(--ab,0))*60px))}
+.lupa .txt p{color:#d6d0c6}
+.lupa .nota-foto{margin-top:18px;padding-left:14px;border-left:1px solid var(--acc);font:300 clamp(19px,1.5vw,23px)/1.35 var(--serif);color:var(--ink)}
+.lupa .credito{position:absolute;right:var(--pad);bottom:22px;z-index:2;font:400 11.5px/1.4 var(--mono);color:#a7a196;text-align:right;max-width:min(520px,80vw)}
+.lupa .credito a{color:#d6d0c6}
+.lupa .troca-pedra{display:flex;gap:6px;margin-top:22px;pointer-events:auto}
+.lupa .troca-pedra button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.lupa .troca-pedra button i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.lupa .troca-pedra button[aria-pressed=true]{border-color:var(--ink)}
+/* botão de som */
+.som{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .3s,border-color .3s}
+.som:hover,.som[aria-pressed=true]{color:var(--ink);border-color:rgba(236,231,222,.4)}
+.som .eq{display:flex;gap:2px;align-items:end;height:12px}
+.som .eq i{width:2px;height:4px;background:currentColor;border-radius:1px}.som .eq i:nth-child(2){height:9px}.som .eq i:nth-child(3){height:6px}.som .eq i:nth-child(4){height:11px}
+.som[aria-pressed=true] .eq i{background:var(--acc);animation:eq .9s ease-in-out infinite alternate}
+.som[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.3s}.som[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.6s}.som[aria-pressed=true] .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:3px}to{height:12px}}
+.nav .lado{display:flex;gap:10px;align-items:center}
+.convite-som{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);min-height:44px;pointer-events:auto}
+.convite-som:hover{color:var(--ink)}
+
 /* HUD do lapidômetro (computador) */
 .hud{position:fixed;left:var(--pad);bottom:24px;z-index:30;display:flex;gap:18px;align-items:center;opacity:0;transition:opacity .5s}
 .hud.on{opacity:1}
@@ -206,6 +239,12 @@ footer{padding:90px var(--pad) 40px;overflow:hidden;border-top:1px solid var(--l
   .rot .cx{width:min(180px,44vw);padding:9px 10px}
   .rot .cx strong{font-size:19px}
   .rot .cx span{font-size:12.5px}
+  .foto{--cx:50%;--cy:62%}
+  .foto img{left:0;width:100%;top:34%;height:66%;-webkit-mask:linear-gradient(180deg,transparent,#000 24%);mask:linear-gradient(180deg,transparent,#000 24%)}
+  .lupa .txt{top:84px;transform:translateY(calc((1 - var(--ab,0))*40px));left:var(--pad);right:var(--pad);max-width:none}
+  .lupa .credito{left:var(--pad);text-align:left;bottom:16px}
+  .convite-som{display:none}
+  .som .txt-som{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -229,7 +268,10 @@ footer{padding:90px var(--pad) 40px;overflow:hidden;border-top:1px solid var(--l
     <li><a href="#pedras">As pedras</a></li>
     <li><a href="#luz">A luz</a></li>
   </ul></nav>
-  <a class="btn cheio" href="#encomenda">Encomendar</a>
+  <div class="lado">
+    <button class="som" type="button" data-som aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="txt-som">Som</span></button>
+    <a class="btn cheio" href="#encomenda">Encomendar</a>
+  </div>
 </header>
 
 <main id="conteudo">
@@ -247,6 +289,7 @@ footer{padding:90px var(--pad) 40px;overflow:hidden;border-top:1px solid var(--l
         <a class="btn cheio" href="#corte">Ver o corte <span aria-hidden="true">↓</span></a>
         <a class="btn linha" href="#encomenda">Montar uma peça</a>
       </div>
+      <button class="convite-som" type="button" data-convite-som>♪ Ligue o som: o corte tem barulho</button>
     </div>
     <div class="fatos">
       <dl>
@@ -327,10 +370,27 @@ footer{padding:90px var(--pad) 40px;overflow:hidden;border-top:1px solid var(--l
     </div>
   </section>
 
+  <section class="cap lupa" id="lupa" aria-labelledby="t5b">
+    <div class="fixo">
+      <figure class="foto" data-foto>
+        <img data-foto-img alt="" width="1024" height="768" decoding="async" loading="lazy">
+        <div class="lente" data-lente aria-hidden="true"></div>
+        <figcaption class="credito" data-credito></figcaption>
+      </figure>
+      <div class="txt">
+        <p class="rotulo"><b>05</b> · Na lupa</p>
+        <h2 id="t5b">Agora, <em>a de verdade.</em></h2>
+        <p>Até aqui, tudo foi código. Esta é uma <strong data-foto-nome>Turmalina Paraíba</strong> fotografada de verdade. Passe a lupa.</p>
+        <p class="nota-foto" data-foto-nota></p>
+        <div class="troca-pedra" data-troca-pedra aria-label="Trocar a pedra da foto"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec luz" id="luz" aria-labelledby="t6">
     <div class="clarao" aria-hidden="true"></div>
     <div class="cab">
-      <p class="rotulo"><b>05</b> · O teste da luz</p>
+      <p class="rotulo"><b>06</b> · O teste da luz</p>
       <h2 id="t6">Segure e veja <em>o fogo.</em></h2>
     </div>
     <div aria-hidden="true"></div>
@@ -343,7 +403,7 @@ footer{padding:90px var(--pad) 40px;overflow:hidden;border-top:1px solid var(--l
 
   <section class="sec encomenda" id="encomenda" aria-labelledby="t7">
     <div>
-      <p class="rotulo"><b>06</b> · Encomenda</p>
+      <p class="rotulo"><b>07</b> · Encomenda</p>
       <h2 id="t7">Monte <em>a sua.</em></h2>
       <fieldset class="campo"><legend class="rotulo">A pedra</legend><div class="opcoes" data-enc-pedra></div></fieldset>
       <fieldset class="campo"><legend class="rotulo">A peça</legend>
@@ -372,7 +432,7 @@ footer{padding:90px var(--pad) 40px;overflow:hidden;border-top:1px solid var(--l
   <p class="nome-gigante" aria-hidden="true">FACETA</p>
   <div class="rodape">
     <span>Conceito fictício da <a href="https://wa.me/5511964650141" target="_blank" rel="noopener">GuDev</a> · Sites que vendem.</span>
-    <span>Pedras, cortes e luz feitos em código (Three.js). Nenhuma foto de banco.</span>
+    <span>Corte e luz feitos em código (Three.js), som sintetizado na hora. Fotos reais com licença livre, autores na seção 05.</span>
   </div>
 </footer>
 

@@ -16,7 +16,9 @@ html = html.replace('src="img/poster-desktop.webp"', 'src="%s"' % uri('img/poste
 html = re.sub(r'<meta property="og:image"[^>]*>\n', '', html)
 cena = ler('js/cena.js').decode().replace('</script', '<\\/script')
 main = ler('js/main.js').decode().replace('</script', '<\\/script')
-html = re.sub(r'<!--main-->[\s\S]*?<!--/main-->', lambda m: '<script>%s</script>\n<script>%s</script>' % (cena, main), html)
+fotos = {'img/fotos/' + f: uri('img/fotos/' + f) for f in sorted(os.listdir(os.path.join(aqui, 'img/fotos'))) if f.endswith('.webp')}
+mapa = '<script>window.__ASSET=%s</script>' % __import__('json').dumps(fotos)
+html = re.sub(r'<!--main-->[\s\S]*?<!--/main-->', lambda m: '%s\n<script>%s</script>\n<script>%s</script>' % (mapa, cena, main), html)
 saida = os.path.join(aqui, 'faceta-arquivo-unico.html')
 open(saida, 'w', encoding='utf-8').write(html)
 print('ok', saida, '%.2f MB' % (os.path.getsize(saida) / 1e6))

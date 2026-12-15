@@ -1,6 +1,9 @@
 // FACETA · roteiro da rolagem, interface e carregamento do 3D sob demanda.
 // Sem GSAP: o roteiro inteiro é uma função pura da posição de rolagem (estadoEm), então não precisa de timeline.
 
+import { som } from './som.js';
+import { FOTOS } from './fotos.js';
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const html = document.documentElement;
@@ -11,13 +14,13 @@ const asset = (p) => (window.__ASSET && window.__ASSET[p]) || p;
 
 // ── dados reais das pedras (valores de referência gemológica) ──
 const PEDRAS = [
-  { nome: 'Turmalina Paraíba', cor: '#35e0d2', origem: 'São José da Batalha, PB', ir: '1,62 – 1,64', disp: '0,017', mohs: '7 – 7,5',
+  { nome: 'Turmalina Paraíba', cor: '#35e0d2', nota: 880, origem: 'São José da Batalha, PB', ir: '1,62 – 1,64', disp: '0,017', mohs: '7 – 7,5',
     desc: 'O azul-esverdeado "neon" vem do cobre. Achada no sertão da Paraíba nos anos 1980, virou uma das pedras mais desejadas do mundo.' },
-  { nome: 'Topázio Imperial', cor: '#f08a3c', origem: 'Ouro Preto, MG', ir: '1,61 – 1,64', disp: '0,014', mohs: '8',
+  { nome: 'Topázio Imperial', cor: '#f08a3c', nota: 659, origem: 'Ouro Preto, MG', ir: '1,61 – 1,64', disp: '0,014', mohs: '8',
     desc: 'Do laranja ao rosado, é a pedra que fez fama em Ouro Preto. Dura e brilhante, aguenta o dia a dia num anel.' },
-  { nome: 'Ametista', cor: '#9b5cf0', origem: 'Ametista do Sul, RS', ir: '1,54 – 1,55', disp: '0,013', mohs: '7',
+  { nome: 'Ametista', cor: '#9b5cf0', nota: 587, origem: 'Ametista do Sul, RS', ir: '1,54 – 1,55', disp: '0,013', mohs: '7',
     desc: 'Quartzo roxo que cresce dentro de geodos no basalto do Sul. A cor vem do ferro e da radiação natural da rocha.' },
-  { nome: 'Esmeralda', cor: '#22b864', origem: 'Bahia e Minas Gerais', ir: '1,57 – 1,58', disp: '0,014', mohs: '7,5 – 8',
+  { nome: 'Esmeralda', cor: '#22b864', nota: 784, origem: 'Bahia e Minas Gerais', ir: '1,57 – 1,58', disp: '0,014', mohs: '7,5 – 8',
     desc: 'Berilo verde pelo cromo e pelo vanádio. As inclusões, que os lapidários chamam de "jardim", são a assinatura de cada uma.' },
 ];
 const PARTES = [
@@ -45,6 +48,8 @@ function estados() {
     anatA: E({ x: 0, y: m ? -0.15 : -0.12, s: m ? 1.0 : 1.75, tilt: 0.1, giroV: 0.06, gema: 1, corte: 1, diss: 1, pedra: 0 }),
     anatB: E({ x: 0, y: m ? -0.15 : -0.12, s: m ? 1.0 : 1.75, tilt: 0.1, giroV: 0.06, gema: 1, corte: 1, diss: 1, pedra: 0 }),
     pedras: E({ x: m ? 0 : X(0.350), y: m ? 0.58 : -0.05, s: m ? 0.95 : 1.55, tilt: 0.95, giroV: 0.3, gema: 1, corte: 1, diss: 1, pedra: 0 }),
+    pedrasSai: E({ x: 0, y: 2.6, s: 0.6, tilt: 0.95, giroV: 0.3, gema: 1, corte: 1, diss: 1, pedra: 0 }),
+    lupa: E({ x: m ? 0 : X(0.35), y: m ? -0.45 : 0, s: m ? 0.22 : 0.35, tilt: 1.1, giroV: 0.6, gema: 1, corte: 1, diss: 1, pedra: 0 }),
     luz: E({ x: 0, y: m ? 0.42 : 0.2, s: m ? 0.8 : 1.05, tilt: 1.0, giroV: 0.2, gema: 1, corte: 1, diss: 1, pedra: 0 }),
     enc: E({ x: m ? 0 : X(0.350), y: m ? 2.6 : 0, s: m ? 0.7 : 1.25, tilt: 0.9, giroV: 0.25, gema: 1, corte: 1, diss: 1, pedra: 0 }),
     fim: E({ x: 0, y: 3.2, s: 0.8, tilt: 0.9, gema: 1, corte: 1, diss: 1, pedra: 0 }),
@@ -57,7 +62,7 @@ function mede() {
   const vh = innerHeight, y = scrollY;
   const r = (id) => { const b = $(id).getBoundingClientRect(); return { top: b.top + y, h: b.height }; };
   const E = estados();
-  const br = r('#bruto'), co = r('#corte'), an = r('#anatomia'), pe = r('#pedras'), lu = r('#luz'), en = r('#encomenda');
+  const br = r('#bruto'), co = r('#corte'), an = r('#anatomia'), pe = r('#pedras'), lu = r('#luz'), en = r('#encomenda'), lp = r('#lupa');
   const centro = (s) => s.top + s.h / 2 - vh / 2;
   ancoras = [
     [0, E.heroi],
@@ -68,6 +73,10 @@ function mede() {
     [an.top, E.anatA],
     [an.top + an.h - vh, E.anatB],
     [movel() ? pe.top : centro(pe), E.pedras],
+    // celular: a gema sai por cima com a área de girar e só reaparece minúscula no centro do círculo da foto
+    ...(movel() ? [[pe.top + vh * 0.5, E.pedrasSai], [lp.top - vh * 0.7, { ...E.pedrasSai, s: 0.01 }], [lp.top - vh * 0.6, { ...E.lupa, s: 0.01 }]] : []),
+    [lp.top, E.lupa],
+    [lp.top + lp.h - vh, E.lupa],
     [centro(lu), E.luz],
     [en.top + Math.min(en.h, vh) / 2 - vh / 2, E.enc],
     [document.documentElement.scrollHeight - vh, E.fim],
@@ -131,12 +140,29 @@ if (matchMedia('(hover: none)').matches) $('[data-dica]').textContent = 'Role a 
 
 // ── nav ──
 const nav = $('#nav');
+// ── som: só liga com clique, a escolha fica guardada ──
+const botSom = $('[data-som]');
+function ligaSom(on) {
+  som.liga(on);
+  botSom.setAttribute('aria-pressed', on);
+  try { localStorage.setItem('faceta-som', on ? '1' : '0'); } catch {}
+  if (on) som.sino(PEDRAS[pedraAtual].nota, 0.12, 2);
+}
+botSom.addEventListener('click', () => ligaSom(!som.ligado));
+$('[data-convite-som]')?.addEventListener('click', () => ligaSom(true));
+try {
+  if (localStorage.getItem('faceta-som') === '1') {
+    const vai = () => { removeEventListener('pointerdown', vai); removeEventListener('keydown', vai); if (!som.ligado) ligaSom(true); };
+    addEventListener('pointerdown', vai); addEventListener('keydown', vai);
+  }
+} catch {}
+
 // ── textos por momento ──
 const passosBruto = $$('[data-passo-bruto]'), passosCorte = $$('[data-passo-corte]');
 const nCorte = $('[data-n-corte]'), nFac = $('[data-n-faceta]'), barra = $('[data-barra-corte]'), marcas = $$('.marcas-corte i');
 const hud = $('[data-hud]'), hudF = $('[data-hud-f]'), hudC = $('[data-hud-c]');
 const liga = (els, i) => els.forEach((e, k) => e.classList.toggle('on', k === i));
-let ultimo = -1;
+let ultimo = -1, cortesAnt = -1, pdAnt = 0, pcAtual = 0, pcVel = 0, pcLaco = 0;
 
 function rola() {
   const y = scrollY;
@@ -153,6 +179,12 @@ function rola() {
   nFac.textContent = String(fac).padStart(2, '0');
   barra.style.transform = `scaleX(${pc})`;
   marcas.forEach((m, i) => m.classList.toggle('on', i < cortes));
+  // som: cada corte novo estala; a casca esfarela; a gema soa como vidro
+  if (cortes > cortesAnt && cortesAnt >= 0) som.estalo(cortes);
+  cortesAnt = cortes;
+  if (pd > 0.25 && pdAnt <= 0.25) som.esfarela();
+  if (pd > 0.85 && pdAnt <= 0.85) { som.sino(PEDRAS[pedraAtual].nota, 0.24, 3.2); som.sino(PEDRAS[pedraAtual].nota * 1.5, 0.12, 2.6, 0.09); }
+  pdAnt = pd; pcAtual = pc;
   liga(passosCorte, pd > 0.15 ? 6 : pc <= 0.005 ? -1 : Math.min(5, Math.floor(pc * 6)));
   // hud: aparece do corte até a anatomia
   const dentro = y > medidas.corte[0] - innerHeight * 0.5 && y < medidas.anat[1];
@@ -160,12 +192,13 @@ function rola() {
   if (fac !== ultimo) { hudF.textContent = String(fac).padStart(2, '0'); hudC.textContent = cortes; ultimo = fac; }
   // anatomia
   progAnat = prog(y, medidas.anat);
+  lupaRola(y);
   // rodapé: reflexo correndo no nome
   const f = $('footer').getBoundingClientRect();
   nome.style.setProperty('--p', Math.min(1, Math.max(0, 1 - f.top / innerHeight)).toFixed(3));
 }
 const nome = $('.nome-gigante');
-let progAnat = 0;
+let progAnat = 0, anatAnt = -1;
 
 // ── anatomia: rótulos presos às partes da gema ──
 const rotulos = $('[data-rotulos]');
@@ -182,6 +215,7 @@ function desenhaRotulos() {
   if (!api) return;
   const m = movel(), W = innerWidth, H = innerHeight;
   const atual = Math.min(PARTES.length - 1, Math.floor((progAnat - 0.04) / 0.17));
+  if (atual !== anatAnt) { if (atual >= 0) som.tique(0.07, 2600 + atual * 220); anatAnt = atual; }
   const pts = PARTES.map((p) => api.projetar(p.p));
   const cx0 = pts[0][0];
   // computador: coluna esquerda e direita a 26% da largura do centro, com 96 px de folga entre caixas
@@ -239,6 +273,9 @@ function escolhe(i, daEncomenda) {
   $$('input', encPedra).forEach((r, k) => { r.checked = k === i; });
   html.style.setProperty('--acc', PEDRAS[i].cor);
   if (api) api.pedra(i);
+  if (!daEncomenda || som.ligado) som.sino(PEDRAS[i].nota, 0.16, 2.2);
+  trocaFoto(i);
+  $$('button', trocaPedra).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   // troca do MotionSites Aperture: sai pra cima .6 s, troca em 300 ms, entra de baixo
   clearTimeout(trocaT);
   if (reduz) { preencheFicha(i); } else {
@@ -271,6 +308,82 @@ area.addEventListener('pointermove', (e) => {
 const solta = () => { if (arr && api) api.girar(Math.max(-14, Math.min(14, arr.v))); arr = null; };
 area.addEventListener('pointerup', solta); area.addEventListener('pointercancel', solta);
 
+// ── na lupa: a foto real abre a partir da gema 3D e a lupa amplia a pedra de verdade ──
+const secLupa = $('#lupa'), foto = $('[data-foto]'), fotoImg = $('[data-foto-img]'), lente = $('[data-lente]'), credito = $('[data-credito]'), fotoNome = $('[data-foto-nome]'), fotoNota = $('[data-foto-nota]');
+let fotoLiberada = false, fotoPendente = null, lupaCobre = false, lupaP = 0, lx = 0.5, ly = 0.5, alvoX = 0.5, alvoY = 0.5, mexeu = 0, fotoAtual = -1, tFoto = 0;
+function trocaFoto(i) {
+  const f = FOTOS[i]; if (!f || i === fotoAtual) return;
+  fotoAtual = i;
+  const pinta = () => {
+    fotoImg.src = asset(f.src); fotoImg.alt = f.alt;
+    lente.style.backgroundImage = `url("${asset(f.src)}")`;
+    credito.innerHTML = f.credito; fotoNome.textContent = PEDRAS[i].nome; fotoNota.textContent = f.nota;
+    foto.style.setProperty('--fx', f.foco[0]); foto.style.setProperty('--fy', f.foco[1]);
+    alvoX = f.foco[0]; alvoY = f.foco[1];
+  };
+  if (!fotoLiberada) { fotoPendente = pinta; return; } // a foto só baixa quando a lupa chega perto (não disputa o LCP)
+  if (!foto.dataset.ok || reduz) { pinta(); foto.dataset.ok = 1; return; }
+  foto.classList.add('troca'); clearTimeout(tFoto);
+  tFoto = setTimeout(() => { pinta(); fotoImg.decode?.().catch(() => {}).finally(() => foto.classList.remove('troca')); }, 320);
+}
+function lupaRola(y) {
+  const r = secLupa.getBoundingClientRect();
+  lupaP = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+  const ab = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight));
+  // abre em círculo a partir de onde a gema estava (direita no computador, cima no celular)
+  const e = suave(ab);
+  secLupa.style.setProperty('--ab', e.toFixed(4));
+  // a foto é uma camada fixa: abre em círculo onde a gema está e, no fim, sobe junto com a seção
+  secLupa.classList.toggle('ativa', ab > 0 && r.bottom > 0);
+  foto.style.setProperty('--ty', Math.min(0, r.bottom - innerHeight).toFixed(1) + 'px');
+  secLupa.classList.toggle('aberta', ab > 0.98 && r.bottom > innerHeight * 0.4);
+  // foto cobrindo a tela inteira: o 3D atrás não precisa desenhar
+  const cobre = ab >= 1 && r.bottom > innerHeight;
+  if (cobre !== lupaCobre) { lupaCobre = cobre; api?.pausa(cobre || document.hidden); }
+}
+function lupaLaco(dt) {
+  if (!secLupa.classList.contains('aberta')) return;
+  // sem mexer: a lupa passeia sozinha pela pedra
+  if (performance.now() - mexeu > 2600 && !reduz) {
+    const t = performance.now() / 1000, f = FOTOS[fotoAtual] || { foco: [0.5, 0.5] };
+    alvoX = f.foco[0] + Math.cos(t * 0.5) * 0.12; alvoY = f.foco[1] + Math.sin(t * 0.73) * 0.1;
+  }
+  const b = rectFoto();
+  const z = movel() ? 2.4 : 2.8, L = lente.offsetWidth;
+  // a lupa nunca sai da tela (nem entra embaixo do texto no celular)
+  const cl = (v, a, c) => Math.min(Math.max(v, a), c);
+  const topo = movel() ? innerHeight * 0.42 : 90;
+  alvoX = cl(alvoX, (L * 0.55 - b.left) / b.width, (innerWidth - L * 0.6 - b.left) / b.width);
+  alvoY = cl(alvoY, (topo + L * 0.5 - b.top) / b.height, (innerHeight - L * 0.6 - b.top) / b.height);
+  const k = 1 - Math.exp(-dt * 9);
+  lx += (alvoX - lx) * k; ly += (alvoY - ly) * k;
+  const px = b.left + lx * b.width, py = b.top + ly * b.height;
+  lente.style.transform = `translate(${px - L / 2}px,${py - L / 2}px)`;
+  lente.style.backgroundSize = `${b.width * z}px ${b.height * z}px`;
+  lente.style.backgroundPosition = `${-(lx * b.width * z - L / 2)}px ${-(ly * b.height * z - L / 2)}px`;
+}
+// a foto usa object-fit: cover; aqui está o retângulo real do conteúdo na tela
+function rectFoto() {
+  const e = fotoImg.getBoundingClientRect(), w = fotoImg.naturalWidth || 4, h = fotoImg.naturalHeight || 3;
+  const k = Math.max(e.width / w, e.height / h), W = w * k, H = h * k;
+  const f = FOTOS[fotoAtual] || { foco: [0.5, 0.5] };
+  return { left: e.left + (e.width - W) * f.foco[0], top: e.top + (e.height - H) * f.foco[1], width: W, height: H };
+}
+const moveLupa = (e) => {
+  const b = rectFoto();
+  alvoX = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
+  alvoY = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+  mexeu = performance.now();
+};
+foto.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch' || e.buttons) moveLupa(e); });
+const trocaPedra = $('[data-troca-pedra]');
+PEDRAS.forEach((p, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', p.cor);
+  b.setAttribute('aria-label', 'Ver ' + p.nome); b.innerHTML = '<i aria-hidden="true"></i>';
+  b.addEventListener('click', () => escolhe(i)); trocaPedra.appendChild(b);
+});
+foto.addEventListener('pointerdown', (e) => { moveLupa(e); som.tique(0.05, 2200); });
+
 // ── teste da luz: segurar ──
 const segura = $('[data-segura]'), secLuz = $('#luz'), fogo = $('[data-fogo]'), explica = $('[data-explica]');
 let segurando = false, h = 0, vibrou = false;
@@ -294,7 +407,8 @@ function mensagem() {
   zap.href = `https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
   if (api) api.alvo({ quilate: quilateNorm() });
 }
-ct.addEventListener('input', mensagem);
+ct.addEventListener('input', () => { mensagem(); som.tique(0.05, 1800 + parseFloat(ct.value) * 500); });
+zap.addEventListener('click', () => { som.sino(988, 0.2, 2.4); som.sino(1318, 0.12, 2.4, 0.12); });
 $$('input[name=peca]').forEach((r) => r.addEventListener('change', mensagem));
 mensagem();
 
@@ -315,9 +429,16 @@ function laco(t) {
     fogo.textContent = Math.round(h * 100) + '%';
     segura.classList.toggle('acesa', h > 0.45);
     if (api) api.alvo({ luz: h, raios: h });
-    if (h >= 1 && !vibrou) { vibrou = true; explica.classList.add('on'); navigator.vibrate?.(18); }
+    if (h >= 1 && !vibrou) { vibrou = true; explica.classList.add('on'); navigator.vibrate?.(18); const n = PEDRAS[pedraAtual].nota; [1, 1.25, 1.5, 2].forEach((r, k) => som.sino(n * r, 0.14, 3.4, k * 0.07)); }
+    if (h < 0.2) vibrou = false;
+    som.brilho(h);
   }
   if (progAnat > 0 && progAnat < 1) desenhaRotulos();
+  // laser: volume pela velocidade do corte (suavizada)
+  const dv = Math.abs(pcAtual - pcLaco) / Math.max(dt, 0.001); pcLaco = pcAtual;
+  pcVel += (Math.min(1, dv * 1.6) - pcVel) * (1 - Math.exp(-dt * 10));
+  som.laser(pcAtual > 0 && pcAtual < 1 ? pcVel : 0, pcAtual);
+  lupaLaco(dt);
   requestAnimationFrame(laco);
 }
 
@@ -329,9 +450,15 @@ function inicia() {
   document.fonts?.ready.then(() => { mede(); rola(); });
   requestAnimationFrame(laco);
   // pausa o 3D quando a aba some
-  document.addEventListener('visibilitychange', () => api?.pausa(document.hidden));
+  document.addEventListener('visibilitychange', () => { api?.pausa(document.hidden || lupaCobre); som.pausa(document.hidden); });
   if (poster) { /* captura: congela o cursor no padrão */ }
-  window.__faceta = { estadoEm, ancoras: () => ancoras, api: () => api, info: () => api?.info() };
+  window.__faceta = { som, estadoEm, ancoras: () => ancoras, api: () => api, info: () => api?.info() };
 }
 inicia();
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { carrega3D(); o.disconnect(); } }, { rootMargin: '0px 0px 20% 0px' }).observe($('#luz'));
+new IntersectionObserver((es, o) => {
+  if (!es[0].isIntersecting) return;
+  fotoLiberada = true; o.disconnect();
+  if (fotoPendente) { fotoPendente(); foto.dataset.ok = 1; fotoPendente = null; }
+  FOTOS.forEach((f) => { const i = new Image(); i.src = asset(f.src); }); // as outras 3 já ficam prontas pra troca
+}, { rootMargin: '0px 0px 150% 0px' }).observe(secLupa);
