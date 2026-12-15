@@ -300,3 +300,8 @@ Só descrição, números e link (o vídeo não abre daqui; capa e transcrição
 - **One Page Love tem MCP grátis e sem chave** (`https://api.onepagelove.com/mcp`, ferramentas `search_inspiration` com filtros de cor/estilo/tecnologia e `search_sections`). Testado com color=dark, style=3d: premotio, wowww.art, mathiasadolfsson.dev, duocase.lol, Swash, congrue.ai. **Não está no `.mcp.json`** (pedir ok do Davi pra ligar).
 - Pinterest (pasta "uyyy" do Davi): estátuas de mármore e asas cromadas. O gosto dele é clássico + cromo: virou o cromo do "Gu".
 - MotionSites **Norro** (`curved-reel`, grátis): parede curva de vídeos; os números viraram o rolo dos trabalhos. `cast-and-render` (3D) não abriu ("Could not load this prompt").
+
+## Joalheria / pedras (15/12/2026, FACETA)
+- Profitize **Lavri** (pedra lapidada por um fio de luz na rolagem; feita com par de imagens, a FACETA fez em 3D) e **Corda** (vista explodida com rótulos). Sem gastar cópia (semana zerada até 16/12).
+- MotionSites **Aperture** (`camera-shop`, grátis, prompt lido): suavização `1 − e^(−dt·11)`, curvas `.16,1,.3,1` e `.77,0,.18,1`, troca de título (sai −108% em 0,6 s, troca em 300 ms, entra +108%, 70 ms entre blocos), barra 84 → 70 px. Joias premium vistas só pela miniatura: Halvane (`diamond-journey`), Aurel (`gold-rings`).
+- Originkit `originkit_sugerir.py joalheria`: **Single Clear Faceted** (gema por planos com refração por canal) e **Refract Gem** (perfil de lapidação girado, 3 índices). Recriados do zero no shader da FACETA.

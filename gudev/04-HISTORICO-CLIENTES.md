@@ -274,3 +274,6 @@ Ateliê de cerâmica fictício (pedido "faça um site com tudo o que você sabe,
 - Logo da GuDev em 3D (Gu cromo, Dev laranja anodizado, `_` aceso), rolo curvo com Katraka, Andrade e Péçaí (clientes) + 911, Oleira, Curva, NØR e Sola (rotulados "Conceito"), serviços sem preço, painel com medidas ao vivo, laboratório da peça.
 - Lighthouse (local, com rede e CPU simuladas): celular 89 a 94 / 100 / 100 / 100; computador 99 a 100 / 100 / 100 / 100. axe: 0 violações em 390, 430, 768, 1024, 1440 e 1920. Evidências em `qa/`.
 - **Não é o site oficial** (decidir com o Gu se vira). Falta ver no celular de verdade.
+
+## FACETA · lapidação brasileira (conceito, 15/12/2026) · nunca case
+Teste de capacidade do `CLAUDE-ULTIMATE` pedido pelo Davi. Ateliê **fictício**; mensagem vai pro WhatsApp da GuDev. `sites/faceta/` (README, DIRECAO com os 5 papéis, AUDITORIA). Celular: https://claude.ai/artifact/DgxJqnEy8hZURMHn1y5saF. Lighthouse celular 99/100/100/100 (LCP 2,0 s), computador 100 x4, axe 0. Falta o Davi ver no celular.
