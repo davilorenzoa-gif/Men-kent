@@ -138,8 +138,8 @@
 .abre img{width:100%;height:100%;object-fit:cover;display:block}
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8mm}
 .tapiocas .abre{height:calc(48mm + var(--f)*22mm)}
-.doces .conteudo{display:grid;grid-template-columns:112mm minmax(0,1fr);gap:7mm;align-items:center}
-.doces .abre{aspect-ratio:1830/2708;margin:0;position:relative}
+.doces .conteudo{display:grid;grid-template-columns:78mm minmax(0,1fr);gap:8mm;align-items:center}
+.doces .abre{aspect-ratio:3/4;margin:0;position:relative}
 .doces .lin{padding:calc(2mm + var(--f)*3.4mm) 0}
 .doces .lin b{font-size:13pt}
 .doces .lin .d{font-size:9pt}
@@ -182,6 +182,14 @@
 .costas .chamada em{font-style:normal;color:var(--banana)}
 .costas .unidades{top:206mm}
 .costas .slogan{position:absolute;left:0;right:0;top:252mm;text-align:center;font:400 22pt/1 "Yellowtail",cursive;color:#FF8FC4;transform:rotate(-2deg)}
+/* contracapa: QR do Instagram */
+.costas .qrs{position:absolute;left:0;right:0;top:262mm;display:flex;justify-content:center;gap:10mm}
+.costas .qr{display:flex;align-items:center;gap:3.5mm;background:#fff;border-radius:3mm;padding:2.2mm 4mm 2.2mm 2.2mm;color:#2b0a33}
+.costas .qr svg{width:22mm;height:22mm;display:block}
+.costas .qr span{font:700 9pt/1.15 var(--t);text-transform:uppercase;letter-spacing:.04em}
+.costas .qr b{display:block;font:900 13pt/1.1 var(--t);text-transform:none;letter-spacing:0;color:#7a1f8f}
+.avulso{max-width:210mm;margin:10mm auto 2mm;font:700 11pt/1.2 sans-serif;color:#fff;text-align:center}
+@media print{.avulso{display:none}}
 .costas .insta{position:absolute;left:0;right:0;top:266mm;text-align:center;font:900 15pt/1 var(--t);letter-spacing:.06em;color:#fff}
 </style>
 </head>
@@ -213,6 +221,7 @@ function ph(f,extra){ var cut=/^(g|s|t|x)-/.test(f); return '<div class="ph'+(cu
 function hc(i,largo,resumo){ return '<div class="hc'+(largo?' largo':'')+'">'+ph(i.foto)+'<div class="tx"><h3>'+esc(i.nome)+'</h3>'+(resumo&&i.resumo?'<span class="resumo">'+esc(i.resumo)+'</span>':'')+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+preco(i.preco)+'</div></div>'; }
 function card(i){ return '<div class="card">'+ph(i.foto,preco(i.preco))+'<h3>'+esc(i.nome)+'</h3>'+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+'</div>'; }
 function copo(h){ var w=h*0.78; return '<svg width="'+w+'mm" height="'+h+'mm" viewBox="0 0 78 100" aria-hidden="true"><path d="M8 16 L70 16 L62 95 Q61 99 57 99 L21 99 Q17 99 16 95 Z" fill="currentColor"/><path d="M3 9 Q3 5 7 5 L71 5 Q75 5 75 9 L75 16 L3 16 Z" fill="#FFD23F"/></svg>'; }
+var QR_INSTA='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#2b0a33" d="M2 2.5h7m1 0h2m3 0h1m4 0h3m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m4 0h3m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h2m3 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m3 0h1m2 0h2m-19 1h1m1 0h2m1 0h3m4 0h2m2 0h3m3 0h1m2 0h1m1 0h2m-27 1h1m1 0h1m2 0h1m2 0h1m1 0h2m2 0h9m3 0h1m-29 1h2m1 0h4m1 0h1m1 0h2m1 0h1m2 0h3m3 0h3m1 0h2m-28 1h2m7 0h2m4 0h2m1 0h2m1 0h4m3 0h1m-28 1h4m1 0h2m3 0h1m2 0h2m1 0h2m6 0h2m-25 1h2m3 0h2m3 0h1m1 0h3m2 0h1m2 0h2m2 0h3m-27 1h2m1 0h6m2 0h1m3 0h3m1 0h1m1 0h2m1 0h3m-28 1h2m2 0h1m3 0h1m4 0h3m2 0h1m1 0h4m2 0h1m-28 1h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m3 0h1m2 0h1m2 0h2m1 0h1m-26 1h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m4 0h2m1 0h1m1 0h3m-28 1h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m1 0h2m1 0h1m2 0h1m-22 1h1m1 0h1m2 0h1m2 0h2m2 0h3m1 0h2m3 0h1m-26 1h1m1 0h2m1 0h5m1 0h3m2 0h10m-19 1h2m1 0h2m3 0h1m3 0h1m3 0h5m-29 1h7m1 0h2m1 0h1m2 0h1m1 0h5m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m3 0h3m2 0h1m1 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h7m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h2m2 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-28 1h7m1 0h1m4 0h1m2 0h1m1 0h3m4 0h1m1 0h1"/></svg>';
 function acha(lista,nome){ return lista.filter(function(i){ return i.nome===nome; })[0]; }
 
 function render(D){
@@ -229,7 +238,7 @@ function render(D){
 
   /* 2 · monte seu açaí */
   var M=D.monte, mousse=[acha(C.complementos,'Mousse de morango'),acha(C.complementos,'Mousse de maracujá')];
-  n++; P.push(pagina('t-acai monte', topo('Monte seu <em>açaí</em>','Escolha o tamanho e a linha. O resto já vem no copo.')+
+  n++; P.push(pagina('t-acai monte', topo('Monte seu <em>açaí</em>','Escolha o tamanho e a linha.')+
     '<div class="conteudo">'+
       '<div class="tab">'+
         '<div><span class="etiqueta"><span class="n">1</span>Escolha o tamanho</span><br><span class="etiqueta"><span class="n">2</span>Escolha a linha</span></div>'+
@@ -242,7 +251,7 @@ function render(D){
       '</div>'+
       '<div class="baixo">'+
         '<div class="caixa vem"><img class="tigela" src="'+foto('f-tigela-granola')+'" alt=""><div>'+
-          '<span class="etiqueta"><span class="n">3</span>Já vem no copo</span>'+
+          '<span class="etiqueta"><span class="n">3</span>O que já vem</span>'+
           '<p class="frase">'+M.acompanha+'.</p>'+
           '<div class="mini">'+ic({nome:'Banana'},1)+'<span class="ou">+</span>'+ic({nome:'Granola'},1)+'<span class="ou">ou</span>'+ic({nome:'Sucrilhos'},1)+'</div>'+
         '</div></div>'+
@@ -254,7 +263,7 @@ function render(D){
     '</div>', n));
 
   /* 3 · complementos: uma foto de cada */
-  n++; P.push(pagina('t-banana compl', topo('<em>Complementos</em>','Não sabe o nome? É só apontar a foto. Cada complemento soma ao valor do seu açaí.')+
+  n++; P.push(pagina('t-banana compl', topo('<em>Complementos</em>','Imagens meramente ilustrativas.')+
     '<div class="conteudo">'+
       '<div class="grupo">'+sec('Frutas')+icones(C.frutas,9)+'</div>'+
       '<div class="grupo">'+sec('Especiais','cremes, chocolates e coberturas')+icones(C.especiais,6)+'</div>'+
@@ -268,8 +277,9 @@ function render(D){
 
   /* 5 · açaí por todos os cantos */
   var K=D.cantos;
-  n++; P.push(pagina('t-lilas cantos', topo('Açaí por <em>todos os cantos</em>','Copos montados em camadas.')+
-    '<div class="conteudo"><div class="hz">'+K.map(function(i,k){ return hc(i,k===K.length-1&&K.length%2,1); }).join('')+'</div></div>', n));
+  /* arquivo separado (pedido de 16/12): fora do cardápio; ?so-cantos gera só ela; na prévia vem no fim */
+  var CANTOS=pagina('t-lilas cantos', topo('Açaí por <em>todos os cantos</em>','Copos montados em camadas.')+
+    '<div class="conteudo"><div class="hz">'+K.map(function(i,k){ return hc(i,k===K.length-1&&K.length%2,1); }).join('')+'</div></div>', 1);
 
   /* 6 · supremo e taças */
   n++; P.push(pagina('t-uva supremo', topo('Supremos e <em>taças</em>')+
@@ -279,16 +289,16 @@ function render(D){
       '<div class="cards tacas">'+D.tacas.map(card).join('')+'</div></div>', n));
 
   /* 7 · barca: como funciona */
-  var B=D.barca, b3=B.itens[2].match(/^(.*?) e (\d+ complementos)$/);
-  n++; P.push(pagina('t-palma barca', topo('Açaí na <em>barca</em>',B.medida+' · '+B.serve.toLowerCase())+
+  var B=D.barca;
+  n++; P.push(pagina('t-palma barca', topo('Açaí na <em>barca</em>',B.frase+'.')+
     '<div class="conteudo"><div class="foto"><img src="'+foto(B.foto)+'" alt="Açaí na barca"></div><div class="lado">'+
       '<div class="passos">'+
         '<div class="passo"><span class="n">1</span><div><h3>Escolha a base</h3><p>'+B.itens[0]+'.</p></div></div>'+
         '<div class="passo"><span class="n">2</span><div><h3>Já vem com</h3><p>'+B.itens[1]+'.</p></div></div>'+
-        '<div class="passo"><span class="n">3</span><div><h3>Escolha '+b3[2]+'</h3><p>Veja todos com foto na página 03.</p><div class="mini">'+['Morango','Uva','Kiwi','Manga','Granola','Leite em pó'].map(function(x){return ic({nome:x},true);}).join('')+'</div></div></div>'+
-        '<div class="passo"><span class="n">4</span><div><h3>Leva também</h3><p>'+b3[1]+'.</p></div></div>'+
+        '<div class="passo"><span class="n">3</span><div><h3>Escolha os complementos</h3><p>'+B.escolha+'. Veja todos com foto na página 03.</p><div class="mini">'+[['Morango','Uva','Kiwi'],['Nutella','Creme de avelã'],['Granola','Leite em pó']].map(function(g){ return g.map(function(x){return ic({nome:x},true);}).join(''); }).join('')+'</div></div></div>'+
+        '<div class="passo"><span class="n">4</span><div><h3>Leva também</h3><p>'+B.itens[2]+'.</p></div></div>'+
       '</div>'+
-      '<div class="total"><div class="selo"><div><small>R$</small>'+B.preco+'</div></div><p><b>'+B.nome+'</b>'+B.medida+', um tamanho só.<br>'+B.serve+'.</p></div>'+
+      '<div class="total"><div class="selo"><div><small>R$</small>'+B.preco+'</div></div><p><b>'+B.nome+'</b>'+B.frase+'.</p></div>'+
     '</div></div>', n));
 
   /* 8 · pra levar */
@@ -365,8 +375,11 @@ function render(D){
     '<div class="copo"><img src="'+foto('f-copo-morango')+'" alt=""></div>'+
     '<div class="selo-logo"><img src="'+LOGO+'" alt="Péçaí"></div>'+
     '<p class="chamada">Na loja, faça seu pedido <em>no caixa</em></p>'+unidades()+
-    '<p class="slogan">Sabor o ano inteiro</p><p class="insta">'+D.instagram+'</p>'));
+    '<div class="qrs"><div class="qr">'+QR_INSTA+'<span>Siga no Instagram<b>'+D.instagram+'</b></span></div></div>'+
+    '<p class="slogan">Sabor o ano inteiro</p>'));
 
+  if(location.search.indexOf('so-cantos')>=0) P=[CANTOS];
+  else if(window.ARQ) P.push('<p class="avulso">Arquivo separado (impresso à parte)</p>'+CANTOS);
   document.getElementById('paginas').innerHTML=P.join('');
   palmas();
   (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ Promise.all([].map.call(document.images,function(im){ return im.complete?0:new Promise(function(r){im.onload=im.onerror=r;}); })).then(encaixa); });
