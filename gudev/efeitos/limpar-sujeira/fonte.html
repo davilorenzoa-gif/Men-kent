@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limpar a sujeira · efeito GuDev</title>
+<!--
+  Limpar a sujeira · GuDev (16/12/2026). Recriado do zero a partir do reel "3d vacuum simulator" (Spline,
+  poeira que some por onde o aspirador passa). Aqui é 2D (canvas), leve no celular: o dedo/mouse lava a foto,
+  com espuma, gotas, contador de "% limpo" e brilho no fim. Bom pra lava-rápido, estética automotiva,
+  limpeza, dedetização, polimento, dentista (dente), limpeza de pele, vidraçaria, lavanderia (tênis).
+  ===== TROQUE AQUI: FOTO (data URL), TEXTO_SUJO, cores da sujeira e textos do fim. =====
+-->
+<style>
+:root{--fundo:#0b0b0d;--tinta:#f3efe8;--suave:#a29d95;--acento:#e8453c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--fundo);color:var(--tinta);font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.palco{position:fixed;inset:0;touch-action:none;cursor:none}
+.palco img,.palco canvas{position:absolute;display:block}
+#parts{inset:0;width:100%;height:100%;pointer-events:none}
+#brilho{position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.08) 54%,transparent 62%);background-size:250% 100%;background-position:120% 0}
+#brilho.vai{animation:brilho 1.6s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes brilho{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-30% 0}}
+header{position:fixed;left:0;right:0;top:0;padding:20px clamp(18px,4vw,44px);display:flex;justify-content:space-between;align-items:baseline;z-index:3;pointer-events:none}
+header b{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.medidor{position:fixed;left:clamp(18px,4vw,44px);bottom:clamp(20px,5vh,44px);z-index:3;pointer-events:none}
+.medidor .n{font-size:clamp(56px,9vw,120px);font-weight:300;line-height:.85;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.medidor .n small{font-size:.35em;letter-spacing:0;margin-left:.1em;color:var(--suave)}
+.medidor .r{font-size:13px;color:var(--suave);margin-top:8px}
+.barra{width:min(260px,60vw);height:2px;background:rgba(255,255,255,.15);margin-top:12px;overflow:hidden}
+.barra i{display:block;height:100%;width:100%;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.dica{position:fixed;left:50%;top:50%;z-index:3;pointer-events:none;transform:translate(-50%,-50%);text-align:center;font-size:14px;transition:opacity .5s}
+.dica .mao{width:58px;height:58px;border:1.5px solid var(--tinta);border-radius:50%;margin:0 auto 12px;animation:esfrega 1.6s ease-in-out infinite}
+@keyframes esfrega{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}
+.dica.some{opacity:0}
+.fim{position:fixed;right:clamp(18px,4vw,44px);bottom:clamp(20px,5vh,44px);z-index:3;text-align:right;opacity:0;transform:translateY(14px);transition:opacity .6s .5s,transform .8s .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.fim.on{opacity:1;transform:none;pointer-events:auto}
+.fim h2{font-size:clamp(26px,3.4vw,44px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-bottom:14px}
+.fim button{font:inherit;color:var(--tinta);background:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:11px 20px;cursor:pointer}
+.fim button:hover{background:var(--tinta);color:var(--fundo)}
+#cursor{position:fixed;z-index:4;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);pointer-events:none;left:0;top:0;opacity:0;transition:opacity .3s,width .2s,height .2s}
+@media (hover:none){#cursor{display:none}.palco{cursor:auto}}
+@media (max-width:700px){.fim{left:18px;right:18px;text-align:left;bottom:150px}}
+@media (prefers-reduced-motion:reduce){.dica .mao{animation:none}}
+</style>
+</head>
+<body>
+<header><b>Lava aqui</b><span style="font-size:12px;color:var(--suave)">arraste pra limpar</span></header>
+<div class="palco" id="palco">
+  <img id="foto" alt="Porsche 911 vermelho no estúdio" src="__FOTO__">
+  <canvas id="suj" aria-hidden="true"></canvas>
+  <div id="brilho"></div>
+  <canvas id="parts" aria-hidden="true"></canvas>
+</div>
+<div class="dica" id="dica"><div class="mao"></div>Arraste pra lavar</div>
+<div class="medidor" aria-live="polite"><div class="n"><span id="pct">0</span><small>%</small></div><div class="r" id="rot">limpo</div><div class="barra"><i id="bar"></i></div></div>
+<div class="fim" id="fim"><h2>Brilhando.<br>Agora é com a gente.</h2><button id="denovo">Sujar de novo</button></div>
+<div id="cursor"></div>
+<script>
+(() => {
+// ===== TROQUE AQUI =====
+const TEXTO_SUJO = 'LAVE-ME';
+const SUJ = { base: [92, 72, 48], escuro: [52, 38, 24], claro: [150, 128, 96] }; // barro
+const META = 0.8;               // fração limpa que conta como "pronto"
+const PINCEL = () => Math.max(34, Math.min(innerWidth, innerHeight) * 0.075);
+// =======================
+const palco = document.getElementById('palco'), foto = document.getElementById('foto');
+const suj = document.getElementById('suj'), sx = suj.getContext('2d', { willReadFrequently: true });
+const parts = document.getElementById('parts'), px = parts.getContext('2d');
+const brilho = document.getElementById('brilho'), cur = document.getElementById('cursor');
+const pctEl = document.getElementById('pct'), bar = document.getElementById('bar'), dica = document.getElementById('dica'), fim = document.getElementById('fim');
+const dpr = Math.min(devicePixelRatio || 1, 2);
+let R = { x: 0, y: 0, w: 0, h: 0 }, pronto = false, acabou = false;
+
+function encaixe() {
+  const W = innerWidth, H = innerHeight, ar = foto.naturalWidth / foto.naturalHeight || 16 / 9;
+  // computador: cobre a tela; celular em pé: o carro (~72% da largura da foto) ocupa a tela toda
+  let w = W / H > ar ? W : H * ar;
+  if (W < H) w = W / 0.74;
+  const h = w / ar;
+  R = { w, h, x: (W - w) / 2, y: (H - h) / 2 - (W < H ? H * 0.06 : 0) };
+  for (const el of [foto, suj, brilho]) Object.assign(el.style, { left: R.x + 'px', top: R.y + 'px', width: w + 'px', height: h + 'px' });
+  parts.width = W * dpr; parts.height = H * dpr; px.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+// sujeira procedural: ruído em camadas + respingos + escorridos + "LAVE-ME" escrito no pó
+function ruido(w, h, cel) {
+  const c = document.createElement('canvas'); c.width = Math.ceil(w / cel) + 1; c.height = Math.ceil(h / cel) + 1;
+  const x = c.getContext('2d'), d = x.createImageData(c.width, c.height);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); return c;
+}
+function sujar() {
+  const w = Math.round(R.w * dpr), h = Math.round(R.h * dpr);
+  suj.width = w; suj.height = h; sx.setTransform(1, 0, 0, 1, 0, 0);
+  sx.globalCompositeOperation = 'source-over';
+  const [br, bg, bb] = SUJ.base;
+  // mais barro embaixo (onde a roda joga), poeira fina em cima: o carro aparece sujo, não some
+  const gv = sx.createLinearGradient(0, 0, 0, h);
+  gv.addColorStop(0, `rgba(${br},${bg},${bb},.5)`); gv.addColorStop(.55, `rgba(${br},${bg},${bb},.62)`); gv.addColorStop(1, `rgba(${br},${bg},${bb},.86)`);
+  sx.fillStyle = gv; sx.fillRect(0, 0, w, h);
+  // manchas grandes e pequenas (ruído ampliado = nuvens)
+  sx.imageSmoothingEnabled = true;
+  for (const [cel, a, comp] of [[w / 9, .3, 'multiply'], [w / 30, .22, 'overlay'], [3 * dpr, .14, 'overlay']]) {
+    sx.globalAlpha = a; sx.globalCompositeOperation = comp; sx.drawImage(ruido(w, h, cel), 0, 0, w + cel, h + cel);
+  }
+  sx.globalAlpha = 1; sx.globalCompositeOperation = 'source-over';
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  // respingos de barro
+  for (let i = 0; i < 260; i++) {
+    const r = rnd(1, 9) * dpr * (Math.random() < .08 ? 3 : 1), [er, eg, eb] = Math.random() < .5 ? SUJ.escuro : SUJ.claro;
+    sx.fillStyle = `rgba(${er},${eg},${eb},${rnd(.25, .7)})`;
+    sx.beginPath(); sx.arc(rnd(0, w), rnd(h * .25, h), r, 0, 7); sx.fill();
+  }
+  // escorridos de chuva (limpam um pouco a poeira)
+  sx.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 46; i++) {
+    const x0 = rnd(0, w), y0 = rnd(0, h * .5), L = rnd(h * .08, h * .35);
+    const g = sx.createLinearGradient(0, y0, 0, y0 + L); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.3, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    sx.strokeStyle = g; sx.lineWidth = rnd(1, 3.5) * dpr; sx.beginPath(); sx.moveTo(x0, y0);
+    sx.bezierCurveTo(x0 + rnd(-6, 6), y0 + L * .3, x0 + rnd(-8, 8), y0 + L * .7, x0 + rnd(-5, 5), y0 + L); sx.stroke();
+  }
+  // texto escrito com o dedo no pó: o traço LIMPA a poeira (destination-out), ponta redonda
+  if (TEXTO_SUJO) {
+    sx.save(); sx.globalCompositeOperation = 'destination-out';
+    sx.translate(w * .5, h * .3); sx.rotate(-.05);
+    sx.font = `500 ${Math.round(Math.min(w * .075, h * .13))}px "Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",ui-rounded,system-ui,sans-serif`;
+    sx.textAlign = 'center'; sx.textBaseline = 'middle'; sx.lineJoin = sx.lineCap = 'round';
+    sx.lineWidth = Math.max(4, w * .007); sx.strokeStyle = 'rgba(0,0,0,.85)'; sx.strokeText(TEXTO_SUJO, 0, 0);
+    sx.restore();
+  }
+  sx.globalCompositeOperation = 'source-over';
+  pronto = acabou = false; mostrarPct(0);
+  brilho.classList.remove('vai'); fim.classList.remove('on'); dica.classList.remove('some');
+  suj.style.transition = 'none'; suj.style.opacity = 1;
+}
+
+// lavar: pincel macio que apaga + partículas
+const gotas = [];
+let ultimo = null, contaTimer = 0;
+function lavar(x, y) {
+  const lx = (x - R.x) * dpr, ly = (y - R.y) * dpr, r = PINCEL() * dpr;
+  const pontos = [];
+  if (ultimo) { const dx = lx - ultimo[0], dy = ly - ultimo[1], d = Math.hypot(dx, dy), n = Math.max(1, Math.ceil(d / (r * .25))); for (let i = 1; i <= n; i++) pontos.push([ultimo[0] + dx * i / n, ultimo[1] + dy * i / n]); }
+  else pontos.push([lx, ly]);
+  sx.globalCompositeOperation = 'destination-out';
+  for (const [a, b] of pontos) {
+    const g = sx.createRadialGradient(a, b, 0, a, b, r); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.6, 'rgba(0,0,0,.3)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    sx.fillStyle = g; sx.beginPath(); sx.arc(a, b, r, 0, 7); sx.fill();
+  }
+  sx.globalCompositeOperation = 'source-over';
+  const vel = ultimo ? Math.hypot(lx - ultimo[0], ly - ultimo[1]) / dpr : 0;
+  ultimo = [lx, ly];
+  // espuma (bolhas brancas) e respingos de barro
+  const n = Math.min(6, 1 + vel / 10);
+  for (let i = 0; i < n; i++) {
+    const esp = Math.random() < .55, ang = Math.random() * 6.28, rr = Math.random() * PINCEL() * .8;
+    gotas.push({ x: x + Math.cos(ang) * rr, y: y + Math.sin(ang) * rr, vx: (Math.random() - .5) * (esp ? .6 : 3), vy: esp ? -Math.random() * .6 : -Math.random() * 2.5, r: esp ? 2 + Math.random() * 5 : 1 + Math.random() * 2.5, v: 1, esp });
+  }
+  if (gotas.length > 400) gotas.splice(0, gotas.length - 400);
+  clearTimeout(contaTimer); contaTimer = setTimeout(medir, 120);
+}
+function medir() {
+  // amostra a sujeira em grade (barato): fração com alfa baixo = limpo
+  const w = suj.width, h = suj.height, d = sx.getImageData(0, 0, w, h).data;
+  let limpo = 0, tot = 0;
+  const p = Math.max(4, Math.round(w / 140));
+  // só conta o que aparece na tela (no celular a foto passa das bordas)
+  const x0 = Math.max(0, Math.round(-R.x * dpr)), x1 = Math.min(w, Math.round((innerWidth - R.x) * dpr));
+  const y0 = Math.max(0, Math.round(-R.y * dpr)), y1 = Math.min(h, Math.round((innerHeight - R.y) * dpr));
+  for (let y = y0; y < y1; y += p) for (let x = x0; x < x1; x += p) { tot++; if (d[(y * w + x) * 4 + 3] < 60) limpo++; }
+  const f = limpo / tot; mostrarPct(f);
+  if (f >= META && !acabou) terminar();
+}
+function mostrarPct(f) { const p = Math.min(100, Math.round(f / META * 100)); pctEl.textContent = p; bar.style.transform = `scaleX(${p / 100})`; }
+function terminar() {
+  acabou = true; mostrarPct(META);
+  suj.style.transition = 'opacity 1s'; suj.style.opacity = 0;
+  setTimeout(() => brilho.classList.add('vai'), 350);
+  fim.classList.add('on'); document.getElementById('rot').textContent = 'limpo. Brilhando.';
+}
+document.getElementById('denovo').addEventListener('click', () => { document.getElementById('rot').textContent = 'limpo'; sujar(); });
+
+let arrastando = false;
+palco.addEventListener('pointerdown', (e) => { arrastando = true; ultimo = null; palco.setPointerCapture(e.pointerId); dica.classList.add('some'); if (!acabou) lavar(e.clientX, e.clientY); });
+palco.addEventListener('pointermove', (e) => {
+  cur.style.opacity = 1; cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+  const s = PINCEL() * 2; cur.style.width = cur.style.height = s + 'px'; cur.style.margin = `${-s / 2}px 0 0 ${-s / 2}px`;
+  // no computador lava só de passar o mouse (como o aspirador); no toque, arrastando
+  if ((arrastando || e.pointerType === 'mouse') && !acabou) { dica.classList.add('some'); lavar(e.clientX, e.clientY); }
+});
+const solta = () => { arrastando = false; ultimo = null; };
+palco.addEventListener('pointerup', solta); palco.addEventListener('pointercancel', solta); palco.addEventListener('pointerleave', () => { solta(); cur.style.opacity = 0; });
+
+function quadro() {
+  px.clearRect(0, 0, innerWidth, innerHeight);
+  for (const g of gotas) {
+    g.x += g.vx; g.y += g.vy; g.vy += g.esp ? -.01 : .12; g.v -= g.esp ? .012 : .025;
+    if (g.v <= 0) continue;
+    px.globalAlpha = Math.max(0, g.v);
+    if (g.esp) { px.strokeStyle = 'rgba(255,255,255,.85)'; px.lineWidth = 1; px.beginPath(); px.arc(g.x, g.y, g.r, 0, 7); px.stroke(); px.fillStyle = 'rgba(255,255,255,.12)'; px.fill(); }
+    else { px.fillStyle = `rgb(${SUJ.escuro})`; px.beginPath(); px.arc(g.x, g.y, g.r, 0, 7); px.fill(); }
+  }
+  px.globalAlpha = 1;
+  for (let i = gotas.length - 1; i >= 0; i--) if (gotas[i].v <= 0) gotas.splice(i, 1);
+  requestAnimationFrame(quadro);
+}
+function iniciar() { encaixe(); sujar(); quadro(); }
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { encaixe(); sujar(); }, 200); });
+if (foto.complete && foto.naturalWidth) iniciar(); else foto.addEventListener('load', iniciar);
+})();
+</script>
+</body>
+</html>

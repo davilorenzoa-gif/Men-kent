@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matéria Viva · efeito GuDev</title>
+<style>
+:root{--fundo:#b9c6cf;--tinta:#1d252c;--suave:#4c5a66}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+body{background:var(--fundo);color:var(--tinta);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.pronto #cena{opacity:1}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;padding:22px clamp(18px,4vw,48px);z-index:2;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+header b{font-weight:600}
+.lista{position:fixed;left:clamp(18px,4vw,48px);bottom:clamp(22px,6vh,56px);z-index:2;list-style:none;padding:0}
+.lista li{font-size:clamp(13px,1.3vw,15px);color:var(--suave);opacity:.55;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);transform:translateX(0)}
+.lista li.on{opacity:1;color:var(--tinta);transform:translateX(10px)}
+.lista li span{display:inline-block;width:2.4em;font-variant-numeric:tabular-nums}
+.contador{position:fixed;right:clamp(18px,4vw,48px);bottom:clamp(18px,5vh,48px);z-index:2;font-size:clamp(64px,11vw,150px);line-height:.8;font-weight:300;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.nota{position:fixed;right:clamp(18px,4vw,48px);top:72px;z-index:2;max-width:260px;text-align:right;font-size:13px;color:var(--suave)}
+.nota p{display:none}.nota p.on{display:block}
+.trilho{height:500vh}
+@media (max-width:700px){.nota{top:auto;bottom:150px;left:18px;right:18px;max-width:none;text-align:left}.lista{bottom:22px}}
+@media (prefers-reduced-motion:reduce){#cena{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="cena" aria-label="Peça 3D que troca de matéria conforme a rolagem"></canvas>
+<header><b>Matéria Viva</b><span>role ↓</span></header>
+<ol class="lista">
+  <li data-etapa><span>01</span>Vidro</li>
+  <li data-etapa><span>02</span>Cromo</li>
+  <li data-etapa><span>03</span>Laca preta</li>
+  <li data-etapa><span>04</span>Metal jateado</li>
+  <li data-etapa><span>05</span>Cerâmica</li>
+</ol>
+<div class="nota">
+  <p data-etapa>Perfumaria, ótica, água, skincare.</p>
+  <p data-etapa>Automotivo, relojoaria, moto.</p>
+  <p data-etapa>Barbearia premium, bar, piano.</p>
+  <p data-etapa>Oficina, ferramenta, construção.</p>
+  <p data-etapa>Clínica, arquitetura, café, cerâmica.</p>
+</div>
+<div class="contador" id="cont">01</div>
+<div class="trilho"></div>
+<script>/*APP*/</script>
+</body>
+</html>
