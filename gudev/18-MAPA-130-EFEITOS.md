@@ -88,7 +88,7 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 | 64 | Product Assembly Animation | ✅ | Reis e Reis (piso se monta), Comal (taco se monta) |
 | 65 | Floating 3D Object | ✅ | CURVA (grãos), Soda (lata) |
 | 66 | 3D Orbit Camera | ✅ | AUREON, 911 3.0 |
-| 67 | Material Color Morph | ✅ | 911 3.1 (Cores), Fusca Itamar (16 cores), Oleira (esmaltes) |
+| 67 | Material Color Morph | ✅ | 911 3.1 (Cores), Fusca Itamar (16 cores), Oleira (esmaltes); troca de **matéria** (vidro→cromo→laca→jateado→cerâmica) em `gudev/efeitos/materia-viva/` (16/12) |
 | 68 | Interactive Product Configurator | ✅ | Fio (configurador), Névoa (frasco), 911 |
 | 69 | 3D Wireframe Transition | ➖ | VEREDA 2.0 (vistoria vira planta técnica, em 2D); Oleira/NØR maquete branca |
 | 70 | 3D Particle Reconstruction | ✅ | ORBIT 2.0 (fone em partículas que remonta) |
@@ -182,3 +182,6 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 - **Só com motivo forte:** Particle Network, Gradient Mesh, Aurora, Animated Grid, Glitch, Cursor Chromatic Aberration (cara de template tech).
 - **Vídeo de IA na rolagem, 10 estilos (14/12/2026):** Flame Assembly, Architectural Assembly, Living Print, X-Ray Reveal, Clay World etc. Todos usam a receita do Pingado; o que muda é o vídeo do Flow. Qual serve pra qual nicho em `gudev/aprendizados/10-estilos-3d-rashad.md`.
 - Quando um "falta" for feito, mudar pra ✅ aqui, pôr o bloco na `biblioteca-efeitos/` e registrar o WOW no `03`.
+
+
+**Novo fora da lista (16/12/2026):** *Raspar/lavar a foto* (sujeira procedural que o dedo limpa, % e brilho no fim): `gudev/efeitos/limpar-sujeira/`.
