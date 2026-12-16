@@ -25,3 +25,10 @@ Pasta de trabalho fora do repo (`$K`) com `src/` (vídeos), `fonts/` (Playfair D
 2. `python3 edit.py $K preview [tempos]` → folha com o 1º quadro de cada corte (`prev/folha.jpg`).
 3. `python3 edit.py $K prep` + `bash up.sh $K` → cortes do clipe ampliados no Real-ESRGAN (600 quadros, ~15 min).
 4. `python3 edit.py $K render 0 15.5 p1.mp4` e `render 15.5 31 p2.mp4` em paralelo, juntar com o áudio (0–31 s, fade 30,1–31) e `-crf 27` (42 MB).
+
+## v2 · versão cinema (16/12/2026, principal)
+Feita a partir do edit de referência do @lvcas.ae, com a linguagem dele: slow motion interpolado, rampas de velocidade, desfoque de direção, aberração cromática, transições arrastadas e de foco, grão, halação, vazamento de luz e flash. Cor vinho com sombras azuladas. 23 s, 1080×1920, 30 fps, com o som oficial do TikTok (146 bpm; drop em 3,08 s; cortes na grade `B(k)=0.205+k*0.41096`).
+- Material: **só imagem oficial** (clipe de Gabriela + vídeo de apresentação), escolha do Davi. Nenhuma gravação de fã. Não é licenciado (como todo fan edit): pode ter aviso ou o áudio mutado. Postar com o **som oficial** do TikTok.
+- `v2/cine.py`: motor do edit (`prep` → `up` (Real-ESRGAN nos recortes do clipe) → `render t0 t1 saida`). A lista `PLANOS` é a timeline: (início, fonte, ponto de entrada, centro do recorte, velocidade início/fim, transição).
+- `v2/limpa.py`: tira o texto "Slowed Reverb" e a marca d'água do vídeo de apresentação 1080p usando **outra cópia limpa** (720p): tempo alinhado por correlação (±0,25 s), posição por ECC (afim), cor por **transformação quadrática ajustada em 24 pares de quadros** (`cor.npy`, refazer se trocar a fonte) + correção de anel limitada a ±12, máscara com borda suave.
+- Lições: correção de cor por canal deixa a emenda verde (a quadrática global resolve); `minterpolate=mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1` deixa slow motion liso a 90–180 fps; neon do título por cima dos dançarinos pesa: menor e mais alto.
