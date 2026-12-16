@@ -313,3 +313,6 @@ Só descrição, números e link (o vídeo não abre daqui; capa e transcrição
 - **Açaí no delivery (The Best e lojas de Guarulhos no 99Food):** número fixo de complementos por copo + adicionais à parte. Virou: quantidade de complementos sempre no mesmo lugar em cada tamanho, adicionais em lista própria.
 - **Guias 2025/26 (DesignRush, Creative Market, UpMenu):** uma letra forte e legível, categorias marcadas, identidade igual em todas as páginas.
 - **Regra:** a identidade do cardápio sai da embalagem/fachada do cliente (no caso, o pote de 1 L "Sabor o ano inteiro").
+
+## Devs gringos no Instagram/TikTok (16/12/2026, pesquisa pedida pelo Davi)
+Estudo completo em `gudev/aprendizados/instagram-gringos-devs-2026-12-16.md`. **Seguir de perto:** @charles.unemployed (nomes de efeito + antes/depois + polimento; IB de Jakub Antalik, Shohei Ohtaki, Yasir Noori) e @webforge6 / @aiwebforge (desmonta sites premiados com prompt ruim × bom e números). **Não vale o tempo:** @lucaswebq (705 mil, mas os mais curtidos são papel de parede de PC), @frontendjoe (componente de painel), @coding.stella e coração em JS. Referência por área (@yatesvids): Apple animação, Duolingo onboarding, Linear UI, Pentagram tipografia, Muji minimalismo, Airbnb filtros, Aesop direção de arte, Stripe landing, Framer microinteração.
