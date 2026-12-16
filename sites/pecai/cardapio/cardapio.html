@@ -163,7 +163,10 @@
 .bebidas .caixa .sec{margin-top:0}
 .bebidas .chips{margin:1mm 0 1.6mm}
 .bebidas .chips span{background:var(--chip);color:var(--chipt)}
-.bebidas .ms{margin-top:0}
+.bebidas .ms{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:4mm;background:var(--tile);border-radius:5mm;padding:2.4mm}
+.bebidas .ms .ph{height:auto;aspect-ratio:8/11}
+.bebidas .ms .info{grid-column:auto;justify-items:start;text-align:left}
+.bebidas .ms .r{justify-self:start}
 .bebidas .sacola{display:grid;grid-template-columns:min(calc(24mm + var(--f)*8mm),40mm) minmax(0,1fr);gap:4mm;align-items:center;background:var(--tile);border-radius:5mm;padding:2.4mm}
 .bebidas .sacola .ph{aspect-ratio:1;border-radius:3.6mm}
 .bebidas .sacola h3{font:900 14pt/1 var(--t);font-stretch:74%;text-transform:uppercase}
@@ -348,7 +351,7 @@ function render(D){
   n++; P.push(pagina('t-uva bebidas', topo('<em>Bebidas</em>','Milk-shakes, sucos naturais, refrigerantes e cervejas.')+
     '<div class="conteudo duas"><div class="col">'+
       '<div class="caixa">'+sec('Milk-shake',MS.medida)+lista(MS.itens,1)+'</div>'+
-      '<div class="ms"><div class="ph"><img src="'+foto(MS.mais_sabor.foto)+'" alt=""></div><div class="ph"><img src="'+foto(MS.mais_sabor.foto2)+'" alt=""></div>'+
+      '<div class="ms"><div class="ph"><img src="'+foto(MS.mais_sabor.foto)+'" alt="'+MS.mais_sabor.nome+'"></div>'+
       '<div class="info"><h3>'+MS.mais_sabor.nome+'</h3>'+preco(MS.mais_sabor.preco)+'</div></div>'+
       '<div class="sacola"><div class="ph"><img src="'+foto(D.sacola.foto)+'" alt=""></div><div><h3>'+D.sacola.nome+'</h3><p>Pra levar o seu pedido.</p>'+preco(D.sacola.preco)+'</div></div>'+
     '</div><div class="col">'+
