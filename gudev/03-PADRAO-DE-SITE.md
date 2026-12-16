@@ -617,6 +617,7 @@ O vídeo junta 4 coisas: Claude Code + skill UI UX Pro Max + componentes do 21st
 - **Evitar Anton + Inter genérico.** O Gu odiou um teste assim.
 - Cuidado com fontes cujo acento fica estranho em tamanho gigante. No Cormorant, o "ê" de "você" parece bug. Se acontecer, troque a palavra.
 - A paleta sai da fachada, do logo e das fotos. Uma cor domina, e o acento vem da marca.
+- **Regra dos premiados (16/12/2026, Awwwards/SiteInspire pelo Instagram, `aprendizados/design-instagram-2026-12-16.md`):** título só em 2 tamanhos, **gigante** (o nome ou a frase ocupando meia tela, saindo pela borda, até na vertical) ou **pequeno** (menu e rótulos de 11–13 px, muitas vezes em mono maiúsculo); quase nada "médio". **No máximo 2 cores**: base neutra (creme `#f5f2eb`, branco quebrado ou quase-preto) + 1 destaque forte. Texto sobre foto vai num **cartão claro limpo**, não em degradê escuro. Ilustração própria de 1 cor (gravura, nanquim) vale mais que foto de banco. Receitas por nicho no arquivo.
 
 ## Técnica (obrigatório)
 - **Um único arquivo HTML**, com CSS e JS dentro. As imagens ficam em `img/`.
