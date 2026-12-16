@@ -905,3 +905,5 @@ Palavras: Blender MCP, ahujasid, uvx, Claude Desktop, addon.py, configurador 911
 ## 16/12/2026: Edit KATSEYE "Gabriela" pra irmã do Davi
 Palavras: KATSEYE, Gabriela, edit, TikTok, irmã, yt-dlp, baixar vídeo do TikTok, som oficial, 146 bpm, Real-ESRGAN, Whisper, letra no tempo, la la la
 Edit 9:16 de 31 s pra irmã do Davi postar (pessoal, não GuDev). Código em `Vídeos Davi/2026-12-katseye-gabriela/` (vídeo e música fora do repo). **Descoberta: `yt-dlp` baixa vídeo do TikTok daqui (até 1080p)**; o `playUrl` do HasData dá 403 e o YouTube segue bloqueado. Achar com a busca do HasData, baixar com yt-dlp. O som oficial veio junto de um repost do clipe (60 s de estúdio). "Gabriela" = **146,0 bpm**, drop em 3,08 s. Token da Meta estava inválido (código 190).
+
+- **16/12/2026 · KATSEYE Gabriela v2 "cinema"** (palavras: edit cinematográfico, referência lvcas.ae, slow motion, minterpolate, tirar texto de vídeo, remover marca d'água com cópia limpa, transformação de cor quadrática, ECC): `Vídeos Davi/2026-12-katseye-gabriela/` (seção v2 do README, `v2/cine.py`, `v2/limpa.py`). Só imagem oficial, sem gravação de fã, postar com o som oficial. Vídeo fora do repo.
