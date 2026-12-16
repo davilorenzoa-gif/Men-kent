@@ -880,3 +880,15 @@ Palavras: Instagram gringos, devs gringos, tutoriais de site, Powerful Websites 
 ### 16/12/2026 · Design de site (só o visual) nas contas renomadas do Instagram
 Pedido: pesquisar no Instagram só design de site, sem animação. API da Meta (token curto do Davi, não salvo): @awwwards, @siteinspire, @webflow, @framer, @pentagramdesign, @itsnicethat, @behance, @dribbble, @abduzeedo, @lapaninja; imagens dos carrosséis vistas e paletas medidas. Regras: letra é a imagem (gigante ou pequeno, nada médio), 2 cores no máximo, foto grande sem moldura com cartão claro por cima, ilustração própria de 1 cor, serifa de volta, detalhes de documento (01–05, linha fina, mono), textura/scrapbook. Receitas por nicho (bar = La Revoltosa, restaurante = Sqirl/Cormorant, arquitetura = Kononenko, joia = Indigo). Estudo em `gudev/aprendizados/design-instagram-2026-12-16.md`; regra no `03` (Tipografia e cor), fontes no `07`.
 Palavras: design estático, só design, sem animação, Awwwards Site do Dia, SiteInspire, La Revoltosa, Sqirl, Kononenko, Indigo Laboratory, Alethia, Boc Studio, Butter, pares de fonte Webflow, Cormorant + Roboto, Archivo + Inter, 2 cores, título gigante, mono maiúsculo, cartão sobre foto, gravura, scrapbook, textura, mockup em ambiente.
+
+### 16/12/2026 · MÃO FIRME, site "de 10 mil" com o Profitize de volta
+Pedido: "o Profetize voltou... faz um site maneiro estilo aqueles de 10 mil, pegue todas as referências, use o Profitize mas não gaste ele inteiro".
+- Feito o `sites/mao-firme/`, estúdio de tatuagem tradicional **fictício** em SP, com 3 WOWs:
+  - **tinta que revela** no topo (metaballs WebGL2, números do MotionSites abyssal-ink-reveal);
+  - **do papel pra pele** preso à rolagem (decalque, agulha na ordem do tatuador, cor, cicatriza);
+  - **Prove na pele** (arrastar/pinçar o flash no braço, cm, Dia 1/7/cicatrizada, "Quero essa" → orçamento no WhatsApp).
+- **Profitize: 0 cópia gasta** (a semana estava 0/10 até 16/12 23h21). Só o Pente Fino (já nosso) e prévias grátis.
+- Flash real do Smithsonian (CC0) e fotos rawpixel (CC0) ampliadas.
+- Prévia `mao-firme-arquivo-unico.html` (2,29 MB). Conceito, nunca case. Falta o Davi ver no celular.
+Palavras: MÃO FIRME, tatuagem, tattoo, estúdio de tatuagem, flash, flash tradicional, old school, Smithsonian, SAAM, Openverse, tinta que revela, metaballs, abyssal-ink-reveal, papel pra pele, decalque, agulha, BFS, Prove na pele, Dia 1 Dia 7, cicatrizada, Pente Fino, site de 10 mil, Profitize voltou, não gastar cópia
+
