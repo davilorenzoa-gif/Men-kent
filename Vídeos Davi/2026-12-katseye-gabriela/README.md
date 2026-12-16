@@ -11,7 +11,7 @@ Vídeo e música são de terceiros (HYBE/KATSEYE e fãs): **nada de mídia no re
 - "la la la la" final rápido e o neon de volta com "KATSEYE".
 
 ## Fontes (baixadas do TikTok com yt-dlp)
-- Clipe oficial (repost @aeri3lle_, 1024×576, 293 s). O **áudio dele é o som oficial "Gabriela – KATSEYE" de 60 s** (versão de estúdio, começa no refrão): é a música do edit.
+- Clipe oficial (repost @aeri3lle_, 1024×576, 293 s). **Cuidado: o áudio desse arquivo começa com fala do clipe, não com a música.** A música do edit é o **som oficial "Gabriela – KATSEYE" de 60 s** (versão de estúdio, começa no refrão; pausa em 2,04–2,56 s, drop em 3,08 s), baixado do TikTok (@idolizeyourcloset, `.m4a`). Na v3 o áudio saiu errado (fala) e foi trocado por esse.
 - Show de Londres (@zara.moons, 1080×1920), dance break (@fragilefangs), turnê (@that_one_felix).
 - A versão 1080p da performance (@slvd_1) foi descartada: "Slowed Reverb" escrito no meio, cor mexida e câmera lenta.
 
