@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MÃO FIRME · Tatuagem tradicional</title>
+<meta name="claude:search" content="Site-conceito de um estúdio de tatuagem tradicional, com papel de flash antigo e tinta preta que revela texto sob o cursor. A rolagem leva o desenho do papel pra pele num antebraço, e dá pra provar um desenho no braço e ver como fica no dia 1, no dia 7 e cicatrizado. Parece uma landing page premium de tattoo old school.">
+<meta name="description" content="Estúdio de tatuagem tradicional (conceito da GuDev): flash desenhado à mão, agulha nova a cada sessão e traço que dura a vida inteira.">
+<meta name="theme-color" content="#141110">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141110'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23c0281d'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:block}
+@font-face{font-family:'Instrument Sans';src:url(fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{
+  --papel:#ede6d6; --papel-2:#e4dbc7; --tinta:#141110; --tinta-2:#2a2421; --verm:#c0281d; --verm-esc:#8f1c14;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Instrument Sans',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --display:Archivo,Impact,sans-serif;
+  --mola:cubic-bezier(.2,.8,.2,1); --sai:cubic-bezier(.7,0,.84,0);
+  --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;background:var(--tinta)}
+body{background:var(--papel) var(--grao);color:var(--tinta);font:400 17px/1.55 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:.7em;height:54px;padding:0 26px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .5s var(--mola)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--tinta);transform:translateY(101%);transition:transform .5s var(--mola)}
+.btn:hover::after{transform:none}
+.btn:active{transform:scale(.97)}
+.btn-verm{background:var(--verm);color:var(--papel)}
+.btn-linha{box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-linha:hover{color:var(--papel)}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* ---------- abertura ---------- */
+#abertura{position:fixed;inset:0;z-index:90;background:var(--papel) var(--grao);display:grid;place-items:center;transition:clip-path 1s var(--mola)}
+#abertura svg{width:min(78vw,900px);overflow:visible}
+#abertura .lt{font:900 150px/1 var(--display);font-stretch:62%;letter-spacing:-.01em;fill:transparent;stroke:var(--tinta);stroke-width:2.4;stroke-dasharray:1600;stroke-dashoffset:1600}
+#abertura .enche{font:900 150px/1 var(--display);font-stretch:62%;letter-spacing:-.01em;fill:var(--tinta)}
+#abertura .ab-info{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 28px}
+#abertura.fora{clip-path:inset(0 0 100% 0)}
+html.sem-mov #abertura{display:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.4vw,48px);color:#f3ffff;mix-blend-mode:difference;pointer-events:none;transition:transform .6s var(--mola)}
+.nav>*{pointer-events:auto}
+.nav.some{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 22px/1 var(--display);font-stretch:62%;letter-spacing:.04em}
+.logo svg{width:30px;height:30px}
+.nav ul{display:flex;gap:clamp(18px,2.6vw,40px);list-style:none}
+.nav ul a{text-decoration:none;font:900 19px/1 var(--display);font-stretch:62%;letter-spacing:.05em;text-transform:uppercase}
+.nav-orc{display:none}
+@media (max-width:860px){.nav ul li:not(.nav-cta){display:none}}
+
+/* ---------- herói (quadro 1440x900) ---------- */
+#heroi{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--papel) var(--grao);touch-action:pan-y}
+.quadro{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;transform:translate(var(--ox,0px),var(--oy,0px)) scale(var(--s,1))}
+#tinta{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.copia{z-index:1}
+.cena{z-index:3;pointer-events:none}
+.titulo{position:absolute;left:64px;top:170px;font-family:var(--display);font-weight:900;font-stretch:62%;line-height:.86;color:var(--tinta);text-transform:uppercase;letter-spacing:-.005em}
+.titulo span{display:block;white-space:nowrap}
+.titulo .l1{font-size:188px}
+.titulo .l2{font-size:206px}
+.titulo em{font-style:normal;color:var(--verm)}
+.tag{position:absolute;left:68px;top:560px;font:500 17px/27px var(--mono);letter-spacing:.04em;max-width:560px}
+.cta-heroi{position:absolute;left:66px;top:650px;display:flex;gap:14px}
+.assina{position:absolute;left:68px;top:760px;font:500 13px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.dica{position:absolute;left:68px;top:752px;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.dica i{width:8px;height:8px;border-radius:50%;background:var(--verm);animation:pis 1.6s infinite}
+@keyframes pis{50%{opacity:.25}}
+.obj{position:absolute;will-change:transform}
+.obj img{width:100%;height:auto}
+.anel{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;border:1.5px solid #fff;border-radius:50%;mix-blend-mode:difference;pointer-events:none;z-index:80;opacity:0;transition:opacity .25s,width .3s var(--mola),height .3s var(--mola),margin .3s var(--mola)}
+.anel.on{opacity:1}
+.titulo-sr{position:absolute;inset:auto}
+@media (max-width:819px),(max-aspect-ratio:1/1.05){
+  .quadro.copia{position:relative;transform:none;width:auto;height:auto;padding:110px 22px 0}
+  .titulo,.tag,.cta-heroi,.assina{position:relative;left:auto;top:auto}
+  .titulo .l1{font-size:min(19vw,120px)}
+  .titulo .l2{font-size:min(20.8vw,132px)}
+  .tag{margin-top:22px;font-size:max(13px,min(3.6vw,16px));line-height:1.55}
+  .tag br{display:none}
+  .cta-heroi{margin-top:22px;flex-wrap:wrap}
+  .assina{margin-top:18px;font-size:11px}
+  .dica{position:relative;left:auto;top:auto;margin-top:20px}
+}
+
+/* ---------- títulos de seção ---------- */
+.rot{display:flex;gap:14px;align-items:center}
+.rot b{color:var(--verm);font-weight:500}
+.gigante{font:900 clamp(64px,12.5vw,210px)/.84 var(--display);font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em}
+.gigante em{font:italic 400 .62em/1 var(--serif);text-transform:none;letter-spacing:0;color:var(--verm)}
+.palavra{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em 0 .04em;margin-top:-.14em}
+.palavra>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--mola)}
+.vista .palavra>span{transform:none}
+.secao{position:relative;padding:clamp(90px,12vw,170px) clamp(20px,4vw,56px)}
+
+/* ---------- do papel à pele ---------- */
+#pele{background:var(--tinta);color:var(--papel);padding:0}
+.pele-pin{position:relative;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,64px);padding:100px clamp(20px,4vw,56px) 40px;align-items:stretch}
+.pele-txt{display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.pele-txt .gigante{font-size:clamp(56px,8.6vw,150px)}
+.passos{list-style:none;display:grid;gap:2px;margin-top:22px}
+.passos li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(237,230,214,.16);opacity:.32;transition:opacity .4s}
+.passos li.ativo{opacity:1}
+.passos li .n{font:500 13px/1 var(--mono);color:var(--verm)}
+.passos li h3{font:900 30px/1 var(--display);font-stretch:62%;text-transform:uppercase;letter-spacing:.01em}
+.passos li p{grid-column:2/4;font-size:15px;line-height:1.45;opacity:.8;max-height:0;overflow:hidden;transition:max-height .5s var(--mola)}
+.passos li.ativo p{max-height:90px}
+.passos li .t{font:500 12px/1 var(--mono);opacity:.6}
+.palco{position:relative;border-radius:18px;overflow:hidden;background:#1d1a18;min-height:0}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%}
+.agulha{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid var(--papel);pointer-events:none;opacity:0;transition:opacity .3s}
+.agulha::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--verm);box-shadow:0 0 12px 4px rgba(192,40,29,.7)}
+.agulha span{position:absolute;left:38px;top:4px;white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--tinta);color:var(--papel);padding:5px 7px;border-radius:4px}
+.cartao-flash{position:absolute;left:0;top:0;width:180px;aspect-ratio:574/900;background:var(--papel) var(--grao);border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform-origin:50% 50%;pointer-events:none;padding:10px}
+.cartao-flash img{width:100%;height:100%;object-fit:contain}
+.palco-rot{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--papel);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.barra{position:absolute;left:16px;right:16px;top:16px;height:2px;background:rgba(237,230,214,.2)}
+.barra i{display:block;height:100%;width:100%;background:var(--verm);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:860px){
+  .pele-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:84px 16px 18px;gap:12px}
+  .pele-txt{display:contents}
+  .pele-txt .gigante{font-size:clamp(44px,13vw,80px);order:0}
+  .palco{order:1}
+  .passos{order:2;margin:0}
+  .passos li{display:none;border:0;padding:4px 0;opacity:1}
+  .passos li.ativo{display:grid}
+  .passos li h3{font-size:24px}
+  .passos li.ativo p{max-height:70px;font-size:14px}
+}
+
+/* ---------- estilos ---------- */
+#estilos{background:var(--papel) var(--grao)}
+.est-topo{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,80px)}
+.est-topo p{max-width:380px;font-size:16px}
+.linhas{list-style:none;border-top:1.5px solid var(--tinta)}
+.linhas li{position:relative;display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1.5px solid var(--tinta);opacity:.38;transition:opacity .35s,padding .5s var(--mola)}
+.linhas li.ativo{opacity:1}
+.linhas .n{font:500 14px/1 var(--mono);color:var(--verm)}
+.linhas h3{font:900 clamp(40px,5.6vw,86px)/.9 var(--display);font-stretch:62%;text-transform:uppercase}
+.linhas p{font-size:15.5px;max-width:420px}
+.linhas a{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:12px 0}
+.linhas a:hover{color:var(--verm)}
+.segue{position:fixed;left:0;top:0;width:240px;pointer-events:none;z-index:20;opacity:0;transition:opacity .3s;filter:drop-shadow(0 24px 30px rgba(20,17,16,.25))}
+.segue img{width:100%;height:auto;position:absolute;left:0;top:0;transition:opacity .35s,transform .6s var(--mola)}
+.segue img:not(.on){opacity:0;transform:rotate(-24deg) scale(.7)}
+@media (hover:none),(max-width:860px){
+  .segue{display:none}
+  .linhas li{grid-template-columns:44px minmax(0,1fr);gap:10px 14px;padding:22px 0}
+  .linhas p,.linhas a{grid-column:2}
+}
+.linhas .mini{display:none;position:absolute;right:0;top:16px;width:84px;opacity:0;transform:scale(.8) rotate(-8deg);transition:opacity .4s,transform .6s var(--mola)}
+.linhas li.ativo .mini{opacity:1;transform:none}
+@media (hover:none),(max-width:860px){.linhas li .mini{display:block}.linhas li{padding-right:96px}}
+
+/* ---------- parede de flash ---------- */
+#parede{background:var(--tinta);color:var(--papel);padding:0}
+.par-pin{height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.par-topo{padding:0 clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.par-topo .gigante{font-size:clamp(52px,8vw,140px)}
+.par-topo p{max-width:360px;font-size:15px;opacity:.8}
+.trilho{display:flex;gap:clamp(24px,3vw,48px);padding:0 clamp(20px,4vw,56px);will-change:transform;width:max-content}
+.folha{position:relative;flex:none;width:clamp(300px,40vw,620px);transform-origin:50% 0;will-change:transform}
+.folha img{width:100%;height:auto;border-radius:4px;box-shadow:0 40px 60px -30px rgba(0,0,0,.8)}
+.folha::before{content:"";position:absolute;left:12%;right:12%;top:-60px;height:62px;border:1.5px solid rgba(237,230,214,.35);border-bottom:0;clip-path:polygon(50% 0,0 100%,100% 100%);background:none}
+.folha figcaption{margin-top:14px;display:flex;justify-content:space-between;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.par-pe{padding:0 clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.par-pe small{font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.55;max-width:620px}
+
+/* ---------- prove na pele ---------- */
+#prove{background:var(--papel-2) var(--grao)}
+.prova{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(30px,5vw,60px)}
+.prova-palco{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#cfd2d4;touch-action:none;cursor:grab}
+.prova-palco:active{cursor:grabbing}
+.prova-palco canvas{position:absolute;inset:0;width:100%;height:100%}
+.prova-palco .med{position:absolute;left:14px;top:14px;background:var(--tinta);color:var(--papel);padding:8px 10px;border-radius:6px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.prova-palco .vazio{position:absolute;inset:auto 0 18px 0;text-align:center;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);transition:opacity .3s}
+.bandeja{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.peca{position:relative;overflow:hidden;min-height:0;aspect-ratio:1;border-radius:12px;background:var(--papel) var(--grao);display:grid;place-items:center;padding:10px;box-shadow:inset 0 0 0 1.5px rgba(20,17,16,.12);transition:box-shadow .3s,transform .4s var(--mola);touch-action:none}
+.peca img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:contain;pointer-events:none}
+.peca:hover{transform:translateY(-3px) rotate(-2deg)}
+.peca[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--verm)}
+.ctrl{margin-top:26px;display:grid;gap:22px}
+.ctrl label{display:grid;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ctrl label span{display:flex;justify-content:space-between}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--tinta)}
+input[type=range]::-moz-range-track{height:2px;background:var(--tinta)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--verm);margin-top:-10px;border:3px solid var(--papel-2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--verm);border:3px solid var(--papel-2)}
+.dias{display:flex;gap:6px;background:rgba(20,17,16,.08);padding:5px;border-radius:999px;width:max-content;max-width:100%}
+.dias button{height:40px;padding:0 16px;border-radius:999px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:background .3s,color .3s}
+.dias button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.dia-txt{font-size:15px;min-height:3em}
+@media (max-width:860px){.prova-palco{aspect-ratio:1}.prova{grid-template-columns:minmax(0,1fr)}.bandeja{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.peca{padding:6px;border-radius:9px}}
+
+/* ---------- estúdio ---------- */
+#estudio{background:var(--papel) var(--grao)}
+.est-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:clamp(40px,6vw,80px)}
+.foto{position:relative;overflow:hidden;border-radius:6px;clip-path:inset(12% 8% 12% 8% round 6px)}
+.foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.f1{grid-column:1/8;aspect-ratio:3/2}
+.f2{grid-column:8/13;aspect-ratio:4/5;margin-top:22%}
+.f3{grid-column:3/9;aspect-ratio:5/4;margin-top:-6%}
+.regras{grid-column:9/13;align-self:end;list-style:none;border-top:1.5px solid var(--tinta)}
+.regras li{padding:16px 0;border-bottom:1.5px solid var(--tinta);display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;font-size:15.5px}
+.regras b{font:500 12px/1.6 var(--mono);color:var(--verm)}
+@media (max-width:860px){.f1,.f2,.f3,.regras{grid-column:1/13;margin-top:0}.f2{aspect-ratio:4/3}}
+
+/* ---------- dúvidas ---------- */
+#duvidas{background:var(--tinta);color:var(--papel)}
+.faq{max-width:980px;margin:clamp(40px,6vw,70px) 0 0 auto;list-style:none}
+.faq li{border-top:1px solid rgba(237,230,214,.2)}
+.faq button{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;padding:24px 0;font:900 clamp(24px,2.8vw,38px)/1.05 var(--display);font-stretch:62%;text-transform:uppercase}
+.faq button i{flex:none;width:22px;height:22px;position:relative;margin-top:6px}
+.faq button i::before,.faq button i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--verm);transition:transform .4s var(--mola)}
+.faq button i::after{transform:rotate(90deg)}
+.faq button[aria-expanded=true] i::after{transform:none}
+.faq .r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--mola)}
+.faq .r>div{overflow:hidden}
+.faq .r p{padding:0 0 26px;max-width:680px;opacity:.8}
+.faq button[aria-expanded=true]+.r{grid-template-rows:1fr}
+
+/* ---------- fecho ---------- */
+#fecho{background:var(--verm);color:var(--papel);padding:clamp(90px,12vw,160px) clamp(20px,4vw,56px) 0;overflow:hidden}
+.fecho-cta{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.fecho-cta .gigante{max-width:12ch}
+.fecho-cta .gigante em{color:var(--tinta)}
+.fecho-cta .btn{background:var(--tinta);color:var(--papel)}
+.fecho-cta .btn::after{background:var(--papel)}
+.fecho-cta .btn:hover{color:var(--tinta)}
+.rodape{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(70px,9vw,120px);padding-top:26px;border-top:1px solid rgba(237,230,214,.35);font-size:14px}
+.rodape h4{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:12px}
+.rodape a{text-decoration:none}
+.rodape a:hover{text-decoration:underline}
+.marca-pe{position:relative;margin-top:40px;line-height:0}
+.marca-pe svg{width:100%;height:auto;display:block}
+.creditos{font:500 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;opacity:.7;padding:18px 0 calc(22px + env(safe-area-inset-bottom))}
+@media (max-width:860px){.rodape{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- gaveta de orçamento ---------- */
+.veu{position:fixed;inset:0;z-index:95;background:rgba(20,17,16,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+.gaveta{position:fixed;z-index:96;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--papel) var(--grao);transform:translateX(102%);transition:transform .6s var(--mola);display:flex;flex-direction:column}
+.gav-aberta .veu{opacity:1;pointer-events:auto}
+.gav-aberta .gaveta{transform:none}
+.gav-topo{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1.5px solid var(--tinta)}
+.gav-topo .pontos{display:flex;gap:6px}
+.gav-topo .pontos i{width:26px;height:3px;background:rgba(20,17,16,.18);transition:background .3s}
+.gav-topo .pontos i.on{background:var(--verm)}
+.fechar{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--tinta);font-size:20px}
+.gav-corpo{flex:1;overflow:auto;padding:26px}
+.passo{display:none}
+.passo.on{display:block;animation:entra .5s var(--mola)}
+@keyframes entra{from{opacity:0;transform:translateX(24px)}}
+.passo h3{font:900 46px/.92 var(--display);font-stretch:62%;text-transform:uppercase;margin-bottom:20px}
+.opcoes{display:grid;gap:10px}
+.opcoes button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:16px 18px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(20,17,16,.2);font-size:16px;transition:box-shadow .25s,background .25s}
+.opcoes button small{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.opcoes button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--verm);background:rgba(192,40,29,.06)}
+.gav-corpo input[type=text]{width:100%;height:54px;border:0;border-bottom:1.5px solid var(--tinta);background:transparent;font:500 20px/1 var(--sans);padding:0 2px}
+.gav-pe{padding:18px 26px calc(18px + env(safe-area-inset-bottom));border-top:1.5px solid var(--tinta);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.resumo{font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:22px;white-space:pre-line}
+@media (max-width:600px){.gaveta{top:auto;width:100vw;height:88svh;border-radius:20px 20px 0 0;transform:translateY(102%)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.palavra>span{transform:none}.foto{clip-path:none}}
+</style>
+</head>
+<body>
+<div id="abertura" aria-hidden="true">
+  <svg viewBox="0 0 900 200"><text class="lt" x="450" y="160" text-anchor="middle">MÃO FIRME</text><clipPath id="ab-clip"><rect id="ab-nivel" x="0" y="200" width="900" height="200"/></clipPath><text class="enche" x="450" y="160" text-anchor="middle" clip-path="url(#ab-clip)">MÃO FIRME</text></svg>
+  <div class="ab-info mono"><span>Afiando a agulha</span><span id="ab-pct">0%</span></div>
+</div>
+
+<nav class="nav" aria-label="Principal">
+  <a class="logo" href="#heroi" aria-label="MÃO FIRME, início"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 4v15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="23" r="2.6" fill="currentColor"/></svg><span>MÃO FIRME</span></a>
+  <ul>
+    <li><a href="#pele">Processo</a></li>
+    <li><a href="#estilos">Estilos</a></li>
+    <li><a href="#parede">Flash</a></li>
+    <li><a href="#prove">Prove</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+    <li class="nav-cta"><a href="#orcamento" data-orc>Orçamento</a></li>
+  </ul>
+</nav>
+<div class="anel" aria-hidden="true"></div>
+
+<main>
+<!-- 01 · herói: papel de flash, a tinta do cursor revela a camada de baixo -->
+<section id="heroi" aria-label="Início">
+  <div class="quadro copia" id="copia">
+    <h1 class="titulo" aria-label="Linha que não treme."><span class="l1" aria-hidden="true">Linha que</span><span class="l2" aria-hidden="true">não <em>treme.</em></span></h1>
+    <p class="tag">Tatuagem tradicional em São Paulo. <br>Desenho na mão, agulha nova, traço que dura.</p>
+    <div class="cta-heroi">
+      <a class="btn btn-verm" href="#orcamento" data-orc>Pedir orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <a class="btn btn-linha" href="#parede">Ver o flash</a>
+    </div>
+    <p class="dica"><i></i><span id="dica-txt">Passe o mouse: a tinta mostra o que fica por baixo</span></p>
+      </div>
+  <canvas id="tinta" aria-hidden="true"></canvas>
+  <div class="quadro cena" id="cena" aria-hidden="true">
+    <div class="obj o-dama" data-k="dama" style="left:1000px;top:40px;width:400px"><img alt="" data-src="img/flash/dama.webp"></div>
+    <div class="obj o-andorinha" data-k="andorinha" style="left:640px;top:70px;width:330px"><img alt="" data-src="img/flash/andorinha.webp"></div>
+    <div class="obj o-rosa" data-k="rosa" style="left:800px;top:470px;width:230px"><img alt="" data-src="img/flash/rosa.webp"></div>
+    <div class="obj o-adaga" data-k="adaga" style="left:1030px;top:560px;width:170px"><img alt="" data-src="img/flash/adaga.webp"></div>
+    <div class="obj o-cartas" data-k="cartas" style="left:1180px;top:650px;width:250px"><img alt="" data-src="img/flash/cartas.webp"></div>
+    <div class="obj o-coracao" data-k="coracao" style="left:620px;top:600px;width:170px"><img alt="" data-src="img/flash/coracao.webp"></div>
+  </div>
+</section>
+
+<!-- 02 · do papel à pele (preso à rolagem) -->
+<section id="pele" aria-label="Do papel à pele">
+  <div class="pele-pin">
+    <div class="pele-txt">
+      <div>
+        <p class="rot mono"><b>02</b> O processo</p>
+        <h2 class="gigante" style="margin-top:18px">Do papel<br>pra <em>pele.</em></h2>
+      </div>
+      <ol class="passos">
+        <li data-i="0"><span class="n">01</span><h3>O desenho</h3><span class="t">antes</span><p>Tudo começa no papel, desenhado à mão pro seu corpo. Você aprova antes da agulha encostar.</p></li>
+        <li data-i="1"><span class="n">02</span><h3>O decalque</h3><span class="t">10 min</span><p>O desenho vira decalque roxo na pele. Dá pra mudar de lugar até ficar do jeito certo.</p></li>
+        <li data-i="2"><span class="n">03</span><h3>A linha</h3><span class="t">sem pressa</span><p>Contorno primeiro, num traço só. É aqui que mão firme faz diferença.</p></li>
+        <li data-i="3"><span class="n">04</span><h3>Sombra e cor</h3><span class="t">camada por camada</span><p>Vermelho, verde e preto chapados, do jeito tradicional: cor que não desbota em dois anos.</p></li>
+        <li data-i="4"><span class="n">05</span><h3>Cicatrizada</h3><span class="t">30 dias</span><p>A vermelhidão some, a pele fecha e o traço assenta. É assim que ela vai ficar.</p></li>
+      </ol>
+    </div>
+    <div class="palco" id="palco-pele">
+      <canvas id="cv-pele" aria-label="Uma rosa sendo tatuada no punho, passo a passo" role="img"></canvas>
+      <div class="cartao-flash" id="cartao"><img alt="" data-src="img/rosa.webp"></div>
+      <div class="agulha" id="agulha"><span>Agulha 7RL</span></div>
+      <div class="barra"><i id="barra-pele"></i></div>
+      <div class="palco-rot"><span id="pele-rot">01 · O desenho</span><span>Role ↓</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · estilos -->
+<section id="estilos" class="secao" aria-labelledby="t-est">
+  <div class="est-topo">
+    <div>
+      <p class="rot mono"><b>03</b> Estilos</p>
+      <h2 class="gigante" id="t-est" style="margin-top:18px">Todo traço<br>tem <em>nome.</em></h2>
+    </div>
+    <p>Seis jeitos de tatuar. Cada orçamento sai com o desenho, o tamanho e o tempo de sessão antes de marcar.</p>
+  </div>
+  <ol class="linhas" id="linhas">
+    <li data-k="andorinha"><span class="n">01</span><h3>Tradicional</h3><p>Contorno grosso, cor chapada. Feito pra envelhecer bem.</p><a href="#orcamento" data-orc data-estilo="Tradicional">Orçamento →</a><img class="mini" alt="" data-src="img/flash/andorinha.webp"></li>
+    <li data-k="cartas"><span class="n">02</span><h3>Flash do dia</h3><p>Escolhe na parede, tatua no mesmo dia, se tiver horário.</p><a href="#orcamento" data-orc data-estilo="Flash do dia">Orçamento →</a><img class="mini" alt="" data-src="img/flash/cartas.webp"></li>
+    <li data-k="asas"><span class="n">03</span><h3>Blackwork</h3><p>Só preto: preenchimento sólido, contraste máximo.</p><a href="#orcamento" data-orc data-estilo="Blackwork">Orçamento →</a><img class="mini" alt="" data-src="img/flash/asas.webp"></li>
+    <li data-k="adaga"><span class="n">04</span><h3>Lettering</h3><p>Nome, data, frase. Letra desenhada, não fonte de computador.</p><a href="#orcamento" data-orc data-estilo="Lettering">Orçamento →</a><img class="mini" alt="" data-src="img/flash/adaga.webp"></li>
+    <li data-k="borboleta"><span class="n">05</span><h3>Fineline</h3><p>Agulha fina, traço delicado. Pede tamanho mínimo pra não borrar.</p><a href="#orcamento" data-orc data-estilo="Fineline">Orçamento →</a><img class="mini" alt="" data-src="img/flash/borboleta.webp"></li>
+    <li data-k="caveira-bone"><span class="n">06</span><h3>Cobertura</h3><p>Tatuagem antiga virando outra. Avaliação de perto antes, sem promessa.</p><a href="#orcamento" data-orc data-estilo="Cobertura">Orçamento →</a><img class="mini" alt="" data-src="img/flash/caveira-bone.webp"></li>
+  </ol>
+  <div class="segue" id="segue" aria-hidden="true"></div>
+</section>
+
+<!-- 04 · parede de flash (trilho horizontal preso) -->
+<section id="parede" aria-labelledby="t-par">
+  <div class="par-pin">
+    <div class="par-topo">
+      <div>
+        <p class="rot mono"><b>04</b> A parede</p>
+        <h2 class="gigante" id="t-par" style="margin-top:14px">Flash de <em>verdade.</em></h2>
+      </div>
+      <p>Folhas originais pintadas à mão entre 1900 e 1940, do tempo em que o cliente escolhia a tatuagem na parede do estúdio.</p>
+    </div>
+    <div class="trilho" id="trilho">
+      <figure class="folha"><img alt="Folha de flash com marinheiro, adaga, borboleta, navio e águia" data-src="img/folha-A.webp"><figcaption><span>Folha 01</span><span>Navio · adaga · águia</span></figcaption></figure>
+      <figure class="folha"><img alt="Folha de flash com caveira, cartas de baralho e caveira de boné" data-src="img/folha-B.webp"><figcaption><span>Folha 02</span><span>Caveira · Lucky</span></figcaption></figure>
+      <figure class="folha"><img alt="Folha de flash com borboletas, andorinhas e rosa" data-src="img/folha-C.webp"><figcaption><span>Folha 03</span><span>Andorinha · rosa</span></figcaption></figure>
+      <figure class="folha"><img alt="Folha de flash com águia, enfermeira e borboleta" data-src="img/folha-D.webp"><figcaption><span>Folha 04</span><span>Águia · borboleta</span></figcaption></figure>
+      <figure class="folha"><img alt="Folha de flash com coração, dama de perfil e âncoras" data-src="img/folha-E.webp"><figcaption><span>Folha 05</span><span>Dama · âncora</span></figcaption></figure>
+      <figure class="folha"><img alt="Folha de flash com adaga, cavalo e asas" data-src="img/folha-F.webp"><figcaption><span>Folha 06</span><span>Adaga · cavalo</span></figcaption></figure>
+    </div>
+    <div class="par-pe">
+      <small>Folhas de flash, artista desconhecido, c. 1900–1940 · Smithsonian American Art Museum · domínio público (CC0)</small>
+      <a class="btn btn-verm" href="#prove">Provar na pele ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · prove na pele (interativo) -->
+<section id="prove" class="secao" aria-labelledby="t-prova">
+  <p class="rot mono"><b>05</b> Prove antes</p>
+  <h2 class="gigante" id="t-prova" style="margin-top:18px">Prove <em>na pele.</em></h2>
+  <div class="prova">
+    <div class="prova-palco" id="palco-prova">
+      <canvas id="cv-prova" role="img" aria-label="Prévia da tatuagem escolhida no antebraço"></canvas>
+      <span class="med" id="medida">≈ 8 cm</span>
+      <p class="vazio" id="prova-dica">Arraste o desenho pelo braço</p>
+    </div>
+    <div>
+      <p class="mono" style="margin-bottom:14px">1 · Escolha um desenho</p>
+      <div class="bandeja" id="bandeja" role="group" aria-label="Desenhos"></div>
+      <div class="ctrl">
+        <label for="r-tam"><span>2 · Tamanho</span><span id="tam-txt">8 cm</span></label>
+        <input type="range" id="r-tam" min="3" max="18" step="0.5" value="8">
+        <label for="r-gira"><span>3 · Ângulo</span><span id="gira-txt">0°</span></label>
+        <input type="range" id="r-gira" min="-45" max="45" step="1" value="0">
+        <div>
+          <p class="mono" style="margin-bottom:12px">4 · Como ela vai ficar</p>
+          <div class="dias" role="group" aria-label="Dias depois">
+            <button type="button" data-dia="0" aria-pressed="false">Dia 1</button>
+            <button type="button" data-dia="1" aria-pressed="false">Dia 7</button>
+            <button type="button" data-dia="2" aria-pressed="true">Dia 30</button>
+          </div>
+          <p class="dia-txt" id="dia-txt" style="margin-top:12px">Cicatrizada: o traço assenta e a cor fica um tom mais calma.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-verm" type="button" id="prova-orc">Quero essa → orçamento</button></div>
+        <p class="mono" style="opacity:.55;font-size:11px">Prévia ilustrativa. O tamanho é estimado pela largura do antebraço.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · estúdio -->
+<section id="estudio" class="secao" aria-labelledby="t-estudio">
+  <p class="rot mono"><b>06</b> O estúdio</p>
+  <h2 class="gigante" id="t-estudio" style="margin-top:18px">Agulha nova,<br><em>sempre.</em></h2>
+  <div class="est-grid">
+    <div class="foto f1"><img alt="Tatuador de luvas azuis trabalhando no braço de um cliente" data-src="img/estudio-1.webp"></div>
+    <div class="foto f2"><img alt="Tatuagem sendo feita no antebraço, em preto e branco" data-src="img/estudio-3.webp"></div>
+    <div class="foto f3"><img alt="Tatuador concentrado, com a máquina na mão" data-src="img/estudio-2.webp"></div>
+    <ol class="regras">
+      <li><b>01</b>Agulha e biqueira descartáveis, abertas na sua frente.</li>
+      <li><b>02</b>Tinta em copinho individual: o que sobra vai pro lixo.</li>
+      <li><b>03</b>Bancada, máquina e fio cobertos com filme a cada cliente.</li>
+      <li><b>04</b>Material reutilizável esterilizado em autoclave.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 07 · dúvidas -->
+<section id="duvidas" class="secao" aria-labelledby="t-duv">
+  <p class="rot mono"><b>07</b> Dúvidas</p>
+  <h2 class="gigante" id="t-duv" style="margin-top:18px">Pergunta <em>sem medo.</em></h2>
+  <ul class="faq" id="faq">
+    <li><button aria-expanded="false">Dói?<i></i></button><div class="r"><div><p>Um pouco, e depende do lugar. Antebraço e coxa costumam ser tranquilos; costela, pé e mão doem mais. A gente para quando você precisar.</p></div></div></li>
+    <li><button aria-expanded="false">Quanto custa?<i></i></button><div class="r"><div><p>Depende do tamanho, do lugar e do tempo de sessão. Manda a ideia pelo orçamento e a resposta vem com o valor fechado, antes de marcar.</p></div></div></li>
+    <li><button aria-expanded="false">Posso trazer meu desenho?<i></i></button><div class="r"><div><p>Pode. A gente redesenha no traço tradicional pra funcionar na pele e envelhecer bem, e você aprova antes.</p></div></div></li>
+    <li><button aria-expanded="false">Tem idade mínima?<i></i></button><div class="r"><div><p>Só maiores de 18 anos, com documento com foto.</p></div></div></li>
+    <li><button aria-expanded="false">Como cuido depois?<i></i></button><div class="r"><div><p>Lavar com sabonete neutro, secar com papel, pomada fina por alguns dias. Nada de sol, piscina e mar até cicatrizar. Você sai com o passo a passo por escrito.</p></div></div></li>
+    <li><button aria-expanded="false">Fazem cobertura?<i></i></button><div class="r"><div><p>Fazemos, depois de ver de perto. Nem toda tatuagem dá pra cobrir do jeito que você imagina, e a gente fala isso antes.</p></div></div></li>
+  </ul>
+</section>
+
+<!-- 08 · fecho -->
+<section id="fecho" aria-labelledby="t-fecho">
+  <div class="fecho-cta">
+    <h2 class="gigante" id="t-fecho">Qual vai ser a <em>sua?</em></h2>
+    <a class="btn" href="#orcamento" data-orc>Pedir orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+  </div>
+  <footer class="rodape">
+    <div><h4>Estúdio</h4><p>MÃO FIRME é um estúdio fictício, conceito da GuDev.</p></div>
+    <div><h4>Contato</h4><p><a href="#orcamento" data-orc>Orçamento pelo WhatsApp</a></p></div>
+    <div><h4>Navegar</h4><p><a href="#pele">Processo</a> · <a href="#estilos">Estilos</a> · <a href="#prove">Prove</a></p></div>
+    <div><h4>Feito por</h4><p>GuDev · Sites que vendem.</p></div>
+  </footer>
+  <div class="marca-pe" aria-hidden="true">
+    <svg viewBox="0 0 1400 470" id="marca-pe"><text id="pe-txt" x="700" y="330" text-anchor="middle" textLength="1380" lengthAdjust="spacingAndGlyphs" style="font-family:Archivo,Impact,sans-serif;font-weight:900;font-stretch:62%;font-size:380px" fill="#141110">MÃO FIRME</text><g id="pingos" fill="#141110"></g></svg>
+  </div>
+  <p class="creditos">Flash: Smithsonian American Art Museum (CC0) · Fotos: rawpixel (CC0), ampliadas · Prévia de conceito, sem vínculo com estúdio real</p>
+</section>
+</main>
+
+<div class="veu" data-fecha></div>
+<aside class="gaveta" id="orcamento" role="dialog" aria-modal="true" aria-labelledby="gav-t" aria-hidden="true">
+  <div class="gav-topo"><span class="mono" id="gav-t">Orçamento</span><span class="pontos"><i></i><i></i><i></i><i></i></span><button class="fechar" type="button" data-fecha aria-label="Fechar">×</button></div>
+  <div class="gav-corpo">
+    <div class="passo on" data-p="0"><h3>Qual é a ideia?</h3><div class="opcoes" data-campo="ideia">
+      <button type="button" data-v="Um desenho do flash">Um desenho do flash <small>da parede</small></button>
+      <button type="button" data-v="Desenho próprio">Tenho meu desenho <small>a gente adapta</small></button>
+      <button type="button" data-v="Ideia pra desenhar">Só a ideia <small>a gente desenha</small></button>
+      <button type="button" data-v="Cobertura">Cobrir uma antiga <small>avaliação</small></button></div></div>
+    <div class="passo" data-p="1"><h3>Onde no corpo?</h3><div class="opcoes" data-campo="local">
+      <button type="button" data-v="Antebraço">Antebraço</button><button type="button" data-v="Braço">Braço</button><button type="button" data-v="Perna">Perna</button><button type="button" data-v="Costas">Costas</button><button type="button" data-v="Peito">Peito</button><button type="button" data-v="Outro lugar">Outro lugar</button></div></div>
+    <div class="passo" data-p="2"><h3>Que tamanho?</h3><div class="ctrl" style="margin:0"><label for="g-tam"><span>Altura aproximada</span><span id="g-tam-txt">8 cm</span></label><input type="range" id="g-tam" min="3" max="30" step="1" value="8"></div>
+      <div class="opcoes" data-campo="primeira" style="margin-top:22px"><button type="button" data-v="É minha primeira tatuagem">É minha primeira</button><button type="button" data-v="Já tenho tatuagem">Já tenho outras</button></div></div>
+    <div class="passo" data-p="3"><h3>Seu nome</h3><label class="sr" for="g-nome">Seu nome</label><input type="text" id="g-nome" autocomplete="given-name" placeholder="Como te chamam?"><p class="resumo" id="resumo"></p></div>
+  </div>
+  <div class="gav-pe"><button class="btn btn-linha" type="button" id="g-volta">Voltar</button><button class="btn btn-verm" type="button" id="g-segue">Continuar</button></div>
+</aside>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/tinta.js"></script>
+<script src="js/pele.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

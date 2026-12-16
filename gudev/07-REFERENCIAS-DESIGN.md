@@ -319,3 +319,10 @@ Estudo completo em `gudev/aprendizados/instagram-gringos-devs-2026-12-16.md`. **
 
 ## Design estático dos premiados, pelo Instagram (16/12/2026)
 Estudo em `gudev/aprendizados/design-instagram-2026-12-16.md` (só visual, sem animação). Fontes boas no Instagram: **@awwwards** (Site do Dia em capturas), **@siteinspire** (1ª dobra), @webflow (5 pares de fonte: Archivo+Inter, **Cormorant+Roboto pro restaurante**, IBM Plex Mono+Libre Franklin, Roboto+Roboto Condensed, Lora+Oxygen), @framer (tendências: portfólio ousado, textura, scrapbook), @pentagramdesign (marca). Sites-modelo por nicho: **La Revoltosa** (bar: creme + vermelho, gravura em 1 cor), **Sqirl** (restaurante: parágrafo em serifa como topo), **Kononenko** (arquitetura: nome vertical gigante, foto sem moldura), **Indigo Laboratory** (joia: rótulo mono sobre foto), **Alethia** (cartão branco sobre foto aérea), **Boc Studio** (1 cor + nome).
+
+## Estúdio de tatuagem (16/12/2026, MÃO FIRME)
+- **Flash tradicional antigo (SAAM, CC0):** 6 folhas c. 1900–1940 (dama, andorinha, rosa, adaga, cartas, coração, navio, âncora, caveira, borboleta). A fonte de ilustração real pra tatuagem, barbearia old school, bar e marca de roupa.
+- **Profitize Pente Fino** (barbearia, já nosso): ferramenta seguindo o mouse em mola no cardápio de serviços + gaveta de agendamento em passos. Serve igual pra estilos de tatuagem.
+- **MotionSites abyssal-ink-reveal** (grátis): tinta em metaballs revelando outra camada de texto. Bom pra tatuagem, caligrafia, papelaria e bar escuro.
+- Direção: papel de flash + tinta + vermelho do flash; Archivo condensada gigante + mono pequeno; ilustração sempre real (flash), nunca desenhada por IA.
+
