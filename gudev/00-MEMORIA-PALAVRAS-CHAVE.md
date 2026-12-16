@@ -892,3 +892,9 @@ Pedido: "o Profetize voltou... faz um site maneiro estilo aqueles de 10 mil, peg
 - Prévia `mao-firme-arquivo-unico.html` (2,29 MB). Conceito, nunca case. Falta o Davi ver no celular.
 Palavras: MÃO FIRME, tatuagem, tattoo, estúdio de tatuagem, flash, flash tradicional, old school, Smithsonian, SAAM, Openverse, tinta que revela, metaballs, abyssal-ink-reveal, papel pra pele, decalque, agulha, BFS, Prove na pele, Dia 1 Dia 7, cicatrizada, Pente Fino, site de 10 mil, Profitize voltou, não gastar cópia
 
+
+### 16/12/2026 · Blender: tutorial do Blender MCP, reel do configurador 911 e render da sala de aula
+- Tutorial do **Blender MCP** (ahujasid) pro PC do Davi: Blender + Claude Desktop + uv, `addon.py`, `uvx blender-mcp` no `claude_desktop_config.json`, aba BlenderMCP (N) → Connect. Não funciona pela nuvem/celular; aqui já tem Blender sem tela.
+- Reel do Gu (@genz.webdeveloper, "Blender + Claude"): 911 Turbo S Cabriolet do Blender virando configurador web (cores, faróis, vistas, ficha). Dá pra fazer com o 991 do `911-edicoes`; ofereci, sem resposta ainda. Capa do reel abre pelo og:image mesmo com o token da Meta vencido.
+- **Sala de aula antiga** em Cycles por código: `gudev/aprendizados/sala-de-aula-blender/` (render 1600×900 em 7min40, móveis do Poly Haven, resto em código).
+Palavras: Blender MCP, ahujasid, uvx, Claude Desktop, addon.py, configurador 911, genz.webdeveloper, Turbo S Cabriolet, sala de aula, classroom, escola, lousa a giz, Kalam, Caveat, SchoolDesk_01, SchoolChair_01, Nishita, raios de sol, volume, Cycles CPU.
