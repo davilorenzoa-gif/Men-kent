@@ -103,9 +103,9 @@
 .levar .potes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm;margin-top:calc(2.4mm + var(--f)*3.4mm)}
 .levar .bloco{background:var(--tile);border-radius:5mm;padding:3.4mm 4mm;display:grid;gap:2mm;align-content:start}
 .levar .bloco .top{display:grid;grid-template-columns:min(calc(30mm + var(--f)*12mm),44mm) minmax(0,1fr);gap:3.4mm;align-items:center}
-.levar .potes2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin-top:2mm}
+.levar .potes2{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:3mm;margin-top:2mm}
 .levar .pt{background:#F6EEF8;border-radius:4mm;padding:3mm 2mm 3.4mm;display:grid;justify-items:center;gap:2.4mm;color:#2B0A33}
-.levar .pt img{width:100%;height:min(calc(40mm + var(--f)*22mm),80mm);object-fit:contain}
+.levar .pt img{width:100%;height:min(calc(40mm + var(--f)*22mm),80mm);object-fit:contain;object-position:50% 100%}
 .levar .pt b{font:900 13pt/1 var(--t);font-stretch:78%;text-transform:uppercase}
 .levar .bloco .top img{width:100%;height:min(calc(30mm + var(--f)*12mm),44mm);object-fit:contain}
 .levar .tam{display:flex;gap:2mm;flex-wrap:wrap;margin-top:1.4mm}
@@ -280,7 +280,7 @@ function render(D){
       '<div class="potes">'+
         '<div class="bloco"><h3 style="font:900 15pt/1 var(--t);font-stretch:74%;text-transform:uppercase">'+pote.nome+'</h3>'+
           '<p style="font:600 8.4pt/1.3 var(--x);color:var(--sub)">Escolha o tamanho.</p>'+
-          '<div class="potes2">'+pote.medidas.map(function(m){ var img=/1/.test(m.medida)?arq('img/pote-1l.webp'):foto(pote.foto); return '<div class="pt"><img src="'+img+'" alt="Pote de '+m.medida+'"><b>'+m.medida+'</b>'+preco(m.preco)+'</div>'; }).join('')+'</div>'+
+          '<div class="potes2">'+pote.medidas.map(function(m){ var img=arq(/2/.test(m.medida)?'img/pote-2l.webp':'img/pote-1l.webp'); return '<div class="pt"><img src="'+img+'" alt="Pote de '+m.medida+'"><b>'+m.medida+'</b>'+preco(m.preco)+'</div>'; }).join('')+'</div>'+
         '</div>'+
         '<div class="bloco"><div class="top"><img src="'+foto('x-pote-sorvete')+'" alt=""><div><h3 style="font:900 14pt/1 var(--t);font-stretch:74%;text-transform:uppercase">Sorvete 1 litro</h3><p style="font:600 8.4pt/1.3 var(--x);color:var(--sub);margin-top:1mm">Escolha o sabor do pote.</p></div></div>'+
           lista(D.sorvete_1l,1)+'</div>'+
