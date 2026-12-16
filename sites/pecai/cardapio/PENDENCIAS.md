@@ -26,6 +26,15 @@ Nada aqui foi inventado no cardápio. Quando faltou informação, ficou o que es
 15. **Milk-shake Mais Sabor:** a planilha pede uma 2ª foto de outro sabor, mas ela não veio. Qual é o sabor da foto atual?
 16. **Logo:** usei o logo da capa atual, recortado em alta (927 px). Serve no tamanho do cardápio. Pra banner ou fachada, precisa do logo em vetor (PDF, AI ou SVG).
 
+## Novas da versão 2
+21. **Barca:** as 2 bolas de sorvete têm sabor à escolha? Os 7 complementos podem ser qualquer um da pág. 03 (inclusive Nutella e especiais)? Hoje o cardápio diz "Escolha 7 complementos · veja todos com foto na página 03" e mostra 6 exemplos (frutas, granola, leite em pó).
+22. **Sorvetes:** no cascão, colegial etc., cada bola pode ser de um sabor diferente?
+23. **Milk-shake Mais Sabor:** a 2ª foto (shake de chocolate com biscoito) é mesmo um sabor do Mais Sabor? Se não for, tiro.
+24. **Ícones dos complementos** são as fotos de banco que o Pablo usou na página dele. Se a mãe preferir, dá pra fotografar os potes de verdade (fundo branco, de cima) e trocar 1 por 1 em `img/comp/`.
+25. **Delivery (Rua Campo Maior):** pedido é pelo Anota AI, WhatsApp ou iFood? Se mandar o link ou número, ponho um QR code na capa e na contracapa.
+26. **Logo em vetor:** apareceu `LOGO/logo_curvas.pdf` no Drive. Pra fachada/banner, já tem.
+27. Pendências 10, 12, 13 e 15 da v1 mudaram: não há mais chamadas manuscritas, a foto sem nome dos doces saiu, os cantos e o Mais Sabor ganharam fotos novas da sessão do Yago.
+
 ## Gráfica
 17. **Cor:** o PDF sai em RGB (o navegador não exporta CMYK). **Pedir prova de cor** antes da tiragem: o roxo pode sair mais escuro.
 18. **Sangria:** usar `cardapio-pecai-A4-sangria-3mm.pdf` (216 × 303 mm, 3 mm de cada lado, sem marca de corte). Se a gráfica quiser marca de corte, ela põe, ou eu gero.

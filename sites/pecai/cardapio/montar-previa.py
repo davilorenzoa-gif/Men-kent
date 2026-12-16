@@ -16,8 +16,11 @@ css = re.sub(r'url\((fontes/[^)]+)\)', lambda m: 'url(' + uri(open(os.path.join(
 html = html.replace('<link rel="stylesheet" href="impresso.css">', '<style>' + css + '</style>')
 arq = {}
 for f in sorted(os.listdir(os.path.join(raiz, 'img/fotos'))):
-    lado = 900 if f.startswith(('x-barca', 'loja', 'grand', 'monte')) else 560
-    arq['img/fotos/' + f] = img('img/fotos/' + f, lado, 66)
+    if f.startswith(('f-salgados-mesa', 'f-tigela-morango')): continue  # sem uso
+    lado = 820 if f.startswith(('f-barca', 'loja', 'f-copo-morango', 'f-banana-split')) else 500
+    arq['img/fotos/' + f] = img('img/fotos/' + f, lado, 60)
+for f in sorted(os.listdir(os.path.join(raiz, 'img/comp'))):
+    arq['img/comp/' + f] = img('img/comp/' + f, 200, 72)
 for f in ['img/logo-capa.webp', 'img/pote-1l.webp']: arq[f] = img(f, 700, 80)
 dados = json.load(open(os.path.join(raiz, 'dados/cardapio.json'), encoding='utf-8'))
 inj = '<script>window.CARDAPIO=' + json.dumps(dados, ensure_ascii=False) + ';window.ARQ=' + json.dumps(arq) + ';</script>\n<script>\n(function(){'
