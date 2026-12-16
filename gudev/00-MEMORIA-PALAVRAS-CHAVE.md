@@ -911,3 +911,8 @@ Edit 9:16 de 31 s pra irmã do Davi postar (pessoal, não GuDev). Código em `V�
 ## 16/12/2026: Pesquisa de skills de edição no GitHub (slow motion ruim)
 Palavras: skills GitHub, slow motion, câmera lenta, RIFE, rife-ncnn-vulkan, Practical-RIFE, FILM, minterpolate ruim, velocity edit, speed ramp, vidmoat, music-video-director, mvd, AskEditor, words-behind, RobustVideoMatting, lavapipe, edits da irmã.
 O Davi achou o slow motion da KATSEYE v2 fraco. Causa: `minterpolate` (blocos) derrete em dança. Relatório em `gudev/19-SKILLS-EDICAO-VIDEO.md`: RIFE (MIT) vira o slow padrão, FILM de reserva, regras de rampa do vidmoat, `mvd` e AskEditor pros edits da irmã. Mesmo dia, com ok do Davi: **RIFE testado na KATSEYE** (coreografia 2:57, 4x) e bem melhor que o `minterpolate` (sem fantasma); ~0,7 s por quadro na CPU em 324×576. Comando no `19`, seção 5.
+
+## 16/12/2026: KATSEYE Gabriela v3 velocity
+Palavras: velocity, velocity edit, curva de velocidade, slow na batida, tutorial CapCut, scenepack, caranthirs, Topaz, dance practice, PNG que sobe, pum, PNG vira a cena, 1º quadro da próxima cena, carro que cai, RIFE, ISNet, transição deslizar, rotação.
+Edit novo pra irmã do Davi: `Vídeos Davi/2026-12-katseye-gabriela/v3/velocity.py` (24 s). Velocity com RIFE, PNG de integrante que vira a cena no drop e no final, transições suaves, takes HD de scenepack. Regra no `gudev/19`, seção 6. Vídeo fora do repo. Falta o Davi ver no celular.
+

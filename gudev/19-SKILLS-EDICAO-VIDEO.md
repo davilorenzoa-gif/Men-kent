@@ -45,3 +45,9 @@ Fontes: busca da API do GitHub (16/12/2026), repositórios lidos no clone; [guia
 - Velocidade: 36 quadros → 144 em recorte 324×576 levou **1 min 43 s** (~0,7 s por quadro gerado, 4 núcleos). Em 1080×1920 deve ser ~10x isso: interpolar no tamanho do recorte e ampliar depois, e **só os trechos de slow**.
 - Resultado (coreografia em 2:57 do clipe, 4x): o `minterpolate` deixa **fantasma** (dançarina do fundo vira borrão duplo, vestido e cabelo viram mancha); o RIFE segura contorno de perna, vestido e cabelo. A fonte é 576p e já borrada, então o RIFE não cria nitidez: pra ficar cristalino, RIFE **e depois** Real-ESRGAN.
 - Vídeo de comparação foi entregue na conversa (fora do repo: clipe oficial de terceiro).
+
+## 6. Velocity e "PNG que vira a cena" (16/12/2026)
+- **Velocity** = curva de velocidade com um ponto por batida (CapCut: Velocidade → Curva → Personalizar), lento entre as batidas e rápido chegando na batida, com slow suave (fluxo óptico/RIFE). Em cada batida: keyframe de zoom e ~3° de rotação, flash branco fraco. Números que funcionaram: 0,28x / 2,6x, pico 45 ms antes da batida.
+- **PNG que vira a cena**: o recorte é sempre o **1º quadro da próxima cena**, no mesmo lugar e tamanho; ele entra (de baixo ou de cima), para, segura um instante e no pum a cena começa estourada de branco com a pessoa exatamente onde o PNG estava. Recorte de um quadro aleatório não faz sentido (correção do Davi).
+- Código: `Vídeos Davi/2026-12-katseye-gabriela/v3/velocity.py`.
+
