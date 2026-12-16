@@ -1,38 +1,43 @@
-# Cardápio Péçaí (varejo): redesign
+# Cardápio Péçaí (varejo): impresso de loja
 
-Pedido do Davi em 16/12/2026: cardápio novo da loja (açaí, sorvete, tapioca, lanches, bebidas...), com padrão de franquia, todos os preços e as alterações da planilha. Entregas pedidas: PDF em alta, versão de celular, arquivo editável, relatório das alterações e lista de pendências.
+Pedido do Davi em 16/12/2026: redesign profissional do cardápio da loja, com padrão de franquia, todos os preços e as alterações da planilha. **É cardápio físico** (fica no balcão, A4 retrato), não site.
 
 ## Status (16/12/2026)
-**Parado esperando material.** Não chegaram nesta conversa:
-1. A planilha `.xlsx` com as abas **"Alterações 07 12"** e **"Alterações 15 12"** (fonte oficial; a informação mais recente prevalece).
-2. O **cardápio original** (PDF ou foto de cada página): é dele que saem a lista de produtos e os preços atuais.
-3. **Fotos dos produtos.** O Instagram @curtapecai não abre daqui (instagram.com pede login e a chave da Meta não está ativa nesta sessão).
-4. **Logo em vetor** (só temos PNG de 480 px).
+**Pronto pra revisão.** São 15 páginas A4, e as 47 alterações da planilha de 09/12 estão aplicadas. A conferência automática e a conferência à mão contra as páginas originais não acharam problema.
+**Falta antes de imprimir:** confirmar os itens 1 a 5 do `PENDENCIAS.md` (preço da hamburgueria, abas da planilha que não vieram e 3 itens mantidos) e pedir prova de cor na gráfica.
 
-Feito enquanto isso: pesquisa de referências e a **prancha de direção de arte** pra aprovar o visual.
-- Prancha: `direcao.html` (arquivo único: `direcao-arquivo-unico.html`, 0,42 MB). No celular: https://claude.ai/artifact/GZyaepZnULQqhnKGqhJERn
+## Arquivos
+| Arquivo | Para que serve |
+|---|---|
+| `cardapio-pecai-A4.pdf` | PDF pra ver e mandar (A4, 15 páginas, ~25 MB) |
+| `cardapio-pecai-A4-sangria-3mm.pdf` | **PDF da gráfica**: 216 × 303 mm, 3 mm de sangria, sem marca de corte |
+| `cardapio-previa-arquivo-unico.html` | Prévia leve (1,9 MB) pra abrir no celular, com as páginas encaixadas na largura |
+| `dados/cardapio.json` | **O editável**: todos os produtos, preços, descrições e fotos |
+| `cardapio.html` + `impresso.css` | O que desenha as páginas a partir do JSON |
+| `RELATORIO.md` | Cada pedido da planilha e como ficou, as padronizações e como foi conferido |
+| `PENDENCIAS.md` | O que falta confirmar (preço, foto, texto, gráfica) |
+| `img/fotos/` | Fotos reais da Péçaí recortadas das páginas atuais (`g-` gourmet, `s-` supremo, `t-` taças, `x-` avulsos, `fruta-`, `cantos-`) |
+| `img/logo-capa.webp` | Logo em alta, recortado da capa atual |
+| `direcao.html` | Prancha de direção de arte da 1ª etapa (histórico). Os componentes antigos estão em `cardapio.css`, que não é mais usado |
 
-## Direção (proposta, falta o ok do Davi)
-- **Ideia:** o mundo do pote de 1 L (roxo de noite, palmeira, "Sabor o ano inteiro") nas capas e aberturas; páginas de produto em papel claro pra foto e preço aparecerem primeiro. Preço sempre à direita do nome, mesmo tamanho, "R$" pequeno e número grande, centavos sempre, sem linha pontilhada.
-- **Cores** (tiradas do logo): noite do açaí `#331232` (é o fundo do logo), polpa `#4A1B52`, magenta `#7E2274`, palmeira `#8DB63F` (só sobre roxo), papel `#FAF6F0`.
-- **Letras:** Archivo estreita e pesada (títulos, nomes, preços; mesma família dos vídeos de Black Friday), Manrope (descrições), Yellowtail só no "Sabor o ano inteiro" da capa. Bricolage Grotesque foi testada e trocada: é clichê de página feita por IA. Fontes locais em `fontes/` (OFL/Apache, licenças junto).
-- **Componentes** em `cardapio.css` (A4 em mm): cabeçalho de categoria, linha de produto, preço, **escada de tamanhos** (copo que cresce), **"Monte o seu" em 3 passos** (tamanho, complementos inclusos com a quantidade do cardápio, adicionais pagos), destaque com foto.
-- **Capa:** logo recortado (`img/logo-recorte.png`, sem o círculo) sobre o mesmo roxo, folhas de palmeira desenhadas em código passando por trás.
-- **Ordem proposta:** capa, monte seu açaí, açaís gourmet, açaí por todos os cantos + barca, pra levar (potes e marmitas), sorvetes e milk-shakes, tapiocas, hamburgueria e lanches (com batatas e porções), salgados/doces/sobremesas, bebidas, contracapa (2 lojas, horário, WhatsApp, Instagram). Ajustar pela quantidade real de produtos.
+## Como mudar um preço ou um produto
+1. Editar `dados/cardapio.json`. Preço vai em texto com vírgula (`"19,99"`). `null` = a confirmar: aparece tracejado no cardápio. Foto = nome do arquivo em `img/fotos/` sem extensão.
+2. `node gerar-pdf.js`: gera os 2 PDFs. Cada página se ajusta sozinha pra caber na folha.
+3. `python3 montar-previa.py`: gera a prévia de celular.
+4. `node conferir.js`: confere preços, remoções da planilha, ordem alfabética, letra mínima e página estourando. Tem que terminar com "Nenhum problema encontrado."
 
-## Fotos reais que já temos
-- `img/copo-calda.webp`: copo com calda de chocolate, morango, kiwi e granola (373×576, pequeno: até ~50 mm de largura na impressão). **Não sabemos qual produto do cardápio é.**
-- `img/pote-1l.webp`: pote de açaí de 1 L recortado (das fotos do Davi da Black Friday).
-- `img/logo.png` e `img/logo-recorte.png`.
+Ver no navegador: `python3 -m http.server 8765` nesta pasta e abrir `http://127.0.0.1:8765/cardapio.html`. Pela URL `?sangria`, mostra a versão com sangria. Precisa de servidor, porque o JSON não abre por `file://`.
 
-## Plano quando o material chegar
-1. Ler a planilha inteira (as 2 abas) e o cardápio original; montar `dados/cardapio.json` (categoria → itens com nome, descrição, medidas, preço por tamanho, opções, foto) aplicando cada alteração, a mais recente vale.
-2. Conferência item a item (planilha × original × JSON) num relatório `RELATORIO.md`; produto sem preço em lugar nenhum vai pra `PENDENCIAS.md`, nunca com preço inventado.
-3. Gerar as páginas A4 do JSON (`cardapio.html`), PDF pelo Playwright (versão pra mandar e versão com 3 mm de sangria pra gráfica), versão de celular (`cardapio-celular.html`, categorias no topo, busca) e o editável (JSON + HTML; dá pra importar o PDF no Canva se o Davi quiser editar lá).
-4. QA: comparar com o original, conferir preços, duplicados, ortografia, foto x produto, margens, páginas equilibradas, celular 390 px.
+Editar sem código: dá pra importar o PDF no Canva (cada página vira editável), mas aí a fonte da verdade deixa de ser o JSON. Preferir mudar o JSON.
 
-## Perguntas em aberto
-- O que é a categoria "Açaí por todos os cantos"?
-- O cardápio é pra imprimir (gráfica, tamanho A4?) ou só digital?
-- WhatsApp do varejo pra contracapa: o antigo da loja era (11) 96465-0080. Confirmar. Horário das 2 lojas.
-- Ferramenta: `montar.py <html> <saida>` junta CSS, fontes e fotos num arquivo só.
+## Direção de arte
+- **Base:** o modelo que o cliente mandou pra página dos cantos (creme, roxo, pílula verde de preço, cartão arredondado), aplicado no cardápio inteiro.
+- **Cores do logo:** noite do açaí `#331232`, polpa `#4A1B52`, magenta `#7E2274`, palmeira `#8DB63F`, verde do preço `#3B7520`, papel `#FBF6EF`.
+- **Letras locais (`fontes/`):** Archivo condensada e pesada nos títulos e preços, Manrope nos textos, Yellowtail só na chamada manuscrita de cada página.
+- **Peças fixas:** chamada manuscrita + título + onda verde; logo em selo redondo no canto; rodapé roxo em onda ("Faça seu pedido no caixa · @curtapecai · página"); folhas de palmeira desenhadas em código.
+- **Só fotos reais** dos produtos da Péçaí. Nada de foto de banco ou de IA no lugar de produto.
+
+## Lições (registradas em `gudev/05`)
+- **Recorte das fotos:** as páginas atuais são imagens achatadas de 300 dpi. O recorte saiu do modelo ISNet (rembg) depois de pintar por cima a pílula roxa do preço. Nas taças, que estavam em roxo chapado, chave de cor + preenchimento conectado, porque o ISNet comia o prato.
+- **Nome de arquivo engana:** `Pecai_Cardapio_A4_Logo_Original.png` era o modelo da página dos cantos, não o logo. Abrir todo arquivo antes de assumir.
+- **PDF pelo Chrome:** sai em RGB, e as fontes variáveis entram como Type 3. Avisar a gráfica e pedir prova.

@@ -1,0 +1,138 @@
+/* Cardápio impresso da Péçaí: A4 em pé, pensado pra gráfica.
+   Tamanhos em mm/pt. Menor letra: 8 pt. Cores do logo e do pote de 1 L. */
+@font-face{font-family:"Archivo";src:url(fontes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+@font-face{font-family:"Manrope";src:url(fontes/manrope.woff2) format("woff2");font-weight:200 800;font-display:block}
+@font-face{font-family:"Yellowtail";src:url(fontes/yellowtail.woff2) format("woff2");font-weight:400;font-display:block}
+
+:root{
+  --b:0mm;              /* sangria: 0 no PDF normal, 3mm no da gráfica */
+  --acai:#331232;       /* fundo do logo */
+  --polpa:#4A1B52;
+  --magenta:#7E2274;
+  --palmeira:#8DB63F;
+  --verde:#3B7520;      /* pílula de preço */
+  --verde-claro:#E6F0D4;
+  --papel:#FBF6EF;
+  --cartao:#FFFFFF;
+  --lilas:#F3E9F1;
+  --borda:#D9C3D6;
+  --tinta:#2A1530;
+  --suave:#5E4D60;
+  --linha:#E7DAE3;
+  --titulo:"Archivo",system-ui,sans-serif;
+  --texto:"Manrope",system-ui,sans-serif;
+}
+@page{size:210mm 297mm;margin:0}
+html,body{margin:0;padding:0}
+body{background:#d8cfd8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.sangria{--b:3mm}
+.paginas{display:flex;flex-direction:column;align-items:center;gap:10mm;padding:10mm 0}
+@media print{ .paginas{display:block;padding:0;gap:0} body{background:none} }
+
+/* ---------- página ---------- */
+.pg{width:calc(210mm + 2*var(--b));height:calc(297mm + 2*var(--b));position:relative;overflow:hidden;background:var(--papel);
+  color:var(--tinta);font-family:var(--texto);font-size:9pt;line-height:1.35;break-after:page;page-break-after:always;box-shadow:0 2mm 8mm rgba(40,10,40,.25)}
+@media print{ .pg{box-shadow:none} }
+.pg *{box-sizing:border-box}
+.pg h1,.pg h2,.pg h3,.pg p,.pg ul{margin:0;padding:0}
+.pg ul{list-style:none}
+.folha{position:absolute;left:var(--b);top:var(--b);width:210mm;height:297mm}
+.pg.noite{background:var(--acai);color:#fff}
+.palmas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.palmas path{stroke-linecap:round;fill:none}
+
+/* ---------- topo ---------- */
+.topo{position:absolute;left:14mm;right:14mm;top:11mm;display:flex;justify-content:space-between;align-items:flex-start}
+.topo .kicker{display:block;font:400 21pt/1 "Yellowtail",cursive;color:var(--magenta);margin:0 0 -.6mm 1mm;transform:rotate(-3deg);transform-origin:left bottom}
+.topo h1{font:900 44pt/.9 var(--titulo);font-stretch:70%;text-transform:uppercase;color:var(--acai);letter-spacing:-.003em}
+.topo .onda{display:block;width:44mm;height:3.4mm;margin-top:1.6mm}
+.topo .sub{font:600 9.5pt/1.3 var(--texto);color:var(--suave);margin-top:1.8mm;max-width:120mm}
+.topo .marca{width:24mm;height:24mm;border-radius:50%;background:var(--acai);display:grid;place-items:center;margin-top:-1mm;flex:none}
+.topo .marca img{width:19.5mm;height:auto;margin:-.6mm 0 0 .4mm}
+
+.conteudo{position:absolute;left:14mm;right:14mm;top:45mm;bottom:25mm}
+
+/* ---------- rodapé com a onda do pote ---------- */
+.rodape{position:absolute;left:calc(-1*var(--b));right:calc(-1*var(--b));bottom:calc(-1*var(--b));height:calc(18mm + var(--b))}
+.rodape svg{position:absolute;inset:0;width:100%;height:100%}
+.rodape .txt{position:absolute;left:calc(14mm + var(--b));right:calc(14mm + var(--b));bottom:calc(5.2mm + var(--b));display:flex;justify-content:space-between;align-items:baseline;
+  color:#fff;font:700 8.2pt/1 var(--titulo);letter-spacing:.09em;text-transform:uppercase}
+.rodape .txt i{font-style:normal;color:var(--palmeira)}
+.rodape .txt .num{font:800 10pt/1 var(--titulo);letter-spacing:0}
+
+/* ---------- preço ---------- */
+.pill{justify-self:start;align-self:center;display:inline-flex;align-items:baseline;gap:.7mm;background:var(--verde);color:#fff;border-radius:10mm;padding:1.4mm 3.1mm 1.5mm;
+  font:800 13pt/1 var(--titulo);font-stretch:86%;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill small{font:800 7.6pt/1 var(--titulo);letter-spacing:.02em}
+.pill.grande{font-size:20pt;padding:2.2mm 4.6mm 2.4mm}
+.pill.grande small{font-size:10pt}
+.v{font:800 12pt/1 var(--titulo);font-stretch:88%;color:var(--acai);white-space:nowrap;font-variant-numeric:tabular-nums}
+.v small{font:800 7.4pt/1 var(--titulo);color:var(--magenta);margin-right:.6mm}
+.falta{display:inline-block;font:700 8pt/1.2 var(--texto);color:var(--magenta);border:.3mm dashed var(--magenta);border-radius:1.5mm;padding:.8mm 1.6mm}
+
+/* ---------- seções e listas ---------- */
+.sec{display:flex;align-items:center;gap:3mm;font:850 17pt/1 var(--titulo);font-stretch:78%;text-transform:uppercase;color:var(--acai);margin:0 0 calc(1.6mm + var(--f)*1.6mm)}
+.sec::after{content:"";flex:1;height:.35mm;background:var(--borda)}
+.sec em{font:600 9pt/1 var(--texto);font-style:normal;text-transform:none;color:var(--magenta);letter-spacing:0}
+.nota{font:600 8.6pt/1.35 var(--texto);color:var(--suave)}
+.lista{display:grid;column-gap:8mm}
+.pg{--f:.4}
+.lin{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:3mm;padding:calc(1.7mm + var(--f)*2.6mm) 0;border-bottom:.25mm solid var(--linha);break-inside:avoid}
+.lin b{grid-column:1;grid-row:1;font:700 11.4pt/1.15 var(--titulo);font-stretch:90%;color:var(--tinta)}
+.lin .v{grid-column:2;grid-row:1;font-size:13pt}
+.lin .d{grid-column:1/-1;grid-row:2;font:500 8.6pt/1.32 var(--texto);color:var(--suave);margin-top:.7mm;max-width:92%}
+.chips{display:flex;flex-wrap:wrap;gap:1.5mm}
+.chips span{font:700 9pt/1 var(--texto);background:var(--verde-claro);color:#2E5A16;padding:1.7mm 2.8mm;border-radius:5mm}
+.chips.roxo span{background:var(--lilas);color:var(--polpa)}
+
+/* ---------- cartões com foto ---------- */
+.card{background:var(--cartao);border:.3mm solid var(--borda);border-radius:4.5mm;position:relative;overflow:hidden;break-inside:avoid}
+.card h3{font:850 16pt/1 var(--titulo);font-stretch:80%;color:var(--acai);text-transform:none}
+.card .desc{font:500 8.8pt/1.38 var(--texto);color:var(--suave)}
+.resumo{display:inline-block;font:700 8.6pt/1 var(--texto);background:var(--verde-claro);color:#2E5A16;padding:1.3mm 2.4mm;border-radius:4mm}
+.foto{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.legenda{position:absolute;font:700 7.6pt/1 var(--texto);color:#fff;background:rgba(51,18,50,.78);padding:1mm 2mm;border-radius:3mm}
+
+/* grade de 2 com foto à esquerda (gourmet, cantos) */
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.cf{display:grid;grid-template-columns:33mm 1fr;gap:3.6mm;padding:3.4mm 4.4mm 3.4mm 3mm;align-items:center;min-height:calc(44mm + var(--f)*14mm)}
+.cf .ph{height:calc(42mm + var(--f)*8mm);display:flex;align-items:flex-end;justify-content:center}
+.cf .tx{display:grid;gap:2mm;align-content:center}
+.cf.largo{grid-column:1/-1;grid-template-columns:36mm 1fr auto;min-height:calc(42mm + var(--f)*10mm)}
+.redonda{width:33mm;height:33mm;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.1mm #fff,0 0 0 1.4mm var(--borda)}
+.redonda img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+
+/* ---------- monte seu açaí ---------- */
+.banda{border-radius:5mm;overflow:hidden;position:relative}
+.banda img{width:100%;height:100%;object-fit:cover;display:block}
+.matriz{display:grid;grid-template-columns:52mm repeat(3,1fr);align-items:end}
+.matriz .cab{display:grid;justify-items:center;gap:1.2mm;padding-bottom:2.6mm}
+.matriz .cab .t{font:850 12pt/1 var(--titulo);font-stretch:80%;text-transform:uppercase;color:var(--acai)}
+.matriz .cab .ml{font:700 9pt/1 var(--texto);color:var(--magenta)}
+.matriz .row{display:contents}
+.matriz .nome,.matriz .cel{padding:calc(3mm + var(--f)*3mm) 0;border-top:.3mm solid var(--borda)}
+.matriz .nome h3{font:900 17pt/1 var(--titulo);font-stretch:76%;text-transform:uppercase;color:var(--acai)}
+.matriz .nome p{font:600 8.4pt/1.3 var(--texto);color:var(--suave);margin-top:1mm}
+.matriz .cel{display:flex;justify-content:center;align-items:center;height:100%}
+.matriz .cel .v{font-size:22pt}
+.matriz .cel .v small{font-size:9pt}
+.matriz .par .nome,.matriz .par .cel{background:var(--lilas)}
+.matriz .par .nome{border-radius:3mm 0 0 3mm;padding-left:3mm}
+.matriz .row:not(.par) .nome{padding-left:3mm}
+.matriz .par .cel:last-child{border-radius:0 3mm 3mm 0}
+.passo{display:flex;align-items:center;gap:2.6mm;font:850 12.5pt/1 var(--titulo);font-stretch:82%;text-transform:uppercase;color:var(--acai);margin-bottom:2.6mm}
+.passo .n{width:8mm;height:8mm;border-radius:50%;background:var(--magenta);color:#fff;display:grid;place-items:center;font:900 11pt/1 var(--titulo)}
+.faixa{display:flex;align-items:center;gap:3mm;background:var(--verde-claro);border-radius:4mm;padding:3mm 4mm;font:700 10pt/1.3 var(--texto);color:#2E5A16}
+.faixa b{font:850 11pt/1 var(--titulo);font-stretch:85%;text-transform:uppercase;color:var(--verde)}
+
+/* ---------- frutas ---------- */
+.frutas{display:grid;grid-template-columns:repeat(9,1fr);gap:1.6mm}
+.fruta{display:grid;justify-items:center;gap:1.3mm;text-align:center}
+.fruta .im{height:14mm;display:flex;align-items:flex-end}
+.fruta img{max-height:14mm;max-width:18mm}
+.fruta b{font:700 9pt/1.1 var(--titulo);font-stretch:90%;color:var(--tinta);min-height:6mm;display:flex;align-items:center}
+.fruta .pill{font-size:10pt;padding:1.1mm 2mm 1.2mm}
+.fruta .pill small{font-size:7pt}
+
+/* ---------- noite (capa, barca, contracapa) ---------- */
+.noite .rodape .txt{color:#e9d9ec}
