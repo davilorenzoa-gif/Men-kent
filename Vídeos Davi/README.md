@@ -15,6 +15,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-11-ferrari-speed-ramp/` | Edit 9:16 de uma LaFerrari no estilo do tutorial de CapCut: rampa de velocidade 6x→0,1x e volta de ré, carro recortado do próximo plano entrando por cima, cortes na batida, música do tutorial sem a narração (Spleeter) | v1 |
 | `2026-11-africa-documentario/` | Trabalho escolar: documentário "África: entre crises e transformações" (7 min 22 s, 16:9) a partir de 4 áudios do grupo: globo de satélite com zoom, mapas, fotos reais com paralaxe, manchetes e números checados, legendas, trilha sintetizada | v2 (com a parte do Paulin; faltam os nomes dos capítulos I e II) |
 | `2026-12-beto-carrero-viagem/` | Filme de viagem da família "Beto Carrero World — Uma viagem para guardar" (v3: 80,8 s, abertura curta de 6,5 s, +14 fotos e 3 vídeos, fogos como clímax, música esticada repetindo trechos de 16 batidas; v2: 66,2 s, 9:16, cada transição diferente e **mesa de fotos em 3D** no fim, em que a foto do avião levanta, ganha vida e a câmera entra nela; v1: 64,6 s): mapa escuro com avião e rota até Penha-SC, janela do avião que leva às imagens reais, título no drop da música, paralaxe 2.5D nas fotos, câmera lenta por fluxo óptico, frase final "Os melhores momentos não ficam no destino. Ficam na memória." Música: "Viva La Vida" (referência do Davi). **Só o código no repo: os vídeos mostram crianças** | v3 |
+| `2026-12-katseye-gabriela/` | Edit 9:16 de 31 s de KATSEYE com "Gabriela" (pra irmã do Davi postar): clipe oficial + shows baixados do TikTok, som oficial do TikTok, 146 bpm, letra no tempo, "GABRIELA" gigante no drop, la la la com RGB, Real-ESRGAN no clipe 576p. **Só o código no repo** | v1 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
@@ -35,6 +36,9 @@ Tudo roda numa pasta de trabalho temporária (`$T`), fora do repositório. No re
    Pra guardar no repositório, usar `-crf 25` (cerca de 30 MB pra 25 s em 1080p).
 
 ## Lições aprendidas
+
+- **Baixar do TikTok (16/12/2026):** `pip install yt-dlp` e `yt-dlp <link do vídeo>` baixa daqui, até em 1080p. O `playUrl` do HasData dá 403, mas ele serve pra achar os vídeos (busca). YouTube continua bloqueado (403).
+- **Música oficial sem baixar música:** repost do clipe no TikTok com o som oficial traz o áudio de estúdio (60 s) junto.
 
 - **Tempo dos quadros:** escrever o tempo no quadro pelo número do quadro (`n`), não por `%{pts}`. Com `pts` o tempo saiu 2 s adiantado e quase bagunçou toda a sincronia.
 - **Bordas escuras nos recortes:** compor as camadas em alfa pré-multiplicado (modo `RGBa` do Pillow). Senão aparece uma borda escura em volta dos recortes e das letras.
