@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Junta o cardápio impresso num HTML só (fotos menores, fontes e dados dentro) pra ver no celular.
+Uso: python3 montar-previa.py [saida.html]   (padrão: cardapio-previa-arquivo-unico.html)
+É só prévia de tela: pra imprimir, use os PDFs do gerar-pdf.js (fotos em resolução cheia)."""
+import base64, io, json, os, re, sys
+from PIL import Image
+raiz = os.path.dirname(os.path.abspath(__file__))
+saida = sys.argv[1] if len(sys.argv) > 1 else os.path.join(raiz, 'cardapio-previa-arquivo-unico.html')
+def uri(b, mime): return f'data:{mime};base64,' + base64.b64encode(b).decode()
+def img(rel, lado=760, q=70):
+    im = Image.open(os.path.join(raiz, rel)); im.thumbnail((lado, lado), Image.LANCZOS)
+    buf = io.BytesIO(); im.save(buf, 'WEBP', quality=q, method=6); return uri(buf.getvalue(), 'image/webp')
+html = open(os.path.join(raiz, 'cardapio.html'), encoding='utf-8').read()
+css = open(os.path.join(raiz, 'impresso.css'), encoding='utf-8').read()
+css = re.sub(r'url\((fontes/[^)]+)\)', lambda m: 'url(' + uri(open(os.path.join(raiz, m.group(1)), 'rb').read(), 'font/woff2') + ')', css)
+html = html.replace('<link rel="stylesheet" href="impresso.css">', '<style>' + css + '</style>')
+arq = {}
+for f in sorted(os.listdir(os.path.join(raiz, 'img/fotos'))):
+    lado = 900 if f.startswith(('x-barca', 'loja', 'grand', 'monte')) else 560
+    arq['img/fotos/' + f] = img('img/fotos/' + f, lado, 66)
+for f in ['img/logo-capa.webp', 'img/pote-1l.webp']: arq[f] = img(f, 700, 80)
+dados = json.load(open(os.path.join(raiz, 'dados/cardapio.json'), encoding='utf-8'))
+inj = '<script>window.CARDAPIO=' + json.dumps(dados, ensure_ascii=False) + ';window.ARQ=' + json.dumps(arq) + ';</script>\n<script>\n(function(){'
+assert '<script>\n(function(){' in html
+html = html.replace('<script>\n(function(){', inj, 1)
+open(saida, 'w', encoding='utf-8').write(html)
+print(saida, round(os.path.getsize(saida) / 1048576, 2), 'MB')

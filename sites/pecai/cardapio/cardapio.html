@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardápio Péçaí · impresso A4</title>
+<meta name="claude:search" content="Cardápio impresso da Péçaí (açaí, Guarulhos): 15 páginas A4 para a gráfica, com todos os produtos e preços da planilha de 09/12/2026.">
+<link rel="stylesheet" href="impresso.css">
+<style>
+/* ===== ajustes por página ===== */
+/* capa */
+.capa .logo{position:absolute;left:50%;top:20mm;width:98mm;transform:translateX(-50%)}
+.capa .slogan{position:absolute;left:0;right:0;top:113mm;text-align:center;font:400 30pt/1 "Yellowtail",cursive;color:var(--palmeira)}
+.capa .titulo{position:absolute;left:0;right:0;top:131mm;text-align:center;font:900 92pt/.84 var(--titulo);font-stretch:66%;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.capa .vitrine{position:absolute;left:calc(-1*var(--b));right:calc(-1*var(--b));bottom:calc(30mm);height:78mm;display:flex;justify-content:center;align-items:flex-end;gap:2mm}
+.capa .vitrine img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 2mm 2mm rgba(0,0,0,.35))}
+.capa .vitrine img.b{height:88%}.capa .vitrine img.c{height:80%}
+.capa .balcao{position:absolute;left:calc(-1*var(--b));right:calc(-1*var(--b));bottom:calc(-1*var(--b));height:calc(31mm + var(--b));background:var(--polpa);border-top:1.4mm solid var(--palmeira)}
+.capa .base{position:absolute;left:14mm;right:14mm;bottom:9mm;display:flex;justify-content:space-between;align-items:flex-end;color:#fff}
+.capa .base .pedido{font:850 15pt/1.05 var(--titulo);font-stretch:78%;text-transform:uppercase;letter-spacing:.02em}
+.capa .base .pedido i{font-style:normal;color:var(--palmeira)}
+.capa .base .lojas{font:600 8.6pt/1.45 var(--texto);text-align:right;color:#eadcee}
+.capa .base .lojas b{font:800 9pt var(--titulo);color:#fff;letter-spacing:.04em;text-transform:uppercase}
+
+/* monte */
+.monte .banda{height:calc(62mm + var(--f)*22mm)}
+.monte .banda img{object-position:center 72%}
+.monte .banda .legenda{left:4mm;bottom:4mm}
+.copos svg{display:block}
+
+/* complementos */
+.esp{grid-template-columns:1fr 1fr}
+.cmp{grid-template-columns:1fr 1fr 1fr;column-gap:6mm}
+.cmp .lin b{font-size:10.2pt}
+
+/* supremo e taças */
+.sup{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.sup .card{display:grid;grid-template-rows:calc(44mm + var(--f)*10mm) auto;padding:3mm 2.6mm 3.4mm;text-align:center;justify-items:center;gap:1.8mm}
+.sup .ph{height:calc(44mm + var(--f)*10mm);width:100%;display:flex;justify-content:center;align-items:flex-end}
+.sup .ph img{max-height:100%;max-width:100%}
+.sup h3 small{display:block;font:700 8pt/1 var(--texto);color:var(--magenta);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8mm}
+.sup h3{font-size:14pt}
+.sup .desc{font-size:8pt;min-height:16mm}
+.tac{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.tac .card{display:grid;grid-template-rows:calc(62mm + var(--f)*16mm) auto}
+.tac .ph{position:relative;background:var(--lilas);overflow:hidden}
+.tac .ph img{position:absolute;bottom:0;height:100%;width:auto}
+.tac .ph img.esq{left:0}.tac .ph img.dir{right:0}
+.tac .tx{padding:3.2mm 4mm 4mm;display:grid;gap:2mm}
+.tac .tx .topo-c{display:grid;gap:2mm}
+
+/* barca */
+.barca .kicker{position:absolute;left:14mm;top:17mm;font:400 27pt/1 "Yellowtail",cursive;color:var(--palmeira);transform:rotate(-3deg);transform-origin:left bottom}
+.barca h1{position:absolute;left:14mm;top:27mm;font:900 78pt/.84 var(--titulo);font-stretch:64%;text-transform:uppercase;color:#fff;white-space:nowrap}
+.barca .info{position:absolute;left:14mm;top:59mm;display:flex;align-items:center;gap:4mm}
+.barca .medida{font:850 15pt/1 var(--titulo);font-stretch:80%;background:var(--palmeira);color:var(--acai);padding:1.8mm 3.4mm;border-radius:2mm}
+.barca .serve{font:700 12pt/1.3 var(--texto);color:#eadcee}
+.barca .foto-barca{position:absolute;left:calc(-1*var(--b) - 16mm);top:73mm;width:calc(230mm + var(--b));height:auto;filter:drop-shadow(0 4mm 5mm rgba(0,0,0,.5))}
+.barca ul{position:absolute;left:14mm;right:14mm;top:241mm;display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:5mm}
+.barca li{display:grid;grid-template-columns:7mm 1fr;align-items:start;font:600 10.6pt/1.32 var(--texto);color:#fff}
+.barca li span{width:5.4mm;height:5.4mm;border-radius:50%;background:var(--magenta);display:grid;place-items:center;font:900 8pt var(--titulo);margin-top:.2mm}
+.barca .preco{position:absolute;right:14mm;top:55mm}
+.barca .preco .pill{font-size:30pt;padding:3mm 6mm 3.2mm}
+.barca .preco .pill small{font-size:13pt}
+
+/* pra levar */
+.lev-topo{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.lev-topo .card{display:grid;grid-template-columns:42mm 1fr;align-items:center;gap:3mm;padding:3.4mm 4mm 3.4mm 3mm;min-height:calc(50mm + var(--f)*16mm)}
+.lev-topo .ph{height:calc(42mm + var(--f)*16mm);display:flex;align-items:center;justify-content:center}
+.lev-topo .ph img{max-height:100%;max-width:100%}
+.potes{display:grid;grid-template-columns:92mm 1fr;align-items:center;gap:6mm;padding:4mm 6mm 4mm 4mm}
+.potes .ph{display:flex;align-items:flex-end;gap:2mm;height:calc(40mm + var(--f)*14mm)}
+.potes .ph img{height:100%;width:auto;object-fit:contain}
+.potes .ph img.l1{height:100%}.potes .ph img.l2{height:72%}
+.potes .medidas{display:flex;gap:6mm;margin-top:3mm}
+.potes .medidas div{display:grid;gap:1.4mm;justify-items:start}
+.potes .medidas .tam{font:800 10pt/1 var(--titulo);font-stretch:85%;text-transform:uppercase;color:var(--magenta);letter-spacing:.04em}
+.s1l{display:grid;grid-template-columns:44mm 1fr;gap:5mm;padding:4mm 5mm 4mm 3mm;align-items:center}
+.s1l .ph{height:calc(56mm + var(--f)*24mm);display:flex;align-items:flex-end;justify-content:center}
+.s1l .ph img{max-height:100%;max-width:100%}
+.s1l .lista{grid-template-columns:1fr 1fr;column-gap:6mm}
+.s1l .lin{padding:calc(1.2mm + var(--f)*2.2mm) 0}
+.s1l .lin b{font-size:9.8pt}
+
+/* sorvetes */
+.sorv{display:grid;grid-template-columns:1fr 78mm;gap:6mm;align-items:center}
+.sorv .ph{height:calc(60mm + var(--f)*30mm);display:flex;align-items:flex-end;justify-content:center;position:relative}
+.sorv .ph img{max-width:100%;max-height:100%}
+
+/* fotos retangulares */
+.retrato{border-radius:4.5mm;overflow:hidden;position:relative}
+.retrato img{width:100%;height:100%;object-fit:cover;display:block}
+.retrato .legenda{left:3mm;bottom:3mm}
+
+/* tapiocas */
+.tap{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.tap .retrato{height:calc(58mm + var(--f)*26mm);margin-bottom:5mm}
+
+/* doces */
+.doc{display:grid;grid-template-columns:80mm 1fr;gap:8mm;height:100%}
+.doc .fotos{display:grid;grid-template-rows:1.45fr 1fr;gap:4mm;height:100%}
+.doc .retrato{height:100%}
+
+/* caldos */
+.cal{display:grid;grid-template-columns:1fr 62mm;gap:7mm}
+.cal .retrato{height:calc(118mm + var(--f)*24mm)}
+.esc{display:grid;grid-template-columns:70mm 1fr;gap:7mm;align-items:start}
+.esc .retrato{height:calc(58mm + var(--f)*16mm)}
+
+/* salgados */
+.sal-fotos{display:grid;grid-template-columns:1.25fr 1fr;gap:4mm;height:calc(78mm + var(--f)*30mm);margin-bottom:6mm}
+.sal-fotos .retrato{height:100%}
+.sal{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.molhos{margin-top:4.5mm;background:var(--lilas);border-radius:4mm;padding:3.4mm 4mm}
+.molhos .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.4mm}
+.molhos .top b{font:850 12pt/1 var(--titulo);font-stretch:80%;text-transform:uppercase;color:var(--acai)}
+
+/* bebidas */
+.beb{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.ms{display:grid;justify-items:center;text-align:center;gap:2.2mm;padding:3.4mm 4mm 4mm;margin-top:3.4mm}
+.ms .ph{height:calc(44mm + var(--f)*14mm);display:flex;align-items:flex-end;justify-content:center}
+.ms .ph img{max-height:100%;max-width:100%}
+
+/* contracapa */
+.costas .loja{position:absolute;left:calc(-1*var(--b));right:calc(-1*var(--b));top:calc(-1*var(--b));height:calc(132mm + var(--b));overflow:hidden}
+.costas .loja img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.costas .loja::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(51,18,50,0) 45%,var(--acai) 99%)}
+.costas .logo{position:absolute;left:50%;top:112mm;width:72mm;transform:translateX(-50%)}
+.costas .pedido{position:absolute;left:0;right:0;top:182mm;text-align:center;font:900 30pt/.95 var(--titulo);font-stretch:68%;text-transform:uppercase;color:#fff}
+.costas .pedido i{font-style:normal;color:var(--palmeira)}
+.costas .lojas{position:absolute;left:20mm;right:20mm;top:212mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.costas .lojas div{border:.35mm solid rgba(141,182,63,.6);border-radius:4mm;padding:4mm 5mm;text-align:center}
+.costas .lojas b{display:block;font:850 13pt/1 var(--titulo);font-stretch:80%;text-transform:uppercase;color:var(--palmeira);margin-bottom:1.6mm}
+.costas .lojas span{font:600 10.5pt/1.35 var(--texto);color:#fff}
+.costas .insta{position:absolute;left:0;right:0;top:246mm;text-align:center;font:800 15pt/1 var(--titulo);font-stretch:86%;color:#fff}
+.costas .insta small{display:block;font:600 9pt/1 var(--texto);color:#d9c6dc;margin-bottom:2mm}
+.costas .slogan{position:absolute;left:0;right:0;bottom:16mm;text-align:center;font:400 22pt/1 "Yellowtail",cursive;color:var(--palmeira)}
+</style>
+</head>
+<body>
+<div class="paginas" id="paginas"></div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function arq(p){ return (window.ARQ&&window.ARQ[p])||p; }  /* no arquivo único as fotos vêm embutidas */
+function foto(n){ return arq('img/fotos/'+n+(/^(g|s|t|x|fruta)-/.test(n)?'.webp':'.jpg')); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function preco(p,tipo){ if(p==null) return '<span class="falta">a confirmar</span>';
+  return tipo==='v' ? '<span class="v"><small>R$</small>'+p+'</span>' : '<span class="pill'+(tipo?' '+tipo:'')+'"><small>R$</small>'+p+'</span>'; }
+function onda(cor){ return '<svg class="onda" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 22 1, 38 1, 58 5 S 96 9, 118 3" stroke="'+(cor||'#8DB63F')+'" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>'; }
+function topo(k,t,sub){ return '<header class="topo"><div><span class="kicker">'+k+'</span><h1>'+t+'</h1>'+onda()+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><span class="marca"><img src="'+arq('img/logo-capa.webp')+'" alt="Péçaí"></span></header>'; }
+function rodape(n){ return '<footer class="rodape"><svg viewBox="0 0 210 18" preserveAspectRatio="none" aria-hidden="true">'+
+  '<path d="M0 6.2 C 32 1.2, 62 9.5, 104 5.2 S 172 1.4, 210 5.6 L210 18 L0 18 Z" fill="#331232"/>'+
+  '<path d="M0 4.4 C 32 -.6, 62 7.7, 104 3.4 S 172 -.4, 210 3.8" stroke="#8DB63F" stroke-width="1.1" fill="none"/></svg>'+
+  '<div class="txt"><span>Faça seu pedido <i>no caixa</i></span><span>@curtapecai</span><span class="num">'+String(n).padStart(2,'0')+'</span></div></footer>'; }
+function pagina(cls,dentro){ return '<section class="pg '+cls+'"><svg class="palmas" aria-hidden="true"></svg><div class="folha">'+dentro+'</div></section>'; }
+function lin(i,desc){ return '<div class="lin"><b>'+esc(i.nome)+'</b>'+preco(i.preco,'v')+(i.desc||desc?'<span class="d">'+esc(i.desc||desc)+'</span>':'')+'</div>'; }
+function colunas(itens,n){ var k=Math.ceil(itens.length/n), out=[]; for(var c=0;c<n;c++) out.push(itens.slice(c*k,(c+1)*k)); return out; }
+function lista(itens,n,cls){ var cols=colunas(itens,n); return '<div class="lista '+(cls||'')+'" style="grid-template-columns:repeat('+n+',1fr)">'+cols.map(function(c){ return '<div>'+c.map(function(i){return lin(i);}).join('')+'</div>'; }).join('')+'</div>'; }
+function copo(h,cor){ var w=h*0.78;
+  return '<svg width="'+w+'mm" height="'+h+'mm" viewBox="0 0 78 100" aria-hidden="true"><path d="M8 16 L70 16 L62 95 Q61 99 57 99 L21 99 Q17 99 16 95 Z" fill="#331232"/><path d="M3 9 Q3 5 7 5 L71 5 Q75 5 75 9 L75 16 L3 16 Z" fill="#7E2274"/><path d="M14 34 Q39 26 64 34" stroke="#8DB63F" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'; }
+
+function render(D){
+  var P=[], n=1;
+  /* 1 · capa */
+  P.push(pagina('noite capa',
+    '<img class="logo" src="'+arq('img/logo-capa.webp')+'" alt="Péçaí">'+
+    '<p class="slogan">Sabor o ano inteiro</p>'+
+    '<h1 class="titulo">Cardápio</h1>'+
+    '<div class="balcao"></div>'+
+    '<div class="vitrine"><img class="c" src="'+foto('s-cherry')+'" alt=""><img class="b" src="'+foto('g-merengue')+'" alt=""><img src="'+foto('g-carnaval')+'" alt=""><img src="'+foto('g-pacoca')+'" alt=""><img class="b" src="'+foto('g-mix')+'" alt=""><img class="c" src="'+foto('s-nutyninho')+'" alt=""></div>'+
+    '<div class="base"><p class="pedido">Faça seu pedido<br><i>no caixa</i></p><p class="lojas">'+D.lojas.map(function(l){return '<b>'+l.bairro+'</b> · '+l.endereco;}).join('<br>')+'<br>'+D.cidade+'</p></div>'));
+
+  /* 2 · monte seu açaí */
+  var M=D.monte, alt=[11,14.5,18];
+  n++; P.push(pagina('monte',
+    topo('Do seu jeito','Monte seu açaí')+
+    '<div class="conteudo">'+
+      '<div class="banda"><img src="'+foto('monte-tigela')+'" alt="Açaí com banana e granola"></div>'+
+      '<div style="margin-top:6mm" class="passo"><span class="n">1</span>Escolha o tamanho <span style="color:var(--magenta);margin:0 1.6mm">+</span> <span class="n">2</span>Escolha a linha</div>'+
+      '<div class="matriz">'+
+        '<div></div>'+M.tamanhos.map(function(t,i){ return '<div class="cab copos">'+copo(alt[i])+'<span class="t">'+t.nome+'</span><span class="ml">'+t.ml+' ml</span></div>'; }).join('')+
+        M.linhas.map(function(l,r){ return '<div class="row'+(r%2?'':' par')+'"><div class="nome"><h3>'+l.nome+'</h3><p>'+l.opcao+'</p></div>'+l.precos.map(function(p){return '<div class="cel">'+preco(p,'v')+'</div>';}).join('')+'</div>'; }).join('')+
+      '</div>'+
+      '<div class="faixa" style="margin-top:5mm"><b>Todos</b>'+M.acompanha.replace(/^Acompanha/,'acompanham')+'.</div>'+
+      '<div class="passo" style="margin-top:7mm"><span class="n">3</span>Quer mais? Turbine com complementos <span style="font:600 9pt var(--texto);text-transform:none;color:var(--suave);margin-left:1mm">· próxima página</span></div>'+
+    '</div>'+rodape(n)));
+
+  /* 3 · complementos */
+  var C=D.complementos;
+  n++; P.push(pagina('compl',
+    topo('Passo 3','Complementos','Agora chegou a hora de turbinar o seu açaí ou cupuaçu.')+
+    '<div class="conteudo" style="top:52mm">'+
+      '<h2 class="sec">Frutas</h2>'+
+      '<div class="frutas">'+C.frutas.map(function(f){ return '<div class="fruta"><div class="im"><img src="'+foto(f.foto)+'" alt=""></div><b>'+f.nome+'</b>'+preco(f.preco)+'</div>'; }).join('')+'</div>'+
+      '<h2 class="sec" style="margin-top:7mm">Especiais <em>cremes, chocolates e coberturas</em></h2>'+
+      lista(C.especiais,2,'esp')+
+      '<h2 class="sec" style="margin-top:7mm">Complementos</h2>'+
+      lista(C.complementos.map(function(c){ return {nome:c.nome,preco:c.preco,desc:c.obs}; }),3,'cmp')+
+    '</div>'+rodape(n)));
+
+  /* 4 · gourmet */
+  n++; P.push(pagina('gourmet',
+    topo('Linha','Açaí Gourmet')+
+    '<div class="conteudo"><div class="grade2">'+D.gourmet.map(function(g,i){
+      var largo=i===D.gourmet.length-1 && D.gourmet.length%2;
+      return '<div class="card cf'+(largo?' largo':'')+'"><div class="ph"><img class="foto" src="'+foto(g.foto)+'" alt="'+esc(g.nome)+'"></div><div class="tx"><h3>'+g.nome+'</h3><p class="desc">'+g.desc+'</p>'+(largo?'</div><div>':'')+preco(g.preco)+'</div></div>'; }).join('')+
+    '</div></div>'+rodape(n)));
+
+  /* 5 · por todos os cantos */
+  n++; P.push(pagina('cantos',
+    topo('Açaí por','todos os cantos','Escolha sua combinação.')+
+    '<div class="conteudo" style="top:52mm"><div class="grade2">'+D.cantos.map(function(c,i){
+      var largo=i===D.cantos.length-1 && D.cantos.length%2;
+      return '<div class="card cf'+(largo?' largo':'')+'" style="min-height:45mm"><div class="redonda"><img src="'+foto(c.foto)+'" alt="'+esc(c.nome)+'"></div><div class="tx"><h3>'+c.nome+'</h3><span class="resumo" style="justify-self:start">'+c.resumo+'</span><p class="desc">'+c.desc+'</p>'+(largo?'</div><div>':'')+preco(c.preco)+'</div></div>'; }).join('')+
+    '</div></div>'+rodape(n)));
+
+  /* 6 · supremo + taças */
+  var S=D.supremo;
+  n++; P.push(pagina('supremo',
+    topo('Linha','Supremo e taças')+
+    '<div class="conteudo">'+
+      '<h2 class="sec">Linha Supremo <em>'+S.base.toLowerCase()+', com:</em></h2>'+
+      '<div class="sup">'+S.itens.map(function(s){ var nome=s.nome.replace(/^Supremo /,''); return '<div class="card"><div class="ph"><img src="'+foto(s.foto)+'" alt="'+esc(s.nome)+'"></div><div><h3><small>Supremo</small>'+nome+'</h3><p class="desc" style="margin:1.6mm 0 2.4mm">'+s.desc+'</p>'+preco(s.preco)+'</div></div>'; }).join('')+'</div>'+
+      '<h2 class="sec" style="margin-top:7mm">Taças</h2>'+
+      '<div class="tac">'+D.tacas.map(function(t,i){ var lado=i===1?'dir':'esq'; return '<div class="card"><div class="ph"><img class="'+lado+'" src="'+foto(t.foto)+'" alt="'+esc(t.nome)+'"></div><div class="tx"><div class="topo-c"><h3>'+t.nome+'</h3>'+preco(t.preco)+'</div><p class="desc">'+t.desc+'</p></div></div>'; }).join('')+'</div>'+
+    '</div>'+rodape(n)));
+
+  /* 7 · barca */
+  var B=D.barca;
+  n++; P.push(pagina('noite barca',
+    '<span class="kicker">Pra dividir</span><h1>Açaí na barca</h1>'+
+    '<div class="info"><span class="medida">'+B.medida+'</span><span class="serve">'+B.serve+'</span></div>'+
+    '<div class="preco">'+preco(B.preco)+'</div>'+
+    '<img class="foto-barca" src="'+foto('x-barca-deitada')+'" alt="Açaí na Barca">'+
+    '<ul>'+B.itens.map(function(t,i){ return '<li><span>'+(i+1)+'</span>'+t+'</li>'; }).join('')+'</ul>'+rodape(n)));
+
+  /* 8 · pra levar */
+  var L=D.pra_levar;
+  n++; P.push(pagina('levar',
+    topo('Pra levar e','dividir em casa')+
+    '<div class="conteudo">'+
+      '<div class="lev-topo">'+L.slice(0,2).map(function(x){ return '<div class="card"><div class="ph"><img src="'+foto(x.foto)+'" alt="'+esc(x.nome)+'"></div><div style="display:grid;gap:2mm"><h3>'+x.nome+'</h3><p class="desc">'+x.desc+'</p>'+preco(x.preco)+'</div></div>'; }).join('')+'</div>'+
+      '<div class="card potes" style="margin-top:4mm"><div class="ph"><img class="l1" src="'+arq('img/pote-1l.webp')+'" alt="Pote de 1 litro"><img class="l2" src="'+foto(L[2].foto)+'" alt="Pote de 2 litros"></div><div><h3>'+L[2].nome+'</h3><div class="medidas">'+L[2].medidas.map(function(m){ return '<div><span class="tam">'+m.medida+'</span>'+preco(m.preco)+'</div>'; }).join('')+'</div></div></div>'+
+      '<div class="card s1l" style="margin-top:4mm"><div class="ph"><img src="'+foto('x-pote-sorvete')+'" alt="Pote de sorvete de 1 litro"></div><div><h3 style="margin-bottom:2.4mm">Sorvete de 1 litro</h3>'+lista(D.sorvete_1l,2)+'</div></div>'+
+    '</div>'+rodape(n)));
+
+  /* 9 · sorvetes */
+  var SV=D.sorvetes;
+  n++; P.push(pagina('sorvetes',
+    topo('Gelados','Sorvetes')+
+    '<div class="conteudo">'+
+      '<h2 class="sec">Sabores</h2><div class="chips roxo" style="margin-bottom:6mm">'+SV.sabores.map(function(s){return '<span>'+s+'</span>';}).join('')+'</div>'+
+      '<div class="sorv"><div><h2 class="sec">No copo e na taça</h2>'+SV.itens.map(function(i){return lin(i);}).join('')+'</div>'+
+      '<div class="ph"><img src="'+foto('x-banana-split')+'" alt="Banana split"><span class="legenda" style="right:2mm;bottom:2mm">Banana split</span></div></div>'+
+      '<h2 class="sec" style="margin-top:7mm">Saladas de frutas</h2>'+lista(D.saladas,2)+
+    '</div>'+rodape(n)));
+
+  /* 10 · tapiocas */
+  var T=D.tapiocas;
+  n++; P.push(pagina('tapiocas',
+    topo('Na chapa','Tapiocas')+
+    '<div class="conteudo"><div class="tap">'+
+      '<div><div class="retrato"><img src="'+foto('tapioca-salgada')+'" alt="Tapioca salgada"></div><h2 class="sec">Salgadas</h2>'+T.salgadas.map(function(i){return lin(i);}).join('')+'</div>'+
+      '<div><div class="retrato"><img src="'+foto('tapioca-doce')+'" alt="Tapioca doce"></div><h2 class="sec">Doces</h2>'+T.doces.map(function(i){return lin(i);}).join('')+'</div>'+
+    '</div></div>'+rodape(n)));
+
+  /* 11 · doces e sobremesas */
+  n++; P.push(pagina('doces',
+    topo('Pra adoçar','Doces e sobremesas')+
+    '<div class="conteudo"><div class="doc"><div class="fotos"><div class="retrato"><img src="'+foto('grand-gateau')+'" alt="Grand gâteau" style="object-position:center 40%"><span class="legenda">Grand gâteau</span></div><div class="retrato"><img src="'+foto('sobremesa-sorvete')+'" alt="Sobremesa"></div></div>'+
+      '<div>'+D.doces.map(function(i){return lin(i);}).join('')+'</div></div>'+
+    '</div>'+rodape(n)));
+
+  /* 12 · caldos, escondidinho e lanche */
+  n++; P.push(pagina('caldos',
+    topo('Quentinhos','Caldos e lanches')+
+    '<div class="conteudo">'+
+      '<div class="cal"><div><h2 class="sec">Caldos</h2>'+D.caldos.map(function(i){return lin(i);}).join('')+'</div><div class="retrato"><img src="'+foto('caldo-tigela')+'" alt="Caldo"></div></div>'+
+      '<div class="esc" style="margin-top:7mm"><div class="retrato"><img src="'+foto('escondidinho')+'" alt="Escondidinho"><span class="legenda">Escondidinho</span></div><div><h2 class="sec">Escondidinho</h2>'+D.escondidinho.map(function(i){return lin({nome:i.nome.replace('Escondidinho de ','').replace(/^./,function(c){return c.toUpperCase();}),preco:i.preco,desc:i.desc});}).join('')+
+      '<h2 class="sec" style="margin-top:5mm">Lanche natural</h2>'+D.lanche_natural.map(function(i){return lin({nome:'Frango',preco:i.preco,desc:i.desc});}).join('')+'</div></div>'+
+    '</div>'+rodape(n)));
+
+  /* 13 · salgados e batatas */
+  n++; P.push(pagina('salgados',
+    topo('Pra beliscar','Salgados e batatas')+
+    '<div class="conteudo">'+
+      '<div class="sal-fotos"><div class="retrato"><img src="'+foto('coxinhas')+'" alt="Coxinhas"></div><div class="retrato"><img src="'+foto('salgados-fritas')+'" alt="Salgados e batata"></div></div>'+
+      '<div class="sal"><div><h2 class="sec">Salgados</h2>'+D.salgados.map(function(i){return lin(i);}).join('')+'</div>'+
+      '<div><h2 class="sec">Batata frita</h2>'+D.batatas.map(function(i){return lin(i);}).join('')+
+      '<div class="molhos"><div class="top"><b>Molhos</b>'+preco(D.molhos.preco,'v')+'</div><div class="chips roxo" style="gap:1.3mm">'+D.molhos.sabores.map(function(s){return '<span style="background:#fff">'+s+'</span>';}).join('')+'</div></div></div></div>'+
+    '</div>'+rodape(n)));
+
+  /* 14 · bebidas */
+  var MS=D.milkshakes, SU=D.sucos;
+  n++; P.push(pagina('bebidas',
+    topo('Pra acompanhar','Bebidas')+
+    '<div class="conteudo"><div class="beb">'+
+      '<div><h2 class="sec">Milk-shake <em>'+MS.medida+'</em></h2>'+MS.itens.map(function(i){return lin(i);}).join('')+
+        '<div class="card ms"><div class="ph"><img src="'+foto(MS.mais_sabor.foto)+'" alt="Milk-shake Mais Sabor"></div><h3>'+MS.mais_sabor.nome+'</h3>'+preco(MS.mais_sabor.preco).replace('class="pill"','class="pill" style="justify-self:center"')+'</div>'+
+        '<h2 class="sec" style="margin-top:6mm">Cervejas</h2>'+D.cervejas.map(function(i){return lin(i);}).join('')+
+      '</div>'+
+      '<div><h2 class="sec">Sucos naturais <em>'+SU.medida+'</em></h2><div class="chips" style="margin-bottom:2mm">'+SU.sabores.map(function(s){return '<span>'+s+'</span>';}).join('')+'</div>'+SU.itens.map(function(i){return lin(i);}).join('')+
+        '<h2 class="sec" style="margin-top:6mm">Refrigerantes e águas</h2>'+D.bebidas.map(function(i){return lin(i);}).join('')+
+        '<div style="margin-top:3mm">'+lin(D.sacola)+'</div>'+
+      '</div>'+
+    '</div></div>'+rodape(n)));
+
+  /* 15 · contracapa */
+  P.push(pagina('noite costas',
+    '<div class="loja"><img src="'+foto('loja')+'" alt="Loja Péçaí"></div>'+
+    '<img class="logo" src="'+arq('img/logo-capa.webp')+'" alt="Péçaí">'+
+    '<p class="pedido">Faça seu pedido<br><i>no caixa</i></p>'+
+    '<div class="lojas">'+D.lojas.map(function(l){ return '<div><b>'+l.bairro+'</b><span>'+l.endereco+'<br>'+D.cidade+'</span></div>'; }).join('')+'</div>'+
+    '<p class="insta"><small>Siga a gente</small>'+D.instagram+'</p>'+
+    '<p class="slogan">Sabor o ano inteiro</p>'));
+
+  document.getElementById('paginas').innerHTML=P.join('');
+  palmas();
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ Promise.all([].map.call(document.images,function(im){ return im.complete?0:new Promise(function(r){im.onload=im.onerror=r;}); })).then(encaixa); });
+}
+/* cada página se ajusta: o respiro (--f) cresce até a página encher, sem estourar */
+function encaixa(){
+  var avisos=[];
+  document.querySelectorAll('.pg').forEach(function(pg,i){
+    var c=pg.querySelector('.conteudo'); if(!c) return;
+    var f=1; pg.style.setProperty('--f',f);
+    while(f>0 && c.scrollHeight>c.clientHeight+1){ f=Math.round((f-0.02)*100)/100; pg.style.setProperty('--f',f); }
+    if(c.scrollHeight>c.clientHeight+1) avisos.push('página '+(i+1)+' não cabe');
+    else if(f>0){ f=Math.max(0,Math.round((f-0.03)*100)/100); pg.style.setProperty('--f',f); }
+    pg.dataset.f=f;
+  });
+  document.body.dataset.pronto='1';
+  telinha(); addEventListener('resize',telinha);
+  if(avisos.length) console.warn(avisos.join('; '));
+}
+
+/* no celular a página A4 encolhe pra caber na tela (só na tela; o PDF sai em 100%) */
+function telinha(){ document.querySelectorAll('.pg').forEach(function(pg){ pg.style.zoom=''; var z=Math.min(1,(document.documentElement.clientWidth-16)/pg.offsetWidth); if(z<1) pg.style.zoom=z; }); }
+/* folhas de palmeira desenhadas em código */
+function folha(g,x,y,ang,len,curva,cor,alfa){
+  var n=19,B=function(t){ var c=Math.cos(ang),s=Math.sin(ang),px=len*t,py=-len*curva*4*t*(1-t)+len*0.12*t*t; return [x+px*c-py*s,y+px*s+py*c]; };
+  var rib=document.createElementNS(NS,'path'),r='M'+B(0).join(' ');
+  for(var k=1;k<=24;k++) r+=' L'+B(k/24).join(' ');
+  rib.setAttribute('d',r); rib.setAttribute('stroke',cor); rib.setAttribute('stroke-width',len*0.012); rib.setAttribute('opacity',alfa); g.appendChild(rib);
+  for(var i=2;i<=n;i++){
+    var t=i/(n+1),p=B(t),q=B(t+0.01),tx=q[0]-p[0],ty=q[1]-p[1],m=Math.hypot(tx,ty); tx/=m; ty/=m;
+    var Lf=len*0.34*(1-t*0.62);
+    [-1,1].forEach(function(sd){
+      var a=Math.atan2(ty,tx)+sd*0.95+0.18,dx=Math.cos(a),dy=Math.sin(a);
+      var tip=[p[0]+dx*Lf,p[1]+dy*Lf+Lf*0.18],mx=(p[0]+tip[0])/2,my=(p[1]+tip[1])/2,w=Lf*0.11,nx=-dy*w,ny=dx*w;
+      var f=document.createElementNS(NS,'path');
+      f.setAttribute('d','M'+p[0]+' '+p[1]+' Q'+(mx+nx)+' '+(my+ny)+' '+tip[0]+' '+tip[1]+' Q'+(mx-nx)+' '+(my-ny)+' '+p[0]+' '+p[1]+'Z');
+      f.style.fill=cor; f.style.stroke='none'; f.setAttribute('opacity',alfa); g.appendChild(f);
+    });
+  }
+}
+/* onde vai cada folha (coordenadas da página em mm, 210 x 297) */
+var PALMAS={
+  capa:[[-12,40,0.2,120,0.18,'#4A1B52',1],[222,70,Math.PI-0.3,128,-0.16,'#4A1B52',1],[-14,200,-0.42,104,0.2,'#4A1B52',1],[224,215,Math.PI+0.5,96,-0.18,'#4A1B52',1]],
+  barca:[[226,20,Math.PI-0.45,96,-0.18,'#4A1B52',1],[-14,285,-0.35,90,0.2,'#4A1B52',1]],
+  costas:[[-14,170,-0.25,90,0.2,'#4A1B52',1],[224,180,Math.PI+0.3,92,-0.18,'#4A1B52',1]],
+  monte:[[226,262,Math.PI+0.55,62,-0.18,'#8DB63F',.16]],
+  cantos:[[-12,150,0.15,54,0.18,'#8DB63F',.16],[222,272,Math.PI+0.5,58,-0.16,'#8DB63F',.16]],
+  gourmet:[[224,12,Math.PI-0.6,46,-0.16,'#8DB63F',.18]],
+  levar:[[226,262,Math.PI+0.55,62,-0.18,'#8DB63F',.16]],
+  sorvetes:[[-10,262,-0.5,60,0.18,'#8DB63F',.16]]
+};
+function palmas(){
+  document.querySelectorAll('.pg').forEach(function(pg){
+    var key=Object.keys(PALMAS).find(function(k){ return pg.classList.contains(k); }); if(!key) return;
+    var svg=pg.querySelector('.palmas'), b=parseFloat(getComputedStyle(document.body).getPropertyValue('--b'))||0;
+    svg.setAttribute('viewBox',(-b)+' '+(-b)+' '+(210+2*b)+' '+(297+2*b));
+    var g=document.createElementNS(NS,'g'); svg.appendChild(g);
+    PALMAS[key].forEach(function(a){ folha.apply(null,[g].concat(a)); });
+  });
+}
+
+if(location.search.indexOf('sangria')>=0) document.body.classList.add('sangria');
+if(window.CARDAPIO){ render(window.CARDAPIO); }
+else fetch('dados/cardapio.json').then(function(r){return r.json();}).then(render);
+})();
+</script>
+</body>
+</html>
