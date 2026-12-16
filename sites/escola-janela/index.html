@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escola Janela Aberta · conceito GuDev</title>
+<meta name="claude:search" content="Site conceito de uma escola fictícia: a rolagem leva a câmera por uma sala de aula antiga renderizada no Blender até a lousa, onde o nome da escola é escrito a giz. Tem mural de cortiça com bilhetes para arremessar, um dia na escola com avião de papel e uma lousa para escrever o nome da criança e pedir visita pelo WhatsApp.">
+<meta name="description" content="Escola Janela Aberta (escola fictícia, conceito GuDev): uma sala de aula que acorda com o sol.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/kalam-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ================= TROQUE AQUI (cores) ================= */
+:root{
+  --lousa:#1f2a24; --lousa2:#27352d; --papel:#f2e9d6; --papel2:#e6d8bb;
+  --giz:#f1ede2; --sol:#f4c95d; --cortica:#a86f3c; --tinta:#1b1a17; --mute:#9aa69d;
+  --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.16,1,.3,1);
+}
+@font-face{font-family:Archivo;src:url(fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Kalam;src:url(fonts/kalam-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Kalam;src:url(fonts/kalam-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;background:var(--lousa);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lousa);color:var(--giz);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
+.giz{font-family:Kalam,cursive}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* grão (números do Folio: baseFrequency .9, alpha .22, opacidade .35, multiply) */
+.grao::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- abertura ---------- */
+#abre{position:fixed;inset:0;z-index:50;background:var(--lousa);display:grid;place-items:center;transition:opacity .9s var(--out),visibility 0s .9s}
+#abre.fora{opacity:0;visibility:hidden}
+#abre .c{width:min(520px,80vw);text-align:center}
+#abre p{font-family:Kalam;font-size:clamp(26px,5vw,40px);margin:0 0 18px;color:var(--giz);opacity:.92}
+#abre svg{width:100%;height:40px;overflow:visible}
+#abre path{fill:none;stroke:var(--giz);stroke-width:5;stroke-linecap:round;filter:url(#fgiz)}
+#abre small{display:block;margin-top:10px;color:var(--mute);font-size:13px;letter-spacing:.02em}
+
+/* ---------- topo ---------- */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,3vw,32px);pointer-events:none}
+header>*{pointer-events:auto}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em;font-size:15px;text-shadow:0 1px 10px #0008}
+.marca i{width:30px;height:30px;border:2px solid var(--giz);border-radius:3px;display:grid;grid-template:1fr 1fr/1fr 1fr;gap:2px;padding:3px}
+.marca i b{background:var(--sol);border-radius:1px}
+.marca i b:nth-child(2n){background:var(--giz);opacity:.85}
+header .marca{transition:color .3s}
+header.claro .marca{color:var(--tinta);text-shadow:none}
+header.claro .marca i{border-color:var(--tinta)}
+header.claro .marca i b:nth-child(2n){background:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--sol);color:var(--tinta);font-weight:700;text-decoration:none;font-size:15px;transition:transform .35s var(--spring),box-shadow .3s}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 26px -10px var(--sol)}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--spring)}
+.btn:hover svg{transform:rotate(-45deg)}
+.btn.claro{background:transparent;color:var(--giz);box-shadow:inset 0 0 0 2px #f1ede280}
+header .btn{min-height:42px;padding:0 16px;font-size:14px}
+
+/* ---------- 1. a sala (sequência do Blender presa na tela) ---------- */
+#sala{height:520vh;position:relative}
+#sala .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#15110c}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#sala .veu{position:absolute;inset:0;background:linear-gradient(180deg,#0009 0,#0000 26%,#0000 60%,#000a 100%);pointer-events:none}
+.cap{position:absolute;left:clamp(16px,5vw,72px);right:clamp(16px,5vw,72px);bottom:clamp(90px,14vh,140px);max-width:640px;opacity:0;transform:translateY(24px);transition:none;pointer-events:none;text-shadow:0 2px 22px #000c}
+.cap h1,.cap h2{font-size:clamp(34px,5.4vw,72px);line-height:1.02;letter-spacing:-.035em;margin:0 0 12px;font-weight:800;font-stretch:92%}
+.cap p{font-size:clamp(16px,1.5vw,19px);margin:0;max-width:34ch;color:#f1ede2e6}
+.cap .giz{color:var(--sol);font-size:clamp(20px,2vw,26px);display:block;margin-bottom:6px}
+#lousaNome{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;overflow:visible}
+#lousaNome text{font-family:Kalam;font-weight:700;fill:var(--giz)}
+#ctaSala{position:absolute;left:50%;bottom:clamp(28px,7vh,64px);transform:translate(-50%,20px);opacity:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:92vw}
+#ctaSala.on{opacity:1;transform:translate(-50%,0);transition:opacity .6s var(--out),transform .7s var(--spring)}
+.dica{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;color:#f1ede2b0;display:flex;align-items:center;gap:8px}
+.dica i{width:18px;height:28px;border:2px solid currentColor;border-radius:10px;position:relative}
+.dica i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;background:currentColor;border-radius:2px;animation:rola 1.6s infinite}
+@keyframes rola{to{transform:translateY(9px);opacity:0}}
+.hora{position:absolute;right:clamp(16px,3vw,32px);bottom:20px;font:700 13px/1 Archivo;letter-spacing:.06em;color:#f1ede2c0;font-variant-numeric:tabular-nums}
+
+/* ---------- seções claras (papel) ---------- */
+.papel{background:var(--papel);color:var(--tinta);position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.tit{font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:800;font-stretch:90%;margin:0}
+.tit .giz{font-weight:700;letter-spacing:0;color:#b8611c;font-size:.86em}
+.sub{font-size:17px;max-width:52ch;color:#4b463d;margin:14px 0 0}
+.exemplo{font-size:13px;color:#7b7366;margin-top:10px}
+
+/* ---------- 2. mural ---------- */
+#mural{padding:clamp(72px,11vh,120px) 0 clamp(64px,10vh,110px)}
+.quadro{position:relative;margin-top:36px;height:clamp(560px,78vh,720px);border-radius:10px;background:var(--cortica);
+  box-shadow:inset 0 0 0 14px #6d4523,inset 0 0 0 16px #00000040,inset 0 20px 60px #0004,0 30px 60px -30px #0008;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.quadro::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .17 0 0 0 0 .06 0 0 0 .9 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23c)'/%3E%3C/svg%3E")}
+.bil{position:absolute;left:0;top:0;width:clamp(150px,17vw,210px);padding:22px 16px 18px;background:var(--b,#fbf6e9);color:var(--tinta);
+  box-shadow:0 2px 0 #0000000d,0 12px 22px -10px #0007;cursor:grab;touch-action:none;will-change:transform;z-index:1;border:0;text-align:left;font:inherit}
+.bil:active{cursor:grabbing}
+.bil::before{content:"";position:absolute;left:50%;top:7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 18%,var(--pino,#d2412c) 20%);box-shadow:1px 3px 3px #0005}
+.bil h3{margin:6px 0 6px;font:700 clamp(22px,2.1vw,27px)/1.05 Kalam;letter-spacing:0}
+.bil p{margin:0;font-size:14px;line-height:1.35;color:#4a443a}
+.bil small{display:block;margin-top:10px;font-size:12px;color:#8a7f6c}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--tinta);color:var(--papel);padding:10px 18px;border-radius:999px;font-size:14px;z-index:40;transition:all .45s var(--spring);pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.dicaMural{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#6b6457}
+/* bilhete aberto */
+#aberto{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:#0a0d0bcc;opacity:0;visibility:hidden;transition:opacity .4s var(--out),visibility 0s .4s;padding:16px}
+#aberto.on{opacity:1;visibility:visible;transition:opacity .4s var(--out)}
+#aberto .folha{width:min(560px,100%);background:#fbf6e9;color:var(--tinta);padding:40px clamp(22px,5vw,48px) 32px;position:relative;transform:rotate(-2deg) scale(.9);transition:transform .6s var(--spring);
+  background-image:repeating-linear-gradient(#fbf6e9 0 31px,#c9dbe8 31px 32px);background-position:0 18px;box-shadow:0 40px 80px -30px #000}
+#aberto.on .folha{transform:rotate(-1deg) scale(1)}
+#aberto .folha::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:#e59a9a}
+#aberto h3{font:700 clamp(34px,5vw,46px)/1 Kalam;margin:0 0 14px}
+#aberto p{margin:0 0 12px;line-height:32px;font-size:17px}
+#aberto ul{margin:0 0 16px;padding-left:20px;line-height:32px}
+#aberto .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tinta);color:var(--papel);font-size:22px}
+
+/* ---------- 3. um dia (trilho com avião de papel) ---------- */
+#dia{height:430vh;position:relative;background:var(--lousa)}
+#dia .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--lousa2)}
+#dia .palco::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(ellipse at 30% 20%,#ffffff10,#0000 60%),radial-gradient(ellipse at 80% 90%,#ffffff0c,#0000 50%)}
+#dia .topo{position:absolute;left:clamp(16px,5vw,72px);top:clamp(70px,11vh,110px);z-index:2;max-width:560px}
+#dia .topo .tit{color:var(--giz)}
+#dia .topo .tit .giz{color:var(--sol)}
+#trilho{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:0;will-change:transform}
+#caminho{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
+#caminho path{fill:none;stroke:#f1ede270;stroke-width:3;stroke-dasharray:2 14;stroke-linecap:round}
+.hor{position:absolute;width:clamp(230px,24vw,300px);padding:18px 20px 20px;border:2px solid #f1ede240;border-radius:4px;background:#ffffff06}
+.hor b{font:700 clamp(40px,4vw,54px)/1 Kalam;color:var(--sol);display:block}
+.hor h3{margin:6px 0 6px;font-size:20px;letter-spacing:-.01em}
+.hor p{margin:0;font-size:15px;color:#f1ede2c8}
+#aviao{position:absolute;left:0;top:0;width:66px;height:66px;margin:-33px 0 0 -33px;z-index:3;filter:drop-shadow(0 10px 12px #0006);will-change:transform}
+#relogio{position:absolute;right:clamp(16px,4vw,56px);top:clamp(70px,11vh,110px);width:clamp(84px,9vw,120px);aspect-ratio:1;border-radius:50%;background:#f6efdf;box-shadow:0 0 0 6px #3a3a36,0 14px 30px -8px #000a;z-index:2}
+#relogio i{position:absolute;left:50%;bottom:50%;width:4px;margin-left:-2px;background:var(--tinta);border-radius:3px;transform-origin:50% 100%}
+#relogio .h{height:26%}#relogio .m{height:38%;width:3px;margin-left:-1.5px}
+#relogio::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#c33}
+#relogio span{position:absolute;inset:auto 0 -30px;text-align:center;font:700 14px Archivo;color:var(--giz);font-variant-numeric:tabular-nums}
+
+/* ---------- 4. lousa da visita ---------- */
+#visita{padding:clamp(72px,11vh,120px) 0;background:var(--lousa);position:relative}
+#visita .tit{color:var(--giz)}
+#visita .tit .giz{color:var(--sol)}
+#visita .sub{color:#c9d0c8}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:36px;align-items:start}
+.moldura{position:relative;padding:14px;background:linear-gradient(#7a4a22,#5c3618);border-radius:6px;box-shadow:0 30px 60px -30px #000}
+#quadroNegro{display:block;width:100%;aspect-ratio:16/10;background:#26332b;border-radius:2px;touch-action:none;cursor:crosshair}
+.canaleta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px 0;flex-wrap:wrap}
+.gizes{display:flex;gap:8px}
+.gizes button{width:44px;height:44px;border-radius:10px;border:2px solid transparent;background:#0003;display:grid;place-items:center}
+.gizes button i{display:block;width:26px;height:9px;border-radius:3px;background:var(--c);transform:rotate(-12deg)}
+.gizes button[aria-pressed=true]{border-color:var(--giz)}
+#apagar{min-height:44px;border:0;border-radius:10px;background:#0003;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:14px}
+#apagar i{width:34px;height:16px;border-radius:3px;background:linear-gradient(#c79a5d 0 55%,#3a3a3a 55%)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:#c9d0c8}
+input,select{font:16px Archivo;min-height:48px;border-radius:10px;border:2px solid #f1ede230;background:#0000002e;color:var(--giz);padding:0 14px;width:100%}
+select option{color:#111}
+input:focus,select:focus{border-color:var(--sol);outline:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #f1ede240;background:transparent;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--giz);color:var(--tinta);border-color:var(--giz)}
+.recado{background:#f2e9d6;color:var(--tinta);padding:16px 18px;border-radius:4px;font-size:15px;line-height:1.45;position:relative;transform:rotate(-.6deg)}
+.recado b{font:700 18px Kalam;display:block;margin-bottom:4px}
+.recado q{quotes:none;white-space:pre-line;display:block}
+
+/* ---------- 5. dúvidas ---------- */
+#duvidas{padding:clamp(72px,10vh,110px) 0}
+details{border-top:2px solid #1b1a1726;padding:4px 0}
+details:last-of-type{border-bottom:2px solid #1b1a1726}
+summary{list-style:none;cursor:pointer;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:clamp(18px,1.6vw,21px);font-weight:700;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 30px Kalam;color:#b8611c;transition:transform .35s var(--spring)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;max-width:64ch;color:#4b463d}
+.lista{margin-top:28px}
+
+/* ---------- fim ---------- */
+footer{background:var(--lousa);padding:clamp(70px,12vh,120px) 0 40px;position:relative;overflow:hidden}
+#ateAmanha{font:700 clamp(64px,13vw,190px)/1 Kalam;margin:0;color:var(--giz);position:relative;white-space:nowrap}
+#ateAmanha span{display:inline-block}
+#ateAmanha span{filter:url(#fgiz2)}
+#gizinho{position:absolute;top:58%;left:0;width:clamp(44px,6vw,80px);height:clamp(12px,1.4vw,18px);border-radius:4px;background:linear-gradient(90deg,#f1ede2,#fff 70%,#d9d3c4);box-shadow:0 8px 16px -6px #000;will-change:transform}
+.rodape{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;font-size:14px;color:var(--mute);border-top:1px solid #f1ede222;padding-top:22px}
+.rodape a{text-decoration:none}
+
+/* barra fixa do celular */
+#barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;transform:translateY(120%);transition:transform .5s var(--spring)}
+#barra.on{transform:none}
+#barra .btn{width:100%;justify-content:center}
+
+@media (max-width:820px){
+  header .btn{display:none}
+  #barra{display:block}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .cap{bottom:clamp(100px,16vh,150px)}
+  .hor{width:min(78vw,300px)}
+  .dica{display:none}
+  #toast{bottom:92px}
+  .quadro{height:clamp(600px,88vh,760px)}
+  .bil{width:min(40vw,162px);padding:20px 10px 12px}
+  .bil h3{font-size:20px}
+  .bil p{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="fgiz" x="-5%" y="-20%" width="110%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="r"/>
+    <feColorMatrix in="r" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="buracos"/>
+    <feComposite in="SourceGraphic" in2="buracos" operator="in" result="g"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="8" result="t"/>
+    <feDisplacementMap in="g" in2="t" scale="3"/>
+  </filter>
+  <filter id="fgiz2" x="-5%" y="-20%" width="110%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="5" result="r"/>
+    <feColorMatrix in="r" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.55" result="buracos"/>
+    <feComposite in="SourceGraphic" in2="buracos" operator="in"/>
+  </filter>
+</svg>
+
+<div id="abre" role="status" aria-live="polite">
+  <div class="c">
+    <p>Abrindo a sala…</p>
+    <svg viewBox="0 0 500 40" preserveAspectRatio="none" aria-hidden="true"><path id="linhaAbre" d="M6 22 C 90 16, 170 28, 250 20 S 410 14, 494 22"/></svg>
+    <small id="abreN">0%</small>
+  </div>
+</div>
+
+<header>
+  <a class="marca" href="#sala" aria-label="Escola Janela Aberta, voltar ao início"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span data-escola>Escola Janela Aberta</span></a>
+  <a class="btn" data-zap="topo" href="#">Agendar visita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</header>
+
+<main>
+<!-- 1 · A sala: a rolagem entra pela porta e anda até a lousa -->
+<section id="sala" aria-label="A sala de aula">
+  <div class="palco">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="veu"></div>
+    <div class="cap" data-de="-.1" data-ate=".2">
+      <span class="giz">7h da manhã.</span>
+      <h1>A sala acorda com o sol.</h1>
+      <p>E a criança chega numa sala que já está esperando por ela.</p>
+    </div>
+    <div class="cap" data-de=".24" data-ate=".46">
+      <span class="giz">Luz de verdade.</span>
+      <h2>Janelões abertos, carteira perto da janela.</h2>
+      <p>Aprender começa por um lugar onde dá vontade de ficar.</p>
+    </div>
+    <div class="cap" data-de=".5" data-ate=".7">
+      <span class="giz">Cada um no seu tempo.</span>
+      <h2>Professor que conhece o nome de cada aluno.</h2>
+      <p>Lição na lousa, conversa olho no olho e tempo pra perguntar.</p>
+    </div>
+    <svg id="lousaNome" style="display:none" viewBox="0 0 3500 1200" width="3500" height="1200" aria-hidden="true">
+      <defs>
+        <clipPath id="c1"><rect id="r1" x="0" y="0" width="0" height="1200"/></clipPath>
+        <clipPath id="c2"><rect id="r2" x="0" y="0" width="0" height="1200"/></clipPath>
+      </defs>
+      <g filter="url(#fgiz)">
+        <text id="nome1" clip-path="url(#c1)" x="1750" y="560" text-anchor="middle" font-size="230" opacity=".86">Escola</text>
+        <text id="nome2" clip-path="url(#c2)" x="1750" y="930" text-anchor="middle" font-size="400">Janela Aberta</text>
+        <path id="sublinha" d="M720 1010 C 1300 985, 2200 1030, 2780 995" fill="none" stroke="#f4c95d" stroke-width="14" stroke-linecap="round" opacity=".9"/>
+      </g>
+      <circle id="ponta" r="14" fill="#fff" opacity="0"/>
+    </svg>
+    <div id="ctaSala">
+      <a class="btn" data-zap="sala" href="#">Agendar uma visita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn claro" href="#mural">Conhecer a escola</a>
+    </div>
+    <div class="dica" id="dica"><i></i>Role pra entrar na sala</div>
+    <div class="hora" id="hora">07:00</div>
+  </div>
+</section>
+
+<!-- 2 · Mural de cortiça: bilhetes que se arremessam e voltam (física do Folio / MotionSites) -->
+<section id="mural" class="papel grao">
+  <div class="wrap">
+    <h2 class="tit">O que acontece <span class="giz">no mural</span></h2>
+    <p class="sub">Cada bilhete é uma parte da escola. Toque pra ler. Se quiser, arremesse: ele sempre volta pro lugar.</p>
+    <div class="quadro" id="quadro" aria-label="Mural de bilhetes"></div>
+    <div class="dicaMural"><span>Arraste e solte pra arremessar</span><span>Toque pra abrir</span><span>Conteúdo de exemplo: escola fictícia</span></div>
+  </div>
+</section>
+
+<!-- 3 · Um dia na escola: avião de papel pela rolagem -->
+<section id="dia" aria-label="Um dia na escola">
+  <div class="palco">
+    <div class="topo">
+      <h2 class="tit">Um dia <span class="giz">na escola</span></h2>
+    </div>
+    <div id="relogio" aria-hidden="true"><i class="h"></i><i class="m"></i><span id="relogioT">07:00</span></div>
+    <div id="trilho">
+      <svg id="caminho" aria-hidden="true"><path id="rota"/></svg>
+      <svg id="aviao" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M4 30 L60 8 L36 58 L28 38 Z" fill="#f6efdf"/>
+        <path d="M28 38 L60 8 L22 34 Z" fill="#d9cdb2"/>
+        <path d="M28 38 L36 58 L32 40 Z" fill="#bfb194"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · A lousa da visita -->
+<section id="visita" aria-labelledby="visitaT">
+  <div class="wrap">
+    <h2 class="tit" id="visitaT">Escreva o nome <span class="giz">na lousa</span></h2>
+    <p class="sub">Digite o nome da criança e ele vai pro quadro, a giz. Depois é só mandar: a gente marca a visita pelo WhatsApp.</p>
+    <div class="grid2">
+      <div>
+        <div class="moldura">
+          <canvas id="quadroNegro" aria-label="Lousa: desenhe com o dedo ou o mouse"></canvas>
+          <div class="canaleta">
+            <div class="gizes" role="group" aria-label="Cor do giz">
+              <button type="button" style="--c:#f1ede2" data-cor="#f1ede2" aria-pressed="true" aria-label="Giz branco"><i></i></button>
+              <button type="button" style="--c:#f4c95d" data-cor="#f4c95d" aria-pressed="false" aria-label="Giz amarelo"><i></i></button>
+              <button type="button" style="--c:#f29aa6" data-cor="#f29aa6" aria-pressed="false" aria-label="Giz rosa"><i></i></button>
+              <button type="button" style="--c:#8fd0e8" data-cor="#8fd0e8" aria-pressed="false" aria-label="Giz azul"><i></i></button>
+            </div>
+            <button type="button" id="apagar"><i aria-hidden="true"></i>Apagar</button>
+          </div>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <label>Nome da criança<input id="crianca" name="crianca" autocomplete="off" maxlength="22" placeholder="Ex.: Laura"></label>
+        <div>
+          <label id="lblSerie" style="margin-bottom:6px">Série</label>
+          <div class="chips" id="series" role="group" aria-labelledby="lblSerie"></div>
+        </div>
+        <label>Período<select id="periodo"><option>Manhã</option><option>Tarde</option><option>Integral</option><option>Ainda não sei</option></select></label>
+        <div class="recado" aria-live="polite"><b>O recado que vai:</b><q id="previa"></q></div>
+        <button class="btn" type="submit" id="enviar" style="justify-content:center">Pedir visita pelo WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Dúvidas -->
+<section id="duvidas" class="papel grao" aria-labelledby="duvT">
+  <div class="wrap">
+    <h2 class="tit" id="duvT">Dúvidas <span class="giz">de quem visita</span></h2>
+    <p class="exemplo">Respostas de exemplo: escola fictícia, troque pelas da escola de verdade.</p>
+    <div class="lista" id="faq"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="ateAmanha" aria-label="Até amanhã!"><span>Até amanhã!</span><i id="gizinho" aria-hidden="true"></i></p>
+    <div class="rodape">
+      <span><span data-escola>Escola Janela Aberta</span> · escola fictícia, conceito da GuDev. Sala renderizada no Blender.</span>
+      <a href="#" data-zap="rodape">WhatsApp (11) 96465-0141</a>
+    </div>
+  </div>
+</footer>
+<div id="barra"><a class="btn" data-zap="barra" href="#">Agendar visita pelo WhatsApp</a></div>
+<div id="toast" role="status"></div>
+<div id="aberto" role="dialog" aria-modal="true" aria-labelledby="abertoT"><div class="folha"><button class="x" type="button" id="fechar" aria-label="Fechar">×</button><h3 id="abertoT"></h3><div id="abertoC"></div></div></div>
+
+<script>/*DADOS-QUADROS*/</script>
+<script>
+{
+/* ================= TROQUE AQUI (dados) ================= */
+const ESCOLA = {
+  nome: "Escola Janela Aberta",      // fictícia
+  linha1: "Escola", linha2: "Janela Aberta",
+  whatsapp: "5511964650141",          // WhatsApp da GuDev (conceito)
+  series: ["Infantil", "1º ao 5º ano", "6º ao 9º ano"],
+};
+const BILHETES = [
+  {t:"Educação Infantil", p:"Brincar, pintar, contar história.", c:"#fbf6e9", pino:"#d2412c",
+   txt:"<p>A turma dos pequenos aprende brincando, com rotina, roda de conversa e muita mão na massa.</p><ul><li>Roda de leitura todo dia</li><li>Pátio e brinquedos ao ar livre</li><li>Bilhete pra família no fim da semana</li></ul>"},
+  {t:"1º ao 5º ano", p:"Ler, escrever e fazer conta com calma.", c:"#fff1a8", pino:"#2b6cd6",
+   txt:"<p>Alfabetização sem pressa e matemática com material concreto. A lousa ainda é a melhor amiga.</p><ul><li>Lição de casa curta</li><li>Caderno corrigido com bilhete</li><li>Reunião com a família por bimestre</li></ul>"},
+  {t:"6º ao 9º ano", p:"Projetos, debate e pesquisa.", c:"#cfe8f2", pino:"#e0a019",
+   txt:"<p>Um professor por matéria, trabalhos em grupo e um projeto grande por semestre, apresentado pra escola inteira.</p>"},
+  {t:"Período integral", p:"Almoço, descanso e oficinas.", c:"#ffd4cf", pino:"#2f8a4b",
+   txt:"<p>Depois da aula: almoço, tempo de descanso, lição feita na escola e oficinas à tarde.</p><ul><li>Música</li><li>Horta</li><li>Esporte</li></ul>"},
+  {t:"Biblioteca", p:"Um livro pra levar toda sexta.", c:"#e5f0d0", pino:"#d2412c",
+   txt:"<p>Toda sexta cada aluno escolhe um livro pra ler em casa, com a família.</p>"},
+  {t:"Recado aos pais", p:"Visita guiada, sem compromisso.", c:"#fbf6e9", pino:"#7b4bd1",
+   txt:"<p>A melhor forma de conhecer é entrar na sala. Marque uma visita: a gente mostra a escola com calma e responde tudo.</p>"},
+];
+const DIA = [
+  {h:"07:00", t:"Entrada", p:"Portão aberto, bom-dia no corredor."},
+  {h:"07:20", t:"Roda de conversa", p:"Cada um conta como chegou hoje."},
+  {h:"09:30", t:"Recreio", p:"Pátio, lanche e bola."},
+  {h:"10:00", t:"Lousa e caderno", p:"Lição nova, dúvida pode e deve."},
+  {h:"12:00", t:"Almoço", p:"Para quem fica no integral."},
+  {h:"14:00", t:"Oficinas", p:"Música, horta ou esporte."},
+  {h:"17:30", t:"Saída", p:"Até amanhã."},
+];
+const FAQ = [
+  ["Posso visitar antes de matricular?","Pode e deve. A visita é guiada, leva uns 40 minutos e não tem compromisso."],
+  ["Quantos alunos por sala?","Isto aqui é um exemplo: na escola de verdade, entra o número real de cada turma."],
+  ["Tem período integral?","Tem, com almoço, descanso, lição feita na escola e oficinas à tarde (conteúdo de exemplo)."],
+  ["Como a escola fala com a família?","Bilhete na agenda, reunião por bimestre e WhatsApp da secretaria."],
+  ["Onde fica?","Endereço, horário da secretaria e mapa entram aqui com os dados reais da escola."],
+];
+/* ======================================================= */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const lerp = (a,b,t) => a + (b-a)*t;
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+$$("[data-escola]").forEach(e => e.textContent = ESCOLA.nome);
+$("#nome1").textContent = ESCOLA.linha1; $("#nome2").textContent = ESCOLA.linha2;
+
+// ---------- WhatsApp ----------
+const zap = txt => "https://wa.me/" + ESCOLA.whatsapp + "?text=" + encodeURIComponent(txt);
+const msgPadrao = () => `Oi! Vi o site da ${ESCOLA.nome} e quero agendar uma visita. Qual o melhor dia?`;
+$$("[data-zap]").forEach(a => { a.href = zap(msgPadrao()); a.target = "_blank"; a.rel = "noopener"; });
+
+// ---------- toast ----------
+let tT; function toast(t){ const e=$("#toast"); e.textContent=t; e.classList.add("on"); clearTimeout(tT); tT=setTimeout(()=>e.classList.remove("on"),1800); }
+
+// ================= 1 · SEQUÊNCIA =================
+const cv = $("#cv"), cx = cv.getContext("2d");
+const SEQ = window.QUADROS || null;               // arquivo único: data URLs
+let N = 72;
+let modo = null, imgs = [], carregados = 0, lousa = null, atual = -1, desenhado = -1;
+function escolheModo(){ return innerHeight > innerWidth*1.05 ? "v" : "h"; }
+function carregar(m){
+  modo = m; N = SEQ ? SEQ[m].length : 72; imgs = new Array(N); carregados = 0; atual = -1;
+  const ordem = []; for (let p of [8,4,2,1]) for (let i=0;i<N;i+=p) if (!ordem.includes(i)) ordem.push(i);
+  lousa = (window.LOUSA && window.LOUSA[m]) || null;
+  if (!lousa) fetch(`img/${m}/lousa.json`).then(r=>r.json()).then(j=>{ lousa=j; desenhado=-1; }).catch(()=>{});
+  let ativos = 0, k = 0;
+  const prox = () => {
+    while (ativos < 6 && k < ordem.length) {
+      const i = ordem[k++], im = new Image(); ativos++;
+      im.decoding = "async";
+      im.src = SEQ ? SEQ[m][i] : `img/${m}/q${String(i).padStart(3,"0")}.webp`;
+      const fim = ok => { ativos--; if (ok) { imgs[i] = im; } carregados++; progresso(); desenhado=-1; prox(); };
+      (im.decode ? im.decode() : Promise.resolve()).then(()=>fim(true), ()=>fim(false));
+    }
+  };
+  prox();
+}
+function progresso(){
+  const p = carregados / N;
+  const ab = $("#abre");
+  if (ab.classList.contains("fora")) return;
+  const L = $("#linhaAbre"), len = L.getTotalLength();
+  L.style.strokeDasharray = len; L.style.strokeDashoffset = len*(1 - Math.min(1, p/0.35));
+  $("#abreN").textContent = Math.round(Math.min(1,p/0.35)*100) + "%";
+  if (p >= 0.35 || imgs[0] && imgs[N-1] && imgs[N/2|0] && p > .12) setTimeout(()=>{ ab.classList.add("fora"); }, 350);
+}
+setTimeout(()=>$("#abre").classList.add("fora"), 9000);  // nunca prender ninguém
+
+let cw=0, ch=0, dpr=1;
+function tamanho(){
+  dpr = Math.min(2, devicePixelRatio||1);
+  cw = cv.clientWidth; ch = cv.clientHeight;
+  cv.width = Math.round(cw*dpr); cv.height = Math.round(ch*dpr);
+  const m = escolheModo(); if (m !== modo) carregar(m);
+  desenhado = -1;
+}
+function maisPerto(i){ if (imgs[i]) return i; for (let d=1; d<N; d++){ if (imgs[i-d]) return i-d; if (imgs[i+d]) return i+d; } return -1; }
+let geo = {s:1, ox:0, oy:0, iw:1, ih:1};
+function desenha(i){
+  const j = maisPerto(i); if (j<0) return;
+  if (j === desenhado) return; desenhado = j;
+  const im = imgs[j], iw = im.naturalWidth, ih = im.naturalHeight;
+  const s = Math.max(cw/iw, ch/ih), w = iw*s, h = ih*s, ox = (cw-w)/2, oy = (ch-h)/2;
+  geo = {s, ox, oy, iw, ih, j};
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.drawImage(im, ox, oy, w, h);
+}
+// homografia: retângulo (W×H) → 4 pontos da lousa na tela (matrix3d)
+function matrizQuad(W,H,q){
+  const [x0,y0]=q[0],[x1,y1]=q[1],[x2,y2]=q[2],[x3,y3]=q[3];
+  const dx1=x1-x2, dx2=x3-x2, dx3=x0-x1+x2-x3, dy1=y1-y2, dy2=y3-y2, dy3=y0-y1+y2-y3;
+  const den = dx1*dy2 - dx2*dy1;
+  const g = (dx3*dy2 - dx2*dy3)/den, h = (dx1*dy3 - dx3*dy1)/den;
+  const a = x1-x0+g*x1, b = x3-x0+h*x3, c = x0, d = y1-y0+g*y1, e = y3-y0+h*y3, f = y0;
+  return `matrix3d(${a/W},${d/W},0,${g/W},${b/H},${e/H},0,${h/H},0,0,1,0,${c},${f},0,1)`;
+}
+const svgN = $("#lousaNome"), r1 = $("#r1"), r2 = $("#r2"), ponta = $("#ponta");
+const caps = $$(".cap");
+function progressoSala(){
+  const s = $("#sala"), r = s.getBoundingClientRect();
+  return clamp(-r.top / (s.offsetHeight - innerHeight), 0, 1);
+}
+function hora(p){ const min = 7*60 + Math.round(p*35); return String(min/60|0).padStart(2,"0")+":"+String(min%60).padStart(2,"0"); }
+function quadroSala(){
+  const p = progressoSala();
+  // 0 → .78: câmera anda;  .78 → .94: giz escreve;  depois: CTA
+  const pc = clamp(p/.78, 0, 1);
+  const i = Math.round(pc*(N-1));
+  desenha(i);
+  caps.forEach(c => {
+    const a = +c.dataset.de, b = +c.dataset.ate, m = .05;
+    const o = clamp(Math.min((p-a)/m, (b-p)/m), 0, 1);
+    c.style.opacity = o; c.style.transform = `translateY(${(1-o)*24}px)`;
+  });
+  $("#dica").style.opacity = p < .03 ? 1 : 0;
+  $("#hora").textContent = hora(pc);
+  // nome na lousa
+  const pe = RM ? (p > .7 ? 1 : 0) : clamp((p-.79)/.15, 0, 1);
+  if (lousa && geo.j != null) {
+    const q = lousa.lousa[geo.j].map(([u,v]) => [geo.ox + u*geo.iw*geo.s, geo.oy + v*geo.ih*geo.s]);
+    svgN.style.transform = matrizQuad(3500, 1200, q);
+    svgN.style.display = pe > 0 ? "block" : "none";
+  }
+  // escreve da esquerda pra direita: "Escola", depois a 2ª linha, depois o risco amarelo
+  const b1 = $("#nome1").getBBox(), b2 = $("#nome2").getBBox();
+  const t1 = clamp(pe/.25, 0, 1), t2 = clamp((pe-.25)/.65, 0, 1), t3 = clamp((pe-.9)/.1, 0, 1);
+  r1.setAttribute("width", b1.x + b1.width*t1); r2.setAttribute("width", b2.x + b2.width*t2);
+  let x, y;
+  if (pe < .25) { x = b1.x + b1.width*t1; y = b1.y + b1.height*.6; }
+  else if (pe < .9) { x = b2.x + b2.width*t2; y = b2.y + b2.height*.62; }
+  else { x = 720 + 2060*t3; y = 1000; }
+  const sl = $("#sublinha"); sl.style.strokeDasharray = 2100; sl.style.strokeDashoffset = 2100*(1-t3);
+  ponta.setAttribute("cx", x); ponta.setAttribute("cy", y);
+  ponta.setAttribute("opacity", pe > 0 && pe < 1 ? .9 : 0);
+  $("#ctaSala").classList.toggle("on", p > .93);
+}
+
+// ================= 2 · MURAL (molas do Folio) =================
+const quadro = $("#quadro"); const bils = [];
+const K = {xy:[120,17], r:[120,15]};
+const frases = ["Belo arremesso.", "Ele sempre volta.", "Bilhete com mola.", "Pode jogar de novo."];
+BILHETES.forEach((b, i) => {
+  const el = document.createElement("button"); el.type="button"; el.className="bil";
+  el.style.setProperty("--b", b.c); el.style.setProperty("--pino", b.pino);
+  el.innerHTML = `<h3>${b.t}</h3><p>${b.p}</p><small>Toque pra ler</small>`;
+  el.setAttribute("aria-label", b.t + ": abrir bilhete");
+  quadro.appendChild(el);
+  const rot = [-6,4,-3,7,-8,3][i%6];
+  bils.push({el, b, i, x:0, y:0, r:rot, vx:0, vy:0, vr:0, hx:0, hy:0, hr:rot, drag:false, ativo:true});
+});
+function casas(){
+  const W = quadro.clientWidth, H = quadro.clientHeight, bw = bils[0].el.offsetWidth;
+  const cols = W < 640 ? 2 : 3, rows = Math.ceil(bils.length/cols);
+  bils.forEach((o, i) => {
+    const c = i % cols, r = i / cols | 0;
+    const cxw = (W - 40) / cols, cyh = (H - 40) / rows;
+    o.hx = 20 + cxw*c + (cxw - bw)/2 + ((i*37)%23 - 11);
+    o.hy = 20 + cyh*r + (cyh - o.el.offsetHeight)/2 + ((i*53)%19 - 9);
+    if (!o.ini) { o.x = o.hx; o.y = -320 - i*60; o.ini = true; }
+  });
+  acorda();
+}
+let murRun = false, murLast = 0;
+function acorda(){ if (!murRun) { murRun = true; murLast = performance.now(); requestAnimationFrame(passo); } }
+function passo(t){
+  let dt = Math.min(.033, (t - murLast)/1000); murLast = t;
+  let mexendo = false;
+  for (let s=0; s<4; s++){ const h = dt/4;
+    bils.forEach(o => {
+      if (o.drag) return;
+      o.vx += (K.xy[0]*(o.hx-o.x) - K.xy[1]*o.vx)*h; o.vy += (K.xy[0]*(o.hy-o.y) - K.xy[1]*o.vy)*h;
+      o.vr += (K.r[0]*(o.hr-o.r) - K.r[1]*o.vr)*h;
+      o.x += o.vx*h; o.y += o.vy*h; o.r += o.vr*h;
+    });
+  }
+  bils.forEach(o => {
+    o.el.style.transform = `translate3d(${o.x}px,${o.y}px,0) rotate(${o.r}deg)`;
+    if (o.drag || Math.abs(o.vx)+Math.abs(o.vy) > .5 || Math.abs(o.hx-o.x)+Math.abs(o.hy-o.y) > .5) mexendo = true;
+  });
+  if (mexendo) requestAnimationFrame(passo); else murRun = false;
+}
+let zTop = 5;
+bils.forEach(o => {
+  let sx, sy, px, py, lt, vx=0, vy=0, moveu=false;
+  o.el.addEventListener("pointerdown", e => {
+    o.el.setPointerCapture(e.pointerId); o.drag = true; moveu = false;
+    sx = px = e.clientX; sy = py = e.clientY; lt = performance.now(); vx = vy = 0;
+    o.el.style.zIndex = ++zTop; acorda();
+  });
+  o.el.addEventListener("pointermove", e => {
+    if (!o.drag) return;
+    const now = performance.now(), dt = Math.max(1, now-lt);
+    const dx = e.clientX-px, dy = e.clientY-py;
+    vx = lerp(vx, dx/dt*16.7, .5); vy = lerp(vy, dy/dt*16.7, .5);
+    o.x += dx; o.y += dy; o.r = o.hr + clamp(vx*2.2, -25, 25);
+    px = e.clientX; py = e.clientY; lt = now;
+    if (Math.hypot(px-sx, py-sy) > 6) moveu = true;
+  });
+  const solta = e => {
+    if (!o.drag) return; o.drag = false;
+    if (!moveu) { abre(o.b); return; }
+    o.vx = vx*60; o.vy = vy*60; o.vr = vx*30;
+    if (Math.hypot(vx,vy) > 6) toast(frases[Math.random()*frases.length|0]);
+    acorda();
+  };
+  o.el.addEventListener("pointerup", solta); o.el.addEventListener("pointercancel", solta);
+  o.el.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); abre(o.b); } });
+});
+let ultimoFoco = null;
+function abre(b){
+  ultimoFoco = document.activeElement;
+  $("#abertoT").textContent = b.t; $("#abertoC").innerHTML = b.txt + `<a class="btn" href="${zap(`Oi! Vi no site da ${ESCOLA.nome} o bilhete "${b.t}" e quero saber mais. Dá pra agendar uma visita?`)}" target="_blank" rel="noopener">Perguntar no WhatsApp</a>`;
+  $("#aberto").classList.add("on"); $("#fechar").focus();
+}
+function fecha(){ $("#aberto").classList.remove("on"); ultimoFoco && ultimoFoco.focus(); }
+$("#fechar").onclick = fecha;
+$("#aberto").addEventListener("click", e => { if (e.target.id === "aberto") fecha(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("#aberto").classList.contains("on")) fecha(); });
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) casas(); }), {threshold:.15}).observe(quadro);
+
+// ================= 3 · UM DIA (trilho + avião) =================
+const trilho = $("#trilho"), rota = $("#rota"), aviao = $("#aviao"), cam = $("#caminho");
+let trW = 0, pts = [];
+function montaDia(){
+  trilho.querySelectorAll(".hor").forEach(e => e.remove());
+  const H = innerHeight, W = innerWidth, cel = W < 820;
+  const passoX = cel ? Math.min(W*.82, 320) : Math.max(380, W*.34);
+  const ini = cel ? W*.12 : W*.38;
+  pts = DIA.map((d, i) => [ini + i*passoX, H*(i%2 ? .64 : .44)]);
+  trW = pts[pts.length-1][0] + (cel ? W*.6 : W*.55);
+  trilho.style.width = trW + "px"; cam.setAttribute("width", trW); cam.setAttribute("height", H);
+  // caminho suave pelos pontos (o avião passa por cima de cada horário)
+  let d = `M ${pts[0][0]-W*.5} ${H*.3} C ${pts[0][0]-W*.25} ${H*.3}, ${pts[0][0]-120} ${pts[0][1]}, ${pts[0][0]} ${pts[0][1]}`;
+  for (let i=1;i<pts.length;i++){ const [x0,y0]=pts[i-1],[x1,y1]=pts[i], m=(x1-x0)/2; d += ` C ${x0+m} ${y0}, ${x1-m} ${y1}, ${x1} ${y1}`; }
+  const [xl,yl] = pts[pts.length-1]; d += ` C ${xl+200} ${yl}, ${xl+W*.3} ${H*.2}, ${xl+W*.5} ${H*.12}`;
+  rota.setAttribute("d", d);
+  DIA.forEach((h, i) => {
+    const el = document.createElement("div"); el.className = "hor";
+    el.innerHTML = `<b>${h.h}</b><h3>${h.t}</h3><p>${h.p}</p>`;
+    trilho.appendChild(el);
+    const up = i%2 === 0;
+    el.style.left = (pts[i][0] - 30) + "px";
+    el.style.top = up ? (pts[i][1] + 36) + "px" : "auto";
+    el.style.bottom = up ? "auto" : (H - pts[i][1] + 36) + "px";
+  });
+  len = rota.getTotalLength();
+}
+let len = 1;
+function quadroDia(){
+  const s = $("#dia"), r = s.getBoundingClientRect();
+  const p = clamp(-r.top / (s.offsetHeight - innerHeight), 0, 1);
+  const W = innerWidth;
+  const tx = -(trW - W) * p;
+  trilho.style.transform = `translate3d(${tx}px,0,0)`;
+  // avião: fica perto de 40% da tela; acha o ponto da rota com x = W*.4 - tx
+  const alvoX = W*(W<820 ? .5 : .42) - tx;
+  let lo = 0, hi = len;
+  for (let k=0;k<22;k++){ const m=(lo+hi)/2; (rota.getPointAtLength(m).x < alvoX) ? lo=m : hi=m; }
+  const a = rota.getPointAtLength(lo), b = rota.getPointAtLength(Math.min(len, lo+6));
+  const ang = Math.atan2(b.y-a.y, b.x-a.x)*180/Math.PI;
+  aviao.style.transform = `translate3d(${a.x}px,${a.y}px,0) rotate(${ang + 22}deg)`;
+  rota.style.strokeDasharray = `2 14`;
+  // relógio: 07:00 → 17:30
+  const min = 7*60 + p*(10.5*60);
+  $("#relogioT").textContent = String(min/60|0).padStart(2,"0") + ":" + String(Math.round(min%60)).padStart(2,"0").replace("60","59");
+  $("#relogio .h").style.transform = `rotate(${(min/60%12)*30}deg)`;
+  $("#relogio .m").style.transform = `rotate(${(min%60)*6}deg)`;
+}
+
+// ================= 4 · LOUSA DA VISITA =================
+const qn = $("#quadroNegro"), qx = qn.getContext("2d");
+let qW=0, qH=0, corGiz = "#f1ede2", nomeEscrito = "";
+function tamQuadro(){
+  const r = qn.getBoundingClientRect(), d = Math.min(2, devicePixelRatio||1);
+  const tmp = document.createElement("canvas"); tmp.width = qn.width; tmp.height = qn.height; tmp.getContext("2d").drawImage(qn,0,0);
+  qW = r.width; qH = r.height; qn.width = qW*d; qn.height = qH*d; qx.setTransform(d,0,0,d,0,0);
+  fundoQuadro(); if (tmp.width) qx.drawImage(tmp, 0, 0, qW, qH);
+}
+function fundoQuadro(){
+  qx.save(); qx.globalCompositeOperation = "source-over";
+  qx.fillStyle = "#26332b"; qx.fillRect(0,0,qW,qH);
+  // pó de giz antigo
+  for (let i=0;i<70;i++){ const g = qx.createRadialGradient(0,0,0,0,0,1); g.addColorStop(0,`rgba(241,237,226,${.02+Math.random()*.035})`); g.addColorStop(1,"rgba(241,237,226,0)");
+    qx.save(); qx.translate(Math.random()*qW, Math.random()*qH); qx.rotate((Math.random()-.5)*.6); qx.scale(40+Math.random()*120, 14+Math.random()*30); qx.fillStyle = g; qx.beginPath(); qx.arc(0,0,1,0,7); qx.fill(); qx.restore(); }
+  qx.restore();
+}
+// traço de giz: muitos grãozinhos ao longo da linha
+function giz(x0,y0,x1,y1,cor,larg){
+  const d = Math.hypot(x1-x0,y1-y0), n = Math.max(1, d/1.2);
+  qx.fillStyle = cor;
+  for (let i=0;i<n;i++){
+    const t = i/n, x = lerp(x0,x1,t), y = lerp(y0,y1,t);
+    for (let k=0;k<5;k++){
+      if (Math.random() < .28) continue;
+      qx.globalAlpha = .35 + Math.random()*.5;
+      qx.fillRect(x + (Math.random()-.5)*larg, y + (Math.random()-.5)*larg, 1.3, 1.3);
+    }
+  }
+  qx.globalAlpha = 1;
+}
+let desenhando = false, ux, uy;
+qn.addEventListener("pointerdown", e => { desenhando = true; qn.setPointerCapture(e.pointerId); const r = qn.getBoundingClientRect(); ux = e.clientX-r.left; uy = e.clientY-r.top; giz(ux,uy,ux+.1,uy,corGiz,5); });
+qn.addEventListener("pointermove", e => { if (!desenhando) return; const r = qn.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top; giz(ux,uy,x,y,corGiz,5); ux=x; uy=y; });
+["pointerup","pointercancel"].forEach(t => qn.addEventListener(t, () => desenhando = false));
+$$(".gizes button").forEach(b => b.onclick = () => { $$(".gizes button").forEach(x => x.setAttribute("aria-pressed", x===b)); corGiz = b.dataset.cor; });
+// apagador passa em zigue-zague e deixa o borrão
+function apaga(fim){
+  if (RM) { fundoQuadro(); fim && fim(); return; }
+  const t0 = performance.now(), dur = 900;
+  const f = t => {
+    const p = clamp((t-t0)/dur, 0, 1);
+    const linhas = 4, l = Math.min(linhas-1, p*linhas|0), pl = p*linhas - l;
+    const y = (l+.5)/linhas*qH, x = (l%2 ? 1-pl : pl)*qW;
+    qx.save(); qx.globalAlpha = .9; qx.fillStyle = "#26332b";
+    qx.beginPath(); qx.roundRect(x-55, y-qH/linhas*.62, 110, qH/linhas*1.24, 10); qx.fill();
+    qx.fillStyle = "rgba(241,237,226,.025)"; qx.fillRect(x-60, y-qH/linhas*.6, 120, qH/linhas*1.2);
+    qx.restore();
+    if (p < 1) requestAnimationFrame(f); else fim && fim();
+  };
+  requestAnimationFrame(f);
+}
+$("#apagar").onclick = () => apaga();
+// escrever o nome a giz, letra por letra
+let escreveTok = 0;
+function escreveNome(nome){
+  const tok = ++escreveTok;
+  const off = document.createElement("canvas"); off.width = qW; off.height = qH;
+  const o = off.getContext("2d");
+  let fs = Math.min(qH*.36, qW*.9 / Math.max(3, nome.length*.52));
+  o.font = `700 ${fs}px Kalam`; o.textAlign = "center"; o.textBaseline = "middle";
+  const w = o.measureText(nome).width; if (w > qW*.9) { fs *= qW*.9/w; o.font = `700 ${fs}px Kalam`; }
+  o.fillStyle = "#fff"; o.fillText(nome, qW/2, qH*.47);
+  const dados = o.getImageData(0,0,qW,qH).data;
+  const x0 = qW/2 - Math.min(qW*.9, o.measureText(nome).width)/2, x1 = qW - x0;
+  let x = x0;
+  const t = () => {
+    if (tok !== escreveTok) return;
+    const nx = Math.min(x1, x + (RM ? qW : qW/70));
+    qx.fillStyle = corGiz;
+    for (let px = x|0; px < nx; px++) for (let py = 0; py < qH; py += 1) {
+      if (dados[(py*qW + px)*4 + 3] > 128 && Math.random() > .3) { qx.globalAlpha = .45 + Math.random()*.5; qx.fillRect(px, py, 1.2, 1.2); }
+    }
+    qx.globalAlpha = 1; x = nx;
+    if (x < x1) requestAnimationFrame(t);
+    else { // risquinho embaixo
+      const y = qH*.47 + fs*.55; giz(x0+10, y, lerp(x0,x1,.5), y+4, "#f4c95d", 6); giz(lerp(x0,x1,.5), y+4, x1-10, y-2, "#f4c95d", 6);
+    }
+  };
+  requestAnimationFrame(t);
+}
+// série
+let serie = ESCOLA.series[0];
+$("#series").innerHTML = ESCOLA.series.map((s,i) => `<button type="button" aria-pressed="${i===0}">${s}</button>`).join("");
+$$("#series button").forEach(b => b.onclick = () => { $$("#series button").forEach(x => x.setAttribute("aria-pressed", x===b)); serie = b.textContent; previa(); });
+function mensagem(){
+  const n = $("#crianca").value.trim();
+  return `Oi! Quero agendar uma visita na ${ESCOLA.nome}.\nCriança: ${n || "(nome)"}\nSérie: ${serie}\nPeríodo: ${$("#periodo").value}\nQual o melhor dia pra visitar?`;
+}
+function previa(){ $("#previa").textContent = mensagem(); }
+let tNome;
+$("#crianca").addEventListener("input", () => { previa(); clearTimeout(tNome); tNome = setTimeout(() => {
+  const n = $("#crianca").value.trim(); if (!n || n === nomeEscrito) return; nomeEscrito = n; apaga(() => escreveNome(n));
+}, 700); });
+$("#periodo").addEventListener("change", previa);
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!$("#crianca").value.trim()) { $("#crianca").focus(); toast("Escreve o nome da criança primeiro"); return; }
+  window.open(zap(mensagem()), "_blank", "noopener") || (location.href = zap(mensagem()));
+});
+previa();
+new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { ob.disconnect(); if (!nomeEscrito) escreveNome("Olá!"); } }), {threshold:.4}).observe(qn);
+
+// ---------- dúvidas ----------
+$("#faq").innerHTML = FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+// ================= FIM · apagador passa no "Até amanhã!" =================
+function quadroFim(){
+  const f = $("footer"), r = f.getBoundingClientRect();
+  const p = RM ? 1 : clamp((innerHeight - r.top - 80) / (innerHeight*.55), 0, 1);
+  const sp = $("#ateAmanha span"), w = sp.offsetWidth, g = $("#gizinho");
+  sp.style.clipPath = `inset(-20% ${100 - p*100}% -20% -5%)`;
+  g.style.transform = `translate3d(${p*w}px,${Math.sin(p*40)*6}px,0) rotate(${-28 + Math.sin(p*25)*8}deg)`;
+  g.style.opacity = p > 0 && p < 1 ? 1 : 0;
+}
+// ---------- barra do celular ----------
+function cabecalho(){ const h = $("header"); let claro = false; $$(".papel").forEach(sx => { const r = sx.getBoundingClientRect(); if (r.top < 40 && r.bottom > 40) claro = true; }); h.classList.toggle("claro", claro); }
+function barra(){ const y = scrollY, h = $("#sala").offsetHeight; $("#barra").classList.toggle("on", y > h*.85 && y < document.body.scrollHeight - innerHeight*1.4); }
+
+// ---------- laço ----------
+let pend = false;
+function tudo(){ pend = false; quadroSala(); quadroDia(); quadroFim(); barra(); cabecalho(); }
+const pede = () => { if (!pend) { pend = true; requestAnimationFrame(tudo); } };
+addEventListener("scroll", pede, {passive:true});
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { tamanho(); montaDia(); casas(); tamQuadro(); pede(); }, 120); });
+// redesenha a sala enquanto chegam quadros
+setInterval(() => { if (desenhado === -1) quadroSala(); }, 200);
+document.fonts.ready.then(() => { tamanho(); montaDia(); tamQuadro(); pede(); });
+tamanho(); montaDia(); tamQuadro(); pede();
+}
+</script>
+</body>
+</html>
