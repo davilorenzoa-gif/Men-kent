@@ -1,273 +1,956 @@
 {
-  "_leia": "Fonte do cardápio impresso da Péçaí. Para mudar preço ou nome: edite aqui e rode `node gerar-pdf.js` (ver README). Preço em texto com vírgula (\"19,99\"); null = a confirmar (aparece tracejado). Fonte: páginas atuais do Drive (pasta principal) + planilha 'Alterações de cardápio 09 12 2026 Pablo' aplicada.",
-  "atualizado": "16/12/2026",
-  "lojas": [
-    {"bairro": "Parque Jurema", "endereco": "Av. Jurema, 436"},
-    {"bairro": "Parque das Nações", "endereco": "Rua Campo Maior, 357"}
+ "_leia": "Fonte do cardápio impresso da Péçaí. Para mudar preço ou nome: edite aqui e rode `node gerar-pdf.js` (ver README). Preço em texto com vírgula (\"19,99\"); null = a confirmar (aparece tracejado). Fotos de complemento: img/comp/c-<nome sem acento>.jpg. Fonte: páginas atuais do Drive (pasta principal) + planilha 'Alterações de cardápio 09 12 2026 Pablo' aplicada.",
+ "atualizado": "16/12/2026 (v2)",
+ "lojas": [
+  {
+   "tipo": "Loja física",
+   "bairro": "Parque Jurema",
+   "endereco": "Av. Jurema, 436"
+  },
+  {
+   "tipo": "Delivery",
+   "bairro": "Parque das Nações",
+   "endereco": "Rua Campo Maior, 357"
+  }
+ ],
+ "cidade": "Guarulhos · SP",
+ "instagram": "@curtapecai",
+ "monte": {
+  "tamanhos": [
+   {
+    "letra": "P",
+    "nome": "Pequeno",
+    "ml": 240
+   },
+   {
+    "letra": "M",
+    "nome": "Médio",
+    "ml": 355
+   },
+   {
+    "letra": "G",
+    "nome": "Grande",
+    "ml": 480
+   }
   ],
-  "cidade": "Guarulhos · SP",
-  "instagram": "@curtapecai",
-
-  "monte": {
-    "tamanhos": [
-      {"letra": "P", "nome": "Pequeno", "ml": 240},
-      {"letra": "M", "nome": "Médio", "ml": 355},
-      {"letra": "G", "nome": "Grande", "ml": 480}
+  "acompanha": "Acompanha banana e uma opção: granola ou Sucrilhos",
+  "linhas": [
+   {
+    "nome": "Tradicionais",
+    "opcao": "Açaí, cupuaçu ou combinado",
+    "precos": [
+     "19,99",
+     "23,99",
+     "26,99"
     ],
-    "acompanha": "Acompanha banana e uma opção: granola ou Sucrilhos",
-    "linhas": [
-      {"nome": "Tradicionais", "opcao": "Açaí, cupuaçu ou combinado", "precos": ["19,99", "23,99", "26,99"]},
-      {"nome": "Trufados", "opcao": "Ao leite ou branco · açaí, cupuaçu ou combinado", "precos": ["21,99", "24,99", "28,99"]},
-      {"nome": "Mousse", "opcao": "Morango ou maracujá · açaí, cupuaçu ou combinado", "precos": ["18,99", "22,99", "25,99"]}
+    "fotos": [
+     "f-cupuacu-tradicional"
     ]
-  },
-
-  "complementos": {
-    "frutas": [
-      {"nome": "Abacaxi", "preco": "5,99", "foto": "fruta-abacaxi"},
-      {"nome": "Banana", "preco": "3,99", "foto": "fruta-banana"},
-      {"nome": "Frutas mistas", "preco": "9,99", "foto": "fruta-frutas-mistas"},
-      {"nome": "Kiwi", "preco": "6,99", "foto": "fruta-kiwi"},
-      {"nome": "Mamão", "preco": "4,50", "foto": "fruta-mamao"},
-      {"nome": "Manga", "preco": "5,99", "foto": "fruta-manga"},
-      {"nome": "Melão", "preco": "4,50", "foto": "fruta-melao"},
-      {"nome": "Morango", "preco": "6,99", "foto": "fruta-morango"},
-      {"nome": "Uva", "preco": "6,99", "foto": "fruta-uva"}
+   },
+   {
+    "nome": "Trufados",
+    "opcao": "Ao leite ou branco · açaí, cupuaçu ou combinado",
+    "precos": [
+     "21,99",
+     "24,99",
+     "28,99"
     ],
-    "especiais": [
-      {"nome": "Chantilly", "preco": "7,50"},
-      {"nome": "Chocolate ao leite derretido", "preco": "10,50"},
-      {"nome": "Chocolate branco derretido", "preco": "10,50"},
-      {"nome": "Chocolate meio amargo derretido", "preco": "10,50"},
-      {"nome": "Chocolate paçoca", "preco": "8,80"},
-      {"nome": "Confete", "preco": "7,50"},
-      {"nome": "Creme Chocotine", "preco": "10,50"},
-      {"nome": "Creme de avelã", "preco": "7,50"},
-      {"nome": "Creme de Ovomaltine", "preco": "10,50"},
-      {"nome": "Creme Leitinho", "preco": "9,50"},
-      {"nome": "Nutella", "preco": "11,99"}
+    "fotos": [
+     "f-trufado-branco",
+     "f-trufado-leite"
+    ]
+   },
+   {
+    "nome": "Mousse",
+    "opcao": "Morango ou maracujá · açaí, cupuaçu ou combinado",
+    "precos": [
+     "18,99",
+     "22,99",
+     "25,99"
     ],
-    "complementos": [
-      {"nome": "Amendoim triturado", "preco": "4,50"},
-      {"nome": "Bala de goma", "preco": "4,99"},
-      {"nome": "Bis", "preco": "5,50"},
-      {"nome": "Bolacha Negresco", "preco": "3,99"},
-      {"nome": "Chocolate em gotas", "preco": "3,99"},
-      {"nome": "Farofa de amendoim", "preco": "3,99"},
-      {"nome": "Granola", "obs": "tradicional, chocolate ou banana", "preco": "3,99"},
-      {"nome": "Granulado colorido", "preco": "1,99"},
-      {"nome": "Granulado de chocolate", "preco": "2,50"},
-      {"nome": "Hershey's", "preco": "5,50"},
-      {"nome": "Leite condensado", "preco": "3,50"},
-      {"nome": "Leite em pó", "preco": "4,50"},
-      {"nome": "Marshmallow", "preco": "4,50"},
-      {"nome": "Mel", "preco": "3,99"},
-      {"nome": "Mousse de maracujá", "preco": "6,50"},
-      {"nome": "Mousse de morango", "preco": "6,50"},
-      {"nome": "Nescau Ball", "preco": "3,99"},
-      {"nome": "Ovomaltine", "preco": "4,99"},
-      {"nome": "Power Ball", "preco": "4,50"},
-      {"nome": "Sucrilhos", "preco": "3,50"},
-      {"nome": "Suspiro", "preco": "3,99"}
-    ]
+    "fotos": []
+   }
+  ]
+ },
+ "complementos": {
+  "frutas": [
+   {
+    "nome": "Abacaxi",
+    "preco": "5,99",
+    "foto": "fruta-abacaxi"
+   },
+   {
+    "nome": "Banana",
+    "preco": "3,99",
+    "foto": "fruta-banana"
+   },
+   {
+    "nome": "Frutas mistas",
+    "preco": "9,99",
+    "foto": "fruta-frutas-mistas"
+   },
+   {
+    "nome": "Kiwi",
+    "preco": "6,99",
+    "foto": "fruta-kiwi"
+   },
+   {
+    "nome": "Mamão",
+    "preco": "4,50",
+    "foto": "fruta-mamao"
+   },
+   {
+    "nome": "Manga",
+    "preco": "5,99",
+    "foto": "fruta-manga"
+   },
+   {
+    "nome": "Melão",
+    "preco": "4,50",
+    "foto": "fruta-melao"
+   },
+   {
+    "nome": "Morango",
+    "preco": "6,99",
+    "foto": "fruta-morango"
+   },
+   {
+    "nome": "Uva",
+    "preco": "6,99",
+    "foto": "fruta-uva"
+   }
+  ],
+  "especiais": [
+   {
+    "nome": "Chantilly",
+    "preco": "7,50"
+   },
+   {
+    "nome": "Chocolate ao leite derretido",
+    "preco": "10,50"
+   },
+   {
+    "nome": "Chocolate branco derretido",
+    "preco": "10,50"
+   },
+   {
+    "nome": "Chocolate meio amargo derretido",
+    "preco": "10,50"
+   },
+   {
+    "nome": "Chocolate paçoca",
+    "preco": "8,80"
+   },
+   {
+    "nome": "Confete",
+    "preco": "7,50"
+   },
+   {
+    "nome": "Creme Chocotine",
+    "preco": "10,50"
+   },
+   {
+    "nome": "Creme de avelã",
+    "preco": "7,50"
+   },
+   {
+    "nome": "Creme de Ovomaltine",
+    "preco": "10,50"
+   },
+   {
+    "nome": "Creme Leitinho",
+    "preco": "9,50"
+   },
+   {
+    "nome": "Nutella",
+    "preco": "11,99"
+   }
+  ],
+  "complementos": [
+   {
+    "nome": "Amendoim triturado",
+    "preco": "4,50"
+   },
+   {
+    "nome": "Bala de goma",
+    "preco": "4,99"
+   },
+   {
+    "nome": "Bis",
+    "preco": "5,50"
+   },
+   {
+    "nome": "Bolacha Negresco",
+    "preco": "3,99"
+   },
+   {
+    "nome": "Chocolate em gotas",
+    "preco": "3,99"
+   },
+   {
+    "nome": "Farofa de amendoim",
+    "preco": "3,99"
+   },
+   {
+    "nome": "Granola",
+    "obs": "tradicional, chocolate ou banana",
+    "preco": "3,99"
+   },
+   {
+    "nome": "Granulado colorido",
+    "preco": "1,99"
+   },
+   {
+    "nome": "Granulado de chocolate",
+    "preco": "2,50"
+   },
+   {
+    "nome": "Hershey's",
+    "preco": "5,50"
+   },
+   {
+    "nome": "Leite condensado",
+    "preco": "3,50"
+   },
+   {
+    "nome": "Leite em pó",
+    "preco": "4,50"
+   },
+   {
+    "nome": "Marshmallow",
+    "preco": "4,50"
+   },
+   {
+    "nome": "Mel",
+    "preco": "3,99"
+   },
+   {
+    "nome": "Mousse de maracujá",
+    "preco": "6,50"
+   },
+   {
+    "nome": "Mousse de morango",
+    "preco": "6,50"
+   },
+   {
+    "nome": "Nescau Ball",
+    "preco": "3,99"
+   },
+   {
+    "nome": "Ovomaltine",
+    "preco": "4,99"
+   },
+   {
+    "nome": "Power Ball",
+    "preco": "4,50"
+   },
+   {
+    "nome": "Sucrilhos",
+    "preco": "3,50"
+   },
+   {
+    "nome": "Suspiro",
+    "preco": "3,99"
+   }
+  ]
+ },
+ "gourmet": [
+  {
+   "nome": "Nutella",
+   "desc": "Açaí ou cupuaçu com Nutella. Acompanha banana e uma opção: granola ou Sucrilhos.",
+   "preco": "32,99",
+   "foto": "f-nutella"
   },
-
-  "gourmet": [
-    {"nome": "Nutella", "desc": "Açaí ou cupuaçu com Nutella. Acompanha banana e uma opção: granola ou Sucrilhos.", "preco": "32,99", "foto": "g-nutella"},
-    {"nome": "Paçoca", "desc": "Açaí com creme de paçoca, amendoim triturado e banana.", "preco": "31,90", "foto": "g-pacoca"},
-    {"nome": "Brigadeiro ao leite", "desc": "Açaí, brigadeiro de chocolate e uma fruta.", "preco": "34,99", "foto": "g-brigadeiro"},
-    {"nome": "Açaí Mix", "desc": "Açaí, leite em pó, leite condensado, banana, Nescau Ball e Bis.", "preco": "26,99", "foto": "g-mix"},
-    {"nome": "Merengue", "desc": "Açaí, morango, chantilly e suspiro.", "preco": "35,90", "foto": "g-merengue"},
-    {"nome": "Trufaninho", "desc": "Açaí, brigadeiro de ninho, leite em pó, ganache de chocolate e banana.", "preco": "29,99", "foto": "g-trufaninho"},
-    {"nome": "Carnaval", "desc": "Açaí, morango, banana, leite condensado, leite em pó, chocolate em gotas, Power Ball, chantilly, confete e granulado para decorar.", "preco": "31,99", "foto": "g-carnaval"}
-  ],
-
-  "cantos": [
-    {"nome": "Piauí", "resumo": "Banana e leite em pó", "desc": "Duas camadas de açaí com leite em pó e banana, finalizado com leite condensado.", "preco": "12,99", "foto": "cantos-piaui"},
-    {"nome": "Gramado", "resumo": "Chocolate trufado e frutas", "desc": "Duas camadas de açaí com creme de chocolate trufado e leite em pó, finalizado com mix de frutas.", "preco": "14,99", "foto": "cantos-gramado"},
-    {"nome": "Águas Belas", "resumo": "Paçoca e frutas", "desc": "Duas camadas de açaí com uma camada de paçoca e uma de leite em pó, finalizado com mix de frutas.", "preco": "13,99", "foto": "cantos-aguas-belas"},
-    {"nome": "Salvador", "resumo": "Avelã e morangos", "desc": "Creme de avelã ao redor do copo e três camadas de açaí com Power Ball, creme de avelã e morangos.", "preco": "17,99", "foto": "cantos-salvador"},
-    {"nome": "Arraial do Cabo", "resumo": "Banana e mix de frutas", "desc": "Leite condensado ao redor do copo e três camadas de açaí com banana e leite em pó, finalizado com mix de frutas frescas.", "preco": "13,99", "foto": "cantos-arraial-do-cabo"},
-    {"nome": "São Thomé das Letras", "resumo": "Morango e abacaxi", "desc": "Açaí intercalado com morango, Sucrilhos e abacaxi.", "preco": "13,99", "foto": "cantos-sao-thome"},
-    {"nome": "Maragogi", "resumo": "Avelã, banana e morangos", "desc": "Leite condensado ao redor do copo e duas camadas de açaí com banana e creme de avelã, finalizado com morangos.", "preco": "16,99", "foto": "cantos-maragogi"}
-  ],
-
-  "supremo": {
-    "base": "Açaí, cupuaçu ou sorvete",
-    "itens": [
-      {"nome": "Supremo Bueníssimo", "desc": "Creme de chocolate, Choco Ball, chantilly e Nutella.", "preco": "39,99", "foto": "s-buenissimo"},
-      {"nome": "Supremo Cherry", "desc": "Chantilly de cereja, creme de cereja e cereja.", "preco": "38,50", "foto": "s-cherry"},
-      {"nome": "Supremo Chocotine", "desc": "Creme de Ovomaltine, Ovomaltine em pó, creme de avelã e chantilly.", "preco": "37,50", "foto": "s-chocotine"},
-      {"nome": "Supremo Leitinho", "desc": "Creme Leitinho, leite condensado, leite em pó e morango.", "preco": "37,50", "foto": "s-leitinho"},
-      {"nome": "Supremo Nuty Ninho", "desc": "Creme Leitinho, creme de avelã, chantilly branco e chantilly de Nutella.", "preco": "37,99", "foto": "s-nutyninho"}
-    ]
+  {
+   "nome": "Paçoca",
+   "desc": "Açaí com creme de paçoca, amendoim triturado e banana.",
+   "preco": "31,90",
+   "foto": "g-pacoca"
   },
-
-  "tacas": [
-    {"nome": "Taça Cupkids", "desc": "Brigadeiro de chocolate branco, chantilly, sorvete de creme, morango e chocolate com confeitos diversos.", "preco": "50,99", "foto": "t-cupkids"},
-    {"nome": "Taça Péçaí", "desc": "Açaí, brigadeiro de chocolate, Nutella, chocolate trufado, leite em pó, leite condensado, banana, morango e granola.", "preco": "62,99", "foto": "t-pecai"},
-    {"nome": "Taça Sweet", "desc": "Nutella, morango, chantilly, petit gâteau, sorvete de morango e calda de chocolate.", "preco": "76,99", "foto": "t-sweet"}
-  ],
-
-  "barca": {"nome": "Açaí na Barca", "medida": "40 cm", "serve": "Serve de 4 a 5 pessoas", "itens": ["Açaí, cupuaçu ou sorvete", "2 bolas de sorvete e 2 canudos de waffle", "Leite condensado, chantilly e 7 complementos"], "preco": "74,99", "foto": "x-barca"},
-
-  "pra_levar": [
-    {"nome": "Hamburgueria de açaí", "desc": "Escolha 2 frutas e 2 complementos.", "preco": "37,90", "foto": "g-hamburgueria"},
-    {"nome": "Marmita de açaí", "desc": "3 frutas e 3 complementos.", "preco": "45,90", "foto": "g-marmita"},
-    {"nome": "Pote de açaí ou cupuaçu", "medidas": [{"medida": "1 litro", "preco": "35,90"}, {"medida": "2 litros", "preco": "69,90"}], "foto": "g-pote"}
-  ],
-
-  "sorvete_1l": [
-    {"nome": "Abacaxi ao vinho", "preco": "35,00"},
-    {"nome": "Charge", "preco": "56,90"},
-    {"nome": "Doce de leite", "preco": "38,99"},
-    {"nome": "Iogurte com amarena", "preco": "38,99"},
-    {"nome": "Leitinho com café (pingado)", "preco": "38,99"},
-    {"nome": "Limão siciliano", "preco": "38,99"},
-    {"nome": "Maçã verde", "preco": "35,00"},
-    {"nome": "Maracujá", "preco": "35,00"},
-    {"nome": "Milho", "preco": "35,00"},
-    {"nome": "Morango", "preco": "35,00"},
-    {"nome": "Ninho com morango", "preco": "38,99"},
-    {"nome": "Ninho trufado", "preco": "38,99"},
-    {"nome": "Uva", "preco": "35,00"}
-  ],
-
-  "sorvetes": {
-    "sabores": ["Abacaxi ao vinho", "Brigadeiro", "Chocolate", "Coco", "Creme", "Flocos", "Maçã verde", "Maracujá", "Morango", "Ninho com morango", "Ninho trufado", "Passas ao rum", "Prestígio", "Uva"],
-    "itens": [
-      {"nome": "Casquinha", "desc": "1 bola", "preco": "11,99"},
-      {"nome": "Cascão", "desc": "2 bolas", "preco": "16,99"},
-      {"nome": "Taça de sorvete", "desc": "2 bolas", "preco": "17,99"},
-      {"nome": "Colegial", "desc": "2 bolas, cobertura e farofa de amendoim", "preco": "20,99"},
-      {"nome": "Sundae", "desc": "2 bolas, 2 coberturas, farofa de amendoim, cereja e chantilly", "preco": "25,99"},
-      {"nome": "Banana split", "desc": "3 bolas, banana, 2 coberturas, farofa de amendoim, cereja e chantilly", "preco": "29,99"}
-    ]
+  {
+   "nome": "Brigadeiro ao leite",
+   "desc": "Açaí, brigadeiro de chocolate e uma fruta.",
+   "preco": "34,99",
+   "foto": "g-brigadeiro"
   },
-
-  "saladas": [
-    {"nome": "Pura", "preco": "21,99"},
-    {"nome": "Com leite condensado ou mel", "preco": "24,50"},
-    {"nome": "Com sorvete", "preco": "25,99"},
-    {"nome": "Com sorvete e chantilly", "preco": "28,99"},
-    {"nome": "Com chocolate derretido", "preco": "32,99"},
-    {"nome": "Copo 500 ml", "desc": "Morango ou uva com chocolate", "preco": "36,50"}
-  ],
-
-  "tapiocas": {
-    "salgadas": [
-      {"nome": "Carne seca e mussarela", "preco": "24,50"},
-      {"nome": "Carne seca e Catupiry", "preco": "24,50"},
-      {"nome": "Bacon e mussarela", "preco": "22,50"},
-      {"nome": "Bacon e Catupiry", "preco": "22,50"},
-      {"nome": "Frango e mussarela", "preco": "22,50"},
-      {"nome": "Frango e Catupiry", "preco": "22,50"},
-      {"nome": "Calabresa e mussarela", "preco": "17,99"},
-      {"nome": "Calabresa e Catupiry", "preco": "17,99"},
-      {"nome": "Pizza", "preco": "17,99"}
-    ],
-    "doces": [
-      {"nome": "Nutella com morango", "preco": "28,50"},
-      {"nome": "Nutella com banana", "preco": "19,99"},
-      {"nome": "Nutella", "preco": "17,99"},
-      {"nome": "Chocolate com morango", "preco": "22,99"},
-      {"nome": "Chocolate com coco", "preco": "19,99"},
-      {"nome": "Chocolate com banana", "preco": "18,99"},
-      {"nome": "Chocolate", "preco": "17,99"},
-      {"nome": "Brigadeiro com morango", "preco": "20,99"},
-      {"nome": "Brigadeiro com banana", "preco": "17,99"},
-      {"nome": "Leite condensado com morango", "preco": "17,99"},
-      {"nome": "Leite condensado com coco", "preco": "17,99"},
-      {"nome": "Leite condensado", "preco": "14,99"}
-    ]
+  {
+   "nome": "Açaí Mix",
+   "desc": "Açaí, leite em pó, leite condensado, banana, Nescau Ball e Bis.",
+   "preco": "26,99",
+   "foto": "g-mix"
   },
-
+  {
+   "nome": "Merengue",
+   "desc": "Açaí, morango, chantilly e suspiro.",
+   "preco": "35,90",
+   "foto": "g-merengue"
+  },
+  {
+   "nome": "Trufaninho",
+   "desc": "Açaí, brigadeiro de ninho, leite em pó, ganache de chocolate e banana.",
+   "preco": "29,99",
+   "foto": "g-trufaninho"
+  },
+  {
+   "nome": "Carnaval",
+   "desc": "Açaí, morango, banana, leite condensado, leite em pó, chocolate em gotas, Power Ball, chantilly, confete e granulado para decorar.",
+   "preco": "31,99",
+   "foto": "g-carnaval"
+  }
+ ],
+ "cantos": [
+  {
+   "nome": "Piauí",
+   "resumo": "Banana e leite em pó",
+   "desc": "Duas camadas de açaí com leite em pó e banana, finalizado com leite condensado.",
+   "preco": "12,99",
+   "foto": "cantos-piaui"
+  },
+  {
+   "nome": "Gramado",
+   "resumo": "Chocolate trufado e frutas",
+   "desc": "Duas camadas de açaí com creme de chocolate trufado e leite em pó, finalizado com mix de frutas.",
+   "preco": "14,99",
+   "foto": "cantos-gramado"
+  },
+  {
+   "nome": "Águas Belas",
+   "resumo": "Paçoca e frutas",
+   "desc": "Duas camadas de açaí com uma camada de paçoca e uma de leite em pó, finalizado com mix de frutas.",
+   "preco": "13,99",
+   "foto": "cantos-aguas-belas"
+  },
+  {
+   "nome": "Salvador",
+   "resumo": "Avelã e morangos",
+   "desc": "Creme de avelã ao redor do copo e três camadas de açaí com Power Ball, creme de avelã e morangos.",
+   "preco": "17,99",
+   "foto": "cantos-salvador"
+  },
+  {
+   "nome": "Arraial do Cabo",
+   "resumo": "Banana e mix de frutas",
+   "desc": "Leite condensado ao redor do copo e três camadas de açaí com banana e leite em pó, finalizado com mix de frutas frescas.",
+   "preco": "13,99",
+   "foto": "cantos-arraial-do-cabo"
+  },
+  {
+   "nome": "São Thomé das Letras",
+   "resumo": "Morango e abacaxi",
+   "desc": "Açaí intercalado com morango, Sucrilhos e abacaxi.",
+   "preco": "13,99",
+   "foto": "cantos-sao-thome"
+  },
+  {
+   "nome": "Maragogi",
+   "resumo": "Avelã, banana e morangos",
+   "desc": "Leite condensado ao redor do copo e duas camadas de açaí com banana e creme de avelã, finalizado com morangos.",
+   "preco": "16,99",
+   "foto": "cantos-maragogi"
+  }
+ ],
+ "supremo": {
+  "base": "Açaí, cupuaçu ou sorvete",
+  "itens": [
+   {
+    "nome": "Supremo Bueníssimo",
+    "desc": "Creme de chocolate, Choco Ball, chantilly e Nutella.",
+    "preco": "39,99",
+    "foto": "s-buenissimo"
+   },
+   {
+    "nome": "Supremo Cherry",
+    "desc": "Chantilly de cereja, creme de cereja e cereja.",
+    "preco": "38,50",
+    "foto": "s-cherry"
+   },
+   {
+    "nome": "Supremo Chocotine",
+    "desc": "Creme de Ovomaltine, Ovomaltine em pó, creme de avelã e chantilly.",
+    "preco": "37,50",
+    "foto": "s-chocotine"
+   },
+   {
+    "nome": "Supremo Leitinho",
+    "desc": "Creme Leitinho, leite condensado, leite em pó e morango.",
+    "preco": "37,50",
+    "foto": "s-leitinho"
+   },
+   {
+    "nome": "Supremo Nuty Ninho",
+    "desc": "Creme Leitinho, creme de avelã, chantilly branco e chantilly de Nutella.",
+    "preco": "37,99",
+    "foto": "s-nutyninho"
+   }
+  ]
+ },
+ "tacas": [
+  {
+   "nome": "Taça Cupkids",
+   "desc": "Brigadeiro de chocolate branco, chantilly, sorvete de creme, morango e chocolate com confeitos diversos.",
+   "preco": "50,99",
+   "foto": "t-cupkids"
+  },
+  {
+   "nome": "Taça Péçaí",
+   "desc": "Açaí, brigadeiro de chocolate, Nutella, chocolate trufado, leite em pó, leite condensado, banana, morango e granola.",
+   "preco": "62,99",
+   "foto": "t-pecai"
+  },
+  {
+   "nome": "Taça Sweet",
+   "desc": "Nutella, morango, chantilly, petit gâteau, sorvete de morango e calda de chocolate.",
+   "preco": "76,99",
+   "foto": "t-sweet"
+  }
+ ],
+ "barca": {
+  "nome": "Açaí na Barca",
+  "medida": "40 cm",
+  "serve": "Serve de 4 a 5 pessoas",
+  "itens": [
+   "Açaí, cupuaçu ou sorvete",
+   "2 bolas de sorvete e 2 canudos de waffle",
+   "Leite condensado, chantilly e 7 complementos"
+  ],
+  "preco": "74,99",
+  "foto": "f-barca"
+ },
+ "pra_levar": [
+  {
+   "nome": "Hamburgueria de açaí",
+   "desc": "Escolha 2 frutas e 2 complementos.",
+   "preco": "37,90",
+   "foto": "g-hamburgueria"
+  },
+  {
+   "nome": "Marmita de açaí",
+   "desc": "3 frutas e 3 complementos.",
+   "preco": "45,90",
+   "foto": "g-marmita"
+  },
+  {
+   "nome": "Pote de açaí ou cupuaçu",
+   "medidas": [
+    {
+     "medida": "1 litro",
+     "preco": "35,90"
+    },
+    {
+     "medida": "2 litros",
+     "preco": "69,90"
+    }
+   ],
+   "foto": "g-pote"
+  }
+ ],
+ "sorvete_1l": [
+  {
+   "nome": "Abacaxi ao vinho",
+   "preco": "35,00"
+  },
+  {
+   "nome": "Charge",
+   "preco": "56,90"
+  },
+  {
+   "nome": "Doce de leite",
+   "preco": "38,99"
+  },
+  {
+   "nome": "Iogurte com amarena",
+   "preco": "38,99"
+  },
+  {
+   "nome": "Leitinho com café (pingado)",
+   "preco": "38,99"
+  },
+  {
+   "nome": "Limão siciliano",
+   "preco": "38,99"
+  },
+  {
+   "nome": "Maçã verde",
+   "preco": "35,00"
+  },
+  {
+   "nome": "Maracujá",
+   "preco": "35,00"
+  },
+  {
+   "nome": "Milho",
+   "preco": "35,00"
+  },
+  {
+   "nome": "Morango",
+   "preco": "35,00"
+  },
+  {
+   "nome": "Ninho com morango",
+   "preco": "38,99"
+  },
+  {
+   "nome": "Ninho trufado",
+   "preco": "38,99"
+  },
+  {
+   "nome": "Uva",
+   "preco": "35,00"
+  }
+ ],
+ "sorvetes": {
+  "sabores": [
+   "Abacaxi ao vinho",
+   "Brigadeiro",
+   "Chocolate",
+   "Coco",
+   "Creme",
+   "Flocos",
+   "Maçã verde",
+   "Maracujá",
+   "Morango",
+   "Ninho com morango",
+   "Ninho trufado",
+   "Passas ao rum",
+   "Prestígio",
+   "Uva"
+  ],
+  "itens": [
+   {
+    "nome": "Casquinha",
+    "desc": "1 bola",
+    "preco": "11,99"
+   },
+   {
+    "nome": "Cascão",
+    "desc": "2 bolas",
+    "preco": "16,99"
+   },
+   {
+    "nome": "Taça de sorvete",
+    "desc": "2 bolas",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Colegial",
+    "desc": "2 bolas, cobertura e farofa de amendoim",
+    "preco": "20,99"
+   },
+   {
+    "nome": "Sundae",
+    "desc": "2 bolas, 2 coberturas, farofa de amendoim, cereja e chantilly",
+    "preco": "25,99"
+   },
+   {
+    "nome": "Banana split",
+    "desc": "3 bolas, banana, 2 coberturas, farofa de amendoim, cereja e chantilly",
+    "preco": "29,99"
+   }
+  ]
+ },
+ "saladas": [
+  {
+   "nome": "Pura",
+   "preco": "21,99"
+  },
+  {
+   "nome": "Com leite condensado ou mel",
+   "preco": "24,50"
+  },
+  {
+   "nome": "Com sorvete",
+   "preco": "25,99"
+  },
+  {
+   "nome": "Com sorvete e chantilly",
+   "preco": "28,99"
+  },
+  {
+   "nome": "Com chocolate derretido",
+   "preco": "32,99"
+  },
+  {
+   "nome": "Copo 500 ml",
+   "desc": "Morango ou uva com chocolate",
+   "preco": "36,50"
+  }
+ ],
+ "tapiocas": {
+  "salgadas": [
+   {
+    "nome": "Carne seca e mussarela",
+    "preco": "24,50"
+   },
+   {
+    "nome": "Carne seca e Catupiry",
+    "preco": "24,50"
+   },
+   {
+    "nome": "Bacon e mussarela",
+    "preco": "22,50"
+   },
+   {
+    "nome": "Bacon e Catupiry",
+    "preco": "22,50"
+   },
+   {
+    "nome": "Frango e mussarela",
+    "preco": "22,50"
+   },
+   {
+    "nome": "Frango e Catupiry",
+    "preco": "22,50"
+   },
+   {
+    "nome": "Calabresa e mussarela",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Calabresa e Catupiry",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Pizza",
+    "preco": "17,99"
+   }
+  ],
   "doces": [
-    {"nome": "Petit gâteau", "preco": "33,99"},
-    {"nome": "Grand gâteau", "preco": "56,99"},
-    {"nome": "Brownie", "preco": "28,99"},
-    {"nome": "Marmitinha de avelã", "desc": "Coberta com creme de avelã", "preco": "23,50"},
-    {"nome": "Coxinha de brigadeiro com morango", "desc": "Morango, brigadeiro de chocolate e granulado", "preco": "15,99"},
-    {"nome": "Coxinha de Ninho com Nutella", "desc": "Brigadeiro de ninho, morango e Nutella", "preco": "15,99"},
-    {"nome": "Tortinha de morango", "desc": "Creme com morango", "preco": "16,99"},
-    {"nome": "Espetinho de uva", "preco": "16,99"},
-    {"nome": "Espetinho de morango", "preco": "18,99"}
-  ],
-
-  "caldos": [
-    {"nome": "Mocotó", "desc": "Pedaços de mocotó e temperos da casa", "preco": "26,99"},
-    {"nome": "Abóbora com carne seca", "desc": "Abóbora, carne seca, salsinha e temperos da casa", "preco": "23,99"},
-    {"nome": "Verde", "desc": "Batata, couve-manteiga, bacon, calabresa e temperos da casa", "preco": "22,99"},
-    {"nome": "Mandioquinha", "desc": "Mandioquinha, frango desfiado e temperos da casa", "preco": "22,99"},
-    {"nome": "Feijão", "desc": "Carne seca desfiada, bacon e temperos da casa", "preco": "22,99"},
-    {"nome": "Atoladinha", "desc": "Mandioca, carne, pimenta calabresa, salsinha e temperos da casa", "preco": "22,99"},
-    {"nome": "Kenga", "desc": "Mandioca, mandioquinha, salsinha, cenoura batida com frango desfiado, bacon e temperos da casa", "preco": "20,99"}
-  ],
-
-  "lanche_natural": [
-    {"nome": "Lanche natural de frango", "desc": "Frango, queijo, alface, maionese light e tomate", "preco": "18,99"}
-  ],
-  "escondidinho": [
-    {"nome": "Escondidinho de carne seca", "desc": "Carne seca temperada, purê, requeijão, queijo mussarela e provolone ralado", "preco": "37,99"},
-    {"nome": "Escondidinho de frango", "desc": "Frango temperado, purê, requeijão, queijo mussarela e provolone ralado", "preco": "25,99"}
-  ],
-
-  "salgados": [
-    {"nome": "Coxinha de frango", "preco": "13,50"},
-    {"nome": "Coxinha de Catupiry", "preco": "13,50"},
-    {"nome": "Torta de frango com Catupiry", "preco": "16,99"},
-    {"nome": "Hamburgão de mussarela", "preco": "15,00"},
-    {"nome": "Hamburgão de cheddar", "preco": "15,00"},
-    {"nome": "Porção de salgados", "desc": "20 unidades", "preco": "33,50"}
-  ],
-  "batatas": [
-    {"nome": "Batata palito", "preco": "31,99"},
-    {"nome": "Batata crinkle", "preco": "34,99"},
-    {"nome": "Batata com cheddar e bacon", "preco": "36,99"},
-    {"nome": "Batata no cone", "preco": "19,99"}
-  ],
-  "molhos": {"preco": "5,99", "sabores": ["Baconese", "Barbecue", "Ketchup", "Maionese verde", "Molho cheddar", "Mostarda e mel"]},
-
-  "milkshakes": {
-    "medida": "500 ml",
-    "itens": [
-      {"nome": "Chocolate", "preco": "20,99"},
-      {"nome": "Coco", "preco": "18,99"},
-      {"nome": "Creme de avelã", "preco": "22,50"},
-      {"nome": "Maracujá", "preco": "18,99"},
-      {"nome": "Morango", "preco": "18,99"},
-      {"nome": "Negresco", "preco": "22,99"},
-      {"nome": "Ovomaltine", "preco": "21,99"}
-    ],
-    "mais_sabor": {"nome": "Milk-shake Mais Sabor", "preco": "35,50", "foto": "x-milkshake"}
+   {
+    "nome": "Nutella com morango",
+    "preco": "28,50"
+   },
+   {
+    "nome": "Nutella com banana",
+    "preco": "19,99"
+   },
+   {
+    "nome": "Nutella",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Chocolate com morango",
+    "preco": "22,99"
+   },
+   {
+    "nome": "Chocolate com coco",
+    "preco": "19,99"
+   },
+   {
+    "nome": "Chocolate com banana",
+    "preco": "18,99"
+   },
+   {
+    "nome": "Chocolate",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Brigadeiro com morango",
+    "preco": "20,99"
+   },
+   {
+    "nome": "Brigadeiro com banana",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Leite condensado com morango",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Leite condensado com coco",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Leite condensado",
+    "preco": "14,99"
+   }
+  ]
+ },
+ "doces": [
+  {
+   "nome": "Petit gâteau",
+   "preco": "33,99"
   },
-  "sucos": {
-    "medida": "500 ml",
-    "sabores": ["Abacaxi", "Acerola", "Goiaba", "Laranja", "Limão", "Manga", "Maracujá", "Morango"],
-    "itens": [
-      {"nome": "Suco natural com água", "preco": "13,99"},
-      {"nome": "Suco natural com leite", "preco": "17,99"},
-      {"nome": "Suco de açaí", "preco": "17,99"},
-      {"nome": "Suco de açaí com leite", "preco": "18,99"},
-      {"nome": "Suco de cupuaçu com leite", "preco": "18,99"}
-    ]
+  {
+   "nome": "Grand gâteau",
+   "preco": "56,99"
   },
-  "bebidas": [
-    {"nome": "Coca-Cola 2 L", "preco": "19,99"},
-    {"nome": "Coca-Cola lata", "preco": "8,50"},
-    {"nome": "Coca-Cola Zero lata", "preco": "8,50"},
-    {"nome": "Guaraná lata", "preco": "8,50"},
-    {"nome": "Fanta Laranja lata", "preco": "8,50"},
-    {"nome": "Fanta Uva lata", "preco": "8,50"},
-    {"nome": "Sprite lata", "preco": "8,50"},
-    {"nome": "Schweppes lata", "preco": "8,50"},
-    {"nome": "H2O", "preco": "10,99"},
-    {"nome": "Água", "preco": "5,99"},
-    {"nome": "Água com gás", "preco": "6,99"}
+  {
+   "nome": "Brownie",
+   "preco": "28,99"
+  },
+  {
+   "nome": "Marmitinha de avelã",
+   "desc": "Coberta com creme de avelã",
+   "preco": "23,50"
+  },
+  {
+   "nome": "Coxinha de brigadeiro com morango",
+   "desc": "Morango, brigadeiro de chocolate e granulado",
+   "preco": "15,99"
+  },
+  {
+   "nome": "Coxinha de Ninho com Nutella",
+   "desc": "Brigadeiro de ninho, morango e Nutella",
+   "preco": "15,99"
+  },
+  {
+   "nome": "Tortinha de morango",
+   "desc": "Creme com morango",
+   "preco": "16,99"
+  },
+  {
+   "nome": "Espetinho de uva",
+   "preco": "16,99"
+  },
+  {
+   "nome": "Espetinho de morango",
+   "preco": "18,99"
+  }
+ ],
+ "caldos": [
+  {
+   "nome": "Mocotó",
+   "desc": "Pedaços de mocotó e temperos da casa",
+   "preco": "26,99"
+  },
+  {
+   "nome": "Abóbora com carne seca",
+   "desc": "Abóbora, carne seca, salsinha e temperos da casa",
+   "preco": "23,99"
+  },
+  {
+   "nome": "Verde",
+   "desc": "Batata, couve-manteiga, bacon, calabresa e temperos da casa",
+   "preco": "22,99"
+  },
+  {
+   "nome": "Mandioquinha",
+   "desc": "Mandioquinha, frango desfiado e temperos da casa",
+   "preco": "22,99"
+  },
+  {
+   "nome": "Feijão",
+   "desc": "Carne seca desfiada, bacon e temperos da casa",
+   "preco": "22,99"
+  },
+  {
+   "nome": "Atoladinha",
+   "desc": "Mandioca, carne, pimenta calabresa, salsinha e temperos da casa",
+   "preco": "22,99"
+  },
+  {
+   "nome": "Kenga",
+   "desc": "Mandioca, mandioquinha, salsinha, cenoura batida com frango desfiado, bacon e temperos da casa",
+   "preco": "20,99"
+  }
+ ],
+ "lanche_natural": [
+  {
+   "nome": "Lanche natural de frango",
+   "desc": "Frango, queijo, alface, maionese light e tomate",
+   "preco": "18,99"
+  }
+ ],
+ "escondidinho": [
+  {
+   "nome": "Escondidinho de carne seca",
+   "desc": "Carne seca temperada, purê, requeijão, queijo mussarela e provolone ralado",
+   "preco": "37,99"
+  },
+  {
+   "nome": "Escondidinho de frango",
+   "desc": "Frango temperado, purê, requeijão, queijo mussarela e provolone ralado",
+   "preco": "25,99"
+  }
+ ],
+ "salgados": [
+  {
+   "nome": "Coxinha de frango",
+   "preco": "13,50"
+  },
+  {
+   "nome": "Coxinha de Catupiry",
+   "preco": "13,50"
+  },
+  {
+   "nome": "Torta de frango com Catupiry",
+   "preco": "16,99"
+  },
+  {
+   "nome": "Hamburgão de mussarela",
+   "preco": "15,00"
+  },
+  {
+   "nome": "Hamburgão de cheddar",
+   "preco": "15,00"
+  },
+  {
+   "nome": "Porção de salgados",
+   "desc": "20 unidades",
+   "preco": "33,50"
+  }
+ ],
+ "batatas": [
+  {
+   "nome": "Batata palito",
+   "preco": "31,99"
+  },
+  {
+   "nome": "Batata crinkle",
+   "preco": "34,99"
+  },
+  {
+   "nome": "Batata com cheddar e bacon",
+   "preco": "36,99"
+  },
+  {
+   "nome": "Batata no cone",
+   "preco": "19,99"
+  }
+ ],
+ "molhos": {
+  "preco": "5,99",
+  "sabores": [
+   "Baconese",
+   "Barbecue",
+   "Ketchup",
+   "Maionese verde",
+   "Molho cheddar",
+   "Mostarda e mel"
+  ]
+ },
+ "milkshakes": {
+  "medida": "500 ml",
+  "itens": [
+   {
+    "nome": "Chocolate",
+    "preco": "20,99"
+   },
+   {
+    "nome": "Coco",
+    "preco": "18,99"
+   },
+   {
+    "nome": "Creme de avelã",
+    "preco": "22,50"
+   },
+   {
+    "nome": "Maracujá",
+    "preco": "18,99"
+   },
+   {
+    "nome": "Morango",
+    "preco": "18,99"
+   },
+   {
+    "nome": "Negresco",
+    "preco": "22,99"
+   },
+   {
+    "nome": "Ovomaltine",
+    "preco": "21,99"
+   }
   ],
-  "cervejas": [
-    {"nome": "Budweiser long neck", "preco": "16,99"},
-    {"nome": "Heineken long neck", "preco": "16,99"}
+  "mais_sabor": {
+   "nome": "Milk-shake Mais Sabor",
+   "preco": "35,50",
+   "foto": "f-mais-sabor",
+   "foto2": "f-shake-chocolate"
+  }
+ },
+ "sucos": {
+  "medida": "500 ml",
+  "sabores": [
+   "Abacaxi",
+   "Acerola",
+   "Goiaba",
+   "Laranja",
+   "Limão",
+   "Manga",
+   "Maracujá",
+   "Morango"
   ],
-  "sacola": {"nome": "Sacola térmica", "preco": "15,00"}
+  "itens": [
+   {
+    "nome": "Suco natural com água",
+    "preco": "13,99"
+   },
+   {
+    "nome": "Suco natural com leite",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Suco de açaí",
+    "preco": "17,99"
+   },
+   {
+    "nome": "Suco de açaí com leite",
+    "preco": "18,99"
+   },
+   {
+    "nome": "Suco de cupuaçu com leite",
+    "preco": "18,99"
+   }
+  ]
+ },
+ "bebidas": [
+  {
+   "nome": "Coca-Cola 2 L",
+   "preco": "19,99"
+  },
+  {
+   "nome": "Coca-Cola lata",
+   "preco": "8,50"
+  },
+  {
+   "nome": "Coca-Cola Zero lata",
+   "preco": "8,50"
+  },
+  {
+   "nome": "Guaraná lata",
+   "preco": "8,50"
+  },
+  {
+   "nome": "Fanta Laranja lata",
+   "preco": "8,50"
+  },
+  {
+   "nome": "Fanta Uva lata",
+   "preco": "8,50"
+  },
+  {
+   "nome": "Sprite lata",
+   "preco": "8,50"
+  },
+  {
+   "nome": "Schweppes lata",
+   "preco": "8,50"
+  },
+  {
+   "nome": "H2O",
+   "preco": "10,99"
+  },
+  {
+   "nome": "Água",
+   "preco": "5,99"
+  },
+  {
+   "nome": "Água com gás",
+   "preco": "6,99"
+  }
+ ],
+ "cervejas": [
+  {
+   "nome": "Budweiser long neck",
+   "preco": "16,99"
+  },
+  {
+   "nome": "Heineken long neck",
+   "preco": "16,99"
+  }
+ ],
+ "sacola": {
+  "nome": "Sacola térmica",
+  "preco": "15,00"
+ }
 }

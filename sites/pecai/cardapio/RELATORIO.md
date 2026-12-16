@@ -1,5 +1,27 @@
 # Relatório de alterações: cardápio impresso Péçaí (16/12/2026)
 
+## Versão 2 (16/12/2026, a que vale)
+Pedido do Davi depois da mãe ver a v1: mais referência visual, menos texto, explicar melhor como funciona, unidades nomeadas, mais vibrante e original (do modelo do Pablo só fotos e preços, nunca o design).
+
+| Pág. | O que mudou |
+|---|---|
+| 1 | **Capa = a foto da loja** (a que fechava a v1 e a mãe gostou), selo do logo, "CARDÁPIO" grande e as 2 unidades com o tipo: **Loja física · Av. Jurema, 436** e **Delivery · Rua Campo Maior, 357** |
+| 2 | Monte seu açaí em 4 passos: 1 tamanho (copos que crescem), 2 linha (com foto de cada uma), 3 o que já vem no copo (banana + granola **ou** Sucrilhos, com foto), 4 quer mais? complementos |
+| 3 | **Complementos com foto de cada um** (41 bolinhas com nome e preço): o cliente aponta em vez de saber o nome |
+| 4–6 | Gourmet, Cantos, Supremos e taças em cartões com foto grande e texto curto |
+| 7 | **Barca explicada em 4 passos** (base, já vem com, 7 complementos com exemplos em foto, leva também) e selo do preço |
+| 8 | Pra levar: Hamburgueria, Marmita, potes e Sorvete 1 L ("escolha o sabor do pote") |
+| 9 | **Sorvetes em 2 passos**: 1 escolha o jeito (bolinhas mostram quantas bolas), 2 escolha o sabor; foto do banana split |
+| 10–14 | Tapiocas, Doces, Caldos, Salgados, Bebidas com foto real em destaque e cor própria por seção |
+| 15 | Contracapa: copo de morango, "Na loja, faça seu pedido no caixa", as 2 unidades |
+
+- **Cores:** cada seção tem sua cor (roxo do açaí, amarelo banana, verde da palmeira, rosa, uva, laranja, lima), tiradas das paredes da loja e das frutas. Rodapé de toda página com as 2 unidades e o @.
+- **Fotos:** a sessão profissional "ALTA Yago" do Drive (copos, tigela, barca, milk-shakes, coxinha, batata), as pastas "FOTOS/Novos" (trufados, cupuaçu) e a DSC04841 (banana split). Taças com bola tipo Ferrero ficaram de fora (o Ferrero saiu do cardápio).
+- **Ícones dos complementos:** recortados da página de complementos do Pablo (são as fotos que ele usou; ver pendência).
+- **Preços e itens:** os mesmos 180 da v1, nenhum mudou. Auditoria `node conferir.js`: nenhum problema.
+
+## Versão 1 (histórico)
+
 Cardápio físico de loja, A4 retrato, 15 páginas. Feito do zero em cima do material da pasta do Drive. Nenhum preço, produto ou ingrediente foi inventado: tudo saiu das fontes abaixo.
 
 ## Fontes (a mais recente vale)
