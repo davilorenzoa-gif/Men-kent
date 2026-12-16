@@ -33,6 +33,7 @@ Nada aqui foi inventado no cardápio. Quando faltou informação, ficou o que es
 24. **Ícones dos complementos** são as fotos de banco que o Pablo usou na página dele. Se a mãe preferir, dá pra fotografar os potes de verdade (fundo branco, de cima) e trocar 1 por 1 em `img/comp/`.
 25. **Delivery (Rua Campo Maior):** pedido é pelo Anota AI, WhatsApp ou iFood? Se mandar o link ou número, ponho um QR code na capa e na contracapa.
 26. **Logo em vetor:** apareceu `LOGO/logo_curvas.pdf` no Drive. Pra fachada/banner, já tem.
+28. **Foto do Açaí Gourmet Nutella:** na pasta do Drive só tem o *cupuaçu* com Nutella (pasta "Cupuaçu Nutella"), que o Davi reprovou. Voltou a foto do cardápio atual (o pote do creme). Se tiverem uma foto do açaí com Nutella, me manda que eu troco.
 27. Pendências 10, 12, 13 e 15 da v1 mudaram: não há mais chamadas manuscritas, a foto sem nome dos doces saiu, os cantos e o Mais Sabor ganharam fotos novas da sessão do Yago.
 
 ## Gráfica
