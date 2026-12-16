@@ -174,16 +174,17 @@ for x in [-1.2, -1.15, 0.4, 1.3]:
     cilindro("giz", 0.006, (x, YF+0.08, 0.906), (x+0.07, YF+0.09, 0.906), M_GIZ, 10)
 caixa("apagador", 0.7, 0.85, YF+0.04, YF+0.1, 0.9, 0.94, M_MADEIRA)
 rot = (math.radians(90), 0, math.pi)  # texto virado pra sala (lê da câmera)
-texto("Segunda-feira, 16 de dezembro", "kalam-latin-400-normal.ttf", 0.085, (1.6, YF+0.045, 2.0), rot, M_GIZ)
-texto("Frações", "kalam-latin-400-normal.ttf", 0.16, (1.55, YF+0.045, 1.7), rot, M_GIZ)
-texto("1/2 + 1/4 = 3/4", "kalam-latin-400-normal.ttf", 0.12, (1.45, YF+0.045, 1.48), rot, M_GIZ)
-texto("Lição de casa: pág. 48", "kalam-latin-400-normal.ttf", 0.09, (1.45, YF+0.045, 1.25), rot, M_GIZ)
-texto("O sol entra pela janela\ne a sala acorda.", "kalam-latin-400-normal.ttf", 0.075, (-0.25, YF+0.045, 1.95), rot, M_GIZ)
+texto("Quarta-feira, 16 de dezembro", "kalam-latin-400-normal.ttf", 0.085, (1.6, YF+0.045, 2.0), rot, M_GIZ)
+if not os.environ.get("LOUSA_SITE"): texto("Frações", "kalam-latin-400-normal.ttf", 0.16, (1.55, YF+0.045, 1.7), rot, M_GIZ)
+if not os.environ.get("LOUSA_SITE"): texto("1/2 + 1/4 = 3/4", "kalam-latin-400-normal.ttf", 0.12, (1.45, YF+0.045, 1.48), rot, M_GIZ)
+if not os.environ.get("LOUSA_SITE"): texto("Lição de casa: pág. 48", "kalam-latin-400-normal.ttf", 0.09, (1.45, YF+0.045, 1.25), rot, M_GIZ)
+if not os.environ.get("LOUSA_SITE"): texto("O sol entra pela janela\ne a sala acorda.", "kalam-latin-400-normal.ttf", 0.075, (-0.25, YF+0.045, 1.95), rot, M_GIZ)
 # círculo de fração desenhado
-bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.006, location=(-0.9, YF+0.045, 1.35), rotation=rot)
-bpy.context.object.data.materials.append(M_GIZ)
-caixa("raio1", -0.903, -0.897, YF+0.04, YF+0.05, 1.15, 1.55, M_GIZ)
-caixa("raio2", -0.9, -0.7, YF+0.04, YF+0.05, 1.347, 1.353, M_GIZ)
+if not os.environ.get("LOUSA_SITE"):
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.006, location=(-0.9, YF+0.045, 1.35), rotation=rot)
+    bpy.context.object.data.materials.append(M_GIZ)
+    caixa("raio1", -0.903, -0.897, YF+0.04, YF+0.05, 1.15, 1.55, M_GIZ)
+    caixa("raio2", -0.9, -0.7, YF+0.04, YF+0.05, 1.347, 1.353, M_GIZ)
 
 # faixa do alfabeto
 caixa("faixa_alfabeto", -3.6, 3.6, YF, YF+0.02, 2.36, 2.56, M_FAIXA)
@@ -300,6 +301,8 @@ sc.render.resolution_x = W; sc.render.resolution_y = int(W*9/16)
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
 sc.view_settings.exposure = 0.85
 sc.render.image_settings.file_format = "PNG"; sc.render.filepath = OUT
+if os.environ.get("SO_CENA"):
+    raise SystemExit  # anim.py segue daqui (exec)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.splitext(OUT)[0] + ".blend")
 bpy.ops.render.render(write_still=True)
 print("PRONTO", OUT)
