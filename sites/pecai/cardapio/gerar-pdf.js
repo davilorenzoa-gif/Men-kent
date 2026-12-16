@@ -1,6 +1,6 @@
 // Gera os PDFs do cardápio impresso a partir de dados/cardapio.json.
 // Uso (nesta pasta):  node gerar-pdf.js
-// Saída: cardapio-pecai-A4.pdf (pra ver e mandar) e cardapio-pecai-A4-sangria-3mm.pdf (pra gráfica: 216 x 303 mm).
+// Saída: acai-por-todos-os-cantos-A4(-sangria-3mm).pdf (página avulsa) e cardapio-pecai-A4.pdf (pra ver e mandar) e cardapio-pecai-A4-sangria-3mm.pdf (pra gráfica: 216 x 303 mm).
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const raiz = __dirname;
@@ -14,11 +14,11 @@ const srv = http.createServer((q, r) => {
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
   const url = `http://127.0.0.1:${srv.address().port}/cardapio.html`;
   const b = await chromium.launch();
-  for (const [saida, sangria] of [['cardapio-pecai-A4.pdf', false], ['cardapio-pecai-A4-sangria-3mm.pdf', true]]) {
+  for (const [saida, sangria, so] of [['cardapio-pecai-A4.pdf', false], ['cardapio-pecai-A4-sangria-3mm.pdf', true], ['acai-por-todos-os-cantos-A4.pdf', false, true], ['acai-por-todos-os-cantos-A4-sangria-3mm.pdf', true, true]]) {
     const p = await b.newPage();
     const avisos = [];
     p.on('console', m => { if (['error', 'warning'].includes(m.type())) avisos.push(m.text()); });
-    await p.goto(url + (sangria ? '?sangria' : ''), { waitUntil: 'networkidle' });
+    await p.goto(url + '?' + (sangria ? 'sangria&' : '') + (so ? 'so-cantos' : ''), { waitUntil: 'networkidle' });
     await p.waitForFunction(() => document.body.dataset.pronto === '1', null, { timeout: 30000 });
     if (sangria) await p.addStyleTag({ content: '@page{size:216mm 303mm;margin:0}' });
     await p.emulateMedia({ media: 'print' });

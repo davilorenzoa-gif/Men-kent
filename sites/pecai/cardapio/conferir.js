@@ -56,9 +56,9 @@ for (const i of itens) { const k = i.cat + '|' + i.nome; if (vistos[k]) erros.pu
   fora.forEach(re => { const m = tudo.match(re); if (m && !/canudos de waffle/i.test(m.input.slice(m.index - 15, m.index + 20))) erros.push('apareceu o que devia ter saído: ' + re + ' → "' + m.input.slice(m.index - 20, m.index + 30) + '"'); });
   // pedidos da planilha que precisam estar lá
   const dentro = [[/Acompanha banana e uma op[cç][aã]o: granola ou Sucrilhos/i, 'regra granola/Sucrilhos'], [/Granola.{0,20}tradicional, chocolate ou banana/i, 'granola de chocolate e de banana'],
-    [/Escolha 2 frutas e 2 complementos/i, 'hamburgueria: 2 frutas e 2 complementos'], [/farofa de amendoim/i, 'farofa no colegial/sundae/banana split'], [/Ninho com morango/i, 'sorvete ninho com morango'],
+    [/Escolha 2 frutas diferentes e 2 complementos diferentes/i, 'hamburgueria: 2 frutas e 2 complementos'], [/farofa de amendoim/i, 'farofa no colegial/sundae/banana split'], [/Ninho com morango/i, 'sorvete ninho com morango'],
     [/Milk-shake 500 ml/i, 'milk-shake 500 ml'], [/Creme de avel[aã] R\$ ?22,50/i, 'milk-shake de avelã 22,50'], [/Molhos R\$ ?5,99/i, 'molhos 5,99'], [/Petit g[aâ]teau/, 'Gâteau'], [/Frango, queijo, alface/, 'frango corrigido'],
-    [/Porção de salgados/i, 'porção sem "festas"'], [/Marmitinha de avelã/i, 'marmitinha de avelã nos doces']];
+    [/Porção de salgados/i, 'porção sem "festas"'], [/Marmitinha de brownie de avelã/i, 'marmitinha de avelã nos doces']];
   dentro.forEach(([re, nome]) => { if (!re.test(tudo)) erros.push('faltou: ' + nome); else ok.push(nome); });
   // ordem alfabética do sorvete de 1 L
   const s1 = D.sorvete_1l.map(i => i.nome); const ord = [...s1].sort((a, b) => a.localeCompare(b, 'pt'));
