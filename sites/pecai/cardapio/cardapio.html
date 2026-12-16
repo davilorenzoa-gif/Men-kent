@@ -76,7 +76,8 @@
 .sup{grid-template-columns:repeat(5,minmax(0,1fr))}
 .sup .ph{height:calc(46mm + var(--f)*16mm)}
 .tacas{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tacas .ph{height:calc(52mm + var(--f)*20mm)}
+.tacas .ph{height:auto;aspect-ratio:700/1330}
+.tacas .ph.cut img{object-fit:cover;object-position:50% 100%;padding:0}
 .base{font:700 9pt/1.3 var(--x);color:var(--sub);margin:-.6mm 0 calc(1.6mm + var(--f)*2mm)}
 .base b{color:var(--acc);font-weight:800}
 
@@ -102,6 +103,10 @@
 .levar .potes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm;margin-top:calc(2.4mm + var(--f)*3.4mm)}
 .levar .bloco{background:var(--tile);border-radius:5mm;padding:3.4mm 4mm;display:grid;gap:2mm;align-content:start}
 .levar .bloco .top{display:grid;grid-template-columns:min(calc(30mm + var(--f)*12mm),44mm) minmax(0,1fr);gap:3.4mm;align-items:center}
+.levar .potes2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin-top:2mm}
+.levar .pt{background:#F6EEF8;border-radius:4mm;padding:3mm 2mm 3.4mm;display:grid;justify-items:center;gap:2.4mm;color:#2B0A33}
+.levar .pt img{width:100%;height:min(calc(40mm + var(--f)*22mm),80mm);object-fit:contain}
+.levar .pt b{font:900 13pt/1 var(--t);font-stretch:78%;text-transform:uppercase}
 .levar .bloco .top img{width:100%;height:min(calc(30mm + var(--f)*12mm),44mm);object-fit:contain}
 .levar .tam{display:flex;gap:2mm;flex-wrap:wrap;margin-top:1.4mm}
 .levar .tam span{font:800 9pt/1 var(--t);font-stretch:86%;display:inline-flex;align-items:center;gap:1.4mm}
@@ -109,7 +114,7 @@
 .levar .lin b{font-size:9.6pt}
 
 /* ===== sorvetes ===== */
-.sorvetes .topo2{display:grid;grid-template-columns:minmax(0,1fr) 62mm;gap:6mm}
+.sorvetes .topo2{display:grid;grid-template-columns:minmax(0,1fr) 84mm;gap:6mm;align-items:center}
 .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4mm}
 .jeito{background:#fff;border-radius:4mm;padding:2.6mm 3mm;min-height:calc(22mm + var(--f)*9mm);display:grid;gap:1mm;align-content:start}
 .jeito h3{font:900 13.5pt/1 var(--t);font-stretch:76%;text-transform:uppercase}
@@ -119,7 +124,7 @@
 .chips{display:flex;flex-wrap:wrap;gap:1.6mm}
 .chips span{background:#fff;border-radius:10mm;padding:1.6mm 2.8mm;font:800 10pt/1 var(--t);font-stretch:86%}
 .t-lima .chips span{background:rgba(255,255,255,.55)}
-.sorvetes .split{border-radius:5mm;overflow:hidden;position:relative;min-height:calc(70mm + var(--f)*22mm)}
+.sorvetes .split{border-radius:5mm;overflow:hidden;position:relative;aspect-ratio:1;align-self:start}
 .sorvetes .split img{width:100%;height:100%;object-fit:cover}
 .sorvetes .split figcaption{position:absolute;left:3mm;bottom:3mm;font:900 12pt/1 var(--t);font-stretch:76%;text-transform:uppercase;background:var(--chip);color:var(--chipt);padding:1.4mm 2.4mm;border-radius:2mm}
 
@@ -128,8 +133,8 @@
 .abre img{width:100%;height:100%;object-fit:cover;display:block}
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8mm}
 .tapiocas .abre{height:calc(48mm + var(--f)*22mm)}
-.doces .conteudo{display:grid;grid-template-columns:70mm minmax(0,1fr);gap:8mm}
-.doces .abre{height:100%;margin:0;position:relative}
+.doces .conteudo{display:grid;grid-template-columns:112mm minmax(0,1fr);gap:7mm;align-items:center}
+.doces .abre{aspect-ratio:1830/2708;margin:0;position:relative}
 .doces .lin{padding:calc(2mm + var(--f)*3.4mm) 0}
 .doces .lin b{font-size:13pt}
 .doces .lin .d{font-size:9pt}
@@ -273,9 +278,9 @@ function render(D){
   n++; P.push(pagina('t-acai levar', topo('Pra levar e <em>dividir em casa</em>')+
     '<div class="conteudo"><div class="hz">'+hc(L[0])+hc(L[1])+'</div>'+
       '<div class="potes">'+
-        '<div class="bloco"><div class="top"><img src="'+foto(pote.foto)+'" alt=""><div><h3 style="font:900 14pt/1 var(--t);font-stretch:74%;text-transform:uppercase">'+pote.nome+'</h3>'+
-          '<div class="tam">'+pote.medidas.map(function(m){ return '<span>'+m.medida+' '+preco(m.preco)+'</span>'; }).join('')+'</div></div></div>'+
-          '<img src="'+arq('img/pote-1l.webp')+'" alt="" style="height:calc(30mm + var(--f)*16mm);width:100%;object-fit:contain">'+
+        '<div class="bloco"><h3 style="font:900 15pt/1 var(--t);font-stretch:74%;text-transform:uppercase">'+pote.nome+'</h3>'+
+          '<p style="font:600 8.4pt/1.3 var(--x);color:var(--sub)">Escolha o tamanho.</p>'+
+          '<div class="potes2">'+pote.medidas.map(function(m){ var img=/1/.test(m.medida)?arq('img/pote-1l.webp'):foto(pote.foto); return '<div class="pt"><img src="'+img+'" alt="Pote de '+m.medida+'"><b>'+m.medida+'</b>'+preco(m.preco)+'</div>'; }).join('')+'</div>'+
         '</div>'+
         '<div class="bloco"><div class="top"><img src="'+foto('x-pote-sorvete')+'" alt=""><div><h3 style="font:900 14pt/1 var(--t);font-stretch:74%;text-transform:uppercase">Sorvete 1 litro</h3><p style="font:600 8.4pt/1.3 var(--x);color:var(--sub);margin-top:1mm">Escolha o sabor do pote.</p></div></div>'+
           lista(D.sorvete_1l,1)+'</div>'+
