@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio Péçaí: direção de arte</title>
+<meta name="claude:search" content="Prancha de direção de arte para o cardápio de uma loja de açaí: paleta roxa tirada do logo, fontes, formato do preço com escada de tamanhos e três páginas A4 de exemplo (capa, monte seu açaí, pra levar). Também traz a ordem das páginas e as referências pesquisadas. Parecido com um style guide ou moodboard de menu.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="cardapio.css">
+<style>
+  html{overflow-x:clip}
+  body{margin:0;background:#EFE7EC;color:var(--tinta);font:16px/1.55 var(--texto);-webkit-font-smoothing:antialiased}
+  .tela{max-width:1080px;margin:0 auto;padding:28px 18px 80px}
+  header.topo{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:8px 0 28px}
+  header.topo img{width:64px;height:64px;border-radius:50%}
+  header.topo h1{font:850 clamp(32px,7vw,52px)/.92 var(--titulo);font-stretch:68%;color:var(--acai);margin:0}
+  header.topo p{margin:6px 0 0;color:var(--suave);font-size:15px;max-width:60ch}
+  section.bloco{background:#fff;border-radius:20px;padding:22px 20px;margin:0 0 16px}
+  section.bloco>h2{font:850 30px/1 var(--titulo);font-stretch:70%;color:var(--acai);margin:0 0 6px}
+  section.bloco>p.lead{margin:0 0 18px;color:var(--suave);max-width:62ch}
+  section.bloco.aviso{background:var(--acai);color:#fff}
+  .aviso h2{color:#fff!important}
+  .aviso p,.aviso li{color:#eadcec}
+  .aviso ol{margin:8px 0 0;padding-left:20px}
+  .aviso li{margin:6px 0}
+  .aviso b{color:#fff}
+
+  .paleta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .cor{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--linha)}
+  .cor i{display:block;height:74px}
+  .cor div{padding:10px 12px;font-size:13px;line-height:1.35}
+  .cor b{display:block;font:700 15px/1.2 var(--titulo)}
+  .cor code{font:600 12px/1 ui-monospace,monospace;color:var(--suave)}
+
+  .tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .tipo{background:var(--papel);border-radius:14px;padding:16px}
+  .tipo .amostra{font-size:44px;line-height:1;color:var(--acai);margin:6px 0 10px}
+  .tipo p{margin:0;font-size:14px;color:var(--suave)}
+
+  .precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .precos .caso{background:var(--papel);border-radius:14px;padding:16px}
+  .precos .caso h3{font:700 13px/1.2 var(--texto);color:var(--suave);margin:0 0 12px}
+  .precos .item{font-size:13px}
+
+  .paginas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+  .moldura{position:relative;width:100%;aspect-ratio:210/297;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(51,18,50,.55),0 0 0 1px rgba(51,18,50,.08);background:#fff}
+  .moldura .pg{position:absolute;left:0;top:0;transform-origin:0 0}
+  .moldura.corte{aspect-ratio:210/182}
+  .moldura.corte::after{content:"continua com os produtos da planilha";position:absolute;left:0;right:0;bottom:0;height:34%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font:600 12px/1 var(--texto);color:var(--suave);background:linear-gradient(rgba(250,246,240,0),#FAF6F0 70%)}
+  .moldura+figcaption{font-size:13px;color:var(--suave);margin-top:8px}
+  figure{margin:0}
+
+  .ordem{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+  .ordem li{counter-increment:p;background:var(--papel);border-radius:12px;padding:10px 12px 10px 44px;position:relative;font-size:14px}
+  .ordem li::before{content:counter(p);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--acai);color:#fff;font:800 12px/22px var(--titulo);text-align:center}
+  .ordem li b{font-family:var(--titulo);font-weight:700;font-size:15px}
+  .ordem li span{display:block;color:var(--suave);font-size:13px}
+
+  .refs{display:grid;gap:10px}
+  .ref{display:grid;grid-template-columns:1fr;gap:4px;background:var(--papel);border-radius:14px;padding:14px 16px}
+  .ref b{font:700 16px/1.2 var(--titulo);color:var(--acai)}
+  .ref p{margin:0;font-size:14px}
+  .ref .vira{color:var(--folha);font-weight:700}
+  .ref a{color:var(--magenta);font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="tela">
+
+<header class="topo">
+  <img src="img/logo.png" alt="Logo da Péçaí">
+  <div>
+    <h1>Cardápio Péçaí: direção de arte</h1>
+    <p>O visual que eu proponho antes de diagramar as páginas. Cores, letras, preço e as primeiras páginas, montados só com o que é real da marca: o logo, o pote de 1 L e a foto do copo.</p>
+  </div>
+</header>
+
+<section class="bloco aviso">
+  <h2>Pra montar o cardápio completo falta</h2>
+  <ol>
+    <li><b>A planilha</b> com as abas "Alterações 07 12" e "Alterações 15 12": não chegou aqui.</li>
+    <li><b>O cardápio original</b> (PDF ou foto de cada página): sem ele não tenho a lista de produtos nem os preços atuais.</li>
+    <li><b>Fotos dos produtos.</b> O Instagram @curtapecai não abre daqui. Pode mandar as fotos, prints dos posts ou o link do Drive.</li>
+    <li><b>Logo em vetor</b> (PDF, AI ou SVG), se tiver. O que eu tenho é um PNG de 480 px: serve no celular, fica no limite na gráfica.</li>
+  </ol>
+  <p style="margin:12px 0 0">Nas páginas de exemplo abaixo, os nomes vêm do iFood antigo da Péçaí, os tamanhos de copo são só exemplo e todo preço aparece como 00,00. Nada disso vai pro cardápio final sem a planilha.</p>
+</section>
+
+<section class="bloco">
+  <h2>A ideia</h2>
+  <p class="lead">A embalagem da Péçaí já tem um mundo: roxo de noite, folha de palmeira e "Sabor o ano inteiro". O cardápio leva esse mundo pras capas e aberturas, e deixa as páginas de produto claras, pra foto e preço aparecerem primeiro. O preço fica sempre no mesmo lugar, no mesmo tamanho, à direita do nome.</p>
+  <div class="paleta">
+    <div class="cor"><i style="background:#331232"></i><div><b>Noite do açaí</b><code>#331232</code><br>Capas, títulos e preços. É o fundo do próprio logo.</div></div>
+    <div class="cor"><i style="background:#4A1B52"></i><div><b>Polpa</b><code>#4A1B52</code><br>O "Pé" do logo. Folhas de fundo e detalhes.</div></div>
+    <div class="cor"><i style="background:#7E2274"></i><div><b>Magenta</b><code>#7E2274</code><br>O "ÇAÍ" do logo. Medidas, "R$" e avisos.</div></div>
+    <div class="cor"><i style="background:#8DB63F"></i><div><b>Palmeira</b><code>#8DB63F</code><br>A folha do logo. Só em cima do roxo.</div></div>
+    <div class="cor"><i style="background:#FAF6F0"></i><div><b>Papel</b><code>#FAF6F0</code><br>Fundo das páginas de produto.</div></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h2>Letras</h2>
+  <p class="lead">Duas famílias bem diferentes e um toque de pincel só na capa, que vem do "Sabor o ano inteiro" do pote.</p>
+  <div class="tipos">
+    <div class="tipo"><p>Archivo: categorias, nomes e preços</p><div class="amostra" style="font-family:var(--titulo);font-weight:850;font-stretch:68%;font-size:52px">Açaí 700 ml</div><p>Pesada e estreita, cara de placa de franquia. É a mesma família dos vídeos de Black Friday da Péçaí. A versão estreita cabe nome longo sem quebrar.</p></div>
+    <div class="tipo"><p>Manrope: descrições e opções</p><div class="amostra" style="font-family:var(--texto);font-weight:500;font-size:30px;line-height:1.15">Granola, banana e leite em pó</div><p>Lê bem pequena, no papel e no celular.</p></div>
+    <div class="tipo"><p>Yellowtail: só na capa</p><div class="amostra" style="font-family:'Yellowtail';font-size:46px;color:var(--magenta)">Sabor o ano inteiro</div><p>O mesmo jeito de pincel do rótulo do pote.</p></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h2>Como o preço aparece</h2>
+  <p class="lead">"R$" pequeno e número grande, com centavos sempre. Sem linha pontilhada ligando nome e preço. Quando o produto tem tamanhos, cada tamanho vira um degrau com o copo crescendo.</p>
+  <div class="precos">
+    <div class="caso"><h3>Produto com um preço</h3>
+      <div class="item"><h3>Suco de Açaí <span class="medida">500 ml</span></h3><span class="preco"><small>R$</small>00,00</span><p class="desc">Descrição e ingredientes do cardápio original, em até 2 linhas.</p></div>
+    </div>
+    <div class="caso"><h3>Produto com tamanhos</h3>
+      <div class="escada" id="escada-amostra"></div>
+    </div>
+    <div class="caso"><h3>Sem preço confirmado</h3>
+      <div class="item"><h3>Produto sem valor</h3><span class="preco falta">a confirmar</span><p class="desc">Só aparece assim na revisão. No PDF final, produto sem preço vai pra lista de pendências.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h2>Primeiras páginas</h2>
+  <p class="lead">Tamanho A4 em pé, pronto pra gráfica e pra mandar em PDF. No celular vai uma versão própria, com as categorias no topo pra pular direto.</p>
+  <div class="paginas">
+    <figure><div class="moldura"><div class="pg noite" id="capa">
+      <svg class="palma" id="palmas-capa" viewBox="0 0 794 1123" style="left:0;top:0;width:100%;height:100%"></svg>
+      <div style="position:relative;flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:7mm">
+        <img src="img/logo-recorte.png" alt="" style="width:128mm;height:128mm;margin-top:6mm">
+        <p style="font:400 31pt/1 'Yellowtail';color:#fff;margin-top:-10mm">Sabor o ano inteiro</p>
+      </div>
+      <div style="position:relative;display:flex;justify-content:space-between;align-items:end;border-top:.35mm solid rgba(255,255,255,.28);padding-top:5mm">
+        <p style="font:850 34pt/.9 var(--titulo);font-stretch:68%">Cardápio</p>
+        <p style="font:600 8.2pt/1.45 var(--texto);text-align:right;color:#e2d2e4">Parque Jurema e Parque das Nações<br>Guarulhos, SP</p>
+      </div>
+    </div></div><figcaption>Capa: o logo inteiro sobre o mesmo roxo do fundo dele, folhas de palmeira em tom sobre tom.</figcaption></figure>
+
+    <figure><div class="moldura corte"><div class="pg" id="pag-acai">
+      <div class="cab"><h2>Monte seu açaí</h2><p>Escolha o tamanho, depois os complementos.</p></div>
+      <div style="display:grid;grid-template-columns:1fr 62mm;gap:7mm;align-items:start">
+        <div class="passos">
+          <div class="passo"><span class="n">1</span><div><h3>Escolha o tamanho</h3><p>O preço já inclui os complementos do passo 2.</p></div></div>
+          <div class="escada" id="escada-pag" style="margin:0 0 1mm 11mm"></div>
+          <div class="passo"><span class="n">2</span><div><h3>Complementos inclusos</h3><p>A quantidade de cada tamanho vem do cardápio, sem mudar.</p><div class="chips"><span>Complemento</span><span>Complemento</span><span>Complemento</span><span>Complemento</span></div></div></div>
+          <div class="passo"><span class="n">3</span><div><h3>Adicionais, se quiser</h3><p>Cobrados à parte, cada um com o seu preço.</p></div></div>
+          <div class="itens" style="grid-template-columns:1fr;margin-left:11mm">
+            <div class="item"><h3>Adicional</h3><span class="preco"><small>R$</small>00,00</span></div>
+            <div class="item"><h3>Adicional</h3><span class="preco"><small>R$</small>00,00</span></div>
+          </div>
+        </div>
+        <figure><img src="img/copo-calda.webp" alt="" style="width:100%;height:96mm;object-fit:cover;border-radius:3mm;display:block"><p class="legenda">Foto da Péçaí.</p></figure>
+      </div>
+      <h2 style="font:850 20pt/1 var(--titulo);font-stretch:70%;color:var(--acai);margin:8mm 0 1mm">Da casa</h2>
+      <div class="itens">
+        <div class="item"><h3>Açaí Supremo Cherry</h3><span class="preco"><small>R$</small>00,00</span><p class="desc">Ingredientes do cardápio original.</p></div>
+        <div class="item"><h3>Açaí Truffaninho</h3><span class="preco"><small>R$</small>00,00</span><p class="desc">Ingredientes do cardápio original.</p></div>
+      </div>
+      <div class="rodape"><span><b>Péçaí</b>&nbsp; Açaí</span><span>2</span></div>
+    </div></div><figcaption>Página de açaí: o "monte o seu" em 3 passos, com os copos crescendo de tamanho, e os açaís da casa logo abaixo.</figcaption></figure>
+
+    <figure><div class="moldura corte"><div class="pg" id="pag-levar">
+      <div class="cab"><h2>Pra levar</h2><p>Açaí e cupuaçu pra guardar no congelador.</p></div>
+      <div class="destaque" style="grid-template-columns:58mm 1fr;background:var(--acai);color:#fff;padding:0 6mm 0 0;overflow:hidden">
+        <div style="height:78mm;position:relative;background:radial-gradient(70% 60% at 50% 55%,#7E2274 0%,#331232 75%)"><img src="img/pote-1l.webp" alt="" style="position:absolute;inset:4mm 6mm 0;width:auto;height:74mm;object-fit:contain;border-radius:0;margin:auto"></div>
+        <div><h3 style="color:#fff">Pote de açaí <span style="color:var(--palmeira)">1 L</span></h3><p class="desc" style="color:#e2d2e4">"Sabor o ano inteiro". O mesmo pote da foto.</p><span class="preco" style="color:#fff"><small style="color:var(--palmeira)">R$</small>00,00</span></div>
+      </div>
+      <p class="legenda">Foto do pote da Péçaí.</p>
+      <div class="itens" style="margin-top:5mm">
+        <div class="item"><h3>Marmita de Açaí <span class="medida">700 ml</span></h3><span class="preco"><small>R$</small>00,00</span><p class="desc">Descrição do cardápio original.</p></div>
+        <div class="item"><h3>Caixa de açaí <span class="medida">10 L</span></h3><span class="preco"><small>R$</small>00,00</span><p class="desc">Descrição do cardápio original.</p></div>
+        <div class="item"><h3>Pote de cupuaçu <span class="medida">1 L</span></h3><span class="preco"><small>R$</small>00,00</span><p class="desc">Confirmar se existe no varejo.</p></div>
+        <div class="item"><h3>Barca <span class="medida">40 cm</span></h3><span class="preco"><small>R$</small>00,00</span><p class="desc">Descrição do cardápio original.</p></div>
+      </div>
+      <div class="rodape"><span><b>Péçaí</b>&nbsp; Pra levar</span><span>5</span></div>
+    </div></div><figcaption>Página de potes: o pote de 1 L real em destaque, os outros tamanhos em lista com a medida em magenta.</figcaption></figure>
+  </div>
+</section>
+
+<section class="bloco">
+  <h2>Ordem das páginas (proposta)</h2>
+  <p class="lead">Segue o caminho de quem pede: o doce que é a cara da loja primeiro, o salgado no meio, bebida no fim. Pode juntar ou separar páginas quando eu tiver a quantidade real de produtos, pra nenhuma ficar vazia ou lotada.</p>
+  <ol class="ordem">
+    <li><b>Capa</b></li>
+    <li><b>Monte seu açaí</b><span>Tradicionais por tamanho, complementos, adicionais</span></li>
+    <li><b>Açaís gourmet</b><span>Os da casa, com foto</span></li>
+    <li><b>Açaí por todos os cantos e barca</b><span>Preciso entender o que é o "por todos os cantos"</span></li>
+    <li><b>Pra levar</b><span>Potes de açaí e cupuaçu, marmitas</span></li>
+    <li><b>Sorvetes e milk-shakes</b></li>
+    <li><b>Tapiocas</b><span>Doces e salgadas lado a lado</span></li>
+    <li><b>Hamburgueria e lanches</b><span>Com batatas e porções</span></li>
+    <li><b>Salgados, doces e sobremesas</b></li>
+    <li><b>Sucos e bebidas</b></li>
+    <li><b>Contracapa</b><span>As 2 lojas, horário, WhatsApp, Instagram</span></li>
+  </ol>
+</section>
+
+<section class="bloco">
+  <h2>De onde veio cada decisão</h2>
+  <p class="lead">Pesquisa feita antes do desenho. Nada foi copiado: de cada lugar saiu uma solução.</p>
+  <div class="refs">
+    <div class="ref"><b>OAKBERRY (rede mundial de açaí)</b><p>Três tamanhos com nome e volume, e o "monte o seu" separado das tigelas da casa.</p><p class="vira">Virou: a escada de copos e a página "Monte seu açaí" antes dos gourmet.</p><a href="https://oakberry.com/en-SA/menu/California">oakberry.com/en-SA/menu/California</a></div>
+    <div class="ref"><b>Yang (2012), estudo de olhar em cardápios</b><p>Com rastreador de olho, as pessoas leram o cardápio na ordem, como um livro. O estudo não achou o "ponto doce" onde o olho cairia primeiro.</p><p class="vira">Virou: ordem das categorias pensada como caminho, cabeçalho forte em cada página, nada de esconder produto em canto.</p><a href="https://www.eurekalert.org/news-releases/829582">eurekalert.org/news-releases/829582</a></div>
+    <div class="ref"><b>Yang, Kimes e Sessarego (2009), Cornell</b><p>Testaram preço com e sem símbolo de moeda. O efeito no gasto foi pequeno e incerto.</p><p class="vira">Virou: o "R$" fica, mas pequeno, porque o pedido aqui é preço fácil de achar. O número é que manda.</p><a href="https://ecommons.cornell.edu/entities/publication/1ca7d603-ee0c-4721-9003-91ca4f87cfa2">ecommons.cornell.edu</a></div>
+    <div class="ref"><b>Redes de açaí no delivery (The Best e lojas de Guarulhos no 99Food)</b><p>O cliente escolhe o copo e ganha um número fixo de complementos. A dúvida mais comum é quantos vêm e o que é cobrado à parte.</p><p class="vira">Virou: em cada tamanho, a quantidade de complementos aparece no mesmo lugar, e adicional pago fica numa lista separada.</p><a href="https://99app.com/99food/salvador/the-best-aai-barra/5764610223600566392/">99app.com/99food (The Best, Barra)</a></div>
+    <div class="ref"><b>Guias de cardápio de 2025 e 2026 (DesignRush, Creative Market, UpMenu)</b><p>Os cardápios premiados têm uma letra forte e legível, categorias bem marcadas e identidade igual do começo ao fim.</p><p class="vira">Virou: duas famílias de letra no cardápio inteiro, mesmo cabeçalho e mesmo rodapé em toda página.</p><a href="https://www.designrush.com/best-designs/print/trends/best-menu-print-designs">designrush.com/best-designs/print</a></div>
+    <div class="ref"><b>O próprio pote da Péçaí</b><p>Roxo de noite, selva neon, palmeira e o "Sabor o ano inteiro" em pincel.</p><p class="vira">Virou: as cores, a capa e as folhas de fundo. A marca já existia, o cardápio só segue.</p></div>
+  </div>
+</section>
+
+</div>
+<script>
+/* folhas de palmeira desenhadas em código (tom sobre tom) */
+function folha(g, x, y, ang, len, curva, cor, alfa){
+  var ns='http://www.w3.org/2000/svg', n=19, d='';
+  function B(t){ var c=Math.cos(ang), s=Math.sin(ang), px=len*t, py=-len*curva*4*t*(1-t)+len*0.12*t*t;
+    return [x+px*c-py*s, y+px*s+py*c]; }
+  var rib=document.createElementNS(ns,'path'), r='M'+B(0).join(' ');
+  for(var k=1;k<=24;k++){ r+=' L'+B(k/24).join(' '); }
+  rib.setAttribute('d',r); rib.setAttribute('stroke',cor); rib.setAttribute('stroke-width',len*0.012); rib.setAttribute('opacity',alfa); g.appendChild(rib);
+  for(var i=2;i<=n;i++){
+    var t=i/(n+1), p=B(t), q=B(t+0.01), tx=q[0]-p[0], ty=q[1]-p[1], m=Math.hypot(tx,ty); tx/=m; ty/=m;
+    var L=len*0.34*(1-t*0.62);
+    [-1,1].forEach(function(sd){
+      var a=Math.atan2(ty,tx)+sd*0.95+0.18, dx=Math.cos(a), dy=Math.sin(a);
+      var tip=[p[0]+dx*L, p[1]+dy*L+L*0.18], mx=(p[0]+tip[0])/2, my=(p[1]+tip[1])/2, w=L*0.11;
+      var nx=-dy*w, ny=dx*w;
+      var f=document.createElementNS(ns,'path');
+      f.setAttribute('d','M'+p[0]+' '+p[1]+' Q'+(mx+nx)+' '+(my+ny)+' '+tip[0]+' '+tip[1]+' Q'+(mx-nx)+' '+(my-ny)+' '+p[0]+' '+p[1]+'Z');
+      f.style.fill=cor; f.style.stroke='none'; f.setAttribute('opacity',alfa); g.appendChild(f);
+    });
+  }
+}
+var capa=document.getElementById('palmas-capa');
+folha(capa, -60, 150, 0.15, 520, 0.18, '#4A1B52', 1);
+folha(capa, 860, 260, Math.PI-0.25, 560, -0.16, '#4A1B52', 1);
+folha(capa, -40, 980, -0.35, 480, 0.2, '#4A1B52', 1);
+folha(capa, 840, 1060, Math.PI+0.45, 420, -0.18, '#4A1B52', 1);
+
+/* escada de tamanhos: o copo cresce junto com o tamanho */
+function copo(h){ var w=h*0.78;
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 78 100" aria-hidden="true"><path d="M6 14 L72 14 L64 96 Q63 99 60 99 L18 99 Q15 99 14 96 Z" fill="#331232"/><path d="M2 8 Q2 4 6 4 L72 4 Q76 4 76 8 L76 14 L2 14 Z" fill="#7E2274"/><path d="M12 30 Q39 22 66 30" stroke="#8DB63F" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'; }
+function escada(el, mm){
+  var t=[['300 ml',0.62],['500 ml',0.8],['700 ml',1]];
+  el.innerHTML=t.map(function(d){ return '<div class="degrau">'+copo(Math.round(mm*d[1]))+'<span class="ml">'+d[0]+'</span><span class="inclui">x complementos</span><span class="preco"><small>R$</small>00,00</span></div>'; }).join('');
+}
+escada(document.getElementById('escada-amostra'), 54);
+escada(document.getElementById('escada-pag'), 58);
+
+/* páginas A4 encaixadas na largura da moldura */
+function encaixa(){ document.querySelectorAll('.moldura').forEach(function(m){ var pg=m.querySelector('.pg'); pg.style.transform='scale('+(m.clientWidth/pg.offsetWidth)+')'; }); }
+encaixa(); addEventListener('resize', encaixa); document.fonts && document.fonts.ready.then(encaixa);
+</script>
+</body>
+</html>
