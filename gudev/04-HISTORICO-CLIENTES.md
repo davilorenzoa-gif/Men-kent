@@ -285,3 +285,6 @@ Achado na pesquisa de prospecção de 15/12 (sem site). Hamburgueria artesanal n
 - Prévia em `sites/quintal-burger/` (JS puro, fotos do perfil do Google ampliadas 4x): varal que acende com o carregamento e balança no dedo, passeio "Do portão à sua mesa" preso à rolagem, cardápio em polaroides no varal, **reserva que vira a plaquinha "VOCÊ é ESPECIAL"** e abre o WhatsApp da casa. Prévia `quintal-burger-arquivo-unico.html` (1,58 MB).
 - Mensagem genérica de 1º contato escrita pro Davi (sem preço, sem link de cara). Status: **não enviada**.
 - Faltam: só com reserva?, nomes e preços, entrega, ok das fotos, WhatsApp de reserva.
+
+## Escola Janela Aberta · conceito (16/12/2026) · nunca case
+- `sites/escola-janela/`: escola fictícia feita a partir do render da sala de aula no Blender (`gudev/aprendizados/sala-de-aula-blender/`). Bilhetes, rotina e dúvidas são de exemplo (bloco TROQUE AQUI); WhatsApp da GuDev. Base pronta se aparecer escola/curso. Celular: https://claude.ai/artifact/DedQAQUTQMtvHqMkL662md.
