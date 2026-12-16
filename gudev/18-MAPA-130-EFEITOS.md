@@ -185,3 +185,10 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 
 
 **Novo fora da lista (16/12/2026):** *Raspar/lavar a foto* (sujeira procedural que o dedo limpa, % e brilho no fim): `gudev/efeitos/limpar-sujeira/`.
+
+**Novos fora da lista, achados no Instagram/TikTok dos devs gringos (16/12/2026, `gudev/aprendizados/instagram-gringos-devs-2026-12-16.md`):** todos ❌ por enquanto.
+- *Before/after hero* (arrastar um divisor e aparecer outro herói inteiro): barbearia, estética, lava-rápido, post do Google em Dia. **Prioridade 1.**
+- *Genie scroll* (cartões apertam como o gênio do Mac na rolagem e voltam ao parar): cardápio, portfólio.
+- *Rodapé ilustrado* (gravura/nanquim/aguada do lugar do cliente ocupando o rodapé).
+- *Agentic build* (enxame de cursores montando o site na rolagem): site da própria GuDev.
+- *Venom button* (CTA solta tentáculos que agarram o cursor), *Dither explosion* (imagem em pontinhos que estoura em riscos de luz), *ASCII animation* (vídeo redesenhado em letras), *Liquid cursor reveal* (fluido do cursor revela 2ª foto; temos o fluido, falta a revelação), *CRT*, *curved wipe*, *3D page fly-through* (html-in-canvas, só Chrome).

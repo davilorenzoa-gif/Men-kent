@@ -713,6 +713,7 @@ Os sites são estáticos: não têm servidor, banco de dados, login nem chave de
 - **Velocidade:** `preconnect` nas fontes, `font-display:swap`, só os pesos que usa, scripts com `defer`. Abrir no 4G do celular antes de mandar.
 - **Contraste** de pelo menos 4.5:1 no texto (testar no webaim.org/resources/contrastchecker).
 - **Teclado:** dá pra chegar em todo botão com Tab, na ordem certa, e o WOW interativo funciona com Enter/Espaço.
+- **Detalhes do @charles.unemployed (16/12/2026, `aprendizados/instagram-gringos-devs-2026-12-16.md`):** gradiente com curva (várias paradas, não 2 cores retas) e grão por cima; sombra tingida da cor do fundo (nunca cinza sobre cor); aspas de citação penduradas pra fora da margem; quando várias peças somem juntas, somem em grupo (sem revelar as sobreposições); telas cheias em `svh`; nada de texto fino e pequeno; **tirar a "sobrancelha" que repete o título, borda em tudo, bolinha verde pulsando e brilho genérico** (as 4 marcas de site feito por IA que ele aponta).
 
 ## Lado jurídico (pra não dar problema pro cliente)
 - **Política de privacidade** (item 18) diz o que o site coleta: nada fica guardado, o formulário só abre o WhatsApp, e qual analytics usa.
