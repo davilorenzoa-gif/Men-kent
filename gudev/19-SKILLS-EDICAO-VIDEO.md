@@ -16,7 +16,7 @@ Método: busca na API do GitHub (por estrelas), clonei os candidatos numa pasta 
 ## 2. O que vale a pena (ordem de prioridade)
 | # | O quê | Licença | Pra quê | Situação |
 |---|---|---|---|---|
-| 1 | **RIFE** · `nihui/rife-ncnn-vulkan` (1,1 mil ⭐, binário com modelos até v4.6, 431 MB) e `hzwer/Practical-RIFE` (modelos 4.2x mais novos, PyTorch) | MIT | **Slow motion de verdade** (2x, 4x, 8x) e rampas | Baixado + driver Vulkan de CPU (lavapipe) instalado; **rodar o binário pediu autorização** e ficou pendente. Na CPU deve ficar lento (estimar ~1–3 s por quadro em 1080p); só nos trechos de slow, não no vídeo todo |
+| 1 | **RIFE** · `nihui/rife-ncnn-vulkan` (1,1 mil ⭐, binário com modelos até v4.6, 431 MB) e `hzwer/Practical-RIFE` (modelos 4.2x mais novos, PyTorch) | MIT | **Slow motion de verdade** (2x, 4x, 8x) e rampas | **Testado em 16/12 (ok do Davi), funciona aqui na CPU.** Ver seção 5 |
 | 2 | **FILM** · `google-research/frame-interpolation` (3,1 mil ⭐) | Apache-2.0 | Interpolar **movimento grande** (onde o RIFE quebra); mais lento | Reserva do RIFE |
 | 3 | **vidmoat/skills** (60 skills) | Apache-2.0 (código) + CC BY 4.0 (texto, pede crédito) | Ofício escrito: `speed-ramps`, `beat-sync`, `music-video-editor`, `music-montage`, `camera-motion`, `colour-grade`, `seamless-loop`, `highlight-reel`, `shortform-strategist`, `trailer-editor` | Os comandos são do editor fechado deles (Vidmoat); **aproveitar as regras**, executar com ffmpeg/nosso motor. Melhor como referência no `Vídeos Davi/` do que instalada |
 | 4 | **guigulaoshi/music-video-director-skill** (`mvd`) | MIT | Edit de música: batida e estrutura (librosa), letra no tempo (Whisper/stable-ts), cortes (PySceneDetect), lista de cortes que o agente monta e **valida** (pega trecho repetido) antes de renderizar | Bom pros edits da irmã. Instalar em pasta própria e testar num edit |
@@ -38,3 +38,10 @@ Método: busca na API do GitHub (por estrelas), clonei os candidatos numa pasta 
 5. Comparar lado a lado com o `minterpolate` num print de quadro do meio do movimento antes de entregar.
 
 Fontes: busca da API do GitHub (16/12/2026), repositórios lidos no clone; [guia RIFE × FILM](https://www.apatero.com/blog/rife-vs-film-video-frame-interpolation-comparison-2025), [wiki de modelos do ComfyUI](https://comfyui-wiki.com/en/models/frame-interpolation/frame-interpolation), [velocity edit no Filmora](https://filmora.wondershare.com/video-effect/tip-to-create-video-with-velocity-edit.html).
+
+## 5. Teste do RIFE na KATSEYE (16/12/2026)
+- Montagem (por sessão; o ambiente não tem isso no setup script): `apt-get update && apt-get install -y mesa-vulkan-drivers` (Vulkan de CPU, lavapipe) + zip `rife-ncnn-vulkan-20221029-ubuntu.zip` do release do `nihui/rife-ncnn-vulkan` (431 MB, MIT, modelos até v4.6).
+- Comando: `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json ./rife-ncnn-vulkan -i quadros -o saida -m rife-v4.6 -n <total de quadros> -g 0` (`-n` = 4x os quadros de entrada pra 4x mais lento; o v4.6 aceita qualquer múltiplo).
+- Velocidade: 36 quadros → 144 em recorte 324×576 levou **1 min 43 s** (~0,7 s por quadro gerado, 4 núcleos). Em 1080×1920 deve ser ~10x isso: interpolar no tamanho do recorte e ampliar depois, e **só os trechos de slow**.
+- Resultado (coreografia em 2:57 do clipe, 4x): o `minterpolate` deixa **fantasma** (dançarina do fundo vira borrão duplo, vestido e cabelo viram mancha); o RIFE segura contorno de perna, vestido e cabelo. A fonte é 576p e já borrada, então o RIFE não cria nitidez: pra ficar cristalino, RIFE **e depois** Real-ESRGAN.
+- Vídeo de comparação foi entregue na conversa (fora do repo: clipe oficial de terceiro).
