@@ -305,3 +305,11 @@ Só descrição, números e link (o vídeo não abre daqui; capa e transcrição
 - Profitize **Lavri** (pedra lapidada por um fio de luz na rolagem; feita com par de imagens, a FACETA fez em 3D) e **Corda** (vista explodida com rótulos). Sem gastar cópia (semana zerada até 16/12).
 - MotionSites **Aperture** (`camera-shop`, grátis, prompt lido): suavização `1 − e^(−dt·11)`, curvas `.16,1,.3,1` e `.77,0,.18,1`, troca de título (sai −108% em 0,6 s, troca em 300 ms, entra +108%, 70 ms entre blocos), barra 84 → 70 px. Joias premium vistas só pela miniatura: Halvane (`diamond-journey`), Aurel (`gold-rings`).
 - Originkit `originkit_sugerir.py joalheria`: **Single Clear Faceted** (gema por planos com refração por canal) e **Refract Gem** (perfil de lapidação girado, 3 índices). Recriados do zero no shader da FACETA.
+
+## Cardápio impresso/PDF de açaí e lanchonete (16/12/2026, redesign do cardápio da Péçaí)
+- **OAKBERRY** (oakberry.com, cardápio por país): 3 tamanhos com nome e volume; "monte o seu" separado das tigelas da casa. Virou: escada de copos + página "Monte seu açaí" antes dos gourmet.
+- **Yang (2012), Int. J. Hospitality Management, rastreador de olho:** as pessoas leem o cardápio em sequência, como livro; não acharam "ponto doce". Virou: ordem das categorias = caminho do pedido, cabeçalho forte por página. (eurekalert.org/news-releases/829582)
+- **Yang, Kimes e Sessarego (2009), Cornell:** formato de preço (com/sem símbolo); efeito pequeno e incerto. Virou: "R$" pequeno, número grande, sem linha pontilhada. Quando o cliente pede preço fácil de achar, clareza vence truque.
+- **Açaí no delivery (The Best e lojas de Guarulhos no 99Food):** número fixo de complementos por copo + adicionais à parte. Virou: quantidade de complementos sempre no mesmo lugar em cada tamanho, adicionais em lista própria.
+- **Guias 2025/26 (DesignRush, Creative Market, UpMenu):** uma letra forte e legível, categorias marcadas, identidade igual em todas as páginas.
+- **Regra:** a identidade do cardápio sai da embalagem/fachada do cliente (no caso, o pote de 1 L "Sabor o ano inteiro").
