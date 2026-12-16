@@ -41,3 +41,5 @@ Nada aqui foi inventado no cardápio. Quando faltou informação, ficou o que es
 18. **Sangria:** usar `cardapio-pecai-A4-sangria-3mm.pdf` (216 × 303 mm, 3 mm de cada lado, sem marca de corte). Se a gráfica quiser marca de corte, ela põe, ou eu gero.
 19. **Fontes:** vão embutidas no PDF (algumas como Type 3). Quase toda gráfica aceita. Se reclamarem, é só converter em curvas no Acrobat ou Illustrator (aqui não tem a ferramenta pra isso).
 20. **Papel (sugestão):** couché 250 a 300 g com laminação fosca, ou plastificar. Cardápio de balcão pega mão molhada e copo gelado.
+29. **Foto do sundae com cereja e canudo de waffle** (mandada em 16/12): qual produto é? (Taça de sorvete, Sundae, Colegial?) Dizendo, eu coloco na página de Sorvetes.
+30. **Taça Cupkids:** a foto que veio é uma ficha técnica com cara de imagem feita por IA; mantive o recorte real. Se tiverem uma foto de verdade dela, eu troco.
