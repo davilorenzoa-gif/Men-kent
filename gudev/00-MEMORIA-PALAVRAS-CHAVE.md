@@ -847,3 +847,7 @@ Palavras: Zapier Instagram, Instagram for Business, Make API GET Request, busine
 ### 16/12/2026 · Instagram pelo Zapier funcionando (só a conta da GuDev)
 O Davi ligou o @gudev.ofc à Página pelo "Editar perfil → Facebook → Conectar" (o Instagram novo junta Empresa e Criador em "Profissional"). Agora o "Make API GET Request" do Zapier lê o **@gudev.ofc** (ID 17841438298092115, Página "Gudev sites que vendem" 1410899168782782): perfil, posts, legendas, curtidas e comentários. **Ler perfil de lead (`business_discovery`) dá erro (#10) "Application does not have permission"**: o app do Zapier não pede essa permissão. Pra pesquisar lead pelo @ continua precisando do meta-mcp com app e token próprios (`gudev/ferramentas/meta-mcp/LEIA-GUDEV.md`). Publicar pelo Zapier é possível, só com ok do Davi.
 Palavras: Zapier Instagram funcionando, gudev.ofc ID, business_discovery erro 10, Página Gudev sites que vendem.
+
+### 16/12/2026 · Regra: mínimo no Instagram
+O Davi pediu: fazer o mínimo possível na conta @gudev.ofc pra não ser banido por parecer robô. Nada de curtir, comentar, seguir, publicar ou mandar mensagem, por nenhuma ferramenta. Só leitura pontual quando ele pedir. Regra também no CLAUDE.md.
+Palavras: ban Instagram, robô, mínimo possível, não curtir, não mandar mensagem.
