@@ -29,6 +29,9 @@
 .tab{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,25mm);column-gap:3mm;align-items:center}
 .tab .cab{display:grid;justify-items:center;align-content:end;gap:1mm;padding-bottom:1.6mm}
 .tab .cab svg{display:block;color:var(--acc)}
+.tab{--hc:min(calc(27mm + var(--f)*6mm),35mm)}
+.tab .cab:has(.copo-real){align-self:end;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.2mm}
+.tab .cab .copo-real{display:block;width:auto;max-width:none;filter:drop-shadow(0 1.2mm 1.6mm rgba(0,0,0,.45))}
 .tab .cab b{font:900 20pt/1 var(--t);font-stretch:70%}
 .tab .cab span{font:700 8.4pt/1 var(--x);color:var(--sub)}
 .tab .linha{display:contents}
@@ -76,7 +79,7 @@
 .sup{grid-template-columns:repeat(5,minmax(0,1fr))}
 .sup .ph{height:calc(46mm + var(--f)*16mm)}
 .tacas{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tacas .ph{height:auto;aspect-ratio:700/1330}
+.tacas .ph{height:auto;aspect-ratio:700/1300}
 .tacas .ph.cut img{object-fit:cover;object-position:50% 100%;padding:0}
 .base{font:700 9pt/1.3 var(--x);color:var(--sub);margin:-.6mm 0 calc(1.6mm + var(--f)*2mm)}
 .base b{color:var(--acc);font-weight:800}
@@ -215,7 +218,7 @@ function render(D){
     '<div class="conteudo">'+
       '<div class="tab">'+
         '<div><span class="etiqueta"><span class="n">1</span>Escolha o tamanho</span><br><span class="etiqueta"><span class="n">2</span>Escolha a linha</span></div>'+
-        M.tamanhos.map(function(t,k){ return '<div class="cab">'+copo(11+k*3.5)+'<b>'+t.letra+'</b><span>'+t.ml+' ml</span></div>'; }).join('')+
+        M.tamanhos.map(function(t,k){ var h=[434,624,796][k]; return '<div class="cab"><img class="copo-real" src="'+arq('img/copo-'+t.letra.toLowerCase()+'.webp')+'" alt="Copo '+t.nome+'" style="height:calc(var(--hc) * '+(h/796).toFixed(3)+')"><b>'+t.letra+'</b><span>'+t.ml+' ml</span></div>'; }).join('')+
         M.linhas.map(function(l){
           var fotos=l.fotos.length? l.fotos.map(function(f){ return '<img src="'+foto(f)+'" alt="">'; }).join('') : mousse.map(function(m){ return '<img src="'+comp(m.nome)+'" alt="">'; }).join('');
           return '<div class="linha"><div class="nome"><div class="fotos">'+fotos+'</div><div><h3>'+l.nome+'</h3><p>'+l.opcao+'</p></div></div>'+

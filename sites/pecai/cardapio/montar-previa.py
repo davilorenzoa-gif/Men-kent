@@ -21,7 +21,7 @@ for f in sorted(os.listdir(os.path.join(raiz, 'img/fotos'))):
     arq['img/fotos/' + f] = img('img/fotos/' + f, lado, 60)
 for f in sorted(os.listdir(os.path.join(raiz, 'img/comp'))):
     arq['img/comp/' + f] = img('img/comp/' + f, 200, 72)
-for f in ['img/logo-capa.webp', 'img/pote-1l.webp', 'img/pote-2l.webp']: arq[f] = img(f, 700, 80)
+for f in ['img/logo-capa.webp', 'img/pote-1l.webp', 'img/pote-2l.webp', 'img/copo-p.webp', 'img/copo-m.webp', 'img/copo-g.webp']: arq[f] = img(f, 380 if 'copo-' in f else 700, 80)
 dados = json.load(open(os.path.join(raiz, 'dados/cardapio.json'), encoding='utf-8'))
 inj = '<script>window.CARDAPIO=' + json.dumps(dados, ensure_ascii=False) + ';window.ARQ=' + json.dumps(arq) + ';</script>\n<script>\n(function(){'
 assert '<script>\n(function(){' in html
