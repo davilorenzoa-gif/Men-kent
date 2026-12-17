@@ -326,3 +326,12 @@ Estudo em `gudev/aprendizados/design-instagram-2026-12-16.md` (só visual, sem a
 - **MotionSites abyssal-ink-reveal** (grátis): tinta em metaballs revelando outra camada de texto. Bom pra tatuagem, caligrafia, papelaria e bar escuro.
 - Direção: papel de flash + tinta + vermelho do flash; Archivo condensada gigante + mono pequeno; ilustração sempre real (flash), nunca desenhada por IA.
 
+
+## Sites em alta no TikTok, dez/2026 (17/12/2026)
+- Logística "Scrolling telling" (@wearebrand.io, 2 mi): contêiner que passa de empilhadeira → caminhão → navio visto de cima → avião. Serve pra Andrade/indústria.
+- Loja de roupa com arara (@wearebrand.io, 1,4 mi): clicar traz a peça pra frente e apaga o resto; troca de cor.
+- Hamburgueria All Star (@wearebrand.io): "THE STACK" com o burger em camadas, combo na caixa, "THE LINEUP".
+- Joalheria OBSIDIA (@ab.sitelab): nichos com holofote (virou `gudev/efeitos/vitrine-holofote/`).
+- Agro/sementes (recriação Awwwards, @peterkyot): DNA de partículas, broto em corte, número grande com a semente 3D.
+- Relats (Firma, SOTD) e Terminal Industries: vídeo preso à rolagem; no celular viram seções normais.
+Análise e como cada um vira GuDev: `gudev/aprendizados/tutoriais-e-tendencias-2026-12-17.md`.
