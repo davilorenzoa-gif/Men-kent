@@ -19,7 +19,7 @@ RIFE = os.environ.get('RIFE', os.path.join(K, 'rife'))
 W, H, FPS = 1080, 1920, 30
 BPM = 146.0
 P = 60 / BPM
-def B(k): return 0.205 + k * P
+def B(k): return 0.172 + k * P   # fase medida no som oficial (pico de ataque); a v3 usava 0.205
 FIM = B(57) + 0.45
 
 SRC = {  # nome: (arquivo, fps, (w, h))
@@ -28,30 +28,26 @@ SRC = {  # nome: (arquivo, fps, (w, h))
     'gm': ('src2/gmanews_7547199264389188872.mp4', 30.0, (720, 1280)),
 }
 # (início em batidas, fonte, trecho da fonte (s), zoom (1 = maior 9:16 que cabe), centro (cx, cy), transição de entrada)
-PLANOS = [
+PLANOS = [   # v3.1: cada cena fica 4 batidas (6 no fim), menos cortes
     (-0.5, 'c2', (0.54, 2.25), 1.0, (.5, .5), 'fade'),
     (3,    'c1', (1.00, 2.25), 1.0, (.56, .5), 'U'),
-    (5.5,  'c1', (3.67, 4.38), 1.0, (.5, .5), 'R'),
-    (7,    'c2', (10.30, 12.26), 1.0, (.5, .5), 'pop'),  # drop: ela sobe em PNG e a cena dela continua
-    (9,    'gm', (4.60, 9.00), .62, (.5, .52), 'L'),
-    (13,   'gm', (9.40, 14.4), .62, (.5, .52), 'U'),
+    (7,    'c2', (10.407, 12.26), 1.0, (.5, .5), 'pop'),  # drop: ela sobe em PNG e a cena dela continua
+    (11,   'gm', (4.60, 9.00), .62, (.5, .52), 'L'),
     (15,   'c2', (2.25, 3.25), 1.0, (.5, .5), 'rot'),
-    (17,   'gm', (20.0, 23.6), .62, (.5, .52), 'R'),
-    (21,   'c1', (10.76, 12.0), 1.0, (.45, .5), 'R'),
-    (23,   'c2', (9.26, 10.26), 1.0, (.5, .5), 'D'),
-    (25,   'gm', (29.0, 32.6), .62, (.5, .52), 'rot'),
-    (29,   'c2', (8.22, 8.76), 1.0, (.5, .5), 'L'),
-    (31,   'c2', (3.96, 4.59), 1.0, (.5, .5), 'R'),
-    (33,   'c1', (13.10, 15.06), 1.0, (.5, .5), 'rot'),
-    (37,   'gm', (14.5, 18.5), .62, (.5, .52), 'U'),
-    (41,   'c2', (6.55, 7.24), 1.0, (.52, .5), 'L'),
-    (45,   'c1', (16.85, 18.39), 1.0, (.5, .5), 'R'),
-    (49,   'gm', (33.0, 36.6), .62, (.5, .52), 'D'),
-    (53,   'c2', (12.58, 12.99), 1.0, (.5, .5), 'pop'),  # "hands off": a última sobe em PNG e fecha o edit
+    (19,   'gm', (20.0, 23.6), .62, (.5, .52), 'R'),
+    (23,   'c1', (10.76, 12.0), 1.0, (.45, .5), 'U'),
+    (27,   'gm', (29.0, 32.6), .62, (.5, .52), 'rot'),
+    (31,   'c2', (9.26, 10.26), 1.0, (.5, .5), 'D'),
+    (35,   'c1', (13.10, 15.06), 1.0, (.5, .5), 'L'),
+    (39,   'gm', (14.5, 18.5), .62, (.5, .52), 'R'),
+    (43,   'c2', (6.55, 7.24), 1.0, (.52, .5), 'rot'),
+    (47,   'c1', (16.85, 18.39), 1.0, (.5, .5), 'D'),
+    (53,   'c2', (12.58, 13.10), 1.0, (.5, .5), 'pop'),  # "hands off": a última sobe em PNG e fecha o edit
 ]
-HT = 0.16           # meia duração das transições (s)
-VLO, VHI, WB, ADI = 0.28, 2.6, 0.055, 0.045   # curva velocity: slow, pico, largura do pico, quanto o pico vem antes da batida
-SOBE, SEGURA = 0.30, 0.13   # PNG: sobe em 0,30 s, segura 0,13 s parado no lugar e "pum" na batida
+HT = 0.28           # meia duração das transições (s); v3 era 0,16 e ficou seco demais
+VLO, VHI, WB, ADI = 0.38, 2.0, 0.10, 0.0   # curva velocity: slow, pico, largura do pico, quanto o pico vem antes da batida
+ACENTOS = [k for k in range(3, 60, 4)]   # v3.1: só acelera a cada 4 batidas (nos cortes), não em toda batida
+SOBE, SEGURA = 0.42, 0.18   # PNG: sobe em 0,30 s, segura 0,13 s parado no lugar e "pum" na batida
 
 
 def t_ini(i): return max(0.0, B(PLANOS[i][0]))
@@ -59,9 +55,10 @@ def t_fim(i): return B(PLANOS[i + 1][0]) if i + 1 < len(PLANOS) else FIM
 
 
 def vel(t):
-    k = np.round((t - B(0) + ADI) / P)
-    d = t - (B(k) - ADI)
-    return VLO + (VHI - VLO) * np.exp(-(d / WB) ** 2)
+    t = np.asarray(t, float); v = np.full(t.shape, VLO)
+    for k in ACENTOS:
+        v = v + (VHI - VLO) * np.exp(-((t - (B(k) - ADI)) / WB) ** 2)
+    return v
 
 
 def janela(i):
@@ -79,7 +76,10 @@ def curva_fonte(i):
     s0, s1 = PLANOS[i][2]
     L = (s1 - s0) - 0.06
     f = min(1.0, L / acc[-1])
-    off = s0 + 0.02 + (0 if PLANOS[i][5] == 'pop' else max(0, (L - acc[-1] * f) / 2))
+    if PLANOS[i][5] == 'pop':   # o pum cai exatamente em s0 + 0,02 (o quadro do PNG); antes disso o plano não aparece
+        off = s0 + 0.02 - f * np.interp(t_ini(i), ts, acc)
+    else:
+        off = s0 + 0.02 + max(0, (L - acc[-1] * f) / 2)
     return lambda t: off + f * np.interp(t, ts, acc), f
 
 
@@ -96,7 +96,7 @@ def chave(i, planos=None):
     import hashlib
     pl = (planos or PLANOS)
     a = max(0.0, B(pl[i][0])); b = B(pl[i + 1][0]) if i + 1 < len(pl) else FIM
-    txt = repr((pl[i][1:5], pl[i][5] == 'pop', round(a, 4), round(b, 4), HT, VLO, VHI, WB, ADI))
+    txt = repr((pl[i][1:5], pl[i][5] == 'pop', round(a, 4), round(b, 4), HT, VLO, VHI, WB, ADI, ACENTOS))
     return hashlib.md5(txt.encode()).hexdigest()[:10]
 
 
@@ -166,16 +166,30 @@ def mascara(i, F):
     m = s.run(['output'], {'input': x.transpose(2, 0, 1)[None]})[0][0, 0]
     m = (m - m.min()) / (m.max() - m.min() + 1e-6)
     m = cv2.resize(m, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LINEAR)
-    # firme: limiar alto, maior pedaço só, buracos fechados, borda macia de ~2 px
-    b = (m > 0.35).astype(np.uint8)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(b)
-    if n > 1: b = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
-    b = cv2.morphologyEx(b, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(1 - b)   # furos pequenos (não o vão do braço)
+    # v3.1: recorte que olha a cor do fundo (estúdio liso) além do ISNet
+    bgr = im[:, :, ::-1].copy()
+    lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
+    bd = np.zeros(m.shape, bool); bd[:12] = bd[-12:] = bd[:, :12] = bd[:, -12:] = True
+    sel = bd & (m < 0.15)
+    if sel.sum() < 200: sel = m < 0.05
+    bg = np.median(lab[sel], 0); spread = np.percentile(np.linalg.norm(lab[sel] - bg, axis=1), 90)
+    dc = np.linalg.norm(lab - bg, axis=2); thr = max(12, spread * 1.6)
+    def maior(x):
+        n, lab_, st, _ = cv2.connectedComponentsWithStats(x)
+        return (lab_ == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8) if n > 1 else x
+    b = maior((m > 0.35).astype(np.uint8))
+    b = cv2.morphologyEx(b, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    # buracos: fecha os que não têm cor de fundo (pele, roupa); o vão de verdade fica aberto
+    n, lab_, st, _ = cv2.connectedComponentsWithStats(1 - b)
     for j in range(1, n):
-        if st[j, cv2.CC_STAT_AREA] < 2500: b[lab == j] = 1
-    m = np.maximum(cv2.GaussianBlur(b.astype(np.float32), (0, 0), 1.6), np.clip((m - 0.2) / 0.3, 0, 1) * cv2.dilate(b, None, iterations=3))
-    m = np.clip(m, 0, 1)
+        x, y, w, h, a_ = st[j]
+        if x == 0 or y == 0 or x + w >= b.shape[1] or y + h >= b.shape[0]: continue
+        if a_ < 1500 or (np.median(dc[lab_ == j]) > thr and np.median(m[lab_ == j]) > 0.12): b[lab_ == j] = 1
+    er = cv2.erode(b, None, iterations=6)
+    b[(b == 1) & (er == 0) & (dc < thr) & (m < 0.8)] = 0   # franja da borda com cor de fundo
+    b[(dc < 8) & (m < 0.5)] = 0                            # vão com a cor exata do fundo (ISNet dá ~0,4 nele)
+    b = maior(cv2.morphologyEx(b, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))))
+    m = np.clip(cv2.GaussianBlur(b.astype(np.float32), (0, 0), 1.2), 0, 1)
     cv2.imwrite(os.path.join(d, 'mask.png'), (m * 255).astype(np.uint8))
     cv2.imwrite(os.path.join(d, 'mask_check.jpg'), (im[:, :, ::-1] * m[..., None] + (1 - m[..., None]) * np.array([60, 160, 40])).astype(np.uint8))
 
@@ -228,12 +242,11 @@ def plano_frame(i, t, F):
 
 def batida_fx(t):
     """zoom e rotação de batida (keyframes do tutorial), alternando o lado"""
-    k = math.floor((t - B(0)) / P); dt = t - B(k)
-    dec = math.exp(-dt / 0.13) if dt >= 0 else 0
-    pre = math.exp(-((t - B(k + 1)) / 0.04) ** 2) * 0.4
-    z = 1 + 0.055 * dec + 0.02 * pre
-    rot = (1 if k % 2 else -1) * 2.0 * dec
-    return z, rot
+    # v3.1: só nos acentos (a cada 4 batidas), mais leve e mais longo
+    dts = [(t - B(k), j) for j, k in enumerate(ACENTOS) if 0 <= t - B(k) < 1.2]
+    if not dts: return 1.0, 0.0
+    dt, j = dts[0]; dec = math.exp(-dt / 0.28)
+    return 1 + 0.03 * dec, (1 if j % 2 else -1) * 0.8 * dec
 
 
 def matriz(z, rot, dx=0, dy=0):
@@ -292,7 +305,7 @@ def compor_png(fr, t, FS):
         r = cv2.warpAffine(rgb, M, (W, H)); mm = cv2.warpAffine(m, M, (W, H))[..., None]
         sh = cv2.warpAffine(sombra, M, (W, H))[..., None]
         if v > 4:
-            r = borrao_linear(r, 0, v); mm = borrao_linear(mm, 0, v)[..., None]
+            r = borrao_linear(r, 0, v); mm = borrao_linear(mm, 0, v).reshape(H, W, 1)
         fr = fr * (1 - 0.4 * sh)
         fr = fr * (1 - mm) + r * mm
     return fr
@@ -307,8 +320,8 @@ def flash(t):
         dt = t - B(k)
         if 0 <= dt < 0.5:
             pop = k in POPS
-            amp = 0.9 if pop else (0.13 if k % 2 == 0 else 0.05)
-            v = max(v, amp * math.exp(-dt / (0.16 if pop else 0.07)))
+            if not pop: continue   # v3.1: flash só no pum do PNG
+            v = max(v, 0.75 * math.exp(-dt / 0.16))
     return v
 
 
@@ -316,7 +329,7 @@ def tremor(t):
     dts = [t - B(k) for k in POPS if 0 <= t - B(k) < 0.35]
     if dts:
         dt = dts[0]
-        a = 22 * math.exp(-dt / 0.1)
+        a = 12 * math.exp(-dt / 0.1)
         return a * math.sin(dt * 95), a * math.cos(dt * 71)
     return 0, 0
 
@@ -344,7 +357,7 @@ def frame(t, FS):
         mask = cv2.warpAffine(UM, matriz(z * sc, rot + ang, dx, dy), (W, H))[..., None] if desliza else None
         if abs(bx) + abs(by) > 2:
             im = borrao_linear(im, bx, by)
-            if mask is not None: mask = borrao_linear(mask, bx, by)[..., None]
+            if mask is not None: mask = borrao_linear(mask, bx, by).reshape(H, W, 1)
         if bang > 0.3:
             acc = im.copy()
             for j in range(1, 5): acc += transforma(im, 1, bang * j / 4)

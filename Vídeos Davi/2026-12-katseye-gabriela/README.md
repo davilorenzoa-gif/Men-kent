@@ -43,3 +43,9 @@ Pedido do Davi: edit "velocity" igual aos tutoriais do TikTok, takes melhores, P
 - `v3/velocity.py`: `K=<pasta> python3 velocity.py prep` (recorta, RIFE, máscaras; cache por plano com hash) e `render t0 t1 saida.mp4`. A lista `PLANOS` é a timeline (batida de entrada, fonte, trecho, zoom, centro, transição; `pop` = PNG).
 - Precisa por sessão: `apt-get install -y mesa-vulkan-drivers`, zip do rife-ncnn-vulkan (receita no `gudev/19`, seção 5) e o ISNet (`gudev/ferramentas/recortar_fundo.py --montar`). Render: ~12 min pro RIFE de 19 planos + ~3 min de render.
 
+## v3.1 · mais suave (17/12/2026, principal)
+Feedback do Davi na v3: "muita batida, toda hora pá", meio fora do tempo e PNG com fundo errado. Ele gostou das transições.
+- **Sincronia:** a grade foi medida de novo no som oficial (`idolizeyourcloset_….m4a`, 60 s): 146 bpm, fase **0,172** (a v3 usava 0,205 e ainda adiantava o pico 45 ms). Áudio do edit = esse som, nunca o do clipe.
+- **Mais clean:** 14 cenas de 4 batidas (eram 19), a velocidade só acelera a cada 4 batidas, no corte (`ACENTOS`), slow 0,38x, pico 2,0x e mais largo; zoom de 3% só nos acentos; flash só no pum; transições de 0,56 s (eram 0,32).
+- **PNG:** recorte ISNet + cor do fundo do estúdio (fecha buraco no braço, abre o vão com cor de fundo, tira a franja). O ISNet oscila de um quadro pro outro: testar a máscara em ~10 quadros e começar a cena do pop no melhor (drop no quadro 250 do c2, `10.407`). No pop, o quadro do pum é sempre `s0 + 0,02`.
+
