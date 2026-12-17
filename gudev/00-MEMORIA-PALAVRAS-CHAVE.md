@@ -916,3 +916,7 @@ O Davi achou o slow motion da KATSEYE v2 fraco. Causa: `minterpolate` (blocos) d
 Palavras: velocity, velocity edit, curva de velocidade, slow na batida, tutorial CapCut, scenepack, caranthirs, Topaz, dance practice, PNG que sobe, pum, PNG vira a cena, 1º quadro da próxima cena, carro que cai, RIFE, ISNet, transição deslizar, rotação.
 Edit novo pra irmã do Davi: `Vídeos Davi/2026-12-katseye-gabriela/v3/velocity.py` (24 s). Velocity com RIFE, PNG de integrante que vira a cena no drop e no final, transições suaves, takes HD de scenepack. Regra no `gudev/19`, seção 6. Vídeo fora do repo. Falta o Davi ver no celular.
 
+
+## 17/12/2026: Pesquisa no GitHub de 3D de carros e roupas
+Palavras: MCP 3D, Sketchfab MCP, modelscout, Kiln, three-live, Blender skills, sculta, configurador de carro, configurador de roupa, camiseta 3D, t-shirt customizer, tecido, sheen, pintura de carro, clearcoat, Khronos sample assets, CarConcept, provador virtual, virtual try-on.
+Relatório no `gudev/14`, seção "Pesquisa no GitHub: 3D de carros e roupas". Nada instalado. Carros CC BY no Sketchfab: Porsche 930 Turbo e BMW M3 E30; Countach e 240Z são NC (não usar). Provador virtual precisa de GPU.
