@@ -46,5 +46,6 @@ Nada aqui foi inventado no cardápio. Quando faltou informação, ficou o que es
 31. **QR do cardápio digital** (pedido da mãe, 16/12): qual é o link? O do Instagram (@curtapecai) já está na contracapa; mandando o link, entra o 2º QR do lado.
 32. **Descrição dos doces** (pedido da mãe, 16/12 e de novo em 17/12): Petit gâteau, Grand gâteau e Brownie (e os espetinhos) não têm descrição nem na planilha do Pablo nem no cardápio antigo. Mandando o texto de cada um, eu coloco (não invento).
 33. **Açaí por todos os cantos** agora sai em arquivo separado: `acai-por-todos-os-cantos-A4.pdf` (e `-sangria-3mm`). O cardápio ficou com 14 páginas. A foto do Carnaval já é a do guarda-chuva.
-34. **Foto do grand gâteau** (17/12): a mãe disse que o da foto do Davi não é o produto deles; voltou a foto do cardápio antigo do Pablo. Se essa também não for a de vocês, mandar uma foto do grand gâteau de verdade (e, se quiser, de petit gâteau e brownie).
+34. ~~Foto do grand gâteau~~ **Resolvido (17/12):** o Davi mandou a foto certa (picolé sobre o gâteau com morango e amendoim).
 35. **Trufados** ainda usam a foto no copo de isopor (de viagem). O pedido foi só no Tradicional; se quiserem trocar também, mandar foto do trufado na tigela.
+36. **Impressão:** 3 versões. `cardapio-pecai-A4-com-margem.pdf` = margem branca de 6 a 8,5 mm em volta (impressora comum ou gráfica que não refila); `-sangria-3mm.pdf` = gráfica que corta; o normal = ver na tela. Mesmo esquema pro Açaí por todos os cantos.

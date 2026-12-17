@@ -139,7 +139,7 @@
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8mm}
 .tapiocas .abre{height:calc(48mm + var(--f)*22mm)}
 .doces .conteudo{display:grid;grid-template-columns:78mm minmax(0,1fr);gap:8mm;align-items:center}
-.doces .abre{aspect-ratio:1830/2708;margin:0;position:relative}
+.doces .abre{aspect-ratio:1079/1581;margin:0;position:relative}
 .doces .lin{padding:calc(2mm + var(--f)*3.4mm) 0}
 .doces .lin b{font-size:13pt}
 .doces .lin .d{font-size:9pt}
@@ -191,6 +191,10 @@
 .caldos .esc-foto{position:relative;margin-top:calc(2mm + var(--f)*3mm);height:calc(28mm + var(--f)*14mm);border-radius:4mm;overflow:hidden}
 .caldos .esc-foto img{width:100%;height:100%;object-fit:cover;display:block}
 .caldos .esc-foto .legenda{left:2.4mm;bottom:2.4mm}
+/* versão com margem branca (respiro) pra imprimir em impressora comum: a arte encolhe 6 % e fica centrada */
+body.margem .pg{background:#fff}
+body.margem .pg::before{content:"";position:absolute;left:6mm;top:8.5mm;width:198mm;height:280mm;background:var(--bg)}
+body.margem .pg>*{transform:translate(6mm,8.5mm) scale(.9429);transform-origin:0 0}
 /* contracapa: QR do Instagram */
 .costas .qrs{position:absolute;left:0;right:0;top:262mm;display:flex;justify-content:center;gap:10mm}
 .costas .qr{display:flex;align-items:center;gap:3.5mm;background:#fff;border-radius:3mm;padding:2.2mm 4mm 2.2mm 2.2mm;color:#2b0a33}
@@ -449,6 +453,7 @@ function palmas(){
 }
 
 if(location.search.indexOf('sangria')>=0) document.body.classList.add('sangria');
+if(location.search.indexOf('margem')>=0) document.body.classList.add('margem');
 if(window.CARDAPIO){ render(window.CARDAPIO); }
 else fetch('dados/cardapio.json').then(function(r){return r.json();}).then(render);
 })();
