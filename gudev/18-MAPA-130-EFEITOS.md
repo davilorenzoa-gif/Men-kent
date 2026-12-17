@@ -137,7 +137,7 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 | 105 | Animated Grid Background | ❌ | |
 | 106 | Neon Glow Pulse | ➖ | KATSEYE (onda neon) |
 | 107 | Interactive Smoke | ✅ | `fumaca-fluido-gpu.html`, VEREDA 2.0 |
-| 108 | Water Caustics | ❌ | bom pra piscina, aquário, bebida |
+| 108 | Water Caustics | ✅ | `sites/cristalina/` (17/12/2026: cáusticas + refração na piscina inteira) |
 | 109 | Holographic Foil | ✅ | 911 2.0 (cartas holográficas), AUREON (Holo Card) |
 | 110 | Metaball Animation | ➖ | ferrofluido, máscara goo |
 
