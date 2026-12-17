@@ -46,7 +46,7 @@ PLANOS = [   # v3.1: cada cena fica 4 batidas (6 no fim), menos cortes
 ]
 HT = 0.28           # meia duração das transições (s); v3 era 0,16 e ficou seco demais
 VLO, VHI, WB, ADI = 0.38, 2.0, 0.10, 0.0   # curva velocity: slow, pico, largura do pico, quanto o pico vem antes da batida
-ACENTOS = [k for k in range(3, 60, 4)]   # v3.1: só acelera a cada 4 batidas (nos cortes), não em toda batida
+ACENTOS = [k for k in range(3, 60, 2)]   # v3.2: acelera a cada 2 batidas (pedido do Davi: "a cada 2 ou 3"); a v3.1 era a cada 4
 SOBE, SEGURA = 0.42, 0.18   # PNG: sobe em 0,30 s, segura 0,13 s parado no lugar e "pum" na batida
 
 

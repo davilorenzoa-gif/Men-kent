@@ -49,3 +49,6 @@ Feedback do Davi na v3: "muita batida, toda hora pá", meio fora do tempo e PNG 
 - **Mais clean:** 14 cenas de 4 batidas (eram 19), a velocidade só acelera a cada 4 batidas, no corte (`ACENTOS`), slow 0,38x, pico 2,0x e mais largo; zoom de 3% só nos acentos; flash só no pum; transições de 0,56 s (eram 0,32).
 - **PNG:** recorte ISNet + cor do fundo do estúdio (fecha buraco no braço, abre o vão com cor de fundo, tira a franja). O ISNet oscila de um quadro pro outro: testar a máscara em ~10 quadros e começar a cena do pop no melhor (drop no quadro 250 do c2, `10.407`). No pop, o quadro do pum é sempre `s0 + 0,02`.
 
+
+## v3.2 · velocity a cada 2 batidas (17/12/2026, principal)
+Pedido do Davi depois da v3.1: "faz a técnica do velocity a cada 2 ou 3 batidas". `ACENTOS` passou de a cada 4 pra a cada 2 batidas (146 bpm = um acelerão a cada 0,82 s); o resto da v3.1 igual (cortes a cada 4, transições de 0,56 s, PNGs nos quadros 250 e 302). Pra "a cada 3", trocar o passo do `range` pra 3.
