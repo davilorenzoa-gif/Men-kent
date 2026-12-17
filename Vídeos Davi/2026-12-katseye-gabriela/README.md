@@ -11,7 +11,7 @@ Vídeo e música são de terceiros (HYBE/KATSEYE e fãs): **nada de mídia no re
 - "la la la la" final rápido e o neon de volta com "KATSEYE".
 
 ## Fontes (baixadas do TikTok com yt-dlp)
-- Clipe oficial (repost @aeri3lle_, 1024×576, 293 s). O **áudio dele é o som oficial "Gabriela – KATSEYE" de 60 s** (versão de estúdio, começa no refrão): é a música do edit.
+- Clipe oficial (repost @aeri3lle_, 1024×576, 293 s). **Cuidado: o áudio desse arquivo começa com fala do clipe, não com a música.** A música do edit é o **som oficial "Gabriela – KATSEYE" de 60 s** (versão de estúdio, começa no refrão; pausa em 2,04–2,56 s, drop em 3,08 s), baixado do TikTok (@idolizeyourcloset, `.m4a`). Na v3 o áudio saiu errado (fala) e foi trocado por esse.
 - Show de Londres (@zara.moons, 1080×1920), dance break (@fragilefangs), turnê (@that_one_felix).
 - A versão 1080p da performance (@slvd_1) foi descartada: "Slowed Reverb" escrito no meio, cor mexida e câmera lenta.
 
@@ -31,4 +31,33 @@ Feita a partir do edit de referência do @lvcas.ae, com a linguagem dele: slow m
 - Material: **só imagem oficial** (clipe de Gabriela + vídeo de apresentação), escolha do Davi. Nenhuma gravação de fã. Não é licenciado (como todo fan edit): pode ter aviso ou o áudio mutado. Postar com o **som oficial** do TikTok.
 - `v2/cine.py`: motor do edit (`prep` → `up` (Real-ESRGAN nos recortes do clipe) → `render t0 t1 saida`). A lista `PLANOS` é a timeline: (início, fonte, ponto de entrada, centro do recorte, velocidade início/fim, transição).
 - `v2/limpa.py`: tira o texto "Slowed Reverb" e a marca d'água do vídeo de apresentação 1080p usando **outra cópia limpa** (720p): tempo alinhado por correlação (±0,25 s), posição por ECC (afim), cor por **transformação quadrática ajustada em 24 pares de quadros** (`cor.npy`, refazer se trocar a fonte) + correção de anel limitada a ±12, máscara com borda suave.
+- **Slow motion (16/12):** o `minterpolate` abaixo ficou fraco na dança (borrão e contorno duplicado); **testado o RIFE no mesmo dia: bem melhor, sem fantasma** (comando e tempo no `gudev/19`, seção 5). Próxima versão do edit: trocar o `minterpolate` do `cine.py` pelo RIFE nos planos lentos.
 - Lições: correção de cor por canal deixa a emenda verde (a quadrática global resolve); `minterpolate=mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1` deixa slow motion liso a 90–180 fps; neon do título por cima dos dançarinos pesa: menor e mais alto.
+
+## v3 · velocity (16/12/2026, principal)
+Pedido do Davi: edit "velocity" igual aos tutoriais do TikTok, takes melhores, PNG de integrante que sobe de baixo e "pum", transições suaves. 24 s, 1080×1920, 30 fps, som oficial (grade de 146 bpm da v1).
+- **Material novo** (TikTok, busca "3 videos for edit katseye" / "katseye gabriela scenepack", baixado com yt-dlp, fora do repo): scenepacks em 1080 com upscale Topaz do @caranthirs ("no credit required"), um escuro de estúdio e um rosa (Pandora), e o dance practice oficial de Gabriela (repost @gmanews, 720×1280). O clipe 576p saiu.
+- **Velocity** (como nos tutoriais de CapCut @slyde.tutorials e @nq_tutorials: curva personalizada com um ponto por batida, alternando lento/rápido, "smooth slow-mo" ligado): velocidade = 0,28x entre as batidas com pico de 2,6x ~45 ms antes de cada batida (gaussiana de 55 ms); a fonte anda pela **integral** da curva; slow por **RIFE 4.6** (rife-ncnn-vulkan na CPU) só nos pares lentos; desfoque de movimento (5 sub-amostras) nos trechos rápidos; em cada batida zoom 5,5% + 2° alternando, flash branco fraco nas pares.
+- **PNG que vira a cena** (referência do Davi: o carro que cai, para e no pum a cena dele aparece com ele no mesmo lugar): o PNG é o **1º quadro da cena seguinte**, recortado por ISNet e com o mesmo enquadramento/zoom/rotação do pum; sobe de baixo em 0,30 s (easeOutBack, rastro vertical), segura 0,13 s, e na batida vem flash forte + tremor e a cena continua dali. Usado no drop (B7, a da pose com o braço) e no "hands off" final (B53). A cena escolhida precisa **começar parada e com fundo limpo**: cena que começa com zoom/borrão ou com algo passando na frente dá recorte ruim.
+- Transições: deslizar L/R/U/D (as bordas se encostam, desfoque na direção), rotação 90° com espelho nas bordas e desfoque de giro, tudo com smootherstep em 0,32 s centrado na batida.
+- `v3/velocity.py`: `K=<pasta> python3 velocity.py prep` (recorta, RIFE, máscaras; cache por plano com hash) e `render t0 t1 saida.mp4`. A lista `PLANOS` é a timeline (batida de entrada, fonte, trecho, zoom, centro, transição; `pop` = PNG).
+- Precisa por sessão: `apt-get install -y mesa-vulkan-drivers`, zip do rife-ncnn-vulkan (receita no `gudev/19`, seção 5) e o ISNet (`gudev/ferramentas/recortar_fundo.py --montar`). Render: ~12 min pro RIFE de 19 planos + ~3 min de render.
+
+## v3.1 · mais suave (17/12/2026, principal)
+Feedback do Davi na v3: "muita batida, toda hora pá", meio fora do tempo e PNG com fundo errado. Ele gostou das transições.
+- **Sincronia:** a grade foi medida de novo no som oficial (`idolizeyourcloset_….m4a`, 60 s): 146 bpm, fase **0,172** (a v3 usava 0,205 e ainda adiantava o pico 45 ms). Áudio do edit = esse som, nunca o do clipe.
+- **Mais clean:** 14 cenas de 4 batidas (eram 19), a velocidade só acelera a cada 4 batidas, no corte (`ACENTOS`), slow 0,38x, pico 2,0x e mais largo; zoom de 3% só nos acentos; flash só no pum; transições de 0,56 s (eram 0,32).
+- **PNG:** recorte ISNet + cor do fundo do estúdio (fecha buraco no braço, abre o vão com cor de fundo, tira a franja). O ISNet oscila de um quadro pro outro: testar a máscara em ~10 quadros e começar a cena do pop no melhor (drop no quadro 250 do c2, `10.407`). No pop, o quadro do pum é sempre `s0 + 0,02`.
+
+
+## v3.2 · velocity a cada 2 batidas (17/12/2026, principal)
+Pedido do Davi depois da v3.1: "faz a técnica do velocity a cada 2 ou 3 batidas". `ACENTOS` passou de a cada 4 pra a cada 2 batidas (146 bpm = um acelerão a cada 0,82 s); o resto da v3.1 igual (cortes a cada 4, transições de 0,56 s, PNGs nos quadros 250 e 302). Pra "a cada 3", trocar o passo do `range` pra 3.
+
+## v4 · velocity pela receita do tutorial @popo_hrtz (17/12/2026)
+Feita pela receita do tutorial "Smooth Velocity" (CapCut, @popo_hrtz) que o Davi mandou, aplicada em código (`v4-tutorial/velocity.py`, usa o `v2/cine.py` pra cor/halação/grão e o `v2/limpa.py` pra tirar o texto):
+1. **Corte na batida** (146 bpm; troca de cena a cada 4 batidas, 2 no começo).
+2. **Curva de velocidade**: 0,15x em cima de cada batida, 1,85x no meio (forma sen²), média 1x por batida. Câmera lenta interpolada a 240 q/s (`minterpolate`).
+3. **Keyframes**: na batida 100%; no meio entre batidas zoom de até 130%, empurrão pro lado (alterna a cada batida) e rotação de 6–8°, suavização quadrática (ease in-out quad). Zoom-base de 104% pra borda espelhada nunca aparecer.
+4. **Motion blur de verdade**: média dos quadros interpolados dentro do obturador (fica forte no trecho rápido e some na batida) + 3 amostras do zoom/rotação por quadro.
+5. **Corte com efeito variado**: flash branco com zoom radial, prisma (separação de cor), brilho quente, tremida; brilho leve que pulsa na batida. Silêncio de 2,40–2,55 s no preto; final em neon da v2.
+- Escolha dos trechos: folha de candidatos (3 quadros por trecho) e só plano médio com rosto. Grupo inteiro em plano aberto fica pequeno demais no 9:16.
