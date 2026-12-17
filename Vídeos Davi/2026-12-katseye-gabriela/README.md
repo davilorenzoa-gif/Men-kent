@@ -52,3 +52,14 @@ Feedback do Davi na v3: "muita batida, toda hora pá", meio fora do tempo e PNG 
 
 ## v3.2 · velocity a cada 2 batidas (17/12/2026, principal)
 Pedido do Davi depois da v3.1: "faz a técnica do velocity a cada 2 ou 3 batidas". `ACENTOS` passou de a cada 4 pra a cada 2 batidas (146 bpm = um acelerão a cada 0,82 s); o resto da v3.1 igual (cortes a cada 4, transições de 0,56 s, PNGs nos quadros 250 e 302). Pra "a cada 3", trocar o passo do `range` pra 3.
+
+## v4 · velocity pela receita do tutorial @popo_hrtz (17/12/2026)
+O Davi mandou o tutorial "Smooth Velocity" do CapCut (@popo_hrtz) e pediu "faz igual". Receita lida quadro a quadro e feita em código (`v4-tutorial/velocity.py`, usa o `v2/cine.py` pra cor/halação/grão e o `v2/limpa.py` pra tirar o texto; só o vídeo de apresentação 1080p):
+1. **Corte na batida**: troca de cena a cada 4 batidas (146 bpm).
+2. **Curva de velocidade** (no tutorial: pontos de 0,2x na batida e rápido entre elas, "smooth slow-mo" ligado): aqui 0,38x na batida de acento e pico de ~2x no meio (forma sen⁴, **média 1x**: a dança não sai do ritmo). **Acelerão a cada 2 batidas**, não a cada 1, porque o Davi já tinha dito na v3 "muita batida, toda hora pá".
+3. **Keyframes** (no tutorial: um na batida e outro no meio entre batidas com zoom de 130%, objeto movido e rotação de 8°, curva "quad"): zoom até 130%, empurrão alternando o lado, rotação de 6–8°, ease in-out quad. Zoom-base de 104% pra a borda espelhada não aparecer.
+4. **Sem interpolador**: no lento (0,38x) a fonte de 60 q/s quase dá 1 quadro por quadro, então mistura os 2 quadros reais vizinhos (zero fantasma, que era o problema do `minterpolate`). No rápido, média dos quadros dentro do obturador = motion blur de verdade, mais 3 amostras do zoom/rotação.
+5. **Corte com efeito variado**: flash com zoom radial, prisma, brilho quente, tremida. Silêncio de 2,40–2,55 s no preto; final em neon da v2.
+- **Fase da batida depende do arquivo de som**: no `mv.m4a` (som do repost do clipe) é **0,228 s**, medida por onsets; a v3 mediu 0,172 em outro arquivo. Medir sempre no áudio que vai no edit.
+- O RIFE não rodou nesta conversa (rodar o binário baixado foi bloqueado pela permissão); com o acelerão a cada 2 batidas não fez falta.
+- Trechos: folha de candidatos (3 quadros cada), só plano médio com rosto; plano aberto do grupo fica pequeno no 9:16, e close por trás não serve pro TikTok da irmã.
