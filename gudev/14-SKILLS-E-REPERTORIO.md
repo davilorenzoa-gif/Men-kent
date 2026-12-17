@@ -146,6 +146,30 @@ Pedido: integrações que trabalham de verdade (não só documentação), gráti
 - github.com/anthropics/skills: as oficiais (20 pastas em 07/12).
 - Catálogos (não abrem daqui, usar busca): skills.sh, claudemarketplaces.com, smithery.ai/skills, tessl.io/registry, mcpservers.org/claude-skills, agentskillshub.top.
 
+## Pesquisa no GitHub: 3D de carros e roupas (17/12/2026)
+Pedido do Davi: "procura MCPs, estilos, objetos 3D, principalmente carros e roupas". Estrelas e datas da busca do GitHub em 17/12 (estrela não garante qualidade). Nada instalado; código não lido inteiro (ler antes de instalar, regra acima).
+
+**MCPs que dão pra usar daqui (sem GPU):**
+- **modelscout-mcp** (`brunoti/modelscout-mcp`, MIT): uma busca em Sketchfab, Poly Haven, Printables, MakerWorld, Poly Pizza e mais, devolve links (não baixa). Precisa de Bun. Bom pra achar carro/roupa rápido.
+- **Sketchfab MCP** (`gregkop/sketchfab-mcp-server`, 52★, sem licença declarada): busca, detalhes e **download em GLB/glTF/USDZ**. Precisa do token grátis do Sketchfab (via segredo de rede, nunca no chat).
+- **Kiln** (`instruktlabs/kiln`, MIT): o agente escreve JS com helpers de geometria/material, o Kiln renderiza vistas, confere e exporta GLB. Bom pra objeto simples/estilizado (embalagem, troféu, peça), não pra carro realista. Sucessor: `instruktlabs/greenware`.
+- **three-live** (`google/three-live`, Apache 2.0, 614★): roda Three.js gerado por IA em sandbox, confere a cena por MCP e exporta pra USDZ/Android XR. Interessante pra QA de cena e AR no iPhone (USDZ).
+
+**MCPs/skills de Blender (temos Blender sem tela aqui):** `ahujasid/mcp-for-blender` (GPL-3.0, o Blender MCP, precisa Blender com tela no PC do Davi), `EL4CTEO/blender-skills` e `arjun988/blender-skills` (MIT, skills de modelagem/render pra Claude Code; avaliar se servem no `blender -b`), `agmmnn/awesome-blender` (CC0, lista com seção de IA/MCP). `wrong-nebula/sculta` (GPL-3.0, motor de modelagem em Rust pra agente, alternativa ao Blender sem tela) parece forte, mas 30 mil ★ em repo novo: desconfiar até testar.
+
+**Modelos prontos (testado daqui, 17/12):**
+- **Khronos glTF-Sample-Assets** (`KhronosGroup/glTF-Sample-Assets`, raw abre daqui; licença por modelo, quase tudo CC BY/CC0): **CarConcept**, **ClearCoatCarPaint** (pintura de carro com verniz), **CarbonFibre**, ToyCar, **SheenCloth / CompareSheen / GlamVelvetSofa / SheenWoodLeatherSofa** (tecido e veludo de verdade, material `sheen`), MaterialsVariantsShoe (já usado no SOLA), SunglassesKhronos, ChronographWatch, iridescência. Servem de **material de referência**: o shader de pintura do carro e o de tecido saem daí.
+- **Sketchfab API** (busca sem chave, download com token): carros grátis com licença boa: **Porsche 911 (930) Turbo 1975** (CC BY, 7,3 mil likes), **BMW M3 E30** (CC BY), Porsche 911 Carrera 4S (CC BY-SA, é o que já usamos). Lamborghini Countach e Nissan 240Z são **NC** (não pode em site vendido). Roupas: **Rock Jacket** (CC BY), Cyberpunk Jacket (CC BY), "Clothes" (CC BY); tênis "sneakers" e "Brown Sneakers" (CC BY). Marca real (Nike, Porsche) = só estudo, nunca site de cliente que não seja dela.
+
+**Estilos/configuradores pra estudar (ler o código, recriar do zero):**
+- Carro: `rendercodeninja/automotive-configurator` (MIT, 129★, cor, rodas, câmera), `Prajyot-Desai/AutoVerse` (showroom React+Three), `ModerateRain/amg-one-configurator` (MIT, PBR + reflexo em tempo real), `warcit0/veloce-3d-showroom` (rolagem cinematográfica).
+- Roupa: `afilahkle/3D-Clothing-Configurator` (R3F, 89★), `Starklord17/threejs-t-shirt` (MIT, camiseta com cor/logo/estampa, o "customizador de camiseta" clássico), `VasilisG/3d-t-shirt-designer` (JS puro, mais fácil de converter), `jsmastery-pro/kix` (loja de tênis com configurador).
+- Tecido mexendo: `Mourtz/WebGL-Tearable-Cloth` (pano que rasga), `RobertoLovece/Cloth` (Verlet em Three.js), `flement/VAT-blender-addon` (assar animação do Blender, ex. pano/bandeira, pra tocar leve no Three.js).
+- Provador virtual (foto da pessoa + roupa): `SwayamInSync/clothes-virtual-try-on` e afins precisam de GPU e modelo de IA; **não roda aqui**. Roupas 3D em pesquisa: `maria-korosteleva/Garment-Pattern-Generator` (MIT, roupa a partir do molde de costura), `Shanthika/Awesome-3D-Garments` (lista).
+- Foto → 3D: `Saganaki22/Pixal3D-ComfyUI` (MIT, GLB com textura) e TRELLIS: GPU, PC do Davi ou API paga.
+
+**O que fazer primeiro (recomendação):** (1) shader de pintura de carro e de tecido com sheen a partir dos modelos da Khronos, no kit; (2) Sketchfab MCP com token do Davi pra baixar carro/roupa CC BY direto; (3) estudar o configurador de camiseta pra um nicho de loja de roupa/estamparia.
+
 ## Pendente
 - ~~Instalar HyperFrames + GSAP oficial + shader-dev~~ feito em 07/12 (render de teste ok aqui). Próximas candidatas: ElevenLabs (precisa de chave), Anthropic criativas, LottieFiles.
 - Conferir a licença do Remotion pra empresa de 2 pessoas e a licença de cada skill 🔎 antes de usar.
