@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foto que vira lugar · GuDev</title>
+<meta name="claude:search" content="Demo de efeito 3D: a foto de um salão de hamburgueria abre como foto comum e infla em uma cena 3D de Gaussian splats, com onda de luz quente. Mexer o mouse ou inclinar o celular move a câmera e a rolagem entra no salão; um botão achata a cena de volta na foto. Parecido com fotos 3D do Facebook e tours virtuais.">
+<meta name="description" content="Efeito GuDev: uma foto comum do estabelecimento vira um lugar em 3D de verdade (Gaussian splats), no navegador.">
+<style>
+/* ===================== TROQUE AQUI (texto) ===================== */
+:root{
+  --fundo:#0d0b09; --papel:#f3e9d8; --brasa:#ffb15c; --tinta:#1b1612;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fundo);color:var(--papel);overflow-x:clip}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.palco{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.janela{position:relative;height:100svh;aspect-ratio:var(--ar,0.82);max-width:100vw}
+@media (max-aspect-ratio:4/5){.janela{width:100vw;height:100svh;aspect-ratio:auto}}
+canvas{display:block;width:100%;height:100%}
+.foto0{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.foto0.some{opacity:0}
+.vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(13,11,9,.75))}
+.etiqueta{position:absolute;left:clamp(14px,3vw,28px);top:clamp(14px,3vw,24px);font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--papel);opacity:.8;display:flex;gap:10px;align-items:center}
+.etiqueta i{width:7px;height:7px;border-radius:50%;background:var(--brasa);box-shadow:0 0 12px var(--brasa);animation:pisca 2.4s infinite}
+@keyframes pisca{50%{opacity:.35}}
+.capitulos{position:relative;margin-top:-100svh;pointer-events:none}
+@media (min-width:1000px) and (min-aspect-ratio:4/5){.palco{justify-items:end;padding-right:5vw}.cap h2{max-width:min(11ch,36vw)}.cap p{max-width:min(34ch,30vw)}}
+.cap{height:110svh;display:flex;align-items:flex-end;padding:0 clamp(18px,6vw,80px) 16svh}
+.cap h2{font:400 clamp(34px,6.2vw,84px)/.98 var(--serif);letter-spacing:-.02em;max-width:11ch;text-shadow:0 2px 30px rgba(0,0,0,.55);opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.cap h2 em{font-style:italic;color:var(--brasa)}
+.cap p{font:400 15px/1.5 var(--sans);max-width:34ch;opacity:0;margin-top:14px;transition:opacity .7s .12s;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.cap.on h2{opacity:1;transform:none}.cap.on p{opacity:.85}
+.controles{position:fixed;right:clamp(14px,3vw,28px);bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5}
+button{font:600 13px/1 var(--sans);color:var(--tinta);background:var(--papel);border:0;border-radius:999px;padding:13px 18px;cursor:pointer;transition:transform .2s,background .2s}
+button:hover{transform:translateY(-2px)}
+button.fantasma{background:rgba(243,233,216,.12);color:var(--papel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,233,216,.22)}
+button:focus-visible{outline:2px solid var(--brasa);outline-offset:3px}
+.dica{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);font:500 12px/1 var(--sans);letter-spacing:.08em;opacity:.7;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+@media (max-width:640px){.dica{display:none}.controles{left:14px;right:14px;justify-content:center}}
+.carregando{position:absolute;inset:auto 0 50% 0;text-align:center;font:500 12px var(--sans);letter-spacing:.12em;opacity:.7}
+.fim{height:70svh;display:grid;place-items:center;text-align:center;padding:0 24px;background:linear-gradient(transparent,var(--fundo) 40%);position:relative}
+.fim small{display:block;font:500 12px/1.6 var(--sans);opacity:.6;max-width:52ch;margin:18px auto 0}
+.fim h3{font:400 clamp(28px,4vw,48px)/1.05 var(--serif)}
+@media (prefers-reduced-motion:reduce){.cap h2,.cap p{transition:none}}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"./vendor/three.module.min.js",
+  "three/addons/":"./vendor/addons/",
+  "@sparkjsdev/spark":"./vendor/spark.module.min.js"
+}}
+</script>
+</head>
+<body>
+<section class="palco" aria-label="Salão em 3D feito a partir de uma foto">
+  <div class="janela" id="janela">
+    <img class="foto0" id="foto0" src="dados/foto.webp" alt="Salão com mesas de madeira e plantas penduradas">
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <div class="vinheta"></div>
+    <div class="etiqueta"><i></i><span id="status">Foto do Google</span></div>
+    <div class="carregando" id="carregando">montando o salão…</div>
+  </div>
+</section>
+
+<div class="capitulos" id="capitulos">
+  <div class="cap"><div><h2>Isso era uma <em>foto</em> do Google.</h2><p>Uma foto comum, tirada de celular. Nenhum scanner, nenhum drone.</p></div></div>
+  <div class="cap"><div><h2>Agora é <em>lugar</em>.</h2><p>Cada ponto da foto ganhou profundidade e virou um pedacinho de luz no espaço: 383 mil deles.</p></div></div>
+  <div class="cap"><div><h2>Puxa uma <em>cadeira</em>.</h2><p>Mexe o mouse ou incline o celular. A rolagem te leva pra dentro do salão.</p></div></div>
+</div>
+<section class="fim">
+  <div>
+    <h3>Seu cliente entra no salão<br>antes de sair de casa.</h3>
+    <small>Estudo GuDev · Foto: perfil público do Quintal Burger 375 (Guaianases-SP), usada só como teste interno. Profundidade: Depth Anything V2 Small (Apache 2.0). Render: Spark (MIT, World Labs) + three.js.</small>
+  </div>
+</section>
+
+<div class="controles">
+  <button id="btFlat" class="fantasma" aria-pressed="false">Ver como foto</button>
+</div>
+<div class="dica" id="dica">role para entrar ↓</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { SparkRenderer, SplatMesh, PackedSplats, dyno } from '@sparkjsdev/spark';
+
+/* ===================== TROQUE AQUI (cena) ===================== */
+const CENA = {
+  cor: 'dados/cor.webp',     // cor de cada splat (grade)
+  prof: 'dados/prof.png',    // profundidade 16 bits (R alto, G baixo), mesma grade
+  fovY: 56,                  // campo de visão vertical da foto (graus)
+  perto: 1.7, longe: 9.0,    // profundidade em metros do mais perto e do mais longe
+  entrar: 0.9,               // quanto a rolagem anda pra dentro (m)
+  parallax: 0.2,             // quanto o mouse/celular mexe a câmera (m)
+  luz: [1.0, 0.72, 0.38],    // cor da onda de luz da revelação
+};
+
+const POR_COR = true;     // borda decidida pela cor (teste)
+const PREENCHER = false;
+const PLACA = true;       // placa de fundo borrada atrás de tudo (teste)  // splats extras atrás das silhuetas (teste)
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const janela = document.getElementById('janela');
+const canvas = document.getElementById('tela');
+const foto0 = document.getElementById('foto0');
+const status = document.getElementById('status');
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setClearColor(0x0d0b09, 1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(CENA.fovY, 1, 0.05, 60);
+const spark = new SparkRenderer({ renderer });
+scene.add(spark);
+
+async function pixels(url) {
+  const blob = await (await fetch(url)).blob();
+  const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const c = new OffscreenCanvas(bmp.width, bmp.height);
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(bmp, 0, 0);
+  return { w: bmp.width, h: bmp.height, d: g.getImageData(0, 0, bmp.width, bmp.height).data };
+}
+
+// Uniforms do efeito
+const uT = dyno.dynoFloat(0);       // tempo da revelação (s)
+const uFlat = dyno.dynoFloat(1);    // 1 = achatado na foto, 0 = 3D
+const uPlano = dyno.dynoFloat(4.0); // profundidade do plano da "foto"
+const uRelogio = dyno.dynoFloat(0);
+
+function montar(cor, prof) {
+  const { w, h } = cor;
+  const tanY = Math.tan(THREE.MathUtils.degToRad(CENA.fovY) / 2);
+  const ar = w / h, tanX = tanY * ar;
+  const iN = 1 / CENA.perto, iF = 1 / CENA.longe;
+  const Z = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const v = (prof.d[i * 4] * 256 + prof.d[i * 4 + 1]) / 65535;  // 1 = perto
+    Z[i] = 1 / (v * (iN - iF) + iF);
+  }
+  // Bordas nítidas: o modelo borra a profundidade na silhueta e os pixels da borda
+  // ficam boiando no meio do ar ("areia"). Cada pixel de borda vai pro lado mais próximo.
+  const K = 6, mn = new Float32Array(w * h), mxA = new Float32Array(w * h), tn = new Float32Array(w * h), tx = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let a = Infinity, b = 0;
+    for (let d = -K; d <= K; d++) { const xx = Math.min(w - 1, Math.max(0, x + d)), z = Z[y * w + xx]; if (z < a) a = z; if (z > b) b = z; }
+    tn[y * w + x] = a; tx[y * w + x] = b;
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let a = Infinity, b = 0;
+    for (let d = -K; d <= K; d++) { const yy = Math.min(h - 1, Math.max(0, y + d)), j = yy * w + x; if (tn[j] < a) a = tn[j]; if (tx[j] > b) b = tx[j]; }
+    mn[y * w + x] = a; mxA[y * w + x] = b;
+  }
+  // decide pela cor: o pixel vai pro lado (frente/fundo) cuja cor média é mais parecida com a dele
+  const Z2 = Z.slice(), C = cor.d;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, a = mn[i], b = mxA[i];
+    if ((b - a) / a <= 0.15) continue;
+    const meio = Math.sqrt(a * b);
+    let nr = 0, ng = 0, nb = 0, nn = 0, fr = 0, fg = 0, fb = 0, fn = 0;
+    for (let dy = -K; dy <= K; dy++) for (let dx = -K; dx <= K; dx++) {
+      const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+      const j = yy * w + xx, k = j * 4;
+      if (Z[j] < meio) { nr += C[k]; ng += C[k + 1]; nb += C[k + 2]; nn++; } else { fr += C[k]; fg += C[k + 1]; fb += C[k + 2]; fn++; }
+    }
+    if (!nn || !fn) continue;
+    const k = i * 4, r = C[k], g = C[k + 1], bl = C[k + 2];
+    const dN = (r - nr / nn) ** 2 + (g - ng / nn) ** 2 + (bl - nb / nn) ** 2;
+    const dF = (r - fr / fn) ** 2 + (g - fg / fn) ** 2 + (bl - fb / fn) ** 2;
+    Z2[i] = POR_COR ? (dN <= dF ? a : b) : (Z[i] - a < b - Z[i] ? a : b);
+  }
+  Z.set(Z2);
+  const packed = new PackedSplats({ maxSplats: Math.ceil(w * h * 1.45) });
+  const p = new THREE.Vector3(), s = new THREE.Vector3(), q = new THREE.Quaternion(), c = new THREE.Color();
+  const pxW = 2 * tanX / w;  // largura de 1 pixel a 1 m
+  const tX = new THREE.Vector3(), tY = new THREE.Vector3(), nV = new THREE.Vector3(), mB = new THREE.Matrix4();
+  const P = (x, y) => { x = Math.min(w - 1, Math.max(0, x)); y = Math.min(h - 1, Math.max(0, y)); const z = Z[y * w + x];
+    return [((x + 0.5) / w * 2 - 1) * tanX * z, (1 - (y + 0.5) / h * 2) * tanY * z, -z]; };
+  const R = 3;               // janela pra achar o fundo atrás das bordas
+  let extra = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x, z = Z[i];
+      const u = (x + 0.5) / w * 2 - 1, v = 1 - (y + 0.5) / h * 2;
+      // borda: tem fundo bem mais longe por perto -> preencher atrás da silhueta
+      let zMax = z, iMax = i;
+      if (mxA[i] > z * 1.1) {
+        for (let dy = -4; dy <= 4; dy += 2) for (let dx = -4; dx <= 4; dx += 2) {
+          const xx = x + dx, yy = y + dy;
+          if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const j = yy * w + xx; if (Z[j] > zMax) { zMax = Z[j]; iMax = j; }
+        }
+      }
+      p.set(u * tanX * z, v * tanY * z, -z);
+      // "surfel": o splat deita na superfície (normal tirada da profundidade dos vizinhos)
+      const pe = P(x - 1, y), pd = P(x + 1, y), pc = P(x, y - 1), pb = P(x, y + 1);
+      tX.set((pd[0] - pe[0]) / 2, (pd[1] - pe[1]) / 2, (pd[2] - pe[2]) / 2);
+      tY.set((pb[0] - pc[0]) / 2, (pb[1] - pc[1]) / 2, (pb[2] - pc[2]) / 2);
+      const pe1 = pxW * z, lx = tX.length(), ly = tY.length();
+      const salto = Math.max(Math.abs(pd[2] - pe[2]), Math.abs(pb[2] - pc[2])) / z;
+      if (salto > 0.12 || lx > pe1 * 10 || ly > pe1 * 10 || lx === 0 || ly === 0) {
+        q.identity(); s.set(pe1 * 0.9, pe1 * 0.9, pe1 * 0.5);   // borda: disco de frente, sem esticar
+      } else {
+        nV.crossVectors(tX, tY).normalize();
+        if (nV.z < 0) nV.negate();
+        tX.normalize(); tY.crossVectors(nV, tX);
+        mB.makeBasis(tX, tY, nV); q.setFromRotationMatrix(mB);
+        s.set(lx * 0.75, ly * 0.75, pe1 * 0.08);
+      }
+      c.r = cor.d[i * 4] / 255; c.g = cor.d[i * 4 + 1] / 255; c.b = cor.d[i * 4 + 2] / 255;
+      packed.pushSplat(p, s, q, 1, c);
+      if (PREENCHER && zMax > z * 1.1) {   // buraco atrás da silhueta: um splat maior no fundo
+        const j = iMax, jx = j % w, jy = (j / w) | 0;
+        const uj = (x + 0.5) / w * 2 - 1, vj = 1 - (y + 0.5) / h * 2;
+        p.set(uj * tanX * zMax, vj * tanY * zMax, -zMax); q.identity();
+        const rr = pxW * zMax * 1.5;
+        s.set(rr, rr, rr * 0.5);
+        c.r = cor.d[j * 4] / 255; c.g = cor.d[j * 4 + 1] / 255; c.b = cor.d[j * 4 + 2] / 255;
+        packed.pushSplat(p, s, q, 0.95, c);
+        extra++;
+      }
+    }
+  }
+  // Placa de fundo: tapa os buracos que abrem atrás das coisas finas (ripas, pés de mesa).
+  // A cada 3 px, um splat largo na profundidade mais longe da vizinhança, com a cor média do que é fundo ali.
+  const PASSO = 3, RJ = 5;
+  q.identity();
+  if (PLACA) for (let y = 1; y < h; y += PASSO) for (let x = 1; x < w; x += PASSO) {
+    let zf = 0;
+    for (let dy = -RJ; dy <= RJ; dy++) for (let dx = -RJ; dx <= RJ; dx++) {
+      const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+      const z = Z[yy * w + xx]; if (z > zf) zf = z;
+    }
+    if (zf < Z[y * w + x] * 1.08) continue;          // sem buraco possível aqui
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let dy = -RJ; dy <= RJ; dy++) for (let dx = -RJ; dx <= RJ; dx++) {
+      const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+      const j = yy * w + xx; if (Z[j] < zf * 0.93) continue;
+      r += cor.d[j * 4]; g += cor.d[j * 4 + 1]; b += cor.d[j * 4 + 2]; n++;
+    }
+    const u = (x + 0.5) / w * 2 - 1, v = 1 - (y + 0.5) / h * 2, zz = zf * 1.01;
+    p.set(u * tanX * zz, v * tanY * zz, -zz);
+    const rr = pxW * zz * PASSO * 0.9; s.set(rr, rr, rr * 0.3);
+    c.r = r / n / 255; c.g = g / n / 255; c.b = b / n / 255;
+    packed.pushSplat(p, s, q, 1, c); extra++;
+  }
+  return { packed, n: w * h + extra, ar };
+}
+
+function efeito(mesh) {
+  mesh.objectModifier = dyno.dynoBlock({ gsplat: dyno.Gsplat }, { gsplat: dyno.Gsplat }, ({ gsplat }) => {
+    const d = new dyno.Dyno({
+      inTypes: { gsplat: dyno.Gsplat, t: 'float', flat: 'float', plano: 'float', rel: 'float' },
+      outTypes: { gsplat: dyno.Gsplat },
+      globals: () => [dyno.unindent(`
+        float h1(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719))) * 43758.5453); }
+      `)],
+      statements: ({ inputs, outputs }) => dyno.unindentLines(`
+        ${outputs.gsplat} = ${inputs.gsplat};
+        vec3 c = ${inputs.gsplat}.center;
+        float prof = -c.z;
+        vec3 chato = c * (${inputs.plano} / prof);
+        // frente da onda: do perto pro longe
+        float frente = ${CENA.perto.toFixed(2)} - 0.6 + ${inputs.t} * 2.6;
+        float a = clamp((frente - prof) / 0.9, 0.0, 1.0);
+        a = a * a * (3.0 - 2.0 * a);
+        float inflar = a * (1.0 - ${inputs.flat});
+        float hh = h1(c);
+        // tremor leve no meio da passagem
+        vec3 tremor = vec3(sin(${inputs.rel}*3.0 + hh*40.0), cos(${inputs.rel}*2.3 + hh*31.0), 0.0) * 0.012 * prof * (inflar * (1.0 - inflar)) * 4.0;
+        ${outputs.gsplat}.center = mix(chato, c, inflar) + tremor;
+        ${outputs.gsplat}.scales = ${inputs.gsplat}.scales * mix(${inputs.plano} / prof, 1.0, inflar);
+        vec4 qq = ${inputs.gsplat}.quaternion; if (qq.w < 0.0) qq = -qq;
+        ${outputs.gsplat}.quaternion = normalize(mix(vec4(0.0, 0.0, 0.0, 1.0), qq, inflar));
+        float brilho = exp(-abs(prof - frente) * 2.4) * step(${inputs.t}, 4.5) * (1.0 - ${inputs.flat});
+        ${outputs.gsplat}.rgba.rgb += vec3(${CENA.luz.join(',')}) * brilho * 0.55;
+      `),
+    });
+    gsplat = d.apply({ gsplat, t: uT, flat: uFlat, plano: uPlano, rel: uRelogio }).gsplat;
+    return { gsplat };
+  });
+  mesh.updateGenerator();
+}
+
+// Poeira de luz (como as lâmpadas do varal)
+function poeira(n) {
+  const packed = new PackedSplats({ maxSplats: n });
+  const p = new THREE.Vector3(), s = new THREE.Vector3(), q = new THREE.Quaternion(), c = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const z = 1.8 + Math.random() * 6.5;
+    p.set((Math.random() * 2 - 1) * z * 0.5, (Math.random() * 2 - 1) * z * 0.55, -z);
+    const r = 0.004 + Math.random() * 0.01; s.set(r, r, r);
+    c.setRGB(1.0, 0.75 + Math.random() * 0.15, 0.45 + Math.random() * 0.2, THREE.LinearSRGBColorSpace);
+    packed.pushSplat(p, s, q, 0.5 + Math.random() * 0.5, c);
+  }
+  const m = new SplatMesh({ packedSplats: packed });
+  m.objectModifier = dyno.dynoBlock({ gsplat: dyno.Gsplat }, { gsplat: dyno.Gsplat }, ({ gsplat }) => {
+    const d = new dyno.Dyno({
+      inTypes: { gsplat: dyno.Gsplat, rel: 'float', flat: 'float' },
+      outTypes: { gsplat: dyno.Gsplat },
+      statements: ({ inputs, outputs }) => dyno.unindentLines(`
+        ${outputs.gsplat} = ${inputs.gsplat};
+        vec3 c = ${inputs.gsplat}.center;
+        float k = fract(sin(dot(c.xy, vec2(12.9,78.2))) * 437.5) * 6.283;
+        c.y += sin(${inputs.rel} * 0.35 + k) * 0.06;
+        c.x += cos(${inputs.rel} * 0.27 + k * 1.3) * 0.05;
+        ${outputs.gsplat}.center = c;
+        ${outputs.gsplat}.rgba.a *= (0.55 + 0.45 * sin(${inputs.rel} * 1.7 + k)) * (1.0 - ${inputs.flat});
+      `),
+    });
+    gsplat = d.apply({ gsplat, rel: uRelogio, flat: uFlat }).gsplat;
+    return { gsplat };
+  });
+  m.updateGenerator();
+  return m;
+}
+
+let malha, poe, pronto = false, tRevela = 0, revelando = false;
+let alvoFlat = 0, flat = 1;
+
+function tamanho() {
+  const r = janela.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height;
+  // se a tela for mais larga que a foto, fecha o fov pra não mostrar borda vazia
+  const arFoto = parseFloat(getComputedStyle(janela).getPropertyValue('--ar')) || 0.82;
+  if (camera.aspect > arFoto) {
+    const tanX = Math.tan(THREE.MathUtils.degToRad(CENA.fovY) / 2) * arFoto;
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanX / camera.aspect));
+  } else camera.fov = CENA.fovY;
+  camera.updateProjectionMatrix();
+}
+
+(async () => {
+  try {
+    const [cor, prof] = await Promise.all([pixels(CENA.cor), pixels(CENA.prof)]);
+    janela.style.setProperty('--ar', (cor.w / cor.h).toFixed(4));
+    const { packed, n } = montar(cor, prof);
+    malha = new SplatMesh({ packedSplats: packed });
+    scene.add(malha);
+    efeito(malha);
+    poe = poeira(innerWidth < 700 ? 500 : 1200);
+    scene.add(poe);
+    tamanho();
+    await malha.initialized;
+    renderer.render(scene, camera);
+    document.getElementById('carregando').remove();
+    pronto = true;
+    requestAnimationFrame(() => {
+      foto0.classList.add('some');
+      setTimeout(() => { revelando = true; status.textContent = 'Agora em 3D'; }, reduzido ? 0 : 650);
+    });
+    console.log('splats', n);
+  } catch (e) {
+    console.error(e);
+    document.getElementById('carregando').textContent = 'Seu navegador não abriu o 3D. Ficou a foto.';
+  }
+})();
+
+addEventListener('resize', tamanho);
+
+// mouse / dedo / giroscópio
+let mx = 0, my = 0, sx = 0, sy = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+let giroPedido = false;
+function giro(e) { if (e.gamma == null) return; mx = THREE.MathUtils.clamp(e.gamma / 25, -1, 1); my = THREE.MathUtils.clamp((e.beta - 45) / 25, -1, 1); }
+addEventListener('touchstart', () => {
+  if (giroPedido) return; giroPedido = true;
+  if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) {
+    DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') addEventListener('deviceorientation', giro); }).catch(() => {});
+  } else addEventListener('deviceorientation', giro);
+}, { passive: true });
+
+// rolagem
+let rol = 0;
+const caps = [...document.querySelectorAll('.cap')];
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { threshold: 0.45 });
+caps.forEach(c => io.observe(c));
+function progresso() {
+  const total = document.getElementById('capitulos').offsetHeight - innerHeight;
+  return THREE.MathUtils.clamp(scrollY / Math.max(1, total), 0, 1);
+}
+addEventListener('scroll', () => { document.getElementById('dica').style.opacity = scrollY > 40 ? 0 : 0.7; }, { passive: true });
+
+const btFlat = document.getElementById('btFlat');
+btFlat.addEventListener('click', () => {
+  const chato = btFlat.getAttribute('aria-pressed') !== 'true';
+  btFlat.setAttribute('aria-pressed', chato);
+  btFlat.textContent = chato ? 'Ver em 3D' : 'Ver como foto';
+  alvoFlat = chato ? 1 : 0;
+  status.textContent = chato ? 'Foto do Google' : 'Agora em 3D';
+});
+
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let ultimo = performance.now(), relogio = 0, inicioRev = 0;
+window.__estado = () => ({ tRevela, flat });
+renderer.setAnimationLoop(() => {
+  const agora = performance.now(), dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
+  if (!pronto) return;
+  relogio += dt; uRelogio.value = relogio;
+  if (revelando) { if (!inicioRev) inicioRev = agora; tRevela = reduzido ? 9 : (agora - inicioRev) / 1000; uT.value = tRevela; }
+  // flat vai a 0 assim que a revelação começa; depois segue o botão
+  const alvo = revelando ? alvoFlat : 1;
+  flat += (alvo - flat) * Math.min(1, dt * (reduzido ? 30 : 3.2));
+  uFlat.value = revelando && tRevela < 4.5 && alvoFlat === 0 ? 0 : flat;
+  if (revelando && tRevela < 4.5 && alvoFlat === 0) flat = 0;
+
+  // câmera: entra com a rolagem, parallax com mouse/giro, respiração leve
+  const p = ease(progresso());
+  const solto = THREE.MathUtils.clamp((tRevela - 2.2) / 1.5, 0, 1) * (1 - flat);
+  sx += (mx - sx) * Math.min(1, dt * 4); sy += (my - sy) * Math.min(1, dt * 4);
+  const resp = reduzido ? 0 : Math.sin(relogio * 0.5) * 0.03;
+  const par = CENA.parallax * solto * (1 - p * 0.4);
+  camera.position.set(sx * par + resp * solto, -sy * par * 0.7, -p * CENA.entrar * solto);
+  camera.lookAt(sx * par * 0.25, -sy * par * 0.15 + p * 0.05, -6);
+  camera.rotation.z = sx * 0.012 * solto;
+
+  if (revelando) foto0.style.opacity = Math.min(1, Math.max(0, (flat - 0.75) / 0.2)).toFixed(3);
+  malha.updateVersion(); poe.updateVersion();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
