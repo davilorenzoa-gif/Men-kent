@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrine sob holofote</title>
+<meta name="claude:search" content="Vitrine escura de joalheria em nichos: cada anel acende o holofote quando entra na tela e apaga quando a rolagem volta, e a borda brilha perto do cursor. Demonstração de efeito de rolagem só com CSS, com reserva em JavaScript.">
+<!--
+  EFEITO: vitrine escura em nichos; cada nicho acende o holofote quando entra na tela
+  e apaga quando sai (ida E volta), e a luz das bordas segue o dedo/mouse.
+  De onde veio: tendência "Luxury shopping in 2026" (TikTok @ab.sitelab, OBSIDIA,
+  25/11/2026) + "cursor spotlight" (tutorial @saraevuploads, 30/11/2026).
+  TÉCNICA NOVA: CSS scroll-TRIGGERED animations (Chrome 145+): timeline-trigger +
+  animation-trigger. Diferente do scroll-DRIVEN (animation-timeline), aqui a rolagem
+  só DISPARA uma animação com tempo próprio (0,9 s), tocando pra frente ao entrar e
+  pra trás ao sair. Sem JS. Quem não tem suporte cai no IntersectionObserver lá embaixo.
+  TROQUE AQUI: o array PECAS no fim (nome, cor) e, num site real, o <svg> pela foto recortada.
+-->
+<style>
+  :root{--bg:#0d0b0c;--ink:#efe6dc;--mute:#8d8379;--ouro:#c9a46a}
+  *{box-sizing:border-box;margin:0}
+  html{overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif}
+  body{min-height:100vh}
+  header{height:92vh;display:grid;place-content:center;text-align:center;gap:1rem;padding:2rem}
+  header small{font:500 .72rem/1 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro)}
+  header h1{font-weight:400;font-size:clamp(2.6rem,8vw,6.5rem);line-height:.95;letter-spacing:-.02em}
+  header h1 em{color:var(--ouro)}
+  header p{color:var(--mute);font-size:1.15rem}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(12px,2vw,24px);padding:0 clamp(16px,4vw,64px) 30vh;max-width:1400px;margin:auto}
+
+  /* ---------- o nicho ---------- */
+  .nicho{position:relative;aspect-ratio:3/4.2;border-radius:6px;overflow:hidden;
+    background:linear-gradient(#141112,#0a0809);isolation:isolate;
+    --mx:50%;--my:30%}
+  /* borda que acende perto do cursor (cursor spotlight) */
+  .nicho::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:3;pointer-events:none;
+    background:radial-gradient(240px circle at var(--mx) var(--my),rgba(201,164,106,.75),transparent 60%),rgba(255,255,255,.06);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .cone{position:absolute;left:50%;top:-6%;width:120%;height:85%;translate:-50% 0;z-index:0;pointer-events:none;
+    background:conic-gradient(from 0deg at 50% 0,transparent 156deg,rgba(255,236,205,.10) 166deg,rgba(255,236,205,.30) 175deg,rgba(255,240,215,.42) 180deg,rgba(255,236,205,.30) 185deg,rgba(255,236,205,.10) 194deg,transparent 204deg);
+    filter:blur(10px);mix-blend-mode:screen;transform-origin:50% 0;opacity:0;scale:1 .2}
+  .lampada{position:absolute;left:50%;top:0;width:34%;height:6px;translate:-50% 0;border-radius:0 0 8px 8px;background:#2a2421;z-index:2}
+  .lampada::after{content:"";position:absolute;inset:2px 10%;border-radius:4px;background:#fff6e4;box-shadow:0 0 18px 6px rgba(255,230,190,.55);opacity:0;transition:opacity .2s}
+  .chao{position:absolute;left:50%;bottom:22%;width:62%;height:16%;translate:-50% 0;border-radius:50%;z-index:0;
+    background:radial-gradient(closest-side,rgba(255,232,196,.28),transparent);opacity:0}
+  .peca{position:absolute;left:50%;bottom:27%;width:46%;translate:-50% 0;z-index:1;filter:brightness(.18) saturate(.3);transform:translateY(8%)}
+  .rotulo{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem 1.2rem;z-index:2;opacity:0;transform:translateY(10px)}
+  .rotulo b{display:block;font-weight:400;font-size:1.5rem}
+  .rotulo span{font:500 .68rem/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+
+  /* ---------- a coreografia (mesma pra CSS e pro fallback) ---------- */
+  @keyframes cone{0%{opacity:0;scale:1 .2}35%{opacity:1}100%{opacity:1;scale:1 1}}
+  @keyframes chao{0%,30%{opacity:0}100%{opacity:1}}
+  @keyframes peca{0%,15%{filter:brightness(.18) saturate(.3);transform:translateY(8%)}100%{filter:brightness(1) saturate(1);transform:translateY(0)}}
+  @keyframes rotulo{0%,55%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+  @keyframes acende{0%{opacity:0}8%{opacity:1}12%{opacity:.3}18%,100%{opacity:1}} /* a lâmpada pisca uma vez */
+
+  /* 1) Navegador novo: gatilho de rolagem em CSS puro */
+  @supports (timeline-trigger: --t view()) {
+    .nicho{
+      /* ativa quando o nicho entra 35% na tela; só "desativa" quando sai inteiro */
+      timeline-trigger:--luz view() entry 35% exit 100%;
+      trigger-scope:--luz;
+    }
+    .nicho .cone  {animation:cone   .9s cubic-bezier(.2,.7,.1,1) both;animation-trigger:--luz play-forwards play-backwards}
+    .nicho .chao  {animation:chao   .9s ease-out both;            animation-trigger:--luz play-forwards play-backwards}
+    .nicho .peca  {animation:peca   .9s cubic-bezier(.2,.7,.1,1) both;animation-trigger:--luz play-forwards play-backwards}
+    .nicho .rotulo{animation:rotulo .9s ease-out both;            animation-trigger:--luz play-forwards play-backwards}
+    .nicho .lampada::after{animation:acende .9s linear both;      animation-trigger:--luz play-forwards play-backwards}
+  }
+  /* 2) Fallback (Safari/Firefox hoje): o JS põe/tira .ligado e toca a mesma animação */
+  .fb .nicho .cone,.fb .nicho .chao,.fb .nicho .peca,.fb .nicho .rotulo,.fb .nicho .lampada::after{animation-duration:.9s;animation-fill-mode:both;animation-play-state:paused}
+  .fb .nicho .cone{animation-name:cone;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
+  .fb .nicho .chao{animation-name:chao}
+  .fb .nicho .peca{animation-name:peca;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
+  .fb .nicho .rotulo{animation-name:rotulo}
+  .fb .nicho .lampada::after{animation-name:acende;animation-timing-function:linear}
+
+  @media (prefers-reduced-motion:reduce){
+    .nicho *,.nicho .lampada::after{animation:none!important;opacity:1!important;filter:none!important;transform:none!important;scale:1!important}
+  }
+  footer{padding:3rem 1rem 4rem;text-align:center;color:var(--mute);font:400 .8rem/1.6 system-ui,sans-serif}
+  footer code{color:var(--ouro)}
+</style>
+</head>
+<body>
+<header>
+  <small>Coleção Noite</small>
+  <h1>Pequenas luzes,<br><em>uma de cada vez.</em></h1>
+  <p>Role: cada peça acende quando chega. Volte: ela apaga.</p>
+</header>
+<main class="grade" id="grade"></main>
+<footer>Gatilho: <code id="modo">…</code> · efeito de estudo da GuDev</footer>
+
+<script>
+// TROQUE AQUI: peças da vitrine
+const PECAS=[
+  {nome:"Abismo",tipo:"Anel · safira",cor:"#2848b8"},
+  {nome:"Sol Negro",tipo:"Anel · ônix e ouro",cor:"#1a1a1a",aro:"#d4ad62"},
+  {nome:"Brasa",tipo:"Anel · rubi",cor:"#b3122e"},
+  {nome:"Mata",tipo:"Anel · esmeralda",cor:"#0e8a4f"},
+  {nome:"Gelo",tipo:"Anel · diamante",cor:"#dfe9f2"},
+  {nome:"Pôr do sol",tipo:"Anel · citrino",cor:"#e39a1c"},
+];
+const gema=(c,aro="#d9b779")=>`<svg viewBox="0 0 100 100" aria-hidden="true">
+  <ellipse cx="50" cy="74" rx="30" ry="14" fill="none" stroke="${aro}" stroke-width="6"/>
+  <ellipse cx="50" cy="71" rx="30" ry="14" fill="none" stroke="#fff6" stroke-width="1.2"/>
+  <path d="M30 40 L40 28 H60 L70 40 L50 66 Z" fill="${c}"/>
+  <path d="M30 40 H70 L50 66 Z" fill="#0004"/><path d="M40 28 L50 40 L60 28 Z" fill="#fff5"/>
+  <path d="M30 40 L40 28 L50 40 Z" fill="#fff2"/><path d="M42 31 L46 31 L44 36Z" fill="#fff"/></svg>`;
+const g=document.getElementById('grade');
+g.innerHTML=PECAS.concat(PECAS).map(p=>`<article class="nicho"><div class="lampada"></div><div class="cone"></div><div class="chao"></div>
+  <div class="peca">${gema(p.cor,p.aro)}</div><div class="rotulo"><b>${p.nome}</b><span>${p.tipo}</span></div></article>`).join('');
+
+// luz da borda segue o ponteiro (uma escuta só, na grade)
+g.addEventListener('pointermove',e=>{
+  for(const n of g.children){const r=n.getBoundingClientRect();
+    n.style.setProperty('--mx',(e.clientX-r.left)+'px');n.style.setProperty('--my',(e.clientY-r.top)+'px');}
+},{passive:true});
+
+// fallback: sem timeline-trigger, o IntersectionObserver faz o mesmo (ida e volta)
+const temCSS=CSS.supports('timeline-trigger','--t view()');
+document.getElementById('modo').textContent=temCSS?'CSS puro (timeline-trigger)':'fallback IntersectionObserver';
+if(!temCSS){
+  document.documentElement.classList.add('fb');
+  const tocar=(n,frente)=>n.getAnimations({subtree:true}).forEach(a=>{a.playbackRate=frente?1:-1;a.play();});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const n=e.target;
+    if(e.isIntersecting&&e.intersectionRatio>=.35&&!n.classList.contains('ligado')){n.classList.add('ligado');tocar(n,true);}
+    else if(!e.isIntersecting&&n.classList.contains('ligado')){n.classList.remove('ligado');tocar(n,false);}
+  }),{threshold:[0,.35]});
+  [...g.children].forEach(n=>io.observe(n));
+}
+</script>
+</body>
+</html>
