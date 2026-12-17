@@ -139,7 +139,7 @@
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8mm}
 .tapiocas .abre{height:calc(48mm + var(--f)*22mm)}
 .doces .conteudo{display:grid;grid-template-columns:78mm minmax(0,1fr);gap:8mm;align-items:center}
-.doces .abre{aspect-ratio:3/4;margin:0;position:relative}
+.doces .abre{aspect-ratio:1830/2708;margin:0;position:relative}
 .doces .lin{padding:calc(2mm + var(--f)*3.4mm) 0}
 .doces .lin b{font-size:13pt}
 .doces .lin .d{font-size:9pt}
@@ -182,6 +182,15 @@
 .costas .chamada em{font-style:normal;color:var(--banana)}
 .costas .unidades{top:206mm}
 .costas .slogan{position:absolute;left:0;right:0;top:252mm;text-align:center;font:400 22pt/1 "Yellowtail",cursive;color:#FF8FC4;transform:rotate(-2deg)}
+/* v2.8 */
+.tab .fotos.tres img{width:min(calc(14mm + var(--f)*5mm),22mm);height:min(calc(14mm + var(--f)*5mm),22mm)}
+.tab .fotos.tres img+img{margin-left:-6mm}
+.lin .tag{display:inline-block;vertical-align:.15em;margin-left:1.4mm;padding:.5mm 1.8mm;border-radius:9mm;background:#C8102E;color:#fff;font:800 7.2pt/1.2 var(--t);text-transform:uppercase;letter-spacing:.05em}
+.bebidas .ms-grade{display:grid;grid-template-columns:minmax(0,1fr) min(calc(26mm + var(--f)*8mm),36mm);gap:3mm;align-items:center}
+.bebidas .ms-grade .ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4mm;display:block}
+.caldos .esc-foto{position:relative;margin-top:calc(2mm + var(--f)*3mm);height:calc(28mm + var(--f)*14mm);border-radius:4mm;overflow:hidden}
+.caldos .esc-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.caldos .esc-foto .legenda{left:2.4mm;bottom:2.4mm}
 /* contracapa: QR do Instagram */
 .costas .qrs{position:absolute;left:0;right:0;top:262mm;display:flex;justify-content:center;gap:10mm}
 .costas .qr{display:flex;align-items:center;gap:3.5mm;background:#fff;border-radius:3mm;padding:2.2mm 4mm 2.2mm 2.2mm;color:#2b0a33}
@@ -211,7 +220,7 @@ var UN;
 function rodape(n){ return '<footer class="rodape"><div class="txt">'+UN.map(function(l){ return '<span><b>'+l.tipo+'</b>'+l.endereco+'</span>'; }).join('')+
   '<span>@curtapecai</span><span class="num">'+String(n).padStart(2,'0')+'</span></div></footer>'; }
 function pagina(cls,dentro,n){ return '<section class="pg '+cls+'"><svg class="palmas" aria-hidden="true"></svg><div class="folha">'+dentro+(n?rodape(n):'')+'</div></section>'; }
-function lin(i,desc){ return '<div class="lin"><b>'+esc(i.nome)+'</b>'+preco(i.preco,'v')+(i.desc||desc?'<span class="d">'+esc(i.desc||desc)+'</span>':'')+'</div>'; }
+function lin(i,desc){ return '<div class="lin"><b>'+esc(i.nome)+(i.tag?' <span class="tag">'+esc(i.tag)+'</span>':'')+'</b>'+preco(i.preco,'v')+(i.desc||desc?'<span class="d">'+esc(i.desc||desc)+'</span>':'')+'</div>'; }
 function colunas(itens,n){ var k=Math.ceil(itens.length/n), out=[]; for(var c=0;c<n;c++) out.push(itens.slice(c*k,(c+1)*k)); return out; }
 function lista(itens,n){ return '<div class="lista" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+colunas(itens,n).map(function(c){ return '<div>'+c.map(function(i){return lin(i);}).join('')+'</div>'; }).join('')+'</div>'; }
 function sec(t,x){ return '<h2 class="sec">'+t+(x?' <small>'+x+'</small>':'')+'</h2>'; }
@@ -245,7 +254,7 @@ function render(D){
         M.tamanhos.map(function(t,k){ var h=[311,432,539][k]; return '<div class="cab"><img class="copo-real" src="'+arq('img/copo-'+t.letra.toLowerCase()+'.webp')+'" alt="Copo '+t.nome+'" style="height:calc(var(--hc) * '+(h/539).toFixed(3)+')"><b>'+t.letra+'</b><span>'+t.ml+' ml</span></div>'; }).join('')+
         M.linhas.map(function(l){
           var fotos=l.fotos.length? l.fotos.map(function(f){ return '<img src="'+foto(f)+'" alt="">'; }).join('') : mousse.map(function(m){ return '<img src="'+comp(m.nome)+'" alt="">'; }).join('');
-          return '<div class="linha"><div class="nome"><div class="fotos">'+fotos+'</div><div><h3>'+l.nome+'</h3><p>'+l.opcao+'</p></div></div>'+
+          return '<div class="linha"><div class="nome"><div class="fotos'+(l.fotos.length>2?' tres':'')+'">'+fotos+'</div><div><h3>'+l.nome+'</h3><p>'+l.opcao+'</p></div></div>'+
             l.precos.map(function(p){ return '<div class="preco">'+preco(p)+'</div>'; }).join('')+'</div>';
         }).join('')+
       '</div>'+
@@ -256,7 +265,7 @@ function render(D){
           '<div class="mini">'+ic({nome:'Banana'},1)+'<span class="ou">+</span>'+ic({nome:'Granola'},1)+'<span class="ou">ou</span>'+ic({nome:'Sucrilhos'},1)+'</div>'+
         '</div></div>'+
         '<div class="caixa mais"><span class="etiqueta"><span class="n">4</span>Quer mais?</span>'+
-          '<p>Turbine com complementos: veja as fotos e os preços na página ao lado. Cada um soma ao valor do açaí.</p>'+
+          '<p>Turbine com complementos: veja as fotos e os preços na página ao lado.</p>'+
           '<div class="mini">'+['Morango','Nutella','Leite em pó','Leite condensado'].map(function(x){ return ic({nome:x},1); }).join('')+'</div>'+
         '</div>'+
       '</div>'+
@@ -303,7 +312,7 @@ function render(D){
 
   /* 8 · pra levar */
   var L=D.pra_levar, pote=L[2];
-  n++; P.push(pagina('t-acai levar', topo('Pra levar e <em>dividir em casa</em>')+
+  n++; P.push(pagina('t-acai levar', topo('Pra levar ou <em>dividir com a galera</em>')+
     '<div class="conteudo"><div class="hz">'+hc(L[0])+hc(L[1])+'</div>'+
       '<div class="potes">'+
         '<div class="bloco"><h3 style="font:900 15pt/1 var(--t);font-stretch:74%;text-transform:uppercase">'+pote.nome+'</h3>'+
@@ -346,7 +355,7 @@ function render(D){
   n++; P.push(pagina('t-laranja caldos', topo('Caldos e <em>lanches</em>')+
     '<div class="conteudo"><div class="abre"><img src="'+foto('caldo-concha')+'" alt=""></div>'+sec('Caldos')+lista(D.caldos,2)+
       '<div style="height:calc(3mm + var(--f)*5mm)"></div>'+
-      '<div class="duas"><div>'+sec('Escondidinho')+lista(D.escondidinho,1)+'</div><div>'+sec('Lanche natural')+lista(D.lanche_natural,1)+'</div></div>'+
+      '<div class="duas"><div>'+sec('Escondidinho')+lista(D.escondidinho,1)+'</div><div>'+sec('Lanche natural')+lista(D.lanche_natural,1)+'<div class="esc-foto"><img src="'+foto('escondidinho')+'" alt="Escondidinho"><span class="legenda">Escondidinho</span></div></div></div>'+
     '</div>', n));
 
   /* 13 · salgados e batatas */
@@ -360,7 +369,7 @@ function render(D){
   var MS=D.milkshakes;
   n++; P.push(pagina('t-uva bebidas', topo('<em>Bebidas</em>','Milk-shakes, sucos naturais, refrigerantes e cervejas.')+
     '<div class="conteudo duas"><div class="col">'+
-      '<div class="caixa">'+sec('Milk-shake',MS.medida)+lista(MS.itens,1)+'</div>'+
+      '<div class="caixa">'+sec('Milk-shake',MS.medida)+'<div class="ms-grade">'+lista(MS.itens,1)+'<div class="ph"><img src="'+foto(MS.foto)+'" alt="Milk-shake"></div></div></div>'+
       '<div class="ms"><div class="ph"><img src="'+foto(MS.mais_sabor.foto)+'" alt="'+MS.mais_sabor.nome+'"></div>'+
       '<div class="info"><h3>'+MS.mais_sabor.nome+'</h3>'+preco(MS.mais_sabor.preco)+'</div></div>'+
       '<div class="sacola"><div class="ph"><img src="'+foto(D.sacola.foto)+'" alt=""></div><div><h3>'+D.sacola.nome+'</h3><p>Pra levar o seu pedido.</p>'+preco(D.sacola.preco)+'</div></div>'+

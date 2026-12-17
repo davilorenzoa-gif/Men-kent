@@ -15,8 +15,12 @@ css = open(os.path.join(raiz, 'impresso.css'), encoding='utf-8').read()
 css = re.sub(r'url\((fontes/[^)]+)\)', lambda m: 'url(' + uri(open(os.path.join(raiz, m.group(1)), 'rb').read(), 'font/woff2') + ')', css)
 html = html.replace('<link rel="stylesheet" href="impresso.css">', '<style>' + css + '</style>')
 arq = {}
+html_fonte = open(os.path.join(raiz, 'cardapio.html'), encoding='utf-8').read()
+dados_fonte = open(os.path.join(raiz, 'dados/cardapio.json'), encoding='utf-8').read()
 for f in sorted(os.listdir(os.path.join(raiz, 'img/fotos'))):
     if f.startswith(('f-salgados-mesa', 'f-tigela-morango', 'g-pote')): continue  # sem uso (o 2 L usa img/pote-2l.webp)
+    nome = f.rsplit('.', 1)[0]
+    if ("'" + nome + "'") not in html_fonte and ('"' + nome + '"') not in dados_fonte: continue  # foto que nenhuma página usa
     lado = 820 if f.startswith(('f-barca', 'loja', 'f-copo-morango', 'f-banana-split')) else 500
     arq['img/fotos/' + f] = img('img/fotos/' + f, lado, 60)
 for f in sorted(os.listdir(os.path.join(raiz, 'img/comp'))):
