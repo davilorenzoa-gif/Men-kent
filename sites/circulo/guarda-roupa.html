@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CÍRCULO · Guarda-roupa dos membros</title>
+<meta name="claude:search" content="Segunda página do clube: uma arara de latão com camisas em cabides de madeira, simuladas como tecido em 3D. Rolar passa pelas peças e cada uma mostra do que é feita: fibra, trama, peso e cuidado. Visual claro, editorial, tom de linho.">
+<meta name="description" content="O guarda-roupa do CÍRCULO: camisas no cabide e do que cada uma é feita. Conceito da GuDev.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efe9df">
+<style>
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";font-style:italic;src:url(fonts/newsreader-italic-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--bg:#efe9df;--ink:#1d1b18;--mute:#6f675b;--terra:#8a5a3c;--linha:rgba(29,27,24,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--bg)}
+body{font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.topo{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,48px)}
+.marca{font:400 22px/1 "Newsreader",serif;letter-spacing:.28em;text-decoration:none}
+.topo nav{display:flex;gap:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.topo nav a{text-decoration:none}
+main{position:relative;z-index:2;pointer-events:none}
+main a{pointer-events:auto}
+.heroi{height:100svh;display:grid;align-content:end;padding:0 clamp(18px,4vw,48px) 8vh}
+.sobre{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+h1{font:300 clamp(58px,11vw,170px)/.86 "Newsreader",serif;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:300}
+.heroi p{max-width:430px;margin-top:20px;color:var(--mute);font-size:17px}
+#arara{height:560vh}
+.etiqueta{position:fixed;right:clamp(18px,5vw,72px);top:50%;transform:translateY(-50%);z-index:3;width:min(360px,36vw);opacity:0;transition:opacity .5s;pointer-events:none}
+.etiqueta.on{opacity:1}
+.etiqueta .num{font-size:12px;letter-spacing:.3em;color:var(--terra)}
+.etiqueta h2{font:300 clamp(40px,4.4vw,64px)/.95 "Newsreader",serif;letter-spacing:-.02em;margin:12px 0}
+.etiqueta h2 em{font-style:italic}
+.etiqueta p.d{color:var(--mute)}
+.etiqueta dl{margin-top:20px;border-top:1px solid var(--linha)}
+.etiqueta dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.etiqueta dt{color:var(--mute);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+.etiqueta .l{display:block;overflow:hidden}
+.etiqueta .l>span{display:block;transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+.etiqueta.vem .l>span{transform:none}
+.libera{position:fixed;left:clamp(18px,4vw,48px);bottom:clamp(20px,5vh,48px);z-index:3;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);opacity:0;transition:opacity .5s}
+.libera.on{opacity:1}
+.libera b{color:var(--ink);font-weight:500}
+.bloco{position:relative;background:var(--bg);padding:clamp(80px,14vh,160px) clamp(18px,4vw,48px)}
+.bloco:before{content:"";position:absolute;left:0;right:0;top:-24vh;height:24vh;background:linear-gradient(rgba(239,233,223,0),var(--bg));pointer-events:none}
+.bloco h3{font:300 clamp(44px,7vw,110px)/.92 "Newsreader",serif;letter-spacing:-.02em;max-width:13ch}
+.bloco h3 em{font-style:italic}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(44px,7vh,80px);border-top:1px solid var(--linha)}
+.tres div{padding-top:22px}
+.tres h4{font:400 26px/1.1 "Newsreader",serif;margin-bottom:8px}
+.tres p{color:var(--mute)}
+.fim{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(50px,8vh,90px)}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:18px 26px;border:1px solid var(--ink);text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn.cheio,.btn:hover{background:var(--ink);color:var(--bg)}
+.rodape{padding:36px clamp(18px,4vw,48px) 46px;border-top:1px solid var(--linha);color:var(--mute);font-size:13px;background:var(--bg);position:relative}
+.cortina{position:fixed;inset:0;z-index:50;background:#efe9df;pointer-events:none}
+.cortina.escura{background:#0b0a09;transform:translateY(100%)}
+@media (max-width:760px){
+  .etiqueta{top:auto;bottom:18px;transform:none;left:18px;right:18px;width:auto;background:rgba(239,233,223,.92);padding:16px 16px 6px;backdrop-filter:blur(6px)}
+  .etiqueta h2{font-size:34px;margin:6px 0}
+  .etiqueta p.d{font-size:14px}
+  .etiqueta dl{margin-top:10px}
+  .etiqueta dl div{grid-template-columns:78px minmax(0,1fr);padding:6px 0;font-size:13px}
+  .etiqueta dl div:nth-child(n+4){display:none}
+  .libera{display:none}
+  .tres{grid-template-columns:minmax(0,1fr)}
+  .topo nav a:first-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){.etiqueta .l>span{transition:none}}
+</style>
+</head>
+<body>
+<div class="cortina" id="cortinaEntra"></div>
+<canvas id="cena" aria-label="Arara com camisas em cabides: role para passar pelas peças"></canvas>
+<header class="topo">
+  <a class="marca" href="index.html" data-volta>CÍRCULO</a>
+  <nav><a href="#tecidos">Os tecidos</a><a href="index.html" data-volta>Garagem</a></nav>
+</header>
+<main>
+  <section class="heroi">
+    <p class="sobre">Guarda-roupa dos membros</p>
+    <h1>Do que a<br>roupa é <em>feita</em></h1>
+    <p>Cada carro da garagem libera peças desta arara. Role e passe pelos cabides: cada camisa conta o próprio tecido.</p>
+  </section>
+  <section id="arara" aria-label="Arara de camisas"></section>
+  <section class="bloco" id="tecidos">
+    <h3>Tecido bom se reconhece <em>no toque.</em></h3>
+    <div class="tres">
+      <div><h4>Fibra longa</h4><p>Quanto mais longa a fibra do algodão, mais liso o fio e menos bolinha com o tempo.</p></div>
+      <div><h4>Trama</h4><p>O jeito de cruzar os fios muda tudo: tela respira, sarja cai melhor, piquet ganha relevo.</p></div>
+      <div><h4>Gramatura</h4><p>Gramas por metro quadrado. Leve para o verão de São Paulo, encorpado para a noite de inverno.</p></div>
+    </div>
+    <div class="fim">
+      <a class="btn cheio" id="pedir" href="#" target="_blank" rel="noopener">Reservar peças pelo WhatsApp →</a>
+      <a class="btn" href="index.html" data-volta>← Voltar para a garagem</a>
+    </div>
+  </section>
+  <footer class="rodape">CÍRCULO é um conceito da GuDev. Coleção, peças e textos ilustrativos; não é uma loja real. As camisas são desenhadas e simuladas em código.</footer>
+</main>
+<aside class="etiqueta" id="etq" aria-live="polite">
+  <div class="num" id="eNum">01 / 05</div>
+  <h2 id="eNome"></h2>
+  <p class="d" id="eTxt"></p>
+  <dl id="eDados"></dl>
+</aside>
+<p class="libera" id="libera">Liberada com <b id="lCarro">a Ferrari 458</b></p>
+<div class="cortina escura" id="cortinaSai"></div>
+<script src="js/roupas.js" defer></script>
+</body>
+</html>

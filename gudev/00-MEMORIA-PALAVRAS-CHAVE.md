@@ -920,3 +920,7 @@ Edit novo pra irmã do Davi: `Vídeos Davi/2026-12-katseye-gabriela/v3/velocity.
 ## 17/12/2026: Pesquisa no GitHub de 3D de carros e roupas
 Palavras: MCP 3D, Sketchfab MCP, modelscout, Kiln, three-live, Blender skills, sculta, configurador de carro, configurador de roupa, camiseta 3D, t-shirt customizer, tecido, sheen, pintura de carro, clearcoat, Khronos sample assets, CarConcept, provador virtual, virtual try-on.
 Relatório no `gudev/14`, seção "Pesquisa no GitHub: 3D de carros e roupas". Nada instalado. Carros CC BY no Sketchfab: Porsche 930 Turbo e BMW M3 E30; Countach e 240Z são NC (não usar). Provador virtual precisa de GPU.
+
+## 17/12/2026: CÍRCULO (clube de carros e roupas, 2 páginas)
+Palavras: clube privado, clube de carros, círculo de carros, anel que gira, Ferrari 458, CarConcept, Fusca, realismo, carro irreal, softbox, Reflector, piso espelhado, AgX, guarda-roupa, camisas no cabide, arara, tecido Verlet, simulação de pano, trama em código, sheen.
+`sites/circulo/` (README com tudo). O Davi achou a 1ª Ferrari "muito irreal": a receita de realismo virou lição no `gudev/05`. Artifact: https://claude.ai/artifact/MbtADStDrmzsp6R4KDyUsL
