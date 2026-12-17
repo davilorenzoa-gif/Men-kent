@@ -3,7 +3,8 @@
 Uso: velocity.py <raiz> prep | render t0 t1 saida
 Receita: corte na batida; curva de velocidade com 0,15x em cima de cada batida e rápido entre elas
 (média 1x por batida); câmera lenta interpolada; keyframe na batida (100%) e no meio entre batidas
-(zoom 130%, empurrão e rotação), com suavização quadrática; flash/prisma/brilho/tremida no corte.
+(zoom 130%, empurrão e rotação), com suavização quadrática.
+Um acelerão a cada 2 batidas; sem interpolador (quadros reais misturados); flash/prisma/brilho/tremida no corte.
 """
 import sys, os, subprocess, math, numpy as np, cv2
 R = sys.argv[1]; MODO = sys.argv[2]
@@ -14,12 +15,14 @@ sys.argv = _argv
 cor, halacao, aberracao, grao, VIN = NS['cor'], NS['halacao'], NS['aberracao'], NS['grao'], NS['VIN']
 
 W, H, FPS = 1080, 1920, 30
-P = 60 / 146; B = lambda k: 0.205 + k * P
+P = 60 / 146; B = lambda k: 0.228 + k * P   # fase medida neste arquivo de som (onsets)
 RATE = 1.112                    # a performance está 1,112x mais lenta
-FB = 240                        # quadros interpolados por segundo (tempo da performance)
+FB = 60                         # quadros reais da performance (sem interpolador: nada de fantasma)
 CW = 608                        # recorte 9:16 do 1080p
 FIM_V = 647 / FPS               # depois disso entra o final em neon da v2
-LO, HI = 0.15, 1.85             # velocidade na batida / no meio (média 1x)
+LO = 0.38                       # lento na batida de acento
+HI = LO + (1 - LO) / 0.375       # pico no meio (forma sen^4, média 1x)
+PER = 2                         # um acelerão a cada 2 batidas (o Davi achou 1 por batida demais)
 PRETO = (2.40, 2.55)            # o silêncio antes do drop
 
 # (batida inicial, seg. na performance, centro x, período em batidas, zoom, rotação, transição de entrada)
@@ -36,23 +39,23 @@ SEG = [
     (35, 94.0, .55, 1, .30, 0, 'prisma'),
     (39, 200.0, .45, 1, .30, 8, 'flash'),
     (43, 89.0, .55, 1, .30, 8, 'tremida'),
-    (47, 207.6, .55, 1, .24, 6, 'brilho'),
+    (47, 208.4, .55, 1, .24, 6, 'brilho'),
 ]
 if os.path.exists(os.path.join(R, 'seg_velocity.py')):
     exec(open(os.path.join(R, 'seg_velocity.py')).read())
 
 
 def limites(i):
-    a = max(0.0, B(SEG[i][0])); b = B(SEG[i + 1][0]) if i + 1 < len(SEG) else FIM_V
+    a = 0.0 if i == 0 else B(SEG[i][0]); b = B(SEG[i + 1][0]) if i + 1 < len(SEG) else FIM_V
     return a, b
 
 
 def fase(t, per):
-    return ((t - B(0)) / (P * per)) % 1.0
+    return ((t - B(1)) / (P * PER)) % 1.0
 
 
 def vel(t, per):
-    return LO + (HI - LO) * math.sin(math.pi * fase(t, per)) ** 2
+    return LO + (HI - LO) * math.sin(math.pi * fase(t, per)) ** 4
 
 
 def curva(i):
@@ -88,7 +91,7 @@ def prep(sel=None):
         qs = limpa.trecho(s0 - 0.05, span + 0.05, fps=60)
         x = int(min(max(cx * 1920 - CW / 2, 0), 1920 - CW))
         enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{CW}x1080', '-r', '60', '-i', '-',
-                                '-vf', f'minterpolate=fps={FB}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1', '-q:v', '2',
+                                '-q:v', '2',
                                 os.path.join(d, '%05d.jpg')], stdin=subprocess.PIPE)
         for q in qs: enc.stdin.write(np.ascontiguousarray(q[:, x:x + CW]).tobytes())
         enc.stdin.close(); enc.wait()
@@ -113,6 +116,9 @@ class Fonte:
     def media(self, s_ini, s_fim):
         """motion blur: média dos quadros interpolados dentro da janela do obturador"""
         k0 = (s_ini - self.s0) * FB; k1 = (s_fim - self.s0) * FB
+        if k1 - k0 < 1.0:
+            f = math.floor(k1); w = k1 - f
+            return self.q(f) * (1 - w) + self.q(f + 1) * w
         ks = np.unique(np.round(np.linspace(k0, k1, max(1, min(14, int(abs(k1 - k0)) + 1)))).astype(int))
         acc = None
         for k in ks:
@@ -133,7 +139,7 @@ def pulso(f):
 def transformar(im, t, i):
     b0, s0, cx, per, Z, ROT, tr = SEG[i]
     f = fase(t, per); g = pulso(f)
-    n = int(math.floor((t - B(0)) / (P * per)))          # índice da batida: alterna o lado
+    n = int(math.floor((t - B(1)) / (P * PER)))          # índice da batida: alterna o lado
     lado = 1 if n % 2 == 0 else -1
     z = 1.04 + Z * g
     rot = ROT * g * lado
@@ -195,7 +201,7 @@ def render(t_ini, t_fim, saida):
             M = np.float32([[1, 0, 34 * k * (1 if j % 2 else -1)], [0, 1, 22 * k * (1 if j % 3 else -1)]])
             img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT); ca = max(ca, 1 + 6 * k)
         # brilho que pulsa na batida (no instante lento)
-        img = brilho_forte(img, 0.18 * (1 - g))
+        img = brilho_forte(img, 0.12 * (1 - g))
         img = cor(np.clip(img, 0, 1))
         img = halacao(img)
         img = aberracao(img, ca)
