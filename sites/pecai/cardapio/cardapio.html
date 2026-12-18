@@ -188,8 +188,8 @@
 .lin .tag{display:inline-block;vertical-align:.15em;margin-left:1.4mm;padding:.5mm 1.8mm;border-radius:9mm;background:#C8102E;color:#fff;font:800 7.2pt/1.2 var(--t);text-transform:uppercase;letter-spacing:.05em}
 .bebidas .ms-grade{display:grid;grid-template-columns:minmax(0,1fr) min(calc(26mm + var(--f)*8mm),36mm);gap:3mm;align-items:center}
 .bebidas .ms-grade .ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4mm;display:block}
-.caldos .esc-foto{position:relative;margin-top:calc(2mm + var(--f)*3mm);height:calc(28mm + var(--f)*14mm);border-radius:4mm;overflow:hidden}
-.caldos .esc-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.caldos .esc-foto{position:relative;margin-top:calc(2mm + var(--f)*3mm);border-radius:4mm;overflow:hidden;aspect-ratio:2000/1458}
+.caldos .esc-foto img{width:100%;height:100%;object-fit:contain;display:block}
 .caldos .esc-foto .legenda{left:2.4mm;bottom:2.4mm}
 /* versão com margem branca (respiro) pra imprimir em impressora comum: a arte encolhe 6 % e fica centrada */
 body.margem .pg{background:#fff}
@@ -359,7 +359,7 @@ function render(D){
   n++; P.push(pagina('t-laranja caldos', topo('Caldos e <em>lanches</em>')+
     '<div class="conteudo"><div class="abre"><img src="'+foto('caldo-concha')+'" alt=""></div>'+sec('Caldos')+lista(D.caldos,2)+
       '<div style="height:calc(3mm + var(--f)*5mm)"></div>'+
-      '<div class="duas"><div>'+sec('Escondidinho')+lista(D.escondidinho,1)+'</div><div>'+sec('Lanche natural')+lista(D.lanche_natural,1)+'<div class="esc-foto"><img src="'+foto('escondidinho')+'" alt="Escondidinho"><span class="legenda">Escondidinho</span></div></div></div>'+
+      '<div class="duas"><div>'+sec('Escondidinho')+lista(D.escondidinho,1)+'<div class="esc-foto"><img src="'+foto('escondidinho')+'" alt="Escondidinho"><span class="legenda">Escondidinho</span></div></div><div>'+sec('Lanche natural')+lista(D.lanche_natural,1)+'</div></div>'+
     '</div>', n));
 
   /* 13 · salgados e batatas */
