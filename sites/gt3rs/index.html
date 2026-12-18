@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>911 GT3 RS · The Art of Performance — estudo de design</title>
+<meta name="claude:search" content="Estudo de design de uma experiência digital do Porsche 911 GT3 RS 992, em preto, giz e vermelho. A rolagem acende a lanterna, atravessa um túnel de vento com a asa pescoço-de-cisne, sobe o conta-giros até 9.000 rpm e corre a volta na Nordschleife. Tem galeria, ficha técnica com fontes oficiais e som de motor. Parecido com um site de lançamento automotivo.">
+<meta name="description" content="Estudo de design não oficial sobre o Porsche 911 GT3 RS (992): aerodinâmica, motor de 9.000 rpm, cockpit e a volta de 6:49.328 em Nürburgring.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="fonts/roboto-flex-gt3.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Flex";src:url(fonts/roboto-flex-gt3.woff2) format("woff2");font-weight:200 900;font-stretch:25% 151%;font-display:swap}
+@font-face{font-family:"Mono";src:url(fonts/jetbrains-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  --ink:#0b0b0c;--carbon:#141416;--carbon2:#1b1b1e;--giz:#ece9e2;--giz2:#dcd8cf;
+  --mute:#8d8a84;--mute2:#5d5b57;--linha:rgba(236,233,226,.14);--linha-e:rgba(11,11,12,.16);
+  --rs:#e41e2b;--rs-luz:#ff3b3f;
+  --m:clamp(20px,4.2vw,64px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --vh:1vh;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--ink);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--ink);color:var(--giz);font-family:"Flex",system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--rs-luz);outline-offset:3px}
+.mono{font-family:"Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-feature-settings:"tnum"}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mask{display:block;overflow:hidden;padding:.16em 0 .24em;margin:-.16em 0 -.24em}
+.mask>span{display:block;will-change:transform}
+
+/* ── carregamento ── */
+.boot{position:fixed;inset:0;z-index:100;background:var(--ink);pointer-events:none}
+.boot .num{position:absolute;left:var(--m);bottom:calc(var(--m) + env(safe-area-inset-bottom));color:var(--mute)}
+.boot .nome{position:absolute;right:var(--m);bottom:calc(var(--m) + env(safe-area-inset-bottom));color:var(--mute)}
+.barra{position:fixed;z-index:101;height:2px;left:0;top:0;width:200px;transform-origin:0 50%;background:var(--rs-luz);border-radius:2px;
+  box-shadow:0 0 6px 1px rgba(255,40,48,.9),0 0 24px 4px rgba(228,30,43,.55),0 0 70px 10px rgba(228,30,43,.25);pointer-events:none;will-change:transform,opacity}
+
+/* ── navegação ── */
+.nav{position:fixed;z-index:60;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:calc(14px + env(safe-area-inset-top)) var(--m) 14px;mix-blend-mode:difference;color:#fff;opacity:0}
+.nav .marca{font-weight:700;font-variation-settings:"wdth" 125;letter-spacing:.02em;font-size:14px;text-decoration:none;white-space:nowrap}
+.nav .marca small{font-family:"Mono";font-weight:400;font-size:10px;letter-spacing:.14em;opacity:.6;margin-left:10px}
+.cap{display:flex;gap:10px;align-items:center;height:16px;overflow:hidden}
+.cap b{font-weight:400;opacity:.55}
+.nav .dir{justify-self:end;display:flex;gap:6px}
+.nav .dir button{min-height:44px;padding:0 12px;border-radius:99px;display:flex;align-items:center;gap:8px}
+.nav .dir button:hover{background:rgba(255,255,255,.08)}
+.som-ic{display:inline-flex;gap:2px;align-items:end;height:10px}
+.som-ic i{width:2px;height:3px;background:currentColor;transition:height .3s}
+.som-on .som-ic i:nth-child(1){height:6px}.som-on .som-ic i:nth-child(2){height:10px}.som-on .som-ic i:nth-child(3){height:5px}
+.prog{position:fixed;z-index:61;left:0;right:0;top:0;height:2px;transform-origin:0 50%;transform:scaleX(0);background:var(--rs-luz);box-shadow:0 0 10px rgba(255,40,48,.7)}
+.aviso{position:fixed;z-index:59;left:var(--m);bottom:calc(14px + env(safe-area-inset-bottom));color:var(--mute);opacity:0;mix-blend-mode:difference}
+
+/* índice */
+dialog{border:0;padding:0;background:transparent;color:inherit;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(5,5,6,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.indice{width:100%;height:100%;inset:0;position:fixed}
+.indice[open]{display:grid;place-items:center}
+.indice ol{list-style:none;width:min(760px,calc(100% - 2*var(--m)))}
+.indice li{border-top:1px solid var(--linha)}
+.indice li:last-child{border-bottom:1px solid var(--linha)}
+.indice a{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:16px;padding:16px 4px;text-decoration:none;font-size:clamp(22px,3.4vw,38px);font-weight:600;font-variation-settings:"wdth" 112;transition:color .3s,padding .5s var(--ease)}
+.indice a:hover,.indice a:focus-visible{color:var(--rs-luz);padding-left:14px}
+.indice a .mono{color:var(--mute)}
+.fechar{position:fixed;top:calc(14px + env(safe-area-inset-top));right:var(--m);min-height:44px;min-width:44px;padding:0 14px;border-radius:99px;border:1px solid var(--linha)}
+
+/* ── 01 intro ── */
+.intro{position:relative;height:320vh}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#heroi{position:absolute;inset:0;width:100%;height:100%;display:block}
+.heroi-reserva{position:absolute;inset:0;background:center/cover no-repeat;opacity:0}
+.sem-gl .heroi-reserva{opacity:1}
+.intro .topo{position:absolute;left:var(--m);right:var(--m);top:calc(78px + env(safe-area-inset-top));display:flex;justify-content:space-between;color:var(--mute);opacity:0}
+.titulo{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--m) + 34px);pointer-events:none}
+.titulo .pre{color:var(--giz);opacity:.8;margin-bottom:18px;display:block}
+.titulo h1{font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.01em;font-size:clamp(46px,10.6vw,196px);font-variation-settings:"wdth" 25}
+.titulo h1 .l2{color:transparent;-webkit-text-stroke:1px rgba(236,233,226,.85)}
+.titulo .sub{max-width:36ch;margin-top:22px;color:var(--giz2);font-size:clamp(15px,1.2vw,18px);opacity:0}
+.rolar{position:absolute;right:var(--m);bottom:calc(var(--m) + 34px);display:flex;align-items:center;gap:12px;color:var(--mute);opacity:0}
+.rolar i{display:block;width:1px;height:46px;background:linear-gradient(var(--giz),transparent);transform-origin:top;animation:desce 2.2s var(--ease) infinite}
+@keyframes desce{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.intro .fala{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 2*var(--m)));text-align:center;font-size:clamp(24px,3.4vw,52px);font-weight:500;line-height:1.08;font-variation-settings:"wdth" 92;opacity:0;text-wrap:balance}
+.intro .fala em{font-style:normal;color:var(--rs-luz)}
+
+/* seções genéricas */
+.cab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;padding:0 var(--m)}
+.cab .n{grid-column:1/3;color:var(--mute);padding-top:.6em}
+.cab h2{grid-column:3/11;font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(38px,6.4vw,112px);font-variation-settings:"wdth" 118;letter-spacing:-.01em}
+.cab p{grid-column:3/9;margin-top:28px;color:var(--mute);font-size:clamp(16px,1.25vw,19px);max-width:48ch}
+.claro{background:var(--giz);color:var(--ink)}
+.claro .cab .n,.claro .cab p{color:#5f5c56}
+
+/* ── 02 exterior ── */
+.ext{padding:clamp(110px,16vh,200px) 0 clamp(80px,12vh,160px);position:relative}
+.ext .quadro{position:relative;margin:clamp(56px,9vh,110px) var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:end}
+.foto-ext{grid-column:1/10;position:relative;overflow:hidden;background:#cfcbc2;aspect-ratio:1920/1536}
+.foto-ext img,.pinos{position:absolute;left:0;top:-9%;width:100%;height:118%;will-change:transform}
+.foto-ext img{object-fit:cover;filter:grayscale(.18) contrast(1.04)}
+.foto-ext .cortina{position:absolute;inset:0;background:var(--giz);transform-origin:0 50%}
+.pino{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;border-radius:50%;opacity:0}
+.pino::before{content:"";position:absolute;inset:11px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.pino::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;transition:transform .4s var(--ease),background .3s}
+.pino span{position:absolute;left:38px;top:50%;transform:translateY(-50%);font-family:"Mono";font-size:10px;letter-spacing:.12em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
+.pino:hover::after,.pino[aria-pressed=true]::after{transform:scale(2.2);background:var(--rs-luz)}
+.pino[aria-pressed=true]::before{border-color:var(--rs-luz)}
+.ficha-ext{grid-column:10/13;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;min-height:340px}
+.ficha-ext .lista{list-style:none;border-top:1px solid var(--linha-e)}
+.ficha-ext .lista button{width:100%;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--linha-e);min-height:44px;font-size:14px;font-weight:500;transition:color .3s}
+.ficha-ext .lista button .mono{color:#8b877f;padding-top:3px;font-size:10px}
+.ficha-ext .lista button[aria-pressed=true]{color:var(--rs)}
+.det{min-height:150px}
+.det h3{font-size:22px;font-weight:700;font-variation-settings:"wdth" 110;line-height:1.1;margin-bottom:8px}
+.det p{font-size:15px;color:#4e4b46}
+.det .fonte{margin-top:10px;color:#8b877f}
+
+/* ── 03 túnel ── */
+.tunel{position:relative;height:420vh;background:#070708}
+.tunel .palco{background:radial-gradient(120% 90% at 50% 60%,#16161a 0%,#070708 62%)}
+#tunelgl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none;padding:calc(84px + env(safe-area-inset-top)) var(--m) calc(var(--m) + 10px)}
+.hud .cab2{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.hud h2{font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(30px,4.4vw,72px);font-variation-settings:"wdth" 118;max-width:9ch}
+.hud .exp{max-width:34ch;color:var(--mute);font-size:15px;margin-top:14px}
+.vel{position:absolute;left:var(--m);bottom:calc(var(--m) + 64px)}
+.vel .v{font-weight:800;font-size:clamp(64px,9vw,150px);line-height:.8;font-feature-settings:"tnum";font-variation-settings:"wdth" 60;letter-spacing:-.02em}
+.vel .u{color:var(--mute);margin-top:10px}
+.regua{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--m) + 10px);height:36px}
+.regua .trilho{position:absolute;left:0;right:0;top:17px;height:1px;background:var(--linha)}
+.regua .enche{position:absolute;left:0;right:0;top:16px;height:3px;background:var(--giz);transform-origin:0 50%;transform:scaleX(0)}
+.regua .marca{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute)}
+.regua .marca i{width:1px;height:12px;background:var(--mute)}
+.regua .marca.ativa{color:var(--giz)}
+.carimbos{position:absolute;right:var(--m);bottom:calc(var(--m) + 64px);display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.carimbo{border:1px solid var(--linha);padding:12px 16px 10px;min-width:220px;opacity:.28;transition:opacity .5s,border-color .5s,transform .6s var(--ease);transform:translateX(8px)}
+.carimbo.on{opacity:1;border-color:rgba(255,59,63,.7);transform:none}
+.carimbo b{display:block;font-size:clamp(34px,3.4vw,52px);font-weight:800;line-height:.95;font-variation-settings:"wdth" 80}
+.carimbo b small{font-size:.42em;font-weight:500;margin-left:4px}
+.carimbo .mono{color:var(--mute)}
+.carimbo.on .mono{color:var(--giz2)}
+.modos{position:absolute;right:var(--m);top:calc(84px + env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
+.modos button{min-height:44px;padding:0 16px;border:1px solid var(--linha);border-radius:99px;font-family:"Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(11,11,12,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .3s,background .3s,color .3s}
+.modos button:hover{border-color:rgba(236,233,226,.5)}
+.modos button[aria-pressed=true]{background:var(--giz);color:var(--ink);border-color:var(--giz)}
+.modo-txt{position:absolute;right:var(--m);top:calc(140px + env(safe-area-inset-top));max-width:30ch;text-align:right;color:var(--giz2);font-size:13px;min-height:3.2em}
+.nota{color:var(--mute2)}
+.hud .nota{position:absolute;right:var(--m);bottom:calc(var(--m) - 14px);font-size:10px}
+
+/* ── 04 motor ── */
+.motor{position:relative;height:380vh;background:var(--ink)}
+.motor .palco{display:grid;grid-template-rows:auto 1fr auto;padding:calc(84px + env(safe-area-inset-top)) var(--m) var(--m)}
+.motor .linha1{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.motor h2{font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(30px,4.4vw,72px);font-variation-settings:"wdth" 118}
+.motor .lado{color:var(--mute);max-width:32ch;font-size:15px;text-align:right;text-wrap:balance}
+.giro{align-self:center;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+.rpm{font-weight:850;line-height:.78;font-size:clamp(110px,22vw,380px);font-feature-settings:"tnum";letter-spacing:-.03em;font-variation-settings:"wdth" 25;white-space:nowrap;color:var(--giz)}
+.rpm.corte{color:var(--rs-luz);text-shadow:0 0 40px rgba(255,40,48,.4)}
+.marcha{text-align:right;text-wrap:balance}
+.marcha b{display:block;font-size:clamp(60px,9vw,150px);font-weight:300;line-height:.8;font-variation-settings:"wdth" 70}
+.marcha .mono{color:var(--mute)}
+.luzes{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;margin:18px 0 10px}
+.luzes i{height:8px;border-radius:2px;background:#222226;transition:background .08s,box-shadow .08s}
+.luzes i.on{background:var(--giz)}
+.luzes i.on.v{background:var(--rs-luz);box-shadow:0 0 12px rgba(255,40,48,.8)}
+.luzes.pisca i.on{animation:pisca .09s steps(1) infinite alternate}
+@keyframes pisca{to{background:#222226;box-shadow:none}}
+.dados-m{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--linha)}
+.dado{padding:14px 14px 0 0;opacity:.16;transition:opacity .6s}
+.dado.on{opacity:1}
+.dado b{display:block;font-size:clamp(24px,2.6vw,42px);font-weight:700;line-height:1;font-variation-settings:"wdth" 90;font-feature-settings:"tnum"}
+.dado .mono{color:var(--mute);font-size:10px;display:block;margin-top:6px}
+.motor .nota{font-size:10px;margin-top:12px}
+
+/* ── 05 freios ── */
+.freios{padding:clamp(110px,16vh,200px) 0}
+.desenho{margin:clamp(40px,7vh,90px) var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:center}
+.desenho svg{grid-column:1/9;width:100%;height:auto;overflow:visible}
+.desenho .txt{grid-column:9/13}
+.desenho .txt dl{border-top:1px solid var(--linha-e)}
+.desenho .txt div{display:grid;grid-template-columns:1fr auto;padding:12px 0;border-bottom:1px solid var(--linha-e);gap:10px}
+.desenho dt{color:#5f5c56;font-size:14px}
+.desenho dd{font-weight:700;font-variation-settings:"wdth" 95;font-feature-settings:"tnum"}
+.tr{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.tr.f{stroke-width:.7;stroke:#8b877f}
+.tr.r{stroke:var(--rs)}
+.cota{font-family:"Mono";font-size:11px;letter-spacing:.08em;fill:#5f5c56}
+
+/* ── 06 cockpit ── */
+.cockpit{padding:clamp(110px,16vh,200px) 0 clamp(90px,14vh,170px);background:var(--carbon);position:relative;overflow:hidden}
+.painel{margin:clamp(50px,8vh,100px) var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:center}
+.cluster{grid-column:1/9;position:relative}
+.cluster svg{width:100%;height:auto;display:block;overflow:visible}
+.cl-l{fill:none;stroke:rgba(236,233,226,.5);stroke-width:1}
+.cl-tx{font-family:"Mono";font-size:10px;letter-spacing:.1em;fill:rgba(236,233,226,.7)}
+.lateral{transition:opacity .6s var(--ease)}
+.track .lateral .extra{opacity:0}
+.extra{transition:opacity .5s}
+.modos-c{grid-column:9/13}
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:99px;padding:3px;margin:8px 0 22px}
+.seg button{min-height:40px;padding:0 16px;border-radius:99px;font-family:"Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:background .3s,color .3s}
+.seg button[aria-pressed=true]{background:var(--giz);color:var(--ink)}
+.modos-c h3{font-size:24px;font-weight:700;font-variation-settings:"wdth" 110;line-height:1.1}
+.modos-c p{color:var(--mute);margin-top:10px;font-size:15px}
+.fatos{list-style:none;margin-top:26px;border-top:1px solid var(--linha)}
+.fatos li{padding:12px 0;border-bottom:1px solid var(--linha);font-size:15px;display:grid;grid-template-columns:28px 1fr}
+.fatos li .mono{color:var(--mute);font-size:10px;padding-top:4px}
+
+/* ── 07 pista ── */
+.pista{position:relative;height:420vh;background:var(--ink)}
+.pista .palco{padding:calc(84px + env(safe-area-inset-top)) var(--m) var(--m)}
+.pista .fundo{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:800;font-size:clamp(90px,20vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(236,233,226,.06);font-variation-settings:"wdth" 151;white-space:nowrap;pointer-events:none;font-feature-settings:"tnum"}
+.mapa{position:absolute;right:var(--m);top:50%;transform:translateY(-46%);width:min(58vw,880px);max-height:76vh}
+.mapa svg{width:100%;height:auto;max-height:76vh;overflow:visible}
+.mapa .base{fill:none;stroke:rgba(236,233,226,.12);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.mapa .feito{fill:none;stroke:var(--giz);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.mapa .carro{fill:var(--rs-luz);filter:drop-shadow(0 0 6px rgba(255,40,48,.9))}
+.pista .esq{position:relative;z-index:2;max-width:430px;height:100%;display:flex;flex-direction:column}
+.pista h2{font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(30px,4.4vw,72px);font-variation-settings:"wdth" 118}
+.pista .exp{color:var(--mute);margin-top:14px;font-size:15px;max-width:34ch}
+.crono{margin-top:auto}
+.crono .t{font-weight:800;font-size:clamp(54px,7.2vw,124px);line-height:.85;font-feature-settings:"tnum";font-variation-settings:"wdth" 70;letter-spacing:-.02em}
+.crono .km{color:var(--mute);margin-top:10px}
+.curva{height:1.3em;overflow:hidden;margin-top:22px;font-size:clamp(18px,1.8vw,26px);font-weight:600;font-variation-settings:"wdth" 120;text-transform:uppercase;color:var(--rs-luz)}
+.curva span{display:block}
+.pista .nota{font-size:10px;margin-top:14px}
+
+/* ── 08 galeria ── */
+.galeria{position:relative;background:var(--ink)}
+.gal-cab{padding:clamp(110px,16vh,180px) 0 0}
+.faixa{position:relative;height:300vh}
+.faixa .palco{display:flex;align-items:center}
+.fita{display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding:0 var(--m);will-change:transform}
+.peca{flex:0 0 auto;position:relative;margin:0}
+.peca button{display:block;width:100%;height:100%;overflow:hidden;cursor:zoom-in;position:relative}
+.peca img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.peca button:hover img{transform:scale(1.04)}
+.peca figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;color:var(--mute)}
+.peca figcaption b{color:var(--giz);font-weight:500;font-family:"Flex";letter-spacing:0;text-transform:none;font-size:14px}
+.p-g{width:min(62vw,980px);height:min(66vh,620px)}
+.p-a{width:min(30vw,440px);height:min(56vh,560px)}
+.p-m{width:min(44vw,700px);height:min(48vh,470px)}
+.p-b{width:min(34vw,520px);height:min(38vh,360px);align-self:flex-end;margin-bottom:8vh}
+.peca .tag{position:absolute;left:12px;top:12px;padding:6px 8px;background:rgba(11,11,12,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--giz);font-size:9px;pointer-events:none}
+.lb{width:100vw;height:100vh;height:100dvh;inset:0;position:fixed;background:#050506}
+.lb[open]{display:grid;grid-template-rows:1fr auto}
+.lb .vista{position:relative;overflow:hidden;display:grid;place-items:center;padding:60px var(--m) 10px;touch-action:pan-y}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .rod{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--m) calc(14px + env(safe-area-inset-bottom));color:var(--mute)}
+.lb .rod b{color:var(--giz);font-family:"Flex";font-weight:500;text-transform:none;letter-spacing:0;font-size:14px}
+.lb .set{display:flex;gap:8px}
+.lb .set button{min-width:44px;min-height:44px;border:1px solid var(--linha);border-radius:99px;font-size:18px}
+
+/* ── 09 ficha ── */
+.ficha{padding:clamp(110px,16vh,200px) 0 clamp(90px,12vh,150px)}
+.tab{margin:clamp(50px,8vh,90px) var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px}
+.grupo{grid-column:span 6;margin-bottom:46px}
+.grupo h3{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:10px;font-size:13px;font-family:"Mono";font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.grupo h3 small{color:#8b877f;font-size:10px}
+.linha{display:grid;grid-template-columns:3px minmax(84px,auto) minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--linha-e);align-items:baseline}
+.linha i{align-self:center;width:3px;height:14px;background:var(--rs);border-radius:2px}
+.linha dt{color:#55524c;font-size:15px;white-space:nowrap}
+.linha dd{font-weight:700;font-size:clamp(17px,1.4vw,21px);font-variation-settings:"wdth" 92;font-feature-settings:"tnum";text-align:right;text-wrap:balance}
+.fonte-f{grid-column:1/-1;color:#8b877f;margin-top:6px}
+.fonte-f a{color:var(--ink)}
+
+/* ── 10 fim ── */
+.fim{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px var(--m) 60px;overflow:hidden;background:var(--ink)}
+.fim .luz{position:absolute;left:0;right:0;top:46%;height:2px;background:var(--rs-luz);transform-origin:50% 50%;transform:scaleX(0);box-shadow:0 0 8px 1px rgba(255,40,48,.9),0 0 40px 8px rgba(228,30,43,.45),0 0 120px 30px rgba(228,30,43,.18)}
+.fim h2{position:relative;font-weight:800;text-transform:uppercase;line-height:.84;font-size:clamp(44px,10vw,184px);font-variation-settings:"wdth" 25}
+.fim .pre{color:var(--mute);margin-bottom:22px;display:block}
+.fim p{position:relative;max-width:46ch;margin:32px auto 0;color:var(--mute)}
+.acoes{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.btn{min-height:48px;padding:0 22px;border-radius:99px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--linha);transition:background .3s,color .3s,border-color .3s}
+.btn:hover{border-color:var(--giz)}
+.btn.cheio{background:var(--giz);color:var(--ink);border-color:var(--giz)}
+.btn.cheio:hover{background:#fff}
+.creditos{position:relative;margin-top:70px;color:var(--mute2);font-size:12px;line-height:1.7;max-width:880px}
+.creditos a{color:var(--mute)}
+
+/* ── celular ── */
+@media (max-width:900px){
+  .nav{grid-template-columns:auto 1fr auto;gap:12px}
+  .cap{justify-content:center;font-size:10px}
+  .cap b{display:none}
+  .nav .marca small{display:none}
+  .nav .dir button .rot{display:none}
+  .cab{grid-template-columns:1fr}
+  .cab .n,.cab h2,.cab p{grid-column:1/-1}
+  .cab .n{padding:0 0 14px}
+  .ext .quadro,.desenho,.painel,.tab{grid-template-columns:1fr}
+  .foto-ext,.ficha-ext,.desenho svg,.desenho .txt,.cluster,.modos-c,.grupo{grid-column:1/-1}
+  .foto-ext{aspect-ratio:4/5;margin:0 calc(-1*var(--m))}
+  .foto-ext img{object-position:42% 50%}
+  .pino span{display:none}
+  .ficha-ext{min-height:0}
+  .titulo{bottom:calc(var(--m) + 60px)}
+  .titulo h1{font-size:clamp(44px,15.5vw,92px)}
+  .rolar{display:none}
+  .hud{padding-top:calc(74px + env(safe-area-inset-top))}
+  .hud .exp{display:none}
+  .modos{top:auto;bottom:calc(var(--m) + 170px);right:auto;left:var(--m)}
+  .modo-txt{top:auto;bottom:calc(var(--m) + 222px);left:var(--m);right:var(--m);text-align:left;max-width:none}
+  .vel{bottom:calc(var(--m) + 58px)}
+  .carimbos{bottom:calc(var(--m) + 58px);gap:6px}
+  .carimbo{min-width:0;padding:8px 10px 6px}
+  .carimbo b{font-size:26px}
+  .carimbo .mono{font-size:8px}
+  .regua .marca span{font-size:8px}
+  .motor .lado{display:none}
+  .giro{grid-template-columns:1fr}
+  .rpm{font-size:clamp(84px,27vw,170px)}
+  .marcha{text-align:left;display:flex;align-items:baseline;gap:12px}
+  .marcha b{font-size:56px}
+  .luzes{gap:3px}
+  .dados-m{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dado{padding-bottom:10px}
+  .mapa{left:var(--m);right:var(--m);width:auto;top:50%;transform:translateY(-58%)}
+  .mapa svg{max-height:46vh}
+  .pista .exp{display:none}
+  .crono .t{font-size:clamp(48px,15vw,80px)}
+  .faixa{height:auto}
+  .faixa .palco{position:relative;height:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:40px 0 20px;scrollbar-width:none}
+  .faixa .palco::-webkit-scrollbar{display:none}
+  .fita{transform:none!important}
+  .peca{scroll-snap-align:center}
+  .p-g,.p-m{width:84vw;height:56vh}
+  .p-a{width:72vw;height:60vh}
+  .p-b{width:80vw;height:44vh;align-self:center;margin:0}
+  .aviso{display:none}
+}
+@media (max-width:520px){
+  .modos button{padding:0 12px;font-size:10px}
+  .linha dd{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rolar i{animation:none}
+  *{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="boot" id="boot" aria-hidden="true">
+  <span class="num mono" id="bootNum">000</span>
+  <span class="nome mono">911 GT3 RS · 992</span>
+</div>
+<div class="barra" id="barra" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="marca" href="#topo" data-ir="topo">GT3 RS<small>THE ART OF PERFORMANCE</small></a>
+  <div class="cap mono" aria-live="polite"><b>Capítulo</b><span id="capN">01</span><span id="capT">Ignição</span></div>
+  <div class="dir">
+    <button type="button" id="btnSom" class="mono" aria-pressed="false" aria-label="Ligar o som"><span class="som-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="rot">Som</span></button>
+    <button type="button" id="btnIndice" class="mono" aria-haspopup="dialog">Índice</button>
+  </div>
+</header>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<p class="aviso mono">Estudo de design · não oficial</p>
+
+<dialog class="indice" id="indice" aria-label="Índice">
+  <button type="button" class="fechar mono" data-fechar>Fechar</button>
+  <ol>
+    <li><a href="#topo" data-ir="topo"><span class="mono">01</span>Ignição<span class="mono">↓</span></a></li>
+    <li><a href="#exterior" data-ir="exterior"><span class="mono">02</span>Exterior<span class="mono">↓</span></a></li>
+    <li><a href="#aero" data-ir="aero"><span class="mono">03</span>Aerodinâmica<span class="mono">↓</span></a></li>
+    <li><a href="#motor" data-ir="motor"><span class="mono">04</span>Motor e freios<span class="mono">↓</span></a></li>
+    <li><a href="#cockpit" data-ir="cockpit"><span class="mono">05</span>Cockpit<span class="mono">↓</span></a></li>
+    <li><a href="#pista" data-ir="pista"><span class="mono">06</span>Nordschleife<span class="mono">↓</span></a></li>
+    <li><a href="#galeria" data-ir="galeria"><span class="mono">07</span>Galeria<span class="mono">↓</span></a></li>
+    <li><a href="#ficha" data-ir="ficha"><span class="mono">08</span>Ficha técnica<span class="mono">↓</span></a></li>
+  </ol>
+</dialog>
+
+<main>
+<!-- 01 · IGNIÇÃO -->
+<section class="intro" id="topo" data-cap="01|Ignição" aria-label="Introdução">
+  <div class="palco">
+    <div class="heroi-reserva" id="heroiReserva" role="img" aria-label="911 GT3 RS grafite visto de trás, num estúdio escuro, com a lanterna em barra acesa"></div>
+    <canvas id="heroi" aria-hidden="true"></canvas>
+    <div class="topo mono" id="introTopo"><span>Porsche 911 GT3 RS · Geração 992</span><span>4,0 L · 525 cv · 9.000 rpm</span></div>
+    <div class="titulo">
+      <span class="pre mono" id="introPre">Feito para a pista. Homologado para a rua.</span>
+      <h1 id="introH1"><span class="mask"><span>The art of</span></span><span class="mask"><span class="l2">performance.</span></span></h1>
+      <p class="sub" id="introSub">Um estudo sobre o 911 mais radical feito para a rua: cada linha dele existe por um motivo.</p>
+    </div>
+    <div class="rolar mono" id="rolar"><i></i>Role para acelerar</div>
+    <p class="fala" id="introFala">A asa passa da altura do teto. <em>Pela primeira vez</em> num Porsche de rua.</p>
+  </div>
+</section>
+
+<!-- 02 · EXTERIOR -->
+<section class="ext claro" id="exterior" data-cap="02|Exterior" aria-labelledby="extH">
+  <div class="cab">
+    <span class="n mono">02 — Exterior</span>
+    <h2 id="extH"><span class="mask"><span>Nada aqui</span></span><span class="mask"><span>é enfeite.</span></span></h2>
+    <p>Cada abertura da carroceria leva ar para algum lugar. Toque nos pontos: a foto é de um 992 GT3 RS de verdade, na rua.</p>
+  </div>
+  <div class="quadro">
+    <div class="foto-ext" id="fotoExt">
+      <img src="img/rua-frente.webp" alt="911 GT3 RS branco com capô de carbono e rodas azuis, de frente, num estacionamento" width="1400" height="1120" loading="lazy" decoding="async">
+      <div class="pinos" id="pinos"></div>
+      <div class="cortina" aria-hidden="true"></div>
+    </div>
+    <div class="ficha-ext">
+      <div class="det" id="detExt" aria-live="polite"></div>
+      <ul class="lista" id="listaExt"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · AERODINÂMICA -->
+<section class="tunel" id="aero" data-cap="03|Aerodinâmica" aria-labelledby="aeroH">
+  <div class="palco">
+    <canvas id="tunelgl" aria-hidden="true"></canvas>
+    <div class="hud">
+      <div class="cab2">
+        <div>
+          <span class="mono" style="color:var(--mute)">03 — Túnel de vento</span>
+          <h2 id="aeroH" style="margin-top:14px">Ar que empurra para baixo.</h2>
+          <p class="exp">A rolagem é a velocidade. Asa de dois elementos sobre pescoço-de-cisne; o de cima se move. Os carimbos são os dois números que a Porsche divulgou.</p>
+        </div>
+      </div>
+      <div class="vel"><div class="v" id="velV">0</div><div class="u mono">km/h · velocidade no túnel</div></div>
+      <div class="carimbos" aria-live="polite">
+        <div class="carimbo" id="c200"><span class="mono">a 200 km/h · oficial</span><b>409<small>kg</small></b></div>
+        <div class="carimbo" id="c285"><span class="mono">a 285 km/h · oficial</span><b>860<small>kg</small></b></div>
+      </div>
+      <div class="regua" aria-hidden="true">
+        <div class="trilho"></div><div class="enche" id="reguaEnche"></div>
+        <div class="marca" style="left:0"><i></i><span class="mono">0</span></div>
+        <div class="marca" id="m200" style="left:67.57%"><i></i><span class="mono">200</span></div>
+        <div class="marca" id="m285" style="left:96.28%"><i></i><span class="mono">285</span></div>
+        <div class="marca" style="left:100%"><i></i><span class="mono">296</span></div>
+      </div>
+      <span class="nota mono">Fluxo ilustrativo, não é simulação CFD</span>
+    </div>
+    <div class="modos" role="group" aria-label="Asa traseira">
+      <button type="button" data-modo="normal" aria-pressed="true">Normal</button>
+      <button type="button" data-modo="drs" aria-pressed="false">DRS</button>
+      <button type="button" data-modo="airbrake" aria-pressed="false">Airbrake</button>
+    </div>
+    <p class="modo-txt" id="modoTxt" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 04 · MOTOR -->
+<section class="motor" id="motor" data-cap="04|Motor" aria-labelledby="motorH">
+  <div class="palco">
+    <div class="linha1">
+      <div><span class="mono" style="color:var(--mute)">04 — Motor</span><h2 id="motorH" style="margin-top:14px">Até 9.000 giros.</h2></div>
+      <p class="lado">A rolagem é o acelerador. Seis cilindros contrapostos, 4,0 litros, sem turbo: a potência vem de girar alto.</p>
+    </div>
+    <div class="giro">
+      <div>
+        <div class="rpm" id="rpm" aria-hidden="true">0000</div>
+        <div class="luzes" id="luzes" aria-hidden="true"></div>
+        <span class="mono" style="color:var(--mute)">rpm</span>
+      </div>
+      <div class="marcha"><b id="marcha">N</b><span class="mono">PDK · 7 marchas</span></div>
+    </div>
+    <div>
+      <div class="dados-m">
+        <div class="dado" data-em="0.05"><b>4,0 L</b><span class="mono">boxer · 6 cil. · aspirado</span></div>
+        <div class="dado" data-em="0.2"><b>525 cv</b><span class="mono">386 kW</span></div>
+        <div class="dado" data-em="0.34"><b>465 Nm</b><span class="mono">torque</span></div>
+        <div class="dado" data-em="0.48"><b>9.000</b><span class="mono">rpm · giro máximo</span></div>
+        <div class="dado" data-em="0.62"><b>3,2 s</b><span class="mono">0–100 km/h</span></div>
+        <div class="dado" data-em="0.9"><b>296</b><span class="mono">km/h · em 7ª</span></div>
+      </div>
+      <p class="nota mono">Giros e trocas ilustrativos. Os números do rodapé são oficiais.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04b · FREIOS -->
+<section class="freios claro" id="freios" data-cap="04|Freios" aria-labelledby="freiosH">
+  <div class="cab">
+    <span class="n mono">04 — Freios</span>
+    <h2 id="freiosH"><span class="mask"><span>Parar também</span></span><span class="mask"><span>é engenharia.</span></span></h2>
+    <p>Desenho em escala: os discos de série, dianteiro e traseiro, um sobre o outro. Na frente, pistões de 32 mm (eram 30 no GT3).</p>
+  </div>
+  <div class="desenho">
+    <svg viewBox="-260 -240 520 480" id="svgFreio" role="img" aria-label="Desenho técnico: disco dianteiro de 408 mm sobre disco traseiro de 380 mm, com pinça de seis pistões">
+      <g id="freioG">
+        <circle class="tr f" r="232" stroke-dasharray="3 5"/>
+        <circle class="tr" r="204" data-d/>
+        <circle class="tr r" r="190" data-d/>
+        <circle class="tr" r="150" data-d/>
+        <circle class="tr f" r="120" data-d/>
+        <circle class="tr" r="70" data-d/>
+        <circle class="tr" r="28" data-d/>
+        <g id="furos"></g>
+        <path class="tr" data-d d="M-120 -186 A222 222 0 0 1 120 -186 L104 -140 A170 170 0 0 0 -104 -140 Z"/>
+        <g id="pistoes"></g>
+        <line class="tr f" x1="-204" y1="214" x2="204" y2="214"/>
+        <line class="tr f" x1="-204" y1="206" x2="-204" y2="222"/><line class="tr f" x1="204" y1="206" x2="204" y2="222"/>
+        <text class="cota" x="0" y="234" text-anchor="middle">Ø 408 mm · dianteiro · 36 mm de espessura</text>
+        <line class="tr f r" x1="-190" y1="-214" x2="190" y2="-214" style="stroke:var(--rs)"/>
+        <text class="cota" x="0" y="-222" text-anchor="middle" style="fill:var(--rs)">Ø 380 mm · traseiro</text>
+      </g>
+    </svg>
+    <div class="txt">
+      <dl>
+        <div><dt>Disco dianteiro</dt><dd>408 × 36 mm</dd></div>
+        <div><dt>Pinça dianteira</dt><dd>6 pistões · monobloco</dd></div>
+        <div><dt>Pistão dianteiro</dt><dd>32 mm <span style="color:#8b877f;font-weight:400">(antes 30)</span></dd></div>
+        <div><dt>Disco traseiro</dt><dd>380 mm</dd></div>
+        <div><dt>Pinça traseira</dt><dd>4 pistões</dd></div>
+        <div><dt>Opcional PCCB</dt><dd>410 / 390 mm</dd></div>
+      </dl>
+      <p class="mono" style="color:#8b877f;margin-top:14px">Airbrake: numa frenagem forte em alta, os dois elementos da asa vão ao máximo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · COCKPIT -->
+<section class="cockpit" id="cockpit" data-cap="05|Cockpit" aria-labelledby="cockH">
+  <div class="cab">
+    <span class="n mono">05 — Cockpit</span>
+    <h2 id="cockH"><span class="mask"><span>Só o que</span></span><span class="mask"><span>importa.</span></span></h2>
+    <p>No modo Track Screen, as duas telas de 7 polegadas ao lado do conta-giros mostram só o essencial. Troque o modo e veja o painel limpar.</p>
+  </div>
+  <div class="painel">
+    <div class="cluster" id="cluster">
+      <svg viewBox="0 0 900 360" role="img" aria-label="Esquema do painel: conta-giros analógico no centro e duas telas laterais">
+        <g class="lateral">
+          <rect class="cl-l" x="20" y="70" width="250" height="220" rx="18"/>
+          <g class="extra"><text class="cl-tx" x="44" y="110">NAVEGAÇÃO</text><line class="cl-l" x1="44" y1="124" x2="246" y2="124" style="opacity:.3"/><path class="cl-l" d="M60 250 C100 200 120 230 160 170 S220 150 240 130" style="opacity:.5"/><text class="cl-tx" x="44" y="276">MÍDIA · TELEFONE</text></g>
+          <g class="essencial"><text class="cl-tx" x="44" y="190" id="tsEsq">PRESSÃO · TEMP. PNEUS</text><rect class="cl-l" x="44" y="204" width="60" height="44" rx="8"/><rect class="cl-l" x="114" y="204" width="60" height="44" rx="8"/></g>
+        </g>
+        <g id="tacoG" transform="translate(450 190)">
+          <circle class="cl-l" r="158"/>
+          <circle class="cl-l" r="150" style="opacity:.3"/>
+          <g id="tacoMarcas"></g>
+          <line id="agulha" x1="0" y1="12" x2="0" y2="-138" stroke="#ff3b3f" stroke-width="3" stroke-linecap="round" transform="rotate(-135)"/>
+          <circle r="10" fill="#141416" stroke="rgba(236,233,226,.5)"/>
+          <text class="cl-tx" y="60" text-anchor="middle" id="tacoMarcha">N</text>
+          <text class="cl-tx" y="80" text-anchor="middle" style="opacity:.6">× 1000 rpm</text>
+        </g>
+        <g class="lateral">
+          <rect class="cl-l" x="630" y="70" width="250" height="220" rx="18"/>
+          <g class="extra"><text class="cl-tx" x="654" y="110">CONSUMO · AUTONOMIA</text><line class="cl-l" x1="654" y1="124" x2="856" y2="124" style="opacity:.3"/><text class="cl-tx" x="654" y="276">ASSISTENTES</text></g>
+          <g class="essencial"><text class="cl-tx" x="654" y="190">ÓLEO · ÁGUA · COMBUSTÍVEL</text><line class="cl-l" x1="654" y1="214" x2="856" y2="214"/><line class="cl-l" x1="654" y1="234" x2="820" y2="234"/><line class="cl-l" x1="654" y1="254" x2="780" y2="254"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="modos-c">
+      <span class="mono" style="color:var(--mute)">Painel</span><br>
+      <div class="seg" role="group" aria-label="Modo do painel">
+        <button type="button" data-painel="normal" aria-pressed="true">Normal</button>
+        <button type="button" data-painel="track" aria-pressed="false">Track Screen</button>
+      </div>
+      <h3 id="painelT">Tudo à mão.</h3>
+      <p id="painelP">Conta-giros analógico no centro e duas telas de 7" nas laterais, como no 911 GT3.</p>
+      <ul class="fatos">
+        <li><span class="mono">01</span>Bancos concha de série e fibra de carbono (CFRP) no interior.</li>
+        <li><span class="mono">02</span>Pacote Clubsport sem custo: santantônio de aço, extintor e cinto de 6 pontos para o motorista.</li>
+        <li><span class="mono">03</span>No volante: quatro seletores giratórios e o botão do DRS. No modo Track, tração e compressão dos amortecedores se ajustam em vários níveis, na frente e atrás separadamente; o diferencial traseiro também.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · PISTA -->
+<section class="pista" id="pista" data-cap="06|Nordschleife" aria-labelledby="pistaH">
+  <div class="palco">
+    <div class="fundo" aria-hidden="true">6:49.328</div>
+    <div class="mapa" aria-hidden="true">
+      <svg id="svgPista"><path class="base" id="pBase"/><path class="feito" id="pFeito"/><circle class="carro" id="pCarro" r="6"/></svg>
+    </div>
+    <div class="esq">
+      <span class="mono" style="color:var(--mute)">06 — Nürburgring Nordschleife</span>
+      <h2 id="pistaH" style="margin-top:14px">20,832 km. 6:49.328.</h2>
+      <p class="exp">Jörg Bergmeister, volta completa, cronometrada diante de um notário: 10,6 s mais rápido que o 911 GT3 atual na época.</p>
+      <div class="crono">
+        <div class="t" id="crono" aria-live="off">0:00.000</div>
+        <div class="km mono" id="cronoKm">0,0 km de 20,832</div>
+        <div class="curva" id="curva"><span>T13 · Largada</span></div>
+        <p class="nota mono">Traçado real (OpenStreetMap). O tempo corre proporcional à distância: ilustrativo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · GALERIA -->
+<section class="galeria" id="galeria" data-cap="07|Galeria" aria-labelledby="galH">
+  <div class="gal-cab cab">
+    <span class="n mono">07 — Galeria</span>
+    <h2 id="galH"><span class="mask"><span>Estúdio</span></span><span class="mask"><span>e rua.</span></span></h2>
+    <p>As imagens de estúdio foram geradas por IA para este estudo. As de rua são fotos reais de um 992.1 GT3 RS. Cada uma diz o que é.</p>
+  </div>
+  <div class="faixa">
+    <div class="palco">
+      <div class="fita" id="fita"></div>
+    </div>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Imagem em tela cheia">
+  <div class="vista" id="lbVista"><img id="lbImg" alt=""></div>
+  <div class="rod">
+    <div><b id="lbT"></b><br><span class="mono" id="lbC"></span></div>
+    <div class="set">
+      <button type="button" id="lbAnt" aria-label="Imagem anterior">←</button>
+      <button type="button" id="lbProx" aria-label="Próxima imagem">→</button>
+      <button type="button" data-fechar aria-label="Fechar">×</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 08 · FICHA -->
+<section class="ficha claro" id="ficha" data-cap="08|Ficha técnica" aria-labelledby="fichaH">
+  <div class="cab">
+    <span class="n mono">08 — Ficha técnica</span>
+    <h2 id="fichaH"><span class="mask"><span>Só números</span></span><span class="mask"><span>oficiais.</span></span></h2>
+  </div>
+  <div class="tab" id="tab"></div>
+</section>
+
+<!-- FIM -->
+<section class="fim" id="fim" data-cap="08|Fim" aria-labelledby="fimH">
+  <div class="luz" id="fimLuz" aria-hidden="true"></div>
+  <div>
+    <span class="pre mono">Porsche 911 GT3 RS · 992</span>
+    <h2 id="fimH"><span class="mask"><span>The art of</span></span><span class="mask"><span>performance.</span></span></h2>
+    <p>Um estudo de design da GuDev. Não é um site da Porsche e não tem ligação com a marca.</p>
+    <div class="acoes">
+      <a class="btn" href="https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html" target="_blank" rel="noopener">Comunicado oficial ↗</a>
+      <button type="button" class="btn" data-ir="topo">Ligar de novo ↑</button>
+      <a class="btn cheio" id="zap" href="https://wa.me/5511964650141?text=Oi%2C%20vi%20o%20estudo%20do%20GT3%20RS%20da%20GuDev%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a>
+    </div>
+    <p class="creditos" id="creditos">
+      Dados: Porsche Newsroom (lançamento, 17/08/2022; volta em Nürburgring, 2022). Imagens de estúdio: geradas por IA (Google Flow) para a GuDev. Fotos de rua: <a href="https://commons.wikimedia.org/wiki/File:Porsche_911_GT3_RS_(992.1)_Washington_DC_Metro_Area,_USA_(1).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, por OWS Photography, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, reduzidas. Emblema desfocado na imagem do topo. Traçado da Nordschleife: © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Profundidade do herói: Depth Anything V2 Small (Apache 2.0). Fontes: Roboto Flex e JetBrains Mono (OFL). Porsche, 911 e GT3 RS são marcas da Dr. Ing. h.c. F. Porsche AG.
+    </p>
+  </div>
+</section>
+</main>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/pista.js"></script>
+<script src="js/heroi.js"></script>
+<script src="js/tunel.js"></script>
+<script src="js/som.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

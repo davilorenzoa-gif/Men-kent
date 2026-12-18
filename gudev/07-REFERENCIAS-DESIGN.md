@@ -335,3 +335,9 @@ Estudo em `gudev/aprendizados/design-instagram-2026-12-16.md` (só visual, sem a
 - Agro/sementes (recriação Awwwards, @peterkyot): DNA de partículas, broto em corte, número grande com a semente 3D.
 - Relats (Firma, SOTD) e Terminal Industries: vídeo preso à rolagem; no celular viram seções normais.
 Análise e como cada um vira GuDev: `gudev/aprendizados/tutoriais-e-tendencias-2026-12-17.md`.
+
+
+## Automotivo premium (18/12/2026, missão GT3 RS)
+- d-lab Atlas e Bonhomme Touareg: um objeto de luz que conduz a página inteira; capítulos com ritmo diferente (presos à rolagem × respiro claro).
+- Groove Jones Toyota Mirai e workshopbuilt Avatr: dado técnico virando cena (fluxo, energia), não tabela.
+- Aplicado em `sites/gt3rs/` (DIRECAO.md tem o que abriu e o que não abriu).

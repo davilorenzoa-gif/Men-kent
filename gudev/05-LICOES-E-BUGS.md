@@ -609,3 +609,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - O Playwright daqui roda WebGL em SwiftShader a ~2 quadros/s. Animação que soma `dt` limitado (ex.: `Math.min(0.05, dt)`) anda 10x mais devagar e o print pega a animação **no meio**: parecia "areia" na cena e gastei 6 tentativas consertando a geometria. **Animação com duração (revelação, abertura) sempre por tempo real (`performance.now() - inicio`).** E antes de mexer em geometria, conferir no print em que tempo a animação estava (expor um `window.__estado()`).
 - Splat de foto + profundidade: chão/tampo vistos de lado precisam de splat **deitado na superfície** (surfel), senão abrem buracos; borda pela **cor** (não pela profundidade borrada); "placa de fundo" borrada tapa os rasgos atrás de coisas finas.
 - Licença de modelo de IA: ler o `LICENSE_MODEL`, não só o do código. SHARP (Apple) e Depth Anything Base/Large são **não comerciais**; o Depth Anything **Small** é Apache 2.0.
+
+- (18/12/2026, GT3 RS) "992 GT3 RS CC BY" no Sketchfab com contagem de faces de jogo = rip; e o download pede login (401). Sem modelo confiável, o carro fica em foto e o 3D vai pra peça que dá pra modelar certo (a asa).
+- Overpass fora do ar: baixar o OSM em blocos pela API 0.6 (`/map?bbox=`) e montar o grafo local; excluir só as vias que não desconectam o circuito.
+- Recorte de fonte variável: **subset antes do instancer** (ao contrário dá `KeyError` de glifo).
+- Endplate 3D com contorno de hexágono leu como **caixa** em perspectiva: contorno arredondado + translúcido com fresnel resolve. Peça fina que tampa a vista = desenhar por último, com blend e sem gravar profundidade.
+- Autor de foto do Commons: `index.php?title=File:...&action=raw` dá o wikitext com `|author=` mesmo quando a API dá 429.
