@@ -621,3 +621,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Líquido dentro de garrafa com `transmission`:** no three.js o passe de transmissão só enxerga objetos opacos, então vidro e líquido os dois com transmissão = o líquido some. Receita: **só o líquido com transmissão** (é ele que refrata o fundo) e o **vidro como casca transparente com shader próprio** (Fresnel + faixas de softbox pela normal em espaço de câmera). Rótulo `DoubleSide` deixa ver o verso do rótulo de trás através do líquido, como numa garrafa de verdade.
 - **Rótulo que troca no meio do giro:** desenhar o conteúdo na frente **e nas costas** da textura (u = 0,5 e nas bordas), senão a garrafa passa em branco quando o rótulo está de lado. Cilindro com `thetaStart = π` pra frente ficar em u = 0,5.
 - **Zoom grande em SVG:** sem `will-change: transform`, senão o navegador amplia o bitmap e fica borrado.
+
+## Modelo 3D do Tripo no site (18/12/2026, NOVANTA)
+- O export do Tripo vem com ~2 milhões de triângulos e 15 MB. Fazer `simplify` com meshoptimizer (~12%), texturas webp 2048 e `gltf-transform optimize --compress meshopt`: fica com ~2 MB e não perde forma.
+- Malha única com luz assada: pra trocar a cor, usar uma máscara de matiz vermelha no shader (`onBeforeCompile`), que mantém o sombreado da textura. Baixar `normalScale` (~0,45) e subir `clearcoatRoughness` pra esconder a ondulação da IA.
+- Não colocar brilho de farol (sprite) num modelo de IA: o farol não está onde a geometria diz. Rodas só giram depois de segmentar.
+- Plano aditivo no chão (luz vazando) com opacidade alta vira uma laje cinza. Manter abaixo de ~0,15.
