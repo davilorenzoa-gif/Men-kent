@@ -969,3 +969,9 @@ O Davi mandou o perfil e o vídeo do Bayline (92 s) e colou um token curto da Me
 Palavras: Tripo, Tripo3D, Tripo Studio, msapi.tripo3d.ai/mcp, imagem pra 3D, modelo gerado por IA, segmentar peças, remesh, low poly, rig.
 Conector oficial no claude.ai (`https://msapi.tripo3d.ai/mcp`, OAuth, conta do Davi), ferramentas `mcp__Tripo3d_MCP__*`: imagem/texto/multivista → modelo, segmentar em peças, remesh, low poly inteligente, PBR, rig, exportar. Testado: listar modelos funciona (conta vazia). **Gerar gasta crédito do Tripo: só com ok do Davi, dizendo o custo antes.** Plano grátis = modelo público com CC BY (ok pra vitrine, cliente precisa do pago). Escolhido no lugar do Meshy porque foi o que o @genz.webdeveloper usou no Bayline e separa peças. Próximo: vitrine "mundo inteiro" da moto.
 - 18/12 (cont.): no plano grátis do Tripo, **multivista e exportar GLB pelo conector são bloqueados**; gerar com 1 foto funciona (SF90 em três quartos saiu boa, ~4 min). Upload pelo conector (grant + PUT no S3) funciona daqui. Detalhe em `gudev/aprendizados/tripo-sf90/README.md`.
+
+## 18/12/2026 · NOVANTA (Ferrari SF90 do Tripo, estilo Bayline)
+- Palavras: NOVANTA, SF90, Tripo, Bayline, "mundo inteiro", vitrine com o mundo, porta de aço, tinta que corre, raio-X, largada, eDrive, passe.
+- `sites/novanta/` (README com capítulos, dados e build). Modelo do Tripo (model_id `01a28b67-36f9-7e03-a338-e436ccbd3920`) simplificado pra 234 mil triângulos e 2,06 MB, em base64 (`modelo/sf90.js`).
+- Celular: https://claude.ai/artifact/Mc8pZpGd9KK2evA64GGGTN
+- Lições: luz aditiva no chão vira laje cinza (deixar fraca); sprite de farol num modelo de IA fica solto (o modelo não tem farol no lugar); no retrato, painel do formulário compacto e carro em cima.
