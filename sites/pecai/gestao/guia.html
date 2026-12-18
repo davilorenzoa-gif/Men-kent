@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia de gestão do negócio</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", sans-serif; color: #1d1a22; font-size: 10.6pt; line-height: 1.55; margin: 0; }
+h1 { font-family: "Inter Display", "Inter", sans-serif; font-size: 30pt; line-height: 1.05; margin: 0 0 6mm; letter-spacing: -0.02em; color: #3b1559; }
+h2 { font-family: "Inter Display", "Inter", sans-serif; font-size: 17pt; color: #3b1559; margin: 0 0 3mm; letter-spacing: -0.01em; page-break-after: avoid; }
+h2 .n { color: #c2187a; margin-right: 6px; }
+h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; color: #1d1a22; page-break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+section { page-break-before: always; }
+.capa { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.capa .topo { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #c2187a; font-weight: 700; }
+.capa .sub { font-size: 13pt; color: #4b4453; max-width: 135mm; }
+.capa .rodape { font-size: 9pt; color: #6b6474; border-top: 1px solid #ddd; padding-top: 4mm; }
+.caixa { background: #f6f1fa; border-left: 3px solid #6b2a9a; padding: 3mm 4mm; margin: 3mm 0 4mm; border-radius: 0 4px 4px 0; page-break-inside: avoid; }
+.alerta { background: #fff4ec; border-left: 3px solid #e0661b; padding: 3mm 4mm; margin: 3mm 0 4mm; border-radius: 0 4px 4px 0; page-break-inside: avoid; }
+.caixa b, .alerta b { color: #3b1559; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.8pt; page-break-inside: avoid; }
+th, td { border-bottom: 1px solid #e2dce8; padding: 1.6mm 2mm; text-align: left; vertical-align: top; }
+th { background: #3b1559; color: #fff; font-weight: 600; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid #3b1559; }
+.pequeno { font-size: 8.6pt; color: #6b6474; }
+.indice { padding-left: 8mm; } .indice li { margin-bottom: 1.8mm; }
+.cmd { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #fbfaf7; border: 1px solid #e2dce8; border-radius: 4px; padding: 3mm; white-space: pre-wrap; margin: 2mm 0 4mm; page-break-inside: avoid; }
+.check li { list-style: none; margin-left: -5mm; }
+.check li::before { content: "☐  "; color: #6b2a9a; }
+.slides { display: flex; gap: 4mm; margin: 3mm 0; }
+.slides img { width: 50%; border-radius: 4px; }
+a { color: #6b2a9a; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <div class="topo">Pesquisa feita pro negócio da família · dezembro de 2026</div>
+  <div>
+    <h1>Gestão de um negócio de comida, sem complicação</h1>
+    <p class="sub">O que aprendemos com o post da Rush Co (marketing para restaurantes) e com o Sebrae, os bancos e os sistemas de restaurante: como controlar o dinheiro, acertar o preço, vender mais pelo Google e pelo delivery, e colocar a IA pra fazer o trabalho chato.</p>
+  </div>
+  <div>
+    <ol class="indice">
+      <li>O que o post ensina (e o que é propaganda)</li>
+      <li>Os 6 números que todo dono precisa saber</li>
+      <li>Dinheiro: separar contas, pró-labore e fluxo de caixa</li>
+      <li>Preço certo: ficha técnica, CMV e preço por canal</li>
+      <li>Cardápio que vende</li>
+      <li>Google e avaliações</li>
+      <li>Apps de delivery sem depender de um só</li>
+      <li>Atacado: vender pra outras lojas sem tomar calote</li>
+      <li>Cliente que volta: WhatsApp e fidelidade</li>
+      <li>Equipe, estoque e desperdício</li>
+      <li>IA trabalhando pra você: 7 comandos prontos</li>
+      <li>Plano de 30 dias</li>
+    </ol>
+    <p class="rodape">Junto deste guia vem a planilha <b>Planilhas-de-Gestao.xlsx</b> (fluxo de caixa, ficha técnica, preço por canal e ponto de equilíbrio, já com as contas prontas) e o arquivo <b>Comandos-de-IA.txt</b> pra copiar e colar. Todo número com "exemplo" é inventado só pra ensinar a conta: troque pelos seus.</p>
+  </div>
+</div>
+
+<section>
+<h2><span class="n">1</span>O que o post ensina</h2>
+<p>O post é da <b>Rush Co</b> (@rushcodigital, 22 mil seguidores), uma agência de marketing que diz atender mais de 400 restaurantes. Publicado em 17/12/2026, é um carrossel de 7 partes: <b>"5 tarefas do seu delivery que o Claude faz por você"</b>. O Claude é uma inteligência artificial (a mesma que montou este guia). Nos vídeos, ela mexe sozinha nas telas do sistema enquanto o dono só confere.</p>
+<div class="slides"><img src="00.jpg" alt="Capa do post"><img src="06.jpg" alt="Última parte do post"></div>
+<table>
+<tr><th>Tarefa</th><th>O que a IA faz no vídeo</th></tr>
+<tr><td>1. Estruturar o cardápio</td><td>Reorganiza as categorias, põe "Os Mais Vendidos" no topo e monta combos, <b>sem mexer nos preços</b>. Antes, dá uma nota pro cardápio (45/100) e lista o que trava a venda: fotos escuras, cardápio que abre em bebidas, nenhum combo.</td></tr>
+<tr><td>2. Descrição que dá fome</td><td>Abre item por item e reescreve a descrição no próprio cardápio.</td></tr>
+<tr><td>3. Revisar o Google Meu Negócio</td><td>Lê o painel do perfil (quantas pessoas acharam, por quais buscas, quantas ligaram ou pediram rota) e diz o que está certo, o que ajustar e o que falta.</td></tr>
+<tr><td>4. Responder avaliações do Google</td><td>Escreve cada resposta com o nome do cliente e o que ele comentou. <b>Você aprova antes de publicar.</b></td></tr>
+<tr><td>5. Responder avaliações do iFood</td><td>A mesma coisa no Portal do Parceiro, começando pelas críticas.</td></tr>
+</table>
+<h3>O que é verdade e o que é propaganda</h3>
+<ul>
+<li><b>As 5 tarefas são reais e valem a pena.</b> São trabalhos repetitivos que tomam horas e quase ninguém faz direito. Dá pra fazer com qualquer IA boa, sem pagar curso.</li>
+<li><b>"Comenta COMANDO e receba os comandos"</b> é isca de seguidor: eles mandam a aula e depois oferecem os serviços pagos. Os comandos que você precisa estão no capítulo 11 deste guia, escritos do zero.</li>
+<li>Nos vídeos, a IA mexe <b>direto</b> no sistema (isso exige o Claude com acesso ao navegador). O jeito mais seguro pra começar: copiar o texto do cardápio ou das avaliações, pedir pra IA, conferir e colar você mesma.</li>
+<li>Os números de sucesso que eles postam ("de R$ 30 mil para R$ 223 mil por mês") são deles, de cliente deles. Não dá pra conferir.</li>
+</ul>
+<h3>O que mais a Rush Co ensinou nos outros 29 posts</h3>
+<ul>
+<li><b>CMV:</b> um lanche de R$ 35 parece dar metade de lucro, mas com ingrediente e embalagem o custo chega a 47%; depois da taxa do app sobram R$ 9,40, e isso antes do aluguel, gás e funcionário. A meta deles é custo de até 35%, com 3 ajustes: <b>ficha técnica com gramatura, preço diferente por canal e combo que puxa a margem</b>.</li>
+<li><b>Black Friday que dá lucro:</b> combo que já vende, preço real "de/por", combo pra dividir, anúncio na campanha que já funciona e promoção esticada por alguns dias.</li>
+<li><b>O método deles em 5 passos:</b> estruturar (Instagram, Google, cardápio próprio e apps) → fotos e vídeos que dão fome → anúncio pago → recompra pelo WhatsApp → olhar os números toda semana.</li>
+<li><b>Guerra dos apps:</b> iFood, 99Food, Keeta e agora Magalu brigam com cupom. Segundo eles, o iFood teve prejuízo no semestre por gastar com desconto. Lição: <b>não entrar em guerra de cupom</b> (quem tem bilhões ganha) e estar bem em mais de um canal.</li>
+<li><b>IA que faz o pedido pelo cliente:</b> as IAs da Meta e do iFood já procuram restaurante, comparam preço e montam o pedido. Elas escolhem pelo que está escrito na internet: Google com horário errado ou cardápio sem preço = a IA indica o concorrente.</li>
+<li><b>Golpe:</b> segundo um post de novembro de 2026, o iFood confirmou que invadiram o sistema e pegaram telefone e CPF de representantes de restaurante. Desconfie de qualquer ligação ou mensagem "do iFood" pedindo senha, código ou pagamento. Na dúvida, desligue e confira no Portal do Parceiro, e avise quem atende o telefone.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">2</span>Os 6 números que todo dono precisa saber</h2>
+<p>Não precisa de contador pra isso. Com esses 6 números na mão, dá pra decidir quase tudo. A planilha que vem junto calcula os 4 primeiros sozinha.</p>
+<table>
+<tr><th>Número</th><th>O que é</th><th>Como olhar</th></tr>
+<tr><td><b>Faturamento</b></td><td>Tudo o que entrou de venda no mês.</td><td>Por canal: loja, delivery próprio, iFood, atacado. Assim você vê quem carrega o negócio.</td></tr>
+<tr><td><b>CMV</b> (custo da mercadoria vendida)</td><td>Quanto custou o que foi vendido: açaí, complementos, copo, tampa, colher, sacola.</td><td>Em % do preço. Referência do setor: <b>25% a 40%</b> (Abrasel); a Rush mira até 35%.</td></tr>
+<tr><td><b>Margem de contribuição</b></td><td>O que sobra de cada venda depois do CMV, da taxa do cartão/app e do imposto.</td><td>É dessa sobra que sai o aluguel, a luz e os salários. É ela que diz se o produto vale a pena.</td></tr>
+<tr><td><b>Ponto de equilíbrio</b></td><td>Quanto precisa vender no mês pra pagar todos os custos fixos (lucro zero).</td><td>Custos fixos ÷ margem de contribuição média (em %). Tudo o que passar disso é lucro.</td></tr>
+<tr><td><b>Ticket médio</b></td><td>Valor médio de cada pedido.</td><td>Faturamento ÷ número de pedidos. Combo e "adicione mais um" sobem o ticket.</td></tr>
+<tr><td><b>Saldo de caixa</b></td><td>Quanto tem de dinheiro hoje e quanto vai ter nas próximas semanas.</td><td>Empresa com lucro também quebra se faltar dinheiro no dia de pagar fornecedor.</td></tr>
+</table>
+<div class="caixa"><b>Exemplo do ponto de equilíbrio (números inventados):</b> se os custos fixos somam R$ 8.000 por mês (aluguel, luz, salários, contador, internet, pró-labore) e de cada R$ 100 vendidos sobram R$ 50 depois do CMV, taxas e imposto (margem de 50%), a loja precisa vender <b>R$ 16.000 no mês</b> só pra empatar. Vendeu R$ 20.000? Sobraram R$ 2.000 de lucro (50% dos R$ 4.000 acima do ponto).</div>
+<h3>Por que isso importa</h3>
+<p>As pesquisas do Sebrae sobre empresas que fecham sempre apontam a mesma coisa: falta de capital e de lucro, falta de planejamento e o dono preso no operacional, sem tempo pra olhar os números. Uma pesquisa citada pela UFMS lista como motivos de fechamento falta de capital/lucro (19%), falta de clientes (9%) e problemas de planejamento e administração (8%). Ou seja: <b>quem olha os números toda semana já sai na frente</b>.</p>
+</section>
+
+<section>
+<h2><span class="n">3</span>Dinheiro: separar contas, pró-labore e fluxo de caixa</h2>
+<h3>1. Conta da empresa separada da conta da casa</h3>
+<p>É a recomendação número 1 do Sebrae. Toda venda entra na conta da empresa (Pix, maquininha, iFood). Toda conta da empresa sai de lá. Se misturar, nunca dá pra saber se o negócio dá lucro ou se está sendo bancado pelo dinheiro da família, ou o contrário.</p>
+<h3>2. Pró-labore: o "salário" de quem é dono</h3>
+<p>Em vez de tirar dinheiro do caixa quando precisa, defina um valor fixo por mês e transfira num dia certo. Quem define o valor são os sócios, mas o Sebrae avisa: <b>não adianta definir um pró-labore que a empresa não consegue pagar</b>. Comece com um valor que a empresa aguenta e suba quando os números mostrarem que dá. O lucro que sobrar é outra coisa: parte fica de reserva, parte pode ser dividida.</p>
+<h3>3. Fluxo de caixa: o caderno do dinheiro</h3>
+<p>É anotar tudo o que entra e sai, com data. Na planilha que vem junto já está pronto: você só escreve data, descrição, categoria e valor, e ela mostra o saldo do dia e o resumo do mês.</p>
+<ul>
+<li><b>Entradas:</b> vendas da loja, delivery, iFood (lembrando que o iFood repassa depois, não no dia), atacado.</li>
+<li><b>Saídas:</b> fornecedor de açaí e complementos, embalagens, aluguel, luz, água, gás, salários, impostos, taxas, pró-labore.</li>
+<li><b>O pulo do gato:</b> anotar também o que <b>vai</b> entrar e sair nas próximas semanas (boleto do fornecedor, repasse do iFood, atacado a receber). Assim você vê o aperto antes de chegar.</li>
+</ul>
+<h3>4. Reserva de emergência</h3>
+<p>Ter guardado o equivalente a pelo menos 1 mês de custos fixos (depois tentar 3). Freezer que quebra, mês fraco de inverno, aumento do açaí: a reserva segura sem precisar de empréstimo caro.</p>
+<h3>5. Rotina de 20 minutos por semana</h3>
+<ul class="check">
+<li>Lançar na planilha tudo o que entrou e saiu na semana (ou exportar o extrato).</li>
+<li>Conferir o saldo da conta com o da planilha.</li>
+<li>Olhar o que vence na próxima semana e se o dinheiro dá.</li>
+<li>Ver quem do atacado está devendo e cobrar.</li>
+<li>Uma vez por mês: comparar faturamento e CMV com o mês anterior.</li>
+</ul>
+<div class="caixa"><b>MEI ou Simples?</b> O limite do MEI segue em <b>R$ 81 mil por ano</b> (cerca de R$ 6.750 por mês) segundo a maioria das fontes de 2026. Passou disso, vira microempresa no Simples Nacional; no comércio (Anexo I) a primeira faixa paga 4% sobre o faturamento. Tem notícia de mudança na tabela a partir de 2027. <b>Confirme com o contador</b> qual é o caso da empresa: imposto pago errado vira multa.</div>
+</section>
+
+<section>
+<h2><span class="n">4</span>Preço certo: ficha técnica, CMV e preço por canal</h2>
+<p>A maioria dos negócios de comida define o preço olhando o concorrente. O problema: o custo dele não é o seu. O caminho certo tem 3 passos.</p>
+<h3>Passo 1: ficha técnica de cada produto</h3>
+<p>Uma ficha por produto, com a <b>quantidade exata</b> de cada ingrediente (em gramas ou ml) e o custo de cada um, incluindo copo, tampa, colher e sacola. A ficha também serve pra padronizar: todo funcionário monta igual, e o custo para de variar. Se o custo real ficar maior que o da ficha, a causa costuma ser porção maior que o combinado, desperdício ou insumo comprado mais caro.</p>
+<h3>Passo 2: calcular o CMV de cada produto</h3>
+<p>CMV % = custo da ficha ÷ preço de venda × 100.</p>
+<h3>Passo 3: preço diferente por canal</h3>
+<p>Cada canal come um pedaço diferente. O mesmo copo dá lucros muito diferentes na loja e no app:</p>
+<table>
+<tr><th>Copo de 500 ml (exemplo inventado)</th><th class="num">Loja (cartão)</th><th class="num">iFood, Plano Básico</th></tr>
+<tr><td>Preço de venda</td><td class="num">R$ 20,00</td><td class="num">R$ 20,00</td></tr>
+<tr><td>Custo da ficha (açaí R$ 5,00 + complementos R$ 2,50 + copo, tampa e colher R$ 1,00)</td><td class="num">− R$ 8,50</td><td class="num">− R$ 8,50</td></tr>
+<tr><td>Taxa (cartão ~3% / iFood 12% + 3,2% do pagamento)</td><td class="num">− R$ 0,60</td><td class="num">− R$ 3,04</td></tr>
+<tr><td>Imposto (exemplo: Simples 4%)</td><td class="num">− R$ 0,80</td><td class="num">− R$ 0,80</td></tr>
+<tr class="total"><td>Sobra pra pagar as contas fixas e dar lucro</td><td class="num">R$ 10,10</td><td class="num">R$ 7,66</td></tr>
+</table>
+<p>No app, o mesmo copo deixa <b>24% a menos</b>. Por isso quem entende do assunto cobra um pouco mais caro no app do que na loja (o iFood permite) e usa o app pra ser descoberto, puxando o cliente pro WhatsApp ou pra loja na compra seguinte.</p>
+<div class="alerta"><b>Taxas do iFood:</b> a maioria das fontes de 2026 fala em 12% de comissão no Plano Básico (a loja entrega) e 23% no Plano Entrega (o entregador é do iFood), mais 3,2% a 3,5% quando o cliente paga pelo app, e uma mensalidade de R$ 100 a R$ 150 pra quem vende acima de R$ 1.800 no mês. As fontes não batem entre si e não achei tabela oficial: <b>confira o contrato no Portal do Parceiro</b> e coloque os números certos na planilha.</div>
+<h3>Combos que puxam a margem</h3>
+<p>Combo bom junta um item de custo alto com outro de custo baixo e margem alta (bebida, adicional, sobremesa). O cliente sente que ganhou desconto e o lucro do pedido sobe. Teste: o combo precisa ter CMV igual ou menor que os itens vendidos separados.</p>
+</section>
+
+<section>
+<h2><span class="n">5</span>Cardápio que vende</h2>
+<p>É o que a Tarefa 1 e a Tarefa 2 do post fazem. Dá pra fazer à mão ou com a IA (comandos no capítulo 11).</p>
+<ol>
+<li><b>Mais vendidos no topo.</b> O cliente decide nos primeiros segundos. Abrir o cardápio em "Bebidas" é perder venda.</li>
+<li><b>Poucas categorias, com nome claro.</b> Ex.: Mais pedidos · Monte o seu · Combos · Barcas · Sorvetes · Bebidas.</li>
+<li><b>Combos visíveis</b>, logo depois dos mais vendidos.</li>
+<li><b>Descrição que dá fome:</b> curta, com o que tem dentro e uma palavra de sensação (cremoso, crocante, gelado). Ex. inventado: "Açaí batido na hora, banana fresquinha, granola crocante e leite condensado escorrendo." Sem exagero e sem prometer o que não tem.</li>
+<li><b>Foto de verdade e clara.</b> A Rush repete muito: "comer começa com os olhos". Luz de janela, fundo limpo, o produto ocupando a foto. Foto escura é o primeiro defeito que a IA apontou no cardápio do vídeo.</li>
+<li><b>Preço que termina igual</b> (ex.: ,90 em tudo) deixa o cardápio mais limpo.</li>
+<li><b>Mesmo cardápio em todo lugar:</b> iFood, Google, Instagram e loja com os mesmos nomes, preços e horários. As IAs que fazem pedido pelo cliente desconfiam de informação que não bate.</li>
+</ol>
+</section>
+
+<section>
+<h2><span class="n">6</span>Google e avaliações</h2>
+<p>Quando alguém procura "açaí perto de mim", aparece o perfil do Google (o antigo Google Meu Negócio, hoje "Perfil da Empresa"). No vídeo da Tarefa 3, o painel mostra por quais palavras as pessoas acharam o perfil e quantas ligaram ou pediram rota: é informação de graça sobre o cliente.</p>
+<h3>Checklist do perfil</h3>
+<ul class="check">
+<li>Nome, endereço e telefone iguais aos do iFood e do Instagram.</li>
+<li>Horário certo, inclusive feriados (perfil com horário errado perde cliente e a IA indica outro).</li>
+<li>Categoria principal certa (ex.: "Loja de açaí") e as secundárias.</li>
+<li>Cardápio com preço ou link pro cardápio.</li>
+<li>Pelo menos 10 fotos boas: fachada, balcão, produtos, gente consumindo. Foto nova todo mês.</li>
+<li>Link do WhatsApp e do site.</li>
+<li>Uma postagem por semana (promoção, novidade, sabor do mês).</li>
+</ul>
+<h3>Responder toda avaliação</h3>
+<p>Responder mostra cuidado pra quem está lendo, e os posts da Rush lembram que perfil ativo sobe no ranking do bairro. Regras simples:</p>
+<ul>
+<li>Use o nome da pessoa e cite o que ela falou. Resposta genérica ("Obrigado pela avaliação!") parece robô.</li>
+<li><b>Crítica primeiro</b>, em até 2 dias. Peça desculpa pelo que deu errado, diga o que foi feito e chame pro WhatsApp. Nunca discuta em público.</li>
+<li>Nunca ofereça brinde em troca de avaliação boa nem invente avaliação: é proibido pelas regras do Google e pode derrubar o perfil.</li>
+</ul>
+<div class="caixa"><b>Modelos (troque pelo caso real):</b><br>
+Elogio: "Oi, Juliana! Que bom que o açaí chegou geladinho e a granola crocante. Volta sempre, a gente te espera!"<br>
+Crítica: "Oi, Rodrigo, desculpa pela demora no sábado. Reforçamos a equipe nos fins de semana. Chama a gente no WhatsApp que a gente quer acertar isso com você."</div>
+</section>
+
+<section>
+<h2><span class="n">7</span>Apps de delivery sem depender de um só</h2>
+<ul>
+<li><b>App é vitrine, não casa.</b> O app traz cliente novo, mas fica com uma fatia de cada venda e é dono do contato do cliente.</li>
+<li><b>Mais de um canal.</b> iFood, 99Food, Keeta e Magalu Delivery estão disputando loja. Estar em mais de um diminui o risco de uma mudança de regra derrubar as vendas.</li>
+<li><b>Não entrar na guerra de cupom.</b> Desconto bancado pela própria loja come a margem. Só faça promoção quando souber, pela planilha, quanto sobra.</li>
+<li><b>Canal próprio:</b> WhatsApp com cardápio, ou um cardápio digital/site próprio. Sem comissão de 12% a 23%.</li>
+<li><b>Na sacola do app, um convite pra voltar direto:</b> um cartãozinho com o WhatsApp e um motivo pra chamar (sabor do mês, programa de fidelidade). Sem prometer nada que vá contra o contrato do app.</li>
+<li><b>Olhe os números de cada app toda semana:</b> pedidos, ticket médio, avaliação, cancelamentos.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">8</span>Atacado: vender pra outras lojas sem tomar calote</h2>
+<p>Vender em volume (baldes de 10, 2 e 1 litro) tem margem menor por litro, mas giro maior e previsível. O risco é o dinheiro que fica na rua.</p>
+<ul>
+<li><b>Tabela de preço por volume</b>, escrita e igual pra todos (ex.: preço do balde de 10 L cai a partir de X baldes no mês).</li>
+<li><b>Pedido mínimo</b> que pague a entrega.</li>
+<li><b>Regra de pagamento clara:</b> cliente novo paga à vista ou no Pix da entrega; prazo (7, 14 dias) só pra quem já mostrou que paga em dia.</li>
+<li><b>Limite de fiado por cliente.</b> Passou do limite ou atrasou, só entrega depois de pagar.</li>
+<li><b>Planilha de contas a receber:</b> quem, quanto, vencimento, pago ou não. Cobrar no dia seguinte ao vencimento, educadamente.</li>
+<li><b>Fidelidade de atacado:</b> o cartão fidelidade digital que já foi feito pra loja serve exatamente pra isso (a cada X baldes, um benefício). Só falta definir a regra e ligar.</li>
+<li><b>Nota e contrato simples</b> com os clientes fixos: preço, prazo, devolução de produto com problema.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">9</span>Cliente que volta: WhatsApp e fidelidade</h2>
+<p>Conquistar cliente novo custa bem mais do que fazer o cliente antigo voltar. A Rush coloca "recompra no WhatsApp" como um dos 5 pilares do crescimento.</p>
+<ul>
+<li><b>Lista de clientes com permissão:</b> nome, WhatsApp e o que costuma pedir. Só mande mensagem pra quem aceitou receber.</li>
+<li><b>WhatsApp Business:</b> catálogo, mensagem de boas-vindas, respostas rápidas e etiquetas (novo, frequente, atacado).</li>
+<li><b>Mensagem com motivo, não spam:</b> uma por semana, no máximo. Sabor novo, dia de calor, promoção de quinta.</li>
+<li><b>Programa de fidelidade simples:</b> a cada 10 copos, 1 grátis. Digital é melhor que cartão de papel (não perde e você sabe quem é o cliente).</li>
+<li><b>Recuperar quem sumiu:</b> cliente que não compra há 30 dias recebe um "sentimos sua falta" com um motivo pra voltar.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">10</span>Equipe, estoque e desperdício</h2>
+<h3>Rotina escrita</h3>
+<p>Checklist de abertura e de fechamento pendurado na parede tira a dependência de "só a dona sabe fazer":</p>
+<ul class="check">
+<li>Abertura: temperatura dos freezers anotada, balcão abastecido, troco conferido, maquininha e app ligados, horário do Google certo.</li>
+<li>Fechamento: caixa contado e anotado, freezers fechados, sobras etiquetadas com data, lixo e limpeza.</li>
+</ul>
+<h3>Estoque</h3>
+<ul>
+<li><b>Primeiro que entra, primeiro que sai:</b> produto mais antigo na frente, com etiqueta de data.</li>
+<li><b>Contagem semanal</b> dos itens caros (açaí, leite em pó, chocolate, Nutella) e comparação com o que foi vendido. Diferença grande = porção acima da ficha, desperdício ou sumiço.</li>
+<li><b>Estoque mínimo</b> de cada item: chegou nele, faz o pedido. Evita faltar e evita dinheiro parado em estoque demais.</li>
+<li><b>Freezer é patrimônio:</b> termômetro, limpeza e manutenção em dia. Um freezer parado à noite pode jogar fora o estoque inteiro.</li>
+</ul>
+<h3>Equipe</h3>
+<ul>
+<li>Ficha técnica com foto da montagem de cada produto: todos montam igual.</li>
+<li>Combinar por escrito o que cada um faz e a meta da semana (ex.: oferecer adicional em todo pedido).</li>
+<li>Elogio em público, correção em particular.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">11</span>IA trabalhando pra você: 7 comandos prontos</h2>
+<p>Funcionam no Claude (claude.ai), no ChatGPT ou no Gemini. Copie, troque o que está entre [colchetes] e cole junto o texto pedido. Os mesmos comandos estão no arquivo <b>Comandos-de-IA.txt</b>.</p>
+<div class="alerta"><b>3 regras:</b> 1) a IA erra: <b>confira tudo antes de publicar</b>, principalmente preço; 2) nunca cole senha, CPF de cliente ou dados de cartão; 3) quem responde pela loja é você: a IA escreve, você aprova.</div>
+<h3>1. Nota e diagnóstico do cardápio</h3>
+<div class="cmd">Você é especialista em cardápio de delivery de açaí. Vou colar meu cardápio (categorias, itens, descrições e preços). Dê uma nota de 0 a 100 e liste os 5 problemas que mais travam a venda, do mais grave pro menos grave, com a correção de cada um. Não mude nenhum preço. Cardápio:
+[cole aqui]</div>
+<h3>2. Reorganizar o cardápio e sugerir combos</h3>
+<div class="cmd">Reorganize este cardápio: "Mais pedidos" no topo com os 5 itens que eu marcar com *, no máximo 6 categorias com nomes claros e 3 combos usando só itens que já existem. Para cada combo, diga o preço somado dos itens e sugira um preço de combo com no máximo 10% de desconto. Não invente item nem mude preço de item. Cardápio:
+[cole aqui]</div>
+<h3>3. Descrições que dão fome</h3>
+<div class="cmd">Reescreva a descrição de cada item abaixo para delivery: até 140 caracteres, dizendo o que vem dentro e uma sensação (gelado, cremoso, crocante). Tom simples e simpático, sem exagero, sem prometer o que não está na lista. Mantenha o nome do item. Itens:
+[cole nome + ingredientes de cada item]</div>
+<h3>4. Diagnóstico do perfil do Google</h3>
+<div class="cmd">Vou colar as informações do perfil do Google da minha loja de açaí em [bairro, cidade] e os números do painel de desempenho (buscas, ligações, rotas, palavras pesquisadas). Diga o que está certo, o que ajustar e o que falta, em forma de lista de tarefas, da mais importante pra menos importante.
+[cole aqui]</div>
+<h3>5. Responder avaliações (Google ou iFood)</h3>
+<div class="cmd">Escreva uma resposta para cada avaliação abaixo, em nome da [nome da loja]. Use o primeiro nome do cliente e cite o que ele comentou. Críticas primeiro: peça desculpa, diga o que vamos fazer e convide pro WhatsApp [número]. Elogios: agradeça e convide pra voltar. Máximo de 3 linhas, sem soar robô, sem oferecer brinde. Avaliações:
+[cole aqui]</div>
+<h3>6. Concorrentes</h3>
+<div class="cmd">Vou colar os cardápios e as notas de 5 lojas de açaí da minha região no iFood. Compare com o meu: faixa de preço do copo de 300, 500 e 700 ml, combos que eles oferecem, o que os clientes elogiam e reclamam, e 3 ideias que eu posso usar sem baixar preço.
+[cole aqui]</div>
+<h3>7. Fechamento do mês</h3>
+<div class="cmd">Vou colar o resumo do mês da minha planilha (faturamento por canal, CMV, despesas fixas, pró-labore e saldo). Explique em linguagem simples: deu lucro ou prejuízo, qual canal deu mais resultado, onde o dinheiro está escapando e 3 ações pro mês que vem. Compare com o mês anterior se eu colar os dois.
+[cole aqui]</div>
+</section>
+
+<section>
+<h2><span class="n">12</span>Plano de 30 dias</h2>
+<table>
+<tr><th>Semana</th><th>O que fazer</th></tr>
+<tr><td><b>1 · Dinheiro</b></td><td>Separar conta da empresa e da casa. Definir o pró-labore. Começar a lançar tudo na aba "Fluxo de Caixa" da planilha. Listar os custos fixos do mês.</td></tr>
+<tr><td><b>2 · Preço</b></td><td>Fazer a ficha técnica dos 10 produtos que mais vendem. Ver o CMV de cada um. Conferir as taxas reais do iFood no Portal do Parceiro e preencher a aba "Preço por Canal". Ver o ponto de equilíbrio.</td></tr>
+<tr><td><b>3 · Vitrine</b></td><td>Rodar os comandos 1, 2 e 3 no cardápio e aplicar o que fizer sentido. Arrumar o perfil do Google pelo checklist. Responder todas as avaliações sem resposta (comando 5).</td></tr>
+<tr><td><b>4 · Cliente</b></td><td>Montar a lista de clientes no WhatsApp Business. Definir a regra da fidelidade (varejo e atacado). Escrever a regra de pagamento do atacado e a lista de quem deve. Fechar o mês com o comando 7.</td></tr>
+</table>
+<p>Depois do primeiro mês, a rotina fica em <b>20 minutos por semana</b> (capítulo 3) e <b>1 hora por mês</b> pro fechamento.</p>
+<div class="caixa"><b>O que pedir pro contador:</b> qual é o regime da empresa (MEI ou Simples) e se está perto do limite; quanto de imposto entra em cada venda (pra pôr na planilha); se o pró-labore precisa de INSS; e se a nota fiscal do atacado está certa.</div>
+
+<h3>Fontes</h3>
+<p class="pequeno">
+Post e perfil: instagram.com/p/DhDSjMQiAO6 e outros 29 posts de @rushcodigital (lidos pela API oficial da Meta em 18/12/2026). ·
+Sebrae: "Como controlar o fluxo de caixa" (Sebrae-MS); "Educação financeira: como separar finanças pessoais e empresariais" (Sebrae-PR); e-book "Compasso Financeiro" (Sebrae-RJ, 2025); pesquisas de mortalidade de empresas (Sebrae-SP). ·
+CMV e preço: Central do Varejo (citando Abrasel), Cielo, Mercado Pago, Saipos, Stone, Omie. ·
+iFood: Serasa, Bling (fev/2026), Saipos, iDinheiro (sem tabela oficial; conferir no Portal do Parceiro). ·
+MEI e Simples: Contabilizei, Agilize, InfinitePay, Loggi, Senado (Anexo I 2027/2028). ·
+Motivos de fechamento: NGDI/UFMS. Números com "exemplo" são inventados para ensinar a conta.
+</p>
+</section>
+
+</body>
+</html>
