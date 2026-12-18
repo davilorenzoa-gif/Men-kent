@@ -44,8 +44,9 @@ Nada aqui foi inventado no cardápio. Quando faltou informação, ficou o que es
 29. **Foto do sundae com cereja e canudo de waffle** (mandada em 16/12): qual produto é? (Taça de sorvete, Sundae, Colegial?) Dizendo, eu coloco na página de Sorvetes.
 30. ~~Taça Cupkids~~ **Resolvido:** o Davi mandou a foto da taça enquadrada (16/12).
 31. **QR do cardápio digital** (pedido da mãe, 16/12): qual é o link? O do Instagram (@curtapecai) já está na contracapa; mandando o link, entra o 2º QR do lado.
-32. **Descrição dos doces** (pedido da mãe, 16/12 e de novo em 17/12): Petit gâteau, Grand gâteau e Brownie (e os espetinhos) não têm descrição nem na planilha do Pablo nem no cardápio antigo. Mandando o texto de cada um, eu coloco (não invento).
+32. ~~Descrição dos doces~~ **Resolvido (18/12, v3.0):** Grand gâteau e Brownie com o texto que o Davi passou. **Petit gâteau** ficou com a descrição padrão (bolinho de chocolate quente, casquinha por fora e cremoso por dentro), tirada da web: **confirmar se vem com sorvete/calda** pra completar. Os espetinhos continuam sem descrição.
 33. **Açaí por todos os cantos** agora sai em arquivo separado: `acai-por-todos-os-cantos-A4.pdf` (e `-sangria-3mm`). O cardápio ficou com 14 páginas. A foto do Carnaval já é a do guarda-chuva.
 34. ~~Foto do grand gâteau~~ **Resolvido (17/12):** o Davi mandou a foto certa (picolé sobre o gâteau com morango e amendoim).
 35. **Trufados** ainda usam a foto no copo de isopor (de viagem). O pedido foi só no Tradicional; se quiserem trocar também, mandar foto do trufado na tigela.
 36. **Impressão:** 3 versões. `cardapio-pecai-A4-com-margem.pdf` = margem branca de 6 a 8,5 mm em volta (impressora comum ou gráfica que não refila); `-sangria-3mm.pdf` = gráfica que corta; o normal = ver na tela. Mesmo esquema pro Açaí por todos os cantos.
+37. **v3.0 (18/12):** o Gourmet Nutella perdeu o "Acompanha banana e uma opção: granola ou Sucrilhos" (fica só "1 fruta à sua escolha"). A foto do escondidinho foi pra baixo do Escondidinho (coluna da esquerda) e aparece inteira, sem corte. Pra imprimir em casa ou numa gráfica que não refila, usar o `-com-margem.pdf`.
