@@ -146,8 +146,8 @@ function pintavel(src) {
   // a textura do Tripo já tem a pintura vermelha com a luz; a máscara acha o vermelho e troca a cor
   // mantendo o sombreado (canal vermelho / vermelho de referência)
   const m = new THREE.MeshPhysicalMaterial({
-    map: src.map, normalMap: src.normalMap, roughnessMap: src.roughnessMap, metalnessMap: src.metalnessMap,
-    roughness: 1, metalness: 1, clearcoat: 0.8, clearcoatRoughness: 0.14, envMapIntensity: 1.0, normalScale: new THREE.Vector2(0.45, 0.45)
+    map: src.map, aoMap: src.aoMap, aoMapIntensity: 1, roughnessMap: src.roughnessMap, metalnessMap: src.metalnessMap,
+    roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.0
   });
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
@@ -155,25 +155,38 @@ function pintavel(src) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocal = position;');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vLocal; uniform vec3 uCorAnt, uCorNova, uLuzVarre; uniform float uVarre, uRefR, uMetal, uScan, uXray;`)
+        varying vec3 vLocal; uniform vec3 uCorAnt, uCorNova, uLuzVarre; uniform float uVarre, uRefR, uMetal, uScan, uXray;
+        float vidroM, rodaM, pneuM, tintaM;`)
       .replace('#include <map_fragment>', `
         vec4 tx = texture2D(map, vMapUv);
         float mx = max(tx.g, tx.b);
         float paintMask = smoothstep(0.035, 0.12, tx.r - mx) * smoothstep(1.6, 2.6, tx.r / (mx + 0.01));
-        float sombreado = clamp(tx.r / uRefR, 0.0, 1.7);
+        // a textura do Tripo traz luz e reflexo pintados: só a máscara serve; a cor vira material de verdade
+        float sombreado = mix(1.0, clamp(tx.r / uRefR, 0.6, 1.1), 0.3);
         float xl = vLocal.x;
         float nova = smoothstep(uVarre - 0.004, uVarre + 0.004, xl);
         vec3 tinta = mix(uCorAnt, uCorNova, nova) * sombreado;
-        float sat = (max(tx.r, max(tx.g, tx.b)) - min(tx.r, min(tx.g, tx.b))) / (max(tx.r, max(tx.g, tx.b)) + 0.001);
-        float teto = (1.0 - paintMask) * (1.0 - smoothstep(0.12, 0.3, sat)) * smoothstep(0.03, 0.065, vLocal.y);
-        tx.rgb *= mix(1.0, 0.16, teto);
+        float mxx = max(tx.r, max(tx.g, tx.b));
+        float sat = (mxx - min(tx.r, min(tx.g, tx.b))) / (mxx + 0.001);
+        float lum = dot(tx.rgb, vec3(0.2126, 0.7152, 0.0722));
+        float neutro = (1.0 - paintMask) * max(1.0 - smoothstep(0.35, 0.55, sat), smoothstep(0.3, 0.55, lum));
+        float alto = smoothstep(-0.03, -0.01, vLocal.y);
+        float claro = smoothstep(0.12, 0.35, lum) * (1.0 - smoothstep(-0.035, -0.02, vLocal.y));
+        vidroM = neutro * alto; rodaM = neutro * claro; pneuM = neutro * (1.0 - alto) * (1.0 - claro);
+        tx.rgb = mix(tx.rgb, vec3(0.006), vidroM);
+        tx.rgb = mix(tx.rgb, vec3(0.42, 0.42, 0.44), rodaM);
+        tx.rgb = mix(tx.rgb, vec3(0.018), pneuM);
         tx.rgb = mix(tx.rgb, tinta, paintMask);
+        tintaM = paintMask;
+        #ifdef USE_AOMAP
+          tx.rgb *= mix(1.0, texture2D(aoMap, vAoMapUv).r, 0.6);
+        #endif
         diffuseColor *= tx;
         float bordaTinta = (1.0 - smoothstep(0.0, 0.012, abs(xl - uVarre))) * step(-0.52, uVarre) * step(uVarre, 0.52);
         float scanned = smoothstep(uScan - 0.002, uScan + 0.002, xl) * uXray;`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(roughnessFactor, 0.38, paintMask), 0.12, teto);')
-      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, uMetal, paintMask);')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= paintMask;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.3, tintaM); roughnessFactor = mix(roughnessFactor, 0.04, vidroM); roughnessFactor = mix(roughnessFactor, 0.28, rodaM); roughnessFactor = mix(roughnessFactor, 0.85, pneuM);')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, uMetal, tintaM); metalnessFactor = mix(metalnessFactor, 0.0, vidroM + pneuM); metalnessFactor = mix(metalnessFactor, 0.92, rodaM);')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= tintaM + vidroM * 0.6;')
       .replace('#include <opaque_fragment>', `
         vec3 vdir = normalize(vViewPosition);
         float fres = pow(1.0 - abs(dot(normalize(normal), vdir)), 2.2);
@@ -225,9 +238,31 @@ function luzinha(cor, x, y, z, esc, lista) {
 }
 const feixe = new THREE.SpotLight('#eaf2ff', 0, 30, 0.5, 0.6, 1.5); feixe.position.set(2.2, 0.65, 0); feixe.target.position.set(9, 0, 0); carro.add(feixe, feixe.target);
 
+// normais lisas com precisão total: o meshopt guarda 8 bits e o reflexo fica granulado;
+// soma as faces por posição (ignora as emendas da textura) e normaliza
+function normaisLisas(geo) {
+  const pos = geo.attributes.position, idx = geo.index, n = pos.count;
+  const chave = new Map(), grupo = new Int32Array(n); let g = 0;
+  for (let i = 0; i < n; i++) {
+    const k = Math.round(pos.getX(i) * 2e4) + ',' + Math.round(pos.getY(i) * 2e4) + ',' + Math.round(pos.getZ(i) * 2e4);
+    let v = chave.get(k); if (v === undefined) { v = g++; chave.set(k, v); } grupo[i] = v;
+  }
+  const acc = new Float32Array(g * 3), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const tri = idx ? idx.count / 3 : n / 3;
+  for (let t = 0; t < tri; t++) {
+    const i0 = idx ? idx.getX(t * 3) : t * 3, i1 = idx ? idx.getX(t * 3 + 1) : t * 3 + 1, i2 = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+    a.fromBufferAttribute(pos, i0); b.fromBufferAttribute(pos, i1); c.fromBufferAttribute(pos, i2);
+    c.sub(b); a.sub(b); c.cross(a); // peso pela área
+    for (const i of [i0, i1, i2]) { const o = grupo[i] * 3; acc[o] += c.x; acc[o + 1] += c.y; acc[o + 2] += c.z; }
+  }
+  const nor = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const o = grupo[i] * 3; const l = Math.hypot(acc[o], acc[o + 1], acc[o + 2]) || 1; nor[i * 3] = acc[o] / l; nor[i * 3 + 1] = acc[o + 1] / l; nor[i * 3 + 2] = acc[o + 2] / l; }
+  geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+}
+
 loader.parseAsync(b64(window.NOVANTA_M), '').then(g => {
   const m = g.scene;
-  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; U.uRefR.value = refVermelho(o.material.map); o.material = pintavel(o.material); } });
+  m.traverse(o => { if (o.isMesh) { normaisLisas(o.geometry); o.castShadow = true; o.frustumCulled = false; U.uRefR.value = refVermelho(o.material.map); o.material = pintavel(o.material); } });
   // o Tripo entrega o carro com 1 m de comprimento no eixo x, bico em +x
   const box = new THREE.Box3().setFromObject(m, true); const tam = box.getSize(new THREE.Vector3());
   const k = COMP / tam.x; m.scale.setScalar(k);

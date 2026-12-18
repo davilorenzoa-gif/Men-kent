@@ -975,3 +975,4 @@ Conector oficial no claude.ai (`https://msapi.tripo3d.ai/mcp`, OAuth, conta do D
 - `sites/novanta/` (README com capítulos, dados e build). Modelo do Tripo (model_id `01a28b67-36f9-7e03-a338-e436ccbd3920`) simplificado pra 234 mil triângulos e 2,06 MB, em base64 (`modelo/sf90.js`).
 - Celular: https://claude.ai/artifact/Mc8pZpGd9KK2evA64GGGTN
 - Lições: luz aditiva no chão vira laje cinza (deixar fraca); sprite de farol num modelo de IA fica solto (o modelo não tem farol no lugar); no retrato, painel do formulário compacto e carro em cima.
+- NOVANTA 2.0 (mesmo dia): textura "estranha" consertada sem crédito do Tripo (máscara + material no shader, AO assado no Blender, normais recalculadas, malha alisada). Scripts em `sites/novanta/ferramentas/`.

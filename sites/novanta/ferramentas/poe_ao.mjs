@@ -1,0 +1,14 @@
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import sharp from 'sharp';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+const d = await io.read('sf90-liso.glb');
+const m = d.getRoot().listMaterials()[0];
+const orm = m.getMetallicRoughnessTexture();
+const { data, info } = await sharp(orm.getImage()).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+const ao = await sharp('ao.png').resize(info.width, info.height).greyscale().raw().toBuffer();
+for (let i = 0; i < info.width * info.height; i++) data[i * 4] = ao[i];
+const png = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).removeAlpha().png().toBuffer();
+orm.setImage(png).setMimeType('image/png');
+m.setOcclusionTexture(orm); m.setOcclusionStrength(1);
+await io.write('sf90-ao.glb', d); console.log('ok');
