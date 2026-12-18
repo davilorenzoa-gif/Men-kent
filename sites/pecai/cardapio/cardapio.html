@@ -76,6 +76,7 @@
 .t-lilas .hc,.t-creme .hc{background:#fff;box-shadow:0 .8mm 2.6mm rgba(60,10,50,.1)}
 .cantos .hc .ph{border-radius:50%;width:min(calc(30mm + var(--f)*12mm),46mm);height:min(calc(30mm + var(--f)*12mm),46mm);box-shadow:0 0 0 1mm #fff,0 0 0 1.4mm var(--acc)}
 .cantos .hc .ph img{transform:scale(1.14)}
+.cantos .conteudo{top:58mm} /* título em 2 linhas: o subtítulo ficava atrás dos cartões */
 
 /* ===== supremo e taças ===== */
 .sup{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -188,6 +189,7 @@
 .lin .tag{display:inline-block;vertical-align:.15em;margin-left:1.4mm;padding:.5mm 1.8mm;border-radius:9mm;background:#C8102E;color:#fff;font:800 7.2pt/1.2 var(--t);text-transform:uppercase;letter-spacing:.05em}
 .bebidas .ms-grade{display:grid;grid-template-columns:minmax(0,1fr) min(calc(26mm + var(--f)*8mm),36mm);gap:3mm;align-items:center}
 .bebidas .ms-grade .ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4mm;display:block}
+.sal-info{margin:calc(-1mm + var(--f)*.5mm) 0 calc(1.5mm + var(--f)*1.5mm);font-size:10pt;font-weight:600;opacity:.9}
 .caldos .esc-foto{position:relative;margin-top:calc(2mm + var(--f)*3mm);border-radius:4mm;overflow:hidden;aspect-ratio:2000/1458;width:66%}
 .caldos .esc-foto img{width:100%;height:100%;object-fit:contain;display:block}
 .caldos .esc-foto .legenda{left:2.4mm;bottom:2.4mm}
@@ -339,7 +341,7 @@ function render(D){
       '<span class="etiqueta"><span class="n">2</span>Escolha o sabor</span>'+
       '<div class="chips">'+S.sabores.map(function(s){ return '<span>'+s+'</span>'; }).join('')+'</div>'+
     '</div><figure class="split" style="margin:0"><img src="'+foto('f-banana-split')+'" alt="Banana split"><figcaption>Banana split</figcaption></figure></div>'+
-    '<div style="height:calc(4mm + var(--f)*6mm)"></div>'+sec('Saladas de frutas')+lista(D.saladas,2)+
+    '<div style="height:calc(4mm + var(--f)*6mm)"></div>'+sec('Saladas de frutas')+(D.saladas_info?'<p class="sal-info">'+esc(D.saladas_info)+'</p>':'')+lista(D.saladas,2)+
     '</div>', n));
 
   /* 10 · tapiocas */
