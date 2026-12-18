@@ -952,3 +952,10 @@ Palavras: La Revoltosa, Waka, estudiowaka, refrigerante espanhol, larevoltosa.es
 "Faz uma demonstração pegando um site de sucesso no Instagram." Token da Meta expirado; escolhido o La Revoltosa (Site do Dia mais repostado pela @awwwards). Estudo do site ao vivo + estudo de caso da Waka + MotionSites Redtile. `sites/faceira/` (README com o antes/depois de cada efeito). Celular: https://claude.ai/artifact/KYiaBtrkPGNVio6QQK9VAp. Marca fictícia, nunca case. Falta ver no celular.
 Também nesta conversa: resumo pro Gu do que a GuDev sabe e resumo só do que foi aprendido de site/estilo/3D (respondidos no chat, sem arquivo).
 
+
+## 18/12/2026: Buzzy (vídeo e imagem de IA) ligado + qual plano vale
+Palavras: Buzzy, buzzy.now, mcp.buzzy.now, Seedance 2.6, Seedance 2.5, Kling 4.5, MiniMax H3, HappyWan, Magi 2, Wan 3.0, Nano Banana, Midjourney V9, GPT Image 2.6, créditos, plano Basic, Pro, Ultra, Infinite, Holiday Sale 80%.
+Conector personalizado no claude.ai (`https://mcp.buzzy.now/mcp`, login da conta do Davi; OAuth não abre pelo `.mcp.json` da nuvem). Ferramentas `mcp__Buzzy_MCP__*`: `list_model` e `quote_credits` são grátis (só consulta); **gerar imagem/vídeo/áudio gasta crédito: só com ok do Davi, dizendo antes o custo** (o próprio MCP exige `preview_generation` e confirmação).
+**Planos (anual, 18/12/2026):** Basic US$ 11,50/mês (US$ 138/ano, 2.000 créditos/mês; mensal US$ 23), Pro US$ 20 (3.600), Ultra US$ 33 (6.000), Infinite US$ 57 (US$ 684/ano, 16.000, Seedance/Kling ilimitado 30 dias). Renova sozinho. A promoção "80% OFF" é só no Infinite de 2 anos (contagem regressiva = pressão, não é pra nós).
+**Custo real medido (`quote_credits`):** clipe de 8 s Kling 4.5 1080p = 240 créditos; Seedance 2.6 1080p = 656; Seedance 2.6 720p = 368; imagem Nano Banana Pro 2K = 28. Ou seja, o Basic dá ~8 clipes Kling de 8 s/mês ou ~70 imagens.
+**Recomendação dada:** testar com os créditos grátis primeiro (comparar com o Google Flow), e se valer, **Basic mensal (US$ 23) só no mês que tiver vídeo de cliente**, cancelando depois; anual/Infinite não compensa pro volume da GuDev hoje.
