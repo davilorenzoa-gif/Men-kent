@@ -288,3 +288,7 @@ Achado na pesquisa de prospecção de 15/12 (sem site). Hamburgueria artesanal n
 
 ## Escola Janela Aberta · conceito (16/12/2026) · nunca case
 - `sites/escola-janela/`: escola fictícia feita a partir do render da sala de aula no Blender (`gudev/aprendizados/sala-de-aula-blender/`). Bilhetes, rotina e dúvidas são de exemplo (bloco TROQUE AQUI); WhatsApp da GuDev. Base pronta se aparecer escola/curso. Celular: https://claude.ai/artifact/DedQAQUTQMtvHqMkL662md.
+
+
+## 911 GT3 RS · The Art of Performance · estudo (18/12/2026) · nunca case
+- `sites/gt3rs/`: experiência do 992 GT3 RS pro briefing "Digital Experience". Marca real: sem brasão, sem preço, aviso de "não oficial". WhatsApp da GuDev no fim. Celular: https://claude.ai/artifact/6HTx7q3Mwre7A5ZZjgL5Vj.
