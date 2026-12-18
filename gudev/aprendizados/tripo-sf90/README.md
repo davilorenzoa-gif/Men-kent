@@ -10,3 +10,8 @@ Imagens de IA do Davi (chat), marca real: **só estudo, nunca case**.
 - `conferencia.jpg`: as 6 lado a lado.
 
 Cuidados: a placa branca vazia vira placa no 3D (esconder/trocar no Blender). Parts do Tripo (`generate_parts`) exigem `texture=false`; pra ter peças com textura, gerar com textura e depois `tripo_segment_model`.
+
+## 1ª geração (18/12/2026, plano grátis)
+- **Multivista recusada** (`feature_not_entitled: multiview_modeling`, só no plano Max). Nada descontado.
+- **Uma foto (`tres_quartos_frente`) aceitou**: HD v3.5, textura + PBR 2K, ~4 min. model_id `01a28b67-36f9-7e03-a338-e436ccbd3920`. Prévia: `tripo-previa-v1.jpg` (forma e pintura boas).
+- **Exportar o GLB pelo conector é recusado no grátis** (`model_export`). Caminhos: baixar pelo site do Tripo (se o grátis deixar) ou plano pago.
