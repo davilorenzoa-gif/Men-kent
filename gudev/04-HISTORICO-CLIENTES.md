@@ -292,3 +292,7 @@ Achado na pesquisa de prospecção de 15/12 (sem site). Hamburgueria artesanal n
 
 ## 911 GT3 RS · The Art of Performance · estudo (18/12/2026) · nunca case
 - `sites/gt3rs/`: experiência do 992 GT3 RS pro briefing "Digital Experience". Marca real: sem brasão, sem preço, aviso de "não oficial". WhatsApp da GuDev no fim. Celular: https://claude.ai/artifact/6HTx7q3Mwre7A5ZZjgL5Vj.
+
+## Faceira · gasosa de bairro · conceito (18/12/2026) · nunca case
+- `sites/faceira/`: demo pro "pega um site de sucesso no Instagram": o La Revoltosa (Waka, Site do Dia no Awwwards) traduzido pro boteco. Marca fictícia, WhatsApp da GuDev. Base pronta se aparecer fábrica de bebida, cervejaria ou açaí. Celular: https://claude.ai/artifact/KYiaBtrkPGNVio6QQK9VAp.
+

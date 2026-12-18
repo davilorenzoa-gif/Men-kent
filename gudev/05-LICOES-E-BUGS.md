@@ -615,3 +615,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - Recorte de fonte variável: **subset antes do instancer** (ao contrário dá `KeyError` de glifo).
 - Endplate 3D com contorno de hexágono leu como **caixa** em perspectiva: contorno arredondado + translúcido com fresnel resolve. Peça fina que tampa a vista = desenhar por último, com blend e sem gravar profundidade.
 - Autor de foto do Commons: `index.php?title=File:...&action=raw` dá o wikitext com `|author=` mesmo quando a API dá 429.
+
+## Estudar site premiado que não carrega aqui + vidro com líquido (18/12/2026, Faceira)
+- **Site de referência em WebGL pesado não passa do loader** no Chromium daqui (SwiftShader): o La Revoltosa ficou no vermelho mesmo aceitando cookies e esperando 30 s. Mesmo assim o DOM entrega o texto inteiro, as fontes (`getComputedStyle`) e as cores; o resto vem do **estudo de caso no blog do Awwwards** (WebFetch abre). Domínio `.com` de marca estrangeira pode ser estacionado: procurar o site pelo Awwwards antes.
+- **Líquido dentro de garrafa com `transmission`:** no three.js o passe de transmissão só enxerga objetos opacos, então vidro e líquido os dois com transmissão = o líquido some. Receita: **só o líquido com transmissão** (é ele que refrata o fundo) e o **vidro como casca transparente com shader próprio** (Fresnel + faixas de softbox pela normal em espaço de câmera). Rótulo `DoubleSide` deixa ver o verso do rótulo de trás através do líquido, como numa garrafa de verdade.
+- **Rótulo que troca no meio do giro:** desenhar o conteúdo na frente **e nas costas** da textura (u = 0,5 e nas bordas), senão a garrafa passa em branco quando o rótulo está de lado. Cilindro com `thetaStart = π` pra frente ficar em u = 0,5.
+- **Zoom grande em SVG:** sem `will-change: transform`, senão o navegador amplia o bitmap e fica borrado.
