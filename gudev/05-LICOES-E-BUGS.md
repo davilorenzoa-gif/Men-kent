@@ -627,3 +627,8 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - Malha única com luz assada: pra trocar a cor, usar uma máscara de matiz vermelha no shader (`onBeforeCompile`), que mantém o sombreado da textura. Baixar `normalScale` (~0,45) e subir `clearcoatRoughness` pra esconder a ondulação da IA.
 - Não colocar brilho de farol (sprite) num modelo de IA: o farol não está onde a geometria diz. Rodas só giram depois de segmentar.
 - Plano aditivo no chão (luz vazando) com opacidade alta vira uma laje cinza. Manter abaixo de ~0,15.
+- **Textura de carro do Tripo parecendo amassada (18/12/2026, NOVANTA 2.0):** são 3 causas.
+  - A cor vem com luz e reflexo pintados: usar a textura só como máscara (tinta / vidro / roda / pneu) e fazer o material no shader.
+  - O ORM vem sem oclusão: assar o AO no Blender (13 s) e pôr como `occlusionTexture`.
+  - O meshopt quantiza a normal em 8 bits, mesmo pedindo 16: recalcular as normais no navegador, somando por posição.
+  - Alisar a malha (Laplacian 14×0,7 com volume preservado) ajuda pouco: o maior ganho é o material.

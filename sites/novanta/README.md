@@ -20,8 +20,15 @@ Conceito no estilo do Bayline (@genz.webdeveloper): **um canvas WebGL fixo, o ca
 - Está em base64 em `modelo/sf90.js` (`window.NOVANTA_M`), porque o app não serve `.glb`.
 - Limites:
   - É uma malha só, então **as rodas não giram**. Próximo passo: segmentar no Tripo (gasta crédito) ou separar as rodas no Blender.
-  - A lataria tem ondulação da IA. O shader suaviza a normal e escurece o teto.
   - Faróis acesos de verdade ficaram de fora: o modelo não tem o farol no lugar certo.
+
+## Textura (2.0, 18/12/2026, "tá muito estranho essa textura")
+A textura do Tripo vem com **luz e reflexo pintados** (manchas claras, retalhos com brilho diferente) e com o mapa de oclusão vazio. O que foi feito, sem gastar crédito:
+1. **Malha alisada no Blender** (`ferramentas/liso.py -- 14 0.7`: junta vértices, Laplacian com volume preservado). Mantém as entradas de ar.
+2. **Oclusão assada no Blender** (`ferramentas/ao.py`, Cycles, 1024) e posta no canal R do ORM como `occlusionTexture` (`ferramentas/poe_ao.mjs`).
+3. **Shader:** a textura só serve de máscara. A tinta vira cor lisa com verniz; o neutro de cima vira vidro preto brilhante; o neutro claro de baixo vira roda de metal; o resto vira pneu/plástico fosco. O mapa de relevo do Tripo saiu (eram riscos).
+4. **Normais recalculadas no navegador** (`normaisLisas`): o meshopt guarda normal em 8 bits e o reflexo ficava granulado.
+Ordem: `liso.py` → `ao.py` → `poe_ao.mjs` → `gltf-transform optimize ... --compress meshopt --texture-compress webp` → base64 em `modelo/sf90.js`.
 
 ## Como mexer
 - O bloco `TROQUE AQUI` no topo de `src/novanta.js` tem as cores (`CORES`), as peças do raio-X (`PECAS`) e o `WHATSAPP`.
