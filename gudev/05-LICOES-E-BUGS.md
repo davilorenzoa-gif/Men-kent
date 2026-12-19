@@ -632,3 +632,10 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
   - O ORM vem sem oclusão: assar o AO no Blender (13 s) e pôr como `occlusionTexture`.
   - O meshopt quantiza a normal em 8 bits, mesmo pedindo 16: recalcular as normais no navegador, somando por posição.
   - Alisar a malha (Laplacian 14×0,7 com volume preservado) ajuda pouco: o maior ganho é o material.
+- **NOVANTA 3.0 ("muita textura, não está lisa"):** o que resolveu a lataria de IA foi **alisar só o sombreado**, não a malha.
+  - Fazer 160 passadas de média das normais com os vizinhos, aceitando vizinho até ~57°. A forma fica igual.
+  - Deixar a tinta numa cor só, sem oclusão.
+  - Usar verniz acetinado (0,32): verniz espelhado mostra qualquer calombo.
+  - Tirar as máscaras da textura com mediana e desfoque, guardadas no ORM.
+  - Alisar a malha com força no Blender derreteu o carro.
+  - Pra descobrir a causa, testar com tinta fosca: se ficar liso, o problema é o brilho em cima das normais.

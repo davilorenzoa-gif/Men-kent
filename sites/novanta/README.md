@@ -22,13 +22,17 @@ Conceito no estilo do Bayline (@genz.webdeveloper): **um canvas WebGL fixo, o ca
   - É uma malha só, então **as rodas não giram**. Próximo passo: segmentar no Tripo (gasta crédito) ou separar as rodas no Blender.
   - Faróis acesos de verdade ficaram de fora: o modelo não tem o farol no lugar certo.
 
-## Textura (2.0, 18/12/2026, "tá muito estranho essa textura")
-A textura do Tripo vem com **luz e reflexo pintados** (manchas claras, retalhos com brilho diferente) e com o mapa de oclusão vazio. O que foi feito, sem gastar crédito:
-1. **Malha alisada no Blender** (`ferramentas/liso.py -- 14 0.7`: junta vértices, Laplacian com volume preservado). Mantém as entradas de ar.
-2. **Oclusão assada no Blender** (`ferramentas/ao.py`, Cycles, 1024) e posta no canal R do ORM como `occlusionTexture` (`ferramentas/poe_ao.mjs`).
-3. **Shader:** a textura só serve de máscara. A tinta vira cor lisa com verniz; o neutro de cima vira vidro preto brilhante; o neutro claro de baixo vira roda de metal; o resto vira pneu/plástico fosco. O mapa de relevo do Tripo saiu (eram riscos).
-4. **Normais recalculadas no navegador** (`normaisLisas`): o meshopt guarda normal em 8 bits e o reflexo ficava granulado.
-Ordem: `liso.py` → `ao.py` → `poe_ao.mjs` → `gltf-transform optimize ... --compress meshopt --texture-compress webp` → base64 em `modelo/sf90.js`.
+## Textura e lataria (2.0 e 3.0, 18–19/12/2026: "textura estranha", depois "muita textura, não está lisa")
+A textura do Tripo traz **luz e reflexo pintados**, em retalhos, e o mapa de oclusão vem vazio. A lataria tem calombos de IA. O que funcionou, sem gastar crédito:
+1. **Máscaras limpas** (`ferramentas/mask.py`): da textura sai só "é tinta" e "é claro" (roda), com filtro de mediana e desfoque. Assim a troca vermelho/preto não fica quadriculada.
+2. **ORM novo** (`ferramentas/poe_orm.mjs`): R = oclusão assada no Blender (`ferramentas/ao.py`, 128 amostras, desfocada), G = tinta, B = roda. O mapa de relevo do Tripo saiu.
+3. **Shader:** a tinta é uma cor lisa, sem nada da textura nem oclusão. Vidro/teto e tampa do motor viram preto brilhante, roda vira metal, pneu fica fosco, e farol e emblema mantêm a cor original.
+4. **Sombreado alisado no navegador** (`normaisLisas`): normais somadas por posição e depois 160 passadas de média com os vizinhos (só até ~57°). A forma não muda: só o reflexo fica contínuo. Esse foi o passo que mais ajudou.
+5. **Verniz acetinado** (clearcoatRoughness 0,32, roughness 0,5): com verniz espelhado, qualquer calombo aparece.
+6. Malha levemente alisada no Blender (`ferramentas/liso.py -- 14 0.7`).
+- Alisar a malha com força no Blender (Smooth 60×) **derrete o carro**: não fazer.
+- Ordem: `liso.py` → `ao.py` → `mask.py` → `poe_orm.mjs` → `gltf-transform optimize ... --compress meshopt --texture-compress webp` → base64 em `modelo/sf90.js`.
+- Limite: um verniz espelhado de Ferrari de verdade pede um modelo mais limpo (multivista do Tripo, plano Max, ou modelo profissional).
 
 ## Como mexer
 - O bloco `TROQUE AQUI` no topo de `src/novanta.js` tem as cores (`CORES`), as peças do raio-X (`PECAS`) e o `WHATSAPP`.

@@ -146,8 +146,8 @@ function pintavel(src) {
   // a textura do Tripo já tem a pintura vermelha com a luz; a máscara acha o vermelho e troca a cor
   // mantendo o sombreado (canal vermelho / vermelho de referência)
   const m = new THREE.MeshPhysicalMaterial({
-    map: src.map, aoMap: src.aoMap, aoMapIntensity: 1, roughnessMap: src.roughnessMap, metalnessMap: src.metalnessMap,
-    roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.0
+    map: src.map,  roughnessMap: src.roughnessMap, metalnessMap: src.metalnessMap,
+    roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.32, envMapIntensity: 1.0
   });
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
@@ -159,33 +159,31 @@ function pintavel(src) {
         float vidroM, rodaM, pneuM, tintaM;`)
       .replace('#include <map_fragment>', `
         vec4 tx = texture2D(map, vMapUv);
-        float mx = max(tx.g, tx.b);
-        float paintMask = smoothstep(0.035, 0.12, tx.r - mx) * smoothstep(1.6, 2.6, tx.r / (mx + 0.01));
-        // a textura do Tripo traz luz e reflexo pintados: só a máscara serve; a cor vira material de verdade
-        float sombreado = mix(1.0, clamp(tx.r / uRefR, 0.6, 1.1), 0.3);
+        vec4 orm = texture2D(roughnessMap, vRoughnessMapUv);
+        float paintMask = smoothstep(0.22, 0.42, orm.g);
         float xl = vLocal.x;
         float nova = smoothstep(uVarre - 0.004, uVarre + 0.004, xl);
-        vec3 tinta = mix(uCorAnt, uCorNova, nova) * sombreado;
+        vec3 tinta = mix(uCorAnt, uCorNova, nova);
         float mxx = max(tx.r, max(tx.g, tx.b));
         float sat = (mxx - min(tx.r, min(tx.g, tx.b))) / (mxx + 0.001);
-        float lum = dot(tx.rgb, vec3(0.2126, 0.7152, 0.0722));
-        float neutro = (1.0 - paintMask) * max(1.0 - smoothstep(0.35, 0.55, sat), smoothstep(0.3, 0.55, lum));
+        float colorido = (1.0 - paintMask) * smoothstep(0.45, 0.7, sat) * smoothstep(0.08, 0.2, mxx); // faróis, lanternas, emblemas
+        float neutro = (1.0 - paintMask) * (1.0 - colorido);
         float alto = smoothstep(-0.03, -0.01, vLocal.y);
-        float claro = smoothstep(0.12, 0.35, lum) * (1.0 - smoothstep(-0.035, -0.02, vLocal.y));
-        vidroM = neutro * alto; rodaM = neutro * claro; pneuM = neutro * (1.0 - alto) * (1.0 - claro);
+        float claro = smoothstep(0.3, 0.7, orm.b) * (1.0 - smoothstep(-0.035, -0.02, vLocal.y));
+        vidroM = neutro * alto; rodaM = neutro * claro * (1.0 - alto); pneuM = neutro * (1.0 - alto) * (1.0 - claro);
         tx.rgb = mix(tx.rgb, vec3(0.006), vidroM);
         tx.rgb = mix(tx.rgb, vec3(0.42, 0.42, 0.44), rodaM);
         tx.rgb = mix(tx.rgb, vec3(0.018), pneuM);
         tx.rgb = mix(tx.rgb, tinta, paintMask);
         tintaM = paintMask;
         #ifdef USE_AOMAP
-          tx.rgb *= mix(1.0, texture2D(aoMap, vAoMapUv).r, 0.6);
+          tx.rgb *= mix(1.0, smoothstep(0.05, 0.45, orm.r), 0.6 * (1.0 - paintMask));
         #endif
         diffuseColor *= tx;
         float bordaTinta = (1.0 - smoothstep(0.0, 0.012, abs(xl - uVarre))) * step(-0.52, uVarre) * step(uVarre, 0.52);
         float scanned = smoothstep(uScan - 0.002, uScan + 0.002, xl) * uXray;`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.3, tintaM); roughnessFactor = mix(roughnessFactor, 0.04, vidroM); roughnessFactor = mix(roughnessFactor, 0.28, rodaM); roughnessFactor = mix(roughnessFactor, 0.85, pneuM);')
-      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, uMetal, tintaM); metalnessFactor = mix(metalnessFactor, 0.0, vidroM + pneuM); metalnessFactor = mix(metalnessFactor, 0.92, rodaM);')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = 0.35; roughnessFactor = mix(roughnessFactor, 0.5, tintaM); roughnessFactor = mix(roughnessFactor, 0.04, vidroM); roughnessFactor = mix(roughnessFactor, 0.28, rodaM); roughnessFactor = mix(roughnessFactor, 0.85, pneuM);')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = 0.0; metalnessFactor = mix(metalnessFactor, uMetal, tintaM); metalnessFactor = mix(metalnessFactor, 0.0, vidroM + pneuM); metalnessFactor = mix(metalnessFactor, 0.92, rodaM);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= tintaM + vidroM * 0.6;')
       .replace('#include <opaque_fragment>', `
         vec3 vdir = normalize(vViewPosition);
@@ -255,8 +253,25 @@ function normaisLisas(geo) {
     c.sub(b); a.sub(b); c.cross(a); // peso pela área
     for (const i of [i0, i1, i2]) { const o = grupo[i] * 3; acc[o] += c.x; acc[o + 1] += c.y; acc[o + 2] += c.z; }
   }
+  // vizinhos por grupo (arestas dos triângulos)
+  const viz = Array.from({ length: g }, () => []);
+  for (let t = 0; t < tri; t++) {
+    const q = [0, 1, 2].map(k => grupo[idx ? idx.getX(t * 3 + k) : t * 3 + k]);
+    for (let k = 0; k < 3; k++) { const x = q[k], y = q[(k + 1) % 3]; if (x !== y) { viz[x].push(y); viz[y].push(x); } }
+  }
+  for (let i = 0; i < g; i++) { const o = i * 3, l = Math.hypot(acc[o], acc[o + 1], acc[o + 2]) || 1; acc[o] /= l; acc[o + 1] /= l; acc[o + 2] /= l; }
+  // alisa só o sombreado (a forma não muda): 160 passadas, vizinho com mais de ~57° de diferença não entra
+  let cur = acc, nx = new Float32Array(g * 3);
+  for (let it = 0; it < 160; it++) {
+    for (let i = 0; i < g; i++) {
+      const o = i * 3; let x = cur[o], y = cur[o + 1], z = cur[o + 2];
+      for (const j of viz[i]) { const p = j * 3, d = cur[o] * cur[p] + cur[o + 1] * cur[p + 1] + cur[o + 2] * cur[p + 2]; if (d > 0.55) { x += cur[p]; y += cur[p + 1]; z += cur[p + 2]; } }
+      const l = Math.hypot(x, y, z) || 1; nx[o] = x / l; nx[o + 1] = y / l; nx[o + 2] = z / l;
+    }
+    [cur, nx] = [nx, cur];
+  }
   const nor = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { const o = grupo[i] * 3; const l = Math.hypot(acc[o], acc[o + 1], acc[o + 2]) || 1; nor[i * 3] = acc[o] / l; nor[i * 3 + 1] = acc[o + 1] / l; nor[i * 3 + 2] = acc[o + 2] / l; }
+  for (let i = 0; i < n; i++) { const o = grupo[i] * 3; nor[i * 3] = cur[o]; nor[i * 3 + 1] = cur[o + 1]; nor[i * 3 + 2] = cur[o + 2]; }
   geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
 }
 
