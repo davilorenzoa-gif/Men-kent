@@ -1,0 +1,11 @@
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import fs from 'fs';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+const d = await io.read('sf90-liso.glb');
+const m = d.getRoot().listMaterials()[0];
+const orm = m.getMetallicRoughnessTexture();
+orm.setImage(fs.readFileSync('orm-novo.png')).setMimeType('image/png');
+m.setOcclusionTexture(orm); m.setOcclusionStrength(1);
+const nt = m.getNormalTexture(); m.setNormalTexture(null); if (nt) nt.dispose();
+await io.write('sf90-ao.glb', d); console.log('ok');
