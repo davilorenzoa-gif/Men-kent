@@ -9,9 +9,10 @@ Desde 07/12/2026 o Claude consegue pedir uma **segunda opinião a um modelo GPT 
 | Campo | Obrigatório | O que é |
 |---|---|---|
 | `pergunta` | sim | o pedido |
-| `modo` | não | `pergunta` (padrão), `codigo` (escrever/corrigir) ou `revisao` (problemas por gravidade, com cenário e correção) |
+| `modo` | não | `pergunta` (padrão), `codigo` (escrever/corrigir), `revisao` (problemas por gravidade, com cenário e correção) ou `design` (crítica de diretor de arte/3D sobre as imagens, com as 3 mudanças de maior impacto) |
 | `trecho` | não | texto ou código junto |
 | `arquivos` | não | caminhos de arquivos de texto do repo (até 200 KB cada) |
+| `imagens` | não | até 8 prints (png/jpg/webp) do repo ou de `/tmp`, que o GPT **vê** (desde 19/12/2026) |
 | `modelo` | não | outro GPT (padrão `gpt-5.4-mini`) |
 | `esforco` | não | raciocínio `low`, `medium` ou `high` |
 
@@ -81,3 +82,9 @@ Esperado: `OK` e o rodapé com `gpt-5.4-mini` e os tokens. Se vier `credit_balan
 - **Sessão de nuvem nova de verdade (07/12, branch padrão, mesmo ambiente):** `mcp__gpt__consultar_gpt` apareceu sozinha (como ferramenta "deferida", carregada sob demanda), sem chamada paga.
 - **"Pending approval":** é o que o comando `claude mcp list/get` mostra (ele roda fora da sessão, sem a confiança da pasta). Não impede nada na nuvem, que roda sem tela de aprovação. Só no Claude Code **interativo no computador** aparece uma vez a pergunta pra aprovar o servidor `gpt` do `.mcp.json`. Se um dia a ferramenta não aparecer, usar o terminal (plano B).
 - **Segurança revisada (07/12):** 18 testes offline ok (recusa de `.env`, `.git`, chaves, fora do repo, atalho pra fora, binário, arquivo grande; filtro de `sk-`/`Bearer`; redirecionamento recusado sem reenviar o cabeçalho; modo seco sem rede); servidor não cai com JSON malformado; nenhuma chave no repo nem no histórico.
+
+
+## Visão e modo design (19/12/2026)
+- O Davi pediu um MCP do GitHub que use o ChatGPT pra avaliar a direção visual. Os achados (EDMOK/claude-vision-mcp, ygq-future/openai-vision-mcp-server, mario-andreschak/mcp-image-recognition, Loveacup/vision-mcp-server, KuaaMU/mcp-vision-bridge) eram pequenos e puxavam dependências. Decisão: **dar visão ao nosso `consultar_gpt`**, que já foi auditado: `imagens` + modo `design`. A imagem vai como data URL em `input_image` com `detail: high` (~1.500 tokens por imagem).
+- Terminal: `python3 gudev/ferramentas/gpt/consultar_gpt.py "avalia" --modo design --imagem /tmp/.../print.jpg --seco`.
+- Estado em 19/12: a chave antiga foi **invalidada** (401 `token_invalidated`). Uma nova foi salva pelo formulário seguro e funcionou, mas a conta está **sem crédito** (429 `credit_balance_exhausted`). Falta o Davi pôr crédito em platform.openai.com → Billing (mínimo US$ 5).

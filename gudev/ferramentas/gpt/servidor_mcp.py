@@ -47,13 +47,18 @@ FERRAMENTA = {
                 "type": "string",
                 "enum": list(INSTRUCOES_MODO),
                 "default": "pergunta",
-                "description": "pergunta: resposta direta; codigo: escrever/corrigir código; revisao: revisão de código por gravidade.",
+                "description": "pergunta: resposta direta; codigo: escrever/corrigir código; revisao: revisão de código por gravidade; design: crítica de diretor de arte sobre as imagens.",
             },
             "trecho": {"type": "string", "description": "Texto ou código que vai junto (opcional)."},
             "arquivos": {
                 "type": "array",
                 "items": {"type": "string"},
                 "description": "Caminhos de arquivos de texto do repo, relativos à raiz (opcional).",
+            },
+            "imagens": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Prints/imagens (png, jpg, webp) do repo ou de /tmp, até 8, pra o GPT ver (opcional). Use com modo design.",
             },
             "modelo": {"type": "string", "description": f"Outro modelo GPT (opcional; padrão {MODELO_PADRAO})."},
             "esforco": {
@@ -98,6 +103,7 @@ def chamar_ferramenta(params: dict) -> dict:
             arquivos=[str(a) for a in arquivos],
             modelo=args.get("modelo") or None,
             esforco=args.get("esforco") or None,
+            imagens=[str(i) for i in (args.get("imagens") or [])],
         )
     except ErroConsulta as e:
         return {"content": [{"type": "text", "text": f"Erro: {e}"}], "isError": True}

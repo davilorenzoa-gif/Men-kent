@@ -14,6 +14,7 @@ manda um valor falso ("proxy-injected") quando não existe OPENAI_API_KEY. Detal
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -31,6 +32,9 @@ MAX_SAIDA_TOKENS = 6000
 MAX_BYTES_ARQUIVO = 200_000      # por arquivo
 MAX_CHARS_ENTRADA = 400_000      # tudo junto (pergunta + trecho + arquivos)
 ESFORCOS = ("low", "medium", "high")
+MAX_IMAGENS = 8
+MAX_BYTES_IMAGEM = 5_000_000
+TIPOS_IMAGEM = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 
 RAIZ_REPO = Path(__file__).resolve().parents[3]
 
@@ -52,6 +56,13 @@ INSTRUCOES_MODO = {
         "gravidade (alta/média/baixa), onde está, por que é um problema, um cenário concreto que quebra "
         "e a correção sugerida. Cubra bugs, segurança, desempenho (inclusive em celular) e acessibilidade. "
         "Não liste gosto pessoal como problema. Se não achar nada sério, diga isso."
+    ),
+    "design": (
+        "Você é diretor de arte e artista de 3D/render sênior (nível estúdio premiado). Olhe as imagens com "
+        "rigor: diga o que denuncia amadorismo, do mais grave ao menos grave (material, luz, reflexo, "
+        "composição, tipografia, cor), por que cada ponto pesa e a correção técnica concreta (valores, "
+        "técnica, referência de estúdio). Separe o que é limite do modelo/asset do que é limite de "
+        "shader/luz/câmera. Termine com as 3 mudanças de maior impacto, em ordem. Sem elogio vazio."
     ),
 }
 
@@ -126,6 +137,33 @@ def montar_entrada(pergunta: str, trecho: str = "", arquivos: list[str] | None =
     return entrada
 
 
+def ler_imagem(caminho: str) -> dict:
+    """Imagem do repo ou de /tmp (prints da sessão) vira data URL pra visão do GPT."""
+    if not caminho or "\x00" in caminho:
+        raise ErroConsulta("caminho de imagem vazio ou inválido")
+    p = Path(caminho)
+    p = (p if p.is_absolute() else RAIZ_REPO / p).resolve()
+    dentro = False
+    for base in (RAIZ_REPO, Path("/tmp").resolve()):
+        try:
+            p.relative_to(base); dentro = True
+        except ValueError:
+            pass
+    if not dentro:
+        raise ErroConsulta(f"'{caminho}': só imagens do repo ou de /tmp")
+    if PASTAS_BLOQUEADAS.search(p.as_posix()) or NOMES_BLOQUEADOS.search(p.name):
+        raise ErroConsulta(f"'{p.name}' parece conter segredo; não é enviado")
+    tipo = TIPOS_IMAGEM.get(p.suffix.lower())
+    if not tipo:
+        raise ErroConsulta(f"'{p.name}': só png, jpg ou webp")
+    if not p.is_file():
+        raise ErroConsulta(f"'{p.name}' não existe")
+    if p.stat().st_size > MAX_BYTES_IMAGEM:
+        raise ErroConsulta(f"'{p.name}' passa de {MAX_BYTES_IMAGEM // 1_000_000} MB; reduza")
+    dados = base64.b64encode(p.read_bytes()).decode("ascii")
+    return {"type": "input_image", "image_url": f"data:{tipo};base64,{dados}", "detail": "high"}
+
+
 def _extrair_texto(resposta: dict) -> str:
     textos = []
     for item in resposta.get("output") or []:
@@ -148,6 +186,7 @@ def consultar(
     esforco: str | None = None,
     max_saida: int = MAX_SAIDA_TOKENS,
     seco: bool = False,
+    imagens: list[str] | None = None,
 ) -> dict:
     """Faz a consulta e devolve {texto, modelo, tokens_entrada, tokens_saida, segundos}.
 
@@ -173,16 +212,28 @@ def consultar(
     }
     if esforco:
         corpo["reasoning"] = {"effort": esforco}
+    imagens = imagens or []
+    if len(imagens) > MAX_IMAGENS:
+        raise ErroConsulta(f"no máximo {MAX_IMAGENS} imagens por consulta")
+    if imagens:
+        corpo["input"] = [{"role": "user", "content": [{"type": "input_text", "text": corpo["input"]}]
+                           + [ler_imagem(i) for i in imagens]}]
 
     if seco:
-        texto_total = corpo["instructions"] + corpo["input"]
-        tokens_entrada = len(texto_total) // 3 + 20  # estimativa folgada (~3 caracteres por token em PT)
+        texto_in = corpo["input"] if isinstance(corpo["input"], str) else corpo["input"][0]["content"][0]["text"]
+        texto_total = corpo["instructions"] + texto_in
+        tokens_entrada = len(texto_total) // 3 + 20 + 1500 * len(imagens)  # ~1500 tokens por imagem em detail high  # estimativa folgada (~3 caracteres por token em PT)
         preco = PRECO_US_POR_MILHAO.get(modelo)
         custo = (
             round((tokens_entrada * preco[0] + corpo["max_output_tokens"] * preco[1]) / 1e6, 5) if preco else None
         )
+        mostrar = json.loads(json.dumps(corpo))
+        if imagens:
+            for b in mostrar["input"][0]["content"]:
+                if b.get("type") == "input_image":
+                    b["image_url"] = b["image_url"][:40] + "...(imagem)"
         return {
-            "texto": json.dumps({"url": API_URL, "corpo": corpo}, ensure_ascii=False, indent=2),
+            "texto": json.dumps({"url": API_URL, "corpo": mostrar}, ensure_ascii=False, indent=2),
             "modelo": modelo,
             "tokens_entrada": f"~{tokens_entrada} (estimado)",
             "tokens_saida": f"até {corpo['max_output_tokens']}",
@@ -257,6 +308,7 @@ def main() -> int:
     ap.add_argument("--modo", choices=list(INSTRUCOES_MODO), default="pergunta")
     ap.add_argument("--trecho", default="", help="texto/código junto; '-' lê da entrada padrão")
     ap.add_argument("--arquivo", action="append", default=[], help="arquivo de texto do repo (pode repetir)")
+    ap.add_argument("--imagem", action="append", default=[], help="png/jpg/webp do repo ou de /tmp (pode repetir)")
     ap.add_argument("--modelo", default=None, help=f"padrão: $OPENAI_MODEL ou {MODELO_PADRAO}")
     ap.add_argument("--esforco", choices=ESFORCOS, default=None, help="esforço de raciocínio")
     ap.add_argument("--max-saida", type=int, default=MAX_SAIDA_TOKENS, help="teto de tokens de saída")
@@ -264,7 +316,7 @@ def main() -> int:
     a = ap.parse_args()
     trecho = sys.stdin.read() if a.trecho == "-" else a.trecho
     try:
-        r = consultar(a.pergunta, a.modo, trecho, a.arquivo, a.modelo, a.esforco, a.max_saida, a.seco)
+        r = consultar(a.pergunta, a.modo, trecho, a.arquivo, a.modelo, a.esforco, a.max_saida, a.seco, a.imagem)
     except ErroConsulta as e:
         print(f"erro: {e}", file=sys.stderr)
         return 1
