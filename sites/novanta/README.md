@@ -61,3 +61,9 @@ A textura do Tripo traz **luz e reflexo pintados**, em retalhos, e o mapa de ocl
 - Comparado no mesmo estúdio: a pintura do novo é limpa, mas a forma é mais mole. **Ficou a forma do antigo com a pintura do novo.**
 - Como: `ferramentas/projetar_textura.py` (Blender, projeta a cor do modelo novo nos UVs do antigo, com encaixe eixo a eixo), depois a cor nova entra **só onde é lataria e vermelho** (máscara de tinta encolhida), e rodas, vidro e pretos ficam da textura original. `ferramentas/poe_v5.mjs` monta o GLB; `ferramentas/comparar_render.py` faz os renders de comparação.
 - Falta: reflexo branco pintado no para-brisa (vem do Tripo nos dois modelos).
+
+## Carro igual ao render (21/12/2026)
+- **Causa do "massinha" desde a 3.0:** a malha alisada (`sf90-liso`) + alisar normais no carregamento. O normal map do Tripo não bate mais com a malha e escurece/derrete a lataria. Voltou a **malha original simplificada (`sf90-web`, 234 mil triângulos, com tangentes)** e saiu o `normaisLisas` no carregamento (`ferramentas/poe_v6.mjs`).
+- Material: a textura aparece como no Blender (vidro, preto, rodas e pneus com a cor da textura); a lataria troca de cor pelo sombreado largo da textura (`somb`).
+- Capítulos 02 e 03 em **estúdio cinza claro** (fundo #a3a3a7, ambiente cinza, softbox grande em cima, exposição 1,45), como o render. Rosso Corsa da paleta = #d0121a.
+- Falta: cores que não são vermelho ainda mostram manchas finas; texto branco em fundo claro nos capítulos 02/03 perdeu contraste.
