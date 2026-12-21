@@ -17,7 +17,6 @@ FAQ=[("Como agendar uma consulta?","Pelo telefone (24) 3355-2532, pelo WhatsApp 
 ("Posso tirar dúvidas sobre o meu caso por aqui?","Por aqui você agenda e tira dúvidas gerais. Sintomas, exames e tratamento precisam de avaliação em consulta. Por isso o formulário não pede dados de saúde.")]
 for g in ld['@graph']:
     if g['@type']=='FAQPage': g['mainEntity']=[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]
-MV=[("Dá para viver sem a vesícula.",1,"O fígado continua produzindo a bile, que passa a ir direto para o intestino."),("Pedra na vesícula sempre causa dor.",0,"Muita gente descobre os cálculos num exame de rotina, sem sintomas. O médico avalia se é preciso tratar."),("O fígado consegue se regenerar.",1,"Depois de retirada uma parte, o que fica volta a crescer. Isso torna possíveis algumas cirurgias no fígado."),("O pâncreas só produz insulina.",0,"Ele também produz enzimas que ajudam a digerir os alimentos."),("Toda cirurgia do abdome pode ser feita por vídeo.",0,"Depende da doença, de cirurgias anteriores e da sua saúde. A técnica é definida na consulta.")]
 FILME=[("cc-samer.webp",460,"50% 40%","Videolaparoscopia","No centro cirúrgico, ao lado do pai, Dr. Sócrates Varginha.","Equipe de cirurgia operando por vídeo; Dr. Renan segura a câmera e a pinça"),
 ("cbcd2017.webp",400,"30% 50%","Congresso, 2017","No estande do Colégio Brasileiro de Cirurgia Digestiva.","Dr. Renan no estande do Colégio Brasileiro de Cirurgia Digestiva em 2017"),
 ("cc-foco.webp",370,"70% 40%","Sob o foco","Equipe em cirurgia, dezembro de 2020.","Dr. Renan de avental verde sob a luz do foco cirúrgico"),
@@ -36,10 +35,9 @@ RES[K['dig']]="Do esôfago ao intestino, com fígado, vesícula e pâncreas. É 
 RES[K['hbp']]="Cálculos, inflamações, nódulos e tumores de órgãos vizinhos, que trabalham juntos na digestão."
 RES[K['onc']]="Retirada de tumores do aparelho digestivo, planejada em conjunto com a oncologia."
 RES[K['ger']]="Doenças do abdome e da parede abdominal, como as hérnias do umbigo e da virilha."
-RES[K['vid']]="A câmera entra por uma pequena incisão, geralmente no umbigo. As pinças entram por outras duas. Lá embaixo é a sua vez de usar."
+RES[K['vid']]="A câmera entra por uma pequena incisão, geralmente no umbigo. As pinças entram por outras duas. Continue rolando para entrar também."
 CURTO={'dig':'Estômago e intestino','ger':'Hérnias','hbp':'Fígado, vesícula e pâncreas','onc':'Tumores','vid':'Por vídeo'}
 painel=lambda k:f'<div class="painel" data-painel="{k}"{"" if k=="dig" else " hidden"}><p>{RES[K[k]]}</p><button class="lk" type="button" data-gav="g-{K[k]}">Saiba mais<span class="so"> sobre {area[K[k]][0]}</span></button></div>'
-SOM='<button class="som" type="button" data-som aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ligar o som</span></button>'
 v5=f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dr. Renan S. Varginha | Cirurgião do aparelho digestivo em Resende, RJ</title>
@@ -72,21 +70,17 @@ v5=f'''<!doctype html>
 <section class="corpo" id="corpo" aria-label="O aparelho digestivo em 3D"><div class="palco" id="palco">
 <div class="passo" id="p-fig"><h2>O fígado tem oito partes.</h2><p>Dá para operar uma e preservar as outras. Toque para puxar.</p></div>
 <div class="passo" id="p-area"><h2>O que ele opera</h2><div class="abas">{''.join(f'<button type="button" data-area="{k}" aria-pressed="{"true" if k=="dig" else "false"}">{n}</button>' for k,n in CURTO.items())}</div>{''.join(painel(k) for k in CURTO)}</div>
-<div class="passo" id="p-alm"><div class="linha"><div class="etapas" id="alm-k" style="--n:0" aria-hidden="true"></div>{SOM}</div><h2 id="alm-t" aria-live="polite">Digira um almoço.</h2><p id="alm-p">Você é o aparelho digestivo. Escolha o prato.</p>
-<div class="pratos" id="pratos">{''.join(f'<button type="button" data-prato="{k}"><img src="img/{k}.webp" width="320" height="{h}" alt="" loading="lazy">{n}</button>' for k,n,h in [('burger','Hambúrguer',230),('pizza','Pizza',320),('maca','Maçã',283)])}</div>
-<div class="acoes"><button class="bt agir" id="alm-b" type="button" hidden><span></span></button><button class="lk" id="alm-vai" type="button" data-ir="camera" hidden>Entrar com a câmera</button></div></div>
-<div class="comida" id="comida"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><div id="bolus"></div></div>
-<div class="mira" id="mira"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="50"/><circle class="g" id="mira-g" cx="50" cy="50" r="50" pathLength="1"/><path class="c" d="M50 43v4M50 53v4M43 50h4M53 50h4"/></svg><canvas id="vapor" width="240" height="240"></canvas><div class="seta" id="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 17 12 13 3 17z" fill="currentColor"/></svg></div></div>
-<div class="toque" id="toque" tabindex="0" role="application" aria-label="Câmera: arraste ou use as setas do teclado para olhar em volta"></div>
-<div class="passo" id="p-camera"><div class="cam-a"><h2>A câmera é sua.</h2><p id="pede" aria-live="polite">Quatro órgãos, um relógio. Arraste a imagem para começar.</p></div>
-<div class="cam-b"><div class="linha"><div class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b class="tempo" id="tempo">0,0 s</b>{SOM}</div><div class="acoes"><button class="bt bt-c" id="cam-dica" type="button"><span>Valendo</span></button><a class="bt bt-f" id="cam-fim" href="#agendar" hidden>Agendar consulta</a></div></div></div>
+<div class="letras" id="letras" aria-hidden="true"></div>
+<div class="passo" id="p-voo"><h2>É assim que ele opera por vídeo.</h2><p>Uma câmera fina entra por uma pequena incisão. Role para voar, arraste para olhar em volta.</p></div>
 <div class="achado" id="achado" role="status"></div><div id="etis" aria-hidden="true"></div>
-<nav class="trilho" id="trilho" aria-label="Partes da viagem"><button type="button" data-ir="fig" aria-label="Fígado">Fígado</button><button type="button" data-ir="area" aria-label="O que ele opera">Áreas</button><button type="button" data-ir="alm" aria-label="Digerir um almoço">Almoço</button><button type="button" data-ir="camera" aria-label="Câmera">Câmera</button></nav>
+<nav class="trilho" id="trilho" aria-label="Partes da viagem"><button type="button" data-ir="fig" aria-label="Fígado">Fígado</button><button type="button" data-ir="area" aria-label="O que ele opera">Áreas</button><button type="button" data-ir="voo" aria-label="Por dentro">Por dentro</button></nav>
 </div></section>
 
 <section class="s med" id="medico"><div class="med-f"><img src="img/sorriso.webp" width="1080" height="1080" loading="lazy" alt="Dr. Renan Varginha sorrindo, de terno azul" id="sorriso"></div>
 <div class="med-t"><blockquote class="vai" data-pal>“Cada pessoa possui uma missão e a minha é cuidar.”</blockquote><cite>Dr. Renan, no Dia do Médico de 2022</cite>
 <p class="txt">Nasceu em Resende, saiu para estudar e voltou para atender na cidade. A medicina está na família desde o avô, Dr. Jonas Varginha, e ele já operou ao lado do pai, Dr. Sócrates.</p></div></section>
+
+<section class="voo" id="voo" aria-label="Fotos do Dr. Renan"><div class="voo-p" id="voo-p"><h2 class="voa">No centro cirúrgico<br>e fora dele</h2>{''.join(f'<figure class="voa" style="--o:{o}"><img src="img/{f}" alt="{alt}" loading="lazy" draggable="false"><figcaption><b>{t}</b>{c}</figcaption></figure>' for f,l,o,t,c,alt in [FILME[i] for i in (0,1,6,4,3,5,2)])}</div></section>
 
 <section class="s escuro" id="titulo"><div class="max tit"><div><h2 class="vai" data-pal>Pode conferir de perto.</h2><p>Título de especialista pelo Colégio Brasileiro de Cirurgia Digestiva e pela AMB. Passe a lupa.</p>
 <ul class="nums">{''.join(f'<li><button type="button" data-copia="{n}"><span>{r}</span><b>{n}</b><em>Copiar</em></button></li>' for r,n in [('CRM-RJ','934925'),('CRM-SP','154214'),('RQE','31528')])}</ul><a class="lk" style="margin-top:16px" href="https://portal.cfm.org.br/busca-medicos/" target="_blank" rel="noopener">Conferir no site do CFM</a></div>
@@ -97,11 +91,7 @@ v5=f'''<!doctype html>
 <div><div class="canais" id="canais">{''.join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}" data-v="{v_}" data-l="{l}"><b>{t}</b><span>{d}</span></button>' for i,(v_,t,d,l) in enumerate([('rj1-jun','Doenças do fígado','RJ1, 29 de junho de 2023','https://www.instagram.com/reel/CuH9v95Ob7-/'),('rj1-ago','Hepatite B','RJ1, 5 de agosto de 2023','https://www.instagram.com/reel/CvmvTDiuzmn/'),('rj1-2022','Hepatite fulminante','RJ1, fevereiro de 2022','https://www.instagram.com/tv/CaFvajEpMAe/')]))}</div>
 <a class="lk" id="tv-l" style="margin-top:14px" href="https://www.instagram.com/reel/CuH9v95Ob7-/" target="_blank" rel="noopener">Assistir à entrevista inteira</a><p class="nota">Trechos sem som. Imagens: reprodução RJ1, TV Rio Sul.</p></div></div></div></section>
 
-<section class="s" id="caminho"><div class="max"><div class="filme-c"><h2 class="vai" data-pal>No centro cirúrgico e fora dele</h2><p>Arraste para o lado.</p></div>
-<div class="filme" id="filme" tabindex="0" role="group" aria-label="Fotos do Dr. Renan, role para o lado">{''.join(f'<figure style="--l:{l}px;--o:{o}"><div class="q"><img src="img/{f}" alt="{alt}" loading="lazy" draggable="false"></div><figcaption><b>{t}</b>{c}</figcaption></figure>' for f,l,o,t,c,alt in FILME)}</div><div class="reg-b" aria-hidden="true"><i id="filme-b"></i></div></div></section>
 
-<section class="s mv" id="mito"><div class="max mv-g"><div><h2 class="vai" data-pal>Mito ou verdade?</h2><p>Arraste a carta: esquerda é mito, direita é verdade.</p><div class="placar" id="placar" aria-hidden="true">{'<i></i>'*5}</div><p id="mv-fim" aria-live="polite"></p></div>
-<div class="pilha" id="pilha">{''.join(f'<article class="carta" data-r="{r}" style="--n:{i}"><span class="quase l">Mito</span><span class="quase r">Verdade</span><h3>{q}</h3><div class="ops"><button class="bt" type="button" data-op="0">Mito</button><button class="bt bt-v" type="button" data-op="1">Verdade</button></div><div class="resp"><b></b>{a}<br><button class="lk" type="button" data-prox>{"Próxima" if i<4 else "Jogar de novo"}</button></div></article>' for i,(q,r,a) in enumerate(MV))}</div></div></section>
 
 <section class="s" id="agendar" style="background:#fff"><div class="max"><h2 class="vai" data-pal>Agende sua consulta</h2><div class="ag"><form id="form" novalidate>
 <fieldset class="mot"><legend>Qual é o motivo do contato?</legend>{''.join(f'<label><input type="radio" name="motivo" value="{m}"{" checked" if i==0 else ""}>{m}</label>' for i,m in enumerate(['Agendar consulta','Marcar retorno','Dúvida sobre procedimento','Outro assunto']))}</fieldset>

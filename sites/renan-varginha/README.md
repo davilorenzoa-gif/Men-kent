@@ -1,4 +1,4 @@
-# Dr. Renan S. Varginha: 5.1 "O fígado do logo" (21/12/2026, versão principal)
+# Dr. Renan S. Varginha: 5.2 "O fígado do logo" (21/12/2026, versão principal)
 
 Pedido do Davi: refazer com fotos melhores, muito mais interação e o que houvesse no Instagram dele (diploma, entrevistas).
 A 4.0 ficou em `v4/` (+ `renan-varginha-v4-arquivo-unico.html`, `v4/README-4.0.md`).
@@ -6,16 +6,15 @@ A 4.0 ficou em `v4/` (+ `renan-varginha-v4-arquivo-unico.html`, `v4/README-4.0.m
 ## Ideia
 O logo dele é um fígado dentro de um disco verde com dois anéis. Então o fígado sai do logo, vira 3D, se abre nas oito partes, entra no corpo, mostra cada área de atuação e termina com o visitante segurando a câmera da videolaparoscopia.
 
-## 5.1 (21/12/2026, principal): "câmera travando" + "sem objetividade, tinha que ser mais divertido"
-- **Direto:** o título diz o que ele é e onde; as 5 áreas ficam numa tela só com abas em linguagem de gente (Hérnias, Tumores...); viagem de 860 para 720 svh; agendar vem antes das dúvidas.
-- **Câmera refeita:** no celular um fundo azul cobria a imagem (erro da 5.0). Agora só o círculo é desenhado, com material próprio (uma luz só), ruído numa textura 3D, íris no WebGL (era `box-shadow` de 200vmax) e o órgão da mira lido de um mapa pronto (`ferramentas/assar.mjs` -> `src/assado.js`) em vez de raio contra 83 mil triângulos. No teste por software: ~430 -> ~140-175 ms por quadro. A nitidez baixa sozinha se o aparelho não der conta.
-
-## O que dá pra mexer
-1. **Topo:** gira o fígado. 2. **Oito partes:** a rolagem abre, o toque puxa. 3. **O que ele opera:** abas que viram o corpo e acendem os órgãos.
-4. **Digira um almoço:** hambúrguer, pizza ou maçã; engolir, misturar (9 toques), segurar para espremer a vesícula (mais gordura = mais tempo), tocar nos 6 nutrientes; dá o tempo no fim.
-5. **A câmera é sua:** 4 órgãos no relógio, seta que aponta, lente que embaça e se limpa esfregando, "Me mostra" para quem travar; setas do teclado.
-6. Fotos, lupa no título, TV, mito ou verdade, formulário com a mensagem ao vivo. Som sintetizado, desligado até a pessoa ligar.
-- Fotos de comida: ilustrativas, já usadas em `king-lanches`, `oliveira` (Unsplash) e `prensa` (Poly Haven).
+## 5.2 (21/12/2026, principal): voo no lugar de jogo
+Pedido: "remove os jogos, quero mais interação e objetividade, mais voos: quando vai passando, as coisas passam na sua cara".
+- **Saíram:** jogo do almoço, caça aos órgãos no relógio, mito ou verdade e o som.
+- **Voo 1:** o fígado se abre, os pedaços passam ao lado de quem rola e o corpo chega por trás.
+- **O que ele opera:** 5 abas numa tela só; tocar vira o corpo e acende os órgãos.
+- **Voo 2:** mergulho pelo umbigo e passeio em tela cheia por dentro (`rota` e `olhar` em `src/cena.js`), com os nomes crescendo e passando (`PASSA` em `src/app.js`). Arrastar olha em volta. Termina na luz.
+- **Voo 3:** as 7 fotos vêm na direção de quem rola (CSS 3D) e desaceleram perto de cada uma. A moção de louvor fica no meio, nunca parada no fim.
+- Seguem: girar o fígado e puxar as partes, lupa no título, TV, mensagem do WhatsApp ao vivo.
+- Da 5.1 ficou a renderização leve (ruído em textura 3D, material próprio com uma luz, íris no WebGL). Por software, celular: 1ª câmera ~430 ms por quadro, voo em tela cheia ~205 ms.
 
 ## Arquivos
 - Editar em `src/` (`cena.js`, `app.js`, `estilo.css`) e `ferramentas/pagina.py` (textos e HTML). Não editar `index.html` na mão.
@@ -36,7 +35,7 @@ O logo dele é um fígado dentro de um disco verde com dois anéis. Então o fí
 - Ficaram de fora: filhos, pacientes, peças cirúrgicas.
 
 ## Confirmar com o médico antes de publicar
-0. **Os jogos e os textos deles** ("um a três dias", bile e gordura) e se ele topa esse tom.
+0. **O voo por dentro do abdome** em tela cheia e a frase "É assim que ele opera por vídeo.": ele aprova?
 1. **Imagens do RJ1** são da TV Rio Sul/Globo: ele precisa ter autorização pra usar no site (se não tiver, fica só o link do Instagram).
 2. **Autorização de quem aparece** nas fotos (pai, equipe) e dos hospitais (SAMER, Santa Casa, Unimed).
 3. **Moção de louvor:** é homenagem pública, entrou discreta no filme de fotos; a Resolução CFM 2.336/2023 restringe divulgar premiação promocional. Ele decide se fica.
