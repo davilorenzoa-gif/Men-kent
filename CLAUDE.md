@@ -9,6 +9,7 @@ Este repositório é a base de conhecimento da GuDev, a empresa de sites para co
 ## Fonte da verdade (ler antes de responder sobre preço, mensagens, clientes, design ou processo)
 - **`GUDEV_MASTER_KNOWLEDGE.md` (raiz, 11/12/2026): documento mestre. Ler antes de todo projeto novo** (10 fases, direção de arte por nicho, biblioteca de efeitos, referências 2026, tecnologias, conversão, autocrítica, lições). Atualizar no fim de cada projeto. Efeitos de interface testados em `gudev/biblioteca-efeitos/` (`EFEITOS.md`).
 - `gudev/00-MEMORIA-PALAVRAS-CHAVE.md`: **memória por palavra-chave** de todas as conversas antigas (o que foi feito, quando e onde está). Quando o Davi citar algo de outra conversa, procurar aqui primeiro. No fim de cada conversa, acrescentar a sessão e as palavras novas.
+- **`gudev/20-PROCESSO-OBRIGATORIO.md` (21/12/2026): as 7 etapas obrigatórias de todo site** (referências medidas → direção → tipografia/cor/material/composição → desenvolvimento → inspeção com fotos → correção → auditoria desktop e celular), cada uma com trava. Código funcionando não é "pronto". Ferramentas: `designtaste_buscar.py`, `designtaste_estilo.sh`, `inspecao_visual.js`, `taste_consistencia.sh`, Playwright MCP e a skill `design-taste`.
 - `gudev/01-GUDEV-NEGOCIO.md`: oferta, preços, plano mensal, pagamento, domínio, divisão
 - `gudev/02-VENDAS-E-MENSAGENS.md`: Radar, mensagens prontas, follow-up, objeções, limites anti-ban
 - `gudev/03-PADRAO-DE-SITE.md`: 3 WOWs, WOWs já usados, repertório de efeitos, filtro anti-"cara de IA", regras de celular, segurança, checklist de 19 itens
@@ -155,7 +156,7 @@ Este repositório é a base de conhecimento da GuDev, a empresa de sites para co
 - O site não envia nada sozinho: o formulário monta a mensagem e abre o WhatsApp. Projetos ali são só conceitos; case só com cliente real e autorização.
 
 ## Quando pedirem um site
-0. Ler o `GUDEV_MASTER_KNOWLEDGE.md` (método, direção do nicho, efeitos, autocrítica).
+0. Ler o `GUDEV_MASTER_KNOWLEDGE.md` (método, direção do nicho, efeitos, autocrítica) e **seguir as 7 etapas do `gudev/20-PROCESSO-OBRIGATORIO.md`** (desde 21/12/2026; os passos abaixo cabem dentro delas).
    **Régua mínima (13/12/2026, pedido do Davi): o `sites/911-edicoes/` é o modelo.** Todo site novo fica do nível dele pra cima, nunca abaixo: muita animação, pesquisa no Profitize, React Bits, MotionSites e Awwwards. Os 8 itens estão no topo do `03`. **Piso confirmado pelo Davi (13/12/2026, "esses tipos de site é o básico que quero de você"):** os laboratórios `sites/orbit-animacoes/` e `sites/911-animacoes/` são o **básico**, não o máximo: toda seção com movimento de verdade preso à rolagem (scrub que volta), referência estudada por trás de cada efeito, fotos boas (carro do `911-edicoes` quando for estudo) e testado em 390/1440 antes de entregar.
    **Padrão de motion de estúdio (13/12/2026):** continuidade nunca vira fade, zero ghosting/duplicação/corte, efeito de rolagem em scrub que volta, só a tecnologia necessária, preservar o que já funciona e testar antes de "pronto". Seção logo abaixo da régua no `03`.
 1. Pegar nome + cidade e os dados disponíveis (fotos, Instagram, cardápio, Maps).

@@ -10,6 +10,7 @@
 
 | Palavra-chave | O que é | Onde |
 |---|---|---|
+| **processo obrigatório, 7 etapas, acabamento de estúdio, DesignTaste, design-taste, extract-style, Playwright MCP, inspeção visual, folha de contato, taste_consistencia, Taste Skill 2.6, consultar_gpt com imagem, modo design** | Pedido de 21/12: ferramentas de direção visual testadas (DesignTaste skill + catálogo sem conta, Playwright MCP, inspeção visual em 4 larguras, verificador da Taste Skill) e o processo de 7 etapas com trava. Antes (19/12): `consultar_gpt` ganhou visão e modo design (falta crédito na OpenAI) | `gudev/20-PROCESSO-OBRIGATORIO.md`, `.claude/skills/README.md`, `gudev/13` |
 | **PASSA RETO?, Reels HyperFrames, porta de aço, faixa de lâmina, site funcionando, vitrine na porta, Sites que vendem, build.py, vídeo em HTML** | Reels de 30 s da GuDev (07/12), 1º feito no HyperFrames: porta de aço laranja, Katraka/Andrade/Péçaí funcionando com palavra na batida, logo e @gudev.ofc | `gudev/videos/passa-reto/`, `08` |
 | **skills, repertório, HyperFrames, Remotion, GSAP oficial, shader-dev, MiniMax, Three.js skill, ElevenLabs skills, Lottie, Rive, Spline, Blender MCP, ffmpeg skill, Nano Banana, fal.ai, TRELLIS, Pixal3D, Hunyuan3D, TripoSR, imagem para 3D, Kenney, Quaternius, ambientCG, Poly Pizza, Sketchfab, CC0, awesome-claude-video-skills** | Pesquisa de skills e bancos de assets pra vídeo, 3D e imagem (07/12), com top 10 e regras antes de instalar | `gudev/14-SKILLS-E-REPERTORIO.md` |
 | **GPT, OpenAI, consultar_gpt, segunda opinião, MCP, servidor MCP, .mcp.json, segredo de rede, network secret, api.openai.com, gpt-5.4-mini, revisão pelo GPT, chave da OpenAI, créditos, limite de gasto** | Ferramenta MCP que manda pergunta/código/revisão pro GPT e devolve pro Claude analisar (07/12); chave só no ambiente | `gudev/13-INTEGRACAO-GPT.md`, `gudev/ferramentas/gpt/` |
@@ -976,3 +977,15 @@ Conector oficial no claude.ai (`https://msapi.tripo3d.ai/mcp`, OAuth, conta do D
 - Celular: https://claude.ai/artifact/Mc8pZpGd9KK2evA64GGGTN
 - Lições: luz aditiva no chão vira laje cinza (deixar fraca); sprite de farol num modelo de IA fica solto (o modelo não tem farol no lugar); no retrato, painel do formulário compacto e carro em cima.
 - NOVANTA 2.0 (mesmo dia): textura "estranha" consertada sem crédito do Tripo (máscara + material no shader, AO assado no Blender, normais recalculadas, malha alisada). Scripts em `sites/novanta/ferramentas/`.
+- NOVANTA 3.0 (19/12): "muita textura, não está lisa": máscaras limpas no ORM, normais alisadas só no sombreamento (160 passadas), verniz acetinado. O Davi depois achou "sem textura nenhuma" (perdeu frisos e detalhe): a 4.0 deve trazer de volta a textura original do Tripo nas partes pretas, faróis e emblemas, recortes de painel no relevo e tinta com flocos. Pendente.
+
+## 19/12/2026 · consultar_gpt com visão e modo design
+- Palavras: GPT avaliar direção visual, MCP de ChatGPT no GitHub, imagem, modo design.
+- Achados no GitHub só MCPs pequenos de desconhecidos; em vez disso o `consultar_gpt` ganhou `imagens`/`--imagem` e o modo `design` (`gudev/13`). Chave nova salva; **falta crédito na OpenAI** (429 `credit_balance_exhausted`).
+
+## 21/12/2026 · Direção visual: ferramentas + processo obrigatório
+- Palavras: DesignTaste, design-taste, designtaste.wtf, Playwright MCP, Taste Skill 2.6, Three.js Skills, inspeção visual, folha de contato, processo obrigatório, acabamento de estúdio.
+- Instalado e testado: skill `design-taste` (+ `designtaste_buscar.py` e `designtaste_estilo.sh`), Playwright MCP no `.mcp.json`, `inspecao_visual.js`, `taste_consistencia.sh`. Taste Skill fica na 2.5.0 (2.6 ainda tem gancho de parada e regras em inglês/alemão); Three.js Skills já estavam em dia. MCP do DesignTaste pede token (login GitHub): não ligado, catálogo público cobre.
+- Processo: `gudev/20-PROCESSO-OBRIGATORIO.md` (7 etapas com trava), ligado no `CLAUDE.md`, `06` e `CLAUDE-ULTIMATE`.
+- 1º uso da inspeção (King Lanches 390): faixa vazia na tela 7, buraco acima do título do contato (tela 9), "Ver detalhes" cortado (tela 2): defeitos que o código "funcionando" escondia.
+
