@@ -649,3 +649,7 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Tripo multivista × 1 foto (21/12/2026, NOVANTA):** com 4 vistas e `delight` a textura sai limpa (sem luz pintada), mas a forma pode sair mais mole que a de 1 foto. Sempre comparar os dois no mesmo estúdio antes de trocar. Dá pra juntar: projetar a cor do novo nos UVs do antigo no Blender (bake *selected to active*, só cor) e misturar só na área de tinta; senão vaza vermelho no pneu e na soleira.
 - **Pedido do Davi (21/12/2026):** "uma parte de cada vez": fazer uma parte, mandar print só dela, esperar o ok, depois a próxima. Nunca refazer tudo junto.
 - **Normal map do Tripo só serve na malha original (21/12/2026, NOVANTA):** alisar a malha (ou as normais no carregamento) e manter o normal map deixa a lataria preta embaixo e com cara de massinha. Ou usa a malha original com o normal map, ou tira os dois. E sempre comparar o site com o render no **mesmo ângulo e luz**: o Blender bonito não garante o site bonito.
+
+### Carro de IA "amassado" no site (21/12/2026, NOVANTA)
+- Antes de mexer em luz/material, testar o modelo com **cor lisa sem textura** (`MeshStandardMaterial`). Se continuar amassado, o problema é a malha.
+- O decimate do Blender (2 mi → 234 mil) ondula a lataria; transferir normais da malha cheia ou assar normal map não resolveu no site. O que resolveu: `gltf-transform simplify` (meshoptimizer) com ~25% dos triângulos, que preserva a superfície e os UVs.
