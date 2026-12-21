@@ -18,7 +18,7 @@ const ACAB = {
   rodaRug: 0.3, pneuRug: 0.8, detalhe: 0.85                        // detalhe = passa-alta da textura original (só escurece)
 };
 const CORES = [ // [nome, cor da tinta, cor da luz, metálico]
-  ['Rosso Corsa', '#b80a0a', '#ff4a2e', 0.05], ['Giallo Modena', '#f0b800', '#ffd34d', 0.05],
+  ['Rosso Corsa', '#d0121a', '#ff4a2e', 0.05], ['Giallo Modena', '#f0b800', '#ffd34d', 0.05],
   ['Blu Pozzi', '#1b3a78', '#4f86ff', 0.55], ['Verde British', '#0d3a28', '#3fd18f', 0.5],
   ['Argento', '#b6bbc1', '#e6ecf2', 0.9], ['Bianco Cervino', '#e6e5e0', '#ffffff', 0.0],
   ['Nero Daytona', '#0a0a0c', '#a9b4c2', 0.6], ['Rosso Fiorano', '#6a0c12', '#ff3355', 0.45]
@@ -60,12 +60,12 @@ const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
 (() => {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const est = new THREE.Scene();
-  est.background = new THREE.Color('#040404');
+  est.background = new THREE.Color('#b4b4b8'); // cinza: luz de ambiente por todos os lados, como o mundo cinza do Blender
   const caixa = (w, h, x, y, z, rx, ry, int, cor = '#ffffff') => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(int), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.rotation.set(rx, ry, 0); est.add(m);
   };
-  caixa(16, 2.4, 0, 7, 0, Math.PI / 2, 0, 6);
+  caixa(16, 6, 0, 7, 0, Math.PI / 2, 0, 5); // softbox grande em cima (área 5 m do render)
   caixa(16, 0.8, 0, 6.2, 3.6, Math.PI / 2.4, 0, 3.5);
   caixa(16, 0.8, 0, 6.2, -3.6, -Math.PI / 2.4, 0, 3);
   caixa(3, 6, -9, 2.5, 0, 0, Math.PI / 2, 1.8, '#fff1e0');
@@ -78,7 +78,7 @@ const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(40, 1.1), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff').multiplyScalar(k), map: faixaMole, transparent: true, side: THREE.DoubleSide }));
     f.position.set(0, 1.2, z); f.rotation.set(0, ry, 0); est.add(f);
   }
-  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: '#0b0b0b' }));
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: '#a2a2a6' }));
   chao.rotation.x = -Math.PI / 2; chao.position.y = -0.4; est.add(chao);
   cena.environment = pmrem.fromScene(est, 0.04) // borda macia: aresta dura de luz denuncia a ondulação da malha de IA.texture;
 })();
@@ -200,11 +200,11 @@ function pintavel(src) {
         luzM = colorido;
         vec3 semCor = vec3(lumT);
         vec3 c = tx.rgb;
-        c = mix(c, vec3(${ACAB.vidroCor.toFixed(4)}), vidroM);
-        c = mix(c, vec3(${ACAB.pretoCor.toFixed(4)}) * (0.55 + 0.9 * det), pretoM);
-        c = mix(c, semCor * 0.9 + 0.04, rodaM);
-        c = mix(c, vec3(0.02 + 0.06 * lumT), pneuM);
-        c = mix(c, tinta * det, paintMask);
+        // como no render do Blender: vidro, preto, rodas e pneus com a cor da própria textura.
+        // A lataria troca de cor guardando o sombreado da textura (canal vermelho / vermelho típico).
+        c = mix(c, c * 0.6, vidroM);
+        float somb = clamp(texture2D(map, vMapUv, 2.0).r / max(uRefR, 0.02), 0.6, 1.25); // sombreado largo da textura, sem as manchas finas
+        c = mix(c, tinta * somb, paintMask);
         tintaM = paintMask;
         // vão de painel: onde o normal map do Tripo foge do plano é vinco ou fresta -> fica escuro e sem verniz
         vaoM = 0.0;
@@ -212,7 +212,7 @@ function pintavel(src) {
           vec3 nmT = texture2D(normalMap, vNormalMapUv).xyz * 2.0 - 1.0;
           vaoM = smoothstep(0.18, 0.55, length(nmT.xy)) * (tintaM + pretoM);
         #endif
-        c *= 1.0 - vaoM * ${ACAB.vaoEscuro.toFixed(3)};
+        c *= 1.0 - vaoM * ${ACAB.vaoEscuro.toFixed(3)} * 0.5;
         diffuseColor *= vec4(c, tx.a);
         float bordaTinta = (1.0 - smoothstep(0.0, 0.012, abs(xl - uVarre))) * step(-0.52, uVarre) * step(uVarre, 0.52);
         float scanned = smoothstep(uScan - 0.002, uScan + 0.002, xl) * uXray;`)
@@ -331,7 +331,7 @@ function normaisLisas(geo) {
 
 loader.parseAsync(b64(window.NOVANTA_M), '').then(g => {
   const m = g.scene;
-  m.traverse(o => { if (o.isMesh) { normaisLisas(o.geometry); o.castShadow = true; o.frustumCulled = false; U.uRefR.value = refVermelho(o.material.map); o.material = pintavel(o.material); } });
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; U.uRefR.value = refVermelho(o.material.map); o.material = pintavel(o.material); } });
   // o Tripo entrega o carro com 1 m de comprimento no eixo x, bico em +x
   const box = new THREE.Box3().setFromObject(m, true); const tam = box.getSize(new THREE.Vector3());
   const k = COMP / tam.x; m.scale.setScalar(k);
@@ -458,7 +458,7 @@ function camera(i, t) {
 const camP = V(12.5, 1.45, 0.6), camQ = V(0, 1, 0);
 
 // visual de cada capítulo: [fundo, exposição, véu do chão, luz do estúdio]
-const LOOK = [['#050505', 0.9, 0.9, 0.3], ['#0a0a0b', 1.1, 0.86, 1], ['#0a0a0b', 1.1, 0.84, 1], ['#03070b', 0.95, 0.92, 0.45], ['#060606', 1.0, 0.9, 0.7], ['#020203', 0.85, 0.94, 0.12], ['#0a0a0b', 1.05, 0.86, 0.9]];
+const LOOK = [['#050505', 0.9, 0.9, 0.3], ['#a3a3a7', 1.45, 0.55, 1], ['#a3a3a7', 1.45, 0.55, 1], ['#03070b', 0.95, 0.92, 0.45], ['#060606', 1.0, 0.9, 0.7], ['#020203', 0.85, 0.94, 0.12], ['#0a0a0b', 1.05, 0.86, 0.9]];
 const cA = new THREE.Color(), cB = new THREE.Color();
 
 // ---------- interação ----------
@@ -602,7 +602,7 @@ function quadro(agora) {
   const a = LOOK[i], b = LOOK[Math.min(LOOK.length - 1, i + 1)], m = suave(faixa(t, 0.85, 1));
   cA.set(a[0]); cB.set(b[0]); fundo.copy(cA).lerp(cB, m); cena.fog.color.copy(fundo);
   renderer.toneMappingExposure = lerp(a[1], b[1], m);
-  veu.material.opacity = lerp(a[2], b[2], m);
+  veu.material.opacity = lerp(a[2], b[2], m); veu.material.color.copy(fundo);
   const estudio = lerp(a[3], b[3], m);
   spot.intensity = 140 * estudio; rim.intensity = 1.4 * estudio;
   cena.environmentIntensity = 0.25 + 0.75 * estudio;
