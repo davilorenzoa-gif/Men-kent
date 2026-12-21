@@ -659,3 +659,13 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - `<script>` grande no fim do body sem `defer` segurou a 1ª pintura em 5,4 s; com `defer`, FCP 1,8 s.
 - Peças do Tripo com `generate_parts`: painéis de palhinha vieram em 2 camadas (frente/verso como peças separadas); esconder as duplicadas e pôr o shader na que fica.
 - Texto apagado com `opacity` reprova contraste no axe; usar uma cor apagada que passe 4,5:1 em vez de opacidade. Vermelho de giz `#c8371f` não passa em 12 px sobre papel: texto pequeno usa `#a82c16`.
+
+### Corpo humano em 3D no site (21/12/2026, Dr. Renan 5.0)
+- **Anatomia real e livre:** BodyParts3D (CC BY 4.0, crédito obrigatório) vem pronto em pacotes npm (`open-anatomy-3d`, `abussola-med-models`), que abrem daqui. Sempre conferir a posição das peças: vieram uma duplicada e um nome trocado.
+- `normals()` do gltf-transform deixa a malha facetada e engorda o GLB: tirar as normais e calcular no three (`computeVertexNormals`).
+- **3D fixo sumindo ou cortado em algumas larguras:** bloco de texto com `background` opaco e `z-index` maior que o canvas fazia o Chrome descartar o canvas atrás. Tirar o fundo do bloco resolveu.
+- **Seção `sticky` cria camada própria:** o texto dela ficou atrás do canvas fixo até ganhar `z-index` maior e fundo transparente.
+- **3D só no primeiro gesto, com foto do próprio 3D no lugar:** renderizar a pose do topo em PNG, medir a caixa em fração da altura e posicionar pela mesma conta da pose. Lighthouse celular foi de 67 pra 100 e a troca não aparece.
+- **Mira "segure por 0,9 s":** zerar a contagem quando sai do alvo trava na borda de dois objetos. Descer devagar em vez de zerar.
+- **Foto com faixa colorida por cima (arte de post):** dá pra desfazer a transparência se a cor da faixa for constante (mínimos quadrados entre a área coberta e a livre).
+- `<img width height>` com `width:100%` precisa de `height:auto`, senão estica.

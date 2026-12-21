@@ -158,6 +158,7 @@ Lista completa no `gudev/05-LICOES-E-BUGS.md`. Os que valem pra todo projeto:
 - **`const` usado antes de declarar em módulo (TDZ)** some no build minificado: gerar com `DEV=1` pra ler o erro (CURVA).
 - **ScrollTrigger com `start` que nunca chega** no fim da página (contador do rodapé): usar `top 95%` ou `end` da página (biblioteca).
 - **Arrastar em área com texto** seleciona tudo em azul: `user-select:none` nas áreas de gesto (CURVA).
+- **3D no topo:** foto do próprio 3D até o 1º gesto e nada de bloco com fundo opaco por cima do canvas (Renan 5.0, detalhe no `05`).
 - **IntersectionObserver ignora alvo recortado pelo próprio `clip-path`:** máscara no filho (Renan).
 - **O Davi não quer "site normal com efeito":** o nível é cena de tela inteira sendo o site (Margarida, `00`).
 - **Modelo 3D de terceiro (Poly Haven) + shader próprio:** o modelo vira "matéria-prima" e o gesto do site muda ele (Oleira: vaso branco que esmalta e queima). Altura normalizada pelo `boundingBox`, `meshopt` pra caber no HTML único (`05`).

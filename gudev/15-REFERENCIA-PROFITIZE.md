@@ -41,7 +41,7 @@ Conector ligado no claude.ai e funcionando desde 09/12/2026 (ferramentas `mcp__P
 | Tatuagem | **Traço** (beija-flor se tatua traço a traço no antebraço) | Nanquim (shader) | Vetor do trabalho do tatuador |
 | Academia, luta, crossfit | **Kilo** (peça 3D de borracha vira anilha e halter na rolagem) | Bounce | Academia Paulo de Souza |
 | Pilates, fisio, nutri, psicólogo | **Prudente** (cada tratamento troca a foto do card, frases se leem sozinhas) | Colina | Vivian Modolo |
-| Médico com o próprio nome | Prudente | Nóbrega (troca a estátua por outro símbolo) | Renan já tem a 4.0; usar só como referência de ritmo |
+| Médico com o próprio nome | Prudente | Nóbrega (troca a estátua por outro símbolo) | Renan já tem a 5.0; usar só como referência de ritmo |
 | Dentista | **Alvio** (implante 3D abre peça por peça e vira vidro) | Prudente | 3D de objeto técnico pode (não é comida) |
 | Ótica | Grau (página nasce desfocada, nítida pela lente) | — | **Dioptria já faz isso melhor**; não pegar |
 | Pet shop, veterinário | **Pelu** (cada serviço é um brinquedo 3D, hover abre a cor do cursor) | mypet | Pelu também serve pra papelaria e presentes |
