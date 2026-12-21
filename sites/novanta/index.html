@@ -94,6 +94,8 @@ h2 em{font-style:normal;color:var(--cor-luz);transition:color .6s}
 .rotulo div{position:absolute;left:10px;bottom:10px;padding:8px 10px;border-left:1px solid #7fe6ff;background:rgba(2,8,14,.72);backdrop-filter:blur(6px)}
 .rotulo b{display:block;font-weight:700;font-size:14px;font-variation-settings:"wdth" 110}
 .rotulo span{color:#9bd9ea}
+.rotulo.baixo div{bottom:auto;top:10px}
+.rotulo.esq div{left:auto;right:10px;border-left:0;border-right:1px solid #7fe6ff;text-align:right}
 .fonte{position:absolute;right:6vw;bottom:9vh;color:var(--apagado);text-align:right;max-width:44ch}
 
 /* 5 largada */
@@ -151,6 +153,9 @@ h2 em{font-style:normal;color:var(--cor-luz);transition:color .6s}
   .passe-ui h2{font-size:28px;margin:6px 0 6px}
   .cartao:not(.on){position:absolute;visibility:hidden}
   .rotulo div{padding:6px 8px}.rotulo b{font-size:12px}
+  .rotulo span{display:none}
+  .cronometro .vel{white-space:nowrap;font-size:10px}
+  .rotulo.esq div{top:auto;bottom:46px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 </style>
@@ -224,7 +229,7 @@ h2 em{font-style:normal;color:var(--cor-luz);transition:color .6s}
       <div class="largada-titulo"><p class="mono kicker">05 · Largada</p><h2>Role pra <em>acender</em> as luzes.</h2></div>
       <div class="semaforo" id="semaforo"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="vai" id="vai">VAI</div>
-      <div class="cronometro"><b id="tempo">0,00</b><p class="vel mono"><span id="kmh">0</span> km/h · meta 100 em 2,5 s</p></div>
+      <div class="cronometro"><b id="tempo">0,00</b><p class="vel mono"><span id="kmh">0</span> km/h · meta 100 em 2,5&nbsp;s</p></div>
     </div>
   </section>
 

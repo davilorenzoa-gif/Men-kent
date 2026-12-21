@@ -22,6 +22,14 @@ Conceito no estilo do Bayline (@genz.webdeveloper): **um canvas WebGL fixo, o ca
   - É uma malha só, então **as rodas não giram**. Próximo passo: segmentar no Tripo (gasta crédito) ou separar as rodas no Blender.
   - Faróis acesos de verdade ficaram de fora: o modelo não tem o farol no lugar certo.
 
+## 4.0 (21/12/2026, versão principal: "tá sem textura nenhuma", feita no processo de 7 etapas)
+Direção, referências medidas e materiais em `DIRECAO-4.0.md`. O detalhe voltou sem voltar a sujeira:
+- **Tone mapping Neutral** no lugar do AgX (o AgX deixava o vermelho coral, cara de massinha).
+- **Normal map do Tripo de volta** (são os vãos de painel e vincos), fraco no verniz; os vãos escurecem.
+- **Partes separadas pela textura:** tinta, preto brilhante, vidro escuro com reflexo, rodas grafite metálicas, pneu, luzes.
+- **Tinta automotiva:** base 0,42 com flocos metálicos que somem de longe + verniz 0,18. Estúdio com faixas de luz na cintura e piso #0b0b0b.
+- Valores todos no bloco `ACAB` no topo de `src/novanta.js`.
+
 ## Textura e lataria (2.0 e 3.0, 18–19/12/2026: "textura estranha", depois "muita textura, não está lisa")
 A textura do Tripo traz **luz e reflexo pintados**, em retalhos, e o mapa de oclusão vem vazio. A lataria tem calombos de IA. O que funcionou, sem gastar crédito:
 1. **Máscaras limpas** (`ferramentas/mask.py`): da textura sai só "é tinta" e "é claro" (roda), com filtro de mediana e desfoque. Assim a troca vermelho/preto não fica quadriculada.
