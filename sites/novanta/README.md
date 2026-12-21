@@ -67,3 +67,8 @@ A textura do Tripo traz **luz e reflexo pintados**, em retalhos, e o mapa de ocl
 - Material: a textura aparece como no Blender (vidro, preto, rodas e pneus com a cor da textura); a lataria troca de cor pelo sombreado largo da textura (`somb`).
 - Capítulos 02 e 03 em **estúdio cinza claro** (fundo #a3a3a7, ambiente cinza, softbox grande em cima, exposição 1,45), como o render. Rosso Corsa da paleta = #d0121a.
 - Falta: cores que não são vermelho ainda mostram manchas finas; texto branco em fundo claro nos capítulos 02/03 perdeu contraste.
+
+## Malha sem amassado (21/12/2026)
+- O "amassado" era a **malha**: a redução pra 234 mil triângulos no Blender (decimate) entortava a lataria. Prova: com cor lisa e sem textura nenhuma continuava amassado; luz, verniz, flocos e normal map não mudavam nada.
+- Agora: `gltf-transform simplify --ratio 0.25 --error 0.01` na malha cheia do Tripo (2 mi → 488 mil, mantém os UVs originais) + as mesmas texturas (`cor-junta`, `orm-novo`), sem normal map. Modelo de 4 MB (era 2,7).
+- Davi: "uma melhorada, mas ainda não é o ideal, mas tá bom". Ainda sobram ondinhas leves na parte de baixo da porta (vêm do próprio Tripo) e a borda escura recortada no arco traseiro (textura).
