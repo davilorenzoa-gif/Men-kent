@@ -55,3 +55,9 @@ A textura do Tripo traz **luz e reflexo pintados**, em retalhos, e o mapa de ocl
 - O Davi ver no celular.
 - Rodas girando (segmentação).
 - Se virar vitrine de cliente: trocar o carro por um de loja real, com foto e modelo próprios.
+
+## Pintura limpa (21/12/2026, aprovada pelo Davi)
+- O Tripo gerou um 2º modelo a partir de **4 vistas** (frente, lado, traseira e lado espelhado, recortados da folha de 6 vistas que o Davi mandou e ampliados 4x), versão HD v3.5 com `delight` (tira a luz pintada). ~40–50 créditos.
+- Comparado no mesmo estúdio: a pintura do novo é limpa, mas a forma é mais mole. **Ficou a forma do antigo com a pintura do novo.**
+- Como: `ferramentas/projetar_textura.py` (Blender, projeta a cor do modelo novo nos UVs do antigo, com encaixe eixo a eixo), depois a cor nova entra **só onde é lataria e vermelho** (máscara de tinta encolhida), e rodas, vidro e pretos ficam da textura original. `ferramentas/poe_v5.mjs` monta o GLB; `ferramentas/comparar_render.py` faz os renders de comparação.
+- Falta: reflexo branco pintado no para-brisa (vem do Tripo nos dois modelos).

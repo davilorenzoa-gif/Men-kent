@@ -645,3 +645,6 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
   - **O normal map do Tripo guarda os vãos de painel**: não jogar fora; usar fraco (0,35) e escurecer o vão por ele.
   - **Verniz espelhado + faixa de luz fina = degraus da malha de IA aparecem** como raios em zigue-zague. Não é normal map nem flocos (testar desligando um por um). Resolve com verniz ~0,18 e desfoque do ambiente ~0,04.
   - Etiqueta presa a ponto 3D no celular: prender x na tela e alternar em cima/embaixo, senão encavala.
+
+- **Tripo multivista × 1 foto (21/12/2026, NOVANTA):** com 4 vistas e `delight` a textura sai limpa (sem luz pintada), mas a forma pode sair mais mole que a de 1 foto. Sempre comparar os dois no mesmo estúdio antes de trocar. Dá pra juntar: projetar a cor do novo nos UVs do antigo no Blender (bake *selected to active*, só cor) e misturar só na área de tinta; senão vaza vermelho no pneu e na soleira.
+- **Pedido do Davi (21/12/2026):** "uma parte de cada vez": fazer uma parte, mandar print só dela, esperar o ok, depois a próxima. Nunca refazer tudo junto.
