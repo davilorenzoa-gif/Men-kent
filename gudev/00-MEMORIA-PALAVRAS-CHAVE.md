@@ -1005,3 +1005,8 @@ Conector oficial no claude.ai (`https://msapi.tripo3d.ai/mcp`, OAuth, conta do D
 ## 21/12/2026: gestão da Péçaí num repo privado
 Palavras: Péçaí, gestão, dossiê empresarial, Karla, mãe do Davi, CMV, estoque, fluxo de caixa, DRE, precificação por canal, iFood, fichas técnicas, repo privado, Pecai-gestao, confidencial.
 O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Claude ajudar a gerir a empresa dos pais. Como este repo é público, o dossiê foi pro repo **privado** `davilorenzoa-gif/Pecai-gestao` (`DOSSIE.md`, `PENDENCIAS.md` com 10 pontos de atenção, `HISTORICO.md`, `CLAUDE.md` com as regras). Aqui fica só o ponteiro, sem número. Lição: repo criado no meio da conversa só aparece pro `add_repo` depois que o app do Claude no GitHub ganha acesso a ele; o nome veio com maiúscula (`Pecai-gestao`).
+
+## 21/12/2026 · TikTok em alta + vídeo "Claude Code não consegue fazer isso"
+- Palavras: **TikTok em alta, bye (slowed), Altare, wearebrand.io, monitor na mesa, Claude Code can't do that, PRENSA no monitor, sol na mesa, homografia, NOW OR NEVER**.
+- Pesquisa (HasData, 4 chamadas): web design no TikTok = gravação de site imersivo com música slowed/phonk (**bye (slowed) – Altare** no de 4,5 mi; *NOW OR NEVER – TKANDZ & CXSPER* nos antes/depois); no Brasil e em finanças manda voz + legenda (som original). Tabela completa no `12`.
+- Feito `gudev/videos/claude-nao-faz/`: o formato do @wearebrand.io (câmera atrás do monitor, uma tomada, legenda irônica) com o PRENSA rolando no tempo da música (drop no 3,0 s, puxão de mouse a cada 0,606 s). Mesa no Blender + site gravado com relógio controlado + composição em Python. Versões com/sem legenda; prévias com música fora do git. Falta o Davi ver no celular e postar com o som do app.

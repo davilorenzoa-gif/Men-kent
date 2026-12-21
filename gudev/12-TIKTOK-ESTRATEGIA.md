@@ -237,5 +237,11 @@ Uma planilha simples, uma linha por vídeo: data, pilar, gancho (A/B/C), duraç�
 ### Quando vira série
 Um formato vira série quando **2 vídeos do mesmo formato** ficam acima da mediana da conta em **tempo médio assistido** e em **salvamentos + compartilhamentos**. Com menos de 8 a 10 vídeos postados, não decidir nada (mesma regra do teste do Google em Dia: decidir com volume, não com 1 resultado).
 
+## 8b. O que estava em alta (21/12/2026, busca pelo HasData)
+- **Web design (gringo):** gravação de site imersivo sem fala + música slowed/phonk. Topo: @wearebrand.io, 4,5 mi, **bye (slowed) – Altare**; antes/depois com **NOW OR NEVER – TKANDZ & CXSPER**; também *clouds (Slowed + Reverb)*, *EXECUTION! 2 (Super Slowed)*, *die (sped up)*. Gancho que pegou: "Sorry but Claude Code can't do that 😂" em cima do site.
+- **"Criar site" (Brasil):** narração com som original; assunto do mês é "site em 5 min com o Claude" e "vou apagar em 3 horas".
+- **Finanças:** voz + legenda (Primo Pobre, @silviamachadofinancas "salva pro dia 5"); música só de suspense no fundo.
+- Já feito no formato: `gudev/videos/claude-nao-faz/` (PRENSA no monitor, 15 s, sincronizado com a bye).
+
 ## 9. Princípio que não muda
 Cada vídeo tem que ter um motivo pra existir: a pessoa termina sabendo algo que não sabia ou repensando uma decisão. Se não tiver, não posta.
