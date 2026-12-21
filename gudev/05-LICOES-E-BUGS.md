@@ -677,4 +677,5 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - Compilar os materiais das duas cenas antes (`compileAsync`); trocar névoa ou luz no meio recompila tudo e engasga.
 - Botão de **segurar** também dispara `click` ao soltar: ignorar, senão pula a etapa seguinte.
 - **Conferir a foto do celular, não só o "passou":** a 5.0 passou no teste de interação com um fundo tapando a câmera.
-- Site de saúde: interação não é ornamento. Cada tela responde "o que eu faço aqui?" com um verbo (engula, misture, ache).
+- **"Mais divertido" não é jogo (reprovado na 5.1):** o Davi quer voo: câmera que atravessa a cena, objetos e palavras que crescem e passam ao lado, fotos no espaço. Só fazer minijogo se ele pedir com essa palavra.
+- **Voo bom de ler:** título nasce no fundo, fica legível por ~60% do trecho e só então dispara (escala com u^6); foto desacelera perto da câmera (`k + f - .8*sin(2πf)/2π`); um nome por vez.

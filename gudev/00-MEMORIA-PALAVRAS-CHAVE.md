@@ -1016,4 +1016,4 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 - O Davi colou um token da Meta pra ler o Instagram do médico (usado na hora, não salvo). Saíram fotos do centro cirúrgico, título de especialista, 3 entrevistas do RJ1, moção de louvor e a frase dele.
 - `sites/renan-varginha/` refeito do zero; a 4.0 está em `v4/`. Tudo no README da pasta.
 
-- **21/12/2026, Dr. Renan 5.1:** palavras: digira um almoço, câmera travando, lente embaçada, espremer a vesícula, objetividade. Tudo em `sites/renan-varginha/README.md`; lições no `05`.
+- **21/12/2026, Dr. Renan 5.1 e 5.2:** palavras: câmera travando, objetividade, sem jogos, voo, passando na sua cara, fotos voando. A 5.1 (jogos) foi reprovada; vale a 5.2. Tudo em `sites/renan-varginha/README.md`; lições no `05`.
