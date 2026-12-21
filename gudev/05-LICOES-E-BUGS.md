@@ -669,3 +669,12 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Mira "segure por 0,9 s":** zerar a contagem quando sai do alvo trava na borda de dois objetos. Descer devagar em vez de zerar.
 - **Foto com faixa colorida por cima (arte de post):** dá pra desfazer a transparência se a cor da faixa for constante (mínimos quadrados entre a área coberta e a livre).
 - `<img width height>` com `width:100%` precisa de `height:auto`, senão estica.
+
+## 3D que trava no celular (Dr. Renan 5.1, 21/12/2026)
+- **Desenhar só o que aparece:** lente redonda = `setScissor` no quadrado do círculo, não a tela toda.
+- **Ruído por pixel é caro:** assar numa textura 3D pequena (48³, inclinação no rgb e valor no alfa). `Raycaster` em malha pesada a cada 90 ms também: assar um mapa direção -> objeto.
+- **Íris em `box-shadow` gigante animada** repinta a tela inteira: fazer dentro do WebGL.
+- Compilar os materiais das duas cenas antes (`compileAsync`); trocar névoa ou luz no meio recompila tudo e engasga.
+- Botão de **segurar** também dispara `click` ao soltar: ignorar, senão pula a etapa seguinte.
+- **Conferir a foto do celular, não só o "passou":** a 5.0 passou no teste de interação com um fundo tapando a câmera.
+- Site de saúde: interação não é ornamento. Cada tela responde "o que eu faço aqui?" com um verbo (engula, misture, ache).
