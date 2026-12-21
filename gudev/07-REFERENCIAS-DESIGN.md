@@ -353,3 +353,6 @@ Análise e como cada um vira GuDev: `gudev/aprendizados/tutoriais-e-tendencias-2
 - **MotionSites Ravel/Knitwear** (grátis): um fio desenhado à frente do leitor (scrollY + 72%), bolinha no trilho girando p × 900°, suavização τ = 0,1, atraso de linha 0,18 × n.
 - **Profitize Nook** (já nosso): troca com desfoque 0,42 s / 0,8 s, arrasto 2,4 rad por largura de tela.
 - Aplicado em `sites/respiga/` (tabela em `DIRECAO.md`).
+
+### Médico em 3D (21/12/2026, Dr. Renan 5.0)
+- **Solarly** (MotionSites, `lumen-roof-hero`): a cena troca dentro de uma forma que fecha e abre → íris do mergulho. **Alvio** (Profitize, só a descrição): um objeto acompanha a página mudando de pose → o fígado. **Zygote Body**: camadas do corpo por transparência → corpo translúcido com órgão em cor e o resto em porcelana.

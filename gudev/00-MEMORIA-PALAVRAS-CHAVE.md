@@ -1010,3 +1010,8 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 - Palavras: **TikTok em alta, bye (slowed), Altare, wearebrand.io, monitor na mesa, Claude Code can't do that, PRENSA no monitor, sol na mesa, homografia, NOW OR NEVER**.
 - Pesquisa (HasData, 4 chamadas): web design no TikTok = gravação de site imersivo com música slowed/phonk (**bye (slowed) – Altare** no de 4,5 mi; *NOW OR NEVER – TKANDZ & CXSPER* nos antes/depois); no Brasil e em finanças manda voz + legenda (som original). Tabela completa no `12`.
 - Feito `gudev/videos/claude-nao-faz/`: o formato do @wearebrand.io (câmera atrás do monitor, uma tomada, legenda irônica) com o PRENSA rolando no tempo da música (drop no 3,0 s, puxão de mouse a cada 0,606 s). Mesa no Blender + site gravado com relógio controlado + composição em Python. Versões com/sem legenda; prévias com música fora do git. Falta o Davi ver no celular e postar com o som do app.
+
+## 21/12/2026 · Dr. Renan 5.0 (fotos reais do Instagram + viagem 3D pelo corpo)
+- Palavras: **Renan 5.0, fígado 3D, segmentos do fígado, Couinaud, corpo humano 3D, anatomia 3D, BodyParts3D, câmera de videolaparoscopia, lupa no diploma, título CBCD AMB, entrevista RJ1, TV com canais, jaleco, Mona Sans, mapa OpenStreetMap, íris**.
+- O Davi colou um token da Meta pra ler o Instagram do médico (usado na hora, não salvo). Saíram fotos do centro cirúrgico, título de especialista, 3 entrevistas do RJ1, moção de louvor e a frase dele.
+- `sites/renan-varginha/` refeito do zero; a 4.0 está em `v4/`. Tudo no README da pasta.
