@@ -989,3 +989,8 @@ Conector oficial no claude.ai (`https://msapi.tripo3d.ai/mcp`, OAuth, conta do D
 - Processo: `gudev/20-PROCESSO-OBRIGATORIO.md` (7 etapas com trava), ligado no `CLAUDE.md`, `06` e `CLAUDE-ULTIMATE`.
 - 1º uso da inspeção (King Lanches 390): faixa vazia na tela 7, buraco acima do título do contato (tela 9), "Ver detalhes" cortado (tela 2): defeitos que o código "funcionando" escondia.
 
+
+## 21/12/2026 · NOVANTA 4.0 no processo novo
+- Pedido: "Faz a Ferrari 4.0 seguindo o processo novo" (depois de "tá sem textura nenhuma" na 3.0).
+- Feito nas 7 etapas: referências medidas (ferrari.com SF90, exemplo car do three.js, Khronos Neutral, Lusion) em `sites/novanta/DIRECAO-4.0.md`; materiais por parte (tinta com flocos e verniz, preto brilhante, vidro, rodas, pneu, luzes), normal map de volta, tom Neutral; inspeção em 390/1440 com `inspecao_visual.js`; correções no raio-X e na legenda do celular.
+- Palavras: **NOVANTA 4.0, tinta automotiva, flocos, verniz 0,18, NeutralToneMapping, AgX coral, vãos de painel, zigue-zague no verniz, ACAB**.

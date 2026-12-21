@@ -11,10 +11,16 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 // ===== TROQUE AQUI =====
+// ACABAMENTO 4.0 (DIRECAO-4.0.md): verniz quase espelho sobre base áspera com flocos, como tinta de carro de verdade
+const ACAB = {
+  tintaRug: 0.42, vernizRug: 0.18, flocos: 0.16, vaos: 0.35, vaoEscuro: 0.75, // vaos = relevo do normal map do Tripo; vaoEscuro = quanto o vão escurece
+  pretoCor: 0.014, pretoRug: 0.12, vidroCor: 0.004, vidroRug: 0.03,
+  rodaRug: 0.3, pneuRug: 0.8, detalhe: 0.85                        // detalhe = passa-alta da textura original (só escurece)
+};
 const CORES = [ // [nome, cor da tinta, cor da luz, metálico]
   ['Rosso Corsa', '#b80a0a', '#ff4a2e', 0.05], ['Giallo Modena', '#f0b800', '#ffd34d', 0.05],
   ['Blu Pozzi', '#1b3a78', '#4f86ff', 0.55], ['Verde British', '#0d3a28', '#3fd18f', 0.5],
-  ['Argento', '#8d9298', '#e6ecf2', 0.9], ['Bianco Cervino', '#e6e5e0', '#ffffff', 0.0],
+  ['Argento', '#b6bbc1', '#e6ecf2', 0.9], ['Bianco Cervino', '#e6e5e0', '#ffffff', 0.0],
   ['Nero Daytona', '#0a0a0c', '#a9b4c2', 0.6], ['Rosso Fiorano', '#6a0c12', '#ff3355', 0.45]
 ];
 const PECAS = [ // raio-x: [nome, detalhe, x, y, z] em metros no carro (bico = +x). Posições ilustrativas.
@@ -40,8 +46,8 @@ const celular = matchMedia('(max-width: 760px)').matches;
 const canvas = $('#cena');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, celular ? 1.5 : 1.75));
-renderer.toneMapping = THREE.AgXToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMapping = THREE.NeutralToneMapping; // o AgX desbotava o vermelho pra coral
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const cena = new THREE.Scene();
@@ -65,9 +71,16 @@ const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
   caixa(3, 6, -9, 2.5, 0, 0, Math.PI / 2, 1.8, '#fff1e0');
   caixa(3, 6, 9, 2.5, 0, 0, -Math.PI / 2, 1.3);
   caixa(40, 0.8, 0, 0.6, -12, 0, 0, 0.5);
-  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: '#141312' }));
+  // 2 faixas na altura da cintura: a linha de reflexo que corre na lateral nas fotos oficiais.
+  // Borda suave e larga de propósito: linha fina e dura denuncia cada ondulação da malha de IA (vira "raio")
+  const faixaMole = texGrad((g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, 8, 128);
+  for (const [z, ry, k] of [[9, Math.PI, 2.6], [-9, 0, 1.9]]) {
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(40, 1.1), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff').multiplyScalar(k), map: faixaMole, transparent: true, side: THREE.DoubleSide }));
+    f.position.set(0, 1.2, z); f.rotation.set(0, ry, 0); est.add(f);
+  }
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: '#0b0b0b' }));
   chao.rotation.x = -Math.PI / 2; chao.position.y = -0.4; est.add(chao);
-  cena.environment = pmrem.fromScene(est, 0.02).texture;
+  cena.environment = pmrem.fromScene(est, 0.04) // borda macia: aresta dura de luz denuncia a ondulação da malha de IA.texture;
 })();
 
 // luz principal (sombra de contato) + contraluz
@@ -143,11 +156,14 @@ const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 function b64(s) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
 
 function pintavel(src) {
-  // a textura do Tripo já tem a pintura vermelha com a luz; a máscara acha o vermelho e troca a cor
-  // mantendo o sombreado (canal vermelho / vermelho de referência)
+  // 4.0: a cor vem da máscara (tinta da paleta), o DETALHE vem do Tripo: normal map (vãos e vincos)
+  // e passa-alta da textura original (só escurece). A luz "assada" na textura fica de fora.
+  const n = src.normalMap;
   const m = new THREE.MeshPhysicalMaterial({
-    map: src.map,  roughnessMap: src.roughnessMap, metalnessMap: src.metalnessMap,
-    roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.32, envMapIntensity: 1.0
+    map: src.map, roughnessMap: src.roughnessMap, metalnessMap: src.metalnessMap,
+    normalMap: n, normalScale: new THREE.Vector2(ACAB.vaos, ACAB.vaos),
+    clearcoatNormalMap: n, clearcoatNormalScale: new THREE.Vector2(ACAB.vaos * 0.25, ACAB.vaos * 0.25), // verniz quase liso: o vão aparece escuro, não como risco de luz
+    roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: ACAB.vernizRug, envMapIntensity: 1.0
   });
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
@@ -156,7 +172,8 @@ function pintavel(src) {
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vLocal; uniform vec3 uCorAnt, uCorNova, uLuzVarre; uniform float uVarre, uRefR, uMetal, uScan, uXray;
-        float vidroM, rodaM, pneuM, tintaM;`)
+        float vidroM, rodaM, pneuM, tintaM, pretoM, luzM, vaoM;
+        vec3 hash3(vec3 p) { p = fract(p * vec3(443.897, 441.423, 437.195)); p += dot(p, p.yxz + 19.19); return fract((p.xxy + p.yxx) * p.zyx); }`)
       .replace('#include <map_fragment>', `
         vec4 tx = texture2D(map, vMapUv);
         vec4 orm = texture2D(roughnessMap, vRoughnessMapUv);
@@ -164,27 +181,61 @@ function pintavel(src) {
         float xl = vLocal.x;
         float nova = smoothstep(uVarre - 0.004, uVarre + 0.004, xl);
         vec3 tinta = mix(uCorAnt, uCorNova, nova);
+        // passa-alta: brilho do texel / brilho da vizinhança (mip mais alto). Fica o traço fino (vão, grade, borda), sai a mancha de luz
+        float lumT = dot(tx.rgb, vec3(0.2126, 0.7152, 0.0722));
+        float lumB = dot(texture2D(map, vMapUv, 3.5).rgb, vec3(0.2126, 0.7152, 0.0722));
+        // só o traço bem mais escuro que a vizinhança conta (vão, grade, borda de peça). A borda de uma mancha
+        // de luz assada fica perto de 1 e é ignorada: senão o reflexo velho do Tripo volta como "raio"
+        float det = 1.0 - ${ACAB.detalhe.toFixed(3)} * smoothstep(0.72, 0.3, lumT / max(lumB, 0.02));
         float mxx = max(tx.r, max(tx.g, tx.b));
         float sat = (mxx - min(tx.r, min(tx.g, tx.b))) / (mxx + 0.001);
         float colorido = (1.0 - paintMask) * smoothstep(0.45, 0.7, sat) * smoothstep(0.08, 0.2, mxx); // faróis, lanternas, emblemas
         float neutro = (1.0 - paintMask) * (1.0 - colorido);
         float alto = smoothstep(-0.03, -0.01, vLocal.y);
         float claro = smoothstep(0.3, 0.7, orm.b) * (1.0 - smoothstep(-0.035, -0.02, vLocal.y));
-        vidroM = neutro * alto; rodaM = neutro * claro * (1.0 - alto); pneuM = neutro * (1.0 - alto) * (1.0 - claro);
-        tx.rgb = mix(tx.rgb, vec3(0.006), vidroM);
-        tx.rgb = mix(tx.rgb, vec3(0.42, 0.42, 0.44), rodaM);
-        tx.rgb = mix(tx.rgb, vec3(0.018), pneuM);
-        tx.rgb = mix(tx.rgb, tinta, paintMask);
+        // em cima: cinza claro na textura = vidro com reflexo assado; escuro = preto brilhante (teto, entradas, frisos)
+        float cinza = smoothstep(0.14, 0.32, lumB); // pela vizinhança: o JPEG do Tripo tem blocos
+        vidroM = neutro * alto * cinza; pretoM = neutro * alto * (1.0 - cinza);
+        rodaM = neutro * claro * (1.0 - alto); pneuM = neutro * (1.0 - alto) * (1.0 - claro);
+        luzM = colorido;
+        vec3 semCor = vec3(lumT);
+        vec3 c = tx.rgb;
+        c = mix(c, vec3(${ACAB.vidroCor.toFixed(4)}), vidroM);
+        c = mix(c, vec3(${ACAB.pretoCor.toFixed(4)}) * (0.55 + 0.9 * det), pretoM);
+        c = mix(c, semCor * 0.9 + 0.04, rodaM);
+        c = mix(c, vec3(0.02 + 0.06 * lumT), pneuM);
+        c = mix(c, tinta * det, paintMask);
         tintaM = paintMask;
-        #ifdef USE_AOMAP
-          tx.rgb *= mix(1.0, smoothstep(0.05, 0.45, orm.r), 0.6 * (1.0 - paintMask));
+        // vão de painel: onde o normal map do Tripo foge do plano é vinco ou fresta -> fica escuro e sem verniz
+        vaoM = 0.0;
+        #ifdef USE_NORMALMAP
+          vec3 nmT = texture2D(normalMap, vNormalMapUv).xyz * 2.0 - 1.0;
+          vaoM = smoothstep(0.18, 0.55, length(nmT.xy)) * (tintaM + pretoM);
         #endif
-        diffuseColor *= tx;
+        c *= 1.0 - vaoM * ${ACAB.vaoEscuro.toFixed(3)};
+        diffuseColor *= vec4(c, tx.a);
         float bordaTinta = (1.0 - smoothstep(0.0, 0.012, abs(xl - uVarre))) * step(-0.52, uVarre) * step(uVarre, 0.52);
         float scanned = smoothstep(uScan - 0.002, uScan + 0.002, xl) * uXray;`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = 0.35; roughnessFactor = mix(roughnessFactor, 0.5, tintaM); roughnessFactor = mix(roughnessFactor, 0.04, vidroM); roughnessFactor = mix(roughnessFactor, 0.28, rodaM); roughnessFactor = mix(roughnessFactor, 0.85, pneuM);')
-      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = 0.0; metalnessFactor = mix(metalnessFactor, uMetal, tintaM); metalnessFactor = mix(metalnessFactor, 0.0, vidroM + pneuM); metalnessFactor = mix(metalnessFactor, 0.92, rodaM);')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= tintaM + vidroM * 0.6;')
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = 0.35;
+        roughnessFactor = mix(roughnessFactor, ${ACAB.tintaRug.toFixed(3)}, tintaM);
+        roughnessFactor = mix(roughnessFactor, ${ACAB.vidroRug.toFixed(3)}, vidroM);
+        roughnessFactor = mix(roughnessFactor, ${ACAB.pretoRug.toFixed(3)}, pretoM);
+        roughnessFactor = mix(roughnessFactor, ${ACAB.rodaRug.toFixed(3)}, rodaM);
+        roughnessFactor = mix(roughnessFactor, ${ACAB.pneuRug.toFixed(3)}, pneuM);
+        roughnessFactor = mix(roughnessFactor, 0.25, luzM);
+        roughnessFactor = mix(roughnessFactor, 0.7, vaoM);`)
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = 0.0; metalnessFactor = mix(metalnessFactor, uMetal, tintaM); metalnessFactor = mix(metalnessFactor, 0.9, rodaM);')
+      // flocos: a base (embaixo do verniz) ganha normais aleatórias por grão; o verniz continua liso.
+      // somem de longe (fwidth) pra não cintilar
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        {
+          vec3 gp = vLocal * 900.0;
+          float lod = clamp(1.0 - length(fwidth(gp)) * 0.6, 0.0, 1.0);
+          vec3 fl = hash3(floor(gp)) - 0.5;
+          normal = normalize(normal + fl * ${ACAB.flocos.toFixed(3)} * 2.0 * tintaM * lod);
+        }`)
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= (tintaM + vidroM * 0.6 + pretoM * 0.8 + luzM * 0.5) * (1.0 - vaoM * 0.85);')
       .replace('#include <opaque_fragment>', `
         vec3 vdir = normalize(vViewPosition);
         float fres = pow(1.0 - abs(dot(normalize(normal), vdir)), 2.2);
@@ -194,6 +245,9 @@ function pintavel(src) {
         float linhaScan = (1.0 - smoothstep(0.0, 0.006, abs(xl - uScan))) * step(0.01, uXray) * step(-0.5, uScan) * step(uScan, 0.5);
         outgoingLight += vec3(0.5, 1.6, 2.2) * linhaScan * 3.0;
         outgoingLight += uLuzVarre * bordaTinta * 4.0;
+        #ifdef DBG_MASK
+          outgoingLight = vec3(tintaM, vidroM, pretoM) + vec3(rodaM + pneuM) * 0.3 + vec3(luzM, luzM, 0.0) + vec3(vaoM) * vec3(0.0, 0.0, 1.0);
+        #endif
         #include <opaque_fragment>`);
   };
   return m;
@@ -482,6 +536,7 @@ const numeros = $$('.numero').map(el => ({ el, em: +el.dataset.em, b: el.querySe
 // rótulos do raio-x
 $('#rotulos').innerHTML = PECAS.map(p => `<div class="rotulo"><i></i><div><b>${p[0]}</b><span class="mono">${p[1]}</span></div></div>`).join('');
 const rotulos = $$('.rotulo');
+rotulos.forEach((r, k) => r.classList.toggle('baixo', k % 2 === 1)); // alterna em cima/embaixo do ponto pra não encavalar
 
 // ---------- som (tudo sintetizado, desligado até o toque) ----------
 const som = (() => {
@@ -586,7 +641,7 @@ function quadro(agora) {
   PECAS.forEach((p, k) => {
     const r = rotulos[k]; const on = i === 3 && p[2] > scanM && E.xray > 0.5;
     r.classList.toggle('on', on);
-    if (on) { vTmp.set(p[2], p[3], p[4]).applyAxisAngle(V(0, 1, 0), carro.rotation.y).project(cam); r.style.transform = `translate(${(vTmp.x * 0.5 + 0.5) * innerWidth}px,${(-vTmp.y * 0.5 + 0.5) * innerHeight}px)`; }
+    if (on) { vTmp.set(p[2], p[3], p[4]).applyAxisAngle(V(0, 1, 0), carro.rotation.y).project(cam); const px = Math.min(Math.max((vTmp.x * 0.5 + 0.5) * innerWidth, 8), innerWidth - 8); r.classList.toggle('esq', px > innerWidth * 0.55); r.style.transform = `translate(${px}px,${(-vTmp.y * 0.5 + 0.5) * innerHeight}px)`; }
   });
 
   // 5 · largada: luzes acendem com a rolagem, apagam, e o tempo corre preso à rolagem (vai e volta)

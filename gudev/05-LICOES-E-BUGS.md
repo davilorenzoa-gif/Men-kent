@@ -639,3 +639,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
   - Tirar as máscaras da textura com mediana e desfoque, guardadas no ORM.
   - Alisar a malha com força no Blender derreteu o carro.
   - Pra descobrir a causa, testar com tinta fosca: se ficar liso, o problema é o brilho em cima das normais.
+
+- **NOVANTA 4.0 (21/12/2026, carro de IA com tinta de verdade):**
+  - **AgX desatura vermelho forte** (Rosso Corsa vira coral, cara de massinha). Em carro vermelho, usar `NeutralToneMapping`.
+  - **O normal map do Tripo guarda os vãos de painel**: não jogar fora; usar fraco (0,35) e escurecer o vão por ele.
+  - **Verniz espelhado + faixa de luz fina = degraus da malha de IA aparecem** como raios em zigue-zague. Não é normal map nem flocos (testar desligando um por um). Resolve com verniz ~0,18 e desfoque do ambiente ~0,04.
+  - Etiqueta presa a ponto 3D no celular: prender x na tela e alternar em cima/embaixo, senão encavala.
