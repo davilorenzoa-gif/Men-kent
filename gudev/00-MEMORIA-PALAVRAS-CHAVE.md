@@ -1001,3 +1001,7 @@ Conector oficial no claude.ai (`https://msapi.tripo3d.ai/mcp`, OAuth, conta do D
 - Feito `sites/respiga/`: abertura "bater a linha" de giz, cadeira Mecha 3D (Tripo, 13 peças) que monta junta por junta na rolagem, palhinha tecida em 6 passadas (shader), 4 madeiras + óleo com o dedo, iniciais gravadas a fogo, pedido pro WhatsApp da GuDev. Pinterest só tinha anime; token da Meta expirado.
 - QA: inspeção 4 larguras sem erro, Lighthouse celular 45/100/100/100 (3D pesado), computador 73; render sob demanda tirou o TBT de 141 s. Arquivo único 1,54 MB.
 - Palavras: **RESPIGA, marcenaria, cadeira Mecha, bater a linha, linha de giz, respiga e mecha, palhinha, freijó, óleo com o dedo, gravar a fogo, render sob demanda, acorda()**.
+
+## 21/12/2026: gestão da Péçaí num repo privado
+Palavras: Péçaí, gestão, dossiê empresarial, Karla, mãe do Davi, CMV, estoque, fluxo de caixa, DRE, precificação por canal, iFood, fichas técnicas, repo privado, Pecai-gestao, confidencial.
+O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Claude ajudar a gerir a empresa dos pais. Como este repo é público, o dossiê foi pro repo **privado** `davilorenzoa-gif/Pecai-gestao` (`DOSSIE.md`, `PENDENCIAS.md` com 10 pontos de atenção, `HISTORICO.md`, `CLAUDE.md` com as regras). Aqui fica só o ponteiro, sem número. Lição: repo criado no meio da conversa só aparece pro `add_repo` depois que o app do Claude no GitHub ganha acesso a ele; o nome veio com maiúscula (`Pecai-gestao`).
