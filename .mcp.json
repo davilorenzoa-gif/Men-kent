@@ -35,6 +35,25 @@
       "env": {
         "META_ACCESS_TOKEN": "EAAfalso_o_proxy_troca_pelo_token_real"
       }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88",
+        "--headless",
+        "--isolated",
+        "--no-sandbox",
+        "--browser",
+        "chromium",
+        "--executable-path",
+        "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+        "--viewport-size",
+        "1440x900",
+        "--output-dir",
+        "/tmp/playwright-mcp"
+      ]
     }
   }
 }

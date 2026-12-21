@@ -52,6 +52,7 @@ Outros úteis: `typeset` (tipografia), `colorize`, `animate`, `quieter` (baixar 
 5. Print do **depois** nas mesmas larguras e listar o que mudou e por quê.
 
 ## Controle de qualidade (antes de dizer "pronto")
+**Desde 21/12/2026 o QA é a etapa 7 do processo obrigatório (`gudev/20-PROCESSO-OBRIGATORIO.md`)**, depois da inspeção visual com fotos (`node gudev/ferramentas/inspecao_visual.js sites/<nome>`, folhas lidas tela por tela) e da correção. A lista abaixo continua valendo dentro dela.
 Rodar no Playwright (já instalado no ambiente na nuvem):
 - Larguras 390, 768, 1024 e 1440 px: sem rolagem horizontal, nada cortado, nada sobreposto.
 - Console sem erro e sem 404 de imagem, fonte ou script.
@@ -67,7 +68,9 @@ Rodar no Playwright (já instalado no ambiente na nuvem):
 | Skill | Origem | Quando entra |
 |---|---|---|
 | `impeccable` (v4.8.0) | pbakaus/impeccable, Apache 2.0 | Automático em trabalho de interface; ou `/impeccable <comando>` |
-| `design-taste-frontend` (2.5.0) | Leonxlnx/taste-skill, MIT | Automático ao criar ou reformular página. Já inclui o antigo `redesign-existing-projects` |
+| `design-taste-frontend` (2.5.0) | Leonxlnx/taste-skill, MIT | Automático ao criar ou reformular página. Já inclui o antigo `redesign-existing-projects`. Verificador: `gudev/ferramentas/taste_consistencia.sh` |
+| `design-taste` (21/12/2026) | ethanplusai/designtaste, MIT | Referências medidas (`designtaste_buscar.py`, `designtaste_estilo.sh extract-style`) e glance check. Regras por cima no `.claude/skills/README.md` |
+| Playwright MCP (21/12/2026) | microsoft/playwright-mcp 0.0.88, Apache 2.0 (`.mcp.json`) | Inspeção e interação no navegador como ferramenta, com foto que volta pra conversa |
 | `design-taste-frontend-v1`, `gpt-taste`, `high-end-visual-design`, `minimalist-ui`, `industrial-brutalist-ui`, `stitch-design-taste` | Leonxlnx/taste-skill-classics, MIT | Só chamando pelo nome |
 
 | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance`, `gsap-react`, `gsap-frameworks`, `gsap-utils` | greensock/gsap-skills (oficial), MIT | Automático ao animar com GSAP (sites e vídeos). Em conflito, vale o `03` |

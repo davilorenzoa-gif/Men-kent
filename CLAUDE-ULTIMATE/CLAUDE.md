@@ -13,6 +13,7 @@ O `CLAUDE.md` da raiz manda. Em conflito, vale a ordem: `CLAUDE.md` raiz → `gu
 | [PROJECTS/](PROJECTS/) | Índice dos projetos reais + modelo de pasta de cliente | Ao abrir/retomar um cliente |
 
 ## Fluxo de um site novo (resumo)
+**Desde 21/12/2026 o roteiro é o `gudev/20-PROCESSO-OBRIGATORIO.md` (7 etapas com trava).** Os papéis abaixo vestem essas etapas: architect = 1, creative-director = 2-3, developer + motion-designer = 4, quality-assurance = 5-7.
 1. `MEMORY/` (o que já deu errado, o que já foi usado)
 2. `AGENTS/architect.md` → `creative-director.md` → `developer.md` → `motion-designer.md` → `quality-assurance.md`
 3. `BENCHMARKS/` passou? Só então "pronto".
