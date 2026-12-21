@@ -346,3 +346,10 @@ Análise e como cada um vira GuDev: `gudev/aprendizados/tutoriais-e-tendencias-2
 - **La Revoltosa** (larevoltosa.es, Waka, Site do Dia no Awwwards, maio/2026): garrafa 3D refratando o título dentro da cena, letras como peças, SVG que cresce até os copos tomarem a tela, um "mundo" de rolagem por sabor (fundo, paleta, ilustração e texto trocam juntos), alternar experiência/grade, voz em 1ª pessoa com ironia, flash de tatuagem em 1 cor. Creme `#f4f2ea`, vermelho `#fe3e29`, verde `#009a66`; GT America + Teko + Vulf Mono. Estudo de caso: awwwards.com/la-revoltosa-rebooting-a-70-year-old-spanish-soda-brand-for-the-scroll-generation.html. Virou `sites/faceira/`.
 - **MotionSites Redtile** (`cherry-float-build`, grátis): copo montado por vídeo em chroma na rolagem; anotação à mão (Gaegu, −6°, seta curva) que aponta o passo; seguir a rolagem com `1 − e^(−9·dt)` limitado a ±4·dt.
 
+
+## Marcenaria / móvel autoral (21/12/2026, RESPIGA)
+- **Woodwrights** (medido): Plantin 22–28 px, Monument 12–13 px, #fbfbf9 / #e8dfd0 / #262525, margem 40 px, conteúdo 1360 px, sem raio nem sombra, lista 01–04.
+- **ekomia** (medido): #f5f4f1, serifa 32–40 / grotesca 18, conteúdo 1296 px, configurador 3D do móvel.
+- **MotionSites Ravel/Knitwear** (grátis): um fio desenhado à frente do leitor (scrollY + 72%), bolinha no trilho girando p × 900°, suavização τ = 0,1, atraso de linha 0,18 × n.
+- **Profitize Nook** (já nosso): troca com desfoque 0,42 s / 0,8 s, arrasto 2,4 rad por largura de tela.
+- Aplicado em `sites/respiga/` (tabela em `DIRECAO.md`).

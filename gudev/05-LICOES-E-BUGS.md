@@ -653,3 +653,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 ### Carro de IA "amassado" no site (21/12/2026, NOVANTA)
 - Antes de mexer em luz/material, testar o modelo com **cor lisa sem textura** (`MeshStandardMaterial`). Se continuar amassado, o problema é a malha.
 - O decimate do Blender (2 mi → 234 mil) ondula a lataria; transferir normais da malha cheia ou assar normal map não resolveu no site. O que resolveu: `gltf-transform simplify` (meshoptimizer) com ~25% dos triângulos, que preserva a superfície e os UVs.
+
+### 3D que trava o Lighthouse: desenhar só quando algo muda (21/12/2026, RESPIGA)
+- Laço de `requestAnimationFrame` que chama `renderer.render` em todo quadro, mesmo parado, deu **TBT de 141 s** no Lighthouse do celular (swiftshader). Com "acorda" (rolagem, pointer, wheel, teclado, resize renovam ~0,7 s; clique 1,6 s; e o quadro segue enquanto a suavização, a inércia ou a troca ainda andam), caiu pra **4,5 s**. Fazer isso em todo site com cena fixa.
+- `<script>` grande no fim do body sem `defer` segurou a 1ª pintura em 5,4 s; com `defer`, FCP 1,8 s.
+- Peças do Tripo com `generate_parts`: painéis de palhinha vieram em 2 camadas (frente/verso como peças separadas); esconder as duplicadas e pôr o shader na que fica.
+- Texto apagado com `opacity` reprova contraste no axe; usar uma cor apagada que passe 4,5:1 em vez de opacidade. Vermelho de giz `#c8371f` não passa em 12 px sobre papel: texto pequeno usa `#a82c16`.
