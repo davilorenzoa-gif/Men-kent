@@ -1015,3 +1015,5 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 - Palavras: **Renan 5.0, fígado 3D, segmentos do fígado, Couinaud, corpo humano 3D, anatomia 3D, BodyParts3D, câmera de videolaparoscopia, lupa no diploma, título CBCD AMB, entrevista RJ1, TV com canais, jaleco, Mona Sans, mapa OpenStreetMap, íris**.
 - O Davi colou um token da Meta pra ler o Instagram do médico (usado na hora, não salvo). Saíram fotos do centro cirúrgico, título de especialista, 3 entrevistas do RJ1, moção de louvor e a frase dele.
 - `sites/renan-varginha/` refeito do zero; a 4.0 está em `v4/`. Tudo no README da pasta.
+
+- **21/12/2026, Dr. Renan 5.1:** palavras: digira um almoço, câmera travando, lente embaçada, espremer a vesícula, objetividade. Tudo em `sites/renan-varginha/README.md`; lições no `05`.
