@@ -1017,3 +1017,7 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 - `sites/renan-varginha/` refeito do zero; a 4.0 está em `v4/`. Tudo no README da pasta.
 
 - **21/12/2026, Dr. Renan 5.1 e 5.2:** palavras: câmera travando, objetividade, sem jogos, voo, passando na sua cara, fotos voando. A 5.1 (jogos) foi reprovada; vale a 5.2. Tudo em `sites/renan-varginha/README.md`; lições no `05`.
+
+## 22/12/2026 · Porta Aberta 2.0 (teste no Blender)
+- Palavras: **Borderline, refazer o vídeo, maquete, Porta Aberta 2.0, loja da Péçaí acendendo, site como fachada, cubo saindo da parede, grupos de luz**.
+- Quadro de teste + 5 s em `gudev/videos/porta-aberta/v2-blender/` (README com tempos, lições e o que falta). Aguardando o Davi aprovar.
