@@ -230,3 +230,10 @@ Alternativa aberta ao Google Flow/Veo e ao Higgsfield pros clipes de IA (comerci
 - **Pegadinha:** vídeo dentro de um elemento que também tem `data-start` sai com o quadro errado (o `check` acusa); a porta não pode ser "clip", quem dá o tempo é a cena.
 - Sem voz por enquanto (regra do vídeo da GuDev pede voz): o Davi grava pela tabela do README da pasta.
 
+
+## Filme "O PRIMEIRO TOQUE" (22/12/2026, produzido)
+
+`gudev/videos/primeiro-toque/` (40,7 s, 16:9, 4K e 1080p). A peça de dominó laranja (o "_" do logo) derruba peças cada vez maiores até uma do tamanho de um prédio; o impacto vira ~16 mil peças que escrevem GuDev e a laranja cai por último no lugar do "_". "Ninguém começa grande." → "Mas todo grande começou." → "Sites que vendem."
+- Blender/Cycles + trilha original sintetizada (90 bpm): **sem direito de terceiros, serve pra anúncio pago**. Nenhum crédito de IA gasto.
+- Ritmo: o tamanho da peça dita a nota (pecinha = semicolcheia, casa = semínima, prédio = mínima), silêncio antes do impacto.
+- Receita, tabela de planos e como refazer no README da pasta. Falta ouvir no celular; versão 9:16 não foi feita.
