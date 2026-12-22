@@ -114,7 +114,7 @@ def quadro(f):
                 for it in range(5):       # raios radiais (escurecem atrás da peça)
                     k=1-.045*(2**it)/2.2; A=np.array([[k,0,cx*(1-k)],[0,k,cy*(1-k)]],'f4'); ray=.5*ray+.5*cv2.warpAffine(ray,A,(ray.shape[1],ray.shape[0]),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
                 bl+=blur(ray,3)*np.array([1,.66,.38],'f4')*1.1
-        st=cv2.GaussianBlur(np.maximum(q-3.0,0).clip(0,6),(0,0),sigmaX=70*w0/1920,sigmaY=1.1)*np.array([1,.55,.28],'f4')*(dict(J=.45,B=.12).get(p,0))      # risco anamórfico
+        st=cv2.GaussianBlur(np.maximum(q-3.0,0).clip(0,6),(0,0),sigmaX=70*w0/1920,sigmaY=1.1)*np.array([1,.55,.28],'f4')*(dict(J=.13,B=.08).get(p,0))      # risco anamórfico
         X=cv2.resize(x,(W,H),interpolation=cv2.INTER_CUBIC); X+= .55*np.clip(X-blur(X,1.6*W/3840),-.12,.12); X=np.maximum(X,0)
         X=X*(1-br*.6)+cv2.resize(bl*br*1.5+st,(W,H),interpolation=cv2.INTER_LINEAR)
         X*=VIN; img=agx(X)
