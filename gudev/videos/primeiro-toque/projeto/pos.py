@@ -83,11 +83,11 @@ def textos(img,f):
     if not VERT:
         img=linha(img,"Ninguém começa",I,158*e,2745*e,870*e,f,78,146); img=linha(img,"grande.",I,158*e,2745*e,1036*e,f,90,146)
         img=linha(img,"Mas todo grande",I,190*e,2540*e,800*e,f,552,604); img=linha(img,"começou.",I,190*e,2540*e,1000*e,f,564,604)
-        img=linha(img,"Sites que vendem.",I,176*e,1920*e,1560*e,f,908,1100,"m"); img=linha(img,"@gudev.ofc",'InterTight-500.ttf',78*e,1920*e,1838*e,f,926,1100,"m",(.93,.52,.30),7*e,.6)
+        img=linha(img,"Sites que vendem.",I,176*e,1920*e,1560*e,f,908,961,"m"); img=linha(img,"@gudev.ofc",'InterTight-500.ttf',78*e,1920*e,1838*e,f,926,961,"m",(.93,.52,.30),7*e,.6)
     else:
         img=linha(img,"Ninguém começa",I,250*e,1080*e,480*e,f,78,146,"m"); img=linha(img,"grande.",I,250*e,1080*e,740*e,f,90,146,"m")
         img=linha(img,"Mas todo grande",I,250*e,1080*e,480*e,f,552,604,"m"); img=linha(img,"começou.",I,250*e,1080*e,740*e,f,564,604,"m")
-        img=linha(img,"Sites que vendem.",I,230*e,1080*e,2300*e,f,908,1100,"m"); img=linha(img,"@gudev.ofc",'InterTight-500.ttf',66*e,1080*e,2680*e,f,926,1100,"m",(.93,.52,.30),9*e,.6)
+        img=linha(img,"Sites que vendem.",I,230*e,1080*e,2300*e,f,908,961,"m"); img=linha(img,"@gudev.ofc",'InterTight-500.ttf',66*e,1080*e,2680*e,f,926,961,"m",(.93,.52,.30),9*e,.6)
     return img
 cj_G=json.load(open(f"{SRC}/J/cam.json"))["Gx"] if os.path.exists(f"{SRC}/J/cam.json") else 0
 def quadro(f):
