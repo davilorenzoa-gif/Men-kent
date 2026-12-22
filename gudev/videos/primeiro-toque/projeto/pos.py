@@ -81,7 +81,7 @@ def textos(img,f):
     I,R="InstrumentSerif-Italic.ttf","InstrumentSerif-Regular.ttf" if os.path.exists(FT+"InstrumentSerif-Regular.ttf") else "InstrumentSerif-Italic.ttf"
     e=W/3840 if not VERT else W/2160
     if not VERT:
-        img=linha(img,"Ninguém começa",I,190*e,2590*e,850*e,f,78,146); img=linha(img,"grande.",I,190*e,2590*e,1050*e,f,90,146)
+        img=linha(img,"Ninguém começa",I,158*e,2745*e,870*e,f,78,146); img=linha(img,"grande.",I,158*e,2745*e,1036*e,f,90,146)
         img=linha(img,"Mas todo grande",I,190*e,2540*e,800*e,f,552,604); img=linha(img,"começou.",I,190*e,2540*e,1000*e,f,564,604)
         img=linha(img,"Sites que vendem.",I,176*e,1920*e,1560*e,f,908,1100,"m"); img=linha(img,"@gudev.ofc",'InterTight-500.ttf',50*e,1920*e,1850*e,f,926,1100,"m",(.93,.52,.30),7*e,.6)
     else:
