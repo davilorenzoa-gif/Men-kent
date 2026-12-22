@@ -679,3 +679,12 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Conferir a foto do celular, não só o "passou":** a 5.0 passou no teste de interação com um fundo tapando a câmera.
 - **"Mais divertido" não é jogo (reprovado na 5.1):** o Davi quer voo: câmera que atravessa a cena, objetos e palavras que crescem e passam ao lado, fotos no espaço. Só fazer minijogo se ele pedir com essa palavra.
 - **Voo bom de ler:** título nasce no fundo, fica legível por ~60% do trecho e só então dispara (escala com u^6); foto desacelera perto da câmera (`k + f - .8*sin(2πf)/2π`); um nome por vez.
+
+## Render longo no Blender, sem placa de vídeo (22/12/2026, "O Primeiro Toque")
+- **Testar o PRIMEIRO e o ÚLTIMO quadro de cada cena antes de soltar o render.** A câmera calcula um quadro antes do início: `u**1.05` com u negativo vira número complexo e derrubou uma cena inteira. Os testes no meio dela passavam. Usar `max(0,u)`.
+- **Render em lote que falha tem que gritar:** o script pulou a cena quebrada e seguiu. Contar imagens **por cena** contra o esperado a cada checagem, não só o total.
+- Estimar pelo ritmo medido, e somar todas as cenas (dei 853 de total quando eram 901). ~13 a 20 s por imagem 1600×900 com 10 amostras em 4 núcleos: 901 imagens levaram ~4 h.
+- Pra caber: light tree desligada, 4 rebotes, denoiser FAST, câmera parada no fim = um quadro só escalado na finalização.
+- Tarefa em segundo plano morre em 2 h: o script pula imagem que já existe, então é só religar.
+- Fumaça/poeira em volume do Cycles some contra céu claro e custa caro: fazer na composição, usando a câmera exportada.
+- Texto ao lado de objeto que cresce na câmera: conferir no quadro em que o objeto está maior.
