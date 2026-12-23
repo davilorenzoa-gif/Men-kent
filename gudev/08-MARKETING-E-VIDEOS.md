@@ -237,3 +237,10 @@ Alternativa aberta ao Google Flow/Veo e ao Higgsfield pros clipes de IA (comerci
 - Blender/Cycles + trilha original sintetizada (90 bpm): **sem direito de terceiros, serve pra anúncio pago**. Nenhum crédito de IA gasto.
 - Ritmo: o tamanho da peça dita a nota (pecinha = semicolcheia, casa = semínima, prédio = mínima), silêncio antes do impacto.
 - Receita, tabela de planos e como refazer no README da pasta. Falta ouvir no celular; versão 9:16 não foi feita.
+
+## TikTok "5 coisas que fazem o cliente desistir de você" (23/12/2026, produzido)
+
+`gudev/videos/cinco-motivos/` (44 s, 9:16, Borderline). A tela é o celular do cliente; lista numerada que acumula + a cor da marca que se apaga + rebobinar com o site funcionando.
+- **Formato reaproveitável por nicho:** trocar as telas (oficina, salão, pet shop) e manter câmera, placar e som. Tudo em HTML, sem crédito de IA.
+- **A empresa que perde a venda se chama "Sua Hamburgueria"**: fala direto com o dono e não cita loja real.
+- Recuperar música de filme nosso: áudio final menos a trilha de efeitos separada (alinhar por correlação).

@@ -688,3 +688,7 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - Tarefa em segundo plano morre em 2 h: o script pula imagem que já existe, então é só religar.
 - Fumaça/poeira em volume do Cycles some contra céu claro e custa caro: fazer na composição, usando a câmera exportada.
 - Texto ao lado de objeto que cresce na câmera: conferir no quadro em que o objeto está maior.
+
+## Vídeo de tela em HTML (23/12/2026, "5 coisas que fazem o cliente desistir")
+- **Desfoque com só 2 quadros misturados vira imagem dupla** em troca de tela rápida. Ou mistura 4+ subquadros, ou entrega em 60 q/s nítido (melhor pra gravação de tela).
+- **Quadros JPG → H.264 sem converter a cor deixam o laranja mais aceso:** usar `scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv` e conferir o pixel.
