@@ -1023,3 +1023,5 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 ## 23/12/2026 · TikTok "5 coisas que fazem o cliente desistir de você"
 - Palavras: **5 motivos, cinco motivos, cliente desistiu, celular do cliente, Sua Hamburgueria, vácuo, VOLTA, rebobina, Borderline, Wake Up in the Sky, comenta o número**.
 - O Davi pediu sugestão de Reels/TikTok, aprovou esta e deu 2 músicas (Borderline ou Wake Up in the Sky); escolhida a Borderline. Feito `gudev/videos/cinco-motivos/`. Próximas sugeridas: "Consertando o Google de um comércio em 30 s" e a série "Fiz um site pra [profissão] que ninguém pediu".
+
+- **23/12/2026, filme "5 Mundos":** palavras: vídeo premium, cinematográfico, mais 3D, mais mudança de cena, hambúrguer 3D, Terra com pinos, rua molhada, museu com lasers, balão no deserto, rios de luz, Borderline. O Davi achou o "5 coisas" (`cinco-motivos`) "bem simples"; refeito em Blender com 20 planos em `gudev/videos/cinco-mundos/`.

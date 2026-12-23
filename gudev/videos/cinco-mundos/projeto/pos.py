@@ -21,13 +21,13 @@ def eixos(w,wd):
 FN=fnt('Archivo.ttf',300,eixos(900,125));FT=fnt('Archivo.ttf',84,eixos(800,112));FG=fnt('Archivo.ttf',108,eixos(850,115));FM=fnt('InterTight-600.ttf',46)
 LR,BR=(255,84,24),(255,250,243)
 # (início, fim, x, y, fonte, cor, linhas)
-TX=[(.05,3.85,84,300,FN,LR,['5']),(.25,3.85,90,610,FT,BR,['motivos que','fazem o cliente','desistir de você.']),(5.0,7.85,90,250,FT,BR,['Nenhum deles','é o lanche.']),
+TX=[(-.75,3.85,84,300,FN,LR,['5']),(-.45,3.85,90,610,FT,BR,['motivos que','fazem o cliente','desistir de você.']),(5.0,7.85,90,250,FT,BR,['Nenhum deles','é o lanche.']),
  (8.2,14.85,84,250,FN,LR,['1']),(8.6,14.85,352,300,FT,BR,['Não te acha','no Google.']),
  (15.2,21.85,84,250,FN,LR,['2']),(15.6,18.45,352,300,FT,BR,['No Google,','aberto.']),(18.6,21.85,352,300,FT,BR,['Na porta,','fechado.']),
- (22.2,28.85,84,250,FN,LR,['3']),(22.6,28.85,352,300,FT,BR,['O preço','é segredo.']),
+ (22.2,25.6,84,250,FN,LR,['3']),(22.6,25.6,352,300,FT,BR,['O preço','é segredo.']),
  (29.2,35.85,84,250,FN,LR,['4']),(29.6,32.45,352,300,FT,BR,['Ele chamou','você.']),(32.6,35.85,352,300,FT,BR,['Ninguém','respondeu.']),
- (36.2,42.85,84,250,FN,LR,['5']),(36.6,42.85,352,300,FT,BR,['O vizinho res-','pondeu antes.']),
- (46.9,48.9,90,270,FG,BR,['Agora','com site.']),(52.95,53.95,90,270,FG,BR,['Tudo pronto','num toque.']),
+ (36.2,42.85,84,250,FN,LR,['5']),(36.6,42.85,352,300,FT,BR,['O vizinho','já atendeu.']),
+ (46.9,48.9,90,270,FG,BR,['Agora','com site.']),(52.95,53.95,90,270,FG,BR,['Num toque.']),
  (54.25,55.95,90,270,FG,BR,['Te acham.']),(56.15,57.95,90,270,FG,BR,['Te veem','aberto.']),(58.15,59.95,90,270,FG,BR,['Sabem','o preço.']),(60.15,61.95,90,270,FG,BR,['Têm','resposta.']),(62.15,63.95,90,270,FG,LR,['E compram','de você.']),
  (64.9,99,None,560,FT,BR,['Sites que vendem.']),(66.2,99,None,1312,FT,BR,['Qual é o seu?']),(66.7,99,None,1408,FM,(214,206,196),['Comenta o número aqui embaixo']),(67.4,99,None,1470,FM,LR,['@gudev.ofc'])]
 def pal(t,f,c,_c={}):
@@ -88,7 +88,6 @@ def quadro(f):
     x=textos(np.clip(x,0,1),b)
     n=np.random.default_rng(f).normal(0,1,(H//2+1,W//2+1)).astype('f4');n=cv2.resize(n,(W,H),interpolation=cv2.INTER_CUBIC);x=x+(n*.015*(1-.6*l))[...,None]
     if f>FIM-10:x=x*(FIM-f)/10
-    if b<.25:x=x*(.35+.65*cl((b+.18)/.43))
     cv2.imwrite(o,(np.clip(x,0,1)*255+.5).astype('u1')[...,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1])
 if __name__=='__main__':
     SRC,DST=sys.argv[1:3];os.makedirs(DST,exist_ok=True);a=sys.argv[3] if len(sys.argv)>3 else '-'

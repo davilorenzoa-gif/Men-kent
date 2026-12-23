@@ -244,3 +244,6 @@ Alternativa aberta ao Google Flow/Veo e ao Higgsfield pros clipes de IA (comerci
 - **Formato reaproveitável por nicho:** trocar as telas (oficina, salão, pet shop) e manter câmera, placar e som. Tudo em HTML, sem crédito de IA.
 - **A empresa que perde a venda se chama "Sua Hamburgueria"**: fala direto com o dono e não cita loja real.
 - Recuperar música de filme nosso: áudio final menos a trilha de efeitos separada (alinhar por correlação).
+
+## "5 Mundos" (23/12/2026)
+`gudev/videos/cinco-mundos/` (43,75 s, 9:16, Borderline). Fórmula: lista numerada em que **cada item é um mundo 3D** (metáfora visual do problema), rebobina, e cada mundo é consertado em 1,2 s. O 1º quadro já traz o número e o assunto. Refazer por nicho: trocar o produto, a placa e o letreiro.

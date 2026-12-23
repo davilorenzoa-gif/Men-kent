@@ -78,7 +78,7 @@ for i in range(7):poe(sopro(.5,400,1600),T(62+i*.25),-16,.6*(-1)**i)
 poe(sopro(.8,250,1200,1.7),T(64)-.72,-10);poe(imp,T(64),-4,pico=True);poe(nota(1046.5,2,2),T(64),-20);poe(sopro(1.6,600,2400),T(64.3),-22)
 for k in(64.9,66.2,66.7,67.4):poe(pop,T(k),-20,pico=True)
 Pp=sys.argv[2];rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);mus*=10**((-15.5-rms(mus))/20);fx*=10**((-21-rms(fx))/20)
-mx=np.tanh((mus+fx)*1.05)/1.05;mx[-int(.3*SR):]*=np.linspace(1,0,int(.3*SR))[:,None];k=min(.89/np.abs(mx).max(),1.8)
+mx=np.tanh((mus+fx)*1.05)/1.05;mx[-int(.3*SR):]*=np.linspace(1,0,int(.3*SR))[:,None];k=min(.89/np.abs(mx).max(),1.8)*.76
 for n_,x in(('musica',mus),('efeitos',fx),('mix',mx)):wf.write(f'{Pp}/{n_}.wav',SR,(np.clip(x*k,-1,1)).astype('f4'))
 print('k',k,'mus',rms(mus),'fx',rms(fx),'pico',np.abs(mx).max());
 for a,z,n_ in((0,7,'gancho'),(7,8,'escuro'),(8,15,'1'),(15,22,'2'),(22,29,'3'),(29,36,'4'),(36,43,'5'),(43,46,'fita'),(46,49,'celular'),(49,54,'monta'),(54,64,'acertos'),(64,70,'logo')):
