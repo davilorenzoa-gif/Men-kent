@@ -692,3 +692,12 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 ## Vídeo de tela em HTML (23/12/2026, "5 coisas que fazem o cliente desistir")
 - **Desfoque com só 2 quadros misturados vira imagem dupla** em troca de tela rápida. Ou mistura 4+ subquadros, ou entrega em 60 q/s nítido (melhor pra gravação de tela).
 - **Quadros JPG → H.264 sem converter a cor deixam o laranja mais aceso:** usar `scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv` e conferir o pixel.
+
+## Filme 3D com muitos cenários (23/12/2026, "5 Mundos")
+- **Vídeo de tela plana (celular do começo ao fim) o Davi achou "bem simples".** Premium pra ele = cenário 3D, luz de cinema e troca de cena a cada ~2 s. Partir direto daí.
+- Antes do render longo: 5 tempos de cada plano em 216×384 (100 miniaturas em 1min30). Pegou pão nascendo por baixo da tábua, preço aparecendo antes da hora, horizonte torto e reflexo de refletor no chão.
+- **Medir segundos por quadro e cortar o que custa:** luz por dentro do material (subsurface) tirada + 10 → 7 amostras = 17 s → 8 s por quadro, sem diferença visível.
+- **O container desliga se a conversa fica parada**, e o render em segundo plano morre junto. Render longo: script que retoma e o Claude acompanhando até o fim.
+- Laser/neon que pinta a cena toda: emissor forte só pra câmera (`so_camera`). Refletor que aparece no chão espelhado: light linking (`sem_reflexo`). Vidro barato: transparente + reflexo de Fresnel.
+- Câmera perto da Terra: o "para cima" é a normal do ponto, não o eixo Z (`cima`).
+- Texto na finalização, não no 3D: dá pra trocar frase sem renderizar.
