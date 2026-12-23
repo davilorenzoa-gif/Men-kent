@@ -1019,3 +1019,7 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 - **21/12/2026, Dr. Renan 5.1 e 5.2:** palavras: câmera travando, objetividade, sem jogos, voo, passando na sua cara, fotos voando. A 5.1 (jogos) foi reprovada; vale a 5.2. Tudo em `sites/renan-varginha/README.md`; lições no `05`.
 
 - **22/12/2026, filme "O Primeiro Toque":** palavras: dominó, primeiro toque, vídeo cinematográfico 4K, ninguém começa grande, peça laranja, espiral de dominó, Blender Cycles, trilha original. Pedido livre ("tome decisões criativas próprias"). Tudo em `gudev/videos/primeiro-toque/`; lições de render no `05`, resumo no `08`.
+
+## 23/12/2026 · TikTok "5 coisas que fazem o cliente desistir de você"
+- Palavras: **5 motivos, cinco motivos, cliente desistiu, celular do cliente, Sua Hamburgueria, vácuo, VOLTA, rebobina, Borderline, Wake Up in the Sky, comenta o número**.
+- O Davi pediu sugestão de Reels/TikTok, aprovou esta e deu 2 músicas (Borderline ou Wake Up in the Sky); escolhida a Borderline. Feito `gudev/videos/cinco-motivos/`. Próximas sugeridas: "Consertando o Google de um comércio em 30 s" e a série "Fiz um site pra [profissão] que ninguém pediu".
