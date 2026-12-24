@@ -753,3 +753,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - Modelo sai sem escala: gravar a medida real em metros (`prato-na-mesa/preparar.py`), senão o hambúrguer aparece com 1 metro.
 - O lado bonito do Tripo não é a frente: tirar 8 fotos em volta, girar o modelo e a luz juntos.
 - Preço com centavos estoura barra no 360: testar sempre com `45,90`, não só com `46`.
+
+### Vídeo com multidão e física (24/12/2026, "100 clientes")
+- **Simular primeiro, desenhar depois:** Rapier no Node grava posição de todo mundo por quadro em 2 s; o render só lê. Dá pra testar dezenas de `seed` e escolher a que chega no número e no tempo certos antes de renderizar.
+- **Obstáculo como função do tempo num arquivo só** (`mundo.js`), usado pela física e pelo desenho: o golpe, a morte e o som caem na mesma batida.
+- **Three.js com boneco instanciado é barato aqui:** 100 bonecos com sombra em 1080×1920, 930 quadros em uns 4 min com 4 navegadores.
+- **Escolher música pelo desenho dela:** medir o volume a cada 0,1 s e procurar batida → silêncio → drop. **Transcrever sempre:** quase todo funk/phonk em alta tem palavrão; às vezes é só no começo e basta entrar depois. O áudio oficial vem no `music.playUrl` da busca do HasData.
