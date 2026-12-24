@@ -251,3 +251,7 @@ Vídeo de site bonito atrai quem quer **fazer** site. Pra chegar no dono da loja
 
 ## Medição de 24/12/2026: falar de cardápio
 "Cardápio digital" traz dono de restaurante pedindo preço (menuau: 495 comentários); "site" traz gente que quer vender site. Usar "cardápio" no gancho pra comida. Reels de teste: ver se a chave "Teste" aparece ao publicar. Números em `gudev/aprendizados/pesquisa-profunda-2026-12-24.md`.
+
+## Som e formato em alta, medido em 24/12/2026
+- **Boneco com física contra obstáculos** (3,7 mi em 3 semanas; outro com 10,7 mi) e corrida de eliminação (8,9 mi). Pra dono de loja, o meme é "movimento fraco". Juntamos os dois em `gudev/videos/cem-clientes/`.
+- **Sons:** *PIXEL PAISAGEM* (A1lex, slowed: entrar aos 7 s ou depois, antes tem palavrão), *MONTAGEM GUERREIRO* (letra não conferida). *MONTAGEM TENTA* parece ter letra de duplo sentido: evitar.
