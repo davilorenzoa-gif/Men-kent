@@ -356,3 +356,6 @@ Análise e como cada um vira GuDev: `gudev/aprendizados/tutoriais-e-tendencias-2
 
 ### Médico em 3D (21/12/2026, Dr. Renan 5.0)
 - **Solarly** (MotionSites, `lumen-roof-hero`): a cena troca dentro de uma forma que fecha e abre → íris do mergulho. **Alvio** (Profitize, só a descrição): um objeto acompanha a página mudando de pose → o fígado. **Zygote Body**: camadas do corpo por transparência → corpo translúcido com órgão em cor e o resto em porcelana.
+
+## Letreiros de neon (24/12/2026, medidos pro Gás Nobre)
+sygns.com (grade branca de fotos, configurador chapado em 2D "em menos de 2 minutos"), neonmuseum.org (Trade Gothic pesada, colorido), godsownjunkyard.co.uk (Georgia 16 px no preto, foto manda). Ninguém mostra o letreiro iluminando a parede do cliente: foi o que fizemos.

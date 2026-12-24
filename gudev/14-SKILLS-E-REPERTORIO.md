@@ -175,3 +175,6 @@ Pedido do Davi: "procura MCPs, estilos, objetos 3D, principalmente carros e roup
 ## Pendente
 - ~~Instalar HyperFrames + GSAP oficial + shader-dev~~ feito em 07/12 (render de teste ok aqui). Próximas candidatas: ElevenLabs (precisa de chave), Anthropic criativas, LottieFiles.
 - Conferir a licença do Remotion pra empresa de 2 pessoas e a licença de cada skill 🔎 antes de usar.
+
+## Atualização de 24/12/2026
+Ferramentas testadas e reprovadas nesta data (Mediabunny, TSL, WebGPU, fontes de traço único, vozes em português, skills novas de vídeo): tudo no `23-O-QUE-SERVE-E-O-QUE-NAO-SERVE.md`. Nenhuma skill nova instalada.

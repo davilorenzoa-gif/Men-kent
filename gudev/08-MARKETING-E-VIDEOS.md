@@ -255,3 +255,7 @@ Dá pra fazer **a loja de um lead voando** trocando letreiro e cores (`ilha()` e
 ## Filme "NAS NUVENS" (24/12/2026, produzido)
 `gudev/videos/nuvens/` (46,4 s, 9:16, Wake Up in the Sky). Continuação do "Acorda lá em cima", ideia do Davi: as nuvens passam no ritmo e atrás de cada uma tem um site-conceito virado em 3D (café, pão, garrafa, tênis, relógio, lavadora, suco, gema, cadeira, balão). Virada: "Nenhum deles existe. / A gente fez só por fazer. / Imagina quando é pra valer." → sete lojas → "Só falta o seu." → logo.
 **Por que serve pra vender:** mostra 20 trabalhos sem fingir cliente; a honestidade ("inventada") vira o argumento. Postar a versão com música (tem emenda aos 27 s). Legenda com o crédito do tênis (Shopify, CC BY 4.0).
+
+## Filme "ACENDE" (24/12/2026, produzido)
+`gudev/videos/acende/` (22,6 s, 9:16, trilha original: **pode anúncio pago**). "Seu negócio / tá apagado / na internet." (o neon tenta e falha) → **"Acende."** na batida → padaria, oficina, salão, pizzaria e açaí na chuva → a palavra **"site"** dobrada no fogo e ligada → logo em neon com o "_" piscando.
+**Teste que vale fazer:** o site Gás Nobre grava 6 s com o nome de qualquer lead acendendo. Mandar no 1º contato no lugar do vídeo atual em 20 leads e comparar a resposta (detalhe no `23`).
