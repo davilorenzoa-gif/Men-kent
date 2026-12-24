@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mesa giratória · efeito GuDev</title>
+<meta name="description" content="Cardápio em mesa giratória: o dedo gira, o prato chega, o preço aparece. Restaurante fictício.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2B632">
+<style>
+@font-face{font-family:"Young Serif";src:url(fontes/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fontes/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--fundo:#F2B632;--tinta:#2A120A}
+html,body{height:100%;overflow:clip;overscroll-behavior:none}
+body{background:var(--fundo);color:var(--tinta);font:500 16px/1.45 "Instrument Sans",system-ui,sans-serif;transition:background-color .55s,color .3s;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.palco{position:relative;height:100svh;overflow:clip;isolation:isolate}
+.topo{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 20px 0}
+.marca{font:400 21px/1 "Young Serif",serif}
+.modo{min-height:44px;padding:0 16px;margin-right:-6px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+.texto{position:absolute;z-index:4;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 74px);pointer-events:none}
+.nome{font:400 clamp(38px,11.6vw,54px)/.98 "Young Serif",serif;letter-spacing:-.02em;text-wrap:balance;min-height:1.96em;display:flex;align-items:flex-end}
+.nome span,.desc span{display:block}
+.desc{margin-top:10px;max-width:34ch;min-height:2.9em}
+
+/* a mesa: posição e giro vêm do JS, tudo em transform */
+.giro{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.giro.pega{cursor:grabbing}
+.mesa,.luz{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
+.mesa{background:#5a2a17 url(img/madeira.webp) center/760px;box-shadow:inset 0 0 0 2px #0003,inset 0 0 0 14px #ffffff0d,inset 0 0 0 16px #0003}
+.sombra-mesa{position:absolute;left:0;top:0;border-radius:50%;background:#0000004d;filter:blur(26px)}
+/* a luz não gira com a mesa: vem sempre do mesmo canto */
+.luz{pointer-events:none;background:radial-gradient(circle at 32% 12%,#ffe9c659,#ffe9c600 46%),radial-gradient(circle at 60% 90%,#0000 40%,#0000004d)}
+.prato{position:absolute;left:0;top:0;border-radius:50%;will-change:transform;pointer-events:none}
+.prato img{display:block;width:100%;height:100%;-webkit-user-drag:none}
+.som{position:absolute;left:0;top:0;border-radius:50%;will-change:transform;pointer-events:none;background:radial-gradient(circle,#000000b3 58%,#0000 71%)}
+
+.barra{position:absolute;z-index:6;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:8px}
+.por,.ver{min-height:60px;border-radius:14px;font-weight:650;font-size:clamp(15px,4.4vw,17px);transition:transform .15s}
+.por{flex:1;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(14px,5vw,20px);white-space:nowrap;background:#1a0f0a;color:#fff7ea}
+.por b{font:400 24px/1 "Young Serif",serif;font-variant-numeric:tabular-nums}
+.ver{background:#fff7ea;color:#1a0f0a;padding:0 clamp(12px,4vw,16px);white-space:nowrap}
+.ver i{font-style:normal;display:inline-block;min-width:1.1em;font-variant-numeric:tabular-nums}
+.por:active,.ver:active{transform:scale(.97)}
+.ver.bate{animation:bate .4s}
+@keyframes bate{40%{transform:scale(1.09)}}
+.voa{position:fixed;z-index:20;left:0;top:0;pointer-events:none;border-radius:50%}
+
+/* folha: lista e pedido */
+dialog{border:0;padding:0;color:#1a0f0a;background:#fff7ea;width:100%;max-width:560px;max-height:86svh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:sobe .38s cubic-bezier(.2,.9,.25,1)}
+dialog::backdrop{background:#0009}
+@keyframes sobe{from{transform:translateY(100%)}}
+.cab{position:sticky;top:0;z-index:1;background:#fff7ea;display:flex;justify-content:space-between;align-items:center;padding:14px 12px 10px 20px}
+.cab h2{font:400 26px/1.1 "Young Serif",serif}
+.fecha{min-width:64px;min-height:44px;font-weight:600}
+.itens{list-style:none;padding:0 20px}
+.itens li{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #1a0f0a26}
+.itens img{width:60px;height:60px}
+.itens strong{display:block;font-weight:650;line-height:1.25}
+.itens small{font-size:15px;opacity:.78}
+.qtd{display:flex;align-items:center;gap:2px;font-weight:650;font-variant-numeric:tabular-nums}
+.qtd button{width:44px;height:44px;border-radius:12px;background:#1a0f0a12;font-size:22px;line-height:1}
+.qtd span{min-width:28px;text-align:center}
+.pe{position:sticky;bottom:0;background:#fff7ea;padding:14px 20px calc(env(safe-area-inset-bottom) + 18px)}
+.pe p{display:flex;justify-content:space-between;font-weight:650;font-size:19px;margin-bottom:12px}
+.zap{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:14px;background:#0b6b3a;color:#fff;font-weight:650;font-size:17px;text-decoration:none}
+.zap[aria-disabled=true]{background:#1a0f0a1f;color:#1a0f0ab0;pointer-events:none}
+.aviso{font-size:14px;opacity:.75;margin-top:10px}
+
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .topo{padding:28px 48px 0;right:auto;gap:28px}.marca{font-size:26px}
+  .texto{left:48px;right:auto;width:min(41vw,680px);top:50%;transform:translateY(-62%)}
+  .nome{font-size:clamp(56px,6.4vw,118px)}
+  .desc{font-size:20px;margin-top:22px}
+  .barra{left:48px;right:auto;bottom:48px;width:min(41vw,560px)}
+  dialog{margin:auto;border-radius:20px}
+}
+@media (max-height:640px) and (max-width:899px){.nome{font-size:34px}.texto{top:60px}.desc{min-height:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="palco" id="palco">
+  <div class="topo"><div class="marca">Meia-Volta</div><button class="modo" id="abreLista">Ver em lista</button></div>
+  <h1 class="sr">Cardápio do Meia-Volta</h1>
+  <div class="giro" id="giro" tabindex="0" role="slider" aria-label="Mesa de pratos. Use as setas para girar." aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"></div>
+  <div class="texto" aria-live="polite"><h2 class="nome" id="nome"></h2><p class="desc" id="desc"></p></div>
+  <div class="barra">
+    <button class="por" id="por"><span>Pôr no pedido</span><b id="preco">R$ 0</b></button>
+    <button class="ver" id="ver">Pedido <i id="n">0</i></button>
+  </div>
+</main>
+<dialog id="lista" aria-labelledby="tl"><div class="cab"><h2 id="tl">Cardápio</h2><button class="fecha" data-fecha>Fechar</button></div><ul class="itens" id="itensLista"></ul><div class="pe"><p class="aviso" style="display:block;font-weight:500">Restaurante fictício. Pratos, preços e fotos são de exemplo.</p></div></dialog>
+<dialog id="pedido" aria-labelledby="tp"><div class="cab"><h2 id="tp">Seu pedido</h2><button class="fecha" data-fecha>Fechar</button></div><ul class="itens" id="itensPedido"></ul><div class="pe"><p><span>Total</span><span id="total">R$ 0</span></p><a class="zap" id="zap" target="_blank" rel="noopener">Mandar no WhatsApp</a><div class="aviso">Restaurante fictício: a mensagem vai pra GuDev.</div></div></dialog>
+
+<script>
+/* ===== TROQUE AQUI ===== foto do prato vista de cima, em círculo e sem fundo (860x860) */
+const ZAP = '5511964650141', CASA = 'Meia-Volta';
+const PRATOS = [
+  {id:'frango',     nome:'Frango na brasa',        desc:'Meio frango com folhas, tomate e cebola roxa.', preco:46, fundo:'#F2B632', tinta:'#2A120A'},
+  {id:'mexilhao',   nome:'Linguine com mexilhão',  desc:'Mexilhão na casca, cebolinha e lascas de queijo.', preco:62, fundo:'#17408F', tinta:'#FFF7EA'},
+  {id:'pizza',      nome:'Pizza da casa',          desc:'Muçarela, tomate e orégano, borda alta.', preco:58, fundo:'#BF2E1C', tinta:'#FFF7EA'},
+  {id:'milho',      nome:'Milho e linguiça',       desc:'Milho tostado, linguiça, abacate e limão.', preco:39, fundo:'#1B6B45', tinta:'#FFF7EA'},
+  {id:'gravatinha', nome:'Salada de gravatinha',   desc:'Massa fria, azeitona, rúcula e queijo.', preco:34, fundo:'#BFD3F2', tinta:'#14224A'},
+  {id:'frutas',     nome:'Frutas com romã',        desc:'Kiwi, laranja, banana e romã. Pra dividir.', preco:22, fundo:'#7D1B3A', tinta:'#FFF7EA'},
+];
+/* ======================= */
+const $ = s => document.querySelector(s), N = PRATOS.length, PASSO = 360 / N, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const giro = $('#giro'), el = (c, t='div') => { const e = document.createElement(t); e.className = c; giro.append(e); return e; };
+const sombraMesa = el('sombra-mesa'), mesa = el('mesa'), soms = PRATOS.map(() => el('som')), luz = el('luz');
+const pratos = PRATOS.map(p => { const e = el('prato'); e.innerHTML = `<img src="img/${p.id}.webp" alt="" width="860" height="860" draggable="false">`; return e; });
+const real = v => 'R$ ' + v;
+
+let G = {}, rot = 0, vel = 0, alvo = 0, solto = true, atual = -1, extra = 0, extraV = 0;
+function mede(){
+  const w = innerWidth, h = $('#palco').clientHeight, lado = w >= 900 && w > h;
+  if (lado) { const P = Math.min(h * .66, w * .36); G = {frente:180, P, R:P * 1.02, cx:0, cy:h * .5}; G.cx = w * .5 + P * .5 + G.R - w * .015; }
+  else { const P = Math.min(w * .78, h * .40), topo = Math.min(h * .335, 300); G = {frente:-90, P, R:P * .92, cx:w / 2, cy:0}; G.cy = Math.max(topo, 250) + P * .5 + G.R; }
+  G.T = (G.R + G.P * .62) * 2;
+  for (const e of [mesa, luz, sombraMesa]) e.style.width = e.style.height = G.T + 'px';
+  for (const e of [...pratos, ...soms]) e.style.width = e.style.height = G.P + 'px';
+  sombraMesa.style.transform = `translate(${G.cx - G.T/2 + 10}px,${G.cy - G.T/2 + 26}px)`;
+  luz.style.transform = `translate(${G.cx - G.T/2}px,${G.cy - G.T/2}px)`;
+  desenha();
+}
+const dist = i => { let d = (rot + i * PASSO) % 360; if (d > 180) d -= 360; if (d < -180) d += 360; return d; };
+function desenha(){
+  mesa.style.transform = `translate(${G.cx - G.T/2}px,${G.cy - G.T/2}px) rotate(${rot}deg)`;
+  for (let i = 0; i < N; i++) {
+    const d = dist(i), a = (G.frente + d) * Math.PI / 180, perto = Math.max(0, 1 - Math.abs(d) / PASSO), k = perto * perto * (3 - 2 * perto);
+    const x = G.cx + Math.cos(a) * G.R - G.P / 2, y = G.cy + Math.sin(a) * G.R - G.P / 2, e = .74 + .26 * k + extra * k;
+    pratos[i].style.transform = `translate(${x}px,${y}px) rotate(${d}deg) scale(${e})`;
+    const s = 6 + 12 * k;                                     // prato da frente sobe: sombra anda mais
+    soms[i].style.transform = `translate(${x + s * .5}px,${y + s}px) scale(${e * 1.05})`;
+  }
+  const i = ((Math.round(-rot / PASSO) % N) + N) % N;
+  if (i !== atual) troca(i);
+}
+/* texto: troca na hora em que o prato passa da metade, na direção do giro; pode ser interrompida */
+let pv = 0, pa = 0;
+function entra(alvoEl, txt, dir){
+  alvoEl.innerHTML = ''; const s = document.createElement('span'); s.textContent = txt; alvoEl.append(s);
+  if (!calmo) s.animate([{transform:`translateX(${dir * 34}px)`, opacity:0}, {transform:'none', opacity:1}], {duration:300, easing:'cubic-bezier(.2,.9,.25,1)'});
+}
+function troca(i){
+  const dir = vel <= 0 ? 1 : -1, p = PRATOS[i], prim = atual < 0; atual = i;
+  entra($('#nome'), p.nome, dir); entra($('#desc'), p.desc, dir);
+  document.documentElement.style.setProperty('--fundo', p.fundo); document.documentElement.style.setProperty('--tinta', p.tinta);
+  $('meta[name=theme-color]').content = p.fundo;
+  giro.setAttribute('aria-valuenow', i + 1); giro.setAttribute('aria-valuetext', `${p.nome}, ${real(p.preco)}`);
+  pa = p.preco; $('#por').setAttribute('aria-label', `Pôr ${p.nome} no pedido, ${real(p.preco)}`);
+  if (calmo) { pv = pa; $('#preco').textContent = real(pa); }
+  if (!prim && navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(8);
+}
+/* relógio: só roda enquanto algo mexe */
+let ligado = 0, t0 = 0;
+function liga(){ if (!ligado) { ligado = 1; t0 = performance.now(); requestAnimationFrame(passo); } }
+function passo(t){
+  const dt = Math.min(.034, Math.max(.001, (t - t0) / 1000)); t0 = t; let mexe = !solto;
+  if (solto) {                                                // mola com pouco balanço, herda a velocidade do dedo
+    const a = -90 * (rot - alvo) - 15.5 * vel; vel += a * dt; rot += vel * dt;
+    if (Math.abs(rot - alvo) < .02 && Math.abs(vel) < .3) { rot = alvo; vel = 0; } else mexe = true;
+  }
+  extraV += (-260 * extra - 16 * extraV) * dt; extra += extraV * dt;
+  if (Math.abs(extra) + Math.abs(extraV) > .002) mexe = true; else extra = extraV = 0;
+  if (Math.abs(pa - pv) > .4) { pv += (pa - pv) * Math.min(1, dt * 13); mexe = true; } else pv = pa;
+  $('#preco').textContent = real(Math.round(pv));
+  desenha(); if (mexe) requestAnimationFrame(passo); else ligado = 0;
+}
+function vai(n){ alvo = Math.round(alvo / PASSO) * PASSO - n * PASSO; if (calmo) { rot = alvo; vel = 0; } liga(); }
+function vaiPara(i){ let d = dist(i); alvo = Math.round((rot - d) / PASSO) * PASSO; if (calmo) { rot = alvo; vel = 0; } liga(); }
+
+/* dedo: o ponto da mesa que você segurou fica embaixo do dedo */
+let ang0 = 0, andou = 0, hist = [];
+const ang = e => { const b = giro.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - G.cy, e.clientX - b.left - G.cx) * 180 / Math.PI; };
+giro.addEventListener('pointerdown', e => { if (e.button) return; giro.setPointerCapture(e.pointerId); solto = false; vel = 0; andou = 0; ang0 = ang(e); hist = [[performance.now(), rot]]; giro.classList.add('pega'); liga(); });
+giro.addEventListener('pointermove', e => {
+  if (solto) return; const a = ang(e); let d = a - ang0; if (d > 180) d -= 360; if (d < -180) d += 360; ang0 = a; rot += d; andou += Math.abs(d);
+  const t = performance.now(); hist.push([t, rot]); while (hist.length > 2 && t - hist[0][0] > 90) hist.shift();
+  vel = d;
+});
+function larga(e){
+  if (solto) return; solto = true; giro.classList.remove('pega');
+  const [a, ra] = hist[0], t = performance.now(), parado = hist.length < 2 || t - hist.at(-1)[0] > 90;
+  vel = parado ? 0 : Math.max(-900, Math.min(900, (rot - ra) / Math.max(16, t - a) * 1000));
+  if (andou < 2.5 && e.type === 'pointerup') {                // foi toque: vai pro prato tocado
+    const b = giro.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let m = -1, md = G.P * .5;
+    for (let i = 0; i < N; i++) { const q = (G.frente + dist(i)) * Math.PI / 180, r = Math.hypot(x - G.cx - Math.cos(q) * G.R, y - G.cy - Math.sin(q) * G.R); if (r < md) { md = r; m = i; } }
+    if (m >= 0) { vaiPara(m); if (m === atual) { extraV = .9; } } else alvo = Math.round(rot / PASSO) * PASSO;
+  } else alvo = Math.round((rot + vel * .16) / PASSO) * PASSO;  // onde a mesa pararia sozinha
+  if (calmo) { rot = alvo; vel = 0; } liga();
+}
+giro.addEventListener('pointerup', larga); giro.addEventListener('pointercancel', larga);
+giro.addEventListener('keydown', e => { const k = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key]; if (k) { e.preventDefault(); vai(k); } });
+
+/* pedido */
+const ped = {}; let conta = () => Object.values(ped).reduce((a, b) => a + b, 0);
+function mexePedido(id, d){ ped[id] = Math.max(0, (ped[id] || 0) + d); if (!ped[id]) delete ped[id]; pinta(); }
+const linha = (p, pedido) => `<li><img src="img/${p.id}.webp" alt="" width="60" height="60"><div><strong>${p.nome}</strong><small>${pedido ? real(p.preco * ped[p.id]) : p.desc + ' <b>' + real(p.preco) + '</b>'}</small></div><div class="qtd"><button data-id="${p.id}" data-d="-1" aria-label="Tirar um ${p.nome}">−</button><span>${ped[p.id] || 0}</span><button data-id="${p.id}" data-d="1" aria-label="Pôr mais um ${p.nome}">+</button></div></li>`;
+function pinta(){
+  const foco = document.activeElement?.dataset, tem = PRATOS.filter(p => ped[p.id]), tot = tem.reduce((s, p) => s + p.preco * ped[p.id], 0);
+  $('#n').textContent = conta(); $('#ver').setAttribute('aria-label', `Ver pedido, ${conta()} itens`);
+  $('#itensLista').innerHTML = PRATOS.map(p => linha(p)).join('');
+  $('#itensPedido').innerHTML = tem.length ? tem.map(p => linha(p, 1)).join('') : '<li style="display:block">Nada aqui ainda. Gire a mesa e escolha o primeiro prato.</li>';
+  $('#total').textContent = real(tot); const z = $('#zap'); z.setAttribute('aria-disabled', !tem.length);
+  if (tem.length) z.href = `https://wa.me/${ZAP}?text=` + encodeURIComponent(`Oi! Vi o cardápio do ${CASA} (teste da GuDev).\n\n` + tem.map(p => `${ped[p.id]}x ${p.nome}: ${real(p.preco * ped[p.id])}`).join('\n') + `\n\nTotal: ${real(tot)}`); else z.removeAttribute('href');
+  if (foco?.id) document.querySelector(`dialog[open] [data-id="${foco.id}"][data-d="${foco.d}"]`)?.focus();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) mexePedido(b.dataset.id, +b.dataset.d); if (e.target.closest('[data-fecha]') || e.target.tagName === 'DIALOG') e.target.closest('dialog').close(); });
+$('#abreLista').onclick = () => $('#lista').showModal(); $('#ver').onclick = () => $('#pedido').showModal();
+$('#por').onclick = () => {
+  const i = atual, p = PRATOS[i]; mexePedido(p.id, 1); extraV = -1.4; liga();
+  if (calmo) return;
+  const a = pratos[i].getBoundingClientRect(), b = $('#ver').getBoundingClientRect(), v = document.createElement('img');
+  v.src = `img/${p.id}.webp`; v.className = 'voa'; v.style.width = v.style.height = G.P + 'px'; document.body.append(v);
+  const x0 = a.left + a.width/2 - G.P/2, y0 = a.top + a.height/2 - G.P/2, x1 = b.left + b.width/2 - G.P/2, y1 = b.top + b.height/2 - G.P/2;
+  v.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`}, {transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1) - 30}px) scale(.55) rotate(120deg)`, offset:.5, easing:'cubic-bezier(.5,0,.9,.6)'}, {transform:`translate(${x1}px,${y1}px) scale(.08) rotate(260deg)`}], {duration:560, easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish = () => { v.remove(); const q = $('#ver'); q.classList.remove('bate'); void q.offsetWidth; q.classList.add('bate'); };
+};
+addEventListener('resize', mede); pinta(); mede();
+if (!calmo) { rot = 150; vel = -260; alvo = 0; liga(); }       // a mesa chega girando e para no primeiro prato
+</script>
+</body>
+</html>

@@ -362,3 +362,6 @@ sygns.com (grade branca de fotos, configurador chapado em 2D "em menos de 2 minu
 
 ## Reel do @kevin.snippet: 5 animações (24/12/2026)
 Cartões que viram anel e tapete, página que repele como água, fichário que folheia, chão infinito de projetos e cluster de folhas em 360°. Movimento, receita e nicho em [aprendizados](aprendizados/kevin-snippet-5-animacoes-2026-12-24.md). Prioridade: fichário como cardápio.
+
+## Pesquisa nas redes (24/12/2026)
+7 premiados de comida e hospedagem abertos no computador e no celular (Tacos Aqui, Dialed Coffee, Casa Momo, Baan Tepa, Loaf & Purr, Lët'z Kola, Delizie del Tartufo): botão de reservar/comprar preso na tela, 1 ou 2 cores fortes, faixa "HOJE", mapa visto de cima com pontos. Lista de ideias por nicho em [pesquisa](aprendizados/pesquisa-redes-2026-12-24.md), seção 5.
