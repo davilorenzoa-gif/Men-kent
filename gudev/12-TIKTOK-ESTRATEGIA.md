@@ -245,3 +245,6 @@ Um formato vira série quando **2 vídeos do mesmo formato** ficam acima da medi
 
 ## 9. Princípio que não muda
 Cada vídeo tem que ter um motivo pra existir: a pessoa termina sabendo algo que não sabia ou repensando uma decisão. Se não tiver, não posta.
+
+## 10. Quem assiste e quem compra (24/12/2026)
+Vídeo de site bonito atrai quem quer **fazer** site. Pra chegar no dono da loja, o tema que apareceu na busca foi **Google Meu Negócio mal configurado** (20,5 mil views, 811 salvamentos). Teste combinado: 6 posts em 3 semanas, 2 de cada tipo (loja com notebook, antes e depois fictício, defeito do Maps). Números e fontes em [pesquisa](aprendizados/pesquisa-redes-2026-12-24.md).

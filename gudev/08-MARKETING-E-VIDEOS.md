@@ -259,3 +259,6 @@ Dá pra fazer **a loja de um lead voando** trocando letreiro e cores (`ilha()` e
 ## Filme "ACENDE" (24/12/2026, produzido)
 `gudev/videos/acende/` (22,6 s, 9:16, trilha original: **pode anúncio pago**). "Seu negócio / tá apagado / na internet." (o neon tenta e falha) → **"Acende."** na batida → padaria, oficina, salão, pizzaria e açaí na chuva → a palavra **"site"** dobrada no fogo e ligada → logo em neon com o "_" piscando.
 **Teste que vale fazer:** o site Gás Nobre grava 6 s com o nome de qualquer lead acendendo. Mandar no 1º contato no lugar do vídeo atual em 20 leads e comparar a resposta (detalhe no `23`).
+
+## Pesquisa nas redes e formato novo (24/12/2026)
+O que deu certo, medido, em [pesquisa](aprendizados/pesquisa-redes-2026-12-24.md). **Formato padrão novo:** 11 a 20 s, uma câmera, zero corte, notebook dentro do tipo de loja do cliente, uma legenda. 1º feito: `gudev/videos/mesa-que-gira/` (13 s, tudo livre, pode anúncio). Filme de marca longo deixa de ser o principal. Legenda do post em frase, dizendo pra quem é, no lugar de `#milion`.

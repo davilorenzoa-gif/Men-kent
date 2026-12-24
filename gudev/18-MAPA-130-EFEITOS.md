@@ -197,3 +197,7 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 - ✅ *Foto que vira lugar* (Gaussian splats de uma foto + profundidade, onda de revelação, "Ver como foto"): `gudev/efeitos/foto-que-vira-lugar/`. Salão, barbearia, oficina, ateliê, fachada.
 - ❌ *Glass Hand* (sombra de mão atrás de vidro jateado que arrasta a página): barbearia, tatuagem, estética.
 - ❌ *Mergulho entre splats* (a rolagem atravessa uma cena e sai na próxima): quando tiver splat de vídeo de verdade.
+
+**Novos fora da lista (24/12/2026, `gudev/aprendizados/pesquisa-redes-2026-12-24.md`):**
+- ✅ *Mesa giratória* (cardápio que gira no dedo): `gudev/efeitos/mesa-giratoria/`. Restaurante, pizzaria, doceria.
+- ❌ *Prato que se monta e só no fim mostra preço e botão*; *roupa que troca na mesma pessoa*; *barra Dia 1 → Dia 10* (reforma, marcenaria).

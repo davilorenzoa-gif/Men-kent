@@ -740,3 +740,10 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Letreiro em 9:16:** a largura visível é só 0,34 da distância. Calcular a distância pela largura da palavra antes de marcar a câmera.
 - **Render longo vai em tarefa de segundo plano de verdade.** Com `&` dentro de um comando ele congelou quando o comando acabou.
 - **No artifact, baixar arquivo só com a permissão `downloads`** (`claude.use("downloads")`). Fora dele, link com `download`.
+
+## Fotos de prato e notebook em cena (24/12/2026, "Mesa que gira")
+- **Fotos livres que abrem daqui:** `stocksnap.io/search/<termo>` (CC0), arquivo em `cdn.stocksnap.io/img-thumbs/960w/<nome>.jpg` (máximo que abriu). FoodiesFeed abre, mas mistura foto de IA. Unsplash (busca), Pexels e Rawpixel bloqueiam; Commons pede uma busca por vez.
+- **Prato redondo não precisa de IA:** recorte por círculo fica mais limpo. O BiRefNet tirou o prato branco e deixou só a comida.
+- **`overflow:hidden` ainda rola por dentro** quando um `<dialog>` abre ou algo ganha foco. Usar `overflow:clip`.
+- **Tela no notebook:** cena do Blender parada (2 imagens: tela apagada e tela acesa) + site gravado por homografia. A cor da tela pinta o teclado e parece filmado.
+- Na gravação quadro a quadro, animação pausada não termina sozinha: passar do fim pede `a.finish()`, senão o elemento fica preso na tela.

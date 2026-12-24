@@ -30,6 +30,12 @@ O `sites/911-edicoes/` (versão 3.3) é **o modelo de todo site novo da GuDev**,
 8. **Versões até ficar no nível:** entregar, ouvir o Davi e subir de versão (o 911 foi da 1.0 à 3.3 num dia). Cada reprovação vira lição no `05`.
 Se o site novo ficar abaixo do 911 em algum item, ele não está pronto. Avisar o Davi e dizer o que falta.
 
+## O que o público reclama (24/12/2026, comentários de TikTok)
+- **Pedir/reservar aparece no segundo zero e nunca some**, também no celular.
+- Todo efeito de cardápio tem saída rápida: "Ver em lista" ou "Pular".
+- Saúde, advogado, contador: calma. Efeito de game derruba a confiança.
+- Antes de "pronto", passar a lista de acabamento da [pesquisa](aprendizados/pesquisa-redes-2026-12-24.md), seção 5.
+
 ## Padrão de motion de estúdio (13/12/2026, prompt "Creative Frontend & Motion Design Standards" do Davi)
 Vale junto com a régua do 911, em todo site e efeito novo. Pensar como dev front sênior + diretor criativo (nível Awwwards, Codrops, lançamento da Apple).
 - **Visual:** autoral, nunca template; hierarquia tipográfica consistente; transições com continuidade (o que sai vira o que entra); microinterações que respondem ao toque; movimento com aceleração e desaceleração orgânicas (mola ou curva, nunca linear).
