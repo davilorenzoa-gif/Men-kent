@@ -35,3 +35,6 @@ Regras do avaliador: `AGENTS.md` (raiz). Alternativa na hora: `consultar_gpt` co
 O repo é público: nada de telefone pessoal, dado de cliente sem autorização ou finanças no pedido.
 
 **Primeira volta completa (24/12/2026):** estrutura do Codex (Varal 2, PR 326) → site do Claude (`sites/varal-claude/`, https://claude.ai/artifact/Y4UGpSekYPbCgvMjbuw4h7). A estrutura serviu de verdade: conceito, ordem das cenas e pedido foram aproveitados; o Claude trocou uma cena e refez arte, 3D e transições.
+
+## Codex como construtor (24/12/2026)
+O Davi achou os sites do Codex fracos e quer que ele evolua. Pedidos "TREINO: n" e "SITE: ..." seguem o [tutorial](24-TUTORIAL-CODEX.md), com imagens pelo [guia 25](25-IMAGENS-COM-GPT.md). O modo arquiteto continua valendo pra site de cliente até ele passar do treino 5.
