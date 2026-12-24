@@ -300,3 +300,6 @@ Achado na pesquisa de prospecção de 15/12 (sem site). Hamburgueria artesanal n
 
 ## Varal · lavanderia · conceito (24/12/2026) · nunca case
 - `sites/varal-claude/`: a estrutura do Codex (PR 326) construída pelo Claude pra comparar. Base pronta se aparecer lavanderia. Celular: https://claude.ai/artifact/Y4UGpSekYPbCgvMjbuw4h7.
+
+## Gás Nobre · letreiros de neon · conceito (24/12/2026) · nunca case
+`sites/gas-nobre/`. Oficina fictícia: letreiro que acende na cordinha, tubo dobrado no fogo pela rolagem, corredor dos 5 gases na chuva e o visitante que escreve o próprio nome e baixa o vídeo. Serve de base pra comunicação visual, bar, barbearia e como **isca de prospecção com o nome do lead** (`?nome=`).

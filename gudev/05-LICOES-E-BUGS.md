@@ -729,3 +729,14 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Metaball só onde o líquido precisa fundir:** 46 gotas em metaball custavam 32 s por quadro; em malha comum, 1,4 s, com visual igual.
 - **Conferir o filme inteiro em 216×384 com 3 amostras antes do render final** (uns 8 min): foi aí que apareceram relógio preto, tênis atrás do nome, brancos estourados e logo laranja em céu laranja.
 - **Logo com laranja pede céu frio atrás.** Em céu quente o "Dev" some.
+
+## Neon, vídeo no navegador e filme com o motor do site (24/12/2026, "Gás Nobre" e "Acende")
+- **Luz de letreiro barata:** desenhar só os tubos acesos numa imagem pequena e borrar em 6 escalas. Esse borrão É a luz da parede: dá cor, direção (pelo gradiente), sombra e reflexo no chão. Nenhuma luz 3D.
+- **Imagem de render lida em shader do Three novo vem de cabeça pra baixo:** virar o V.
+- **Texto em neon precisa de fonte de traço único.** Contorno de fonte comum vira tubo duplo. EMS (OFL) tem acento.
+- **Ponto final em fonte cursiva de traço vira vírgula.** Tirar.
+- **WebGPU não dá pra validar aqui:** cai até limpando uma tela vazia. Padrão WebGL2, WebGPU só por parâmetro.
+- **Filme com o motor do site:** trocar `performance.now` por um relógio nosso antes de carregar a página e chamar `nodeFrame.update()` a cada quadro. Assim chuva e fogo ficam no tempo certo mesmo renderizando em 3 navegadores.
+- **Letreiro em 9:16:** a largura visível é só 0,34 da distância. Calcular a distância pela largura da palavra antes de marcar a câmera.
+- **Render longo vai em tarefa de segundo plano de verdade.** Com `&` dentro de um comando ele congelou quando o comando acabou.
+- **No artifact, baixar arquivo só com a permissão `downloads`** (`claude.use("downloads")`). Fora dele, link com `download`.
