@@ -247,3 +247,7 @@ Alternativa aberta ao Google Flow/Veo e ao Higgsfield pros clipes de IA (comerci
 
 ## "5 Mundos" (23/12/2026)
 `gudev/videos/cinco-mundos/` (43,75 s, 9:16, Borderline). Fórmula: lista numerada em que **cada item é um mundo 3D** (metáfora visual do problema), rebobina, e cada mundo é consertado em 1,2 s. O 1º quadro já traz o número e o assunto. Refazer por nicho: trocar o produto, a placa e o letreiro.
+
+## Filme "ACORDA LÁ EM CIMA" (24/12/2026, produzido)
+`gudev/videos/voa/` (26 s, 9:16, Wake Up in the Sky). "Sua loja fecha. Seu site não.": a porta de aço despenca, a luz volta no 1º grave, a loja se arranca do chão, atravessa a nuvem e nasce sobre o mar de nuvens na batida do "sky"; outros comércios sobem junto; Katraka, Andrade e Péçaí funcionando no celular; as lojas passam por cima da câmera; logo nas nuvens.
+Dá pra fazer **a loja de um lead voando** trocando letreiro e cores (`ilha()` em `cenas.py`): boa isca de prospecção.
