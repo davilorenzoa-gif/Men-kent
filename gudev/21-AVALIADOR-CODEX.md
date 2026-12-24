@@ -23,3 +23,13 @@ Em chatgpt.com/codex, conectar o GitHub e liberar **só o `Men-kent`**. O `Pecai
 6. Antes do merge, apagar `avaliacoes/<nome>/` e guardar o que foi aprendido no `05`.
 
 Regras do avaliador: `AGENTS.md` (raiz). Alternativa na hora: `consultar_gpt` com imagens (`13`), que precisa de crédito na API.
+
+## Codex como arquiteto (24/12/2026)
+**Teste "Varal"** (lavanderia fictícia, PR 324, feito inteiro pelo Codex; ele se disse "baseado em GPT-6", modelo exato não confirmado): nota 7,5 do Claude. Forte em primeira tela clara, mascote renderizado no Blender, pedido e técnica limpa (412 KB). Fraco em movimento: 1 cena presa à rolagem, objeto-herói some depois do topo. Parte da culpa foi do pedido, que só citava "3 WOWs".
+
+**Divisão:** Codex faz a estrutura (conceito, cenas, textos, pedido, rascunho) → o Claude critica e corrige a estrutura **antes** de construir → Davi aprova → Claude faz arte, 3D, movimento e QA → Codex avalia o resultado. Regras no `AGENTS.md`, "Modo arquiteto". Cada erro repetido dele vira uma linha lá.
+
+**Pedido pro Davi colar no app (Codex → Cloud, repo Men-kent):**
+> ESTRUTURA: site para [nome], [ramo] em [cidade]. Quem compra: [público]. O que a pessoa tem que fazer no site: [pedir, agendar, orçar]. Dados reais: [fotos, cardápio, horário, Instagram]. Siga o "Modo arquiteto" do AGENTS.md e abra um PR com o título "Estrutura: [nome]".
+
+O repo é público: nada de telefone pessoal, dado de cliente sem autorização ou finanças no pedido.
