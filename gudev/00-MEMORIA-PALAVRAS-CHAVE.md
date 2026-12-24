@@ -1,5 +1,7 @@
 # 00 · Memória por palavra-chave
 
+[Memória do Codex](MEMORIA-CODEX.md) — Varal, laboratório visual e decisões técnicas compartilhadas.
+
 Índice das conversas antigas (21/10 a 14/11/2026), montado a partir da lista de sessões do Claude e do histórico do git.
 **Como usar:** procurar a palavra-chave (Ctrl+F) → ver a data, o que aconteceu e onde está no repo. O detalhe completo fica nos arquivos `01` a `11`; aqui é só o mapa.
 **Manter:** no fim de toda conversa, acrescentar uma linha na tabela de sessões e as palavras-chave novas no índice.

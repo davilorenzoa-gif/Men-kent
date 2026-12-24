@@ -1,0 +1,14 @@
+# GuDev | Memória do Codex
+
+Resumos técnicos para o Codex e o Claude. Consultar os PRs para o estado atual de cada entrega. As regras de registro e integração ficam no [AGENTS.md](../AGENTS.md).
+
+## Varal | conceito de lavanderia
+
+- [PR 324](https://github.com/davilorenzoa-gif/Men-kent/pull/324) — preservar a clareza da primeira tela, a lavadora de tênis e o atalho para a coleta. A animação pré-renderizada e a fonte reduzida ajudaram a diminuir o HTML. A dobra por abas deixou o tecido rígido.
+- [PR 326](https://github.com/davilorenzoa-gif/Men-kent/pull/326) — arquitetura em sete cenas. Uma camiseta percorre o tambor até a etiqueta interativa de lavagem e passadoria. Protótipo com formas simples para acabamento pelo Claude. Testes no Chromium com rolagem reversível, toque simulado, teclado, movimento reduzido e interceptação do link de pedido. Falta validar em aparelho físico e melhorar o peso do ferro no tecido.
+- Manter as duas propostas separadas. Ambas são estudos fictícios. Não usar como caso de cliente.
+
+## Laboratório visual
+
+- [PR 327](https://github.com/davilorenzoa-gif/Men-kent/pull/327) — dez ferramentas catalogadas em `sites/lab-visual/`. O teste de câmera usa Theatre Core, Three.js e Stats GL. O documento de identidade passou no validador do DESIGN.md.
+- Próximo ensaio sugerido para a Varal: comparar simulação de tecido via VAT no Blender com quadros WebP. Medir peso, memória e fluidez em celular real. Só o download do VAT foi conferido. Os demais aplicativos externos ainda precisam de ensaio antes do uso em produção.
