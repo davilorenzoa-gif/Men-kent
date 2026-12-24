@@ -1036,3 +1036,5 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 - **24/12/2026, revisão da find-skills:** palavras: find-skills, npx skills, skills.sh, skills que servem, google-em-dia, categoria principal, top 3 do mapa, perfil suspenso, pedir avaliação, opt-in do WhatsApp, real-sound, earshot, Meng To, better-portuguese, LGPD. O Davi pediu pra revisar e salvar o que valesse enquanto dormia. Tudo no `22`.
 
 - **24/12/2026, filme "Acorda lá em cima":** palavras: Wake Up in the Sky, wake up the sky, loja voando, ilha flutuante, mar de nuvens, loja arrancada do chão, sua loja fecha seu site não, vídeo impactante. `gudev/videos/voa/`: loja 3D composta em céu e cidade filmados de verdade, 26 s, no ritmo da música do Davi. Resumo no `08`, lições no `05`.
+
+- **24/12/2026, filme "Nas nuvens":** palavras: vum vum vum, nuvens no ritmo, sites nas nuvens, sites que a gente fez só por fazer, Pingado, Fornalha, Faceira, Sola, Âncora, Varal, Prensa, Faceta, Respiga, Alva, só falta o seu, áudio maior. Continuação do "Acorda lá em cima" (o Davi gostou muito dele). `gudev/videos/nuvens/`. Resumo no `08`, lições no `05`.
