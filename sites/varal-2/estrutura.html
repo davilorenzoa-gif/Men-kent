@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Varal | Lavanderia com coleta em São Paulo</title>
+<style>
+:root {
+  --blue:#143ebb; --ink:#102657; --orange:#ff692e; --sky:#e3f4ff; --paper:#fffef7;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--sky);color:var(--ink);font:17px/1.4 Arial,sans-serif;overflow-x:clip}
+h1,h2,p {margin:0}
+h1,h2,.brand {color:var(--blue);font-weight:900;letter-spacing:-.055em;line-height:.98}
+h1,h2 {font-size:clamp(38px,12vw,68px);text-wrap:balance}
+h1 {font-size:clamp(42px,13vw,78px)}
+a {color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible,label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.wrap {width:min(90%,1220px);margin:auto}
+header {display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:14px}
+.brand {font-size:34px;transform:rotate(-4deg)}
+#story {height:425svh}
+.scene {position:sticky;top:0;height:100svh;display:flex;flex-direction:column}
+.stage {flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;text-align:center;align-items:center;padding:3svh 0}
+.place {font-size:15px;color:var(--blue);font-weight:bold;margin-bottom:14px}
+.copy {display:grid}
+.part {grid-area:1/1;align-self:center;visibility:hidden}
+.part.active {visibility:visible}
+.part p {margin:16px auto 0;max-width:23em;text-wrap:balance}
+.cta {display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 25px;background:var(--blue);color:white;border-radius:40px;font-weight:bold;text-align:center}
+.pitch .cta {margin-top:20px}
+.art {width:100%;height:100%;max-height:47svh;overflow:hidden}
+progress {appearance:none;height:4px;border:0;width:min(42%,220px);background:#bbd4f2;justify-self:center;color:var(--blue)}
+progress::-webkit-progress-bar {background:#bbd4f2}
+progress::-webkit-progress-value {background:var(--blue)}
+progress::-moz-progress-bar {background:var(--blue)}
+#pedido {background:var(--paper);padding:clamp(40px,7vw,110px) 0;min-height:100svh;display:grid;align-content:center}
+.order {display:grid;gap:26px;max-width:1000px}
+.title {display:flex;gap:16px;align-items:center}
+.title svg {width:19%;max-width:100px}
+.title h2 {font-size:clamp(36px,9vw,68px)}
+fieldset {min-width:0;margin:22px 0 0;padding:0;border:0}
+legend {padding:0;margin-bottom:14px}
+.symbols {display:flex;gap:12px;perspective:700px}
+.choice {flex:1;position:relative;display:grid;justify-items:center;gap:6px;border:2px dashed currentColor;padding:12px 4px;border-radius:8px;color:#425474;font-weight:bold;cursor:pointer}
+.choice input {position:absolute;left:7px;top:7px;width:20px;height:20px;accent-color:var(--blue)}
+.choice svg {width:58px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform-origin:top}
+.choice:has(:checked) {color:var(--blue);background:var(--sky)}
+.choice:has(:checked) svg {animation:sew .32s ease-out}
+@keyframes sew {from{transform:perspective(250px) rotateX(-90deg)}}
+.district {display:block;margin-top:18px;font-weight:bold}
+#bairro {display:block;width:100%;margin-top:7px;font:inherit;font-weight:400;color:inherit;padding:12px;border:1px solid #65789d;border-radius:8px}
+.review {align-self:center;display:grid;gap:18px;min-width:0}
+#resumo {border-left:4px solid var(--orange);padding-left:14px;overflow-wrap:anywhere}
+#enviar[aria-disabled] {background:#536481;cursor:default}
+small {font-size:14px}
+.back {display:inline-block;text-decoration:underline;padding:12px 0;font-weight:bold}
+[hidden] {display:none}
+@media (min-width:850px),(min-width:620px) and (max-height:520px) {
+  body {font-size:clamp(17px,1.5vw,21px)}
+  header {padding:3vh 0;font-size:16px}
+  .brand {font-size:46px}
+  .stage,.order {grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw;text-align:left}
+  .stage {grid-template-rows:minmax(0,1fr) auto;padding-bottom:6svh}
+  .part p {margin:22px 0 0}
+  h1 {font-size:clamp(54px,min(7.1vw,12svh),98px)}
+  h2 {font-size:clamp(46px,min(5.8vw,11svh),80px)}
+  .art {max-height:74svh}
+  progress {grid-column:1/-1}
+  .pitch .cta {margin-top:26px}
+}
+@media (max-height:640px) {
+  header {padding:8px 0}
+  .brand {font-size:28px}
+  .stage {padding:1svh 0;gap:6px}
+  .part p,.pitch .cta {margin-top:10px}
+  h1,h2 {font-size:clamp(32px,10svh,46px)}
+  .place {margin-bottom:6px}
+  body {font-size:16px}
+  .cta {min-height:45px;padding:10px 19px}
+}
+/* Sem movimento, todas as cenas são texto corrente. */
+.static #story,.static .scene {height:auto;position:static}
+.static .stage,.static .pitch,.static .copy {display:contents}
+.static .scene {text-align:center;padding-bottom:40px}
+.static .part {visibility:visible;display:block;max-width:600px;margin:26px auto;order:3}
+.static .part:first-child {order:0}
+.static .part p {margin:14px auto}
+.static .pitch .cta {margin:0 auto;order:1}
+.static .art {order:2;height:40svh}
+.static progress {display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="story" aria-label="Da coleta à entrega">
+  <div class="scene wrap">
+    <header><a class="brand" href="#story">Varal</a><span>Conceito da GuDev</span></header>
+    <div class="stage">
+      <div class="pitch">
+        <div class="place">Lavanderia em São Paulo</div>
+        <div class="copy">
+          <div class="part active"><h1>Roupa limpa.<br>Tempo livre.</h1><p>A gente busca suas roupas em casa, lava, passa e entrega de volta.</p></div>
+          <div class="part"><h2>A gente busca.</h2><p>Diga seu bairro no WhatsApp e combine a retirada das roupas.</p></div>
+          <div class="part"><h2>Só lavar?</h2><p>Se prefere passar em casa, marque apenas “Lavar” no pedido.</p></div>
+          <div class="part"><h2>Só precisa passar?</h2><p>Separe as peças já lavadas e peça só a passadoria.</p></div>
+          <div class="part"><h2>Lavar e passar.</h2><p>Quer os dois serviços? Marque as duas opções no pedido.</p></div>
+          <div class="part"><h2>De volta à sua porta.</h2><p>Combine a entrega pelo WhatsApp antes de confirmar o pedido.</p></div>
+        </div>
+        <a class="cta" href="#pedido">Pedir coleta</a>
+      </div>
+      <svg class="art" viewBox="0 0 520 460" role="img" aria-label="A lavadora de tênis laranja recebe uma camiseta, lava e leva a peça no cabide.">
+        <defs>
+          <clipPath id="tub"><circle cx="260" cy="230" r="96"/></clipPath>
+          <clipPath id="creaseMask"><rect id="mask" x="-98" y="-70" width="196" height="160"/></clipPath>
+          <g id="shell" stroke="#143ebb" stroke-width="6" stroke-linejoin="round">
+            <path d="M197 348L160 405M314 348L374 392" fill="none" stroke-width="19"/>
+            <path fill="#ff692e" d="M168 389Q89 378 102 420H183V395ZM359 378L379 422L436 392Q430 360 385 381Z"/>
+            <path d="M145 207Q58 248 65 166M380 203Q451 151 456 238" stroke-width="13" fill="none"/>
+            <g fill="#fffef7"><circle cx="65" cy="160" r="21"/><circle cx="456" cy="248" r="21"/>
+              <rect x="128" y="49" width="264" height="310" rx="26"/>
+            </g>
+            <path d="M131 116H389M159 83H219"/>
+            <circle fill="#ff692e" cx="341" cy="83" r="15"/>
+            <circle fill="#102657" cx="260" cy="230" r="103"/>
+          </g>
+          <g id="eyes" fill="white"><ellipse cx="226" cy="208" rx="8" ry="16"/><ellipse cx="294" cy="208" rx="8" ry="16"/></g>
+        </defs>
+        <g id="threshold" fill="none" stroke="#88b1ed" stroke-width="8">
+          <path d="M216 418V51H474V418M40 418H500"/><circle cx="449" cy="236" r="6"/>
+        </g>
+        <g id="washer">
+          <use href="#shell"/>
+          <g clip-path="url(#tub)">
+            <path id="water" fill="#50bce8" d="M-70 0q42-25 84 0t84 0t84 0t84 0t84 0t84 0t84 0v150h-588Z"/>
+            <g id="ribs" fill="none" stroke="#e3f4ff" stroke-width="8" stroke-linecap="round">
+              <path d="M245 144h30m-15 171h-15m30 0h-15m-85-99v28m170-28v28"/>
+            </g>
+          </g>
+          <g id="lid">
+            <circle cx="260" cy="230" r="104" stroke="#143ebb" stroke-width="14" fill="#102657" fill-opacity=".12"/>
+            <g id="face">
+              <use href="#eyes"/>
+              <path id="sock" d="M213 248Q260 305 307 248" fill="none" stroke="#ff692e" stroke-width="15" stroke-linecap="round"/>
+              <path id="cuff" d="M295 243l18 15" stroke="#fffef7" stroke-width="8"/>
+            </g>
+          </g>
+        </g>
+        <g id="hanger" fill="none" stroke="#143ebb" stroke-width="7" stroke-linejoin="round">
+          <path d="M-12 -16a13 13 0 1 1 18 11L0 0L-85 46H85L0 0"/>
+        </g>
+        <g id="shirt">
+          <path d="M-32 -87L-68 -74L-112 -22L-75 6L-58 -13V86H58V-13L75 6L112 -22L68 -74L32 -87Q0 -41 -32 -87Z" fill="#ff692e" stroke="#102657" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M-35 -82Q0 -27 35 -82M-54 75H54" fill="none" stroke="#fffef7" stroke-width="5"/>
+          <path id="creases" clip-path="url(#creaseMask)" fill="none" stroke="#983617" stroke-width="4" d="M-44 -29L-28 -4L-39 12L-22 50M-8 -18L4 3L-5 34L8 56M31 -31L23 -8L42 24L25 48"/>
+          <g id="tag" fill="#fffef7" stroke="#143ebb" stroke-width="3">
+            <rect x="8" y="84" width="48" height="66" rx="4"/>
+            <path d="M18 104l3 14h22l3-14M21 110q6-6 11 0t12 0M21 129h21l3 12H19q0-7 12-7h12" fill="none"/>
+          </g>
+        </g>
+        <g id="basket" stroke="#143ebb" stroke-width="6">
+          <path d="M-92 0H92L76 81H-76Z" fill="#fffef7"/>
+          <path d="M-45 18v44M0 18v44M45 18v44"/>
+        </g>
+        <g id="suds" fill="white" stroke="#78b5ef" stroke-width="2"></g>
+        <g id="iron" stroke="#102657" stroke-width="5" stroke-linejoin="round">
+          <path d="M-38 -21L-33 -58H23L46 -17" stroke-width="12" stroke="#143ebb" fill="none"/>
+          <path d="M-54 0V-32H7Q48 -32 64 0Z" fill="white"/>
+          <path d="M-55 0H65" stroke-width="9"/>
+        </g>
+      </svg>
+      <progress max="100" value="0" aria-label="Percurso da camiseta"></progress>
+    </div>
+  </div>
+</section>
+<section id="pedido" aria-labelledby="titulo">
+  <div class="order wrap">
+    <div>
+      <div class="title">
+        <svg viewBox="35 20 450 430" aria-hidden="true">
+          <use href="#shell"/><use href="#eyes"/>
+          <path d="M213 248Q260 305 307 248" stroke="#ff692e" stroke-width="15" stroke-linecap="round" fill="none"/>
+        </svg>
+        <h2 id="titulo">Sua coleta</h2>
+      </div>
+      <fieldset>
+        <legend>Marque os serviços na etiqueta.</legend>
+        <div class="symbols">
+          <label class="choice"><input type="checkbox" value="lavar" checked>
+            <svg aria-hidden="true" viewBox="0 0 64 52"><path d="M7 12l7 30h36l7-30M10 23q6-6 14 0t15 0t15 0"/></svg>Lavar
+          </label>
+          <label class="choice"><input type="checkbox" value="passar" checked>
+            <svg aria-hidden="true" viewBox="0 0 64 52"><path d="M15 11h30l11 31H8q4-18 25-18h16M19 35h4m6 0h4"/></svg>Passar
+          </label>
+        </div>
+      </fieldset>
+      <label class="district">Bairro da coleta (opcional)<input id="bairro" maxlength="64" autocomplete="off"></label>
+    </div>
+    <div class="review">
+      <p id="resumo" aria-live="polite"></p>
+      <a id="enviar" class="cta" target="_blank" rel="noopener noreferrer">Continuar no WhatsApp</a>
+      <small>Varal é um conceito da GuDev. Você decide se envia a mensagem no WhatsApp.</small>
+      <div><a class="back" href="#story">Voltar ao início</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const choices = [...document.querySelectorAll('.choice input')];
+
+function order() {
+  const services = choices.filter(item=>item.checked).map(item=>item.value).join(' e ');
+  const area = $('bairro').value.trim();
+  const local = area ? ' no bairro ' + area : '';
+  const send = $('enviar');
+  if (!services) {
+    $('resumo').textContent = 'Marque pelo menos um serviço.';
+    send.removeAttribute('href');
+    send.setAttribute('aria-disabled','true');
+    return;
+  }
+  const message = 'Oi, GuDev! Vi o conceito da Varal e quero pedir uma coleta' +
+    local + ' para ' + services + ' minhas roupas. Podem confirmar o atendimento, o valor e os horários de coleta e entrega?';
+  $('resumo').textContent = message;
+  send.removeAttribute('aria-disabled');
+  send.href = 'https://wa.me/5511964650141?text=' + encodeURIComponent(message);
+}
+$('pedido').addEventListener('input',order);
+addEventListener('pageshow',order);
+order();
+
+// Os seis quadros usam a mesma coordenada de rolagem. Não há fila de animações.
+const parts = [...document.querySelectorAll('.part')];
+const bar = document.querySelector('progress');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const tiny = matchMedia('(max-height: 370px), (max-width:619px) and (max-height:485px)');
+const still = () => reduced.matches || tiny.matches || new URLSearchParams(location.search).has('embed');
+const copy = document.querySelector('.copy');
+const clamp = n => Math.max(0,Math.min(1,n));
+function between(n,a,b) {
+  const t=clamp((n-a)/(b-a));
+  return t*t*(3-2*t);
+}
+const wave = n => Math.sin(Math.PI*n);
+function pose(id,x,y,s,angle=0,sy=s) {
+  $(id).setAttribute('transform','translate('+x+' '+y+') rotate('+angle+') scale('+s+' '+sy+')');
+}
+const bubbles=Array.from({length:14},(_,i)=>{
+  const bubble=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  bubble.setAttribute('r',6+3*(i%4));
+  $('suds').append(bubble);
+  return bubble;
+});
+
+function draw(p,intro) {
+  const scene=Math.round(p/20);
+  parts.forEach((part,i)=>part.classList.toggle('active',still() || scene===i));
+  copy.style.transform=still() ? '' :
+    'translateY('+Math.pow((scene*20-p)/10,3)*14+'px)';
+  bar.value=p;
+
+  // Abertura. O calcanhar da meia desenrola e se curva no sorriso.
+  const t=between(intro,0,1);
+  $('sock').setAttribute('transform','translate('+360*(1-t)+' '+(-165*(1-t))+') rotate('+(-110*(1-t))+' 260 230)');
+  $('cuff').setAttribute('transform',$('sock').getAttribute('transform'));
+  $('sock').setAttribute('d','M213 248L'+(242-29*t)+' 248Q'+(245+15*t)+' '+(248+57*t)+' 307 '+(188+60*t));
+  $('cuff').setAttribute('d','M295 '+(188+55*t)+'l'+(24-6*t)+' '+15*t);
+  $('sock').setAttribute('stroke-width',15+14*(1-t));
+
+  const load=between(p,4,19);
+  const zoom=between(p,20,40);
+  const rinse=between(p,40,60);
+  const deliver=between(p,80,100);
+  const lift=between(p,83,96);
+  const spin=2*Math.PI*zoom;
+  const depth=wave(load);
+  const entry=between(p,0,6);
+  const swing=between(p,2,8)-between(p,15,20);
+  const press=between(p,60,80);
+
+  pose('threshold',530*(1-deliver),0,1);
+  const x=260-130*rinse+23*deliver, y=230-50*rinse+51*deliver;
+  const size=1+1.15*zoom-1.6*rinse+.13*deliver;
+  $('washer').setAttribute('transform','translate('+x+' '+y+') rotate('+(-8+8*t)+') scale('+size+') translate(-260 -230)');
+  // O cosseno projeta a porta em torno da dobradiça.
+  $('lid').setAttribute('transform','translate(156 0) scale('+Math.cos(78*swing*Math.PI/180)+' 1) translate(-156 0)');
+  $('face').style.opacity=1-between(p,7,11)+between(p,52,59);
+  const basket = entry-between(p,10,16);
+  pose('basket',407,495-130*basket,basket);
+  $('threshold').style.opacity=deliver;
+  pose('water',-90*zoom,330-106*zoom+106*between(p,41,51),1);
+  $('water').style.opacity=between(p,20,24)-between(p,47,51);
+  $('ribs').setAttribute('transform','rotate('+360*zoom+' 260 230)');
+
+  // Uma única peça, do cesto ao cabide. A escala não depende do sentido do gesto.
+  const squeeze=wave(between(p,40,51));
+  const burst=wave(between(p,48,60));
+  const sx=407-147*load+40*Math.sin(spin)+45*rinse+32*lift;
+  const sy=365-135*load-114*depth+36*wave(2*zoom)+33*rinse-49*lift;
+  const cloth=.53+depth*.79+.52*rinse+.76*burst-.25*lift+.32*(zoom-between(p,40,49));
+  const angle=-18*(1-load)+360*zoom+9*wave(lift);
+  $('shirt').style.opacity=entry;
+  pose('shirt',sx,sy,cloth*(1-.66*squeeze),angle,cloth);
+  pose('hanger',sx,sy-78*cloth+112*(1-between(p,80,87)),cloth,angle);
+  $('hanger').style.opacity=between(p,80,84);
+  pose('tag',0,84*(1-between(p,94,100)),1,0,between(p,94,100));
+
+  const spray=between(p,44,60);
+  bubbles.forEach((bubble,i)=>{
+    const a=i*2*Math.PI/bubbles.length+spin;
+    const r=50+spray*(175+45*(i%3));
+    const z=.2+2.6*spray;
+    bubble.setAttribute('transform','translate('+(260+Math.cos(a)*r)+' '+(230+Math.sin(a)*r)+') scale('+z+')');
+  });
+  $('suds').style.opacity=between(p,29,40)-between(p,56,60);
+
+  const ironX=145+325*press;
+  const departure=between(p,75,80);
+  pose('iron',ironX,283-55*departure,1,-25*departure);
+  $('iron').style.opacity=between(p,60,64)-departure;
+  const edge=-98+196*between(ironX,208,400);
+  $('mask').setAttribute('x',edge);
+  $('mask').setAttribute('width',98-edge);
+}
+let frame=0;
+let start;
+let opened=false;
+function render(now) {
+  frame=0;
+  if (start===undefined) start=now;
+  const section=$('story').getBoundingClientRect();
+  const distance=section.height-document.querySelector('.scene').offsetHeight;
+  const p=still()?0:100*clamp(-section.top/Math.max(1,distance));
+  if (p>0 || still() || now-start>=1450) opened=true;
+  draw(p,opened?1:(now-start)/1450);
+  if(!opened) schedule();
+}
+function schedule() {
+  if(!frame) frame=requestAnimationFrame(render);
+}
+function layout() {
+  document.documentElement.classList.toggle('static',still());
+  schedule();
+}
+reduced.addEventListener('change',layout);
+tiny.addEventListener('change',layout);
+addEventListener('resize',layout);
+addEventListener('scroll',schedule,{passive:true});
+layout();
+</script>
+</body>
+</html>
