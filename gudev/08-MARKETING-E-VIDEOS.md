@@ -251,3 +251,7 @@ Alternativa aberta ao Google Flow/Veo e ao Higgsfield pros clipes de IA (comerci
 ## Filme "ACORDA LÁ EM CIMA" (24/12/2026, produzido)
 `gudev/videos/voa/` (26 s, 9:16, Wake Up in the Sky). "Sua loja fecha. Seu site não.": a porta de aço despenca, a luz volta no 1º grave, a loja se arranca do chão, atravessa a nuvem e nasce sobre o mar de nuvens na batida do "sky"; outros comércios sobem junto; Katraka, Andrade e Péçaí funcionando no celular; as lojas passam por cima da câmera; logo nas nuvens.
 Dá pra fazer **a loja de um lead voando** trocando letreiro e cores (`ilha()` em `cenas.py`): boa isca de prospecção.
+
+## Filme "NAS NUVENS" (24/12/2026, produzido)
+`gudev/videos/nuvens/` (46,4 s, 9:16, Wake Up in the Sky). Continuação do "Acorda lá em cima", ideia do Davi: as nuvens passam no ritmo e atrás de cada uma tem um site-conceito virado em 3D (café, pão, garrafa, tênis, relógio, lavadora, suco, gema, cadeira, balão). Virada: "Nenhum deles existe. / A gente fez só por fazer. / Imagina quando é pra valer." → sete lojas → "Só falta o seu." → logo.
+**Por que serve pra vender:** mostra 20 trabalhos sem fingir cliente; a honestidade ("inventada") vira o argumento. Postar a versão com música (tem emenda aos 27 s). Legenda com o crédito do tênis (Shopify, CC BY 4.0).

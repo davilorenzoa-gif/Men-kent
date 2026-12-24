@@ -721,3 +721,11 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - Porta de enrolar que sobe reto fura a laje: encolher na vertical enquanto sobe.
 - **Rascunho do filme inteiro antes do render longo** (180×320, 3 amostras, 1 a cada 6 quadros, já composto): em ~3 min mostrou que a abertura estava escura e parada. Virou a porta despencando no 1º segundo.
 - Tela de site no celular 3D: reflexo do céu lava a imagem; zerar o especular da tela e descer o conteúdo ~5% pra ilha não cobrir o logo.
+
+## Nuvens no ritmo e sites virando 3D (24/12/2026, "Nas nuvens")
+- **Objeto 3D do nosso próprio site vira peça de vídeo:** abrir o site no Playwright, pegar a cena do Three.js e salvar com `GLTFExporter` (`gudev/videos/nuvens/projeto/exportar.mjs`). Vem junto piso, reflexo e sombra falsa: apagar. Se vier com meshopt, `gltf-transform dequantize` antes do Blender. Vidro transparente do Three vira tampa preta no Cycles: tirar a malha ou refazer o material.
+- **Nuvem barata que muda de cor:** renderizar poucas nuvens volumétricas uma vez, com sol, céu e contraluz em canais separados, e colorir na composição. Um mundo por paleta, sem renderizar nuvem de novo.
+- **"Vum" no ritmo:** a velocidade da viagem é que dispara na batida (não o corte). Uma parede de nuvem engole a tela exatamente na batida e o próximo mundo já está atrás dela.
+- **Metaball só onde o líquido precisa fundir:** 46 gotas em metaball custavam 32 s por quadro; em malha comum, 1,4 s, com visual igual.
+- **Conferir o filme inteiro em 216×384 com 3 amostras antes do render final** (uns 8 min): foi aí que apareceram relógio preto, tênis atrás do nome, brancos estourados e logo laranja em céu laranja.
+- **Logo com laranja pede céu frio atrás.** Em céu quente o "Dev" some.
