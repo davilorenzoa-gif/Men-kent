@@ -16,3 +16,9 @@ Resumos técnicos para o Codex e o Claude. Consultar os PRs para o estado atual 
 ## Busca de skills
 
 - [Find Skills da Vercel](../.agents/skills/find-skills/SKILL.md) instalada no projeto. A CLI 1.12.2 reconheceu Codex e Claude Code. O teste de busca retornou resultados sem instalar outras skills. Neste ambiente com proxy e Node 24, usar `NODE_USE_ENV_PROXY=1 NODE_USE_SYSTEM_CA=1 npx skills find webgl` se a consulta padrão falhar.
+
+## Skills criativas
+
+- Sete cópias locais com licença MIT e [origens fixadas por commit](../.agents/skills/fontes-gudev.json). A CLI lista as sete para Codex e Claude Code. A indicação `untracked` significa que essas cópias são mantidas no Git fora do atualizador da CLI. Ao atualizar, preservar as adaptações do Blender e as quebras de linha Markdown.
+- Usar `art-direction` para o briefing, `brandkit` para identidade e `imagegen-frontend-web` para estudos de seções. Validar a composição no celular. `imagegen-frontend-mobile` é voltada a aplicativos. Usar `motion-art-direction` para ritmo de vídeo e `design-motion-principles` para criar ou revisar interações.
+- `blender-modeling` inclui os guias de conexão sem pré-autorizar Bash. Teste local com Blender 4.3.2 em segundo plano, cubo e modificador Bevel, 96 vértices. O controle de sessão por MCP continua sem configuração. Falta avaliar as sete em produção.
