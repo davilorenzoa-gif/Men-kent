@@ -714,3 +714,10 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Texto antes do 3D:** script grande entra depois do `load` (LCP caiu de 8,6 pra 1,8 s).
 - Material com `onBeforeCompile` e variações precisa de `customProgramCacheKey` diferente, senão todos saem iguais. Valor de shader que muda por cena tem que ser definido em **toda** cena, senão não volta ao subir.
 - Tecido dentro do tambor: parede de colisão grossa, senão atravessa.
+
+## 3D dentro de filmagem real (24/12/2026, "Acorda lá em cima")
+- **Fundo filmado + só o objeto em 3D** dá realismo que cenário todo em 3D não dá, e renderiza mais rápido. Render com `film_transparent` e RGBA em EXR, luz do sol do mesmo lado da filmagem, luz do céu invadindo a borda do objeto e névoa na frente da base (`comp.py`).
+- O arquivo EXR não abre no `cv2` do pip: usar o pacote `OpenEXR`.
+- Porta de enrolar que sobe reto fura a laje: encolher na vertical enquanto sobe.
+- **Rascunho do filme inteiro antes do render longo** (180×320, 3 amostras, 1 a cada 6 quadros, já composto): em ~3 min mostrou que a abertura estava escura e parada. Virou a porta despencando no 1º segundo.
+- Tela de site no celular 3D: reflexo do céu lava a imagem; zerar o especular da tela e descer o conteúdo ~5% pra ilha não cobrir o logo.
