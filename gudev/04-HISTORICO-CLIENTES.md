@@ -297,3 +297,6 @@ Achado na pesquisa de prospecção de 15/12 (sem site). Hamburgueria artesanal n
 ## Faceira · gasosa de bairro · conceito (18/12/2026) · nunca case
 - `sites/faceira/`: demo pro "pega um site de sucesso no Instagram": o La Revoltosa (Waka, Site do Dia no Awwwards) traduzido pro boteco. Marca fictícia, WhatsApp da GuDev. Base pronta se aparecer fábrica de bebida, cervejaria ou açaí. Celular: https://claude.ai/artifact/KYiaBtrkPGNVio6QQK9VAp.
 
+
+## Varal · lavanderia · conceito (24/12/2026) · nunca case
+- `sites/varal-claude/`: a estrutura do Codex (PR 326) construída pelo Claude pra comparar. Base pronta se aparecer lavanderia. Celular: https://claude.ai/artifact/Y4UGpSekYPbCgvMjbuw4h7.

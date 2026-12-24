@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Varal · Lavanderia com coleta em casa, São Paulo</title>
+<meta name="claude:search" content="Varal, site conceito de uma lavanderia de coleta e entrega em São Paulo. A rolagem conta o caminho da roupa em 3D: uma lavadora com rosto e tênis, o cesto, o tambor, o ferro, o varal e a porta de casa. No fim, uma etiqueta monta o pedido para o WhatsApp.">
+<meta name="description" content="A Varal busca suas roupas em casa, lava, passa e entrega de volta. Conceito da GuDev.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e3f4ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23143ebb'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='%23102657'/%3E%3Cpath d='M10.5 17.5a5.6 5.6 0 0 0 11 0' fill='none' stroke='%23ff692e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{
+  --azul:#143ebb;      /* sabão: ação e títulos (paleta do Varal 2 do Codex) */
+  --tinta:#102657;     /* texto corrido */
+  --laranja:#ff692e;   /* só a camiseta, os tênis e a marcação */
+  --ceu:#e3f4ff;       /* rua */
+  --leite:#fffef7;     /* parede da casa e etiqueta */
+  --mola:cubic-bezier(.2,1.5,.4,1);
+  --solta:cubic-bezier(.22,1,.36,1);
+  --lado:clamp(20px,5.4vw,96px);
+}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;background:var(--leite);-webkit-text-size-adjust:100%}
+body{overflow-x:clip;color:var(--tinta);font:500 clamp(17px,1.25vw,20px)/1.42 Instrument,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input{font:inherit;color:inherit}a,button,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:4px}
+h1,h2{font:800 1em/.9 Bricolage,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+/* ---- palco ---- */
+#filme{position:relative;height:800svh}
+.palco{position:sticky;top:0;height:100svh;overflow:clip;background:var(--ceu)}
+.fundo{position:absolute;inset:0}
+.fundo i{position:absolute;inset:0;opacity:0}
+.f-rua{background:linear-gradient(180deg,#a9dbff 0,#d8f0ff 46%,#f1faff 72%,#d6edff 100%);opacity:1!important}
+.f-ferro{background:radial-gradient(120% 90% at 62% 50%,#2a58dc 0,var(--azul) 55%,#0f319b 100%)}
+.f-sol{background:linear-gradient(180deg,#5fb6f7 0,#a5daff 45%,#e6f6ff 78%,#f8fcff 100%)}
+#cena{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y}
+.pronta #cena{opacity:1}
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) var(--lado) 0;pointer-events:none;color:var(--azul)}
+header>*{pointer-events:auto}
+.marca{display:inline-flex;align-items:center;min-height:48px;font:800 clamp(31px,2.7vw,42px)/1 Bricolage,sans-serif;letter-spacing:-.065em;text-decoration:none;transform:rotate(-4deg)}
+.selo{font-size:14px;font-weight:600}
+header,.passo i{transition:color .25s}
+header.claro{color:#fff}
+.falas{position:absolute;z-index:5;inset:0;pointer-events:none}
+.fala{position:absolute;left:var(--lado);top:50%;transform:translateY(-56%);width:min(43vw,660px);visibility:hidden;color:var(--azul)}
+.fala.v{visibility:visible}
+.fala h1,.fala h2{font-size:clamp(52px,6.7vw,116px)}
+.fala h1 span,.fala h2 span,.fala p{display:block;overflow:clip;overflow-clip-margin:.02em;padding-bottom:.12em;margin-bottom:-.12em}
+.fala b,.fala p b{display:block;font-weight:inherit;will-change:transform}
+.fala p{margin-top:.9em;max-width:19em;color:var(--tinta);font-size:clamp(18px,1.45vw,23px);line-height:1.36}
+.fala.claro{color:#fff}.fala.claro p{color:#eaf4ff}
+.pedir{position:fixed;z-index:19;left:var(--lado);bottom:max(clamp(28px,7vh,70px),env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:62px;padding:0 32px;border-radius:40px;background:var(--azul);color:#fff;font-weight:700;font-size:19px;text-decoration:none;box-shadow:0 1px 0 #ffffff55 inset,0 14px 26px -12px #0b2a8a88;transition:transform .45s var(--mola),background .25s,color .25s,translate .5s var(--solta)}
+.pedir.claro{background:var(--leite);color:var(--azul)}
+.pedir.some{translate:0 160%;visibility:hidden;transition:transform .45s var(--mola),translate .4s var(--solta),visibility 0s .4s}
+@media(hover:hover){.pedir:hover,.zap:hover{transform:scale(1.045) rotate(-1deg)}}
+.pedir:active,.zap:active{transform:scale(.95)}
+.corda{position:absolute;z-index:6;right:var(--lado);bottom:clamp(28px,7vh,70px);width:clamp(120px,15vw,210px);height:34px;color:var(--azul);transition:color .25s}
+.corda.claro{color:#fff}.corda svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.corda b{position:absolute;left:0;top:9px;width:9px;height:24px;margin-left:-4px;border-radius:3px;background:var(--laranja)}
+@media(max-width:820px),(max-aspect-ratio:17/20){
+  .fala{top:calc(max(14px,env(safe-area-inset-top)) + 66px);transform:none;width:auto;right:var(--lado)}
+  .fala h1,.fala h2{font-size:clamp(44px,min(15.4vw,9.4svh),104px)}
+  .fala p{margin-top:.7em;font-size:clamp(17px,4.5vw,24px);max-width:19em}
+  .pedir{right:var(--lado);bottom:max(18px,env(safe-area-inset-bottom));font-size:18px;min-height:58px}
+  .corda{display:none}
+}
+@media(max-height:480px) and (orientation:landscape){.fala h1,.fala h2{font-size:14svh}.fala p{font-size:16px;margin-top:.5em}.pedir{min-height:46px;bottom:12px;padding:0 22px}.fala{top:44%}}
+.abre b{animation:sobe .85s var(--solta) backwards}.abre span+span b{animation-delay:.09s}.abre p b{animation-delay:.2s}@keyframes sobe{from{transform:translateY(112%)}}
+/* ---- etiqueta ---- */
+#coleta{position:relative;z-index:7;background:var(--leite);padding:clamp(46px,9vh,110px) var(--lado) clamp(60px,10vh,120px);display:grid;justify-items:center;perspective:1500px}
+.presilha{width:2px;height:clamp(70px,13vh,130px);background:var(--tinta);opacity:.35;margin-bottom:-26px;z-index:2}
+.etq{position:relative;width:min(100%,960px);background:#fff;border-radius:10px;padding:clamp(54px,6vw,84px) clamp(20px,5vw,68px) clamp(28px,4vw,56px);box-shadow:0 0 0 1px #10265712,0 2px 3px #10265714,0 40px 70px -34px #10265755;transform-origin:50% -80px;will-change:transform}
+.etq:before{content:"";position:absolute;inset:11px;border:2px dashed #143ebb40;border-radius:5px;pointer-events:none}
+.etq:after{content:"";position:absolute;top:20px;left:50%;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--leite);box-shadow:0 0 0 5px var(--laranja),inset 0 2px 3px #10265766}
+.etq h2{color:var(--azul);font-size:clamp(46px,7.4vw,104px)}
+.etq .guia{margin-top:.7em;font-size:clamp(17px,1.5vw,21px)}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,34px);margin-top:clamp(22px,3vw,36px)}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);perspective:900px}
+.cuida{position:relative;display:block;cursor:pointer}
+.cuida input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2;margin:0}
+.gira{display:block;position:relative;aspect-ratio:1.5;transform-style:preserve-3d;transition:transform .7s var(--mola)}
+.cuida input:not(:checked)~.gira{transform:rotateX(-180deg)}
+.gira>span{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1vw,12px);font:800 clamp(24px,3.4vw,46px)/1 Bricolage,sans-serif;letter-spacing:-.04em}
+.sim{background:var(--azul);color:#fff}.nao{background:var(--ceu);color:var(--azul);transform:rotateX(180deg);box-shadow:inset 0 0 0 2px #143ebb55}
+.gira svg{width:clamp(66px,11vw,132px);fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.cuida input:focus-visible~.gira{outline:3px solid var(--laranja);outline-offset:4px;border-radius:14px}
+.risco{stroke:var(--laranja);stroke-width:5}
+.onda{animation:onda 2.4s linear infinite}@keyframes onda{to{transform:translateX(-22px)}}
+.bafo path{animation:bafo 1.8s ease-in-out infinite}.bafo path:nth-child(2){animation-delay:.3s}@keyframes bafo{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+.campo{display:grid;gap:8px;font-weight:650}.campo small{font-weight:500;font-size:1em}
+.campo input{width:100%;min-height:58px;padding:0 2px;border:0;border-bottom:2.5px solid var(--tinta);background:none;font-size:clamp(20px,2vw,26px);border-radius:0;outline:0;transition:border-color .2s}
+.campo input::placeholder{color:#5a6a92}.campo input:focus{border-color:var(--laranja)}
+.fim{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,54px);align-items:center}
+.msg{font-size:clamp(17px,1.4vw,19px);line-height:1.5}.msg mark{background:linear-gradient(#ff692e40,#ff692e40) 0 88%/100% .5em no-repeat;color:inherit;font-weight:700}
+.zap{display:flex;align-items:center;justify-content:center;gap:.6em;width:100%;min-height:64px;border:0;border-radius:40px;background:var(--azul);color:#fff;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none;transition:transform .45s var(--mola),background .2s}
+.zap[aria-disabled=true]{background:#5a6a92;cursor:not-allowed}
+.nota{margin-top:12px;font-size:15px;text-align:center}
+@media(max-width:760px){.fim{grid-template-columns:minmax(0,1fr)}.gira{aspect-ratio:1.08}}
+/* ---- rodapé: o nome no varal ---- */
+footer{position:relative;z-index:7;background:linear-gradient(180deg,var(--leite) 0,var(--ceu) 26%,#a9dbff 100%);padding:clamp(30px,8vh,90px) 0 max(24px,env(safe-area-inset-bottom));overflow:clip}
+.fio{position:relative;height:clamp(180px,37vw,600px);touch-action:pan-y}
+.fio svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fio svg path{fill:none;stroke:var(--tinta);stroke-width:2.5}
+.letra{position:absolute;top:0;left:0;font:800 clamp(130px,31vw,500px)/.8 Bricolage,sans-serif;letter-spacing:0;color:var(--azul);transform-origin:50% 0;will-change:transform;user-select:none;-webkit-user-select:none;cursor:grab;padding-top:.02em}
+.letra:nth-of-type(2),.letra:nth-of-type(4){color:var(--laranja)}
+.letra:not(:last-child){transform-origin:50% 20%}.letra:not(:last-child):before{top:19%}
+.letra:before{content:"";position:absolute;left:50%;top:-.07em;width:.055em;height:.2em;margin-left:-.0275em;border-radius:.015em;background:var(--tinta);z-index:1}
+.rod{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:center;padding:0 var(--lado);font-size:16px}
+.rod a{font-weight:700;display:inline-flex;align-items:center;min-height:48px}
+/* ---- sem movimento / sem 3D ---- */
+.parado #filme{height:auto}.parado .palco{position:relative;height:auto;overflow:visible;padding:100px 0 0}
+.parado .falas{position:relative;display:grid;gap:52px;padding:0 var(--lado) 40px}.parado .fala{position:static;transform:none;width:auto;max-width:760px;visibility:visible;color:var(--azul)}.parado .fala p{color:var(--tinta)}
+.parado #cena{position:relative;height:70svh}.parado .corda{display:none}.parado .letra{will-change:auto}
+.parado .fala b{transform:none!important}.sem3d #cena{display:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="topo"><a class="marca" href="#inicio" aria-label="Varal, voltar ao início">varal</a><span class="selo">Conceito da GuDev</span></header>
+<a class="pedir" href="#coleta">Pedir coleta</a>
+<main>
+<section id="filme" aria-label="Como a Varal funciona"><span id="inicio"></span>
+  <div class="palco">
+    <div class="fundo" aria-hidden="true"><i class="f-rua"></i><i class="f-ferro"></i><i class="f-sol"></i></div>
+    <canvas id="cena" aria-hidden="true"></canvas>
+    <div class="falas">
+      <div class="fala v abre" data-de="-1" data-ate=".5"><h1><span><b>Roupa limpa.</b></span><span><b>Tempo livre.</b></span></h1><p><b>A gente busca suas roupas em casa, em São Paulo, lava, passa e entrega de volta.</b></p></div>
+      <div class="fala" data-de=".72" data-ate="1.27"><h2><span><b>A gente</b></span><span><b>busca.</b></span></h2><p><b>Diga seu bairro no WhatsApp e combine a retirada das roupas.</b></p></div>
+      <div class="fala claro" data-de="2.24" data-ate="2.74"><h2><span><b>Só lavar?</b></span></h2><p><b>Se prefere passar em casa, marque apenas “Lavar” no pedido.</b></p></div>
+      <div class="fala claro" data-de="3.95" data-ate="4.62"><h2><span><b>Só passar?</b></span></h2><p><b>Separe as peças já lavadas e peça só a passadoria.</b></p></div>
+      <div class="fala" data-de="5.02" data-ate="5.62"><h2><span><b>Choveu?</b></span><span><b>Relaxa.</b></span></h2><p><b>O varal agora é problema nosso.</b></p></div>
+      <div class="fala" data-de="6.42" data-ate="9"><h2><span><b>De volta à</b></span><span><b>sua porta.</b></span></h2><p><b>Combine a entrega pelo WhatsApp antes de confirmar o pedido.</b></p></div>
+    </div>
+    <div class="corda" aria-hidden="true"><svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="M0 8Q100 20 200 8" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><b></b></div>
+  </div>
+</section>
+<section id="coleta" aria-labelledby="tc">
+  <div class="presilha" aria-hidden="true"></div>
+  <div class="etq">
+    <h2 id="tc">Sua coleta</h2><p class="guia" id="guia">Vire a etiqueta: marque o que você quer.</p>
+    <form id="pedido" novalidate>
+      <fieldset aria-labelledby="guia">
+        <label class="cuida"><input type="checkbox" name="lavar" checked aria-label="Lavar"><span class="gira" aria-hidden="true"><span class="sim"><svg viewBox="0 0 100 74"><defs><clipPath id="bc"><path d="M10 14 21 66H79L90 14Z"/></clipPath></defs><g clip-path="url(#bc)"><path class="onda" d="M-12 28q5.500-8 11 0t11 0 11 0 11 0 11 0 11 0 11 0 11 0 11 0 11 0 11 0 11 0"/></g><path d="M8 8 20 66H80L92 8"/></svg>Lavar</span><span class="nao"><svg viewBox="0 0 100 74"><path d="M8 8 20 66H80L92 8M12 26q6-7 12.500 0t12.500 0 12.500 0 12.500 0 12.500 0 12.500 0"/><path class="risco" d="M14 72 88 2"/></svg>Lavar</span></span></label>
+        <label class="cuida"><input type="checkbox" name="passar" checked aria-label="Passar"><span class="gira" aria-hidden="true"><span class="sim"><svg viewBox="0 0 100 74"><path d="M8 62H90L82 26H46Q14 28 8 62ZM82 26 78 12H38"/><g class="bafo"><path d="M36 48v.1"/><path d="M52 48v.1"/><path d="M68 48v.1"/></g></svg>Passar</span><span class="nao"><svg viewBox="0 0 100 74"><path d="M8 62H90L82 26H46Q14 28 8 62ZM82 26 78 12H38"/><path class="risco" d="M14 72 88 2"/></svg>Passar</span></span></label>
+      </fieldset>
+      <label class="campo"><span>Bairro da coleta <small>(opcional)</small></span><input id="bairro" name="bairro" maxlength="60" autocomplete="address-level3" placeholder="Ex.: Vila Mariana"></label>
+      <div class="fim"><p class="msg" id="msg" aria-live="polite"></p><div><a class="zap" id="zap" target="_blank" rel="noopener" href="https://wa.me/5511964650141">Continuar no WhatsApp</a><p class="nota">Varal é um conceito da GuDev. Você decide se envia a mensagem.</p></div></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="fio" id="fio" aria-hidden="true"><svg><path/></svg><span class="letra">v</span><span class="letra">a</span><span class="letra">r</span><span class="letra">a</span><span class="letra">l</span></div>
+  <div class="rod"><span>Lavanderia fictícia. Site criado pela GuDev.</span><a href="https://wa.me/5511964650141?text=Oi%2C%20GuDev!%20Vi%20o%20site%20da%20Varal%20e%20quero%20um%20assim%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site assim</a><a href="#inicio">Voltar ao início</a></div>
+</footer>
+<script>addEventListener('load', () => setTimeout(() => { const s = document.createElement('script'); s.src = 'js/varal.js'; document.body.append(s); }, 60));</script>
+</body>
+</html>
