@@ -178,3 +178,6 @@ Pedido do Davi: "procura MCPs, estilos, objetos 3D, principalmente carros e roup
 
 ## Atualização de 24/12/2026
 Ferramentas testadas e reprovadas nesta data (Mediabunny, TSL, WebGPU, fontes de traço único, vozes em português, skills novas de vídeo): tudo no `23-O-QUE-SERVE-E-O-QUE-NAO-SERVE.md`. Nenhuma skill nova instalada.
+
+## Skills lidas em 24/12/2026 (nada instalado)
+`/jury` (não testada), `real-sound` (instalar no próximo vídeo), `reanimate`, `rea-video`. Pra ouvir vídeo: `gudev/ferramentas/ouvir_video.sh`. Detalhe em `gudev/aprendizados/pesquisa-profunda-2026-12-24.md`.

@@ -51,3 +51,6 @@ Pedido do Davi: navegar, achar ferramenta nova, **testar na prática** em site e
 - Awwwards e Codrops continuam bloqueados daqui.
 
 **Gasto:** nenhuma cópia do Profitize, nenhum crédito de Tripo ou Buzzy.
+
+## Segunda rodada (24/12/2026)
+Serve: `ouvir_video.sh` (transcreve vídeo), model-viewer (3D na mesa pela câmera), Tripo pra comida (verso inventado), Meu prato na mesa giratória. Não serve em site de cliente: `@imgly/background-removal` (licença). Tabela completa em `gudev/aprendizados/pesquisa-profunda-2026-12-24.md`.

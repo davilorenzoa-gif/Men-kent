@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prato na mesa · efeito GuDev</title>
+<meta name="description" content="O lanche em 3D: gire com o dedo e veja na sua mesa, em tamanho real. Hamburgueria fictícia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8EC5EE">
+<style>
+@font-face{font-family:Mona;src:url(fontes/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--ceu:#8EC5EE;--tinta:#24100A;--queijo:#FFC52E}
+html,body{height:100%;overflow:clip;overscroll-behavior:none}
+body{background:var(--ceu);color:var(--tinta);font:500 17px/1.4 Mona,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit;border:0;background:none;text-decoration:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{position:relative;height:100svh;overflow:clip;display:grid;grid-template-rows:1fr auto;isolation:isolate}
+.topo{align-self:start;padding:calc(env(safe-area-inset-top) + 18px) 20px 0;position:relative;z-index:2;pointer-events:none}
+.casa{font-weight:650}
+h1{font-weight:900;font-stretch:125%;font-size:clamp(46px,15.4vw,76px);line-height:.88;letter-spacing:-.045em;margin-top:14px}
+.desc{max-width:32ch;margin-top:12px}
+/* o 3D ocupa a tela toda por trás; os textos ficam em cima sem atrapalhar o dedo */
+.cena{position:absolute;inset:0;z-index:1}
+model-viewer,.cartaz{position:absolute;left:0;right:0;width:100%;top:24%;height:58%}
+model-viewer{--poster-color:transparent;--progress-bar-color:transparent;opacity:0;transition:opacity .35s;outline:none}
+model-viewer.pronto{opacity:1}
+.cartaz{object-fit:contain;transition:opacity .35s .1s;pointer-events:none}
+.pronto~.cartaz{opacity:0}
+.barra{position:relative;z-index:3;padding:0 12px calc(env(safe-area-inset-bottom) + 12px);display:grid;gap:8px}
+.medida{justify-self:center;font-weight:650;margin-bottom:4px}
+.mesa,.pedir{min-height:60px;border-radius:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;transition:transform .15s;white-space:nowrap}
+.mesa{background:var(--queijo)}
+.pedir{background:var(--tinta);color:#fff;justify-content:space-between}
+.pedir b{font-weight:900;font-stretch:125%;font-size:21px;font-variant-numeric:tabular-nums}
+.mesa:active,.pedir:active{transform:scale(.97)}
+.mesa svg{width:24px;height:24px;flex:none}
+dialog{border:0;padding:24px 22px calc(env(safe-area-inset-bottom) + 22px);margin:auto auto 0;width:100%;max-width:520px;border-radius:22px 22px 0 0;background:#fff;color:var(--tinta)}
+dialog[open]{animation:sobe .35s cubic-bezier(.2,.9,.25,1)}
+dialog::backdrop{background:#24100a99}
+@keyframes sobe{from{transform:translateY(100%)}}
+dialog h2{font-weight:900;font-stretch:115%;font-size:27px;line-height:1.05;letter-spacing:-.03em;margin-bottom:10px}
+dialog button{margin-top:18px;width:100%;min-height:54px;border-radius:14px;background:var(--tinta);color:#fff;font-weight:700}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .topo{padding:44px 56px 0;width:52vw}
+  h1{font-size:clamp(76px,9vw,168px);margin-top:12vh}
+  .desc{font-size:21px;margin-top:24px}
+  model-viewer,.cartaz{left:42%;width:58%;top:6%;height:88%}
+  .barra{padding:0 56px 48px;grid-template-columns:auto auto;justify-content:start}
+  .medida{position:absolute;right:29vw;transform:translateX(50%);bottom:40px}
+  .mesa,.pedir{min-width:250px}
+  dialog{margin:auto;border-radius:22px}
+}
+@media (max-height:640px) and (max-width:899px){h1{font-size:42px;margin-top:6px}.desc{margin-top:6px;font-size:15px}model-viewer,.cartaz{top:25%;height:48%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo"><p class="casa" id="casa"></p><h1 id="nome"></h1><p class="desc" id="desc"></p></div>
+  <div class="cena" id="cena"><img class="cartaz" id="cartaz" src="modelo/cartaz.webp" alt="" fetchpriority="high"></div>
+  <div class="barra">
+    <p class="medida" id="medida"></p>
+    <button class="mesa" id="mesa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 8l4 2.2v4L12 16.500l-4-2.300v-4z"/></svg>Ver na minha mesa</button>
+    <a class="pedir" id="pedir" target="_blank" rel="noopener"><span>Pedir no WhatsApp</span><b id="preco"></b></a>
+  </div>
+</main>
+<dialog id="aviso" aria-labelledby="ta"><h2 id="ta"></h2><p id="pa"></p><button data-fecha>Entendi</button></dialog>
+<script>
+/* ===== TROQUE AQUI ===== o tamanho real vem do modelo: preparar.py deixa o GLB com a largura certa em metros */
+const LANCHE = {casa:'Chapa', nome:'Duplo da chapa', desc:'Dois discos de carne, cheddar, picles e maionese da casa.', preco:34, largura:'12 cm de largura, tamanho real', modelo:'modelo/lanche.glb', luz:'modelo/luz.hdr', zap:'5511964650141'};
+/* ======================= */
+const $ = s => document.querySelector(s), L = LANCHE, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#casa').textContent = L.casa; $('#nome').textContent = L.nome; $('#desc').textContent = L.desc; $('#medida').textContent = L.largura; $('#preco').textContent = 'R$ ' + L.preco;
+$('#pedir').href = `https://wa.me/${L.zap}?text=` + encodeURIComponent(`Oi! Vi o ${L.nome} em 3D (teste da GuDev) e quero um cardápio assim.`);
+let mv, chegando;
+/* o motor 3D (300 KB) só vem depois da página pintada; até lá fica a foto do mesmo ângulo */
+function traz(){
+  return chegando ||= new Promise((ok, erro) => {
+    const s = document.createElement('script'); s.type = 'module'; s.src = 'lib/model-viewer.min.js'; s.onerror = erro;
+    s.onload = () => {
+      mv = document.createElement('model-viewer');
+      const a = {src:L.modelo, 'environment-image':L.luz, exposure:'1.9', 'camera-controls':'', 'touch-action':'pan-y', 'disable-pan':'', 'camera-orbit':'0deg 79deg 0.29m', 'min-camera-orbit':'auto 35deg 0.2m', 'max-camera-orbit':'auto 95deg 0.42m', 'field-of-view':'30deg', 'interaction-prompt':'none', 'shadow-intensity':'1.1', 'shadow-softness':'.7', 'interpolation-decay':'90',
+        ar:'', 'ar-modes':'webxr scene-viewer quick-look', 'ar-scale':'fixed', 'ar-placement':'floor', alt:`${L.nome} em 3D. Arraste para girar.`};
+      if (!calmo) { a['auto-rotate'] = ''; a['auto-rotate-delay'] = '900'; a['rotation-per-second'] = '18deg'; }
+      for (const k in a) mv.setAttribute(k, a[k]);
+      mv.innerHTML = '<span slot="ar-button"></span>';          // o botão é o nosso, na barra
+      mv.addEventListener('load', () => { mv.classList.add('pronto'); ok(mv); }, {once:true}); mv.addEventListener('error', e => { if (e.detail?.type === 'loadfailure') erro(e); });
+      mv.addEventListener('ar-status', e => { if (e.detail.status === 'failed') diz('Não abriu a câmera', 'Esse aparelho não conseguiu abrir a realidade aumentada. Aqui na tela dá pra girar e chegar perto do lanche.'); });
+      $('#cena').prepend(mv);
+    }; document.head.append(s);
+  });
+}
+function diz(t, p){ $('#ta').textContent = t; $('#pa').textContent = p; if (!$('#aviso').open) $('#aviso').showModal(); }
+$('#mesa').onclick = async () => {
+  if (!mv?.loaded) { $('#mesa').lastChild.textContent = 'Preparando...'; try { await traz(); } catch { diz('O 3D não carregou', 'Confira a internet e tente de novo.'); chegando = null; } $('#mesa').lastChild.textContent = 'Ver na minha mesa'; if (!mv?.canActivateAR) { if (mv) semAR(); } return; }   // a câmera só abre com toque direto: depois de carregar, o 2º toque abre
+  mv.canActivateAR ? mv.activateAR() : semAR();
+};
+const semAR = () => /Android|iPhone|iPad/i.test(navigator.userAgent)
+  ? diz('Abra no navegador do celular', 'O Instagram e alguns apps bloqueiam a câmera. Abra este link no Safari ou no Chrome e toque de novo.')
+  : diz('Abra no seu celular', 'A câmera que põe o lanche na mesa só funciona no celular. Mande este link pra você no WhatsApp e toque em "Ver na minha mesa".');
+document.addEventListener('click', e => { if (e.target.closest('[data-fecha]') || e.target.tagName === 'DIALOG') $('#aviso').close(); });
+addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => traz().catch(() => {}), {timeout:1500}));
+</script>
+</body>
+</html>

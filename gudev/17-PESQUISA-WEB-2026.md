@@ -428,3 +428,6 @@ Todo site, antes de "pronto", responde sim a estas 8 perguntas:
 - Rive × Lottie (fontes do fornecedor): https://rive.app/blog/rive-as-a-lottie-alternative · https://lottiefiles.com/blog/lottie-animations/lottiefiles-or-rive
 - Tendências (blogs de mercado, peso menor): https://webflow.com/blog/web-design-trends-2026 · https://www.figma.com/resource-library/web-design-trends/ · https://www.digidop.com/blog/5-web-design-trends-2025/index.md
 - Cursos: https://threejs-journey.com · https://simondev.teachable.com · https://lessons.wawasensei.dev/courses/react-three-fiber
+
+## Atualização 24/12/2026: o que virou padrão nos navegadores
+Animação presa à rolagem em CSS, transição entre páginas e anchor positioning já funcionam em Chrome, Safari e Firefox atuais (usar com reserva). `animation-trigger`, `corner-shape` e WebGPU ainda não. Lista em `gudev/aprendizados/pesquisa-profunda-2026-12-24.md`.

@@ -201,3 +201,7 @@ Os "onde" vêm do `CLAUDE.md`, do `03`, da `biblioteca-efeitos/` e do kit `react
 **Novos fora da lista (24/12/2026, `gudev/aprendizados/pesquisa-redes-2026-12-24.md`):**
 - ✅ *Mesa giratória* (cardápio que gira no dedo): `gudev/efeitos/mesa-giratoria/`. Restaurante, pizzaria, doceria.
 - ❌ *Prato que se monta e só no fim mostra preço e botão*; *roupa que troca na mesma pessoa*; *barra Dia 1 → Dia 10* (reforma, marcenaria).
+
+## Acrescentados em 24/12/2026
+- ✅ **Prato na mesa** (3D + realidade aumentada em tamanho real): `gudev/efeitos/prato-na-mesa/`.
+- ✅ **Meu prato** (a foto do visitante entra na mesa giratória): `gudev/efeitos/mesa-giratoria/`.
