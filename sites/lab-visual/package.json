@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@google/design.md": "0.5.0",
+    "@theatre/core": "0.7.2",
+    "stats-gl": "4.2.3",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "name": "lab-visual",
+  "private": true,
+  "scripts": {
+    "fontes": "node fontes.mjs",
+    "build": "esbuild movimento.js --bundle --minify --outfile=dist/movimento.js",
+    "test": "node fontes.mjs && design.md lint DESIGN.md && npm run build"
+  }
+}
