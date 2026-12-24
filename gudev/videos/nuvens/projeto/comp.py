@@ -46,7 +46,7 @@ for i in range(1,11):
     f=f'nuv/n{i}.exr'
     if not os.path.exists(f):continue
     a=np.nan_to_num(OpenEXR.File(f).channels()['RGBA'].pixels.astype('f4'));q=(a[...,3]>.04).astype('u1');n,lb,st,_=cv2.connectedComponentsWithStats(q);k=1+int(np.argmax(st[1:,4]));m=cv2.GaussianBlur(cv2.dilate((lb==k).astype('f4'),np.ones((9,9))),(0,0),3)[...,None];a=a*m
-    d=a[...,:3]-cv2.GaussianBlur(a[...,:3],(0,0),5);a[...,:3]=np.maximum(0,a[...,:3]+d*1.1);a*=borda(i)[...,None];SP.append(np.ascontiguousarray(a.astype('f4')))
+    d=a[...,:3]-cv2.GaussianBlur(a[...,:3],(0,0),5);a[...,:3]=np.maximum(0,a[...,:3]+d*1.1);h=np.maximum(a[...,3],1e-3);u=a[...,1]/h;a[...,1]=h*(u+.42*np.exp(-u/.30));a*=borda(i)[...,None];SP.append(np.ascontiguousarray(a.astype('f4')))
 R=np.random.default_rng(12);NV=[]                                             # x,y,z,tamanho,qual,espelho
 Z1=sb[-1]+70;z=1.
 while z<Z1:                                                                    # corredor: dos lados e embaixo, meio livre
