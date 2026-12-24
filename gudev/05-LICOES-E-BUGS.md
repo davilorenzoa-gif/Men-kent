@@ -705,3 +705,12 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 ## Avaliação do Codex (24/12/2026)
 - **Abertura de site não pode esconder o que se vende.** Na Respiga, a abertura "bater a linha" mostra só marca, fio e instrução por até uns 5 s (solta sozinha aos 4,2 s se ninguém puxar). Conferido no código: a crítica procede em parte. Em abertura nova: dizer o que é o negócio já na 1ª tela e soltar em até ~2 s.
 - **Vídeo de lista ("5 motivos", "comenta o número"):** o final precisa mostrar a lista numerada, porque ninguém lembra dos números; cada motivo tem que ser diferente do anterior; a solução não promete o que um site não faz.
+
+## Varal (24/12/2026): Tripo e tecido
+- **Foto → 3D no Tripo:** recortar a peça e pôr em fundo cinza claro antes de subir (sobra de fundo vira geometria); pintar a cor da marca **na foto**, a textura já nasce certa. Foto de roupa esticada sai ótima. Sai com ~1 milhão de faces: `sites/varal-claude/blender/tripo.py` reduz pra 5 mil, endireita e solta a textura (WebP 512, 7 a 25 KB).
+- **Tripo é malha parada:** o que dobra e torce continua simulado no Blender. Peça do Tripo balança no varal por shader e dobra na borda do cesto por conta na malha.
+- GLB com meshopt vem em números comprimidos: converter pra decimal (`getX`) antes de deformar.
+- Foto: Wikimedia e Openverse limitam em rajada; `images.unsplash.com/photo-<id>` abre daqui.
+- **Texto antes do 3D:** script grande entra depois do `load` (LCP caiu de 8,6 pra 1,8 s).
+- Material com `onBeforeCompile` e variações precisa de `customProgramCacheKey` diferente, senão todos saem iguais. Valor de shader que muda por cena tem que ser definido em **toda** cena, senão não volta ao subir.
+- Tecido dentro do tambor: parede de colisão grossa, senão atravessa.

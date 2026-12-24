@@ -33,3 +33,5 @@ Regras do avaliador: `AGENTS.md` (raiz). Alternativa na hora: `consultar_gpt` co
 > ESTRUTURA: site para [nome], [ramo] em [cidade]. Quem compra: [público]. O que a pessoa tem que fazer no site: [pedir, agendar, orçar]. Dados reais: [fotos, cardápio, horário, Instagram]. Siga o "Modo arquiteto" do AGENTS.md e abra um PR com o título "Estrutura: [nome]".
 
 O repo é público: nada de telefone pessoal, dado de cliente sem autorização ou finanças no pedido.
+
+**Primeira volta completa (24/12/2026):** estrutura do Codex (Varal 2, PR 326) → site do Claude (`sites/varal-claude/`, https://claude.ai/artifact/Y4UGpSekYPbCgvMjbuw4h7). A estrutura serviu de verdade: conceito, ordem das cenas e pedido foram aproveitados; o Claude trocou uma cena e refez arte, 3D e transições.
