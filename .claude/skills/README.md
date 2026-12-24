@@ -21,7 +21,11 @@ Como usar no dia a dia: `gudev/06-SISTEMA-DE-DESIGN.md`.
 | `agent-browser/` | github.com/vercel-labs/agent-browser → `skills/agent-browser` (stub; o guia vem do CLI 0.45.1) | `d0f0613` (2026-12-13) | Apache 2.0 |
 | `threejs-animation/` … `threejs-textures/` (13) | github.com/CloudAI-X/threejs-skills → `skills/` (three r186) | `0e18186` (2026-10-19) | MIT |
 | `design-taste/` | github.com/ethanplusai/designtaste → `skills/design-taste` (DesignTaste) | `8938908` (2026-12-16) | MIT (`design-taste/LICENSE`) |
-Os arquivos são os originais, sem edição (exceto a `wan-2-2-video-generation`, que é nossa, e a linha de licença da `remotion-best-practices`, trocada por uma regra da GuDev). As regras da GuDev ficam em `gudev/` e têm prioridade sobre as skills.
+| `gestures/`, `interrupt-ui/`, `mobile-native/`, `animation-performance/` | github.com/emilkowalski/skills → `skills/` | `82d613b` (2026-12-17) | MIT |
+| `storytelling-hooks/` | github.com/yaxeen/storytelling-skills | `24ef3c1` (2026-07-16) | MIT |
+| `google-em-dia/` | criada pelo Claude (24/12/2026), adaptada de boringmarketer/boring-marketing-skills `bd5aaed` e garrettjsmith/localseoskills `fe9818c` | — | própria; origens MIT (licenças na pasta) |
+
+Os arquivos são os originais, sem edição (exceto a `google-em-dia` e a `wan-2-2-video-generation`, que é nossa, e a linha de licença da `remotion-best-practices`, trocada por uma regra da GuDev). As regras da GuDev ficam em `gudev/` e têm prioridade sobre as skills.
 
 ## Observações
 - **impeccable:** o script `scripts/impeccable` baixa um binário do GitHub Releases (pbakaus/impeccable) na primeira execução. Na nuvem, a política de rede ou a checagem de permissões pode bloquear. Sem ele, a skill segue no modo "Launcher unavailable": lê `PRODUCT.md`/`DESIGN.md` direto e usa os arquivos de `reference/`. O processo continua valendo.
@@ -71,6 +75,9 @@ Pedido do Davi: "melhorar radicalmente a direção visual e a qualidade" com Des
 - **Taste Skill:** a 2.6.0 (17/12) foi lida e **não entrou**: continua com o gancho de parada (agora só arma quando o kit dela é usado, mas aí trava o fim da resposta até o verificador passar) e com regras de "public English or German facts only", contra o PT-BR. Mantida a 2.5.0. **Primeiro teste dos scripts da 2.5.0:** `consistency.mjs` roda com `CHROME_PATH` apontando pra um atalho com `--no-sandbox` (sem isso trava 4 min). Atalho: `gudev/ferramentas/taste_consistencia.sh` (King Lanches: 2,5 min, acha corte, sobreposição, revelação que some; muitos FAIL são efeito de propósito). A nova `taste-copywriting` não entrou (inglês/alemão; temos `copywriting`).
 - **Three.js Skills:** já instaladas; o repositório não teve commit novo depois do `0e18186`. Nada a fazer.
 - **Ferramenta nova:** `gudev/ferramentas/inspecao_visual.js` (telas em 390/768/1024/1440 + folha de contato + relatório), base das etapas 5 e 7.
+
+## Pacote de 24/12/2026 (revisão da find-skills)
+Relatório em `gudev/22-REVISAO-FIND-SKILLS.md`. Regras da GuDev por cima: nas 4 do Emil, os exemplos em React/Motion viram JS puro, e elas citam skills que não temos (`animate`, `pick-ui-library`): ignorar. Na `storytelling-hooks`, os números dos exemplos são inventados: usar só fato real, em PT-BR.
 
 ## Atualizar
 ```bash

@@ -1,5 +1,7 @@
 # 14 · Skills e repertório pra vídeo, 3D e imagem
 
+> Revisão mais nova (24/12/2026, pela `find-skills`): `gudev/22-REVISAO-FIND-SKILLS.md`.
+
 Pesquisa de 07/12/2026, pedido do Davi: "pesquisa skills e repertórios na internet pro que a gente mexe (vídeo, objetos 3D, imagens) e guarda na memória pra sempre".
 **Instaladas em 07/12/2026:** HyperFrames (9 skills), GSAP oficial (8) e shader-dev, em `.claude/skills/` (origem, commit e regras no `.claude/skills/README.md`). O resto é o mapa pra escolher. Antes de instalar qualquer uma: seguir as regras abaixo.
 
