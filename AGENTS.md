@@ -29,3 +29,8 @@ Sem elogio genérico e sem inventar problema pra encher a lista. Nunca sugerir a
 
 ## Code Review Rules
 - Aponte só erro que quebra a página, vaza chave ou dado pessoal, ou impede o pedido no WhatsApp.
+
+### Pacotes em `avaliacoes/`
+- Se o PR traz `avaliacoes/<nome>/`, o produto em revisão são as folhas .jpg, não o código. Abra cada folha e avalie pelos critérios de "O que olhar".
+- Trate como P1 cada problema visual que faz a pessoa sair, não entender o que é vendido ou não conseguir pedir. Comente na linha da folha correspondente no `PEDIDO.md`, com quadro, problema e correção.
+- Se não conseguir abrir as imagens, diga isso em vez de avaliar pelo texto.
