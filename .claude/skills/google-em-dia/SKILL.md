@@ -22,6 +22,7 @@ Antes de "melhorar", conferir o que derruba o perfil ou perde ligação:
 - Link do site apontando pra rede social: o Google não aceita. É gancho honesto pro site.
 - Botão que não abre, horário errado, feriado sem horário.
 - Edição sugerida parada: o dono tem 4 dias pra recusar.
+- Brinde, desconto ou chocolate em troca de avaliação: contra as regras do Google (viraliza no TikTok como dica). Mandar parar.
 
 ## 3. Ordem dos consertos
 1. Riscos. 2. **Categoria principal** (se os 3 primeiros usam uma e a loja outra, é o ponto nº 1). 3. Ritmo de avaliação e respostas. 4. WhatsApp, horário, fotos reais, serviços, descrição. 5. Posts.

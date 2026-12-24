@@ -747,3 +747,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **`overflow:hidden` ainda rola por dentro** quando um `<dialog>` abre ou algo ganha foco. Usar `overflow:clip`.
 - **Tela no notebook:** cena do Blender parada (2 imagens: tela apagada e tela acesa) + site gravado por homografia. A cor da tela pinta o teclado e parece filmado.
 - Na gravação quadro a quadro, animação pausada não termina sozinha: passar do fim pede `a.finish()`, senão o elemento fica preso na tela.
+
+### 3D pra câmera do celular (24/12/2026)
+- O GLB do Tripo vem com meshopt e o visualizador do Android pode não abrir: descomprimir com `gltf-transform dequantize`.
+- Modelo sai sem escala: gravar a medida real em metros (`prato-na-mesa/preparar.py`), senão o hambúrguer aparece com 1 metro.
+- O lado bonito do Tripo não é a frente: tirar 8 fotos em volta, girar o modelo e a luz juntos.
+- Preço com centavos estoura barra no 360: testar sempre com `45,90`, não só com `46`.

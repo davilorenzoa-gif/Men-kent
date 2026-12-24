@@ -72,3 +72,6 @@ Leva uns 15 minutos por perfil. Antes de salvar, mostre ao Davi o que vai mudar.
 - 1ª mensagem: print do perfil do próprio lead com o defeito circulado + texto curto. Prova na tela vale mais que descrição.
 - Priorizar negócio em que o dono atende o Zap (barbearia, oficina, comida pequena). Clínica com recepção/robô: pedir pra encaminhar ao responsável.
 - Desligar as mensagens temporárias do WhatsApp comercial.
+
+## Conselhos virais que não são pra copiar (24/12/2026)
+Pôr serviço no nome do perfil e dar brinde por avaliação: contra as regras do Google. Serve de assunto de post. Avisar o cliente que já faz isso antes de mexer no resto.

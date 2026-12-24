@@ -248,3 +248,6 @@ Cada vídeo tem que ter um motivo pra existir: a pessoa termina sabendo algo que
 
 ## 10. Quem assiste e quem compra (24/12/2026)
 Vídeo de site bonito atrai quem quer **fazer** site. Pra chegar no dono da loja, o tema que apareceu na busca foi **Google Meu Negócio mal configurado** (20,5 mil views, 811 salvamentos). Teste combinado: 6 posts em 3 semanas, 2 de cada tipo (loja com notebook, antes e depois fictício, defeito do Maps). Números e fontes em [pesquisa](aprendizados/pesquisa-redes-2026-12-24.md).
+
+## Medição de 24/12/2026: falar de cardápio
+"Cardápio digital" traz dono de restaurante pedindo preço (menuau: 495 comentários); "site" traz gente que quer vender site. Usar "cardápio" no gancho pra comida. Reels de teste: ver se a chave "Teste" aparece ao publicar. Números em `gudev/aprendizados/pesquisa-profunda-2026-12-24.md`.

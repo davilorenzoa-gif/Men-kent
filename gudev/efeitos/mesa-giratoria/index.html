@@ -73,6 +73,22 @@ dialog::backdrop{background:#0009}
 .zap[aria-disabled=true]{background:#1a0f0a1f;color:#1a0f0ab0;pointer-events:none}
 .aviso{font-size:14px;opacity:.75;margin-top:10px}
 
+/* testar com o prato do dono */
+.acoes{display:flex;gap:2px}
+#meu .corpo{padding:0 20px 4px;display:grid;gap:14px}
+.recorte{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto;border-radius:16px;overflow:hidden;background:#1a0f0a14;touch-action:none;cursor:grab}
+.recorte canvas{display:block;width:100%;height:100%}
+.recorte::after{content:"";position:absolute;inset:4%;border-radius:50%;box-shadow:0 0 0 400px #1a0f0ab8,inset 0 0 0 2px #fff7ea;pointer-events:none}
+.foto{display:grid;place-items:center;min-height:54px;border-radius:14px;border:2px solid #1a0f0a;font-weight:650;cursor:pointer;text-align:center}
+.foto:focus-within{outline:3px solid #1a0f0a;outline-offset:3px}
+.campos{display:grid;grid-template-columns:1fr 104px;gap:10px}
+.campos label{font-size:15px;font-weight:600;min-width:0}.campos .todo{grid-column:1/-1}
+.campos input{display:block;width:100%;min-height:50px;margin-top:4px;padding:0 14px;border:1.5px solid #1a0f0a80;border-radius:12px;background:#fff;color:inherit;font:500 17px "Instrument Sans",system-ui,sans-serif}
+#meu input[type=range]{width:100%;height:32px;accent-color:#1a0f0a}
+#poe{width:100%;color:#fff7ea;background:#1a0f0a}
+#poe:disabled{background:#1a0f0a1f;color:#1a0f0ab0;cursor:default}
+[hidden]{display:none!important}
+
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   .topo{padding:28px 48px 0;right:auto;gap:28px}.marca{font-size:26px}
   .texto{left:48px;right:auto;width:min(41vw,680px);top:50%;transform:translateY(-62%)}
@@ -81,13 +97,14 @@ dialog::backdrop{background:#0009}
   .barra{left:48px;right:auto;bottom:48px;width:min(41vw,560px)}
   dialog{margin:auto;border-radius:20px}
 }
+@media (max-width:420px){.barra{left:10px;right:10px;gap:6px}.por{padding:0 12px;gap:8px}.por b{font-size:21px}.ver{padding:0 12px}.topo{padding-left:16px;padding-right:16px}.acoes{gap:12px}.modo{white-space:nowrap;font-size:15px}.marca{font-size:18px}}
 @media (max-height:640px) and (max-width:899px){.nome{font-size:34px}.texto{top:60px}.desc{min-height:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="palco" id="palco">
-  <div class="topo"><div class="marca">Meia-Volta</div><button class="modo" id="abreLista">Ver em lista</button></div>
+  <div class="topo"><div class="marca" id="marca">Meia-Volta</div><div class="acoes"><button class="modo" id="abreMeu" hidden>Meu prato</button><button class="modo" id="abreLista">Ver em lista</button></div></div>
   <h1 class="sr">Cardápio do Meia-Volta</h1>
   <div class="giro" id="giro" tabindex="0" role="slider" aria-label="Mesa de pratos. Use as setas para girar." aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"></div>
   <div class="texto" aria-live="polite"><h2 class="nome" id="nome"></h2><p class="desc" id="desc"></p></div>
@@ -97,11 +114,28 @@ dialog::backdrop{background:#0009}
   </div>
 </main>
 <dialog id="lista" aria-labelledby="tl"><div class="cab"><h2 id="tl">Cardápio</h2><button class="fecha" data-fecha>Fechar</button></div><ul class="itens" id="itensLista"></ul><div class="pe"><p class="aviso" style="display:block;font-weight:500">Restaurante fictício. Pratos, preços e fotos são de exemplo.</p></div></dialog>
-<dialog id="pedido" aria-labelledby="tp"><div class="cab"><h2 id="tp">Seu pedido</h2><button class="fecha" data-fecha>Fechar</button></div><ul class="itens" id="itensPedido"></ul><div class="pe"><p><span>Total</span><span id="total">R$ 0</span></p><a class="zap" id="zap" target="_blank" rel="noopener">Mandar no WhatsApp</a><div class="aviso">Restaurante fictício: a mensagem vai pra GuDev.</div></div></dialog>
+<dialog id="pedido" aria-labelledby="tp"><div class="cab"><h2 id="tp">Seu pedido</h2><button class="fecha" data-fecha>Fechar</button></div><ul class="itens" id="itensPedido"></ul><div class="pe"><p><span>Total</span><span id="total">R$ 0</span></p><a class="zap" id="zap" target="_blank" rel="noopener">Mandar no WhatsApp</a><div class="aviso">Isto é um teste: a mensagem vai pra GuDev.</div></div></dialog>
+
+<dialog id="meu" aria-labelledby="tm"><div class="cab"><h2 id="tm">Ponha o seu prato</h2><button class="fecha" data-fecha>Fechar</button></div>
+  <form class="corpo" id="form">
+    <div class="recorte" id="recorte" hidden><canvas id="cv" width="600" height="600"></canvas></div>
+    <label id="lz" hidden><span class="sr">Tamanho do prato no círculo</span><input type="range" id="zoom" min="0" max="100" value="50"></label>
+    <p id="dica" role="status">Tire a foto de cima, perto da janela e sem flash. A gente acha o prato sozinho.</p>
+    <label class="foto"><span id="tf">Escolher foto do prato</span><input class="sr" type="file" id="arq" accept="image/*"></label>
+    <div class="campos">
+      <label>Nome do prato<input id="mNome" maxlength="28" autocomplete="off" placeholder="Parmegiana"></label>
+      <label>Preço<input id="mPreco" inputmode="decimal" maxlength="9" autocomplete="off" placeholder="45"></label>
+      <label class="todo">Nome da casa<input id="mCasa" maxlength="20" autocomplete="off" placeholder="Opcional"></label>
+    </div>
+    <button class="zap" id="poe" disabled>Pôr na mesa</button>
+    <p class="aviso" style="margin:0 0 18px">A foto fica no seu aparelho. Nada é enviado nem salvo.</p>
+  </form>
+</dialog>
 
 <script>
 /* ===== TROQUE AQUI ===== foto do prato vista de cima, em círculo e sem fundo (860x860) */
-const ZAP = '5511964650141', CASA = 'Meia-Volta';
+const ZAP = '5511964650141'; let CASA = 'Meia-Volta';
+const TESTE = true;   // botão "Meu prato": o dono testa com a foto dele. No site do cliente, pôr false
 const PRATOS = [
   {id:'frango',     nome:'Frango na brasa',        desc:'Meio frango com folhas, tomate e cebola roxa.', preco:46, fundo:'#F2B632', tinta:'#2A120A'},
   {id:'mexilhao',   nome:'Linguine com mexilhão',  desc:'Mexilhão na casca, cebolinha e lascas de queijo.', preco:62, fundo:'#17408F', tinta:'#FFF7EA'},
@@ -111,11 +145,13 @@ const PRATOS = [
   {id:'frutas',     nome:'Frutas com romã',        desc:'Kiwi, laranja, banana e romã. Pra dividir.', preco:22, fundo:'#7D1B3A', tinta:'#FFF7EA'},
 ];
 /* ======================= */
+PRATOS.forEach(p => p.src = `img/${p.id}.webp`);
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const $ = s => document.querySelector(s), N = PRATOS.length, PASSO = 360 / N, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const giro = $('#giro'), el = (c, t='div') => { const e = document.createElement(t); e.className = c; giro.append(e); return e; };
 const sombraMesa = el('sombra-mesa'), mesa = el('mesa'), soms = PRATOS.map(() => el('som')), luz = el('luz');
-const pratos = PRATOS.map(p => { const e = el('prato'); e.innerHTML = `<img src="img/${p.id}.webp" alt="" width="860" height="860" draggable="false">`; return e; });
-const real = v => 'R$ ' + v;
+const pratos = PRATOS.map(p => { const e = el('prato'); e.innerHTML = `<img src="${p.src}" alt="" width="860" height="860" draggable="false">`; return e; });
+const real = v => 'R$ ' + (Number.isInteger(v) ? v : v.toFixed(2).replace('.', ','));
 
 let G = {}, rot = 0, vel = 0, alvo = 0, solto = true, atual = -1, extra = 0, extraV = 0;
 function mede(){
@@ -154,7 +190,7 @@ function troca(i){
   document.documentElement.style.setProperty('--fundo', p.fundo); document.documentElement.style.setProperty('--tinta', p.tinta);
   $('meta[name=theme-color]').content = p.fundo;
   giro.setAttribute('aria-valuenow', i + 1); giro.setAttribute('aria-valuetext', `${p.nome}, ${real(p.preco)}`);
-  pa = p.preco; $('#por').setAttribute('aria-label', `Pôr ${p.nome} no pedido, ${real(p.preco)}`);
+  pa = p.preco; $('#por span').textContent = p.preco % 1 && innerWidth < 400 ? 'Pôr' : 'Pôr no pedido'; $('#por').setAttribute('aria-label', `Pôr ${p.nome} no pedido, ${real(p.preco)}`);
   if (calmo) { pv = pa; $('#preco').textContent = real(pa); }
   if (!prim && navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(8);
 }
@@ -170,7 +206,7 @@ function passo(t){
   extraV += (-260 * extra - 16 * extraV) * dt; extra += extraV * dt;
   if (Math.abs(extra) + Math.abs(extraV) > .002) mexe = true; else extra = extraV = 0;
   if (Math.abs(pa - pv) > .4) { pv += (pa - pv) * Math.min(1, dt * 13); mexe = true; } else pv = pa;
-  $('#preco').textContent = real(Math.round(pv));
+  $('#preco').textContent = real(pv === pa ? pa : Math.round(pv));
   desenha(); if (mexe) requestAnimationFrame(passo); else ligado = 0;
 }
 function vai(n){ alvo = Math.round(alvo / PASSO) * PASSO - n * PASSO; if (calmo) { rot = alvo; vel = 0; } liga(); }
@@ -202,14 +238,14 @@ giro.addEventListener('keydown', e => { const k = {ArrowRight:1, ArrowDown:1, Ar
 /* pedido */
 const ped = {}; let conta = () => Object.values(ped).reduce((a, b) => a + b, 0);
 function mexePedido(id, d){ ped[id] = Math.max(0, (ped[id] || 0) + d); if (!ped[id]) delete ped[id]; pinta(); }
-const linha = (p, pedido) => `<li><img src="img/${p.id}.webp" alt="" width="60" height="60"><div><strong>${p.nome}</strong><small>${pedido ? real(p.preco * ped[p.id]) : p.desc + ' <b>' + real(p.preco) + '</b>'}</small></div><div class="qtd"><button data-id="${p.id}" data-d="-1" aria-label="Tirar um ${p.nome}">−</button><span>${ped[p.id] || 0}</span><button data-id="${p.id}" data-d="1" aria-label="Pôr mais um ${p.nome}">+</button></div></li>`;
+const linha = (p, pedido) => `<li><img src="${p.src}" alt="" width="60" height="60"><div><strong>${esc(p.nome)}</strong><small>${pedido ? real(p.preco * ped[p.id]) : esc(p.desc) + ' <b>' + real(p.preco) + '</b>'}</small></div><div class="qtd"><button data-id="${p.id}" data-d="-1" aria-label="Tirar um ${esc(p.nome)}">−</button><span>${ped[p.id] || 0}</span><button data-id="${p.id}" data-d="1" aria-label="Pôr mais um ${esc(p.nome)}">+</button></div></li>`;
 function pinta(){
   const foco = document.activeElement?.dataset, tem = PRATOS.filter(p => ped[p.id]), tot = tem.reduce((s, p) => s + p.preco * ped[p.id], 0);
   $('#n').textContent = conta(); $('#ver').setAttribute('aria-label', `Ver pedido, ${conta()} itens`);
   $('#itensLista').innerHTML = PRATOS.map(p => linha(p)).join('');
   $('#itensPedido').innerHTML = tem.length ? tem.map(p => linha(p, 1)).join('') : '<li style="display:block">Nada aqui ainda. Gire a mesa e escolha o primeiro prato.</li>';
   $('#total').textContent = real(tot); const z = $('#zap'); z.setAttribute('aria-disabled', !tem.length);
-  if (tem.length) z.href = `https://wa.me/${ZAP}?text=` + encodeURIComponent(`Oi! Vi o cardápio do ${CASA} (teste da GuDev).\n\n` + tem.map(p => `${ped[p.id]}x ${p.nome}: ${real(p.preco * ped[p.id])}`).join('\n') + `\n\nTotal: ${real(tot)}`); else z.removeAttribute('href');
+  if (tem.length) z.href = `https://wa.me/${ZAP}?text=` + encodeURIComponent((PRATOS.some(p => p.meu) ? `Oi! Testei a mesa que gira com o prato da minha casa (${CASA}) e quero saber como fica o meu cardápio.\n\nMeu teste:\n` : `Oi! Vi o cardápio do ${CASA} (teste da GuDev).\n\n`) + tem.map(p => `${ped[p.id]}x ${p.nome}: ${real(p.preco * ped[p.id])}`).join('\n') + `\n\nTotal: ${real(tot)}`); else z.removeAttribute('href');
   if (foco?.id) document.querySelector(`dialog[open] [data-id="${foco.id}"][data-d="${foco.d}"]`)?.focus();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) mexePedido(b.dataset.id, +b.dataset.d); if (e.target.closest('[data-fecha]') || e.target.tagName === 'DIALOG') e.target.closest('dialog').close(); });
@@ -218,10 +254,71 @@ $('#por').onclick = () => {
   const i = atual, p = PRATOS[i]; mexePedido(p.id, 1); extraV = -1.4; liga();
   if (calmo) return;
   const a = pratos[i].getBoundingClientRect(), b = $('#ver').getBoundingClientRect(), v = document.createElement('img');
-  v.src = `img/${p.id}.webp`; v.className = 'voa'; v.style.width = v.style.height = G.P + 'px'; document.body.append(v);
+  v.src = p.src; v.className = 'voa'; v.style.width = v.style.height = G.P + 'px'; document.body.append(v);
   const x0 = a.left + a.width/2 - G.P/2, y0 = a.top + a.height/2 - G.P/2, x1 = b.left + b.width/2 - G.P/2, y1 = b.top + b.height/2 - G.P/2;
   v.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`}, {transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1) - 30}px) scale(.55) rotate(120deg)`, offset:.5, easing:'cubic-bezier(.5,0,.9,.6)'}, {transform:`translate(${x1}px,${y1}px) scale(.08) rotate(260deg)`}], {duration:560, easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish = () => { v.remove(); const q = $('#ver'); q.classList.remove('bate'); void q.offsetWidth; q.classList.add('bate'); };
 };
+
+/* ===== o prato do dono: tudo no aparelho, sem IA e sem servidor ===== */
+let foto = null, cx = 0, cy = 0, raio = 1, vez = 0;            // centro e raio do prato, em px da foto
+const cv = $('#cv'), c2 = cv.getContext('2d'), FOLGA = .46;     // o círculo ocupa 92% do quadro
+function achaPrato(img){                                       // votação: a borda do prato aponta pro centro dele
+  const k = 200 / Math.max(img.width, img.height), w = Math.round(img.width * k), h = Math.round(img.height * k), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', {willReadFrequently:true}); x.filter = 'blur(1.5px)'; x.drawImage(img, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data, g = new Float32Array(w * h), m = Math.min(w, h), r0 = m * .24 | 0, r1 = m * .62 | 0, bordas = [];
+  for (let i = 0; i < w * h; i++) g[i] = d[i*4] * .3 + d[i*4+1] * .59 + d[i*4+2] * .11;
+  for (let y = 1; y < h - 1; y++) for (let X = 1; X < w - 1; X++) { const i = y * w + X, gx = g[i+1] - g[i-1], gy = g[i+w] - g[i-w], f = Math.hypot(gx, gy); if (f > 14) bordas.push([X, y, gx / f, gy / f, Math.min(f, 60)]); }
+  const v = new Float32Array(w * h);
+  for (const [X, y, a, b, f] of bordas) for (const s of [1, -1]) for (let r = r0; r < r1; r++) { const p = X + s * a * r | 0, q = y + s * b * r | 0; if (p >= 0 && q >= 0 && p < w && q < h) v[q * w + p] += f / r; }
+  let melhor = null;
+  const topo = []; for (let y = 2; y < h - 2; y += 2) for (let X = 2; X < w - 2; X += 2) { let s = 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) s += v[(y + b) * w + X + a]; topo.push([s, X, y]); }
+  topo.sort((a, b) => b[0] - a[0]);
+  for (const [, X, y] of topo.slice(0, 40)) {                   // pra cada centro bom, qual raio tem a volta mais completa?
+    const setores = Array.from({length:r1 + 1}, () => new Float32Array(36));
+    for (const [a, b, gx, gy, f] of bordas) { const dx = a - X, dy = b - y, r = Math.hypot(dx, dy); if (r < r0 || r > r1) continue; if (Math.abs(dx * gx + dy * gy) / r < .9) continue; const s = ((Math.atan2(dy, dx) / Math.PI + 1) * 18 | 0) % 36, q = Math.round(r); setores[q][s] = Math.max(setores[q][s], f); }
+    for (let r = r0 + 1; r < r1; r++) { let n = 0; for (let s = 0; s < 36; s++) n += Math.min(1, Math.max(setores[r-1][s], setores[r][s], setores[r+1][s]) / 26); const nota = n / 36 * (1 + .45 * r / r1); if (!melhor || nota > melhor.nota) melhor = {nota, volta:n / 36, x:X / k, y:y / k, r:r / k}; }
+  }
+  return melhor && melhor.volta > .42 ? melhor : null;
+}
+function recorta(ctx, lado, meio){ const e = lado * meio / raio; ctx.clearRect(0, 0, lado, lado); ctx.drawImage(foto, lado / 2 - cx * e, lado / 2 - cy * e, foto.width * e, foto.height * e); }
+const LIM = () => { const m = Math.max(foto.width, foto.height); return [m * .1, m * .75]; };
+function mostra(){
+  const [a, b] = LIM(); raio = Math.max(a, Math.min(b, raio)); cx = Math.max(0, Math.min(foto.width, cx)); cy = Math.max(0, Math.min(foto.height, cy));
+  recorta(c2, 600, FOLGA); $('#zoom').value = 100 * (1 - Math.log(raio / a) / Math.log(b / a));
+}
+$('#arq').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  try { const b = await createImageBitmap(f, {imageOrientation:'from-image'}), k = Math.min(1, 1800 / Math.max(b.width, b.height)); foto = document.createElement('canvas'); foto.width = b.width * k; foto.height = b.height * k; foto.getContext('2d').drawImage(b, 0, 0, foto.width, foto.height); b.close?.(); }
+  catch { $('#dica').textContent = 'Não deu pra abrir essa foto. Tente um JPG ou um print dela.'; return; }
+  const p = achaPrato(foto); cx = p ? p.x : foto.width / 2; cy = p ? p.y : foto.height / 2; raio = p ? p.r : Math.min(foto.width, foto.height) * .46;
+  $('#recorte').hidden = $('#lz').hidden = false; $('#poe').disabled = false; $('#tf').textContent = 'Trocar a foto';
+  $('#dica').textContent = p ? 'Achei o prato. Se precisar, arraste e ajuste o tamanho.' : 'Arraste e ajuste o tamanho até o prato encher o círculo.'; mostra();
+};
+$('#zoom').oninput = e => { const [a, b] = LIM(); raio = a * Math.pow(b / a, 1 - e.target.value / 100); mostra(); };
+{ const q = $('#recorte'), d = new Map(); let sep = 0;
+  q.onpointerdown = e => { q.setPointerCapture(e.pointerId); d.set(e.pointerId, [e.clientX, e.clientY]); sep = 0; };
+  q.onpointermove = e => { const a = d.get(e.pointerId); if (!a) return; const e1 = q.clientWidth * FOLGA / raio; cx -= (e.clientX - a[0]) / e1 / d.size; cy -= (e.clientY - a[1]) / e1 / d.size; d.set(e.pointerId, [e.clientX, e.clientY]);
+    if (d.size === 2) { const [m, n] = [...d.values()], s = Math.hypot(m[0] - n[0], m[1] - n[1]); if (sep) raio *= sep / s; sep = s; } mostra(); };
+  q.onpointerup = q.onpointercancel = e => { d.delete(e.pointerId); sep = 0; };
+  q.addEventListener('wheel', e => { e.preventDefault(); raio *= Math.exp(e.deltaY * .0015); mostra(); }, {passive:false}); }
+function matizDaComida(ctx, L){                                // cor média da comida, pra escolher o fundo que mais contrasta
+  const d = ctx.getImageData(0, 0, L, L).data; let x = 0, y = 0; for (let i = 0; i < d.length; i += 4 * 97) { if (d[i+3] < 200) continue; const a = d[i] - (d[i+1] + d[i+2]) / 2, b = (d[i+1] - d[i+2]) * .866, f = Math.hypot(a, b); if (f > 25) { x += a; y += b; } } return Math.atan2(y, x);
+}
+const TONS = [['#17408F','#FFF7EA'],['#1B6B45','#FFF7EA'],['#7D1B3A','#FFF7EA'],['#BFD3F2','#14224A'],['#F2B632','#2A120A'],['#BF2E1C','#FFF7EA']].map(([fundo, tinta]) => { const n = parseInt(fundo.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return {fundo, tinta, h:Math.atan2((g - b) * .866, r - (g + b) / 2)}; });
+$('#form').onsubmit = async e => {
+  e.preventDefault(); if (!foto) return;
+  const L = 860, c = document.createElement('canvas'); c.width = c.height = L; const x = c.getContext('2d');
+  recorta(x, L, .5); x.globalCompositeOperation = 'destination-in'; const gr = x.createRadialGradient(L/2, L/2, L/2 - 5, L/2, L/2, L/2 - 1); gr.addColorStop(0, '#000'); gr.addColorStop(1, '#0000'); x.fillStyle = gr; x.fillRect(0, 0, L, L);
+  const hc = matizDaComida(x, L), blob = await new Promise(o => c.toBlob(o, 'image/webp', .9)), i = vez++ % N, p = PRATOS[i], usados = PRATOS.filter(q => q.meu && q !== p).map(q => q.fundo);
+  const longe = t => Math.abs(Math.atan2(Math.sin(t.h - hc), Math.cos(t.h - hc))), tom = [...TONS].sort((a, b) => longe(b) - longe(a)).find(t => !usados.includes(t.fundo)) || TONS[0];
+  if (p.meu) URL.revokeObjectURL(p.src);
+  Object.assign(p, {meu:true, src:URL.createObjectURL(blob), nome:$('#mNome').value.trim() || 'Seu prato', desc:'Foto enviada por você, direto do celular.', preco:+($('#mPreco').value.match(/\d+(?:[.,]\d{1,2})?/)?.[0] || '0').replace(',', '.'), fundo:tom.fundo, tinta:tom.tinta});
+  delete ped[p.id]; pratos[i].firstChild.src = p.src; await pratos[i].firstChild.decode().catch(() => {});
+  const casa = $('#mCasa').value.trim(); if (casa) { CASA = casa; $('#marca').textContent = casa; }
+  $('#meu').close(); pinta(); foto = null; $('#mNome').value = $('#mPreco').value = ''; $('#recorte').hidden = $('#lz').hidden = true; $('#poe').disabled = true; $('#tf').textContent = 'Escolher foto do prato'; $('#dica').textContent = `Prato ${vez} na mesa. Quer pôr mais um?`;
+  atual = -1; alvo = Math.round((rot - dist(i)) / PASSO) * PASSO; if (calmo) { rot = alvo; vel = 0; desenha(); } else { rot = alvo + 200; vel = -200; liga(); }   // o prato novo chega girando
+};
+$('#abreMeu').hidden = !TESTE; $('#abreMeu').onclick = () => $('#meu').showModal();
 addEventListener('resize', mede); pinta(); mede();
 if (!calmo) { rot = 150; vel = -260; alvo = 0; liga(); }       // a mesa chega girando e para no primeiro prato
 </script>
