@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GuDev | Teste de câmera</title>
+<style>
+body{background:#e3f4ff;color:#102657;font:18px system-ui;margin:0}
+main{margin:100px auto 40px;width:min(90%,600px)}
+canvas,input{display:block;width:100%;margin:18px auto}
+canvas{aspect-ratio:1}
+input{accent-color:#143ebb;min-height:44px}
+</style>
+<main>
+<h1>Teste de câmera</h1>
+<p>Arraste para atravessar o aro e volte ao início. Compare a fluidez com o painel de desempenho.</p>
+<canvas aria-label="Aro azul e esfera laranja"></canvas>
+<label>Posição da câmera <output>0%</output><input type="range" min="0" max="100" value="0"></label>
+<p id="status">Execute npm run build antes de abrir este arquivo.</p>
+</main>
+<script src="dist/movimento.js"></script>
+</html>
