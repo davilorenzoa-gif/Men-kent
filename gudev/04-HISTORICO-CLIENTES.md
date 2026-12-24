@@ -303,3 +303,6 @@ Achado na pesquisa de prospecção de 15/12 (sem site). Hamburgueria artesanal n
 
 ## Gás Nobre · letreiros de neon · conceito (24/12/2026) · nunca case
 `sites/gas-nobre/`. Oficina fictícia: letreiro que acende na cordinha, tubo dobrado no fogo pela rolagem, corredor dos 5 gases na chuva e o visitante que escreve o próprio nome e baixa o vídeo. Serve de base pra comunicação visual, bar, barbearia e como **isca de prospecção com o nome do lead** (`?nome=`).
+
+## Noite Feliz · cartão de Natal da GuDev (24/12/2026)
+Não é cliente. `sites/natal/`: cada nota da música é um site nosso, que no fim vira enfeite da árvore. `cartao-arquivo-unico.html` + `?para=Nome` serve pra desejar Feliz Natal a quem já conversa com a GuDev (nunca disparo). A versão com os 78 é só interna.

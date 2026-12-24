@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feliz Natal · GuDev</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2019">
+<style>
+@font-face{font-family:Bric;src:url(fonts/bricolage-var.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:block}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#0b2019}
+body{color:#f6efe2;font:500 17px/1.4 Bric,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ff5b0a;outline-offset:3px}
+.cam{position:fixed;left:0;right:0;pointer-events:none;transition:opacity .7s;opacity:0;visibility:hidden}
+.cam button{pointer-events:auto}
+[data-fase=capa] #capa,[data-fase=voo] #hud.on,[data-fase=arvore]:not(.ficha) #fim,.ficha #ficha{opacity:1;visibility:visible}
+#capa{bottom:calc(env(safe-area-inset-bottom) + 9vh);text-align:center;padding:0 24px;transition-duration:.35s}
+#capa p{font-size:clamp(25px,7vw,38px);line-height:1.1;font-weight:650;letter-spacing:-.02em;text-wrap:balance;margin-bottom:26px}
+.cheio{background:#ff5b0a;color:#1d0a00;font-weight:700;min-height:58px;padding:0 32px;border-radius:16px;font-size:18px;transition:transform .15s,opacity .4s}
+.cheio:active{transform:scale(.96)}
+body:not(.pronto) .cheio{opacity:.45;pointer-events:none}
+#hud{bottom:0;padding:120px 22px calc(env(safe-area-inset-bottom) + 26px);background:linear-gradient(#0b201900,#0b2019d9 62%);transition-duration:.3s}
+#dia{font-size:clamp(68px,21vw,132px);line-height:.86;font-weight:800;font-stretch:75%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#nome{font-size:clamp(20px,5.6vw,30px);font-weight:600;margin-top:10px;white-space:nowrap}
+#fim,#ficha{bottom:0;text-align:center;padding:90px 20px calc(env(safe-area-inset-bottom) + 20px);background:linear-gradient(#0b201900,#0b2019e6 45%)}
+#tit{font-size:clamp(40px,11.6vw,64px);line-height:.95;font-weight:800;font-stretch:80%;letter-spacing:-.018em;text-wrap:balance}
+#sub{margin:12px auto 10px;max-width:34ch;text-wrap:balance}
+.linha{display:flex;justify-content:center;gap:8px}
+.linha button{min-height:48px;padding:0 16px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:#ff5b0a}
+#fn{font-size:clamp(34px,9vw,54px);line-height:1;font-weight:800;font-stretch:80%;letter-spacing:-.015em}
+#fd{margin-bottom:6px;font-weight:600}
+#ficha{padding-bottom:calc(env(safe-area-inset-bottom) + 34px);background:none}
+@media (min-aspect-ratio:21/20){
+ #hud{padding:120px 5vw 5vh;right:35vw;background:none}
+ #fim,#ficha{text-align:left;right:auto;left:5vw;width:min(44vw,720px);bottom:auto;top:50%;transform:translateY(-50%);padding:0;background:none}
+ #tit,#fn{font-size:clamp(52px,7.4vw,124px)}
+ #sub{margin:18px 0 14px;font-size:20px}.linha{justify-content:flex-start;margin-left:-16px}
+}
+.filme button{display:none}.filme .cam{transition:none}.filme #fim,.filme #hud{padding-bottom:14vh}
+@media (prefers-reduced-motion:reduce){.cam{transition:none}}
+</style>
+</head>
+<body data-fase="capa">
+<canvas id="c" aria-label="Árvore de Natal feita com os sites da GuDev. Arraste para girar, toque em um site para ver de perto."></canvas>
+<div class="cam" id="capa"><p id="oi"></p><button class="cheio" id="corda">Dar corda</button></div>
+<div class="cam" id="hud" aria-hidden="true"><div id="dia"></div><div id="nome"></div></div>
+<div class="cam" id="fim"><h1 id="tit"></h1><p id="sub"></p><div class="linha"><button id="denovo">Tocar de novo</button><button id="som">Tirar o som</button></div></div>
+<div class="cam" id="ficha" aria-live="polite"><p id="fd"></p><p id="fn"></p></div>
+<script src="js/dados.js"></script>
+<script src="js/natal.js"></script>
+</body>
+</html>
