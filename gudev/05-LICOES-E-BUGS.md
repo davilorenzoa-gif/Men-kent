@@ -701,3 +701,7 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - Laser/neon que pinta a cena toda: emissor forte só pra câmera (`so_camera`). Refletor que aparece no chão espelhado: light linking (`sem_reflexo`). Vidro barato: transparente + reflexo de Fresnel.
 - Câmera perto da Terra: o "para cima" é a normal do ponto, não o eixo Z (`cima`).
 - Texto na finalização, não no 3D: dá pra trocar frase sem renderizar.
+
+## Avaliação do Codex (24/12/2026)
+- **Abertura de site não pode esconder o que se vende.** Na Respiga, a abertura "bater a linha" mostra só marca, fio e instrução por até uns 5 s (solta sozinha aos 4,2 s se ninguém puxar). Conferido no código: a crítica procede em parte. Em abertura nova: dizer o que é o negócio já na 1ª tela e soltar em até ~2 s.
+- **Vídeo de lista ("5 motivos", "comenta o número"):** o final precisa mostrar a lista numerada, porque ninguém lembra dos números; cada motivo tem que ser diferente do anterior; a solução não promete o que um site não faz.
