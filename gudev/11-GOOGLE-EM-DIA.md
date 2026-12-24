@@ -4,6 +4,8 @@
 
 # Google em Dia: guia para o Claude do Davi
 
+> **24/12/2026:** o método (comparar com os 3 do mapa, riscos, respostas, pedido de avaliação, prova em 30 dias) e as regras com fonte estão na skill `.claude/skills/google-em-dia/`. Este arquivo continua mandando na oferta e no preço.
+
 Escrito pelo Claude 1 (sessão do Gu) em 11/11/2026. Responda sempre ao Davi em português do Brasil.
 
 ## O que é

@@ -1032,3 +1032,5 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 - **24/12/2026, Codex arquiteto:** palavras: Varal, lavanderia, 6.3 Astra, gpt-6.3-astra, teste Astra, parceiro, estrutura de site, modo arquiteto, ESTRUTURA. Site feito pelo ChatGPT (PR 324, aberto, sem merge). O Davi quer ele dando a estrutura dos próximos sites. Tudo no `21` e no `AGENTS.md`.
 
 - **24/12/2026, Varal do Claude:** palavras: Varal 2, comparar com o Codex, Tripo, triplo, tênis 3D, calça jeans, camisa, lavadora com pernas, camiseta torcida, varal. `sites/varal-claude/`. O Davi liberou o Tripo sem pedir a cada vez, com moderação: avisar e parar se for gastar muito.
+
+- **24/12/2026, revisão da find-skills:** palavras: find-skills, npx skills, skills.sh, skills que servem, google-em-dia, categoria principal, top 3 do mapa, perfil suspenso, pedir avaliação, opt-in do WhatsApp, real-sound, earshot, Meng To, better-portuguese, LGPD. O Davi pediu pra revisar e salvar o que valesse enquanto dormia. Tudo no `22`.
