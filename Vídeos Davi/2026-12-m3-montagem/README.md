@@ -13,6 +13,8 @@ O Davi achou a 2.0 melhor, mas "muito tremida", e pediu "exatamente igual do ví
 - Cor natural fria: céu branco, preto fundo, vermelho vivo. Som: só a música.
 - Clipe `f/W`: só trechos contínuos, com o caminho da câmera alisado por parábola (`liso`). O que tremia na 2.0 eram os 34 trancos (`TR`) e as emendas entre trechos.
 
+- Medido com `trem.py` (inversões de direção da câmera): referência 38, 2.0 153, 3.0 49. -11,0 LUFS, nenhum quadro parado.
+
 **Lição:** quando ele manda referência, medir a câmera dela (escala e deslocamento por quadro) antes de inventar efeito. Tranco em toda batida vira tremedeira; usar no máximo em 1 ou 2 pontos.
 
 ## 2.0 (reprovada: tremida)
