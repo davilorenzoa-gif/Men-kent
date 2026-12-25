@@ -18,6 +18,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-katseye-gabriela/` | **v3 velocity (16/12):** slow por RIFE com curva por batida, PNG da integrante que sobe e vira a cena no pum, scenepacks HD. v1: Edit 9:16 de 31 s de KATSEYE com "Gabriela" (pra irmã do Davi postar): clipe oficial + shows baixados do TikTok, som oficial do TikTok, 146 bpm, letra no tempo, "GABRIELA" gigante no drop, la la la com RGB, Real-ESRGAN no clipe 576p. **Só o código no repo** | v1 |
 | `2026-12-gt3rs-edit/` | Edit 9:16 de 13,4 s de um GT3 RS preto copiando os cortes de uma referência: carro recortado que entra sobre o plano anterior borrado, farol que estoura, lanterna que corre, escudo com brilho. **Só o código no repo** | v2 (front lip inteiro, começo mais calmo) |
 | `2026-12-m4-abre-os-olhos` | Edit da BMW M4 no estilo dos mais vistos do TikTok: no preto só a luz do farol se desenha, o ronco cresce, pancada e carro inteiro, fecha os olhos no fim. Pesquisa de 12 edits/tutoriais no README. **Só o código no repo** | v1 |
+| `2026-12-gtr-so-o-vermelho` | Edit do Nissan GT-R: mundo em preto e branco, só o vermelho do carro acende quando a música toca; na pancada a cor invade tudo. Usa o motor da M4. **Só o código no repo** | v1 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 

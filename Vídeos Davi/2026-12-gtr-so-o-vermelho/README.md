@@ -20,3 +20,4 @@ Usa o motor de `../2026-12-m4-abre-os-olhos/edit.py`. Na pasta de trabalho: `g/a
 - Medir onde o carro começa e termina no quadro **antes** de escolher o zoom, e contar o soco da batida: foi o soco que cortou aerofólio e para-choque na 1ª prévia.
 - Vermelho com reflexo do céu vira rosa: a máscara de cor precisa aceitar rosa (azul ≥ verde) sem aceitar mato laranja (verde > azul).
 - Fundo com menos saturação que o carro: verde e amarelo brigam com o vermelho.
+- Porta que reflete asfalto claro perde o vermelho: conferir a lataria inteira ampliada, não só na folha de miniaturas (`porta=True` no plano da estrada).

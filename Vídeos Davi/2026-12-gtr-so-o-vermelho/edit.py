@@ -14,16 +14,17 @@ TT = np.concatenate([[0], np.cumsum(ENV)])
 def env(f): return float(np.interp(f, np.arange(len(ENV)), ENV))
 def tempo(f): return float(np.interp(f, np.arange(len(TT)), TT))
 def pulso(f, tau=3.2): return max(((1. if k in FORTE else .5)*np.exp(-(f-k)/tau) for k in K if f >= k), default=0.)
-def verm(x):
+def verm(x, porta=False):
     b, g, r = x[..., 0], x[..., 1], x[..., 2]
-    lim = .40-.22*sm(((b-g)/(r+14)+.02)/.08)    # rosa/magenta é reflexo na lataria; laranja é mato
+    lim = .40-.22*sm(((b-g)/(r+14)+(.15 if porta else .02))/.08)    # rosa/magenta é reflexo na lataria; laranja é mato
     m = sm(((r-np.maximum(g, b))/(r+14)-lim)/.18)*sm((r-14)/22); return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2)[..., None]
-def pb(x, v, luz=1.):
+def pb(x, v, luz=1., porta=False):
     """mundo em preto e branco; v acende só o vermelho do carro"""
-    l = (x@np.float32([.14, .56, .30]))[..., None]/255; l = np.clip(l*1.15, 0, 1)**1.35*235*luz; m = verm(x)
-    c = np.clip(cor(x), 0, 255)*np.float32([.75, .8, 1.55]); return l*(1-m)+m*(l*.8*(1-v)+c*v)
-def cheia(x):
-    y = cor(x, 1.2)*np.float32([1, 1, 1.05]); l = (y@np.float32([.14, .56, .30]))[..., None]; m = verm(x)
+    l = (x@np.float32([.14, .56, .30]))[..., None]/255; l = np.clip(l*1.15, 0, 1)**1.35*235*luz; m = verm(x, porta)
+    c = np.clip(cor(x), 0, 255)*np.float32([.45, .38, 1.55] if porta else [.75, .8, 1.55]); return l*(1-m)+m*(l*.8*(1-v)+c*v)
+def cheia(x, porta=False):   # porta=True: no plano da estrada a porta reflete o asfalto claro e perde o vermelho
+    y = cor(x, 1.2)*np.float32([1, 1, 1.05]); l = (y@np.float32([.14, .56, .30]))[..., None]; m = verm(x, porta)
+    if porta: y = y*(1-m)+y*m*np.float32([.55, .45, 1.2])
     return y*m+(l*.42+y*.58)*(1-m)                # fundo mais lavado, o vermelho manda
 # ---------- começo: o tempo só anda quando a música toca ----------
 #        a    b   clipe fonte0 vel  câmera(u 0..1)
@@ -39,7 +40,7 @@ def antes(f):
         u = (tempo(np.clip(t, a, b))-T0)/(T1-T0); x, y, w, r = cam(u); j = env(t)*(1.5 if k in 'l' else 4)
         return x, y, w*(1-.05*env(t)), r, j*np.sin(t*2.7), j*np.cos(t*3.3)
     x = vista(fonte(k, s0+vel*(tempo(f)-T0)), c, f, forte=k != 'd'); v = sm(e*1.5)
-    y = pb(x, v, .42+.75*e); m = verm(x)
+    y = pb(x, v, .42+.75*e, k == 'e'); m = verm(x)
     if k == 'm':                                 # lanternas: última coisa acesa antes da pancada
         q = np.clip(x[..., 2:]-150, 0, 105)/105*m; ap = 1-sm((f-208)/6); y = y*(.25+.75*ap)+q*np.float32([30, 45, 255])*(1.2*ap+.8)*(1-sm((f-217)/3))
         y *= 1-.6*sm((f-214)/5)
@@ -71,12 +72,12 @@ DEP = [(221, 258, 'e', 640, 726, cam_e, 1.12, 1), (258, 276, 'd', 496, 562, cam_
 def depois(f):
     a, b, k, s0, s1, cam, luz, forte = [q for q in DEP if q[0] <= f][-1]
     s = s0 if k in MT and f < a+2 else rampa(f, a, b, s0, s1, .3 if k == 'e' else .5); x = vista(fonte(k, s), cam, f, forte=bool(forte)); p = pulso(f, 2.2)
-    y = cheia(x*luz)
+    y = cheia(x*luz, k == 'e')
     if k in 'mn':                                # luzes do carro estouram na batida
         q = np.clip(x.max(2, keepdims=True)-150, 0, 105)/105; y = y+q*x*(.8+1.6*p)
     if k == 'e' and f < 240:                     # a cor nasce no carro e invade o mundo
         R = 2.6*(1-np.exp(-(f-221)/5.)); d = np.hypot(VX*.8, (VY+.02)*1.1)+.015*np.sin(np.arctan2(VY, VX)*5+f*.6); w = sm((R-d)/.22)[..., None]
-        an = np.exp(-((d-R+.1)/.07)**2)[..., None]*max(0, 1-(f-221)/14); y = pb(x, 1, 1.)*(1-w)+y*w+an*np.float32([60, 80, 235])*.8
+        an = np.exp(-((d-R+.1)/.07)**2)[..., None]*max(0, 1-(f-221)/14); y = pb(x, 1, 1., True)*(1-w)+y*w+an*np.float32([60, 80, 235])*.8
     if k == 'l':                                 # a cor volta pro carro, e o carro apaga por último
         R = lerp(2.4, -.25, sm((f-481)/15)); d = np.hypot(VX*.8, (VY-.12)*1.1); w = sm((R-d)/.3)[..., None]
         y = y*w+pb(x*luz, 1-sm((f-497)/8), 1-.75*sm((f-486)/14))*(1-w); y *= 1-sm((f-499)/8)
