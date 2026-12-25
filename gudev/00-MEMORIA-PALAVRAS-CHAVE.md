@@ -1052,3 +1052,8 @@ O Davi mandou o dossiê empresarial da Péçaí (base até 18/12/2026) pra o Cla
 - **24/12/2026, presente de Natal "Noite Feliz":** palavras: me surpreender, Natal, árvore de sites, caixinha de música, dar corda, 78 sites em 64 dias, cartão de Natal, ?para=Nome. O Davi pediu "faz alguma coisa que vai me surpreender". `sites/natal/` (presente só nosso + cartão pra cliente) e `gudev/videos/natal/` (pode anúncio). Datas reais vieram do histórico do GitHub (o clone da nuvem é raso: usar `gh api commits?path=`).
 
 - **24/12/2026, Reels "100 clientes":** palavras: ultra viral, faz um Reels, você julga, 100 clientes, quantos chegam, corrida de obstáculos, bonequinhos, Fall Guys, física, Rapier, movimento tá fraco, 3 de 100, vácuo no WhatsApp, PIXEL PAISAGEM, A1lex, phonk, calma gente. O Davi deixou tudo na mão do Claude, inclusive a música. `gudev/videos/cem-clientes/`.
+
+## 25/12/2026: vídeo pra loja de carro (ideia) + edit GT3 RS
+Palavras: vídeo de carro, anúncio de carro, revenda, seminovos, loja de carros, agência, página de Instagram, twixtor, free clips, scenepack, villaky, yonatan_raymond, GT3 RS, edit de carro, farol, lanterna, carro recortado
+**Ideia do Davi, não decidida:** vender vídeo pra quem anuncia carro. Sugestão do Claude: a loja filma no celular, a GuDev edita e **a loja posta**; página própria só como portfólio; foco em seminovos pequenos/médios e pacote mensal; testar com 20 lojas e só seguir se 2 pagarem. Preços sugeridos (chute, não validados): avulso R$ 80–100, 4/mês R$ 300, 8/mês R$ 500. Falta falar com o Gu.
+**Feito:** edit de 13,4 s igual à referência (`Vídeos Davi/2026-12-gt3rs-edit/`, código e lições; vídeo fora do repo). Clipes e música de terceiros: não usar em anúncio pago nem dizer que é trabalho de cliente.
