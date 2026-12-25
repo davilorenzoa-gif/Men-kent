@@ -8,7 +8,7 @@ O Davi gostou da 3.0, mas a montagem demorava e saía da batida, e algo ainda tr
 - **Montagem:** o começo da música é um ar cortado a cada **0,315 s** (ataques no médio, 200–1500 Hz: 0,155 · 0,465 · 0,78 · 1,095 · 1,42). Antes as peças encaixavam em 0,74 · 1,09 · 1,45 · 1,66, uma batida atrasadas (eu tinha seguido o pico de agudo e de grave). Agora: chassi, frente, teto, lateral, rodas, uma por ataque, cada peça voando 0,15 s. Carro pronto em 1,42; brilho na lataria até o corte em 1,84.
 - **Travando:** a câmera congelava de 24% a 36% do tempo na lanterna, nos dois carros, na traseira e na roda (`par.py` compara com a referência). Um movimento agora emenda no outro, com deriva por baixo: 0%.
 - **Chegada em dois tempos** (`desvio`): freia forte e continua assentando por ~0,5 s; a saída começa devagar 0,22 s antes.
-- **Clipe:** o quadro intermediário era média de dois quadros e a nitidez pulsava ~7% (`eng.py`); agora é um quadro só, deslocado pelo fluxo.
+- **Clipe:** a nitidez pulsava 7–8% de um quadro pro outro. Causa: a compressão do TikTok alterna quadro nítido e mole. `nivela.py` junta cada quadro com os vizinhos alinhados (fonte 8% → 1%) e a mistura entre quadros é sempre meio a meio. No vídeo final: 4–5% (melhorou, não zerou).
 - **Arquivo:** 14 → até 9 Mbps, pro celular não pular quadro.
 
 **Lição:** batida de introdução sem bumbo se acha pelo ataque (subida) no médio, não pelo pico de volume.

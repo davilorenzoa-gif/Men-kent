@@ -57,13 +57,14 @@ def portal(t):
         return e.roda(v,giro,1.02*(1-fecha),I)
     ab=lisa((t-(b-.14))/.32);k=lisa((t-(c-.30))/.36);I=e.desenha(e.chapa('emb'),e.menor(e.mat('emb',e.vemb(t)),.52+.10*max(0,t-b)/.42*(1-k)+.48*k,v),1920).astype(f32) if ab>0 else 0
     return e.roda(v,giro+80*ab,1.02*ab,I)
-# ---------- quadro intermediário do clipe sem média de dois quadros (a média pulsava a nitidez)
+# ---------- quadro intermediário do clipe com mistura sempre igual (meio a meio, os dois alinhados): mistura que varia pulsa a nitidez
 def alvo(d,s,M):
-    i,u,sal=x.real(s);f=x.fluxo(d,i);R=np.linalg.inv(M);Y,X=x.e_grid();a=(R[0,0]*X+R[0,1]*Y+R[0,2]).astype(f32);b=(R[1,0]*X+R[1,1]*Y+R[1,2]).astype(f32);F=cv2.remap(f,a,b,1,borderMode=cv2.BORDER_REPLICATE);w=lisa((u-.38)/.24);o=0
+    i,u,sal=x.real(s);f=x.fluxo(d,i);R=np.linalg.inv(M);Y,X=x.e_grid();a=(R[0,0]*X+R[0,1]*Y+R[0,2]).astype(f32);b=(R[1,0]*X+R[1,1]*Y+R[1,2]).astype(f32);F=cv2.remap(f,a,b,1,borderMode=cv2.BORDER_REPLICATE);w=.5;o=0
     if w<1:o=o+(1-w)*cv2.remap(x.q(d,i),(a-F[...,0]*u).astype(f32),(b-F[...,1]*u).astype(f32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101).astype(f32)
     if w>0:o=o+w*cv2.remap(x.q(d,i+1),(a+F[...,0]*(1-u)).astype(f32),(b+F[...,1]*(1-u)).astype(f32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101).astype(f32)
     return np.clip(o,0,255)
 x.alvo=alvo
+x.q=__import__('functools').lru_cache(10)(lambda d,i:x.qual(d,i,cv2.imread(f'f/Wn/{i:04d}.png' if os.path.exists(f'f/Wn/{i:04d}.png') else f'f/{d}/{i:04d}.jpg')))      # quadros com nitidez nivelada (nivela.py)
 Z,clipe=y.Z,y.clipe
 for i,(t0,fn,s,en) in enumerate(y.C):
     if fn is e.S0 or t0==0:fn=S0
