@@ -2,7 +2,18 @@
 
 Edit de 16,3 s, 1080×1920, 60 q/s. O Davi mandou um edit do TikTok (**@akaryu.media**, M3 preta que se monta a partir do chassi) e pediu: "tenta fazer esse, com essa música de referência, lembra, não fica só soltando um monte de batidas aleatórias".
 
-## 3.0 (versão principal, mesmo dia): plano por plano igual à referência
+## 4.0 (versão principal, mesmo dia): `edit4.py`
+O Davi gostou da 3.0, mas a montagem demorava e saía da batida, e algo ainda travava. Medido:
+
+- **Montagem:** o começo da música é um ar cortado a cada **0,315 s** (ataques no médio, 200–1500 Hz: 0,155 · 0,465 · 0,78 · 1,095 · 1,42). Antes as peças encaixavam em 0,74 · 1,09 · 1,45 · 1,66, uma batida atrasadas (eu tinha seguido o pico de agudo e de grave). Agora: chassi, frente, teto, lateral, rodas, uma por ataque, cada peça voando 0,15 s. Carro pronto em 1,42; brilho na lataria até o corte em 1,84.
+- **Travando:** a câmera congelava de 24% a 36% do tempo na lanterna, nos dois carros, na traseira e na roda (`par.py` compara com a referência). Um movimento agora emenda no outro, com deriva por baixo: 0%.
+- **Chegada em dois tempos** (`desvio`): freia forte e continua assentando por ~0,5 s; a saída começa devagar 0,22 s antes.
+- **Clipe:** a nitidez pulsava 7–8% de um quadro pro outro. Causa: a compressão do TikTok alterna quadro nítido e mole. `nivela.py` junta cada quadro com os vizinhos alinhados (fonte 8% → 1%) e a mistura entre quadros é sempre meio a meio. No vídeo final: 4–5% (melhorou, não zerou).
+- **Arquivo:** 14 → até 9 Mbps, pro celular não pular quadro.
+
+**Lição:** batida de introdução sem bumbo se acha pelo ataque (subida) no médio, não pelo pico de volume.
+
+## 3.0 (mesmo dia): plano por plano igual à referência
 O Davi achou a 2.0 melhor, mas "muito tremida", e pediu "exatamente igual do vídeo de referência". `edit3.py` refaz a ordem dela com as nossas imagens. Medido na referência quadro a quadro (fluxo ótico):
 
 - **Zero tremida.** A câmera chega correndo, freia sozinha (perde ~30% da velocidade por quadro a 30 qps, `TAU=.092` s), segura o carro e sai em ~0,1 s (`TS`). O impacto é o contraste entre correr e assentar.
