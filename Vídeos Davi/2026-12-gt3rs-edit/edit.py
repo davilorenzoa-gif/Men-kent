@@ -11,16 +11,13 @@ FIM = 402
 # nome: ini, fim, origem (s) ini->fim, escala ini->fim, centro (fracao da origem que fica no meio), extras
 # whip = deslocamento de entrada (px); wout = de saida; rot = graus ini->fim; flip; c0/c1 = carro entra / fundo entra; lado
 P = [
- dict(n='asa',   a=0,  b=19, s=(46.6,44.6), z=(1.10,1.10), c=(.50,.45), whip=(-500,0), wout=(420,0)),
- dict(n='lat',   a=19, b=35, s=(31.45,35.3), z=(1.12,1.06), c=(.52,.50), whip=(420,0), wout=(300,0)),
- dict(n='roda',  a=35, b=51, s=(18.4,22.4), z=(1.05,1.05), c=(.50,.50), whip=(-300,0), wout=(-300,0)),
- dict(n='placa', a=51, b=67, s=(57.75,60.4), z=(1.04,1.10), c=(.50,.50), whip=(300,0)),
- dict(n='aberto',a=67, b=84, s=(14.0,17.9), z=(1.18,1.06), c=(.50,.49), c0=62, c1=67, lado='centro'),
- dict(n='frente',a=84, b=99, s=(61.95,64.6), z=(1.10,1.10), c=(.50,.50), c0=82, c1=84, lado='centro', zout=1.9),
- dict(n='nariz', a=99, b=115,s=(42.3,44.25), z=(1.05,1.12), c=(.55,.50), zin=.72, zout=2.2),
- dict(n='escudo',a=115,b=146,s=(56.6,57.4), z=(1.75,2.15), c=(.424,.523), zin=.70, escudo=1),
- dict(n='farol', a=146,b=195,s=(27.3,30.3), z=(1.16,1.04), c=(.54,.47), c0=129, c1=146, lado='esq', luz='farol', d0=163),
- dict(n='tras',  a=195,b=243,s=(36.0,38.3), z=(1.18,1.05), c=(.44,.45), c0=179, c1=195, lado='dir', luz='lanterna', d0=211),
+ dict(n='asa',   a=0,  b=35, s=(46.9,44.7), z=(1.10,1.10), c=(.50,.45), wout=(-130,0), suave=1),
+ dict(n='roda',  a=35, b=67, s=(18.7,22.2), z=(1.05,1.08), c=(.50,.50), whip=(130,0), wout=(-130,0), suave=1, mix=7),
+ dict(n='aberto',a=67, b=99, s=(14.2,17.6), z=(1.08,1.14), c=(.50,.49), whip=(130,0), zout=1.35, suave=1, mix=7),
+ dict(n='nariz', a=99, b=115,s=(42.5,44.2), z=(1.05,1.12), c=(.55,.50), zin=.86, zout=1.6, suave=1, mix=6),
+ dict(n='escudo',a=115,b=146,s=(56.6,57.4), z=(2.35,2.75), c=(.424,.523), zin=.80, escudo=1, mix=4),
+ dict(n='farol', a=146,b=195,s=(28.3,30.3), trava=8, z=(1.16,1.04), c=(.54,.47), c0=129, c1=146, lado='esq', luz='farol', d0=163),
+ dict(n='tras',  a=195,b=243,s=(37.5,38.1), trava=8, z=(1.18,1.05), c=(.44,.45), c0=179, c1=195, lado='dir', luz='lanterna', d0=211),
  dict(n='flanco',a=243,b=276,s=(49.0,52.6), z=(1.18,1.05), c=(.53,.50), c0=227, c1=243, lado='esq'),
  dict(n='cara',  a=276,b=295,s=(40.15,41.9), z=(1.16,1.06), c=(.50,.50), c0=259, c1=276, lado='dir', flip=1),
  dict(n='sol',   a=295,b=312,s=(23.2,26.8), z=(1.55,1.45), c=(.47,.49), rot=(17,-17), giro=1),
@@ -34,19 +31,29 @@ def cl(x, a=0., b=1.): return min(b, max(a, x))
 def sm(x): x = cl(x); return x*x*(3-2*x)
 def eo(x, k=4.): return 1-math.exp(-k*max(0, x)) if x > 0 else 0.
 
-def rampa(u, n):
+def rampa(u, n, A=5.5):
     """curva de velocidade: entra rapido, segura lento, sai rapido (integral normalizada)"""
-    d = 2.2/n; A = 5.5
+    d = (2.2 if A > 3 else 5.)/n
     F = lambda x: x + A*d*(1-math.exp(-x/d)) + A*d*(math.exp(-(1-x)/d)-math.exp(-1/d))
     return cl(F(cl(u))/F(1.))
 def origem(p, t):
     n = p['b']-p['t0']; u = (t-p['t0'])/n
-    q = (.45*cl(u)+.55*rampa(u, n)) if 'c1' in p else rampa(u, n)
+    if 'trava' in p:       # segura o quadro do recorte perfeito ate o cenario assentar
+        t1 = p['c1']+p['trava']; x = cl((t-t1)/(p['b']-t1)); return p['s'][0]+(p['s'][1]-p['s'][0])*x*x*(1.6-.6*x)
+    q = (.45*cl(u)+.55*rampa(u, n)) if 'c1' in p else rampa(u, n, 1.3 if p.get('suave') else 5.5)
     return p['s'][0]+(p['s'][1]-p['s'][0])*q
 def idx(p, t): return int(round(origem(p, t)*FPS))
 
 @functools.lru_cache(24)
 def quadro(i): return cv2.imread(f'fr/{i:05d}.jpg')
+# contornos desenhados a mao no quadro travado (1080x1920): o modelo perdia o front lip e o retrovisor
+MAO = {
+ 'farol': dict(mais=[[(0,1300),(500,1300),(880,1290),(888,1338),(915,1364),(933,1388),(938,1410),(937,1446),(925,1468),(900,1490),
+                      (893,1498),(850,1516),(800,1540),(700,1586),(600,1630),(500,1662),(370,1700),(200,1745),(0,1790)]], menos=[]),
+ 'tras': dict(mais=[[(203,812),(213,798),(238,785),(262,784),(273,797),(274,828),(264,848),(285,868),(300,900),(230,900),(214,884),(256,852),(222,834)]],
+              menos=[[(728,484),(1080,490),(1080,637),(1000,639),(900,623),(800,612),(728,609)], [(656,604),(667,584),(700,553),(700,610),(655,610)],
+                     [(334,540),(400,507),(639,486),(635,607),(560,611),(500,618),(430,628),(395,646),(334,740)]]),
+}
 @functools.lru_cache(24)
 def mascara(i, nome):
     m = cv2.imread(f'mt/{i:05d}.png', 0).astype(np.float32)/255
@@ -59,17 +66,21 @@ def mascara(i, nome):
         if len(ys):
             if nome == 'tras': g[e+ys[0]:e+ys[-1], -e:-e+30] = 1
             else: g[e+ys[0]:e+ys[-1], e-30:e] = 1
-        g = cv2.morphologyEx(g, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61)))
+        g = cv2.morphologyEx(g, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61) if nome != 'tras' else (25, 25)))
         b2 = g[e:-e, e:-e]
         lim = (b, b2)
         b = b2
     n, lab, st, _ = cv2.connectedComponentsWithStats(b)
     if n > 1: b = (lab == 1+np.argmax(st[1:, 4])).astype(np.uint8)
     cs, _ = cv2.findContours(b, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    if nome in ('farol', 'tras', 'flanco', 'cara'): cv2.drawContours(b, cs, -1, 1, -1)
+    if nome in ('farol', 'tras', 'flanco', 'cara'): cv2.drawContours(b, cs, -1, 1, -1) if nome != 'tras' else None
     dentro = cv2.erode(b, np.ones((9, 9), np.uint8)).astype(np.float32)
     fora = cv2.dilate(b, np.ones((5, 5), np.uint8)).astype(np.float32)
     m = cv2.resize(np.maximum(m*fora, dentro), (W, H), interpolation=cv2.INTER_CUBIC)
+    if nome in MAO:
+        for k, v in (('mais', 1.), ('menos', 0.)):
+            for pol in MAO[nome][k]: cv2.fillPoly(m, [np.int32(np.array(pol)*16)], v, cv2.LINE_AA, 4)
+        if nome == 'farol': cv2.fillPoly(m, [np.int32([(0,1790),(200,1745),(370,1700),(500,1662),(600,1630),(700,1586),(800,1540),(850,1516),(893,1498),(925,1470),(1080,1500),(1080,1920),(0,1920)])], 0.)
     m = np.clip((cv2.GaussianBlur(m, (0, 0), 1.6)-.35)/.6, 0, 1)
     return m
 @functools.lru_cache(24)
@@ -88,11 +99,11 @@ def matriz(p, t, solo_carro=False):
     z = p['z'][0]+(p['z'][1]-p['z'][0])*sm(u)
     f, r = t-p['a'], p['b']-t
     dx = dy = ang = 0.
-    if 'whip' in p: k = math.exp(-max(f, 0)/1.7); dx += p['whip'][0]*k; dy += p['whip'][1]*k; z *= 1+.10*k
-    if 'wout' in p: k = math.exp(-max(r, 0)/1.5); dx += p['wout'][0]*k; dy += p['wout'][1]*k; z *= 1+.10*k
-    if 'zin' in p: z *= 1+(1/p['zin']-1)*math.exp(-max(f, 0)/1.6)
+    if 'whip' in p: k = math.exp(-max(f, 0)/(4. if p.get('suave') else 1.7)); dx += p['whip'][0]*k; dy += p['whip'][1]*k; z *= 1+(.20 if p.get('suave') else .38)*k
+    if 'wout' in p: k = math.exp(-max(r, 0)/(4. if p.get('suave') else 1.5)); dx += p['wout'][0]*k; dy += p['wout'][1]*k; z *= 1+(.20 if p.get('suave') else .38)*k
+    if 'zin' in p: z *= 1+(1/p['zin']-1)*math.exp(-max(f, 0)/(3.5 if p.get('suave') else 1.6))
     if 'zout' in p:
-        k = math.exp(-max(r, 0)/1.6)
+        k = math.exp(-max(r, 0)/(3.5 if p.get('suave') else 1.6))
         z *= (1+(p['zout']-1)*k) if p['zout'] > 1 else 1+(1/p['zout']-1)*k*.5
     if 'giro' in p:
         q = rampa(cl(f/(p['b']-p['a'])), n); ang = p['rot'][0]+(p['rot'][1]-p['rot'][0])*q
@@ -120,7 +131,11 @@ def matriz(p, t, solo_carro=False):
     return M
 def warp(im, M, borda=cv2.BORDER_REFLECT_101): return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=borda)
 def fonte(p, t):
-    f = quadro(idx(p, t)); return f[:, ::-1] if p.get('flip') else f
+    if 'trava' in p:
+        x = origem(p, t)*FPS; i = int(x+1e-6); w = x-i
+        f = quadro(i) if w < .03 else cv2.addWeighted(quadro(i), 1-w, quadro(i+1), w, 0)
+    else: f = quadro(idx(p, t))
+    return f[:, ::-1] if p.get('flip') else f
 
 POS = [(27.1, .575, .383), (29.0, .620, .405), (31.0, .620, .412)]
 def luz_farol(p, t):
@@ -131,10 +146,10 @@ def luz_farol(p, t):
     return cv2.merge([m*255]*3)
 def luz_lanterna(p, t):
     f = quadro(idx(p, t)).astype(np.float32); b, g, r = cv2.split(f)
-    m = np.clip((r-1.7*np.maximum(g, b)-40)/60, 0, 1)
+    m = np.clip((r-1.5*np.maximum(g, b)-105)/90, 0, 1)
     q = cl((t-p['d0']+1)/7)                       # a luz corre pela lanterna
     xs = np.arange(W)/W; m = m*np.clip((q*1.5-xs)/.12, 0, 1)[None]
-    return cv2.merge([m*45, m*30, m*255]).astype(np.float32)
+    return cv2.merge([m*38, m*22, m*255]).astype(np.float32)
 def bloom(E, fs):
     o = np.zeros((H//4, W//4, 3), np.float32); e = cv2.resize(E, (W//4, H//4), interpolation=cv2.INTER_AREA)
     for s, k in fs: o += k*(cv2.GaussianBlur(e, (0, 0), s) if not isinstance(s, tuple) else cv2.GaussianBlur(e, (0, 0), s[0], sigmaY=s[1]))
@@ -161,10 +176,10 @@ def plano(p, t):
         if p['luz'] == 'farol':
             fl = 0 if f < 1 else (1 if f < 3 else (.08 if f < 4 else 1-.15*cl((f-4)/14)))
             E = warp(luz_farol(p, t), M, cv2.BORDER_CONSTANT)
-            im *= 1-.62*k; im += fl*(E*.9+bloom(E, [(8, 1.0), (24, 1.7), (60, 2.4), ((90, 2.2), 1.6)]))
+            im *= 1-.62*k; im += fl*(E*1.2+bloom(E, [(8, 1.4), (24, 2.8), (62, 4.6), ((110, 2.6), 2.4)]))
         else:
             E = warp(luz_lanterna(p, t), M, cv2.BORDER_CONSTANT)
-            im *= 1-.66*k; im += k*(E*.75+bloom(E, [(4, .8), (16, 1.1), (50, 1.7), ((80, 2), .9)]))
+            im *= 1-.66*k; im += k*(E*.8+bloom(E, [(2, .7), (9, .9), (40, 3.0), ((90, 1.5), 2.2)]))
     return im
 
 def compor(t):
@@ -187,6 +202,7 @@ def compor(t):
                 b4 = cv2.GaussianBlur(cv2.resize(bg, (W//4, H//4), interpolation=cv2.INTER_AREA), (0, 0), .3+8.5*q)
                 bb = cv2.resize(b4, (W, H)); k = cl(q*4); bg = bg*(1-k)+bb*k
             bg *= 1-.18*q
+            if ant['n'] == 'escudo': bg = bg*(1+.9*q)+np.array([30, 25, 22], np.float32)*q
         else: bg = None
         inteiro = warp(f, matriz(p, t)).astype(np.float32) if t >= p['c1'] else None
         if t >= p['c1']:
@@ -201,7 +217,7 @@ def compor(t):
                 N = matriz(p, t).copy(); off = -H*k; N[1, 2] += off
                 nb = warp(nb, N); mm = sm((g-1.5)/4); nb = nb*(1-mm)+inteiro*mm
                 if bg is not None:
-                    yy = np.arange(H)[:, None, None]; w = np.clip((H+off-yy)/260., 0, 1).astype(np.float32); bg = bg*(1-w)+nb*w
+                    yy = np.arange(H)[:, None, None]; w = np.clip((H+off-yy+500*(1-k))/520., 0, 1).astype(np.float32); bg = bg*(1-w)+nb*w
                 else: bg = nb
         Mc = M; C = warp(f, Mc).astype(np.float32); a = warp(m, Mc, cv2.BORDER_CONSTANT)[..., None]
         # borda da foto que aparece quando o carro ainda esta entrando: continua com a propria mascara
@@ -209,7 +225,12 @@ def compor(t):
             sh = cv2.resize(cv2.GaussianBlur(cv2.resize(a[..., 0], (W//8, H//8)), (0, 0), 6), (W, H))[..., None]
             if bg is not None and t < p['c1']+4: bg = bg*(1-.45*sh*(1-cl((t-p['c1'])/4)))
         return bg*(1-a)+C*a
-    return plano(cur, t)
+    im = plano(cur, t)
+    for q in P:                     # fusao curta entre planos que correm pro mesmo lado
+        if 'mix' in q and abs(t-q['a']) < q['mix']/2:
+            w = sm((t-q['a'])/q['mix']+.5); o = P[q['i']-1] if cur is q else q
+            im2 = plano(o, min(t, o['b']-.01) if o is not q else max(t, q['a'])); im = im*(w if cur is q else 1-w)+im2*((1-w) if cur is q else w)
+    return im
 
 def tom(im, f):
     x = np.clip(im, 0, None)/255.
@@ -220,9 +241,15 @@ def tom(im, f):
     x = x+.35*(x-cv2.GaussianBlur(x, (0, 0), 1.3))                       # nitidez leve
     if f >= 394: x = x*max(0, 1-(f-394)/6.)
     return (np.clip(x, 0, 1)*255+.5).astype(np.uint8)
-def render(f, N=6):
+def render(f):
+    N = int(os.environ.get('SUB', 0))
+    if not N:       # mais amostras onde a imagem corre (entradas e saidas)
+        perto = min(min(abs(f-q['a']), abs(f+1-q['b']), abs(f-q['t0']-1)) for q in P)
+        N = 16 if perto <= 4 else 7
+    corte = [q['a'] for q in P if f < q['a'] <= f+.68 and 'mix' not in q]
+    esc = (corte[0]-f)*.99 if corte else .68        # o borrao nunca mistura dois planos
     ac = np.zeros((H, W, 3), np.float32)
-    for k in range(N): ac += compor(min(f+.68*k/N, FIM-.01) if not any(f < q['a'] <= f+.68 for q in P) else f+.68*k/N)
+    for k in range(N): ac += compor(min(f+esc*k/N, FIM-.01))
     return tom(ac/N, f)
 
 if __name__ == '__main__':
@@ -232,8 +259,9 @@ if __name__ == '__main__':
             if 'c1' in p:
                 for j in range(int((p['c1']+8-p['c0'])*12)): s.add(idx(p, p['c0']+j/12))
                 for f in range(p['c0'], p['c1']+9):
-                    for k in range(6): s.add(idx(p, f+.68*k/6))
+                    for N in (2, 4, 7, 16):
+                        for k in range(N): s.add(idx(p, f+.68*k/N))
         print(' '.join(map(str, sorted(s))))
     else:
-        a, b, st = map(int, sys.argv[2:5]); os.makedirs('out', exist_ok=True)
-        for f in range(a, b, st): cv2.imwrite(f'out/{f:05d}.png', render(f), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        a, b, st = map(int, sys.argv[2:5]); S = os.environ.get('SAIDA', 'out'); os.makedirs(S, exist_ok=True)
+        for f in range(a, b, st): cv2.imwrite(f'{S}/{f:05d}.png', render(f), [cv2.IMWRITE_PNG_COMPRESSION, 1])
