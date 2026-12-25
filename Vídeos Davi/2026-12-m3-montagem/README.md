@@ -2,7 +2,19 @@
 
 Edit de 16,3 s, 1080×1920, 60 q/s. O Davi mandou um edit do TikTok (**@akaryu.media**, M3 preta que se monta a partir do chassi) e pediu: "tenta fazer esse, com essa música de referência, lembra, não fica só soltando um monte de batidas aleatórias".
 
-## O que acontece
+## 2.0 (versão principal, mesmo dia)
+O Davi gostou dos efeitos da 1.0, mas achou "muito estático, meio travadão": pediu transição mais fluida e mais impacto. **Causa:** a 1.0 usava fotos paradas com a câmera deslizando, e cada troca durava 0,2 s e freava seco.
+
+- **Tudo é imagem em movimento:** a volta contínua no carro na chuva (`f/W`, 12 s) e a M3 andando (`f/D`), que agora vem dentro da lanterna, sai dela e passa rente à câmera.
+- **Velocidade dentro do plano:** rápida nas pontas e lenta no meio (`ramp`), nunca parada. Os saltos internos do clipe são costurados por alinhamento (SIFT só nos pontos do carro), o resto por fluxo ótico.
+- **Troca:** o plano sai acelerando e o próximo entra na mesma direção. A imagem nova **empurra** a antiga (`passa`), de lado ou do centro pra fora. Esmaecer deixa duas imagens transparentes e fica com cara de slide.
+- **Impacto:** tranco de câmera e clarão curto nas batidas fortes, tranco fraco nas meias batidas, vento em cada troca, grave nas pancadas e estalo de encaixe na montagem (`som2.py`).
+- Ficaram da 1.0: montagem do chassi, contorno com emblema, lanterna-janela, dois carros e roda que abre. Entraram o lip de carbono e o interior vermelho.
+- Refazer: `f/W` e `f/D` (ffmpeg, um JPG por quadro), `python3 edit2.py INICIO FIM 1` em blocos de 25, `som2.py`, `sinc.py`.
+
+**Lição:** foto parada com zoom lento parece travada mesmo na batida. Procurar primeiro clipe com câmera em movimento de verdade.
+
+## 1.0: o que acontece
 1. **0 a 1,84 s:** chassi 3D nu gira no escuro e encaixa; chegam a frente, o teto, a lateral e as rodas, uma peça por batida; uma faixa de luz corre pela lataria.
 2. **1,84:** capô e farol. **2,68:** contorno de luz corre em volta do carro e o emblema M3 Competition se monta.
 3. **3,52 a 5,20:** frente com risco de luz no chão, corte mais fechado, traseira.
