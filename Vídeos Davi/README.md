@@ -25,6 +25,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-huracan-na-batida` | Edit simples da Lamborghini Huracán: detalhes no escuro e o carro inteiro só na 1ª batida forte. Mesmo padrão da RS6. **Só o código no repo** | v1 |
 | `2026-12-765lt-pontos-de-luz` | McLaren 765LT que nasce em pontos 3D e troca de ângulo de 4 jeitos (varre, areia, espiral, farol), com cortes secos no meio. **Só o código no repo** | v2 |
 | `2026-12-huayra-zoom-infinito` | Pagani Huayra num mergulho só: farol → castelo dentro da lente → roda → calota → emblema → lanterna, e no fim volta tudo e emenda em loop. **Só o código no repo** | v1 |
+| `2026-12-gt3rs-mergulho` | GT3 RS no estilo do 1º edit (recorte, farol, lanterna, giro) com só 3 mergulhos do zoom infinito: roda, clarão do farol e escudo do volante. **Só o código no repo** | v1 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
