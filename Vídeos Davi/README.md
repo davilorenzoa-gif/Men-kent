@@ -29,6 +29,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-f40-volta-ao-mundo/` | Ferrari F40 andando de verdade: carro travado no centro e o mundo troca em volta na batida, chama real do escape, começa e termina na garagem (14,8 s) |
 | `2026-12-m3-montagem/` | BMW M3 "a montagem": recriação do edit do @akaryu.media que o Davi mandou. Chassi 3D gira e encaixa, peças chegam na batida, contorno de luz com emblema, janela na lanterna, roda que abre. Uma troca a cada 0,84 s. **5.0 é a principal:** peças suspensas batem em rajada (carro pronto em 0,78 s), o carro arranca pra cima da tela, fotos com profundidade 3D, M3 andando e fim que explode e volta pro chassi (loop). |
 | `2026-12-c63-troca-de-pele/` | Mercedes C63 S no estilo da M3 5.0: monta prata de dia em 0,78 s; na subida as peças se soltam, anoitece e no drop ela fecha preta com o farol aceso. Risca de luz que troca a pele e fim em loop. |
+| `2026-12-svj-uma-viagem/` | Lamborghini Aventador SVJ: monta, arranca por cima da câmera e segue viagem; cada troca sai de um objeto (lanterna, luz do túnel, roda, fogo do escape, farol). Nasceu da crítica à C63: transição sem sal e carro que arranca e reaparece parado. |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
