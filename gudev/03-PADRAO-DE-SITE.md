@@ -780,3 +780,5 @@ Regras: cada efeito preso a uma seção com `position: sticky` e progresso da ro
 - **Configurador realista (auditoria do 911, 12/12/2026):** AO assada no vértice (voxels + raios, guardada no byte livre da normal oct), texturas do modelo só nos grupos que precisam (UV u16 por grupo), normal map sem tangente pelas derivadas de tela, e **estúdio claro desenhado em código** (`sites/911-edicoes/ferramentas/estudio_sintetico.py`: ciclorama, softbox no teto, tubos laterais, bandeiras pretas) com botão Claro/Noite. Em fundo claro, o painel de texto fica numa coluna própria (não sobre o carro).
 
 **WOWs usados no Gás Nobre (24/12/2026):** letreiro de neon que ilumina a parede e reflete no chão molhado; tubo de vidro dobrado no fogo pela rolagem; nome do visitante em neon 3D que **vira um MP4 baixado do próprio site**. Código em `sites/gas-nobre/src/`.
+
+**WOWs usados no Rola-Bosta (25/12/2026):** bola que engole as letras do título e cresce com a rolagem; bicho que produz enquanto a pessoa segura o botão, com balança e física, e o peso vira pedido; planeta inteiro que floresce em onda.

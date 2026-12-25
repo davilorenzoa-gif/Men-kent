@@ -163,4 +163,6 @@ Lista completa no `gudev/05-LICOES-E-BUGS.md`. Os que valem pra todo projeto:
 - **O Davi não quer "site normal com efeito":** o nível é cena de tela inteira sendo o site (Margarida, `00`).
 - **Modelo 3D de terceiro (Poly Haven) + shader próprio:** o modelo vira "matéria-prima" e o gesto do site muda ele (Oleira: vaso branco que esmalta e queima). Altura normalizada pelo `boundingBox`, `meshopt` pra caber no HTML único (`05`).
 
+- **Tema de piada se faz a sério (Rola-Bosta):** a graça vem do contraste entre a palavra e o acabamento, e um fato de verdade sustenta cada piada.
+
 **Ao terminar cada projeto:** acrescentar aqui só a lição que vale pra todos (o resto vai pro `05`).

@@ -365,3 +365,6 @@ Cartões que viram anel e tapete, página que repele como água, fichário que f
 
 ## Pesquisa nas redes (24/12/2026)
 7 premiados de comida e hospedagem abertos no computador e no celular (Tacos Aqui, Dialed Coffee, Casa Momo, Baan Tepa, Loaf & Purr, Lët'z Kola, Delizie del Tartufo): botão de reservar/comprar preso na tela, 1 ou 2 cores fortes, faixa "HOJE", mapa visto de cima com pontos. Lista de ideias por nicho em [pesquisa](aprendizados/pesquisa-redes-2026-12-24.md), seção 5.
+
+## Humor com acabamento (25/12/2026, Rola-Bosta)
+Katamari Damacy (coisas grudando na bola), MotionSites `honey-bee` (bicho como ator) e `balloon-drop` (produto com física), Bruno Simon (mundo pequeno), neal.fun (piada com fato). O que saiu de cada um: `sites/rola-bosta/DIRECAO.md`.

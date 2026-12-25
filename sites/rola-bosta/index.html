@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rola-Bosta · A gente vende bosta</title>
+<meta name="claude:search" content="Site em 3D de uma loja fictícia que vende esterco. Um besouro rola-bosta empurra uma bola que engole o título, passa por vaca, cavalo, galinha e minhoca, atravessa a noite com a Via Láctea e enterra tudo até o planeta florir. No fim, a pessoa segura um botão, o bicho enche a balança e o pedido vai pro WhatsApp.">
+<meta name="description" content="Esterco curtido de vaca, cavalo e galinha, e húmus de minhoca, pra horta, vaso e jardim. Loja fictícia, conceito da GuDev.">
+<meta name="theme-color" content="#ff8fc0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff8fc0'/%3E%3Cpath d='M16 5c3 1 3 4 2 5 4 0 5 4 3 6 5 0 6 9 0 9H11c-6 0-5-9 0-9-2-3 0-6 3-6 1-1 2-3 2-5z' fill='%234a2410'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --rosa:#ff8fc0;      /* céu do planeta: o contrário do que se espera de uma loja de esterco */
+  --rosa-claro:#ffd9e6;/* fundo das seções de leitura */
+  --bosta:#3a1a0a;     /* tinta e fundo da loja: a cor do produto */
+  --creme:#fff3ea;     /* texto sobre bosta e sobre a noite */
+  --pink:#ff5fa2;      /* o botão que faz a bosta cair */
+  --tinta:var(--bosta);
+  --borda:clamp(20px,4.4vw,72px);
+  --mola:cubic-bezier(.3,1.5,.5,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--rosa)}
+body{font:500 17px/1.5 Onest,system-ui,sans-serif;color:var(--bosta);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.noite{--tinta:var(--creme)}
+header>*{transition:opacity .25s,visibility .25s,transform .35s var(--mola)}
+[data-loja=na] header>*,[data-loja=fim] .marca{opacity:0;visibility:hidden}
+h1,h2,.marca,.gigante,#kg,summary{font-family:Bagel,sans-serif;font-weight:400}
+h2{font-size:clamp(42px,6.3vw,104px);line-height:.92;letter-spacing:-.015em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:12px}
+#pedido:focus{outline:0}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#tela{position:fixed;inset:0;width:100%;height:100vh;z-index:0;display:block}
+#abre{position:fixed;inset:0;height:100vh;z-index:50;background:var(--bosta);display:grid;place-items:center;color:var(--rosa)}
+#abre span{font:400 clamp(26px,4vw,44px)/1 Bagel,sans-serif;transition:opacity .25s}
+#abre i{position:absolute;left:0;bottom:0;height:10px;width:100%;background:var(--pink);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .5s}
+.pronto #abre span,.pronto #abre i{opacity:0}
+.sem3d #abre{display:none}
+
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) var(--borda) 0;color:var(--tinta);transition:color .5s;pointer-events:none}
+header>*{pointer-events:auto}
+.marca{font-size:26px;line-height:44px;text-decoration:none}
+.bot{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:99px;background:var(--bosta);color:var(--creme);font-weight:700;text-decoration:none;transition:transform .35s var(--mola),background .2s;touch-action:manipulation}
+.bot:active{transform:scale(.95)}
+@media(hover:hover){.bot:hover{transform:scale(1.045)}}
+header .bot{min-height:44px;padding:0 20px;font-size:16px}
+
+#historia{height:1520vh;position:relative;z-index:1;pointer-events:none}
+.cap{position:fixed;z-index:2;color:var(--tinta);transition:color .5s;visibility:hidden;will-change:transform,opacity}
+.cap a,.cap button{pointer-events:auto}
+.cap p{max-width:27em;margin-top:18px;font-size:clamp(17px,1.35vw,21px);line-height:1.45}
+.cap .bot{margin-top:24px}
+.noite header .bot{background:var(--pink);color:#2b0f04}
+.cap.lado{left:var(--borda);width:min(39vw,680px);top:50vh;translate:0 -50%}
+.cap.heroi{inset:0;height:100vh;padding:clamp(76px,11vh,120px) var(--borda) 0;text-align:center}
+.heroi h1{font-size:clamp(46px,8vw,132px);line-height:.9;letter-spacing:-.015em}
+.heroi p{margin-inline:auto}
+.heroi .acoes{position:absolute;left:0;right:0;bottom:calc(5.5vh + env(safe-area-inset-bottom));display:flex;gap:22px;justify-content:center;align-items:center}
+.heroi .bot{margin:0}
+.dica{font-weight:600}
+.cap.lado p{max-width:21em}
+.dado{display:block;font:400 clamp(24px,2.6vw,42px)/1.05 Bagel,sans-serif;color:#a3104f;margin-top:12px}
+
+#pedido{position:relative;z-index:3;min-height:100svh;color:var(--creme);padding:clamp(48px,8vh,100px) var(--borda) clamp(44px,7vh,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0 clamp(24px,4vw,72px);align-items:center}
+.crista{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(34px,6vw,96px);color:var(--bosta);display:block}
+#palco{align-self:stretch;min-height:420px}
+#pedido h2{font-size:clamp(40px,5vw,84px)}
+#pedido .sub{margin-top:14px;font-size:19px;color:#f3cdb8}
+#bichos{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+#bichos button{min-height:48px;padding:0 20px;border-radius:99px;border:2px solid #7a4a30;background:none;font-weight:650;transition:background .2s,color .2s,border-color .2s,transform .35s var(--mola)}
+#bichos button:active{transform:scale(.94)}
+#bichos [aria-pressed=true]{background:var(--creme);border-color:var(--creme);color:var(--bosta)}
+.conta{display:flex;align-items:baseline;gap:18px;margin-top:24px;min-height:92px}
+#kg{font-size:clamp(76px,8.4vw,136px);line-height:.85;font-variant-numeric:tabular-nums}
+.conta small{font:400 30px/1 Bagel,sans-serif;margin-left:6px}
+#frase{font-size:18px;line-height:1.35;color:#f3cdb8}
+#segura{position:relative;width:100%;max-width:440px;min-height:76px;margin-top:20px;border:0;border-radius:26px;background:var(--pink);color:#2b0f04;font-size:20px;box-shadow:0 9px 0 #b32a68;transition:transform .12s,box-shadow .12s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#segura.on{transform:translateY(8px);box-shadow:0 1px 0 #b32a68}
+#segura b{font-weight:750}
+.linha{display:flex;gap:6px 20px;margin-top:20px;min-height:44px;flex-wrap:wrap}
+.linha button{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:#f3cdb8;font-weight:600}
+.campo{display:block;margin-top:8px;max-width:440px}
+.campo span{font-weight:650}
+.campo input{display:block;width:100%;height:54px;margin-top:6px;padding:0 18px;border-radius:16px;border:2px solid #7a4a30;background:#2a1206;font-size:17px}
+.campo input::placeholder{color:#c99a83}
+#enviar{margin-top:16px;background:var(--creme);color:var(--bosta);width:100%;max-width:440px;min-height:58px}
+@media(hover:hover){#enviar:hover{background:#fff}}
+
+.papo{position:relative;z-index:4;background:var(--rosa-claro);padding:clamp(80px,12vh,150px) var(--borda);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(30px,6vw,110px)}
+.papo>div{padding-right:clamp(0px,7vw,120px)}
+details{border-bottom:2px solid #3a1a0a2e}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:clamp(23px,2.2vw,34px);line-height:1.1}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:26px;height:26px;background:var(--bosta);clip-path:polygon(42% 0,58% 0,58% 42%,100% 42%,100% 58%,58% 58%,58% 100%,42% 100%,42% 58%,0 58%,0 42%,42% 42%);transition:rotate .4s var(--mola)}
+[open] summary::after{rotate:45deg}
+details p{padding:0 48px 26px 0;max-width:38em;font-size:18px}
+footer{position:relative;z-index:4;background:#cf1a5b;color:var(--creme);padding:clamp(150px,24vh,260px) var(--borda) calc(34px + env(safe-area-inset-bottom));text-align:center;overflow:hidden}
+.cortina{position:absolute;inset:0 0 auto;height:clamp(80px,13vh,130px);background:radial-gradient(50% 100% at 50% 0,#a80f45 97%,#0000 100%) 50% 0/clamp(90px,12.5vw,190px) 100%;filter:drop-shadow(0 8px 0 #8a0a37)}
+.gigante{font-size:clamp(64px,11.6vw,220px);line-height:1;letter-spacing:-.02em}
+footer>p{max-width:32em;margin:30px auto 28px;font-size:clamp(18px,1.5vw,23px)}
+footer .bot{background:var(--creme);color:var(--bosta)}
+footer small{display:block;margin:clamp(60px,10vh,110px) auto 0;max-width:68em;font-size:14px;line-height:1.6}
+
+@media(max-aspect-ratio:17/20){
+  .cap.lado{top:calc(78px + env(safe-area-inset-top));translate:none;width:auto;right:var(--borda)}
+  .cap.lado h2{font-size:clamp(40px,12.4vw,84px)}
+  .cap p{margin-top:12px;font-size:17px}
+  .cap .bot{margin-top:16px}
+  .cap.heroi{padding-top:13vh}
+  .heroi h1{font-size:clamp(52px,17.4vw,140px)}
+  .heroi .acoes{flex-direction:column;gap:10px}
+  .dado{font-size:26px;margin-top:8px}
+  #pedido{display:block;padding-top:44px}
+  #palco{min-height:0;height:min(38svh,400px);margin:6px calc(var(--borda)*-1) 0}
+  #pedido .sub{margin-top:8px;font-size:17px}#bichos{margin-top:14px;gap:6px;display:grid;grid-template-columns:repeat(4,auto)}#bichos button{padding:0 6px;font-size:15px}.gigante{font-size:19vw}
+  .conta{margin-top:6px;min-height:70px}#kg{font-size:70px}#frase{font-size:16px}
+  #segura{margin-top:10px;min-height:68px;max-width:none}.campo,#enviar{max-width:none}
+  .linha{margin-top:14px}
+  .papo{grid-template-columns:minmax(0,1fr)}.papo>div{padding:0}.cap.lado p{max-width:27em}
+  details p{padding-right:0}
+}
+@media(max-height:520px) and (orientation:landscape){.cap.heroi{padding-top:22px}.heroi h1{font-size:46px}.heroi p{display:none}.heroi .acoes{bottom:14px}.cap.lado h2{font-size:36px}.cap p{font-size:15px;line-height:1.35;margin-top:8px}.dado{font-size:20px;margin-top:4px}.cap .bot{min-height:44px;margin-top:10px}#palco{position:sticky;top:0;height:100svh;min-height:0;align-self:start}}
+.sem3d{background:var(--rosa)}.sem3d #historia{height:auto;padding:110px var(--borda) 60px}.sem3d .cap{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;translate:none!important;padding:0!important;margin-bottom:70px;width:auto!important;text-align:left}.sem3d .acoes{position:static!important}.sem3d #pedido{background:var(--bosta);display:block}.sem3d #palco,.sem3d #segura,.sem3d .conta,.sem3d .linha{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="abre" aria-hidden="true"><span>Preparando a merda</span><i></i></div>
+<canvas id="tela" aria-hidden="true"></canvas>
+<header><a class="marca" href="#topo">Rola-Bosta</a><a class="bot" href="#pedido">Pedir</a></header>
+<main id="topo">
+<section id="historia" aria-label="A viagem do rola-bosta">
+  <div class="cap heroi" data-a="-1" data-b=".62"><h1>A gente vende<span class="vis"> bosta.</span></h1><p>Esterco curtido pra horta, vaso e&nbsp;jardim.</p>
+    <div class="acoes"><a class="bot" href="#pedido">Quero bosta</a><span class="dica">ou role a bola</span></div></div>
+  <div class="cap lado" data-a="1.95" data-b="3.1"><h2>É isso mesmo que você leu.</h2><p>Bosta de verdade, curtida até virar adubo. E esse empurrando é o rola-bosta. O nome do besouro é esse mesmo, pode pesquisar.</p></div>
+  <div class="cap lado" data-a="3.55" data-b="4.65"><h2>Vaca</h2><b class="dado">1,67% de nitrogênio</b><p>Quinze toneladas de esterco por ano. Uma vaca só. Respeita a produção.</p><button class="bot" data-quero="vaca">Quero de vaca</button></div>
+  <div class="cap lado" data-a="4.75" data-b="5.85"><h2>Cavalo</h2><b class="dado">1,44% de nitrogênio</b><p>Cheio de fibra. Ele come mais salada do que você, e a sua terra agradece.</p><button class="bot" data-quero="cavalo">Quero de cavalo</button></div>
+  <div class="cap lado" data-a="5.95" data-b="7.05"><h2>Galinha</h2><b class="dado">2,76% de nitrogênio</b><p>A menor da equipe e a mais forte de todas. Vai com calma na dose.</p><button class="bot" data-quero="galinha">Quero de galinha</button></div>
+  <div class="cap lado" data-a="7.15" data-b="8.12"><h2>Minhoca</h2><b class="dado">60% vira húmus</b><p>De tudo que ela come, mais da metade sai do outro lado pronto pra usar.</p><button class="bot" data-quero="minhoca">Quero de minhoca</button></div>
+  <div class="cap lado" data-a="8.5" data-b="9.6"><h2>Ele se guia pela Via Láctea.</h2><p>Sério. De noite o rola-bosta sobe na bola, olha pro céu e usa as estrelas pra andar em linha reta. Cientistas levaram uns pro planetário e provaram, em 2013.</p></div>
+  <div class="cap lado" data-a="9.98" data-b="10.85"><h2>No Egito, ele empurrava o sol.</h2><p>Viram o bicho rolando a bola e entenderam tudo: é assim que o dia nasce. O besouro virou deus.</p></div>
+  <div class="cap lado" data-a="10.98" data-b="12.1"><h2>Aí ele enterra.</h2><p>E é debaixo da terra que a merda fica boa.</p></div>
+  <div class="cap lado" data-a="12.45" data-b="14.5"><h2>Da merda nasce flor.</h2><p>Toda horta bonita que você já viu começou com alguém jogando bosta nela.</p><a class="bot" href="#pedido">Quero a minha</a></div>
+</section>
+
+<section id="pedido" tabindex="-1" aria-labelledby="tp">
+  <svg class="crista" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 96V60c50-34 118-34 162-4 26-44 104-56 146-14 44-34 110-26 136 12 40-54 140-66 188-14 40-26 96-22 124 10 34-50 128-60 174-12 42-30 106-24 134 14 40-46 126-50 168-8 34-26 84-24 112 0 26-18 62-20 96-2v54z"/></svg>
+  <div>
+    <h2 id="tp">Faça sua merda aqui.</h2>
+    <p class="sub">Você pede fresca, a gente entrega curtida.</p>
+    <div id="bichos" role="group" aria-label="De qual bicho?"><button data-b="vaca" aria-pressed="true">Vaca</button><button data-b="cavalo" aria-pressed="false">Cavalo</button><button data-b="galinha" aria-pressed="false">Galinha</button><button data-b="minhoca" aria-pressed="false">Minhoca</button></div>
+  </div>
+  <div id="palco" style="grid-row:1/3;grid-column:2"></div>
+  <div>
+    <div class="conta"><div style="white-space:nowrap"><span id="kg">0</span><small>kg</small></div><p id="frase" aria-live="polite"></p></div>
+    <button id="segura"><b>Segura pra vaca fazer</b></button>
+    <div class="linha"><button id="som" aria-pressed="true">Som ligado</button><button id="limpar" hidden>Limpar a balança</button></div>
+    <label class="campo"><span>Pra quem vai essa bosta?</span><input id="nome" maxlength="40" autocomplete="off" placeholder="Pra minha horta, pra minha sogra"></label>
+    <a class="bot" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5511964650141">Pedir no WhatsApp</a>
+  </div>
+</section>
+
+<section class="papo" aria-labelledby="td">
+  <h2 id="td">Perguntas de merda</h2>
+  <div>
+    <details open><summary>Fede?</summary><p>Fresca, fede. Curtida, não: fica farelada, escura e fria, com jeito de terra de mata.</p></details>
+    <details><summary>Posso usar fresca?</summary><p>Não. Esterco fresco pode queimar a planta e levar bicho indesejado pra sua comida. Primeiro ele fermenta, depois vai pra terra.</p></details>
+    <details><summary>Qual bosta eu escolho?</summary><p>Pra começar, vaca: é a mais tranquila. Terra dura e sem vida, cavalo, que tem muita fibra. Galinha é a mais forte, então vai pouco. Pra vasinho dentro de casa, húmus de minhoca.</p></details>
+    <details><summary>Essa loja existe?</summary><p>Ainda não. É um conceito da GuDev pra mostrar que até bosta vende com um site bom. Os números dos bichos são reais, da Embrapa e do Ministério da Agricultura.</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="cortina" aria-hidden="true"></div>
+  <p class="gigante" style="max-width:none;margin:0">Merda pra você!</p>
+  <p>No teatro ninguém deseja boa sorte antes de entrar em cena. Deseja merda. A gente também.</p>
+  <a class="bot" href="#pedido">Quero a minha</a>
+  <small>Rola-Bosta é uma loja fictícia, conceito da GuDev (@gudev.ofc). O WhatsApp é o da GuDev. Fontes: Embrapa (nitrogênio dos estercos, produção por vaca, curtimento), Ministério da Agricultura (húmus de minhoca) e Dacke e outros, Current Biology, 2013 (Via Láctea).</small>
+</footer>
+<script defer src="modelos/besouro.js"></script><script defer src="modelos/vaca.js"></script><script defer src="modelos/cavalo.js"></script><script defer src="modelos/galinha.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
