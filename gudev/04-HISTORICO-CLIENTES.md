@@ -309,3 +309,6 @@ Não é cliente. `sites/natal/`: cada nota da música é um site nosso, que no f
 
 ## Rola-Bosta · loja de esterco · conceito (25/12/2026) · nunca case
 `sites/rola-bosta/`. Feito pra mostrar o nível do trabalho a conhecidos do Davi. O motor (bicho + balança + pedido) serve de base pra agropecuária, casa de ração ou floricultura.
+
+## Mix Ferragens e Madeiras · lead (25/12/2026)
+@mixferragens, Itaim Paulista-SP, WhatsApp (11) 5128-7000, fixo (11) 2569-4279. MDF, corte, filetagem, CNC, portas de vidro, ferragens, entrega própria na Zona Leste. Prévia em `sites/mix-ferragens/`. Gancho de venda: o link "Nos conheça melhor!" do Linktree deles cai num domínio expirado. Falta confirmar número, horário, chapa/serra e autorização das fotos (README).

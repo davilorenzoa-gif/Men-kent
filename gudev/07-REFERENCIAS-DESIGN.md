@@ -368,3 +368,6 @@ Cartões que viram anel e tapete, página que repele como água, fichário que f
 
 ## Humor com acabamento (25/12/2026, Rola-Bosta)
 Katamari Damacy (coisas grudando na bola), MotionSites `honey-bee` (bicho como ator) e `balloon-drop` (produto com física), Bruno Simon (mundo pequeno), neal.fun (piada com fato). O que saiu de cada um: `sites/rola-bosta/DIRECAO.md`.
+
+## Loja de material e marcenaria (25/12/2026, Mix Ferragens)
+teenage.engineering (1 fonte, 2 fundos, objeto solto) e eucatex.com.br (institucional médio, o que evitar), medidos. MotionSites `mint-tin` (abre e volta), Profitize `alvio` e `dowel` (prévia). Tabela em `sites/mix-ferragens/DIRECAO.md`.

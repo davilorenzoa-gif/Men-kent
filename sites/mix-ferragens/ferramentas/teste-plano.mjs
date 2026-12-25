@@ -1,0 +1,11 @@
+// node ferramentas/teste-plano.mjs : nenhuma peça sai da chapa, nenhuma encosta na outra (serra de 4 mm) e todo corte vai de ponta a ponta
+import { readFileSync } from 'fs';
+const { calcula, CL, CA, SERRA } = await import('data:text/javascript;base64,' + readFileSync(new URL('../src/plano.js', import.meta.url)).toString('base64'));
+let s = 7; const R = (a, b) => a + ((s = s * 16807 % 2147483647) % (b - a + 1)); let falhas = 0, n = 0, soma = 0, limite = 0, pior = 0;
+const guil = P => { if (P.length < 2) return true; for (const [e, d] of [['x', 'w'], ['y', 'h']]) for (const p of P) { const c = p[e] + p[d]; const A = P.filter(q => q[e] + q[d] <= c), B = P.filter(q => q[e] >= c + SERRA); if (A.length && B.length && A.length + B.length === P.length) return guil(A) && guil(B); } return false; };
+for (let t = 0; t < 400; t++) { const L = Array.from({ length: R(1, 7) }, () => ({ nome: 'p', w: R(60, 2750), h: R(60, 1850), q: R(1, 8), fita: [0, 1, 4][R(0, 2)], gira: !!R(0, 1) })); const t0 = performance.now(), r = calcula(L); pior = Math.max(pior, performance.now() - t0); n++;
+  const esp = Math.min(150, L.reduce((a, l) => a + l.q, 0)); let q = 0; for (const c of r.chapas) { q += c.p.length; for (const p of c.p) { if (p.x < 0 || p.y < 0 || p.x + p.w > CL || p.y + p.h > CA) falhas++; for (const o of c.p) if (o !== p && p.x < o.x + o.w + SERRA && o.x < p.x + p.w + SERRA && p.y < o.y + o.h + SERRA && o.y < p.y + p.h + SERRA) falhas++; const l = L[p.k]; if (!(p.w === l.w && p.h === l.h) && !(l.gira && p.w === l.h && p.h === l.w)) falhas++; } if (!guil(c.p)) falhas++; }
+  if (q !== esp) falhas++; soma += r.chapas.length; limite += Math.max(1, Math.ceil(r.uso * r.chapas.length - 1e-9)); }
+const g = calcula([{ w: 3000, h: 400, q: 1, gira: true }, { w: 1800, h: 2700, q: 1, gira: true }, { w: 1800, h: 2700, q: 1, gira: false }]); if (g.erros.join() !== '0,2' || g.n !== 1) falhas++;
+const a = calcula([[1800, 450, 2, 1], [864, 450, 2, 1], [864, 450, 3, 1], [1800, 450, 1, 4]].map(([w, h, q, fita]) => ({ nome: '', w, h, q, fita, gira: false }))); if (a.chapas.length !== 1 || Math.abs(a.fita - (3.6 + 1.728 + 2.592 + 4.5)) > .001) falhas++;
+console.log({ planos: n, falhas, chapas: soma, minimoTeorico: limite, piorMs: +pior.toFixed(1) }); process.exit(falhas ? 1 : 0);

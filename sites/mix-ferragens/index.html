@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mix Ferragens e Madeiras · Corte de MDF, CNC e ferragens no Itaim Paulista</title>
+<meta name="description" content="MDF, corte, filetagem, usinagem, Router CNC, portas de vidro e ferragens para móveis no Itaim Paulista, São Paulo. Monte seu plano de corte e mande pelo WhatsApp.">
+<meta name="theme-color" content="#010b8f">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23010b8f'/%3E%3Cellipse cx='16' cy='16' rx='12.5' ry='8' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='M8 20v-8h2.6l2 3.600 2-3.600H17v8h-1.800v-4.600L13.300 20h-1.500l-1.800-4.600V20zM18.200 12H20v8h-1.800zM20.700 12H23l1.200 1.700 1.200-1.700h2L25.200 16l2.400 4h-2.200l-1.300-2-1.300 2h-2.200l2.500-4z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HardwareStore","name":"Mix Ferragens e Madeiras","telephone":"+55 11 5128-7000","address":{"@type":"PostalAddress","streetAddress":"Rua Aricanga, esquina com a Rua Gerhardt Holtz","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"areaServed":"Zona Leste de São Paulo","sameAs":["https://www.instagram.com/mixferragens","https://linktr.ee/mix.ferragens"]}</script>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="claude:search" content="Site da Mix Ferragens e Madeiras, loja de MDF e ferragens para móveis em São Paulo. Uma chapa 3D é entalhada, cortada e vira armário na rolagem. Tem calculadora de plano de corte de MDF e painéis recortados na Router CNC, com pedido pelo WhatsApp.">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --azul:#010b8f;      /* azul da foto de perfil e da fachada */
+  --noite:#030a3d;     /* o mesmo azul com a luz apagada: cena do armário */
+  --amarelo:#ffc400;   /* amarelo dos posts deles: ação e fita de borda */
+  --papel:#eef0f6;     /* branco do MDF TX, puxado pro azul */
+  --tinta:#070b2b;     /* texto */
+  --mdf:#fff;
+  --m:clamp(20px,4.4vw,76px);
+  --curva:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:70px}
+body{font:450 17px/1.5 Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}ul,ol{list-style:none;padding:0}img,video,svg{display:block}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;border-radius:6px}
+h1,h2,.t{font-weight:850;font-stretch:118%;letter-spacing:-.035em;line-height:.93;text-wrap:balance}
+h1{font-size:clamp(46px,5.9vw,108px)}
+h2{font-size:clamp(40px,5.4vw,96px)}.passo h2{font-size:clamp(38px,4.6vw,84px)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:12px;font-weight:700;font-stretch:104%;text-decoration:none;background:var(--amarelo);color:var(--tinta);transition:transform .35s var(--curva),background-color .2s,box-shadow .35s var(--curva);white-space:nowrap}
+.bt svg{width:20px;height:20px;flex:none}
+.bt.li{background:transparent;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+@media(hover:hover){.bt:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(7,11,43,.5)}.bt.li:hover{box-shadow:inset 0 0 0 2px currentColor;background:rgba(1,11,143,.07)}}
+.bt:active{transform:scale(.97)}
+
+#tela{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s}
+.com3d #tela{opacity:1}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px var(--m);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:block;width:118px;color:#fff;background:var(--azul);border-radius:12px;padding:9px 11px}
+header nav{display:flex;gap:6px;align-items:center;background:var(--papel);border-radius:14px;padding:5px;box-shadow:0 8px 30px -18px rgba(3,10,61,.6)}
+header nav a{padding:0 16px;min-height:44px;display:flex;align-items:center;border-radius:10px;text-decoration:none;font-weight:650;font-size:15.500px}
+header nav a:hover{background:#dfe3f2}header nav a:last-child{background:var(--amarelo)}
+
+#heroi{position:relative;height:100svh;min-height:600px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#heroi .tx{position:relative;z-index:2;padding:0 var(--m);height:100%;display:flex;flex-direction:column;justify-content:center;max-width:min(900px,58vw);pointer-events:none}
+#heroi .tx a{pointer-events:auto}
+#heroi h1 span{display:block;white-space:nowrap}
+#heroi h1 .c{color:var(--azul)}
+#heroi p{font-size:clamp(17px,1.4vw,21px);max-width:30em;margin:26px 0 30px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.dica{position:absolute;z-index:3;right:var(--m);bottom:26px;display:flex;gap:14px;align-items:center;font-size:15px;font-weight:600}
+.dica button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--azul);color:#fff;font-weight:650}
+
+#historia{height:640vh;position:relative}
+.palco{position:sticky;top:0;height:100vh;height:100svh;z-index:2;pointer-events:none;overflow:hidden}
+.passo{position:absolute;left:var(--m);top:50%;width:min(540px,37vw);transform:translateY(calc(-50% + 40px));opacity:0;visibility:hidden;transition:opacity .16s,transform .5s var(--curva),visibility 0s .17s;color:var(--tinta)}
+.passo.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .35s .16s,transform .7s var(--curva),visibility 0s}
+.passo p{font-size:clamp(17px,1.45vw,21px);margin-top:20px;max-width:26em}
+.passo .bt{margin-top:26px;pointer-events:auto}
+.noite .passo,.noite #trilha{color:#fff}
+#trilha{position:absolute;left:var(--m);bottom:26px;display:flex;gap:10px;pointer-events:auto;transition:color .4s}
+#trilha a{display:block;text-decoration:none;font-weight:650;font-size:15px;min-width:104px;padding:12px 0 6px;position:relative;opacity:.62;transition:opacity .3s}
+#trilha a.on{opacity:1}
+#trilha a::before,#trilha a::after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;border-radius:2px;background:currentColor;opacity:.2}
+#trilha a::after{opacity:1;background:var(--azul);transform-origin:0 0;transform:scaleX(var(--f,0))}
+.noite #trilha a::after{background:var(--amarelo)}
+.pula{position:absolute;right:var(--m);bottom:26px;pointer-events:auto;font-weight:650;font-size:15px;min-height:44px;display:flex;align-items:center}
+.noite .pula{color:#fff}
+
+section{position:relative}
+#plano{z-index:3;background:var(--azul);color:#fff;padding:clamp(84px,9vw,150px) var(--m) clamp(70px,8vw,130px);border-radius:28px 28px 0 0}
+.cab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px 60px;align-items:end;margin-bottom:clamp(34px,4vw,60px)}
+.cab p{max-width:32em;font-size:18px}
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(26px,3.4vw,60px);align-items:start}
+.fich{display:flex;flex-wrap:wrap;gap:8px}
+.fich button{min-height:44px;padding:0 17px;border-radius:10px;box-shadow:inset 0 0 0 1.500px rgba(255,255,255,.45);font-weight:620;display:flex;align-items:center;gap:9px;transition:background-color .2s,color .2s}
+.fich button[aria-pressed=true]{background:#fff;color:var(--azul)}
+.fich i{width:18px;height:18px;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.rot{font-weight:650;margin:24px 0 10px}
+.rot:first-child{margin-top:0}
+#linhas li{display:grid;grid-template-columns:8px minmax(0,1.6fr) repeat(2,minmax(0,1fr)) minmax(0,.62fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:12px 0;border-top:1px solid rgba(255,255,255,.22)}
+#linhas i{align-self:stretch;border-radius:4px;grid-row:span 2}
+#linhas label{display:block;min-width:0}#linhas label span{display:block;font-size:13.500px;opacity:.85;margin-bottom:4px}
+#linhas input:not([type=checkbox]),#linhas select,#nomep{width:100%;height:46px;border-radius:9px;border:0;background:rgba(255,255,255,.13);padding:0 11px;font-weight:600;font-variant-numeric:tabular-nums;font-size:16px}
+#linhas select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#ffc400 50%),linear-gradient(-45deg,transparent 50%,#ffc400 50%);background-size:6px 6px;background-position:calc(100% - 14px) 21px,calc(100% - 8px) 21px;background-repeat:no-repeat}#linhas option{color:#000}
+#linhas input:focus,#linhas select:focus{background-color:#fff;color:var(--tinta)}
+#linhas .gi{grid-column:2/6;display:flex;align-items:center;gap:9px;min-height:32px;cursor:pointer}#linhas .gi span{margin:0;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--amarelo);flex:none;margin:0}
+.tira{grid-column:7;grid-row:1;width:44px;height:46px;font-size:26px;line-height:1;border-radius:9px}.tira:hover{background:rgba(255,255,255,.15)}
+.er{grid-column:2/-1;color:#ffd84d;font-weight:650;font-size:15px}
+#mais{min-height:48px;width:100%;border-radius:10px;border:2px dashed rgba(255,255,255,.5);font-weight:650;margin-top:6px}#mais:hover{background:rgba(255,255,255,.1)}
+#extras{display:flex;flex-wrap:wrap;gap:6px 22px}#extras label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:550}
+.res{position:sticky;top:86px}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;margin-bottom:18px}
+.nums b{display:block;font-size:clamp(34px,4vw,62px);font-weight:850;font-stretch:112%;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.nums span{font-size:15px}
+#chapas{display:grid;gap:18px;max-height:min(62vh,640px);overflow:auto;overscroll-behavior:auto;border-radius:10px;scrollbar-width:thin;scrollbar-color:#fff5 transparent}
+#chapas svg{width:100%;height:auto;overflow:hidden;border-radius:6px}
+#chapas .mdf{fill:color-mix(in srgb,var(--mdf) 34%,#1b2ac0)}
+#chapas g g{transition:transform .7s var(--curva)}
+#chapas g g rect{stroke:var(--azul);stroke-width:6;transition:width .5s var(--curva),height .5s var(--curva)}
+#chapas text{fill:var(--tinta);text-anchor:middle;font-weight:750;font-size:84px}#chapas text.b{font-weight:500;font-size:74px;font-variant-numeric:tabular-nums}
+.corta g g rect,.corta g g text{animation:cai .5s var(--d) var(--curva) backwards}@keyframes cai{from{opacity:0;transform:scale(.9)}}
+#chapas g g rect,#chapas g g text{transform-box:fill-box;transform-origin:center}
+.lam{stroke:var(--amarelo);stroke-width:12;opacity:0}.corta .lam{animation:lam .95s cubic-bezier(.5,0,.3,1)}@keyframes lam{0%{opacity:1;transform:translateX(0)}92%{opacity:1}100%{opacity:0;transform:translateX(2750px)}}
+#chapas figcaption{font-size:14.500px;margin-top:7px;opacity:.9}
+#manda{width:100%;margin-top:18px;min-height:62px;font-size:18px}#manda.off{opacity:.75}
+.nota{font-size:14.500px;margin-top:12px;opacity:.88;max-width:46em}
+
+#router{background:var(--amarelo);min-height:100vh;padding:clamp(80px,8vw,130px) var(--m);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:30px clamp(24px,3vw,60px);align-items:center;overflow:clip}
+#router>*{position:relative;z-index:2}
+#router p{font-size:19px;max-width:27em;margin:22px 0 26px}
+#router .fich button{box-shadow:inset 0 0 0 2px var(--tinta)}#router .fich button[aria-pressed=true]{background:var(--tinta);color:#fff}
+#cxnome{margin-top:14px;max-width:380px}#nomep{background:#fff;height:54px;font-size:18px;font-weight:700}
+#router .bt{background:var(--azul);color:#fff;margin-top:24px}
+#painel3d{height:min(72vh,720px);pointer-events:none}
+
+#loja{z-index:3;background:var(--papel);padding:clamp(84px,9vw,150px) 0}
+#loja .topo{padding:0 var(--m);display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(30px,3.600vw,54px)}
+.set{display:flex;gap:8px}.set button{width:54px;height:54px;border-radius:12px;background:#dde1f0;display:grid;place-items:center}.set button:hover{background:var(--azul);color:#fff}.set svg{width:22px}
+#trilho{display:flex;gap:16px;overflow-x:auto;padding:0 var(--m) 14px;scroll-snap-type:x proximity;scroll-padding-left:var(--m);scrollbar-width:none;cursor:grab}
+#trilho::-webkit-scrollbar{display:none}#trilho.puxa{scroll-snap-type:none;cursor:grabbing;user-select:none}
+#trilho li{flex:0 0 min(330px,76vw);scroll-snap-align:start;position:relative;aspect-ratio:9/15.200;border-radius:16px;overflow:clip;background:#10131f;color:#fff}
+#trilho video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+#trilho li::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(3,8,40,.92) 62%)}
+#trilho div{position:absolute;z-index:2;inset:auto 20px 18px}
+#trilho .t{font-size:32px;line-height:1}#trilho p{font-size:16px;margin:9px 0 6px;line-height:1.4}
+#trilho a{font-weight:700;color:var(--amarelo);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+#trilho a::after{content:"";position:absolute}
+
+#visita{z-index:3;background:var(--azul);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);padding:clamp(80px,8vw,130px) var(--m) 0;align-items:end}
+#visita figure{align-self:end;height:min(88vh,860px);overflow:clip;border-radius:16px 0 0 0}
+#visita img{width:100%;height:116%;object-fit:cover;object-position:100% 0}
+@supports(animation-timeline:view()){#visita img{animation:sobe linear both;animation-timeline:view()}@keyframes sobe{from{transform:translateY(0)}to{transform:translateY(-13%)}}}
+#visita .d{padding-bottom:clamp(60px,7vw,110px)}
+dl{margin:34px 0 32px;display:grid;gap:0}dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.25)}dt{opacity:.85}dd{margin:0;font-weight:620;font-size:19px;line-height:1.35}dd a{text-underline-offset:4px;display:inline-block;padding:4px 0}
+footer{position:relative;z-index:3;background:var(--noite);color:#fff;padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;font-size:14.500px}
+#barra{display:none}
+.rv{transition:transform .9s var(--curva),opacity .6s}.rv:not(.viu){opacity:0;transform:translateY(34px)}
+
+@media(max-width:1100px){.mesa{grid-template-columns:minmax(0,1fr)}.res{position:static}#chapas{max-height:none}}
+@media(max-width:1100px){.pula{display:none}}
+@media(max-width:1000px) and (min-width:760px){#trilha a{min-width:84px;font-size:14px}}
+@media(max-width:759px),(max-aspect-ratio:85/100){
+  header{position:absolute;padding-top:calc(14px + env(safe-area-inset-top))}header nav{display:none}.logo{width:104px}
+  #heroi .tx{max-width:none;justify-content:flex-start;padding-top:96px}
+  h1{font-size:clamp(34px,11.2vw,84px)}
+  #heroi p{margin:16px 0 0;font-size:17px}#heroi .acoes{display:none}
+  .dica{left:var(--m);right:auto;bottom:calc(92px + env(safe-area-inset-bottom))}
+  #historia{height:560vh}
+  .passo{width:auto;right:var(--m);top:auto;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateY(30px)}.passo.on{transform:none}
+  .passo h2{font-size:clamp(34px,10vw,64px)}.passo p{margin-top:10px;line-height:1.4}.passo .bt{display:none}
+  #trilha{right:var(--m);bottom:calc(92px + env(safe-area-inset-bottom));gap:6px}#trilha a{flex:1;min-width:0;font-size:0;height:36px}.pula{display:none}
+  .cab{grid-template-columns:minmax(0,1fr)}
+  #linhas li{grid-template-columns:8px minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr)}#linhas i{grid-row:span 3}#linhas .nm{grid-column:2/5}#linhas .tira{grid-column:5;grid-row:1;justify-self:end}#linhas .gi{grid-column:2/-1}#linhas input:not([type=checkbox]),#linhas select{padding:0 8px}
+  #chapas text{font-size:104px}#chapas text.b{font-size:92px}
+  #router{grid-template-columns:minmax(0,1fr);align-content:center;gap:0}#painel3d{height:36vh;order:-1}#router p{margin:14px 0 18px}
+  .set{display:none}
+  #visita{grid-template-columns:minmax(0,1fr)}#visita figure{height:110vw;order:2}#visita .d{padding-bottom:0}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #barra{position:fixed;z-index:30;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));transition:transform .45s var(--curva),visibility .45s}
+  #barra .bt{padding:0 10px;font-size:16px;box-shadow:0 10px 26px -10px rgba(3,10,61,.55)}#barra .bt+.bt{background:#fff;color:var(--azul)}
+  #barra.some{transform:translateY(120%);visibility:hidden}
+}
+@media(max-height:560px) and (min-width:760px){h1{font-size:40px}.logo{width:88px;padding:6px 8px}header{padding-top:8px}#heroi{min-height:0}#heroi .tx{padding-top:78px;justify-content:flex-start}#heroi p{margin:10px 0 14px;font-size:16px}#heroi .bt{min-height:46px;padding:0 16px;font-size:15px}.acoes{flex-wrap:nowrap}.pula{display:none}.passo h2{font-size:40px}.dica{bottom:12px}.passo .bt{display:none}#trilha{bottom:8px}}
+.sem3d #historia{height:auto}.sem3d .palco{position:static;height:auto;overflow:visible;padding:60px var(--m)}.sem3d .passo{position:static;opacity:1;visibility:visible;transform:none;width:auto;margin-bottom:44px}.sem3d #trilha,.sem3d .pula,.sem3d .dica,.sem3d #painel3d{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.rv:not(.viu){opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="tela" aria-hidden="true"></canvas>
+<img id="madeira" src="midia/carvalho.webp" alt="" hidden>
+
+<header>
+  <a class="logo" href="#heroi" data-logo aria-label="Mix Ferragens e Madeiras, início"></a>
+  <nav aria-label="Principal"><a href="#plano">Plano de corte</a><a href="#router">Router CNC</a><a href="#loja">Na loja</a><a href="#visita">Onde fica</a><a data-zap="Oi, Mix! Vim pelo site e queria fazer um orçamento.">WhatsApp</a></nav>
+</header>
+
+<main>
+<section id="heroi">
+  <div class="tx">
+    <h1><span>Você projeta.</span><span class="c">A Mix corta.</span></h1>
+    <p>MDF, corte, fita de borda, CNC e ferragens pra móvel, numa loja só, no Itaim Paulista.</p>
+    <div class="acoes"><a class="bt" href="#plano">Montar plano de corte</a><a class="bt li" data-zap="Oi, Mix! Vim pelo site e queria fazer um orçamento.">Chamar no WhatsApp</a></div>
+  </div>
+  <div class="dica"><span>Passe o dedo na chapa: a Router corta.</span><button id="nova" type="button" hidden>Trocar a chapa</button></div>
+</section>
+
+<section id="historia" aria-label="Da chapa ao armário">
+  <div class="palco">
+    <article class="passo"><h2>A chapa entra inteira.</h2><p>A seccionadora corta reto e na medida. Você manda o plano, as peças saem prontas.</p></article>
+    <article class="passo"><h2>A borda sai com fita.</h2><p>A filetagem cola a fita na cor do seu MDF. Tem um paredão de cores pra escolher.</p></article>
+    <article class="passo"><h2>O furo já vem no lugar.</h2><p>Furo de dobradiça, rasgo de fundo e furação de montagem, feitos na máquina.</p></article>
+    <article class="passo"><h2>Embalado e entregue.</h2><p>As peças saem protegidas e vão com entrega própria pela Zona Leste.</p></article>
+    <article class="passo"><h2>Você só monta.</h2><p>Dobradiça, corrediça e porta de vidro sob medida saem da mesma loja.</p><a class="bt" href="#plano">Montar meu plano</a></article>
+    <nav id="trilha" aria-label="Etapas"><a href="#historia">Corte</a><a href="#historia">Fita</a><a href="#historia">Usinagem</a><a href="#historia">Entrega</a><a href="#historia">Montagem</a></nav>
+    <a class="pula" href="#plano">Pular pro plano de corte</a>
+  </div>
+</section>
+
+<section id="plano">
+  <div class="cab"><h2>Monte seu plano de corte</h2><p>Escreva as medidas. As peças se encaixam na chapa na hora, e o pedido vai pronto pro WhatsApp da loja.</p></div>
+  <div class="mesa">
+    <div>
+      <p class="rot">Começar de um exemplo</p><div class="fich" id="prontos"></div>
+      <p class="rot">Cor do MDF</p>
+      <div class="fich" id="cores"><button type="button" aria-pressed="true" data-cor="#ffffff"><i style="background:#fff"></i>Branco</button><button type="button" aria-pressed="false" data-cor="#c9a06c"><i style="background:#c9a06c"></i>Madeirado</button><button type="button" aria-pressed="false" data-cor="#8b8f96"><i style="background:#8b8f96"></i>Cinza</button><button type="button" aria-pressed="false" data-cor="#1a1b20"><i style="background:#1a1b20"></i>Preto</button><button type="button" aria-pressed="false" data-cor="#4a7a6c"><i style="background:conic-gradient(#c33,#ec3,#4a8,#36c,#c33)"></i>Outra cor</button></div>
+      <p class="rot">Peças</p><ul id="linhas"></ul><button id="mais" type="button">+ Mais uma peça</button>
+      <p class="rot">Quero também</p><div id="extras"><label><input type="checkbox" value="furação de dobradiça">Furo de dobradiça</label><label><input type="checkbox" value="ferragens">Ferragens</label><label><input type="checkbox" value="porta de vidro">Porta de vidro</label><label><input type="checkbox" value="entrega na Zona Leste">Entrega</label></div>
+    </div>
+    <div class="res">
+      <div class="nums" aria-live="polite"><p><b id="nch">0</b><span id="nchr">chapas</span></p><p><b id="uso">0%</b><span>aproveitado</span></p><p><b id="fita">0 m</b><span>de fita</span></p></div>
+      <div id="chapas"></div><p id="vazio" hidden>Coloque largura, altura e quantidade pra ver a chapa.</p><p id="cheio" class="nota" hidden>Mostrando as primeiras 150 peças. Projeto grande? Mande o arquivo no WhatsApp.</p>
+      <a class="bt" id="manda" target="_blank" rel="noopener">Mandar plano no WhatsApp</a>
+      <p class="nota">Estimativa com chapa de 2750 × 1850 mm e serra de 4 mm. O plano final é o da loja.</p>
+    </div>
+  </div>
+</section>
+
+<section id="router">
+  <div><h2>Desenhou? A Router recorta.</h2><p>Painel vazado, rebaixo, moldura ou o nome do seu cliente. Escolha um desenho e veja sair da chapa.</p>
+    <div class="fich" id="desenhos"><button type="button" data-d="colmeia" aria-pressed="true">Colmeia</button><button type="button" data-d="grade" aria-pressed="false">Grade</button><button type="button" data-d="ondas" aria-pressed="false">Ondas</button><button type="button" data-d="nome" aria-pressed="false">Um nome</button></div>
+    <div id="cxnome" hidden><input id="nomep" maxlength="10" placeholder="Escreva até 10 letras" aria-label="Nome pra recortar" autocomplete="off"></div>
+    <a class="bt" id="pedepainel" target="_blank" rel="noopener">Orçar esse painel</a></div>
+  <div id="painel3d"></div>
+</section>
+
+<section id="loja">
+  <div class="topo"><h2 class="rv">Tudo na mesma loja</h2><div class="set"><button id="antes" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500"><path d="M15 4l-8 8 8 8"/></svg></button><button id="depois" type="button" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
+  <ul id="trilho" tabindex="0" aria-label="Produtos e serviços">
+    <li><video src="midia/mdf.mp4" poster="midia/mdf.jpg" muted loop playsinline preload="none"></video><div><h3 class="t">MDF</h3><p>Várias cores e padrões. Não tem na loja? Dá pra encomendar.</p><a data-zap="Oi, Mix! Quais cores de MDF vocês têm?">Perguntar cores</a></div></li>
+    <li><video src="midia/fitas.mp4" poster="midia/fitas.jpg" muted loop playsinline preload="none"></video><div><h3 class="t">Fitas de borda</h3><p>Pra combinar com o MDF ou contrastar de propósito.</p><a data-zap="Oi, Mix! Preciso de fita de borda. Cor e largura: ">Pedir fita</a></div></li>
+    <li><video src="midia/vidro.mp4" poster="midia/vidro.jpg" muted loop playsinline preload="none"></video><div><h3 class="t">Portas de vidro</h3><p>Perfil, corte, lapidação e montagem feitos na Mix, sob medida.</p><a data-zap="Oi, Mix! Quero orçar uma porta de vidro. Medida: ">Orçar porta</a></div></li>
+    <li><video src="midia/ripado.mp4" poster="midia/ripado.jpg" muted loop playsinline preload="none"></video><div><h3 class="t">Painel ripado</h3><p>Pronto, com encaixe prático e rápido.</p><a data-zap="Oi, Mix! Quero saber do painel ripado pronto.">Perguntar do ripado</a></div></li>
+    <li><video src="midia/promob.mp4" poster="midia/promob.jpg" muted loop playsinline preload="none"></video><div><h3 class="t">Projeto no Promob</h3><p>Veja o móvel em 3D antes de cortar a primeira chapa.</p><a data-zap="Oi, Mix! Quero fazer um projeto no Promob.">Falar do projeto</a></div></li>
+    <li><video src="midia/ferramentas.mp4" poster="midia/ferramentas.jpg" muted loop playsinline preload="none"></video><div><h3 class="t">Ferramentas</h3><p>Elétricas DeWalt e máquinas pra quem trabalha com móvel.</p><a data-zap="Oi, Mix! Quero saber de ferramenta: ">Perguntar ferramenta</a></div></li>
+    <li><video src="midia/router.mp4" poster="midia/router.jpg" muted loop playsinline preload="none"></video><div><h3 class="t">Router CNC</h3><p>A máquina de verdade, tirando pó de MDF na Mix.</p><a href="#router">Ver desenhos</a></div></li>
+  </ul>
+</section>
+
+<section id="visita">
+  <div class="d"><h2>É a esquina azul</h2>
+    <dl><div><dt>Endereço</dt><dd>Rua Aricanga, esquina com a Gerhardt Holtz<br>Itaim Paulista, São Paulo</dd></div><div><dt>WhatsApp</dt><dd><a data-zap="Oi, Mix! Vim pelo site.">(11) 5128-7000</a></dd></div><div><dt>Telefone</dt><dd><a href="tel:+551125694279">(11) 2569-4279</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/mixferragens" target="_blank" rel="noopener">@mixferragens</a></dd></div></dl>
+    <div class="acoes"><a class="bt" href="https://www.google.com/maps/search/?api=1&query=Mix+Ferragens+e+Madeiras+Rua+Aricanga+S%C3%A3o+Paulo" target="_blank" rel="noopener">Traçar rota</a><a class="bt li" data-zap="Oi, Mix! Qual o horário de vocês hoje?">Perguntar o horário</a></div></div>
+  <figure><img src="midia/fachada.webp" width="900" height="1740" loading="lazy" alt="Fachada da Mix Ferragens e Madeiras na esquina, com o letreiro azul aceso"></figure>
+</section>
+</main>
+<footer><span>Mix Ferragens e Madeiras. Sua parceira em cada projeto.</span><span>Prévia feita pela GuDev</span></footer>
+<div id="barra"><a class="bt" href="#plano">Plano de corte</a><a class="bt" data-zap="Oi, Mix! Vim pelo site e queria fazer um orçamento.">WhatsApp</a></div>
+<script defer src="js/app.js"></script>
+</body>
+</html>
