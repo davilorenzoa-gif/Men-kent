@@ -1070,6 +1070,7 @@ Palavras: vídeo de carro, anúncio de carro, revenda, seminovos, loja de carros
 
 **Edit GT3 RS "mergulho" (25/12/2026; palavras: Porsche, GT3 RS, mergulho, juntar efeitos, farol, escudo):** `Vídeos Davi/2026-12-gt3rs-mergulho/`, 13,4 s, 110 bpm. Pedido: juntar o zoom infinito com o estilo do 1º Porsche. O mergulho entra 3 vezes em 12 trocas, cada uma diferente. **Regra de gosto: efeito forte é tempero, nunca o vídeo inteiro.** Falta a opinião do Davi.
 **Edit Ferrari F40 "volta ao mundo" (25/12/2026):** `Vídeos Davi/2026-12-f40-volta-ao-mundo/` (14,8 s). Carro travado no centro, cenário troca na batida, fundo novo entra correndo por trás do carro. Palavras: F40, Ferrari, mundo muda, match cut, chama do escape, rolling shot.
+**Edit BMW M3 "a montagem" (25/12/2026, pessoal do Davi):** `Vídeos Davi/2026-12-m3-montagem/`. Vídeo de referência @akaryu.media + a música dele; pedido "não fica só soltando batida aleatória". Lição: medir a grade da música, uma troca por passo (0,84 s) e entre elas só deslizar a câmera. Técnica: chassi de modelo de elementos finitos (GMU/FHWA) renderizado no Blender na câmera da própria foto (`cam.py`). Palavras: chassi, montagem, M3, akaryu, contorno de luz, solvePnP.
 
 ## 25/12/2026: Rola-Bosta
 Palavras: bosta, merda, esterco, adubo, rola-bosta, besouro, vaca, galinha, cavalo, minhoca, planetinha, balança, site zoeira, mostrar a potência, os caras querem ver, convencer a pagar
