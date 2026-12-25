@@ -168,7 +168,7 @@ def S6(t):
 def S15(t):
     a,b=t-G(17),t-G(18);v=(485,1045,L(1.08+.10*(t-G(17))),0.);M=mat(v)
     def cena(n):M,o=rua(v,n);o=SMB(o,M,.7);o=lata(o,None,M,n);return acende(o,M,.40 if n else .12)
-    x0,x1=pt(M,-120,0)[0],pt(M,1180,0)[0];vai=lisa((a-.02)/.50);volta=lisa((b-.02)/.42);Y,X=grid();u=x0+(x1-x0)*vai;w=X+.30*(Y-H*.56);z=np.clip((u-w)/(5/SUB)+.5,0,1)      # 1 = já virou prata
+    x0,x1=-H*.168-70/SUB,W+H*.132+70/SUB;vai=lisa((a-.02)/.56);volta=lisa((b-.02)/.50);Y,X=grid();u=x0+(x1-x0)*vai;w=X+.30*(Y-H*.56);z=np.clip((u-w)/(5/SUB)+.5,0,1)      # 1 = já virou prata
     if b>0:u=x1+(x0-x1)*volta;z=np.clip((u-w)/(5/SUB)+.5,0,1)
     m=float(z.max()),float(z.min());o=cena(1) if m[0]<.01 else cena(0) if m[1]>.99 else cena(1)*(1-z[...,None])+cena(0)*z[...,None];g=np.exp(-((w-u)/(9/SUB))**2)+.42*np.exp(-np.abs(w-u)/(46/SUB));return o+g[...,None]*f32([255,244,230])*.95
 # ---------- fim: abre no ar, sobra o chassi e apaga (é o 1º quadro)
@@ -205,7 +205,7 @@ def desvio(k,t):
 def cena(t):
     t=min(max(t,0),FIM-1e-4);k=max(i for i in range(len(C)) if C[i][0]<=t);K[0]=desloca(desvio(k,t));return C[k][1](t)
 CORTES=[c[0] for c in C[1:]]
-RAP=[(0,.24)]+[(b-.11,b+.03) for b in BAT.values()]+[(ARR+.05,G(2)+.24)]+[(c[0]-TS,c[0]+.24) for c in C[2:]]+[(b-.01,b+.16) for b in SOLTA.values()]+[(DROP-.09,DROP+.16)]
+RAP=[(0,.24)]+[(b-.11,b+.03) for b in BAT.values()]+[(ARR+.05,G(2)+.24)]+[(c[0]-TS,c[0]+.24) for c in C[2:]]+[(b-.01,b+.16) for b in SOLTA.values()]+[(DROP-.09,DROP+.16)]+[(G(17),G(17)+.60),(G(18),G(18)+.54)]
 X_,Y_=np.meshgrid((np.arange(W)-W/2+.5)/(H/2),(np.arange(H)-H/2+.5)/(H/2));R2=(X_*X_+Y_*Y_).astype(f32)
 def lente(o,k):f=((1+k*R2)/(1+k*1.32)).astype(f32);return cv2.remap(o,((X_*f+W/H)*(H/2)-.5).astype(f32),((Y_*f+1)*(H/2)-.5).astype(f32),1,borderMode=cv2.BORDER_REFLECT_101)
 def curva(t):
@@ -213,7 +213,7 @@ def curva(t):
     for c in CORTES[:-1]:a=t-c;r=max(r,np.exp(-a/.13) if a>=0 else np.clip(1+a/TS,0,1)**2)
     a=t-DROP;return .05+.20*max(r,.8*np.exp(-a/.12) if a>=0 else 0)
 def frame(f):
-    t=f/FPS;r=any(a<=t<=b for a,b in RAP);n=(5 if r else 1) if SUB>1 else (28 if 1.70<t<G(2) else 15 if r else 3);f1=min([t+.9/FPS]+[c-1e-4 for c in CORTES if t<c]);o=sum(cena(t+(f1-t)*j/n) for j in range(n))/n;return lente(o.astype(f32),curva(t))
+    t=f/FPS;r=any(a<=t<=b for a,b in RAP);n=(5 if r else 1) if SUB>1 else (28 if 1.70<t<G(2) or G(17)<t<G(17)+.6 or G(18)<t<G(18)+.54 else 15 if r else 3);f1=min([t+.9/FPS]+[c-1e-4 for c in CORTES if t<c]);o=sum(cena(t+(f1-t)*j/n) for j in range(n))/n;return lente(o.astype(f32),curva(t))
 if __name__=='__main__':
     a,b,p=map(int,sys.argv[1:4]);O=os.environ.get('SAIDA','out');os.makedirs(O,exist_ok=True);fs=[int(i) for i in os.environ['LISTA'].split()] if os.environ.get('LISTA') else range(a,min(b,N),p)
     for f in fs:cv2.imwrite(f'{O}/{f:05d}.png',e.tom(frame(f),f),[cv2.IMWRITE_PNG_COMPRESSION,1])

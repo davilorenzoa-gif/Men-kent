@@ -31,3 +31,8 @@ Uma troca por pancada: `G(k) = 0,13 + 0,8578·k`, medida na música. Entre elas 
 Trabalho: `st/` (foto ampliada 4x e recorte), `dep/`, `k/`, `f/`, `s.wav`. Clipes do TikTok @ecombynico: 7601774197903297823 (prata), 7709544084616056095 e 7719021046958968078 (preta na garagem). O prata e o preto podem não ser o mesmo carro. Música: vídeo 7456547740730805537 (faixa não identificada). Chassi: Toyota Camry 2012 de elementos finitos, CCSA/George Mason University e FHWA (não é o chassi real da C63).
 
 Clipes e música são de terceiros: **não usar em anúncio pago**. Edição pessoal do Davi, não é case da GuDev.
+
+## Conferido no MP4 final
+1.032 quadros, 0 parados, 8,9 Mbps, -12,0 LUFS, pico -1,6 dBFS. Trocas de plano a até 16 ms da grade (`sinc.py`, menos de 1 quadro). **Falta ver e ouvir no celular.**
+
+**Lição:** risca diagonal que varre a tela tem que ir além dos cantos (o ponto mais inclinado sai por último) e precisa de muitos subquadros, senão aparece tripla.
