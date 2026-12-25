@@ -24,6 +24,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-rs6-na-batida` | Edit simples da Audi RS6: todo corte cravado no bumbo (medido, até 11 ms), uma transição só, 60 qps. **Modelo do gosto do Davi.** Só o código no repo | v1 |
 | `2026-12-huracan-na-batida` | Edit simples da Lamborghini Huracán: detalhes no escuro e o carro inteiro só na 1ª batida forte. Mesmo padrão da RS6. **Só o código no repo** | v1 |
 | `2026-12-765lt-pontos-de-luz` | McLaren 765LT que nasce em pontos 3D e troca de ângulo de 4 jeitos (varre, areia, espiral, farol), com cortes secos no meio. **Só o código no repo** | v2 |
+| `2026-12-huayra-zoom-infinito` | Pagani Huayra num mergulho só: farol → castelo dentro da lente → roda → calota → emblema → lanterna, e no fim volta tudo e emenda em loop. **Só o código no repo** | v1 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 

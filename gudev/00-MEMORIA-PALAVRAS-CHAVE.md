@@ -1066,6 +1066,8 @@ Palavras: vídeo de carro, anúncio de carro, revenda, seminovos, loja de carros
 **Edit Lamborghini Huracán "na batida" (mesmo dia; palavras: Lamborghini, Huracán, laranja, revelação):** `Vídeos Davi/2026-12-huracan-na-batida/` (13,6 s), mesmo padrão simples da RS6. Falta ele ver no celular. Ele achou "muito simples".
 **Edit McLaren 765LT "pontos de luz" (mesmo dia; palavras: McLaren, 765LT, partículas, nuvem de pontos, profundidade, 3D de foto, transição sem corte):** `Vídeos Davi/2026-12-765lt-pontos-de-luz/` (v2 principal, 14,3 s; a v1 foi reprovada: "muito repetitivo", "parece que bugou"). Regras: cravar na batida com uma ideia forte (só corte e zoom é pouco), nunca repetir o mesmo efeito em toda batida, música contínua, carro sempre na tela. Falta ele ver a v2 no celular.
 
+**Edit Pagani Huayra "zoom infinito" (25/12/2026; palavras: Pagani, Huayra, zoom infinito, mergulho, portal, loop):** `Vídeos Davi/2026-12-huayra-zoom-infinito/`, 12,4 s, 80 bpm. Cada plano mora dentro de um detalhe do anterior e a câmera nunca corta. Lição: travar o plano pelo carro (não pelo fundo) e o vídeo de dentro da lente tem que ser maior que a lente. Falta a opinião do Davi.
+
 ## 25/12/2026: Rola-Bosta
 Palavras: bosta, merda, esterco, adubo, rola-bosta, besouro, vaca, galinha, cavalo, minhoca, planetinha, balança, site zoeira, mostrar a potência, os caras querem ver, convencer a pagar
 **Feito:** `sites/rola-bosta/`, https://claude.ai/artifact/AeArvPd4Yaut8M3MqHVep8. O Davi quer usar pra convencer uns conhecidos a pagar pelo trabalho. Falta ele ver no celular e contar a reação.
