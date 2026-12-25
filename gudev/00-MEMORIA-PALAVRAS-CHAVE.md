@@ -1063,3 +1063,7 @@ Palavras: vídeo de carro, anúncio de carro, revenda, seminovos, loja de carros
 **Edit de Natal "o carro toca Jingle Bell" (mesmo dia; palavras: Natal, pisca-pisca, LED, M4, Jingle Bell, neve, letreiro de lâmpadas):** `Vídeos Davi/2026-12-m4-pisca-pisca/` (18 s). Separar as luzes por cor e o letreiro em lâmpadas servem pra outros vídeos. Falta ele ver e ouvir no celular.
 **Edit Skyline R34 "sai do mangá" (mesmo dia; palavras: R34, Skyline, mangá, quadrinho, retícula, onomatopeia, página rasgando):** `Vídeos Davi/2026-12-r34-manga/` (17 s). `tinta()` transforma qualquer foto em mangá. Falta ele ver e ouvir no celular.
 **Edit Audi RS6 "na batida" (mesmo dia; palavras: RS6, Audi, batida, sincronia, transição, simples, 60 qps):** `Vídeos Davi/2026-12-rs6-na-batida/` (14,5 s). O Davi pediu mais precisão na batida e menos exagero: regras e o medidor `sinc.py` estão lá, usar em todo edit. Falta ele ver no celular.
+
+## 25/12/2026: Rola-Bosta
+Palavras: bosta, merda, esterco, adubo, rola-bosta, besouro, vaca, galinha, cavalo, minhoca, planetinha, balança, site zoeira, mostrar a potência, os caras querem ver, convencer a pagar
+**Feito:** `sites/rola-bosta/`, https://claude.ai/artifact/AeArvPd4Yaut8M3MqHVep8. O Davi quer usar pra convencer uns conhecidos a pagar pelo trabalho. Falta ele ver no celular e contar a reação.

@@ -759,3 +759,10 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Obstáculo como função do tempo num arquivo só** (`mundo.js`), usado pela física e pelo desenho: o golpe, a morte e o som caem na mesma batida.
 - **Three.js com boneco instanciado é barato aqui:** 100 bonecos com sombra em 1080×1920, 930 quadros em uns 4 min com 4 navegadores.
 - **Escolher música pelo desenho dela:** medir o volume a cada 0,1 s e procurar batida → silêncio → drop. **Transcrever sempre:** quase todo funk/phonk em alta tem palavrão; às vezes é só no começo e basta entrar depois. O áudio oficial vem no `music.playUrl` da busca do HasData.
+
+## Mundo 3D guiado pela rolagem (25/12/2026, "Rola-Bosta")
+- **Modelo 3D sem fetch:** a prévia bloqueia `fetch` de data URL. Converter o GLB pra um JS com os vetores em base64 (`sites/rola-bosta/ferramentas/converter.mjs`) funciona offline e no artifact.
+- **Dois cenários, um canvas:** desenhar cada um no seu pedaço com `setScissor` evita abrir dois WebGL.
+- **Cena como função pura da rolagem:** nada acumula por quadro, então a volta sai idêntica à ida e dá pra fotografar qualquer ponto.
+- **Fotografar também 1024×768 e 844×390.** Em 1440 e 390 estava ótimo; nessas duas o título saía cortado ou por cima do botão. Conserto: afastar a câmera conforme a proporção da tela.
+- **`position:fixed` dentro de elemento com `transform` deixa de ser fixo.** Botão caiu em cima do título.

@@ -306,3 +306,6 @@ Achado na pesquisa de prospecção de 15/12 (sem site). Hamburgueria artesanal n
 
 ## Noite Feliz · cartão de Natal da GuDev (24/12/2026)
 Não é cliente. `sites/natal/`: cada nota da música é um site nosso, que no fim vira enfeite da árvore. `cartao-arquivo-unico.html` + `?para=Nome` serve pra desejar Feliz Natal a quem já conversa com a GuDev (nunca disparo). A versão com os 78 é só interna.
+
+## Rola-Bosta · loja de esterco · conceito (25/12/2026) · nunca case
+`sites/rola-bosta/`. Feito pra mostrar o nível do trabalho a conhecidos do Davi. O motor (bicho + balança + pedido) serve de base pra agropecuária, casa de ração ou floricultura.
