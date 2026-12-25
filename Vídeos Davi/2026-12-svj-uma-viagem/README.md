@@ -21,7 +21,7 @@ Edit vertical de 14,75 s (1080×1920, 60 q/s). Nasceu da crítica do Davi à Mer
 | 13,47–14,75 | ele chega, freia, apaga e sobra a linha de luz | emenda com o começo |
 
 ## Refazer
-`limpa.py` (tira compressão) → `rastreio.py` (posição da roda, farol e lanterna quadro a quadro) → `edit.py` (4 processos: `SAIDA=out SUB=1 python3 edit.py 0..3 9999 4`) → ffmpeg. Conferência: `../2026-12-c63-troca-de-pele/sinc.py`. O motor de desenho é o da `2026-12-m3-montagem`.
+`limpa.py` (tira compressão) → `rastreio.py` (posição da roda, farol e lanterna quadro a quadro) → `edit.py` (4 processos: `SAIDA=out SUB=1 python3 edit.py 0..3 9999 4`) → ffmpeg. Conferência: `sinc.py`. O motor de desenho é o da `2026-12-m3-montagem`.
 
 ## Lições
 - **Casar objeto com objeto:** rastrear o ponto nas duas cenas e pôr no mesmo lugar, tamanho e giro da tela na hora da troca. A roda precisou da imagem de cabeça pra baixo (210°) no meio do giro.
@@ -31,3 +31,6 @@ Edit vertical de 14,75 s (1080×1920, 60 q/s). Nasceu da crítica do Davi à Mer
 
 ## Direitos
 Clipes de @future.svj.owner, @xrpmaxxing, @alcspots, @bearpro_ e @kars_14_ ("Owen Garceau"); são SVJ pretas diferentes. Música "NUNCA MUDA? (Slowed)", Scythermane & NXGHT! & MC Fabinho da Osk. Clipes, música e MP4 ficam fora do repo. **Não usar em anúncio pago.** Projeto pessoal do Davi, nunca case da GuDev.
+
+## Conferido em 25/12
+885 quadros, 0 parados, 8,5 Mbps, -11,9 LUFS, pico -1,9 dBFS; trocas a até ~35 ms da batida, menos 6,53 (a roda abre aos poucos). Render: ~20 min em 4 processos. Falta ouvir e ver no celular.
