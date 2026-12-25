@@ -1077,3 +1077,7 @@ Palavras: vídeo de carro, anúncio de carro, revenda, seminovos, loja de carros
 ## 25/12/2026: Rola-Bosta
 Palavras: bosta, merda, esterco, adubo, rola-bosta, besouro, vaca, galinha, cavalo, minhoca, planetinha, balança, site zoeira, mostrar a potência, os caras querem ver, convencer a pagar
 **Feito:** `sites/rola-bosta/`, https://claude.ai/artifact/AeArvPd4Yaut8M3MqHVep8. O Davi quer usar pra convencer uns conhecidos a pagar pelo trabalho. Falta ele ver no celular e contar a reação.
+
+## 25/12/2026: Mix Ferragens
+Palavras: mixferragens, Mix Ferragens e Madeiras, MDF, plano de corte, marcenaria, marceneiro, Router CNC, fita de borda, filetagem, dobradiça, porta de vidro, armário que se monta, caminhão, Itaim Paulista, Promob, Tripo 403
+**Feito:** `sites/mix-ferragens/`, https://claude.ai/artifact/HfgUViM85o379V5FYAnyrm. 9 gerações no Tripo, nenhuma usada (download barrado). Falta ver no celular e confirmar os dados do README.

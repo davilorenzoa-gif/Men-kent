@@ -766,3 +766,10 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Cena como função pura da rolagem:** nada acumula por quadro, então a volta sai idêntica à ida e dá pra fotografar qualquer ponto.
 - **Fotografar também 1024×768 e 844×390.** Em 1440 e 390 estava ótimo; nessas duas o título saía cortado ou por cima do botão. Conserto: afastar a câmera conforme a proporção da tela.
 - **`position:fixed` dentro de elemento com `transform` deixa de ser fixo.** Botão caiu em cima do título.
+
+## Mix Ferragens (25/12/2026)
+- **Nome de loja repetido:** existem várias "Mix Ferragens" no Brasil. Pedir o @ antes de criar conceito e gastar Tripo.
+- **Gerar no Tripo só depois de testar o download.** O Cloudflare deles passou a barrar o GLB daqui (403): baixar 1 modelo antes de gerar os outros.
+- **Laço `while (resto > 0)` com número quebrado pode nunca acabar.** Travava a abertura inteira. Usar folga (`> .001`). Teste que trava não é "o navegador lento" até provar.
+- **Canvas fixo atrás de seção presa:** quando a seção solta, o texto sobe e o 3D fica. Descer a câmera na mesma medida.
+- **3D parado não precisa redesenhar:** parar depois de 3 s sem gesto e voltar no próximo.
