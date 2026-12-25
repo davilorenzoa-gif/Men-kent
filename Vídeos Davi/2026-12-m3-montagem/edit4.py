@@ -4,21 +4,24 @@ import edit3 as y,edit2 as x,edit as e,cv2,numpy as np,os,sys
 from edit import W,H,SUB,FPS,G,lisa,L,f32
 N=e.N
 # ---------- montagem: chassi assenta no 1º ar (0,155) e uma peça por batida
-BAT=dict(frente=.465,teto=.780,lado=1.095,rodas=1.420);PRONTO=1.45
+BAT=dict(frente=.465,teto=.580,lado=.780,rodas=1.095);FAROL=(1.425,1.655)      # 4.1: pronto em 1,1 s; os faróis acendem nos dois graves antes do corte
 def entra(t,tb,dur):
     u=(t-(tb-dur))/dur;return max(0,u)**1.8 if u<1 else 1+.010*np.sin((t-tb)*30)*np.exp(-(t-tb)*16)
 def S0(t):
-    v=e.vista('S0',t);final=lisa((t-1.42)/.12);M,o=e.rua(v,t,'x',.10+.42*lisa(t/.75)+.46*final,.55+.45*lisa(t/.35))
-    c=1-(1-min(t/.40,1))**3.4;i=int(round(39*c));dy=330*(1-min(t/.36,1))**3.2;op=lisa(t/.07);falta=1-final
+    v=e.vista('S0',t);final=lisa((t-1.095)/.10);M,o=e.rua(v,t,'x',.10+.42*lisa(t/.55)+.46*final,.55+.45*lisa(t/.35))
+    c=1-(1-min(t/.30,1))**3.2;i=int(round(39*c));dy=330*(1-min(t/.26,1))**3.0;op=lisa(t/.05);falta=1-final
     o=e.sombra(o,M,560,1262,400,34,.75*op*max(0,1-dy/200))
-    if t<1.60:o=e.poe(o,e.chassi(i),M@e.T(0,dy),1080,op*min(1,falta*6))
+    if t<1.25:o=e.poe(o,e.chassi(i),M@e.T(0,dy),1080,op*min(1,falta*6))
     for k,(dx,yy,r,s) in dict(frente=(-760,-60,-8,1.12),teto=(40,-620,4,1.10),lado=(720,-30,6,1.12),rodas=(0,240,0,1.)).items():
-        u=entra(t,BAT[k],.15)
+        u=entra(t,BAT[k],.115)
         if u<=0:continue
         d=1-u;o=e.poe(o,e.corte('tres',k),M@e.T(dx*d,yy*d,1+(s-1)*d,r*d),1080,min(1,u*4),.80+.25*final)
     for k,tb in BAT.items():
         if 0<=t-tb<.18:a,b=dict(frente=(400,1130),teto=(660,985),lado=(790,1090),rodas=(600,1270))[k];o=e.brilho(o,e.pt(M,a,b),80,f=.85*np.exp(-(t-tb)/.055))
-    if t>1.44:o=e.varre(o,M,(t-1.44)/.28)
+    if 1.11<t<1.42:o=e.varre(o,M,(t-1.11)/.28)
+    if t>=FAROL[0]:
+        g=lisa((t-FAROL[0])/.03);b=.42*g+.75*g*np.exp(-(t-FAROL[0])/.07)+(.85*np.exp(-(t-FAROL[1])/.08) if t>=FAROL[1] else 0)
+        for q in((212,1090),(452,1140)):o=e.brilho(o,e.pt(M,*q),58,f=b)
     return o
 # ---------- câmera: cada batida dá um empurrão curto pra dentro, e o fundo do movimento nunca é zero
 P=y.P;P.update(S1=(G(0),G(1),(500,915,L(1.46),-2),(625,865,L(1.10),.5)),S2=(G(1),G(2),(535,1030,L(1.06),0),(585,1010,L(1.32),0)),S3=(G(2),G(3),(535,955,L(1.00),0),(552,995,L(1.28),0)),
@@ -26,7 +29,7 @@ P=y.P;P.update(S1=(G(0),G(1),(500,915,L(1.46),-2),(625,865,L(1.10),.5)),S2=(G(1)
 _v=y.vista
 def vista(k,t):
     if k=='S0':
-        c=1-(1-min(t/.36,1))**3;z=L(1.36-.24*c)+.05*max(0,t-.3)+sum(.030*lisa((t-b+.03)/.16) for b in BAT.values());return np.array([560,1050,z,0.])
+        c=1-(1-min(t/.36,1))**3;z=L(1.36-.24*c)+.05*max(0,t-.3)+sum(.030*lisa((t-b+.03)/.16) for b in (*BAT.values(),*FAROL));return np.array([560,1050,z,0.])
     v=_v(k,t)
     if k=='S7':v=v-np.array([0,0,.36*np.exp(-(t-G(6))/.15) if t>=G(6) else .36,0])      # segue vindo depois de atravessar a lanterna
     return v
@@ -83,7 +86,7 @@ def desvio(k,t):
     if G(5)-.1<t<G(6)+.1:p=p+np.array([0,0,.20,-7.])*np.clip((t-G(5)+.1)/.75,0,1)*(1-lisa((t-G(6)+.28)/.36))      # lanterna: avança devagar em vez de segurar
     return p
 y.desvio=desvio
-y.RAP[:]=[(0,.40)]+[(b-.17,b+.03) for b in BAT.values()]+[(1.42,1.66)]+[(c[0]-.16,c[0]+.26) for c in y.C if c[2]]+[(G(5)-.2,G(5)+.28),(G(6)-.38,G(6)+.30),(G(7)-.31,G(7)+.27),(7.94,8.42),(G(8)-.23,G(8)+.33),(G(9)-.24,G(9)+.26),(G(10)-.24,G(10)+.5),(G(11)-.14,G(11.5)+.34)]
+y.RAP[:]=[(0,.32)]+[(b-.13,b+.03) for b in BAT.values()]+[(1.10,1.42)]+[(c[0]-.16,c[0]+.26) for c in y.C if c[2]]+[(G(5)-.2,G(5)+.28),(G(6)-.38,G(6)+.30),(G(7)-.31,G(7)+.27),(7.94,8.42),(G(8)-.23,G(8)+.33),(G(9)-.24,G(9)+.26),(G(10)-.24,G(10)+.5),(G(11)-.14,G(11.5)+.34)]
 if __name__=='__main__':
     a,b,p=map(int,sys.argv[1:4]);O=os.environ.get('SAIDA','out4');os.makedirs(O,exist_ok=True)
     fs=[int(i) for i in os.environ['LISTA'].split()] if os.environ.get('LISTA') else range(a,min(b,N),p)
