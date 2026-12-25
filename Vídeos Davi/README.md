@@ -19,6 +19,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-gt3rs-edit/` | Edit 9:16 de 13,4 s de um GT3 RS preto copiando os cortes de uma referência: carro recortado que entra sobre o plano anterior borrado, farol que estoura, lanterna que corre, escudo com brilho. **Só o código no repo** | v2 (front lip inteiro, começo mais calmo) |
 | `2026-12-m4-abre-os-olhos` | Edit da BMW M4 no estilo dos mais vistos do TikTok: no preto só a luz do farol se desenha, o ronco cresce, pancada e carro inteiro, fecha os olhos no fim. Pesquisa de 12 edits/tutoriais no README. **Só o código no repo** | v1 |
 | `2026-12-gtr-so-o-vermelho` | Edit do Nissan GT-R: mundo em preto e branco, só o vermelho do carro acende quando a música toca; na pancada a cor invade tudo. Usa o motor da M4. **Só o código no repo** | v1 |
+| `2026-12-m4-pisca-pisca` | Edit de Natal: M4 coberta de pisca-pisca em que cada cor acende numa nota de Jingle Bell Rock, neve e "Feliz Natal" em lâmpadas. **Só o código no repo** | v1 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
