@@ -2,7 +2,20 @@
 
 Edit de 16,3 s, 1080×1920, 60 q/s. O Davi mandou um edit do TikTok (**@akaryu.media**, M3 preta que se monta a partir do chassi) e pediu: "tenta fazer esse, com essa música de referência, lembra, não fica só soltando um monte de batidas aleatórias".
 
-## 2.0 (versão principal, mesmo dia)
+## 3.0 (versão principal, mesmo dia): plano por plano igual à referência
+O Davi achou a 2.0 melhor, mas "muito tremida", e pediu "exatamente igual do vídeo de referência". `edit3.py` refaz a ordem dela com as nossas imagens. Medido na referência quadro a quadro (fluxo ótico):
+
+- **Zero tremida.** A câmera chega correndo, freia sozinha (perde ~30% da velocidade por quadro a 30 qps, `TAU=.092` s), segura o carro e sai em ~0,1 s (`TS`). O impacto é o contraste entre correr e assentar.
+- Viradas sem corte (lanterna, dois carros, roda) têm velocidade em forma de sino, ~0,45 s, em cima da batida.
+- No fim, cada plano desliza e recua sem parar (de 2% a 0,5% por quadro).
+- Corte seco com rastro dos dois lados, sem imagem sobreposta (o rastro nunca atravessa o corte).
+- Lente grande-angular (`lente`) que curva as bordas só enquanto a câmera corre.
+- Cor natural fria: céu branco, preto fundo, vermelho vivo. Som: só a música.
+- Clipe `f/W`: só trechos contínuos, com o caminho da câmera alisado por parábola (`liso`). O que tremia na 2.0 eram os 34 trancos (`TR`) e as emendas entre trechos.
+
+**Lição:** quando ele manda referência, medir a câmera dela (escala e deslocamento por quadro) antes de inventar efeito. Tranco em toda batida vira tremedeira; usar no máximo em 1 ou 2 pontos.
+
+## 2.0 (reprovada: tremida)
 O Davi gostou dos efeitos da 1.0, mas achou "muito estático, meio travadão": pediu transição mais fluida e mais impacto. **Causa:** a 1.0 usava fotos paradas com a câmera deslizando, e cada troca durava 0,2 s e freava seco.
 
 - **Tudo é imagem em movimento:** a volta contínua no carro na chuva (`f/W`, 12 s) e a M3 andando (`f/D`), que agora vem dentro da lanterna, sai dela e passa rente à câmera.
