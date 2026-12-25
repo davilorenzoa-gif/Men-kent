@@ -22,6 +22,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-m4-pisca-pisca` | Edit de Natal: M4 coberta de pisca-pisca em que cada cor acende numa nota de Jingle Bell Rock, neve e "Feliz Natal" em lâmpadas. **Só o código no repo** | v1 |
 | `2026-12-r34-manga` | Edit do Skyline R34 que sai do mangá: página desenhada na batida, rasga no drop e o carro ganha cor. Efeito foto → mangá reaproveitável. **Só o código no repo** | v1 |
 | `2026-12-rs6-na-batida` | Edit simples da Audi RS6: todo corte cravado no bumbo (medido, até 11 ms), uma transição só, 60 qps. **Modelo do gosto do Davi.** Só o código no repo | v1 |
+| `2026-12-huracan-na-batida` | Edit simples da Lamborghini Huracán: detalhes no escuro e o carro inteiro só na 1ª batida forte. Mesmo padrão da RS6. **Só o código no repo** | v1 |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
