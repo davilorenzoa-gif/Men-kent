@@ -2,11 +2,22 @@
 
 Edit de 16,3 s, 1080×1920, 60 q/s. O Davi mandou um edit do TikTok (**@akaryu.media**, M3 preta que se monta a partir do chassi) e pediu: "tenta fazer esse, com essa música de referência, lembra, não fica só soltando um monte de batidas aleatórias".
 
+## 5.0 (versão principal, "vá além dos seus limites", 25/12/2026)
+
+O Davi amou a 4.1, mas achou o encaixe das peças ainda lento e pediu pra ir além. `edit5.py` (usa `edit4.py`) + `fundura.py`:
+
+- **Montagem em rajada:** as peças já esperam suspensas no ar e batem em sequência: frente 0,31 · teto 0,465 · lateral 0,58 · rodas 0,78 s (cada voo 0,09 s). Pronto em 0,78 s (4.1: 1,10; 4.0: 1,42). Faróis em 1,095 e 1,425.
+- **O carro arranca** a partir do ponto de fuga e passa pela câmera; ele mesmo leva pro 1º corte.
+- **Profundidade nas fotos** (Depth Anything V2 Small, Apache 2.0): a câmera anda de lado e pra frente, com perto e longe se mexendo diferente. Planos que emendam em outro começam e terminam em zero pra não pular.
+- **M3 andando** no lugar da 2ª roda (era repetida): o horizonte é firmado por fluxo ótico e o carro ultrapassa a câmera.
+- **Fim que explode:** na pancada de 15,29 s o carro se abre no ar, sobra o chassi e some no escuro, que é o 1º quadro (loop).
+- **Lição:** peça que fica parada no ar mostra recorte ruim que voando ninguém via. A roda levava um pedaço do para-lama; agora tem o contorno do pneu e o arco fica na lataria.
+
 ## 4.0 (versão principal, mesmo dia): `edit4.py`
 O Davi gostou da 3.0, mas a montagem demorava e saía da batida, e algo ainda travava. Medido:
 
 - **Montagem:** o começo da música é um ar cortado a cada **0,315 s** (ataques no médio, 200–1500 Hz: 0,155 · 0,465 · 0,78 · 1,095 · 1,42). Antes as peças encaixavam em 0,74 · 1,09 · 1,45 · 1,66, uma batida atrasadas (eu tinha seguido o pico de agudo e de grave). Agora: chassi, frente, teto, lateral, rodas, uma por ataque, cada peça voando 0,15 s. Carro pronto em 1,42; brilho na lataria até o corte em 1,84.
-- **4.1 (principal, "tem que ser um pouco mais rápido"):** montagem uma batida mais curta: frente 0,465 · teto 0,58 · lateral 0,78 · rodas 1,095, peças voando 0,115 s. Carro pronto em 1,1 s; luz na lataria e faróis acendendo nos dois graves (1,425 e 1,655) antes do corte.
+- **4.1 ("tem que ser um pouco mais rápido"):** montagem uma batida mais curta: frente 0,465 · teto 0,58 · lateral 0,78 · rodas 1,095, peças voando 0,115 s. Carro pronto em 1,1 s; luz na lataria e faróis acendendo nos dois graves (1,425 e 1,655) antes do corte.
 - **Travando:** a câmera congelava de 24% a 36% do tempo na lanterna, nos dois carros, na traseira e na roda (`par.py` compara com a referência). Um movimento agora emenda no outro, com deriva por baixo: 0%.
 - **Chegada em dois tempos** (`desvio`): freia forte e continua assentando por ~0,5 s; a saída começa devagar 0,22 s antes.
 - **Clipe:** a nitidez pulsava 7–8% de um quadro pro outro. Causa: a compressão do TikTok alterna quadro nítido e mole. `nivela.py` junta cada quadro com os vizinhos alinhados (fonte 8% → 1%) e a mistura entre quadros é sempre meio a meio. No vídeo final: 4–5% (melhorou, não zerou).
