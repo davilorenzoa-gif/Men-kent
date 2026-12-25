@@ -27,7 +27,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-huayra-zoom-infinito` | Pagani Huayra num mergulho só: farol → castelo dentro da lente → roda → calota → emblema → lanterna, e no fim volta tudo e emenda em loop. **Só o código no repo** | v1 |
 | `2026-12-gt3rs-mergulho` | GT3 RS no estilo do 1º edit (recorte, farol, lanterna, giro) com só 3 mergulhos do zoom infinito: roda, clarão do farol e escudo do volante. **Só o código no repo** | v1 |
 | `2026-12-f40-volta-ao-mundo/` | Ferrari F40 andando de verdade: carro travado no centro e o mundo troca em volta na batida, chama real do escape, começa e termina na garagem (14,8 s) |
-| `2026-12-m3-montagem/` | BMW M3 "a montagem": recriação do edit do @akaryu.media que o Davi mandou. Chassi 3D gira e encaixa, peças chegam na batida, contorno de luz com emblema, janela na lanterna, roda que abre. Uma troca a cada 0,84 s. **4.0 é a principal:** plano por plano igual à referência, montagem nas batidas de ar e câmera que nunca congela. |
+| `2026-12-m3-montagem/` | BMW M3 "a montagem": recriação do edit do @akaryu.media que o Davi mandou. Chassi 3D gira e encaixa, peças chegam na batida, contorno de luz com emblema, janela na lanterna, roda que abre. Uma troca a cada 0,84 s. **5.0 é a principal:** peças suspensas batem em rajada (carro pronto em 0,78 s), o carro arranca pra cima da tela, fotos com profundidade 3D, M3 andando e fim que explode e volta pro chassi (loop). |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
