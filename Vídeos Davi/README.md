@@ -32,6 +32,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-svj-uma-viagem/` | Lamborghini Aventador SVJ: monta, arranca por cima da câmera e segue viagem; cada troca sai de um objeto (lanterna, luz do túnel, roda, fogo do escape, farol). Nasceu da crítica à C63: transição sem sal e carro que arranca e reaparece parado. **2.0 (26/12):** movimento contínuo nas 14 trocas, medido com `sentido.py`. |
 | `2026-12-supra-reflexo/` | Toyota Supra MK4 laranja: o carro nasce do próprio reflexo no asfalto molhado, o mundo vira de ponta-cabeça, círculo vira círculo (lanterna, volante, roda) e ele volta pra água em loop. |
 | `2026-12-cinco-carros/` | 5 carros, refeito igual à referência do @quentin.fx1: recortes que pulam na batida, próxima cena dentro da roda e do farol, farol que pisca, chassi 3D que se monta, loop. **3.0 (principal): SVJ montada na pista com a própria filmagem, câmera que não para, clipes ampliados;** 2.0: tudo com clipe de vídeo, rastreado no carro; a 1.0 com fotos foi reprovada ("usa vídeo"). |
+| `2026-12-mustang-velocity/` | Mustang azul, velocity edit fiel à referência: 21 tomadas que entram voando, freiam na batida e saem voando, carro que cai do teto, círculo da roda que fecha, carro que sobe do chão e carro que nasce do farol. Filmagem do @1dark5.0 (carro preto pintado de azul no código). |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
