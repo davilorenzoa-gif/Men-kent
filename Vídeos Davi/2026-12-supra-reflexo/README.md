@@ -23,3 +23,6 @@ Motor em `../2026-12-svj-uma-viagem/`. `limpa.py` → `amplia.py` (Real-ESRGAN s
 
 ## Direitos
 Clipes: @toyotanation (carro @prabusmotors, via @ruanghobies) e @rangga13polnaja. Música CASCADO (Slowed). Clipes, música e MP4 fora do repo. **Não usar em anúncio pago.** Pessoal do Davi, nunca case da GuDev.
+
+## Conferido em 26/12
+852 quadros, 0 parados, 8,0 Mbps, -12,0 LUFS, pico -4,0 dBFS, 13 de 13 trocas no mesmo sentido, batidas a até ~45 ms (a afundada do fim começa 70 ms antes, de propósito). Falta ouvir e ver no celular.
