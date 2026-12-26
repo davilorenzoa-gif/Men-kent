@@ -56,6 +56,8 @@ if __name__=='__main__':
         else:
             b=fundo(a,{'azulR':.62,'pretoC':.30,'verdeQ2':.75}.get(k,.50));b=b*(1-m[...,None])+c*m[...,None]
             if k=='brancoQ':z=np.zeros_like(m);cv2.fillPoly(z,[L(0,0,1330,0,1330,560,1100,640,0,640)],1);z=cv2.GaussianBlur(z,(0,0),40)[...,None]*(1-m[...,None]);b=b*(1-z)+cv2.GaussianBlur(b,(0,0),70)*z
+            if k=='vermQ':                                        # tira a faixa clara do estande e alisa o chão até a borda
+                y,x=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(f32);w=np.maximum(np.clip((y-1540)/150,0,1),np.clip((x-1640)/160,0,1)*np.clip((y-1270)/130,0,1));w=w*w*(3-2*w)*(1-m);r=cv2.GaussianBlur(np.random.default_rng(3).normal(0,1,m.shape).astype(f32),(0,0),1.3);liso=f32([49,46,45])*(1+.12*r[...,None])*(1-.55*cv2.GaussianBlur(np.roll(m,40,0),(0,0),45)[...,None]);b=b*(1-w[...,None])+liso*w[...,None]
             if k=='pretoC':b=c*m[...,None]+b*(1-m[...,None])
             e=estende(b,fundo(limpo(a,m)[0],.42) if k!='pretoC' else None)
         salva(k,esc(e,q))

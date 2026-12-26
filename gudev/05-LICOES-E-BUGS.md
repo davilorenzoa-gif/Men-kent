@@ -779,3 +779,5 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Pra cliente ou amigo: mandar sempre o link (Netlify), nunca o HTML.** O HTML é pro Gu subir.
 - Todo site novo com 3D precisa se mostrar sem script: logo, links do WhatsApp e textos já no HTML, imagem do 3D no lugar do canvas. Marca `js` no `<html>` por script no topo, tirada se der erro; o CSS da versão parada usa `html:is(:not(.js),.sem3d)`. História na rolagem funciona sem script: folha de quadros + `view-timeline`. Modelo: `sites/mix-ferragens/index.html`.
 - Testar: Playwright com `javaScriptEnabled:false`.
+
+**Foto livre pelo Flickr (26/12/2026):** quando Commons, Openverse e Unsplash travam, a busca do site do Flickr com filtro de licença (`license=4,5,9,10`) abre daqui. Ferramenta: `Vídeos Davi/2026-12-cinco-carros/busca_flickr.py`. A página de cada foto limita rápido: pedir autor e licença com ~50 s entre uma e outra. Foto deitada virando vertical: conferir a emenda do chão em tamanho real, porque na miniatura ela some.

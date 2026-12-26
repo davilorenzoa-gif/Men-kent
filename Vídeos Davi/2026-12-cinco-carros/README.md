@@ -29,3 +29,19 @@ A grade é de 0,396 s por batida (~151 bpm), medida no bumbo. Na referência os 
 - **Foto deitada em vertical:** teto = reflexo borrado do fundo **sem o carro** (senão aparece carro fantasma); chão = média das últimas linhas da foto.
 - **Deriva de câmera** com número inteiro de voltas: nenhuma foto congela e o loop emenda.
 - Foto livre daqui: a busca do Flickr com `license=4,5,9,10` abre; Openverse dá 10 buscas por dia; página de foto do Flickr limita rápido.
+
+## Fotos (Flickr; recortadas e recoloridas)
+- Front view, por sanjoy, CC BY 2.0: https://www.flickr.com/photos/sanjoy/540125451/
+- PD_porsche_911_997_front-bumper_Ctop-view_1920x1200_300dpi, por priordesignna, CC BY 2.0: https://www.flickr.com/photos/priordesignna/5553598721/
+- Mercedes-AMG GT R, por alexprevot, CC BY-SA 2.0: https://www.flickr.com/photos/alexprevot/54097700016/
+- Mercedes-AMG GT R PRO, por alexprevot, CC BY-SA 2.0: https://www.flickr.com/photos/alexprevot/50362759051/
+- BMW G82 (M4), por thomas_vogt, CC BY 2.0: https://www.flickr.com/photos/thomas_vogt/52591194280/
+- BMW M4 Coupé (G82, 2022), por charles79, CC BY 2.0: https://www.flickr.com/photos/charles79/52569510768/
+- BMW 3.0 CSL, por alexprevot, CC BY-SA 2.0: https://www.flickr.com/photos/alexprevot/54319329133/
+- BMW 3.0 CSL, por alexprevot, CC BY-SA 2.0: https://www.flickr.com/photos/alexprevot/54383004230/
+- Lamborghini Huracan, Berlin, Germany, por andrey_filippov, CC BY 2.0: https://www.flickr.com/photos/andrey_filippov/37783291406/
+- Front Japanese, por falcon_33, CC BY-SA 2.0: https://www.flickr.com/photos/falcon_33/50776075051/
+
+Música e ideia do edit: do vídeo de @quentin.fx1 (terceiro; não usar em anúncio pago). O MP4, a música e as fotos ficam fora do repo.
+
+**Conferido:** 761 quadros, nenhum parado, -12,1 LUFS, pico -1,6 dBFS, cortes principais a até 30 ms da batida. Não visto nem ouvido no celular.
