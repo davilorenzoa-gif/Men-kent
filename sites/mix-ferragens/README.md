@@ -1,5 +1,5 @@
 # Mix Ferragens e Madeiras (@mixferragens) · prévia de lead
-Loja de MDF, corte, CNC e ferragens no Itaim Paulista, São Paulo. `mix-ferragens-arquivo-unico.html` (1,99 MB, abre offline). No celular: https://claude.ai/artifact/HfgUViM85o379V5FYAnyrm
+Loja de MDF, corte, CNC e ferragens no Itaim Paulista, São Paulo. `mix-ferragens-arquivo-unico.html` (2,91 MB, abre offline). No celular: https://claude.ai/artifact/HfgUViM85o379V5FYAnyrm
 
 ## Confirmar com a loja
 1. **Número do endereço:** a parede da foto diz 207, diretórios dizem Rua Aricanga, 151. O site só mostra a esquina com a Gerhardt Holtz (placa da foto).
@@ -17,6 +17,9 @@ Loja de MDF, corte, CNC e ferragens no Itaim Paulista, São Paulo. `mix-ferragen
 - `NODE_PATH=<pasta com three@0.188 e esbuild>/node_modules node build.mjs`, depois `python3 montar.py`.
 - `node ferramentas/teste-plano.mjs` sempre que mexer em `src/plano.js`.
 - `?q` no endereço liga o modo de foto: `__passo(0.7)` pula pra um ponto da história.
+
+## Versão parada (26/12/2026)
+O HTML mandado pelo WhatsApp abre no iPhone **sem JavaScript**: sumiam logo, chapa e armário. Agora, sem JavaScript, sem 3D ou se o script quebrar, a página mostra a mesma história só com CSS: Router em WebP animado, 36 quadros do 3D presos à rolagem (`animation-timeline`; navegador antigo vê 5 imagens), plano de corte de exemplo e painel. Imagens `midia/parada-*.webp`; se o 3D mudar, refazer. O plano editável continua precisando do navegador. Testado no Chromium com JavaScript desligado, não num iPhone.
 
 ## Tripo
 9 modelos gerados (~15 créditos cada), **nenhum no site**: o Cloudflare do Tripo barrou o download do GLB daqui. Router, dobradiça, serra e caminhão foram modelados em código. Os modelos estão na conta do Davi no Tripo Studio; baixando de lá, `ferramentas/converter.mjs` prepara o arquivo.
