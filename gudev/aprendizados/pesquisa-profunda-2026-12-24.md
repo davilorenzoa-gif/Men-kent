@@ -27,6 +27,7 @@ Pedido do Davi: "vá além, pesquise mais coisas que você pode usar". 19 vídeo
 - De blog, **confirmar antes de falar pra cliente** (não consegui abrir a fonte do Google): verificação por vídeo pra perfil novo no Brasil; sugestão de edição que entra sozinha se o dono não responde em 4 dias; proibição de pedir que o cliente cite o nome do funcionário.
 
 ## 3. Instagram: Reels de teste
+> **Correção de 26/12/2026:** pedem 200 seguidores em conta profissional. A @gudev.ofc ainda não pode usar.
 [Página oficial](https://creators.instagram.com/blog/instagram-trial-reels): o reel vai **primeiro pra quem não segue**; números em ~24 h; pode passar pros seguidores sozinho se for bem nas 72 h. É o melhor remédio pro problema da @gudev.ofc (quase não é entregue). **Não confirmei quem tem direito em 2026:** o Davi vê se aparece a chave "Teste" na tela de publicar.
 
 ## 4. Ferramentas testadas ou lidas

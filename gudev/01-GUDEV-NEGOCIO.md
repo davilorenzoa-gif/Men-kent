@@ -73,3 +73,6 @@
 **"E as alterações depois?"** Entram no plano de R$ 60 (veja acima).
 
 **"Preciso mandar os arquivos?"** Não. O site fica com a GuDev, e o domínio fica no nome do cliente.
+
+## CNPJ: conferir antes (26/12/2026)
+Vários sites de contabilidade dizem que **web design (CNAE 6201-5/02) não pode ser MEI**; não consegui confirmar no gov.br. Falar com um contador antes de contar com o MEI. Pix Automático (bom pro plano de R$ 60) só recebe em CNPJ com 6 meses ou mais. Detalhe em `gudev/aprendizados/pesquisa-geral-2026-12-26.md`.

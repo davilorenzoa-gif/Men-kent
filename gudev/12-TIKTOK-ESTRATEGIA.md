@@ -255,3 +255,6 @@ Vídeo de site bonito atrai quem quer **fazer** site. Pra chegar no dono da loja
 ## Som e formato em alta, medido em 24/12/2026
 - **Boneco com física contra obstáculos** (3,7 mi em 3 semanas; outro com 10,7 mi) e corrida de eliminação (8,9 mi). Pra dono de loja, o meme é "movimento fraco". Juntamos os dois em `gudev/videos/cem-clientes/`.
 - **Sons:** *PIXEL PAISAGEM* (A1lex, slowed: entrar aos 7 s ou depois, antes tem palavrão), *MONTAGEM GUERREIRO* (letra não conferida). *MONTAGEM TENTA* parece ter letra de duplo sentido: evitar.
+
+## Série dos sócios + correção (26/12/2026)
+Formato novo a testar: **"Abrindo uma empresa de sites aos 17, dia X"** (abertura sempre igual, 1 acontecimento real, fim aberto, 20 a 40 s, celular na mão). 7 episódios prontos em `gudev/aprendizados/pesquisa-geral-2026-12-26.md`, seção 4. **Reels de teste não dá agora:** pedem 200 seguidores em conta profissional.

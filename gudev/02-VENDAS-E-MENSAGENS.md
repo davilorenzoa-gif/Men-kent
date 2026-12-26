@@ -87,3 +87,9 @@ Para cada venda que não fecha: anotar o motivo e, com educação, pedir um feed
 
 ## Quando um cliente FECHA
 Só depois de fechar: ler as **avaliações negativas** dele no Google e usar o site pra responder às reclamações com honestidade. Exemplo: "carne veio crua" vira a opção de escolher o ponto da carne no pedido. Nunca esconder nem mentir.
+
+## Testes novos (26/12/2026, ainda sem resultado)
+- **"A outra metade":** visita a pé com cartão (print do site cortado ao meio + QR da prévia). Não gasta mensagem fria no Zap, que agora testa limite mensal pra quem não responde.
+- **Pergunta com duas opções boas** no lugar de "quer ver?", depois da 1ª resposta.
+- **Indicação:** pedir uma pessoa específica na entrega. Brinde por indicação pode; por avaliação, nunca.
+Textos, argumentos com fonte e o que anotar: `gudev/aprendizados/pesquisa-geral-2026-12-26.md`, seção 3.

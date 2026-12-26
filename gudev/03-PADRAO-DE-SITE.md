@@ -719,7 +719,7 @@ Os sites são estáticos: não têm servidor, banco de dados, login nem chave de
 - **Postel:** formulário aceita telefone com ou sem traço, parêntese e DDD; quem limpa é o código.
 
 ## Polimento antes de entregar (além dos 19 itens)
-- **Favicon** (logo do cliente, `.png` 32px + `apple-touch-icon` 180px). Os 3 sites de `exemplos/` não têm: corrigir quando mexer neles.
+- **Favicon** (logo do cliente, `.png` 32px + `apple-touch-icon` 180px). Os 3 sites de `exemplos/` não têm: corrigir quando mexer neles. **Desde 26/12/2026:** no Netlify, ícone é arquivo quadrado de 48 px ou mais, não `data:` (o Google pode mostrar ele ao lado do "Pedir online" do perfil, se o link for do mesmo domínio).
 - **Todo botão e link testado:** WhatsApp com a mensagem certa, telefone (`tel:`), mapa, Instagram. Nenhum `href="#"` sobrando.
 - **Títulos:** `text-wrap:balance` e `clamp()` no tamanho, pra não sobrar uma palavra sozinha na linha nem estourar no celular.
 - **Imagens:** WebP, no tamanho que aparece na tela (nada de 3000px num card de 400px), `width`/`height` no HTML pra não pular o layout.

@@ -8,6 +8,7 @@ set -euo pipefail
 [ $# -gt 0 ] || { echo "uso: ouvir_video.sh <arquivo ou link> [...]"; exit 1; }
 CASA="${XDG_CACHE_HOME:-$HOME/.cache}/gudev-ouvir"; PY="$CASA/venv/bin/python"; mkdir -p "$CASA/baixados"
 [ -x "$PY" ] && "$PY" -c "import faster_whisper" 2>/dev/null || { python3 -m venv "$CASA/venv"; "$PY" -m pip -q install --disable-pip-version-check faster-whisper; }
+command -v yt-dlp >/dev/null || { [ -x "$CASA/venv/bin/yt-dlp" ] || "$PY" -m pip -q install --disable-pip-version-check yt-dlp; PATH="$CASA/venv/bin:$PATH"; }
 ARQ=()
 for a in "$@"; do
   if [[ "$a" == http* ]]; then
