@@ -3,7 +3,7 @@ LISTA="10 20" SAIDA=q SUB=2 python3 edit_video.py   |   tudo: blocos.sh com EDIT
 import cv2,numpy as np,os,sys
 from functools import lru_cache
 sys.path.insert(0,os.path.dirname(os.path.realpath(__file__)))
-from clipes import CL,FURO,B0,DB,b
+from clipes import CL,FURO,B0,DB,b,tempo
 cv2.setNumThreads(1);f32=np.float32;W,H=1080,1920;FPS=60;SUB=int(os.environ.get('SUB',1));FIM=b(32);CHD=os.environ.get('CHASSI','../g/b')
 cl=lambda x:min(1.,max(0.,x))
 def S(t,c,l,p=2.6):
@@ -26,31 +26,41 @@ def _pm(k,c):
     m=cv2.imread(f'v/{k}/{c}_m.png',0).astype(f32)/255;m=np.clip((m-.10)/.80,0,1);n,l,s,_=cv2.connectedComponentsWithStats((m>.4).astype(np.uint8))
     if n>2:m=m*(cv2.GaussianBlur((l==1+np.argmax(s[1:,4])).astype(f32),(0,0),3)>.03)
     m=cv2.GaussianBlur(np.minimum(m,cv2.erode(m,np.ones((3,3)))*1.15).clip(0,1),(0,0),.8)
-    if k=='preto':m[:,:]*=corte_preto(m.shape)
+    m=cv2.resize(m,(_im(k,c).shape[1],_im(k,c).shape[0]),interpolation=1)
     return np.dstack([_im(k,c)*m[...,None],m*255]).clip(0,255).astype(np.uint8)
 @lru_cache(None)
-def corte_preto(s):z=np.zeros(s,np.uint8);cv2.fillPoly(z,[np.int32([(262,1170),(880,1170),(880,1520),(500,1520),(262,1400)])],255);return cv2.GaussianBlur(z,(0,0),4).astype(f32)/255
-@lru_cache(None)
-def _T(k):z=np.load(f'v/{k}_t.npz');return z['i'],z['T']
+def _T(k):z=np.load(f"v/{k.replace('pretof','preto')}_t.npz");return z['i'],z['T']
 def rastro(k,c=None):
     """referência -> quadro deste instante"""
-    c=nq(k) if c is None else c;_,a,z,st,t0,_,f0,v,_=CL[k];f=f0+(c/60-t0)*v;i,T=_T(k);f=min(max(f,i[0]),i[-1]);j=min(int(f-i[0]),len(i)-2);w=f-i[0]-j;return T[j]*(1-w)+T[j+1]*w
+    c=nq(k) if c is None else c;_,a,z,st,t0,_,f0,v,_=CL[k];f=tempo(k,c/60);i,T=_T(k);f=min(max(f,i[0]),i[-1]);j=min(int(f-i[0]),len(i)-2);w=f-i[0]-j;return T[j]*(1-w)+T[j+1]*w
 def simi(T,p):
     q=T@[p[0],p[1],1];A=T[:2,:2];u,_,vt=np.linalg.svd(A);R=u@vt;return q[0],q[1],np.sqrt(abs(np.linalg.det(A))),np.degrees(np.arctan2(R[1,0],R[0,0]))
-C=dict(preto=(565,1330,1.42,1090),roxo=(545,960,1.04,980),branco=(600,1010,1.30,1000),azul=(545,1150,1.16,1010),laranja=(462,1050,1.45,990),roda=(546,1172,1.25,960),azulp=(700,985,1.42,960),farol=(385,945,.6,960),branco2=(505,1010,1.24,980),branco3=(560,1010,1.08,960),rodap=(525,1542,1.0,960))
+C=dict(preto=(565,1330,1.42,1090),roxo=(545,960,1.04,980),branco=(600,1010,1.30,1000),azul=(545,1150,1.16,1010),laranja=(462,1050,1.45,990),roda=(546,1172,1.25,960),azulp=(700,985,1.42,960),farol=(385,945,.6,960),branco2=(505,1010,1.24,980),branco3=(560,1010,1.08,960))
+C['pretof']=C['preto'];FU=np.eye(3)
 def preso(k,X=None,Y=None,s=None,r=0):
     """matriz quadro -> tela com o carro travado"""
     x,y,S0,Y0=C[k];px,py,sf,rf=simi(rastro(k),(x,y))
-    if k=='preto':sf,rf=sf**.35,0                              # esse vem crescendo pra cima da câmera
+    if k[:5]=='preto':sf,rf=sf**.35,0                              # esse vem crescendo pra cima da câmera
     return M(px,py,540 if X is None else X,Y0 if Y is None else Y,(s or S0)/sf,r-rf)
 def mescla(A,B,k,p):
     """vai de uma pose a outra passando o ponto p em linha reta"""
     d=lambda m:(np.sqrt(np.linalg.det(m[:2,:2])),np.degrees(np.arctan2(m[1,0],m[0,0])),*(m@[p[0],p[1],1])[:2]);a,c=d(A),d(B);return M(p[0],p[1],mix(a[2],c[2],k),mix(a[3],c[3],k),lg(a[0],c[0],k),mix(a[1],c[1],k))
 DER=[np.eye(3)]
+VIRA=[0]+[b(k) for k in(4,6,7,8,10,12,14,15,16,18,20,22,23,24,26,28)]
+def deriva(t):
+    """entre uma transição e outra a câmera continua chegando; ela volta escondida no movimento seguinte"""
+    i=max(k for k,c in enumerate(VIRA) if t>=c);r=lambda j,t:((t-VIRA[j])*(.04,.10)[j] if j<2 else (t-VIRA[j])*.165,(t-VIRA[j])*(2.2 if j%2 else -2.2)*(.4 if j<2 else 1)) if j>=0 else (0,0)
+    if i<4:z,g=r(i,t)
+    else:
+        n=i+1 if i+1<len(VIRA) else i;z,g=r(i,t);l=.44;k0=S(t,VIRA[i],l,2);p=r(i-1,t) if i>4 else (r(3,t) if False else (0,0))
+        if i>4:z,g=mix(p[0],z,k0),mix(p[1],g,k0)
+        if n>i:k1=S(t,VIRA[n],l,2);q=r(n,t);z,g=mix(z,q[0],k1),mix(g,q[1],k1)
+    f=1-S(t,b(29),.5,2);return M(540,960,540,960,1.012+z*f,g*f)
 def placa(k,A):
     c=nq(k);im=_im(k,c);q=im.shape[1]/W;m=DER[0]@A;s=np.hypot(m[0,0],m[1,0])/q
     if s<.55:im=_im2(k,c);q/=2
     return cv2.warpAffine(im,(m@np.diag([1/q,1/q,1]))[:2],(W,H),flags=1 if s<1.3 else 2,borderMode=cv2.BORDER_REFLECT_101).astype(f32).clip(0,255)
+def K(im):return np.diag([W/im.shape[1],W/im.shape[1],1.])
 def cola(o,im,A,op=1.,luz=1.):
     s=np.sqrt(abs(np.linalg.det(A[:2,:2])));A=DER[0]@A
     if s<.5:
@@ -61,7 +71,7 @@ def cola(o,im,A,op=1.,luz=1.):
 def aura_de(a):
     h,w=a.shape;s=270/w;a=cv2.resize(a,None,fx=s,fy=s,interpolation=3);a=cv2.copyMakeBorder(a,60,60,60,60,0).astype(f32);return (cv2.GaussianBlur(a,(0,0),3)*.75+cv2.GaussianBlur(a,(0,0),9)*.55).clip(0,255),1/s
 @lru_cache(8)
-def aura(k,c):return aura_de(_pm(k,c)[...,3])
+def aura(k,c):g,e=aura_de(_pm(k,c)[...,3]);return g,e*W/_pm(k,c).shape[1]
 @lru_cache(None)
 def auraF(n):return aura_de(FX(n)[...,3])
 def luzir(o,gk,A,c,f):
@@ -73,9 +83,11 @@ def sombra(o,gk,A,f):
     if f<.01:return o
     m=DER[0]@A@np.array([[k,0,-60*k],[0,k,-60*k],[0,0,1.]]);return o*(1-(cv2.warpAffine(g,m[:2],(W,H),flags=1)/255*f)[...,None])
 # ---------- buracos que acompanham a filmagem
-def furo(k,A,folga=1.):
-    p=FURO[k];c=p.mean(0);p=(p-c)*folga+c;p=(DER[0]@A@rastro(k)@np.c_[p,np.ones(len(p))].T)[:2].T;z=np.zeros((H,W),np.uint8);cv2.fillPoly(z,[np.int32(np.round(p.clip(-9000,9000)*16))],255,cv2.LINE_AA,4);return cv2.GaussianBlur(z,(0,0),.9).astype(f32)[...,None]/255
-def dentro(k,A,f_):m=furo(k,A);return placa(k,A)*(1-m)+f_*m
+def furo(k,A,folga=1.,qual=None):
+    p=FURO[qual or k];c=p.mean(0);p=(p-c)*folga+c;p=(DER[0]@A@rastro(k)@np.c_[p,np.ones(len(p))].T)[:2].T;z=np.zeros((H,W),np.uint8);cv2.fillPoly(z,[np.int32(np.round(p.clip(-9000,9000)*16))],255,cv2.LINE_AA,4);return cv2.GaussianBlur(z,(0,0),.9).astype(f32)[...,None]/255
+def fundo_janela(f_,m):
+    p=cv2.GaussianBlur(cv2.resize(m,(270,480),interpolation=3),(0,0),9);p=cv2.resize(np.clip((p-.45)/.5,0,1),(W,H),interpolation=1)[...,None];return f_*(.50+.50*p)
+def dentro(k,A,f_):m=furo(k,A);return placa(k,A)*(1-m)+fundo_janela(f_,m)*m
 def poepeca(o,k,A,s=1,op=1.,r=0):
     """a roda filmada, encolhida no próprio centro"""
     c=rastro(k)@[*FURO[k].mean(0),1];B=A@M(c[0],c[1],c[0],c[1],s,r)
@@ -89,8 +101,6 @@ def corre(o,k,A,c):
 def FX(n):
     if n=='txt':return texto()
     if n[:2]=='ch':return np.load(f'{CHD}/{n}.npy')
-    p=_pm('preto',0);m=np.zeros(p.shape[:2],np.uint8);cv2.fillPoly(m,[np.int32([(392,1286),(520,1296),(690,1300),(800,1320),(850,1396),(760,1400),(640,1398),(570,1372),(480,1335),(395,1330)])],1);T=m.copy();cv2.fillPoly(T,[np.int32([(200,1100),(900,1100),(900,1322),(800,1320),(690,1300),(520,1296),(392,1286),(392,1470),(200,1470)])],2);z=np.where(T==2,2,m)
-    i=dict(p_capo=1,p_teto=2,p_frente=0)[n];return (p*cv2.GaussianBlur((z==i).astype(f32),(0,0),1.2)[...,None]).astype(np.uint8)
 @lru_cache(None)
 def texto():
     from PIL import Image,ImageDraw,ImageFont
@@ -109,9 +119,9 @@ FL=[0,b(4),b(6),b(7),b(8)];ATOR=['preto','roxo','branco','azul','laranja']
 ALTO=dict(branco=(222,440,-9),azul=(540,400,0),laranja=(858,440,9))
 LARG=dict(branco=700,azul=800,laranja=660,roxo=1040);MEIO=dict(branco=(600,1012),azul=(560,1150),laranja=(462,1050),roxo=(540,900))
 def voa(o,n,x,y,w,r,f=1.):
-    A=preso(n,x,y,w/LARG[n],r);cx,cy=MEIO[n];X,Y,*_=C[n];A=M(0,0,(X-cx)*w/LARG[n],(Y-cy)*w/LARG[n],1)@A;o=luzir(o,aura(n,nq(n)),A,COR[n],.62*f);return cola(o,_pm(n,nq(n)),A)
+    A=preso(n,x,y,w/LARG[n],r);cx,cy=MEIO[n];X,Y,*_=C[n];A=M(0,0,(X-cx)*w/LARG[n],(Y-cy)*w/LARG[n],1)@A;o=luzir(o,aura(n,nq(n)),A,COR[n],.62*f);p=_pm(n,nq(n));return cola(o,p,A@K(p))
 def cresce(o,n,t,c,x,y,w,d=.16):
-    k=entra(t,c-d,d);A=preso(n,x,y,w/LARG[n]);B=preso(n);p=(rastro(n)@[*C[n][:2],1])[:2];A=mescla(A,B,k,p);o=luzir(o,aura(n,nq(n)),A,COR[n],.62*(1-k));return cola(o,_pm(n,nq(n)),A)
+    k=entra(t,c-d,d);A=preso(n,x,y,w/LARG[n]);B=preso(n);p=(rastro(n)@[*C[n][:2],1])[:2];A=mescla(A,B,k,p);o=luzir(o,aura(n,nq(n)),A,COR[n],.62*(1-k));p=_pm(n,nq(n));return cola(o,p,A@K(p))
 def frente(t):
     i=max(k for k in range(5) if t>=FL[k]);n=ATOR[i];u=t-FL[i];ate=FL[i+1]-t if i<4 else 9
     if i==0:v=1-sai(u,0,.36);A=cam(1+.22*v+.03*u,0,540,960+70*v)@preso(n)
@@ -128,7 +138,7 @@ def frente(t):
         x,y,r=ALTO['branco'];X=mix(x,540,k);o=cresce(o,'branco',t,b(6),X,mix(y,560,k),mix(290,360,k),.13) if k>=1 else voa(o,'branco',X,mix(y,560,k),mix(290,360,k),r*(1-k))
     if i==2:o=voa(o,'laranja',540,330,290,0);o=cresce(o,'azul',t,b(7),540,1560,290,.17)
     if i==3:o=cresce(o,'laranja',t,b(8),540,330,290,.17)
-    f=np.exp(-u/(.085 if i==0 else .06)) if u<.5 else 0;return o+(255-o)*min(1,(1.12 if i==0 else .95)*f)
+    f=np.exp(-u/(.085 if i==0 else .06)) if u<.5 else 0;return o+(255-o)*min(1,(.80 if i==0 else .80)*f)
 # ---------- cena dentro de cena
 def lar_roda(t):
     k1=S(t,b(10)-.055,.62,3.2);k2=S(t,b(12),.56,3.0);ang=mix(mix(0,-17,k1),0,k2);z=mix(1,.70,k1)*mix(1,.42,k2)*(1+.012*(t-b(8)))
@@ -168,45 +178,87 @@ def farol_branco(t):
         if c>0:o=corre(o,'farol',G_,c)
     return o
 CH=dict(base=(0,330),gaiola=(0,-760),meio=(0,-215));CHS=.50
-def chassi(o,t,junta,esc=1.,onde=(540,1390),f=.5,op=1.):
+def chassi(o,t,junta,esc=1.,onde=(540,1390),f=.5,op=1.,rot=0.,luz=1.05):
     for n,c in(('gaiola',b(27)),('meio',10.905),('base',10.515)):
         if t<c-.02 or op<=0:continue
         k=sai(t,c-.02,.17);dx,dy=CH[n];x,y=onde[0]+dx*(1-junta),onde[1]+dy*(1-junta);de=dict(base=200,gaiola=-160,meio=0)[n]*(1-k);q=mix(.25,1,k)*(1+.10*np.sin(np.pi*cl((t-c)/.26)))*CHS*esc
-        A=M(705,680,x-(260*(1-k) if n=='meio' else 0),y+de,q,(-16 if n=='meio' else 0)*(1-k));g=auraF('ch_'+n);o=sombra(o,g,A,.62*k*junta*op);o=luzir(o,g,A,(255,250,245),.42*k*f*2*(1-.75*junta)*op);o=cola(o,FX('ch_'+n),A,cl(k*3)*op,1.05)
+        A=M(705,680,x-(260*(1-k) if n=='meio' else 0),y+de,q,rot+(-16 if n=='meio' else 0)*(1-k));g=auraF('ch_'+n);o=sombra(o,g,A,.62*k*junta*op);o=luzir(o,g,A,(255,250,245),.42*k*f*2*(1-.75*junta)*op);o=cola(o,FX('ch_'+n),A,cl(k*3)*op,luz)
     return o
-quina=lambda t:cam(1+.05*cl((t-b(28))/.8),-2)@preso('branco3')
+quina=lambda t:cam(1+.05*cl((t-b(27))/.8),-2)@preso('branco3')
 @lru_cache(None)
 def RUI():r=cv2.GaussianBlur(np.random.default_rng(5).normal(0,1,(480,270)).astype(f32),(0,0),22);r=(r-r.min())/np.ptp(r);r=cv2.resize(r,(W,H),interpolation=2);Y,X=GR();return r*.7+.6*np.hypot(X-540,(Y-960)*.7)/1200
+# ---------- a SVJ montada com a própria filmagem do túnel
+def pose_tunel(t):
+    z,r,dy=1.50,-5.,-60.
+    for c,z1,r1,d1 in((b(29),1.42,4.,-20.),(b(30),1.33,-3.,20.),(b(31),1.22,0.,70.)):k=S(t,c,.34,2.6);z,r,dy=mix(z,z1,k),mix(r,r1,k),mix(dy,d1,k)
+    return cam(z,r,540,960+dy)@preso('pretof')
+PCS=dict(capo=[(392,1286),(520,1296),(690,1300),(800,1320),(850,1396),(760,1400),(640,1398),(570,1372),(480,1335),(395,1330)],teto=[(150,1050),(980,1050),(980,1330),(800,1320),(690,1300),(520,1296),(392,1286),(392,1470),(150,1470)])
+@lru_cache(8)
+def pecas(c):
+    im=_im('pretof',c);h,w=im.shape[:2];e=w/W;T=np.diag([e,e,1])@rastro('pretof',c);m=np.clip((cv2.imread(f'v/pretof/{c}_m.png',0).astype(f32)/255-.10)/.75,0,1);m=cv2.resize(cv2.GaussianBlur(m,(0,0),.8),(w,h),interpolation=1);z=np.zeros((h,w),np.uint8)
+    for n,v in(('capo',1),('teto',2)):p=np.c_[np.array(PCS[n],float),np.ones(len(PCS[n]))];cv2.fillPoly(z,[np.int32((T@p.T)[:2].T)],v)
+    D={}
+    for n,v in(('frente',0),('teto',2),('capo',1)):
+        a=m*cv2.GaussianBlur((z==v).astype(f32),(0,0),1.3);D[n]=np.dstack([im*a[...,None],a*255]).clip(0,255).astype(np.uint8)
+    D['luz']={n:(lambda g,e2:(g,e2/e))(*aura_de(D[n][...,3])) for n in('frente','teto','capo')};return D
+def limpa(A):
+    c=nq('pretof');im=_limpa(c);return cv2.warpAffine(im,(DER[0]@A@K(im))[:2],(W,H),flags=1,borderMode=cv2.BORDER_REFLECT_101).astype(f32)
+@lru_cache(3)
+def _limpa(c):return cv2.imread(f'v/pretof/{c}_f.jpg')
+CHP=(552,1352);CHT=.285
+def lugar(t):
+    """onde o chassi encaixa na pista"""
+    B=pose_tunel(t);return simi(B@rastro('pretof'),CHP)
+VEM=dict(frente=(b(29),60,900,2.1,-14),teto=(b(30),-160,-1050,1.9,16),capo=(b(31),120,-500,3.6,-24))
+def tunel(t,A=None,ch=True):
+    B=pose_tunel(t);A=B if A is None else A@B;c=nq('pretof');cheio=cl((t-b(31)-.10)/.12)
+    if cheio>=1:o=placa('pretof',A)
+    else:
+        o=limpa(A);some=1-cl((t-b(31)-.02)/.08)
+        if ch:x,y,s_,r=lugar(t);o=chassi(o,t,1,s_*CHT/CHS,(x,y),op=some,rot=r,luz=.92)
+        if t>b(29)-.3:
+            D=pecas(c)
+            for n,(q,dx,dy,z,r) in VEM.items():
+                k=S(t,q-.015,.30,3.0)
+                if k<=.002:continue
+                p=(A@rastro('pretof')@[*CHP,1])[:2];X=M(p[0],p[1],p[0]+dx*(1-k),p[1]+dy*(1-k),lg(z,1,k),r*(1-k))@A;g=np.exp(-max(0,t-q)/.10)*k;o=luzir(o,D['luz'][n],X,(255,245,235),.75*g);o=cola(o,D[n],X@K(D[n]),cl(k*4),1+.7*g+.25*(1-cheio))
+        if cheio>0:o=o*(1-cheio)+placa('pretof',A)*cheio
+    v=t-b(31)
+    if v>0:                                                  # o farol acende quando fecha
+        g=np.exp(-v/.13);Y,X=GR();L=0
+        for q in((388,1330),(700,1352)):x,y=(DER[0]@A@rastro('pretof')@[*q,1])[:2];d=np.hypot(X-x,Y-y);L=L+np.exp(-(d/70)**2)*.8+np.exp(-(d/260)**2)*.40+np.exp(-(abs(Y-y)/9)**2)*np.exp(-(abs(X-x)/520)**2)*.6
+        o=o+(255-o)*(np.clip(L*g,0,1)[...,None]*f32([1,.97,.92]))
+    return o
 def branco_chassi(t):
-    k=S(t,b(26),.46,3.0);j=S(t,b(28)-.02,.20,2.4);A=cam((1+.045*sai(t,b(24)+.2,.6))*mix(1,1.95,k)*(1+.35*j),mix(0,-19,k),mix(540,260,k),mix(960,1010,k))@preso('branco2');u=cl((t-b(28)-.04)/.34);o=None
-    if u<1:
-        o=branco(t,A)
-        if k>.02:l=cv2.resize(cv2.GaussianBlur(cv2.resize(o,(270,480),interpolation=3),(0,0),.4+4.2*k),(W,H),interpolation=1);w=cl(k/.25);o=(o*(1-w)+l*w)*(1-.30*k)
-    if u>0:
-        p=placa('branco3',quina(t))
-        if u>=1:o=p
-        else:m=np.clip((u*1.5-RUI())/.18,0,1)[...,None];o=o*(1-m)+p*m
-    if k>0 and u<1:E=np.array([[1,0,mix(1250,150,k)*(1-j)],[0,1,mix(60,-10,k)*(1-j)],[0,0,1.]])@cam(1,mix(10,0,k))@quina(t);o=cola(o,_pm('branco3',nq('branco3')),E)
-    if t>10.4:o=chassi(o,t,j)
-    v=t-b(28);f=.9*np.exp(-v/.07) if v>=0 else .9*np.exp(v/.03);return o+(255-o)*f if f>.01 else o
-PX,PY=565,1330
-def fecho(t):
-    k=S(t,b(30),.50,3.0);o=placa('branco3',cam(lg(1,.86,k),6*k)@quina(t));A=cam(lg(9,1.0,k)*(1+.07*cl((t-b(30))/.8)),mix(-20,-5,k))@preso('rodap',540,960,2.3);o=dentro('rodap',A,o) if k>0 else o
-    fim=entra(t,b(32)-.17,.15);j=S(t,b(32)-.17,.17,2);s0,s1=1.02,C['preto'][2]*1.22;g=lg(1,s1/s0,fim);cy=mix(985,C['preto'][3]+70*1+(C['preto'][3]-960)*.22,fim);o=o*(1-.55*fim);o=chassi(o,t,1,mix(1,g*.94,1) if fim>0 else 1,(540,mix(1390,985,k) if fim==0 else cy),op=1-cl((t-b(32)+.13)/.05))
-    for n,c,dy in(('frente',b(30)+.20,560),('teto',b(31),-560),('capo',b(31)+DB/2,0)):
-        if t<c-.02:continue
-        e=sai(t,c-.02,.16);dy=dy*(1-j);s=s0*g*mix(.3,1,e)*(1+.08*np.sin(np.pi*cl((t-c)/.24)));B=M(PX,PY,540,cy+dy+(-170 if n=='capo' else np.sign(dy)*-150)*(1-e),s);o=luzir(o,auraF('p_'+n),B,(255,250,245),.85*e*(1-fim));o=cola(o,FX('p_'+n),B,cl(e*3),2.1-1.1*fim)
-    f=cl((t-(b(32)-.035))/.035)**2;return o+(255-o)*f
+    k=S(t,b(26),.46,3.0);A=cam((1+.045*sai(t,b(24)+.2,.6))*mix(1,1.95,k),mix(0,-19,k),mix(540,260,k),mix(960,1010,k))@preso('branco2');u=cl((t-b(27)+.04)/.30);d=S(t,b(28),.52,3.0);o=None
+    if d<.999:
+        if u<1:
+            o=branco(t,A)
+            if k>.02:l=cv2.resize(cv2.GaussianBlur(cv2.resize(o,(270,480),interpolation=3),(0,0),.4+4.2*k),(W,H),interpolation=1);w=cl(k/.25);o=(o*(1-w)+l*w)*(1-.30*k)
+        if u>0:
+            Q=quina(t);G=Q
+            if d>.0005:p=(rastro('branco3')@[709,1059,1])[:2];h=Q@[*p,1];G=mescla(Q,M(p[0],p[1],540,960,13,24),d,p)
+            p_=placa('branco3',G)
+            if d>.0005:
+                m=furo('branco3',G,cl(d/.05),'sroda');I=tunel(t,cam(lg(.42,1,d),24*(1-d)),ch=False);p_=p_*(1-m)+fundo_janela(I,m)*m
+            if u>=1:o=p_
+            else:m=np.clip((u*1.5-RUI())/.18,0,1)[...,None];o=o*(1-m)+p_*m
+        if k>0 and u<1:E=np.array([[1,0,mix(1250,0,k)],[0,1,mix(60,0,k)],[0,0,1.]])@cam(1,mix(10,0,k))@quina(t);p=_pm('branco3',nq('branco3'));o=cola(o,p,E@K(p))
+    else:o=tunel(t,ch=False)
+    if t>10.4:
+        j=S(t,b(28)-.03,.24,2.6);e=S(t,b(28)+.02,.46,2.6);x,y,s_,r=lugar(max(t,CL['pretof'][4]+.01));o=chassi(o,t,j,lg(1,s_*CHT/CHS,e),(mix(540,x,e),mix(1390,y,e)),rot=r*e,luz=mix(1.05,.92,e))
+    v=t-b(28);f=.35*np.exp(-abs(v)/.05);return o+(255-o)*f if f>.01 else o
 def cena(t):
-    t=min(max(t,0),FIM-1e-4);w=2*np.pi*t/(4*DB);DER[0]=M(540,960,540,960,1.018+.012*np.sin(w),.45*np.cos(w))
-    for a,f in((b(29),fecho if t>b(30)-.25 else branco_chassi),(b(25),branco_chassi),(b(21),farol_branco),(b(17),azul_farol),(b(13),roda_azul),(b(9),lar_roda)):
+    t=min(max(t,0),FIM-1e-4);DER[0]=deriva(t)
+    for a,f in((b(28)+.29,tunel),(b(25),branco_chassi),(b(21),farol_branco),(b(17),azul_farol),(b(13),roda_azul),(b(9),lar_roda)):
         if t>=a:return f(t)
     return frente(t)
 def final(o,f):
     Y,X=GR();o=o*(1.04-.22*(((X-540)/540)**2*.35+((Y-960)/960)**2*.65))[...,None];r=np.random.default_rng(f).normal(0,1.1,(H,W,1)).astype(f32);return np.clip(o+r+.5,0,255).astype(np.uint8)
-RAP=[(c-.30,c+.34) for c in(b(10),b(12),b(14),b(15),b(16),b(18),b(20),b(22),b(23),b(24),b(26),b(30))]+[(.76,1.62),(1.85,2.40),(2.58,2.80),(2.98,3.19),(10.48,11.2),(12.05,12.7),(0,.3)]
+RAP=[(c-.30,c+.34) for c in(b(10),b(12),b(14),b(15),b(16),b(18),b(20),b(22),b(23),b(24),b(26),b(28))]+[(b(27)-.05,b(27)+.3),(0,.3)]
+FINO=[(c-.02,c+.16) for c in(.81,1.01,1.20,1.385)]+[(b(4)-.10,b(4)),(b(6)-.15,b(6)),(b(7)-.18,b(7)),(b(8)-.18,b(8)),(1.87,2.33),(10.49,10.66),(b(27)-.02,b(27)+.14),(10.88,11.04),(b(28)-.14,b(28)+.2)]+[(c-.17,c+.15) for c in(b(29),b(30),b(31))]   # aqui o rastro precisa ser liso
 def frame(f):
-    TQ[0]=f;t=f/FPS;r=any(a<=t<=c for a,c in RAP);n=(4 if r else 1) if SUB>1 else (12 if r else 2);d=.95/FPS;d=min([d]+[c-t-1e-4 for c in FL[1:] if t<c<t+d]);return sum(cena(t+d*j/n) for j in range(n))/n
+    TQ[0]=f;t=f/FPS;r=any(a<=t<=c for a,c in RAP);p=any(a<=t<=c for a,c in FINO);n=(6 if p else 4 if r else 1) if SUB>1 else (40 if p else 26 if r else 3);d=.95/FPS;d=min([d]+[c-t-1e-4 for c in FL[1:] if t<c<t+d]);return sum(cena(t+d*j/n) for j in range(n))/n
 if __name__=='__main__':
     O=os.environ.get('SAIDA','out');os.makedirs(O,exist_ok=True)
     for f in map(int,os.environ['LISTA'].split()):cv2.imwrite(f'{O}/{f:05d}.png',final(frame(f),f),[16,1])
