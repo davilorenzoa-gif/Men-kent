@@ -1087,3 +1087,5 @@ Palavras: mixferragens, Mix Ferragens e Madeiras, MDF, plano de corte, marcenari
 **26/12/2026:** Mix Ferragens sem JavaScript. Palavras: não aparece nada, tela vazia, HTML no WhatsApp, iPhone, prévia de arquivo, versão parada, sem JavaScript.
 
 **SVJ 2.0 (26/12/2026, pessoal do Davi):** ele achou batidas e transições da 1.0 "meio estranho". Causa medida: em 7 de 14 trocas o movimento invertia. **Regra: a cena nova começa com o mesmo movimento em que a velha terminou**; medir com `Vídeos Davi/2026-12-svj-uma-viagem/sentido.py`. Palavras: transição estranha, mesmo sentido, batida medida, bumbo, mergulho na lanterna, roda vira roda. Regras no `19`, seção 7.
+
+**Edit Toyota Supra MK4 "o reflexo" (26/12/2026, pessoal do Davi):** `Vídeos Davi/2026-12-supra-reflexo/`. As peças saem do reflexo na poça e montam o carro na batida; o mundo vira 180°; lanterna vira volante, que vira roda; termina em loop. Lição: pra montar carro em cena real, procurar no clipe o quadro do lugar vazio em vez de inventar o fundo. Palavras: **Supra, Velozes e Furiosos, reflexo, água, poça, loop, mundo de ponta-cabeça, CASCADO, edit de carro**.
