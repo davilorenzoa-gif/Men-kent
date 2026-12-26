@@ -18,7 +18,11 @@ for f in sys.argv[2:]:
         s=cv2.imread(f'k/s/{n}.png').astype(np.float32)/255;s=cv2.GaussianBlur(s,(0,0),3);L=s@Yl;y=np.linspace(0,1,1920)[:,None]
         z=((L<.50)&(y>.50)&(s.max(2)-s.min(2)<.14)).astype(np.uint8);z=cv2.morphologyEx(z,cv2.MORPH_OPEN,np.ones((25,25)));k,lb,st,_=cv2.connectedComponentsWithStats(z)
         if k>1:z=(lb==1+st[1:,4].argmax()).astype(np.uint8);z=cv2.morphologyEx(z,cv2.MORPH_CLOSE,np.ones((61,61)))
-        m=np.maximum(m,cv2.GaussianBlur(z.astype(np.float32),(0,0),4)*255)
-    M=cv2.resize(m,sz,interpolation=1).astype(np.float32)/255
+        u=np.maximum(m>128,z).astype(np.uint8)
+        for r in range(int(1920*.585),1920):        # abaixo do aerofolio e tudo lataria, da borda esquerda ate o fim
+            c=np.flatnonzero(u[r])
+            if len(c):z[r,c[0]:]=1
+        m=np.maximum(m,cv2.GaussianBlur(z.astype(np.float32),(0,0),3)*255)
+    M=cv2.resize(cv2.erode(m.astype(np.float32),np.ones((5,5))),sz,interpolation=1)/255;M=np.clip((M-.30)/.65,0,1).astype(np.float32)
     cv2.imwrite(g,(cor(a,M)*255).astype(np.uint8),[1,95])
     if n[:2]=='06':cv2.imwrite(f'{d}/{n}_m.png',(M*255).astype(np.uint8))

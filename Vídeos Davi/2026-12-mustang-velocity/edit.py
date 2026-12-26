@@ -32,12 +32,12 @@ T={
 18:(7.0667,7.22,7.4,1.10,(-.03,.0),v(-.16,-.03,.24,.28,0,0,.30),v(-.12,.02,.30,.30,-4,0,.34),'d'),
 19:(7.4,7.7,8.0167,1.10,(-.03,.0),v(.06,.08,-.40,.10,-6,.18,.20),v(.05,.06,-.20,.08,-5,.36,.10),'d'),
 20:(8.0167,8.3,8.6,1.10,(.02,.0),v(-.05,.05,.12,.08,5,.36,.10),v(.04,.09,.20,.12,-7,.50,.22),'d'),
-21:(8.6,9.15,9.8333,1.08,(0,.0),v(-.16,.02,-.10,.06,8,.50,.0),v(.12,-.03,.10,.10,-9,-.60,.0),'d')}
+21:(8.6,9.15,9.8333,1.08,(0,.0),v(-.20,.03,-.34,.10,11,.55,.0),v(.20,-.05,.30,.20,-15,-.60,.0),'d')}
 P=3.1;_c={}
 def ein(n,t):
-    t0,tc,t1=T[n][:3];p=2.5 if n in(1,21) else P
+    t0,tc,t1=T[n][:3];p=2.6 if n in(1,21) else P
     if n==21 and t>tc:                    # segura e so no fim acelera girando
-        return 0,(min(1.2,(t-tc)/(t1-tc)))**4.2
+        return 0,(min(1.2,(t-tc)/(t1-tc)))**3.0
     return (min(1.25,(tc-t)/(tc-t0))**p,0) if t<tc else (0,min(1.25,(t-tc)/(t1-tc))**p)
 def le(n,j):
     k=(n,j)
@@ -82,10 +82,10 @@ def mapa(n,t,x,extra=None,rig=False):
     r=np.deg2rad(p[4]);c,q=np.cos(r),np.sin(r)
     mx,my=(c*qx+q*qy)/s/ow+cx,(-q*qx+c*qy)/s/ow+cy
     return mx,my
-def cam(n,t,extra=None,n_max=40,alfa=False):
+def cam(n,t,extra=None,n_max=64,alfa=False):
     """tomada n no tempo t com borrao por acumulo. extra(t)->transformacao por cima"""
     I,x=fonte(n,t);k=I.shape[1]/1080.;ob=.036;ms=[mapa(n,t+d*ob,x,extra(t+d*ob) if extra else None,alfa) for d in(-.5,.5)]
-    mv=np.hypot(ms[1][0]-ms[0][0],ms[1][1]-ms[0][1])*W/1080;N=int(np.clip(np.percentile(mv,92)/(5/SUB+.5)*1.0,3,n_max));A=np.zeros((H,W,4),np.float32)
+    mv=np.hypot(ms[1][0]-ms[0][0],ms[1][1]-ms[0][1])*W/1080;N=int(np.clip(np.percentile(mv,96)/(2.6 if SUB==1 else 3),3,n_max));A=np.zeros((H,W,4),np.float32)
     # interpola os mapas das pontas+meio (parabola) para as amostras
     m0=mapa(n,t,x,extra(t) if extra else None,alfa)
     for d in np.linspace(-.5,.5,N):

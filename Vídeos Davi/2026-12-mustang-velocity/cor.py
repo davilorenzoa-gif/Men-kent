@@ -21,7 +21,8 @@ def cor(a,m,esc=0.):
     q=cv2.resize(x,(w//6,h//6),interpolation=3);qb=cv2.GaussianBlur(q,(0,0),2.2);b=cv2.resize(qb,(w,h),interpolation=1)
     Lb=b@Yl;L=x@Yl;sat=x.max(2)-x.min(2)
     # ceu: claro, liso, acima do meio
-    ceu=liso(Lb,.26,.42)*(1-liso(yy,.34,.46))*(1-liso(b[...,1]-b[...,0],.05,.12))*(1-m)
+    bm=cv2.GaussianBlur(x,(0,0),w/400)
+    ceu=liso(Lb,.26,.42)*(1-liso(yy,.34,.46))*(1-liso(bm[...,1]-bm[...,0],.03,.09))*(1-m)
     ceu*=liso(cv2.GaussianBlur(L,(0,0),w/900),.26,.44)
     s=cv2.GaussianBlur(x,(0,0),3);sl=s@Yl;sg=cv2.resize(cv2.GaussianBlur(cv2.resize(sl,(w//12,h//12),interpolation=3),(0,0),9),(w,h));n=liso(sl+1.1*(sl-sg),.42,1.02)
     T=np.array([[.60,.45,.09],[.95,.82,.30],[.97,.94,.84],[1.,1.,.985]],np.float32);k=np.array([0,.34,.70,1.])
