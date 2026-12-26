@@ -52,3 +52,5 @@ O que mudou:
 Trocas: 1,98 · 4,21 · 5,24 · 6,27 · 7,29 · 7,81 · 8,83 · 9,86 · 10,37 · 10,89 · 11,40 · 11,91 · 12,43 · 13,45.
 
 Refazer: `edit2.py` (usa o `edit.py` como motor) com `blocos.sh pasta 1 0 884` (blocos curtos; processo único longo estourou a memória). Medir: `sentido.py video tempos...` e `energia.py video`.
+
+Conferido no MP4 final (26/12): 885 quadros, 0 parados, 8,4 Mbps, -11,9 LUFS, pico -1,9 dBFS; 14 de 14 trocas no mesmo sentido. Render: ~30 min. Falta ouvir e ver no celular.
