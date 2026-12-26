@@ -31,7 +31,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-c63-troca-de-pele/` | Mercedes C63 S no estilo da M3 5.0: monta prata de dia em 0,78 s; na subida as peças se soltam, anoitece e no drop ela fecha preta com o farol aceso. Risca de luz que troca a pele e fim em loop. |
 | `2026-12-svj-uma-viagem/` | Lamborghini Aventador SVJ: monta, arranca por cima da câmera e segue viagem; cada troca sai de um objeto (lanterna, luz do túnel, roda, fogo do escape, farol). Nasceu da crítica à C63: transição sem sal e carro que arranca e reaparece parado. **2.0 (26/12):** movimento contínuo nas 14 trocas, medido com `sentido.py`. |
 | `2026-12-supra-reflexo/` | Toyota Supra MK4 laranja: o carro nasce do próprio reflexo no asfalto molhado, o mundo vira de ponta-cabeça, círculo vira círculo (lanterna, volante, roda) e ele volta pra água em loop. |
-| `2026-12-cinco-carros/` | 5 carros, refeito igual à referência do @quentin.fx1: recortes que pulam na batida, próxima cena dentro da roda e do farol, farol que pisca, chassi 3D que se monta, loop. Motor de fotos paradas, fácil de trocar os carros. |
+| `2026-12-cinco-carros/` | 5 carros, refeito igual à referência do @quentin.fx1: recortes que pulam na batida, próxima cena dentro da roda e do farol, farol que pisca, chassi 3D que se monta, loop. **2.0 (principal): tudo com clipe de vídeo**, rastreado no carro; a 1.0 com fotos foi reprovada ("usa vídeo"). |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 

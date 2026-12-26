@@ -1,4 +1,32 @@
-# 5 carros (26/12/2026)
+# 5 carros
+
+## 2.0, tudo em vídeo (26/12/2026, versão principal)
+
+O Davi viu a 1.0 e pediu: **"usa vídeo, fica melhor nessas edições; foto não combina"**. Mesma música, grade e efeitos, mas nenhuma cena é foto: carro andando, luz do túnel passando, asfalto correndo.
+
+| Papel | Clipe (TikTok) |
+|---|---|
+| abertura, peças e roda do final | SVJ preta no túnel, `7593097010643881246` |
+| roxo | McLaren 765LT, @zourek1 `7513006078695640351` |
+| branco e letreiro | Supra branco na estrada, `7505169729003343146` |
+| azul andando / azul de perto | SVJ azul, `7709131152828763423` / `7713337627264421151` |
+| laranja / roda | Supra laranja, `7627470795215785237` / `7570448096308612372` |
+| farol | Mercedes C63 preta, @ecombynico `7709544084616056095` |
+
+**Refazer:** quadros em `s/<clipe>/` → recorte quadro a quadro em `m/` (ISNet) → ampliação da roda e do farol em `u/` (Real-ESRGAN) → `clipes.py rastro` → `clipes.py quadros` → `EDIT=edit_video.py blocos.sh hi 1 0 760` → ffmpeg.
+
+**Lições**
+- **Rastro no carro:** cada clipe fica travado na roda, no farol ou na lataria. O buraco e o recorte acompanham a filmagem, e o que se mexe é o mundo em volta.
+- **Roda girando:** rastrear a lataria em volta, nunca a roda.
+- Conferir pulo interno do clipe e quadro repetido (30 dentro de 60) antes de usar; os dois engasgam.
+- Clipe quase parado parece foto: medir a diferença entre quadros antes de escolher.
+- Medir salto de um quadro só: achou uma troca de cena 5% menor que a olho nu passava.
+
+Clipes e música são de terceiros: não usar em anúncio pago; creditar.
+
+---
+
+# 1.0, com fotos (26/12/2026)
 
 Edit de 12,7 s (1080×1920, 60 q/s), pedido como **"exatamente igual"** ao vídeo que o Davi mandou (de **@quentin.fx1**). Mesma ordem, mesmos efeitos e mesma música, com outras fotos: as dele têm marca d'água e baixa resolução.
 
