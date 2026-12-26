@@ -7,7 +7,7 @@ from functools import lru_cache
 import importlib.util as iu
 _s=iu.spec_from_file_location('motor',os.path.join(sys.path[1],'edit.py'));e=iu.module_from_spec(_s);_s.loader.exec_module(e)
 W,H,SUB,FPS,lisa,L,f32,brilho,pt,desenha=e.W,e.H,e.SUB,60,e.lisa,np.log2,np.float32,e.brilho,e.pt,e.desenha
-FIM=14.75;N=int(FIM*FPS);e.VI=1-.6*(1-e.VI);BC=cv2.BORDER_CONSTANT
+PASSO=.80;FIM=14.75;N=int(FIM*FPS);e.VI=1-.6*(1-e.VI);BC=cv2.BORDER_CONSTANT
 def cl(x,a=0.,b=1.):return float(np.clip(x,a,b))
 def freia(u,p=2.2):return 1-(1-cl(u))**p
 def T(dx=0,dy=0,s=1,r=0,c=(530,1150)):a=np.radians(r);k=np.array([[np.cos(a)*s,-np.sin(a)*s,0],[np.sin(a)*s,np.cos(a)*s,0],[0,0,1]]);return np.array([[1,0,c[0]+dx],[0,1,c[1]+dy],[0,0,1.]])@k@np.array([[1,0,-c[0]],[0,1,-c[1]],[0,0,1.]])
@@ -117,7 +117,7 @@ def linhas(o,M,nasce,f=1.):
     """nasce 0..1: a luz sobe do para-choque até a asa"""
     y=np.arange(1920)[:,None];lim=1500-690*nasce;m=np.clip((y-lim)/40,0,1);b=np.exp(-((y-lim)/26.)**2);g=(arame()*(m+1.4*b*(nasce<1))).astype(f32);return o+desenha(g,M,1080,BC)[...,None]*f32([85,72,255])*f
 SOLTO=dict(frente=(0,190,0,1.10),capo=(0,-235,0,1.06),teto=(0,-330,0,1.0),esq=(-245,20,-7,1.05),dir=(245,20,7,1.05),asa=(0,-440,0,1.12))
-BATE=dict(frente=.28,capo=.47,esq=.61,dir=.61,teto=.73,asa=.83);LIGA=.96;PARTE=1.60
+BATE=dict(frente=.28,capo=.47,esq=.61,dir=.61,teto=.73,asa=.83);LIGA=.96;PARTE=1.60;RODA=7;PASSOS=(.28,.47,.61,.73,.83,.96)
 FARS=((228,1212),(818,1208));FAISCA=dict(frente=(530,1400),capo=(530,1230),esq=(190,1120),dir=(875,1120),teto=(530,980),asa=(530,870))
 def faz_farol(o,M,f,s=1.):
     if f<=.01:return o
@@ -127,8 +127,8 @@ def sombra(o,M,n,f=.75):
     q=pt(M,528,1400 if n=='F' else 1372);z=np.hypot(M[0,0],M[1,0]);Y,X=grid();g=np.exp(-(np.abs((X-q[0])/(430*z))**4+((Y-q[1])/(60*z))**2));return o*(1-f*g)[...,None]
 def entra(t,tb,d=.10):u=(t-(tb-d))/d;return max(0,u)**2.2 if u<1 else 1+.016*np.sin((t-tb)*36)*np.exp(-(t-tb)*15)
 def montagem(t):
-    M=V((525,1130),(540,1090),1.16-.10*freia(t/.5)+.05*t+sum(.022*lisa((t-b+.03)/.12) for b in(.28,.47,.61,.73,.83,.96)));u=max(0,(t-PARTE)/(1.985-PARTE));fim=lisa((t-.83)/.12)
-    s=1/(1-.80*min(u,1.02)**2.3);Q=M@T(0,-5*np.sin(np.pi*min(1,u*5)),s,0,VP['F']);o=rua('F',M,max(0,t-PARTE)**2*7,.07+.30*lisa(t/.5)+.63*fim,lisa(u*3));o=sombra(o,Q,'F',.8*lisa(t/.2));on=lisa((t-LIGA)/.03)
+    M=V((525,1130),(540,1090),1.16-.10*freia(t/.5)+.05*t+sum(.022*lisa((t-b+.03)/.12) for b in PASSOS));u=max(0,(t-PARTE)/(1.985-PARTE));fim=lisa((t-.83)/.12)
+    s=1/(1-PASSO*min(u,1.02)**2.3);Q=M@T(0,-5*np.sin(np.pi*min(1,u*5)),s,0,VP['F']);o=rua('F',M,max(0,t-PARTE)**2*RODA,.07+.30*lisa(t/.5)+.63*fim,lisa(u*3));o=sombra(o,Q,'F',.8*lisa(t/.2));on=lisa((t-LIGA)/.03)
     if t<.98:
         o=poe(o,np.dstack([corte('F')[...,:3]//30,corte('F')[...,3]]),M,.9*lisa(t/.1));o=linhas(o,M,lisa((t+.03)/.20),.95*(1-lisa((t-.78)/.16)))
         for k,(dx,dy,r,z) in SOLTO.items():

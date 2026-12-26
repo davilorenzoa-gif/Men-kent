@@ -51,3 +51,11 @@ Fontes: busca da API do GitHub (16/12/2026), repositórios lidos no clone; [guia
 - **PNG que vira a cena**: o recorte é sempre o **1º quadro da próxima cena**, no mesmo lugar e tamanho; ele entra (de baixo ou de cima), para, segura um instante e no pum a cena começa estourada de branco com a pessoa exatamente onde o PNG estava. Recorte de um quadro aleatório não faz sentido (correção do Davi).
 - Código: `Vídeos Davi/2026-12-katseye-gabriela/v3/velocity.py`.
 
+## 7. Batida e transição que não parecem "estranhas" (26/12/2026, SVJ 2.0)
+- **Skill lida e usada:** `jackiezheng1318-hash/beat-locked-vlog-editor` (MIT, só numpy + ffmpeg; não instalada, o método basta). Ideias que ficaram: usar batida **medida**, cortar no **bumbo**, conferir no **arquivo pronto** (90% dos cortes a ±40 ms). O detector de corte dela não enxerga transição com borrão nem clarão, então serve pra corte seco.
+- `chintux-car-edits-skill` e `tiktok-edit-skill` não foram lidas (acesso bloqueado na sessão).
+- **Regra principal: a velocidade tem que continuar.** Se a câmera entra num plano, o próximo começa **ainda entrando**, na mesma direção e freando depois. Chicote: os dois planos pro mesmo lado. Medir com `sentido.py`; "INVERTE" = refazer.
+- Match cut só vale com mesmo ponto, tamanho **e giro**; roda pra roda se troca no pico do giro.
+- Luz de transição: núcleo quente no objeto, bordas escuras, some em ~3 quadros. Chapa de cor por cima da tela parece filtro. Círculo que abre parece PowerPoint.
+- Batida sem corte também pede resposta: o carro avança ou a câmera dá um passo, sem tremer.
+- Fontes: [chicote](https://nofilmschool.com/how-to-do-a-whip-pan), [match cut](https://www.adobe.com/creativecloud/video/discover/match-cut), [corte na batida](https://cursa.app/en/page/beat-based-editing-in-capcut-syncing-cuts-transitions-and-motion-to-music).
