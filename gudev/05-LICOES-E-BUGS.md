@@ -773,3 +773,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Laço `while (resto > 0)` com número quebrado pode nunca acabar.** Travava a abertura inteira. Usar folga (`> .001`). Teste que trava não é "o navegador lento" até provar.
 - **Canvas fixo atrás de seção presa:** quando a seção solta, o texto sobe e o 3D fica. Descer a câmera na mesma medida.
 - **3D parado não precisa redesenhar:** parar depois de 3 s sem gesto e voltar no próximo.
+
+## HTML mandado no WhatsApp abre "vazio" no iPhone (26/12/2026, Mix Ferragens)
+- A prévia de arquivo do WhatsApp no iPhone **não roda JavaScript**: 3D, logo e listas montadas por script somem. O arquivo não está quebrado.
+- **Pra cliente ou amigo: mandar sempre o link (Netlify), nunca o HTML.** O HTML é pro Gu subir.
+- Todo site novo com 3D precisa se mostrar sem script: logo, links do WhatsApp e textos já no HTML, imagem do 3D no lugar do canvas. Marca `js` no `<html>` por script no topo, tirada se der erro; o CSS da versão parada usa `html:is(:not(.js),.sem3d)`. História na rolagem funciona sem script: folha de quadros + `view-timeline`. Modelo: `sites/mix-ferragens/index.html`.
+- Testar: Playwright com `javaScriptEnabled:false`.

@@ -89,7 +89,7 @@ async function monta3D() {
     if (painel.g.visible) { const q = anc.getBoundingClientRect(), e = Math.min(q.width / H * 10 / 5.75, q.height / H * 10 / 4.1); if (!visto && q.top < H * .72) { visto = true; desenha(); } painel.g.position.set(((q.left + q.width / 2) / W - .5) * wW, (.5 - (q.top + q.height / 2) / H) * 10, 0); const c = lim((q.top + q.height / 2) / H - .5, -.6, .6); painel.g.rotation.set(-.3 - c * .5 + sy * .2, -.26 + sx * .4, .02); painel.g.scale.setScalar(e); const cor2 = !painel.pronto && painel.anda(dt, total2); mot2.position.set((painel.pos.x - .5) * L, (painel.pos.y - .5) * A, mix(mot2.position.z, cor2 ? -.05 : 3.4, 1 - Math.exp(-dt * (cor2 ? 9 : 3)))); mot2.visible = visto && mot2.position.z < 3.2; mot2.fresa.rotation.y -= dt * 40; if (cor2 && !quieto) { mot2.getWorldPosition(v3); po(v3, 1, null, e); } painel.atualiza(cam, lim(1 - mot2.position.z)); }
     for (let i = 0; i < NP; i++) { const s = ps[i]; if (s.v > 0) { s.v -= dt; s.d.y -= dt * 9; s.p.addScaledVector(s.d, dt); ob.position.copy(s.p); s.r += dt * 9; ob.rotation.set(s.r, s.r * 1.3, 0); ob.scale.setScalar(Math.max(.001, s.s * Math.min(1, s.v * 4))); } else { ob.position.set(0, -99, 0); ob.scale.setScalar(.001); } ob.updateMatrix(); pg.setMatrixAt(i, ob.matrix); } pg.instanceMatrix.needsUpdate = true;
     if (!mudo) R.render(cena, cam); }
-  if (Q.has('q')) { window.__q = (y, n = 1, d = 33) => { scrollTo({ top: y, behavior: 'instant' }); for (let i = 0; i < n; i++) quadro((window.__t = (window.__t || 0) + d), i < n - 1); }; window.__passo = p => __q(sH.offsetTop + p * (sH.offsetHeight - innerHeight), 2); }
+  if (Q.has('q')) { window.__mot = mot; window.__q = (y, n = 1, d = 33) => { scrollTo({ top: y, behavior: 'instant' }); for (let i = 0; i < n; i++) quadro((window.__t = (window.__t || 0) + d), i < n - 1); }; window.__passo = p => __q(sH.offsetTop + p * (sH.offsetHeight - innerHeight), 2); }
   else R.setAnimationLoop(quadro);
   raiz.classList.add('com3d'); window.__pronto = true;
 }
@@ -98,4 +98,4 @@ if (matchMedia('(hover:hover)').matches) $('.dica span').textContent = 'Passe o 
 
 // ---------- barra do celular e revelar ----------
 const bar = $('#barra'), pl = $('#plano'); new IntersectionObserver(e => bar.classList.toggle('some', e[0].isIntersecting), { rootMargin: '-30% 0px -10% 0px' }).observe(pl);
-const rv = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('viu'), rv.unobserve(e.target))), { threshold: .12 }); $$('.rv').forEach(e => rv.observe(e));
+window.__app = true; const rv = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('viu'), rv.unobserve(e.target))), { threshold: .12 }); $$('.rv').forEach(e => rv.observe(e));
