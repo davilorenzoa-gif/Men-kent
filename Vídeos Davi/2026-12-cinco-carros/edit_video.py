@@ -49,7 +49,7 @@ DER=[np.eye(3)]
 VIRA=[0]+[b(k) for k in(4,6,7,8,10,12,14,15,16,18,20,22,23,24,26,28)]
 def deriva(t):
     """entre uma transição e outra a câmera continua chegando; ela volta escondida no movimento seguinte"""
-    i=max(k for k,c in enumerate(VIRA) if t>=c);r=lambda j,t:((t-VIRA[j])*.115,(t-VIRA[j])*(1.5 if j%2 else -1.5)) if j>=0 else (0,0)
+    i=max(k for k,c in enumerate(VIRA) if t>=c);r=lambda j,t:((t-VIRA[j])*(.04,.10)[j] if j<2 else (t-VIRA[j])*.165,(t-VIRA[j])*(2.2 if j%2 else -2.2)*(.4 if j<2 else 1)) if j>=0 else (0,0)
     if i<4:z,g=r(i,t)
     else:
         n=i+1 if i+1<len(VIRA) else i;z,g=r(i,t);l=.44;k0=S(t,VIRA[i],l,2);p=r(i-1,t) if i>4 else (r(3,t) if False else (0,0))
@@ -258,7 +258,7 @@ def final(o,f):
 RAP=[(c-.30,c+.34) for c in(b(10),b(12),b(14),b(15),b(16),b(18),b(20),b(22),b(23),b(24),b(26),b(28))]+[(b(27)-.05,b(27)+.3),(0,.3)]
 FINO=[(c-.02,c+.16) for c in(.81,1.01,1.20,1.385)]+[(b(4)-.10,b(4)),(b(6)-.15,b(6)),(b(7)-.18,b(7)),(b(8)-.18,b(8)),(1.87,2.33),(10.49,10.66),(b(27)-.02,b(27)+.14),(10.88,11.04),(b(28)-.14,b(28)+.2)]+[(c-.17,c+.15) for c in(b(29),b(30),b(31))]   # aqui o rastro precisa ser liso
 def frame(f):
-    TQ[0]=f;t=f/FPS;r=any(a<=t<=c for a,c in RAP);p=any(a<=t<=c for a,c in FINO);n=(6 if p else 4 if r else 1) if SUB>1 else (36 if p else 14 if r else 3);d=.95/FPS;d=min([d]+[c-t-1e-4 for c in FL[1:] if t<c<t+d]);return sum(cena(t+d*j/n) for j in range(n))/n
+    TQ[0]=f;t=f/FPS;r=any(a<=t<=c for a,c in RAP);p=any(a<=t<=c for a,c in FINO);n=(6 if p else 4 if r else 1) if SUB>1 else (40 if p else 26 if r else 3);d=.95/FPS;d=min([d]+[c-t-1e-4 for c in FL[1:] if t<c<t+d]);return sum(cena(t+d*j/n) for j in range(n))/n
 if __name__=='__main__':
     O=os.environ.get('SAIDA','out');os.makedirs(O,exist_ok=True)
     for f in map(int,os.environ['LISTA'].split()):cv2.imwrite(f'{O}/{f:05d}.png',final(frame(f),f),[16,1])

@@ -1,6 +1,26 @@
 # 5 carros
 
-## 2.0, tudo em vídeo (26/12/2026, versão principal)
+## 3.0, acabamento (26/12/2026, versão principal)
+
+Pedido do Davi depois da 2.0: "tá muito bom, mas arruma o que você achou que não ficou ideal". O que estava ruim e o que mudou:
+
+| Defeito da 2.0 | Conserto |
+|---|---|
+| carro crescendo deixava cópias separadas ("pente"), parecia travado | 40 amostras por quadro nos movimentos rápidos (`FINO`), 26 nos médios |
+| câmera quase parada em 5 trechos | `deriva()`: a câmera segue chegando entre as batidas e volta escondida no movimento seguinte |
+| chassi em cima do Supra branco, sem sentido, e peças boiando | mergulho na roda do Supra branco → túnel sem o carro (`sem_carro`) → chassi na pista → SVJ montada com a própria filmagem, uma peça por batida |
+| só roda e farol ampliados | todos os clipes no Real-ESRGAN (75% IA + 25% original), fonte em 1620 px |
+| janela do farol com canto quebrado | contorno arredondado (`macio`) e sombra interna na janela |
+
+**Lições**
+- **Volta perfeita:** terminar com os quadros do mesmo clipe que vêm logo antes da abertura. A câmera lenta da montagem acelera até a velocidade real na batida da volta.
+- **Montar o carro com a filmagem dele** (recorte em partes) no lugar de peças soltas: quando a última encosta, já é o vídeo de verdade.
+- Procurar corte escondido do autor no clipe (aqui, quadro 462): o rastro dá um salto enorme.
+- Peça que entra tem de encostar **na** batida, vinda de fora da tela; peça parada esperando não marca batida.
+
+---
+
+## 2.0, tudo em vídeo (26/12/2026, 2ª versão)
 
 O Davi viu a 1.0 e pediu: **"usa vídeo, fica melhor nessas edições; foto não combina"**. Mesma música, grade e efeitos, mas nenhuma cena é foto: carro andando, luz do túnel passando, asfalto correndo.
 
