@@ -1097,3 +1097,7 @@ Palavras: mixferragens, Mix Ferragens e Madeiras, MDF, plano de corte, marcenari
 **5 carros 3.0 (26/12/2026):** acabamento da 2.0. O que travava era rastro com poucas amostras e câmera parada entre batidas. Final novo: mergulho na roda, túnel sem o carro e a SVJ montada com a própria filmagem, emendando na abertura. Palavras: **pente, câmera que não para, sem_carro, montar com a filmagem, volta perfeita**.
 
 **Edit "Mustang azul" (26/12/2026, pessoal do Davi):** `Vídeos Davi/2026-12-mustang-velocity/`. Referência com um Mustang azul na grama e o pedido "o mais fiel possível na edição e nas transições". 21 tomadas nos mesmos cortes, com curva de velocidade e as 4 transições especiais. Material: um dono de Mustang S650 preto que filma sempre o mesmo carro (@1dark5.0), pintado de azul no código. Palavras: **velocity edit, Mustang, Dark Horse, S650, 1dark5.0, ida e volta, carro caindo do teto, círculo da roda, pintar o carro**.
+
+## 26/12/2026: Pesquisa geral (vender, vídeo, design, 2027)
+Palavras: pesquisa, marketing, o que tá em alta, a outra metade, cartão com QR, visita a pé, série dos sócios, empresa aos 17, rótulo de IA, Reels de teste 200 seguidores, MEI web design, Pix Automático, calendário 2027, Carnaval, Copa Feminina, cara de gente, desenho da fachada, BrightLocal, Sebrae
+**Feito:** `gudev/aprendizados/pesquisa-geral-2026-12-26.md`. `ouvir_video.sh` agora instala o `yt-dlp` sozinho. Falta o Davi ver *Status da conta* e testar 5 visitas.

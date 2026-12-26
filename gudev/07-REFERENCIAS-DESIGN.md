@@ -371,3 +371,6 @@ Katamari Damacy (coisas grudando na bola), MotionSites `honey-bee` (bicho como a
 
 ## Loja de material e marcenaria (25/12/2026, Mix Ferragens)
 teenage.engineering (1 fonte, 2 fundos, objeto solto) e eucatex.com.br (institucional médio, o que evitar), medidos. MotionSites `mint-tin` (abre e volta), Profitize `alvio` e `dowel` (prévia). Tabela em `sites/mix-ferragens/DIRECAO.md`.
+
+## Cara de gente (26/12/2026)
+6 sites abertos no computador e no celular: Bub & Grandma's (fachada desenhada + 3 botões de pedir), Délice (letra que vira a forma da foto), MANA (sabor troca o cenário), Chambres d'Amis (nome em dois cantos), B.Y.O.B. (letra que é o objeto), MOXIE (1 cor + 1 letra, bom pra lead sem foto). Tabela por nicho e números de 137 sites em `gudev/aprendizados/pesquisa-geral-2026-12-26.md`, seção 5.

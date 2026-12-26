@@ -262,3 +262,6 @@ Dá pra fazer **a loja de um lead voando** trocando letreiro e cores (`ilha()` e
 
 ## Pesquisa nas redes e formato novo (24/12/2026)
 O que deu certo, medido, em [pesquisa](aprendizados/pesquisa-redes-2026-12-24.md). **Formato padrão novo:** 11 a 20 s, uma câmera, zero corte, notebook dentro do tipo de loja do cliente, uma legenda. 1º feito: `gudev/videos/mesa-que-gira/` (13 s, tudo livre, pode anúncio). Filme de marca longo deixa de ser o principal. Legenda do post em frase, dizendo pra quem é, no lugar de `#milion`.
+
+## Rótulo de IA no Instagram (regra de 02/12/2026)
+Vídeo, foto ou áudio de IA que **parece real** precisa do "rótulo de IA" ao publicar; sem ele o post sai das recomendações e, repetindo, o perfil todo pode sair. O rótulo não tira alcance. Desenho, animação e ajuste pequeno não precisam. Toda entrega de vídeo com Flow/Kling/Veo avisa isso ao Davi. Fonte, vídeos antigos pra conferir e calendário de 2027: `gudev/aprendizados/pesquisa-geral-2026-12-26.md`.
