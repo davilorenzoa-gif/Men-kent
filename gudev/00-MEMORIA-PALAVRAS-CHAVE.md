@@ -1110,6 +1110,10 @@ Palavras: mesma fonte, mesmas letras, mesmo áudio, quentin.fx1, Probably my bes
 Palavras: Bianca, é amiga, presente, gashapon, máquina de cápsulas, manivela, capivara com laranja, coxinha de óculos, pato conselheiro, banda, estante, bonecos no Blender, Bagel Fat One
 **Feito:** `sites/bianca/`, https://claude.ai/artifact/SynFcrbUwAUaCGVUhZPdd7. "Roteiro é amiga" = o cuidado do site da Ana: sem coração, sem elogio de aparência, sem convite; teste: dá pra ler em voz alta numa mesa cheia. Referências: Profitize Scoopie, Pelu e Kenji (só prévia) e MotionSites Figgo. Falta trocar os textos por piada interna e ver no celular.
 
+## 27/12/2026: Um fio de lã pra Bianca (2º presente)
+Palavras: Bianca, mais fofo, estilo da Ana, crochê, amigurumi, coelho, lã, novelo, agulha, fio, coberta de quadradinhos, granny square, nuvem, boa noite, caixinha de música, Grandstander
+**Feito:** `sites/bianca-croche/`, https://claude.ai/artifact/86QqQmHGBAdVxfdwLwxqsi. O Davi achou a máquina de cápsulas pouco fofa; o que ele chama de fofo é o clima da Ana (cor suave, bicho, um gesto por tela). Referências: MotionSites Ravel e Puffle, Profitize Hazel e Kenji (0 cópia). Falta ver no celular.
+
 ## 27/12/2026: Edit "Jason, a vida nos olhos" (pessoal do Davi)
 Palavras: Jason Duval, GTA VI, GTA 6, clipe de graça, scenepack, rosto travado, face lock, olhos no mesmo lugar, mergulho na lente, rosto em fatias, polícia, loop, 84 bpm, rush0nae
 **Feito:** `Vídeos Davi/2026-12-jason-vida-nos-olhos/` (18 s, 60 q/s). Técnica nova: travar os olhos com o YuNet e trocar o mundo na batida. Falta o Davi ver e ouvir no celular.

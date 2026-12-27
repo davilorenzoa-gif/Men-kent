@@ -786,3 +786,12 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Boneco com cara de brinquedo sem Tripo:** formas simples no Blender, as da mesma cor fundidas (Remesh em voxel + Smooth), cores diferentes em malhas separadas (borda nítida), cor e oclusão gravadas no vértice. 8 bonecos em 14 s e 441 KB, sem textura (`sites/bianca/blender/`).
 - **Assar oclusão com os outros objetos no mesmo lugar mancha tudo:** esconder os que ainda não foram assados (`hide_render`).
 - **Botão HTML por cima de objeto 3D:** o tamanho sai da distância da câmera **até o objeto**, não do z da câmera. Errado, cada botão ficou do tamanho da tela e cobriu o resto. Só o clique de verdade do Playwright pegou; na foto não aparece.
+
+## Crochê 3D em código (27/12/2026, Bianca de crochê)
+- **Textura de lã convence quando é geometria:** dois gomos em "V" instanciados sobre a superfície (carreiras por comprimento de arco), sombra escura na base do ponto e brilho de borda. 3.027 pontos montam em ~0,2 s e não pesam no arquivo (`sites/bianca-croche/src/pontos.js`).
+- **`pow()` com base negativa no GLSL é inválido:** um ponto virou uma bolota. Escrever `q*q*q`.
+- **Tubo cinza = triângulos do avesso.** A luz bate do lado errado e parece cor errada.
+- **Letra num traço só:** onde o traço vai e volta pelo mesmo lugar, o tubo quebra. Separar ida e volta uns 0,1 e suavizar a curva.
+- **Tecido caindo sobre corpo:** função de altura no shader (corpo + pés + dobras) com a normal recalculada. Se algo furar, subir a altura.
+- **Peça escondida embaixo de outra:** desligar os pontos dela alivia o celular sem mudar a foto.
+- Foto de teste em aparelho lento pega a abertura no meio: deixar um atalho (`__croche.fim()`) antes de julgar a composição.
