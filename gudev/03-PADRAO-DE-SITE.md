@@ -315,6 +315,8 @@ Vale junto com a régua do 911, em todo site e efeito novo. Pensar como dev fron
   - **laboratório:** a mesma peça desmonta na rolagem com rótulos que seguem as peças, troca de acabamento (cromo, ouro, grafite, osso), malha do Blender (wireframe) e girar.
   - **painel "Medido ao vivo":** fps, triângulos, tempo de carga e DPR lidos pelo navegador (nada inventado).
 
+- **Bianca (27/12/2026, presente):** letra 3D que vira cápsula e cai na máquina, manivela de girar com o dedo que solta cápsula com brinde, banda de bonecos com um instrumento cada.
+
 ## Repertório de efeitos prontos (testados, ainda não usados em cliente)
 Código em `efeitos/particulas-coracao-botao-fugitivo.html`: um arquivo só, JS puro em canvas, sem biblioteca. Testado no celular (09/11/2026). O Davi gostou. Ponto de partida pra variar, nunca pra colar igual.
 - **Nome em partículas:** o texto se forma com ~2.000 pontinhos que voam de todo lado. O dedo empurra e o toque explode, e eles voltam pro lugar.

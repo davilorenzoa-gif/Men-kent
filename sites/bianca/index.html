@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A máquina da Bianca</title><meta name="description" content="Uma máquina de cápsulas com 8 bonequinhos dentro."><meta name="claude:search" content="Página de presente: uma máquina de cápsulas em 3D com o nome Bianca. A pessoa gira a manivela, abre as cápsulas, junta 8 bonequinhos numa estante e eles viram uma banda. Amarelo e azul, divertido, estilo gashapon."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffc61a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fff6df'/%3E%3Cpath d='M1 16a15 15 0 0 0 30 0z' fill='%231b3fe0'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format('woff2');font-display:block}
+@font-face{font-family:Fam;src:url(fonts/fam500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Fam;src:url(fonts/fam700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--amarelo:#ffc61a;/* a página */--cobalto:#1b3fe0;/* máquina, letras, estante */--creme:#fff6df;/* papel, botão */--tinta:#10163a;/* texto no claro */--flt:#10163a;--e:cubic-bezier(.7,0,.15,1);--m:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0}html{background:var(--amarelo);-webkit-text-size-adjust:100%;scrollbar-width:none}html::-webkit-scrollbar{display:none}html.travado{overflow:hidden}
+body{font:500 clamp(17px,1.25vw,20px)/1.42 Fam,system-ui,sans-serif;color:var(--tinta);background:var(--amarelo);overflow-x:clip}
+h1,h2{font:400 clamp(38px,4.6vw,74px)/.98 Bagel,Fam,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+button{font:700 17px/1 Fam,system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.bt{min-height:52px;padding:0 26px;border-radius:26px;background:var(--tinta);color:var(--creme);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.bt:active{transform:scale(.95)}.noite .bt{background:var(--amarelo);color:var(--tinta)}
+.lk{min-height:48px;padding:0 6px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}[hidden]{display:none!important}
+.js #regua{position:fixed;top:0;height:100lvh;width:0;visibility:hidden}
+.js #cena{position:fixed;inset:0 auto auto 0;width:100%;height:100lvh;z-index:1;touch-action:pan-y;cursor:grab}
+#cor{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}#cor i{position:absolute;width:200px;height:200px;border-radius:50%;will-change:transform}
+#palavra{position:fixed;inset:0;height:100lvh;z-index:0;pointer-events:none;color:var(--plv,var(--tinta));overflow:hidden}#palavra div{position:absolute;left:50%;top:25%;translate:-50% -50%;white-space:nowrap;overflow:hidden;font-family:Bagel;line-height:1.3;padding:0 .04em;letter-spacing:-.02em}#palavra span{display:inline-block;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.js main{height:680lvh;pointer-events:none}
+.js .pn{position:fixed;z-index:2;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .4s,transform .6s var(--e),visibility 0s .5s;max-width:23em}.js .pn.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}.pn .bt,.pn .lk{pointer-events:auto}
+.pn p{margin-top:14px;max-width:27em}.acoes{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:22px}
+.js #ini{left:var(--m);bottom:max(var(--m),env(safe-area-inset-bottom))}#ini h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ini strong{display:block;font:400 clamp(24px,2.2vw,34px)/1.08 Bagel}
+.js #maq{left:var(--m);top:50%;translate:0 -50%;max-width:min(23em,28vw)}.js #cont{right:var(--m);top:50%;translate:0 -50%;text-align:right}#cont b{display:block;font:400 clamp(70px,9vw,150px)/.85 Bagel}
+.js #est{left:var(--m);bottom:max(34px,env(safe-area-inset-bottom));right:var(--m);max-width:none;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;color:var(--creme)}#est h2{font-size:clamp(32px,3.4vw,54px)}#est p{margin-top:8px}#est .acoes{margin:0}
+.js #ass{right:var(--m);top:24px;color:var(--creme);text-align:right}
+#manivela{position:fixed;left:0;top:0;z-index:3;border-radius:50%;touch-action:none;cursor:grab;visibility:hidden}#manivela.pega{cursor:grabbing}#manivela:before{content:"";position:absolute;inset:-9%;border-radius:50%;background:conic-gradient(var(--amarelo) calc(var(--v,0)*360deg),#10163a26 0);-webkit-mask:radial-gradient(closest-side,transparent 89%,#000 90%);mask:radial-gradient(closest-side,transparent 89%,#000 90%)}
+#manivela svg{position:absolute;inset:-26%;width:152%;height:152%;overflow:visible;fill:none;stroke:var(--tinta);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;animation:vai 2.6s var(--e) infinite;pointer-events:none}@keyframes vai{0%,30%{transform:rotate(84deg)}70%,100%{transform:rotate(120deg)}}
+#arrasta{position:fixed;inset:0;z-index:3;touch-action:none;display:none}.travado #arrasta{display:block}
+#abre{position:fixed;z-index:5;left:50%;bottom:max(9vh,40px);translate:-50% 0;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}
+#bilhete{position:fixed;z-index:4;right:max(var(--m),6vw);top:0;width:min(350px,calc(100vw - 40px));padding:30px 26px 34px;background:var(--creme);color:var(--tinta);transform:translateY(-120%) rotate(-3deg);transition:transform .8s var(--e);visibility:hidden;--z:11px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--z)),95% 100%,90% calc(100% - var(--z)),85% 100%,80% calc(100% - var(--z)),75% 100%,70% calc(100% - var(--z)),65% 100%,60% calc(100% - var(--z)),55% 100%,50% calc(100% - var(--z)),45% 100%,40% calc(100% - var(--z)),35% 100%,30% calc(100% - var(--z)),25% 100%,20% calc(100% - var(--z)),15% 100%,10% calc(100% - var(--z)),5% 100%,0 calc(100% - var(--z)))}
+#bilhete.desce{visibility:visible;transform:translateY(min(37vh,calc(100vh - 430px))) rotate(1.2deg);transition-delay:.32s}#bilhete:not(.desce){transition:transform .5s var(--e),visibility 0s .5s}
+#bilhete h2{font-size:33px;line-height:1.02;margin:12px 0 12px}#bilhete small{font:700 15px/1.3 Fam}#bilhete dl{display:flex;justify-content:space-between;border-top:2px dashed #10163a44;margin:18px 0 20px;padding-top:12px;font-weight:700}#bilhete dd{margin:0}#bilhete .bt{width:100%;background:var(--cobalto);color:#fff}
+#vagas button{position:fixed;left:0;top:0;z-index:2;border-radius:24px;visibility:hidden}#vagas button:focus-visible{outline-color:var(--amarelo)}#vagas button[aria-pressed=false]:after{content:"em pausa";position:absolute;left:50%;top:-13%;translate:-50% 0;background:var(--tinta);color:var(--creme);border-radius:14px;padding:7px 11px;font-size:14px;white-space:nowrap}
+html:not(.tocando) #vagas button:after{display:none}
+#som{position:fixed;z-index:4;left:calc(var(--m) - 12px);top:max(14px,env(safe-area-inset-top));min-height:44px;padding:0 12px;font-size:15px}.noite #som{color:var(--creme)}.travado #som{color:var(--flt)}
+#aviso{position:fixed;z-index:6;left:50%;top:max(70px,8vh);translate:-50% 0;width:max-content;max-width:min(30em,calc(100vw - 40px));background:var(--creme);color:var(--tinta);padding:14px 20px;border-radius:18px;font-weight:700;text-align:center;transform:translateY(-190px);transition:transform .5s var(--e);pointer-events:none}#aviso.v{transform:none}
+@media (max-aspect-ratio:82/100){h1,h2{font-size:clamp(36px,10.4vw,64px)}
+.js #ini{right:var(--m)}.js #maq{top:max(66px,env(safe-area-inset-top));translate:none;max-width:none;right:var(--m)}#maq p{margin-top:8px}#maq .acoes{position:fixed;left:0;right:0;bottom:calc(100lvh - 100svh + 18px);margin:0;justify-content:center}.js #maq .acoes{bottom:18px}
+.js #cont{top:max(14px,env(safe-area-inset-top));right:var(--m);translate:none;line-height:44px;font-size:15px}#cont b{display:inline;font:inherit;font-weight:700}
+.js #est{display:block;top:max(62px,env(safe-area-inset-top));bottom:auto}#est h2{font-size:clamp(31px,8.6vw,52px)}#est p{font-size:16px;margin-top:6px}#est .acoes{position:fixed;left:0;right:0;bottom:16px;justify-content:center;gap:4px 16px}
+.js #ass{top:14px;font-size:15px}.js #ass p{margin:0;padding-top:11px}#ass br{display:none}
+#palavra div{top:17%}#bilhete{right:20px;left:20px;width:auto;top:auto;bottom:0;padding:22px 22px 26px;transform:translateY(120%) rotate(3deg);clip-path:none;border-radius:6px 6px 0 0}#bilhete.desce{transform:none}#bilhete h2{font-size:29px;margin:6px 0 8px}#bilhete dl{margin:12px 0 14px;padding-top:10px}}
+html:not(.js) :is(#cena,#regua,#manivela,#som,#bilhete,#abre,.acoes,#cont,#arrasta,#maq,#est){display:none}html:not(.js) main{padding:12vw var(--m);display:grid;gap:40px}html:not(.js) #ini h1{position:static;width:auto;height:auto;clip-path:none;font-size:22vw;color:var(--cobalto)}html.js #lista{display:none}#lista{padding-left:1.2em;display:grid;gap:14px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+#est,#ass{z-index:3!important}
+</style></head>
+<body>
+<div id="cor" aria-hidden="true"></div><div id="palavra" aria-hidden="true"></div><div id="regua"></div><canvas id="cena" aria-hidden="true"></canvas>
+<button id="som" type="button" aria-pressed="true">Som ligado</button>
+<main>
+<section id="ini" class="pn" data-de="-1" data-ate=".32"><h1>Bianca</h1><strong>Esta máquina tem o seu nome.</strong><p>Tem 8 coisas dentro. As letras dá pra arrastar e soltar.</p><div class="acoes"><button class="bt" id="desce" type="button">Ver a máquina</button></div></section>
+<section id="maq" class="pn" data-de="1.6" data-ate="2.8"><h2 id="t-maq">Gira a manivela.</h2><p>Cada volta solta uma cápsula. Se travar, cutuca o vidro.</p><div class="acoes"><button class="bt" id="gira" type="button">Girar</button><button class="lk" id="tudo" type="button">Soltar tudo</button></div></section>
+<div id="cont" class="pn" data-de="1.6" data-ate="2.8"><b id="conta">0</b> <span>de 8 na estante</span></div>
+<section id="est" class="pn" data-de="5.2" data-ate="99"><div><h2 id="t-est">A banda da Bianca</h2><p id="p-est"></p></div><div class="acoes"><button class="bt" id="toca" type="button" aria-pressed="false">Tocar a banda</button><button class="lk" id="volta" type="button">Voltar pra máquina</button><button class="lk" id="zera" type="button">Começar de novo</button></div></section>
+<div id="ass" class="pn" data-de="5.2" data-ate="99"><p>Valeu por girar. <br>Davi</p></div>
+<ol id="lista"><li>Capivara: vale uma tarde sem se estressar.</li><li>Coxinha: vale a última coxinha da festa.</li><li>Pato conselheiro: explica o problema em voz alta pra ele.</li><li>Cacto: planta à prova de esquecimento.</li><li>Disco: carona pra fora de rolê chato.</li><li>Fantasma do “já te respondo”.</li><li>Café: segunda-feira, versão suportável.</li><li>Troféu: zerou a máquina.</li></ol>
+</main>
+<div id="vagas"></div>
+<button id="manivela" type="button" aria-label="Girar a manivela"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 14.5A43 43 0 0 1 74 14.5M65.500 15.500 74.500 15 72 6"/></svg></button>
+<div id="arrasta"></div><button id="abre" class="bt" type="button" hidden>Abrir</button>
+<aside id="bilhete" inert aria-live="polite"><small id="b-n"></small><h2 id="b-t"></h2><p id="b-x"></p><dl><dt>Na banda, toca</dt><dd id="b-s"></dd></dl><button class="bt" id="guarda" type="button">Guardar na estante</button></aside>
+<div id="aviso" role="status"></div>
+<script defer src="modelos/bonecos.js"></script><script defer src="js/app.js"></script>
+</body></html>
