@@ -5,7 +5,7 @@ def cam1(f):
     return preso('far',PF,X,Y,s if s>1.07 else 1.01+.06*np.exp((s-1.07)/.06),r)
 def t_ima(o,f):
     if f<2.5 or f>44:return o
-    A=cam1(f)@np.linalg.inv(cam1(12));u=S(f,20,32,1.6);B=A@M(0,0,158-40*u,655-190*u,.90,-16.5-4*u);a=1-cl((f-31)/11);b=14*cl((f-29)/12)
+    A=cam1(f)@np.linalg.inv(cam1(12));u=S(f,20,32,1.6);B=A@M(0,0,84+34*u,405-40*u,.68,-13-4*u);a=1-cl((f-31)/11);b=14*cl((f-29)/12)
     m,e=linha('impact',"I'ma",218,.93);w1=m.shape[1]-120;o=luz(o,pos(digita(m,e,f,2.6,1.),B@M(60,60,0,-150,1),b),BR,.75,(8,30),op=a)
     g,ch=contorno('impact','kick',225,335,8);k=[int(60+335*x) for x in(.27,.42,.70,1.)];X=B@M(60,60,w1+38,-150,1)
     c=pos(digita(ch,k,f,7.2,1.05),X,b);l=pos(digita(g,k,f,7.2,1.05),X,b);o=o*(1-c[...,None]*.55*a)+f32([4,2,70])*c[...,None]*.55*a;o=luz(o,l,VM,1.25,(10,60),op=a)
@@ -37,34 +37,34 @@ def claro(o):x=np.clip(o,0,255)/255;return 255*(1-(1-x)**(1+.12*x))
 def s1(f):
     A=cam1(f);o=placa('far',A);o=apaga_lente(o,f,A)*mix(.92,.70,S(f,25,32,1.5));o=t_ima(o,f);o=anel(o,f)
     if f>62.6:
-        k=ent(f,62.6,70.6);a=cam2(f);s=max(mix(.02,1,k),mix(.02,.25,sai(f,62.6,66))+.62*cl((f-66)/3.6)**1.25);B=M(546,1040,*[mix(u,v,k) for u,v in zip((A@T('far')@[*PF,1])[:2],(a@T('tras')@[546,1040,1])[:2])],np.hypot(a[0,0],a[1,0])*s/np.hypot(*T('tras')[:2,0]))
+        k=ent(f,62.6,70.6);a=cam2(f);s=max(mix(.02,1,k),mix(.02,.25,sai(f,62.6,66))+.75*S(f,65,70.4,1.7));q0=T('tras')@[546,1040,1];B=M(q0[0],q0[1],*[mix(u,v,k) for u,v in zip((A@T('far')@[*PF,1])[:2],(a@T('tras')@[546,1040,1])[:2])],np.hypot(a[0,0],a[1,0])*s)
         m=elipse('far',*FAROL,A,.93)*cl((f-63)/4)*.55;o=o*(1-m)
-        if f>68:q=abre(f,68,71.2,540,980);o=o*(1-q)+s2(f)*q
-        o,_=cola(o,'tras',B);o=somb(o,B)
+        if f>68.6:q=abre(f,68.6,71,540,980);o=o*(1-q)+ceu(placa('tras',B),f,B)*q
+        o,_=cola(o,'tras',B)
     return o
 # ---------- S2 traseira do branco, letra no céu e na lataria
-def cam2(f):return preso('tras',(546,1040),*segue(f,[(60,533,1090,1.0,0),(70,533,1090,1.0,0,'l'),(86,536,1150,1.07,0,'l'),(90.6,640,985,1.26,5.5),(112,618,985,1.33,2.5,'l'),(118.6,300,960,1.80,-4),(127,306,965,1.86,-4,'l'),(133,480,985,1.42,-2),(140,533,985,.93,0),(170,533,985,.90,0,'l')],(84,100,121)[0:3],ini=(66,78),fim=(128,138)))
-def ceu(o,f):
-    A=cam2(f)@T('tras');ref=M(546,1040,536,1150,1.07);I=np.linalg.inv(ref);k=.80*(1+.10*S(f,86,91))+(.10*S(f,112,119));B=A@M(262,640,275,625,k)@I;m,e=linha('times','Head out',142,1.0);b=mix(0,5,cl((f-100)/14))*(1-S(f,130,139))+1.5*S(f,132,140);op=1 if f<144 else 1-.35*cl((f-144)/8)
+def cam2(f):return preso('tras',(546,1040),*segue(f,[(60,548,1090,1.13,0),(70,548,1090,1.13,0,'l'),(86,550,1130,1.18,0,'l'),(90.6,600,1020,1.36,3),(98,632,790,1.38,1.5,'l'),(112,618,710,1.42,1,'l'),(118.6,345,620,1.60,-2.5),(127,358,620,1.64,-2.5,'l'),(133,480,690,1.20,-1),(140,535,790,.80,0),(170,535,790,.76,0,'l')],(84,100,121),ini=(66,78),fim=(128,138)),fixo=.8)
+def ceu(o,f,B=None):
+    A=(cam2(f) if B is None else B)@T('tras');ref=M(546,1040,536,1150,1.07);I=np.linalg.inv(ref);k=.80*(1+.10*S(f,86,91))+(.10*S(f,112,119));B=A@M(262,640,285,575,k)@I;m,e=linha('times','Head out',142,1.0);b=mix(0,5,cl((f-100)/14))*(1-S(f,130,139))+1.5*S(f,132,140);op=1 if f<144 else 1-.35*cl((f-144)/8)
     x=pos(digita(m,e,f,68.6,1.0),B@M(60,60,258,462,1),b);m,e=linha('times','the game',190,1.0);t=[x_+0 for x_ in e];z=m.copy();k1=digita(m[:,:int(e[3])],e[:3]+[e[3]],f,80.8,.7);k2=digita(m,e,f,79.6,1.0);k2[:,:int(e[3])]=k1;x=np.maximum(x,pos(k2,B@M(60,60,262,640,1),b))
     m,e=linha('neon','of',215,1.);x=np.maximum(x,pos(digita(m,e,f,77.4,1.2),B@M(60,60,472,560,1),b)*.85);return luz(o,x,BR,1.05,(9,36),op=op)
 def pintura(o,f):
     if f<93:return o
-    A=cam2(f)@T('tras');op=1-.75*cl((f-141)/8)
-    m,e=linha('b612i',"I DON'T PLAY THAT",52,.62);w=m.shape[1]-120;q=430/w;o=luz(o,pos(digita(m,e,f,93,.86),A@M(60,60+26,250,1098,q,-.5)),BR,1.0,(6,24),op=op)
+    A=cam2(f)@T('tras');op=1-S(f,133,140)
+    m,e=linha('b612i',"I DON'T PLAY THAT",52,.62);w=m.shape[1]-120;q=535/w;o=luz(o,pos(digita(m,e,f,93,.86),A@M(60,60+26,150,1462,q,0)),BR,1.0,(6,24),op=op)
     if f>115:
         L=mao('FACT',.56);n=len(L);x=L[0]*0.
         for i,l in enumerate(L):
             k=cl((f-115.1-i*.30)/.9)
             if k>0:x=np.maximum(x,l.astype(f32)*k)
-        z=pos(x.astype(np.uint8),A@M(70,x.shape[0]/2,700,1092,1.,0));o=luz(o,z,VM,1.5,(9,75),(.6,1.1),op=op)
+        z=pos(x.astype(np.uint8),A@M(70,x.shape[0]/2,712,1458,1.06,0));o=luz(o,z,VM,1.5,(9,75),(.6,1.1),op=op)
     return o
 @lru_cache(None)
 def _som():Y,X=GR();g=np.clip((Y-930)/130,0,1);return (g*g*(3-2*g)*np.clip((1330-Y)/40,0,1)).astype(f32)
 def somb(o,A):
     """a traseira fica na sombra, como na referência, e a letra branca acende"""
     im=_pm('tras',nq('tras'));q=im.shape[1]/W;a=cv2.warpAffine(im[...,3],(A@np.diag([1/q,1/q,1]))[:2],(W,H),flags=1).astype(f32)/255;return o*(1-.56*a*cv2.warpAffine(_som(),(A@T('tras'))[:2],(W,H),flags=1))[...,None]
-def s2(f):o=somb(placa('tras',cam2(f)),cam2(f));o=ceu(o,f);return pintura(o,f)
+def s2(f):return pintura(ceu(placa('tras',cam2(f)),f),f)
 # ---------- S3 dentro da roda
 def cam3(f):return preso('rod',RODA[0],*segue(f,[(133.5,545,960,5.2,-8),(140.4,528,1000,2.62,0),(156,530,985,2.58,0,'l'),(164,560,930,2.36,3),(170,556,925,2.10,0),(173,560,925,2.02,0,'l'),(177,555,925,1.86,-2),(182,470,925,1.80,0),(188,528,940,1.66,0),(207,524,945,1.60,0,'l')],(148,204),ini=(138,146)))
 def dentro3(f):
@@ -75,14 +75,14 @@ def dentro3(f):
 def palavra(o,f,txt,fnt,h,sx,cx,cy,a,op=1.,b=0.,skew=0):m,_=linha(fnt,txt,h,sx,skew);return luz(o,pos(m,M(m.shape[1]/2,m.shape[0]/2,cx,cy,1),b),BR,.72,(10,38),op=op)
 def cartelas(o,f):
     if 139<f<166:
-        m,e=linha('b612','Once you let me',132,.50);w=m.shape[1]-120;q=632/w;op=1-.72*cl((f-155)/3);op*=1-cl((f-162)/2);o=luz(o,pos(digita(m,e,f,139.6,.62),M(m.shape[1]/2,m.shape[0]/2,532,948,q)),BR,.6,(8,28),op=op)
+        m,e=linha('b612','Once you let me',132,.50);w=m.shape[1]-120;q=632/w;op=1-.72*cl((f-155)/3);op*=1-cl((f-162)/2);o=luz(o,pos(digita(m,e,f,139.6,.62),M(m.shape[1]/2,m.shape[0]/2,532,1165,q)),BR,.6,(8,28),op=op)
     if 153<f<169:
         L=mao('GO',.92);x=L[0]*0.
         for i,l in enumerate(L):
             k=cl((f-153.6-i*.75)/1.1)
             if k>0:x=np.maximum(x,l.astype(f32)*k)
         op=1-cl((f-162.6)/3)
-        if op>0:o=luz(o,pos(x.astype(np.uint8),M(x.shape[1]/2,x.shape[0]/2,545,950,1),14*(1-op)),VM,1.5,(12,90),(.6,1.0),op=op)
+        if op>0:o=luz(o,pos(x.astype(np.uint8),M(x.shape[1]/2,x.shape[0]/2,545,1165,1),14*(1-op)),VM,1.5,(12,90),(.6,1.0),op=op)
     d=lambda a:1-cl((f-a)/2.6)
     if 162.6<f<176:o=palavra(o,f,'NO','eczar',215,.50,548-170*S(f,166,171),948,0,cl((f-162.6)/1.2)*(1 if f<167 else mix(.42,0,cl((f-171)/3))),3.2*cl((f-166.4)/2))
     if 166.6<f<181:o=palavra(o,f,'YOU','arch',222,.60,mix(760,664,sai(f,166.6,171))+330*S(f,172.6,176),948,0,cl((f-166.6)/.9)*(1 if f<173 else mix(.45,0,cl((f-177)/3))),4*cl((f-172.6)/2))
@@ -116,9 +116,9 @@ def s3(f):
 LET=[("I’MA",208.6,214.6,30,1030,875,114),('BE',214.8,219.4,330,706,520,282),('THE',219.6,223.6,330,706,823,121),('BEST',225.6,233,397,650,973,30),('THAT',233.2,236.8,380,690,914,59),('HAD',256.6,270,430,1065,808,132)]
 def cam4(f):
     """uma volta só, contínua, da frente até o 3/4; depois a tomada de cima e a volta final"""
-    if f<258.8:return 'orb',preso('orb',(545,1065),*pose(f,[(200,545,1050,.95,0),(209,545,1050,.96,0,'l'),(219,535,1045,1.00,-1,'l'),(225.4,560,1020,1.10,3),(229,528,1015,1.03,0),(239,520,1010,1.05,-.5,'l'),(243,560,1010,.98,1),(247.6,555,1008,1.0,1,'l'),(251,530,1012,1.08,0),(256,524,1015,1.09,-.5,'l'),(260,300,1035,1.2,-3)]))
-    if f<281.5:return 'tqb',preso('tqb',(520,990),*pose(f,[(257.6,800,1010,1.06,4),(262,556,1010,1.0,0),(269,550,1010,1.03,0,'l'),(272.5,585,1000,1.01,0),(279,580,1000,1.04,0,'l'),(283,840,990,1.15,3)]))
-    return 'orc',preso('orc',(560,990),*pose(f,[(280,250,1010,1.2,-5),(285.5,545,1010,1.0,0),(288.5,560,1008,1.03,0,'l'),(292.5,525,1008,1.12,1),(306,518,1006,1.17,0,'l'),(330,518,1006,1.2,0,'l')]))
+    if f<258.8:return 'orb',preso('orb',(545,1065),*pose(f,[(200,545,1050,.95,0),(209,545,1050,.96,0,'l'),(219,535,1045,1.00,-1,'l'),(225.4,560,1020,1.10,3),(229,528,1015,1.03,0),(239,520,1010,1.05,-.5,'l'),(243,560,1010,.98,1),(247.6,555,1008,1.0,1,'l'),(251,530,1012,1.08,0),(255,526,1014,1.10,-.5,'l'),(260,350,1030,1.62,-3)]))
+    if f<281.5:return 'tqb',preso('tqb',(520,990),*pose(f,[(257.6,1000,1010,1.3,6),(263,556,1010,1.0,0),(269,550,1010,1.03,0,'l'),(272.5,585,1000,1.01,0),(278,575,1000,1.05,0,'l'),(283,1080,980,1.4,5)]))
+    return 'orc',preso('orc',(560,990),*pose(f,[(280,40,1010,1.4,-5),(286.5,540,1008,1.0,0),(330,540,1008,1.0,0,'l')]))
 def neon(f):
     m=np.zeros((H,W),f32)
     for t,a,b,y,h,w,x in LET:
@@ -126,10 +126,10 @@ def neon(f):
         if t=="I’MA":y=330;h=706
         g,_=contorno('arch',t,h,w,10.5);n=len(t);i=(np.arange(g.shape[1])-60)/w;k=np.zeros(g.shape[1],f32);c=[fonte('arch',400).getlength(t[:j+1])/fonte('arch',400).getlength(t) for j in range(n)];c0=0
         for j,c1 in enumerate(c):k[(i>=(c0 if j else -9))&(i<(c1 if j<n-1 else 9))]=cl((f-a+.8-j*(.45 if t!='HAD' else 1.0))/1.5);c0=c1
-        d=cl((f-b)/2.2) if t!='HAD' else cl((f-264.6)/5);gz=1+.010*(f-a);m=np.maximum(m,pos((g*k[None]).astype(np.uint8),M(g.shape[1]/2,g.shape[0]/2,x+w/2,y+h/2,gz))*(1-d))
+        d=cl((f-b)/2.2) if t!='HAD' else cl((f-264.6)/5);gz=1+.010*(f-a);m=np.maximum(m,pos((g*k[None]).astype(np.uint8),M(g.shape[1]/2,g.shape[0]/2,540+(x+w/2-540)*.93,y+h/2,gz*.93))*(1-d))
     return m
 def nev(o,f):
-    for a,b,y,h,w,x in((239.0,246.4,257,340,820,92),(247.8,255.4,1345,340,808,92)):
+    for a,b,y,h,w,x in((239.0,246.4,257,340,820,92),(247.8,255.4,1410,340,808,92)):
         if not a<=f<b+2.4:continue
         g,ch=never(h,w,7.5);K=[60+w*v for v in(.24,.42,.60,.80,1.)];A=M(g.shape[1]/2,g.shape[0]/2,x+w/2,y+h/2,1+.008*(f-a));op=1-cl((f-b)/2.2);c=pos(digita(ch,K,f,a-.3,.3,.9),A);l=pos(digita(g,K,f,a-.3,.3,.9),A);fl=1 if f>a+4 else .75+.25*np.sin(f*5)
         o=o*(1-.45*c[...,None]*op)+f32([6,0,110])*.45*c[...,None]*op;h_=bor(c,60);o=o+(255-o).clip(0)*(h_*.75*op)[...,None]*f32([.05,.02,.95]);o=luz(o,l,VM,1.3*fl,(7,34),(.8,.7),op=op)
@@ -140,10 +140,10 @@ def s4(f):
     o=nev(o,f)
     if m.max()>0 or 239.8<f<259.4:o,_=cola(o,k,A)
     if f<215:v=.62*(1-cl((f-208.4)/6.4))**1.6;o=o*(1-v)+232*v
-    if f>288.6:o=vira(o,f)
+    if f>287.6:o=vira(o,f)
     return o
 # ---------- S5 o branco vira GT3 RS a partir do capô
-def cam5(f):return preso('jz',PJ,*pose(f,[(288,512,985,1.05,0),(300,512,985,1.07,0,'l'),(312,518,985,1.09,0,'l'),(315,520,985,1.10,0,'l'),(320.5,640,975,1.16,2),(325,300,960,1.4,5)]),fixo=0.)
+def cam5(f):return preso('jz',PJ,*pose(f,[(286,540,1008,1.0,0),(288,540,1008,1.0,0,'l'),(296,556,985,1.08,0),(314,538,985,1.03,0,'l'),(320.5,680,970,1.24,2),(325,240,955,1.5,6)]),fixo=0.)
 PJ=(490,925)
 @lru_cache(4)
 def _sem(k,c):
@@ -152,9 +152,8 @@ def sem(o,A,k='orc'):
     """tira o branco da pista, pra não sobrar borda dele atrás do prata"""
     x=cv2.warpAffine(_sem(k,nq(k)),(A@np.diag([4,4,1.]))[:2],(W,H),flags=1).astype(f32);return o*(1-x[...,3:]/255)+x[...,:3]*x[...,3:]/255
 def vira(o,f):
-    A=cam5(f);q=abre(f,289,297.4,430,1000,5,900);x,al=cola(sem(o,cam4(f)[1]),'jz',A);p=placa('jz',A);o=o*(1-q)+x*q;b=q*(1-q)*4*al[...,None];o=o+(255-o)*(b*.35)
-    if f>293.2:q=abre(f,293.2,302.5,540,1040,9,1350);o2=o*(1-q)+p*q;o,_=cola(o2,'jz',A)
-    return o
+    """a mesma onda troca carro e lugar de uma vez, no meio do empurrão da câmera"""
+    A=cam5(f);q=abre(f,287.6,294.6,540,960,5,1150);p=placa('jz',A);b=np.clip(q*(1-q)*4,0,1);o=o*(1-q)+p*q;return o+(255-o)*(b*.45)
 def s5(f):
     if f<315:return s4(f)
     o=placa('jz',cam5(f));v=S(f,321.5,324.2,2);return o*(1-v)+242*v
@@ -240,7 +239,7 @@ def roda_p(o,f):
         k=1-cl((f-527)/3)
         if k>0:r=peca(r,'dh',RODP,A,mix(.80,1,k),40*(1-k),k)
     return r
-def cam14(f):return preso('tb',PTB,*pose(f,[(526,560,960,.96,0),(530,560,960,1.0,0,'l'),(538,560,965,1.14,0),(553,545,968,1.20,0,'l'),(560,470,900,1.55,-7)]))
+def cam14(f):return preso('tb',PTB,*pose(f,[(526,560,960,.96,0),(530,560,960,1.0,0,'l'),(538,552,965,1.05,0),(553,540,968,1.08,0,'l'),(560,470,900,1.55,-7)]))
 PTB=(540,900)
 def s14(f):
     A=cam14(f);o=placa('tb',A);b=bloco(NOME);w=b.shape[1]-240;q=790/w;B=A@T('tb')@M(b.shape[1]/2,120+230,525,1530,q,-1.5);a=pos(b[...,3],B);Y,X=GR();sh=np.roll(bor(a,14),16,0);p=(B@[b.shape[1]/2,350,1])[:2];s=np.hypot(A[0,0],A[1,0]);ch=np.exp(-((Y-p[1]-6)/(26*s))**2)*np.exp(-((X-p[0])/(470*s))**6);o=o*(1-.55*np.clip(sh+ch,0,1))[...,None]

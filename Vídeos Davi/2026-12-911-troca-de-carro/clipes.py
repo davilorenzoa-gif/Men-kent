@@ -6,11 +6,11 @@ V,CH,J1,J2,Q,R3='7501692898946190614','7355908691092114720','7506181197362384174
 # nome:(vídeo, de, até em s (de > até = de trás pra frente), espelha, quadro do edit de, até, largura, recorte, nitidez, cor, rastro)
 CL=dict(
  far=('7520880971323854085',4.02,6.44,0,0,150,1440,2,0,'rua','lente'),
- tras=(CH,16.5,15.2,0,124,330,1296,1,0,'nublado','caixa'),
+ tras=('7472480413085093162',2.36,3.22,0,124,330,1296,1,0,'dusk','caixa'),
  rod=(V,97.6,101.2,0,268,420,1440,0,0,'sol','lente'),
  orb=(V,71.0,68.35,0,372,518,1296,1,0,'sol','caixa'),
  tqb=(V,63.2,66.4,0,508,572,1296,1,0,'sol','caixa'),
- orc=(V,72.4,68.3,0,556,640,1296,1,0,'sol','caixa'),
+ orc=(V,70.6,69.0,0,556,640,1296,1,0,'sol','caixa'),
  jz=(J1,16.0,20.4,0,576,662,1296,1,0,'prata','caixa'),
  lado=(J1,24.6,30.8,0,636,734,1296,1,0,'prata','caixa'),
  frj=(J1,14.75,16.9,0,668,772,1296,1,0,'prata','pontos'),
@@ -50,13 +50,13 @@ def fonte(k):
         if (rec==1 or rec and j==0) and not os.path.exists(f's/{k}/{j:03d}_m.png'):cv2.imwrite(f's/{k}/{j:03d}_m.png',recorte(x))
         cv2.imwrite(f's/{k}/{j:03d}.png',x,[16,1])
     open(f's/{k}/n','w').write(str(len(L)));print(k,'cena',p,q,'->',len(L),'quadros',L[0].shape,flush=True)
-BATE=[(4,.6),(27.4,.7),(50.2,1),(65,1),(80.4,.6),(86,.9),(93.7,.7),(102.4,.8),(112,1),(127,1),(137.7,.8),(154.7,.7),(172.7,.7),(180.4,.7),(188,1),(208.4,1),(215.7,.7),(225,1),(240.4,.8),(248,.8),(257,1),(270,.6),(281,1),(289.5,1),(296,.6),(304,.6),(313,.8)]+[(321.7+8.67*i,1 if i%2==0 else .62) for i in range(33)]
+BATE=[(4,.6),(27.4,.7),(50.2,1),(65,1),(80.4,.6),(86,.9),(93.7,.7),(102.4,.8),(112,1),(127,1),(137.7,.8),(154.7,.7),(172.7,.7),(180.4,.7),(188,1),(208.4,1),(215.7,.7),(225,1),(240.4,.8),(248,.8),(257,1),(270,.6),(281,1),(289.5,1),(313,.7)]+[(321.7+8.67*i,1 if i%2==0 else .62) for i in range(33)]
 _U={}
 def tempo(k,c,n):
     """velocidade do clipe: anda sempre e acelera em onda larga na batida, sem tranco"""
     c0,c1=CL[k][4:6]
     if k=='tras':
-        f=c/2;x=min(max((f-62)/63,0),1);return float((n-1)*(.12*x+.88*(x*x*(3-2*x)) if f<125 else 1-.62*(1-np.exp(-(f-125)/9))))
+        f=c/2;x=min(max((f-62)/63,0),1);return float((n-1)*np.interp(f,[62,90,132,165],[0,.38,.86,1]))
     if k not in _U:
         f=(c0+np.arange((c1-c0)*4+1)/4)/2;v=np.full(len(f),1.)
         for h,g in BATE:v+=max(g-.55,0)*2.2*np.exp(-((f-h-1)/3.2)**2)
@@ -78,6 +78,7 @@ def cor(x,m,t):
             z=((y-.13)/.80).clip(0,1.05);lz=(z@f32([.11,.59,.3]))[...,None];z=lz+(z-lz)*(1.0*alto+.62*(1-alto));z=np.power(z.clip(0,1.1),1.28)*(1-car*0);z=z*(1-(1-car)*(.10+.34*(1-S01(Y,0,.46))))*(1+.06*car)*f32([.975,1,1.02])
         else:
             z=((y-.02)/.95).clip(0,1.05);lz=(z@f32([.11,.59,.3]))[...,None];ceu=alto*S01(lz,.42,.62)*(1-car);z=lz+(z-lz)*.60;z=np.power(z.clip(0,1.1),1+.75*ceu)*(1-.20*ceu)*f32([1.04,1,.965]);z=z*(1-.14*car)*f32([.965,1,1.03])
+    elif t=='dusk':z=(l+(y-l)*(.62*(1-car)+.35*car))*(f32([1.16,1.0,.90])*(1-car)+f32([1.03,1.,.97])*1.16*car);z=np.power(z.clip(0,1.1),.90)
     elif t=='roda':
         b=cv2.GaussianBlur(cv2.resize(y,(W//4,H//4),interpolation=3),(0,0),7);b=cv2.resize(b,(W,H),interpolation=1);w=1-S01(Y,.60,.68);f=y*(1-w)+b*w;lf=(f@f32([.11,.59,.3]))[...,None];f=(lf+(f-lf)*.55)*f32([1.06,1,.93])*(.42+.33*w);c=l+(y-l)*.30;z=f*(1-car)+c*car*.92
     elif t=='branco':z=np.power(((l+(y-l)*.35)*f32([.955,.97,1.])).clip(0,1),.78);z=z*(1-car)*.66+z*car*.97
