@@ -1,0 +1,42 @@
+// Linha do tempo: do JSON pro estado da câmera e dos efeitos em qualquer instante.
+import TR, { Transicao } from '../transicoes';
+import { CURVAS, lim, mix, suave } from './curvas';
+import { Fx, NEUTRO, soma } from './fx';
+export type Marcas = { bpm: number; fase: number };
+export type Rastro = Record<string, { w: number; h: number; n: number; rosto: number[][]; achou: boolean }>;
+export type Edicao = any;
+export const Q = 1 / 30;
+export const segundo = (p: any, m: Marcas, s = '') => (p['b' + s] !== undefined ? m.fase + (p['b' + s] * 60) / m.bpm : p['t' + s] ?? p[s]);
+export function monta(e: Edicao, m: Marcas) {
+  const pl = e.planos.map((p: any) => ({ ...p, t: segundo(p, m), tr: TR[p.entra ?? 'corte'] as Transicao })); pl.forEach((p: any, i: number) => { p.fim = pl[i + 1]?.t ?? e.fim; if (!p.tr) throw new Error('transição desconhecida: ' + p.entra); });
+  const tx = (e.textos ?? []).map((x: any) => ({ ...x, t: segundo(x, m), ate: x.bate !== undefined ? segundo({ b: x.bate }, m) : x.ateb !== undefined ? segundo({ b: x.ateb }, m) : x.ate })); return { ...e, planos: pl, textos: tx };
+}
+export type Montada = ReturnType<typeof monta>;
+export const qual = (M: Montada, t: number) => { let k = 0; while (k < M.planos.length - 1 && t >= M.planos[k + 1].t - 1e-4) k++; return k; };
+export function efeito(M: Montada, k: number, t: number): Fx {
+  const p = M.planos[k], n = M.planos[k + 1], F = M.fxTotal ?? 1; let f = { ...NEUTRO };
+  if (p.tr.pos) { const q = (t - p.t) / Q, x = q / p.tr.pos; if (x < 1 && p.tr.entra) f = soma(f, p.tr.entra(lim(x), Math.max(0, Math.floor(q + 1e-3))), F); if (p.entra === 'impactZoom' && x >= 1) f = soma(f, { zoom: 1.03 }); }
+  if (n?.tr.pre && n.tr.sai) { const q = (t - n.t) / Q + n.tr.pre; if (q > 0) f = soma(f, n.tr.sai(lim(q / n.tr.pre), Math.floor(q + 1e-3)), F); }
+  if (p.pb) f.pb = Math.max(f.pb, mix(p.pb[0], p.pb[1], suave((t - p.t) / p.pb[2])));
+  if (p.sirene) f.sirene += p.sirene;
+  for (const g of p.golpes ?? []) { const s = segundo({ b: g }, M.marcas) , d = t - s; if (d >= 0 && d < 0.3) f = soma(f, { zoom: 1 + 0.045 * Math.exp(-d / 0.07), exp: 1 + 0.25 * Math.exp(-d / 0.06) }); }
+  return f;
+}
+/** Onde a câmera está: foto(px) no centro da tela + escala. O zoom é sempre em volta dos olhos. */
+export function vista(M: Montada, k: number, t: number, R: Rastro, W: number, H: number): Vista {
+  const v = crua(M, k, t, R, W, H), p = M.planos[k], a = M.planos[k - 1]; if (p.entra !== 'matchCut' || !a || !R[a.id] || !R[p.id]) return v;
+  // match cut: os olhos do plano novo nascem no mesmo lugar e do mesmo tamanho dos do anterior, e só soltam na segunda metade
+  const b = crua(M, k - 1, p.t - 1e-3, R, W, H), i = crua(M, k, p.t, R, W, H), g = 1 - suave(((t - p.t) / (p.fim - p.t) - 0.4) / 0.6), f = 1 + (lim(b.face / i.face, 0.8, 2.4) - 1) * g, S = v.V[2] * f, r = R[p.id].rosto[v.quadro];
+  const o = { x: v.olho.x + (b.olho.x - i.olho.x) * g, y: v.olho.y + (b.olho.y - i.olho.y) * g }; return { ...v, V: [r[0] - o.x / S, r[1] - o.y / S, S], olho: o, face: v.face * f };
+}
+export type Vista = { V: number[]; T: number[]; olho: { x: number; y: number }; face: number; quadro: number };
+function crua(M: Montada, k: number, t: number, R: Rastro, W: number, H: number): Vista {
+  const p = M.planos[k], r = R[p.id]; if (!r) return { V: [W / 2, H / 2, 1], T: [W, H], olho: { x: 0, y: -H * 0.05 }, face: H * 0.3, quadro: 0 };
+  const cam = p.camera ?? {}, z = cam.zoom ?? [1, 1.06], u = CURVAS[cam.curva ?? 'suave'](lim((t - p.t) / (p.fim - p.t))), s0 = Math.max(W / r.w, H / r.h);
+  let tq = t - p.t; const n = M.planos[k + 1]; if (n?.entra === 'congela') tq = Math.min(tq, n.t - p.t - n.tr.pre * Q); const quadro = Math.min(r.n - 1, Math.max(0, Math.round(tq * 60)));
+  const med = r.rosto.reduce((a, b) => [a[0] + b[0] / r.n, a[1] + b[1] / r.n], [0, 0]), at = r.rosto[quadro], alt = H > W;
+  const hw = W / s0 / 2, hh = H / s0 / 2, tr = (v: number, a: number, b: number) => (a > b ? (a + b) / 2 : lim(v, a, b));
+  const cx = tr(cam.cx !== undefined ? cam.cx * r.w : mix(r.w / 2, med[0], alt ? 1 : 0.6), hw, r.w - hw), cy = tr(cam.cy !== undefined ? cam.cy * r.h : med[1] + hh * 0.22, hh, r.h - hh);
+  const e = [at[0], at[1]], zz = mix(z[0], z[1], u); const S = s0 * zz, X = e[0] - (e[0] - cx) / zz, Y = e[1] - (e[1] - cy) / zz;
+  return { V: [X, Y, S], T: [r.w, r.h], olho: { x: (e[0] - X) * S, y: (e[1] - Y) * S }, face: at[2] * S, quadro };
+}

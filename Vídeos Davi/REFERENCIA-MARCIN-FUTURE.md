@@ -26,3 +26,5 @@ Não reproduzido: sala 3D com a TV antiga (Blender) e títulos em 3D.
 **Montagem (27/12/2026, 6.0 do Jason):** cena boa em ordem não é edit. Checar antes de renderizar: 1) existe uma **ação que atravessa** o vídeo em pedaços? 2) cada corte tem motivo (gesto, olhar → o que ele vê, causa → efeito)? 3) duração varia com a música, e corta na **voz** quando ela manda; 4) mesmo lugar + mesma roupa = repetição; 5) final é consequência ou loop de verdade.
 
 **Identidade (27/12/2026, 7.0 do Jason):** pra várias cenas parecerem um filme: 1) escolher **um figurino/fio** e montar em cima dele; 2) **casar a pele** antes do look (`filme.py: casa`), medir com `pele.py`; 3) seguir a **hora do dia**; 4) plano parado ganha parallax por profundidade com o rosto fixo, cada um com um gesto; plano que já se mexe fica quieto.
+
+**Duas edits estudadas quadro a quadro (27/12/2026):** receita medida e biblioteca pronta em `sistema-velocity/` (README, "O que as referências ensinaram"). Resumo: plano nasce grande e borrado, assenta em 6 a 8 quadros e antecipa o próximo; drop = riscos verticais → 1 branco → distorção em P&B → cor.
