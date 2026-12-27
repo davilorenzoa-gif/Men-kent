@@ -75,7 +75,7 @@ Davi pediu refazer a **abordagem**: "prefiro poucos efeitos, mas extremamente be
 - Áudio original inteiro, sem efeito de som.
 Falta o Davi ver e ouvir no celular.
 
-## 6.0 "montagem" (27/12/2026, versão principal): `montagem.py`
+## 6.0 "montagem" (27/12/2026, substituída pela 7.0): `montagem.py`
 Davi: "não quero mais efeitos, quero uma montagem melhor". Decupagem refeita (`bruto.py`, 41 tomadas) e ordem nova; `corte.py` ficou só com cor e velocidade.
 
 - **Espinha:** uma ação só, ele pegando e erguendo o fuzil (B6), partida em 4 pedaços na construção (2,18 · 3,61 · 4,51 · drop em 5,75), com o rosto entre eles.
@@ -86,4 +86,14 @@ Davi: "não quero mais efeitos, quero uma montagem melhor". Decupagem refeita (`
 - **Câmera:** só 6 planos têm movimento criado (descida do olho pra brasa, aproximações lentas); no resto o movimento é da própria tomada. Nenhum chicote.
 - **Quadros escolhidos** olhando os rostos ampliados: nada de olho fechando no corte (A3, B14, B24, B11).
 - `dup()` agora conserta trava de até 2 quadros. Trecho mudado = renderizar **todos** os blocos da tomada.
+Falta o Davi ver e ouvir no celular.
+
+## 7.0 "identidade" (27/12/2026, versão principal): `filme.py`
+Davi pediu continuidade, storytelling e movimento, sem efeito novo.
+
+- **Diagnóstico da 6.0:** o que soava "coleção de imagens" era **figurino** (umas 12 roupas sem motivo) e **pele** (croma de 5 a 48 entre os planos).
+- **História por fio de roupa e luz do dia.** Noite sozinho (0) → a decisão, sempre o Jason de **regata cinza** (2,18: tira a bota, sai, pega a arma, pensa, encara) → drop: mira (5,75) → voa, pisa no mangue, corte no eixo → mar, silhueta (8,61) → Jason de **boné**: alguém vem vindo, ele vira, encara, espera, pega a espingarda (10,75–14,32) → última luz (14,32) → mira → rendido → deitado no escuro (loop).
+- **Cor casada pela pele:** mede a pele no rosto rastreado de cada tomada e leva todas pro mesmo ponto (L47 a11,5 b16,5), mesma curva de luz, frio todo no mesmo azul-petróleo. Desvio entre planos caiu de 13,5/5,3/8,2 pra 8,9/1,8/3,0 (`pele.py`).
+- **Câmera com profundidade:** Depth Anything V2 **Small** (Apache 2.0, `prof.py`, 28 tomadas em 1 min no processador). Frente anda contra o fundo, com o **rosto como ponto parado**. Um movimento diferente por plano: olhar → brasa, dolly, lateral, sobe com o olho, abre da arma pro homem, recua na rendição. Onde a tomada já se mexe, câmera parada.
+- **O que deu errado e foi corrigido:** escurecer o fundo pela profundidade cria **halo** contra céu claro (quase zerado); casar pele muito cinza "pinta" o rosto (limite de 1,45x); zoom em tomada comprimida mostra os blocos.
 Falta o Davi ver e ouvir no celular.
