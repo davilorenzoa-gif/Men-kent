@@ -210,4 +210,5 @@ O Claude não lembra de uma conversa pra outra. O que ele sabe é o que está ne
 - Edições de vídeo pessoais do Davi. Não é GuDev: nunca usar como case nem divulgar pela GuDev.
 - Quando o Davi pedir edição de vídeo, ler primeiro `Vídeos Davi/README.md`. Lá estão o passo a passo e as ferramentas pra recriar uma edição estilo TikTok a partir de um vídeo de referência: recorte de fundo das fotos, fontes, transições e sincronia com a música.
 - Cada edição nova ganha uma pasta própria lá dentro, com vídeo final, recortes, script e README.
+- **Edit com transições e efeitos: usar `Vídeos Davi/sistema-velocity/`** (27/12/2026): Remotion + WebGL + Python, tudo num JSON, 37 transições na batida; passo a passo no README da pasta.
 - Pode servir no futuro pros vídeos de 15s de prospecção da GuDev.
