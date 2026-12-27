@@ -1,0 +1,87 @@
+"""911 branco -> GT3 RS, recriação do edit de referência com filmagem própria
+LISTA="10 20" SAIDA=pasta SUB=2 python3 ed/edit.py     f = quadro a 30/s (o mesmo número da referência); saída a 60/s"""
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.realpath(__file__)))
+from letras import *
+from clipes import CL
+cv2.setNumThreads(1);W,H=1080,1920;SUB=int(os.environ.get('SUB',1));FIM=1200;NOME=os.environ.get('NOME','DAVI.FX')
+cl=lambda x:min(1.,max(0.,x));mix=lambda a,b,k:a+(b-a)*k
+def S(f,a,b,p=2.4):
+    x=cl((f-a)/(b-a));return .5*(2*x)**p if x<.5 else 1-.5*(2-2*x)**p
+sai=lambda f,a,b:1-(1-cl((f-a)/(b-a)))**3
+ent=lambda f,a,b:cl((f-a)/(b-a))**3
+def M(px,py,X,Y,s,r=0):
+    c,d=np.cos(np.radians(r))*s,np.sin(np.radians(r))*s;return np.array([[c,-d,X-c*px+d*py],[d,c,Y-d*px-c*py],[0,0,1.]])
+def pose(f,K):
+    """K=[(quadro,X,Y,escala,giro,tipo)]: tipo l = segue andando devagar, s = golpe com aceleração e freio"""
+    if f<=K[0][0]:return K[0][1:5]
+    for a,b in zip(K,K[1:]):
+        if f<b[0]:
+            k=S(f,a[0],b[0]) if (b[5] if len(b)>5 else 's')=='s' else (f-a[0])/(b[0]-a[0]);return mix(a[1],b[1],k),mix(a[2],b[2],k),float(np.exp(mix(np.log(a[3]),np.log(b[3]),k))),mix(a[4],b[4],k)
+    return K[-1][1:5]
+Q=[0]
+def nq(k):return int(min(max(Q[0],CL[k][4]),CL[k][5]))
+@lru_cache(4)
+def _im(k,c):return cv2.imread(f'c/{k}/{c}.jpg')
+@lru_cache(3)
+def _im2(k,c):return cv2.resize(_im(k,c),None,fx=.5,fy=.5,interpolation=3)
+@lru_cache(4)
+def _pm(k,c):
+    x=_im(k,c);m=cv2.imread(f'c/{k}/{c}_m.png',0).astype(f32)/255;m=np.clip((m-.12)/.78,0,1);n,l,s,_=cv2.connectedComponentsWithStats((m>.4).astype(np.uint8))
+    if n>2:m=m*(cv2.GaussianBlur((l==1+np.argmax(s[1:,4])).astype(f32),(0,0),3)>.03)
+    m=cv2.GaussianBlur(np.minimum(m,cv2.erode(m,np.ones((3,3)))*1.15).clip(0,1),(0,0),.8);m=cv2.resize(m,(x.shape[1],x.shape[0]),interpolation=1);return np.dstack([x*m[...,None],m*255]).clip(0,255).astype(np.uint8)
+@lru_cache(None)
+def _T(k):return np.load(f'c/{k}.npy')
+def T(k,c=None):return _T(k)[(nq(k) if c is None else c)-CL[k][4]]
+def preso(k,p,X,Y,s,r=0,fixo=1.):
+    """ponto p do 1º quadro do clipe vai pra (X,Y) na tela, com o carro travado"""
+    t=T(k);q=t@[p[0],p[1],1];s0=np.hypot(t[0,0],t[1,0])**fixo;r0=np.degrees(np.arctan2(t[1,0],t[0,0]))*fixo;return M(q[0],q[1],X,Y,s/s0,r-r0)
+def placa(k,A):
+    c=nq(k);im=_im(k,c);q=im.shape[1]/W;s=np.hypot(A[0,0],A[1,0])/q
+    if s<.55:im=_im2(k,c);q/=2
+    return cv2.warpAffine(im,(A@np.diag([1/q,1/q,1]))[:2],(W,H),flags=1 if s<1.4 else 2,borderMode=cv2.BORDER_REFLECT_101).astype(f32).clip(0,255)
+def cola(o,k,A,op=1.,luz=1.,m2=None,add=0.):
+    """recorte do carro; m2 = pedaço dele (máscara 1080x1920 no clipe); add = clarão branco"""
+    im=_pm(k,nq(k));q=im.shape[1]/W;s=np.hypot(A[0,0],A[1,0])/q
+    if s<.45:im=cv2.resize(im,None,fx=.4,fy=.4,interpolation=3);q*=.4
+    c=cv2.warpAffine(im,(A@np.diag([1/q,1/q,1]))[:2],(W,H),flags=1).astype(f32)
+    if m2 is not None:c*=cv2.warpAffine(m2,A[:2],(W,H),flags=1)[...,None]
+    a=c[...,3:]/255*op;x=c[...,:3]*op*luz;x=x*(1-add)+255*a*add;return o*(1-a)+x,a[...,0]
+@lru_cache(None)
+def GR():Y,X=np.mgrid[0:H,0:W].astype(f32);return Y,X
+@lru_cache(None)
+def RUI(s=3):r=cv2.GaussianBlur(np.random.default_rng(s).normal(0,1,(480,270)).astype(f32),(0,0),14);r=(r-r.min())/np.ptp(r);return cv2.resize(r,(W,H),interpolation=2)
+def bor(m,s):e=max(1,int(s/2.5));x=cv2.resize(m,(W//e,H//e),interpolation=3) if e>1 else m;x=cv2.GaussianBlur(x,(0,0),s/e);return cv2.resize(x,(W,H),interpolation=1) if e>1 else x
+def abre(f,a,b,x,y,sd=3,raio=1300):
+    """máscara que cresce rasgada a partir de um ponto"""
+    k=(f-a)/(b-a);Y,X=GR();d=np.hypot(X-x,(Y-y)*.8)/raio;return np.clip((k*1.55-.12-d*.75-RUI(sd)*.55)/.10,0,1)[...,None]
+BR=(255,253,250);VM=(12,8,246)
+def luz(o,m,c=BR,g=1.,halo=(9,34),fh=(.55,.45),op=1.):
+    """letra acesa: m 0..1; o halo ilumina a filmagem em volta"""
+    v=c is VM;c=f32(c)/255;h=bor(m,halo[0])*fh[0]+bor(m,halo[1])*fh[1];o=o*(1-.75*np.clip(h*g*op,0,1))[...,None] if v else o;o=o+(255-o).clip(0)*(np.clip(h*g*op,0,1)[...,None]*c);a=np.clip(m*op,0,1)[...,None];return o*(1-a)+255*c*a
+def pos(m,A,b=0):
+    z=cv2.warpAffine(m,A[:2],(W,H),flags=1 if np.hypot(A[0,0],A[1,0])>.6 else 3).astype(f32)/255;return bor(z,b) if b>.4 else z
+def digita(m,e,f,a,passo,cau=1.6,p=60):
+    """letra por letra, cada uma acendendo"""
+    k=np.zeros(m.shape[1],f32);x0=0
+    for i,x in enumerate(e):x1=m.shape[1] if i==len(e)-1 else int(x);k[x0:x1]=cl((f-a-i*passo)/cau);x0=x1
+    return (m*k[None]).astype(np.uint8)
+def elipse(k,c,rx,ry,ang,A,esc=1.):
+    P=np.array([[rx*np.cos(t)*esc,ry*np.sin(t)*esc] for t in np.linspace(0,2*np.pi,90,endpoint=False)]);a=np.radians(ang);R=np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]]);p=(R@P.T).T+c;p=(A@T(k)@np.c_[p,np.ones(90)].T)[:2].T;z=np.zeros((H,W),np.uint8);cv2.fillPoly(z,[np.int32(np.round(p.clip(-9000,9000)*16))],255,cv2.LINE_AA,4);return cv2.GaussianBlur(z,(0,0),1.).astype(f32)[...,None]/255
+def funda(f_,m):
+    """a cena de dentro ganha a sombra da borda do buraco"""
+    p=cv2.GaussianBlur(cv2.resize(m,(270,480),interpolation=3),(0,0),7);p=cv2.resize(np.clip((p-.45)/.5,0,1),(W,H),interpolation=1)[...,None];return f_*(.45+.55*p)
+def peca(o,k,E,A,s,r=0,op=1.):
+    """pedaço redondo do clipe (roda, farol) encolhido no próprio centro"""
+    c=(A@T(k)@[*E[0],1])[:2];B=M(c[0],c[1],c[0],c[1],s,r)@A;m=elipse(k,*E,B)*op;return o*(1-m)+placa(k,B)*m
+FAROL=((575,1014),174,246,9);RODA=((513,1171),165,187,0);FQ=((552,948),181,252,-3);RODP=((503,1024),357,335,0)
+exec(open(os.path.join(os.path.dirname(os.path.realpath(__file__)),'cenas.py')).read())
+def cena(f):
+    for a,g in reversed(CENAS):
+        if f>=a:return g(f)
+def final(o,c):
+    Y,X=GR();o=o*(1.03-.26*(((X-540)/540)**2*.30+((Y-960)/960)**2*.70))[...,None];b=bor(cv2.resize(np.clip(o.max(2)-205,0,60)/60,(W,H)),22);o=o+(255-o).clip(0)*(b*.10)[...,None];r=np.random.default_rng(c).normal(0,1.6,(H,W,1)).astype(f32);return np.clip(o+r+.5,0,255).astype(np.uint8)
+def frame(c):
+    Q[0]=c;f=c/2;r=any(a<=f<=b for a,b in RAP);n=(5 if r else 1) if SUB>1 else (56 if any(x<=f<=y for x,y in((27,29),(42.2,45.6),(49.8,54.8))) else 24 if r else 3);d=.46;P=[x for x in CORTES if f<x<f+d];d=min([d]+[x-f-1e-4 for x in P]);return sum(cena(f+d*j/n) for j in range(n))/n
+if __name__=='__main__':
+    O=os.environ.get('SAIDA','out');os.makedirs(O,exist_ok=True)
+    for c in map(int,os.environ['LISTA'].split()):cv2.imwrite(f'{O}/{c:05d}.png',final(frame(c),c),[16,1])
