@@ -1101,3 +1101,7 @@ Palavras: mixferragens, Mix Ferragens e Madeiras, MDF, plano de corte, marcenari
 ## 26/12/2026: Pesquisa geral (vender, vídeo, design, 2027)
 Palavras: pesquisa, marketing, o que tá em alta, a outra metade, cartão com QR, visita a pé, série dos sócios, empresa aos 17, rótulo de IA, Reels de teste 200 seguidores, MEI web design, Pix Automático, calendário 2027, Carnaval, Copa Feminina, cara de gente, desenho da fachada, BrightLocal, Sebrae
 **Feito:** `gudev/aprendizados/pesquisa-geral-2026-12-26.md`. `ouvir_video.sh` agora instala o `yt-dlp` sozinho. Falta o Davi ver *Status da conta* e testar 5 visitas.
+
+## 27/12/2026: Edit "911 branco → GT3 RS" (pessoal do Davi)
+Palavras: mesma fonte, mesmas letras, mesmo áudio, quentin.fx1, Probably my best edit yet, MONTAGEM URANIUM, letra na batida, I'ma kick back, When you fake like that, NEVER vermelho, neon atrás do carro, anel de texto no farol, DAVI.FX
+**Feito:** `Vídeos Davi/2026-12-911-troca-de-carro/` (20 s, 60 q/s). Cortes, transições e fontes iguais aos da referência, com outra filmagem. Tabela de fontes e lições no README de lá. Falta o Davi ver e ouvir no celular.
