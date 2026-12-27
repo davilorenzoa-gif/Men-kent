@@ -1118,3 +1118,4 @@ Palavras: Jason Duval, GTA VI, GTA 6, clipe de graça, scenepack, rosto travado,
 **3.0 no mesmo dia:** sem o texto "mãos pra cima" e sem rosto fatiado; transições de **giro na batida** (palavras: rotação, giro, pancada, palma, bumbo, spin). Código no `edit4.py`.
 **4.0 no mesmo dia:** "muito repetitivo" só com giro; agora um gesto por corte, tabela `MOV` (palavras: joga pro lado, whip, baixa, zoom que afasta, pêndulo, virada 3D, variar transição). `edit4.py`/`fx4.py`. Vale pra todo edit novo.
 **5.0 no mesmo dia (principal):** abordagem refeita. Palavras: corte de editor, cinematográfico, match cut, speed ramp, whip pan, color grading, poucos efeitos, "não parecer IA", drop em 5,75 s, decupagem. `corte.py`. Padrão pra todo edit pessoal novo.
+**6.0 no mesmo dia (principal):** montagem. Palavras: ação partida em pedaços, causa e efeito, contraplano, loop na mesma tomada, corte na sílaba, sem repetição, decupagem. `montagem.py`.

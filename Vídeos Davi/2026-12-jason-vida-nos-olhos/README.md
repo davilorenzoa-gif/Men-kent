@@ -49,7 +49,7 @@ Davi: "essa rotação ficou legal, só que é edit muito repetitiva": jogar pro 
 - Virada 3D precisa de lente curta (foco 1300) e ~5 quadros a mais que o resto, senão ninguém percebe. Limite de ângulo: 64° na horizontal, 50° na vertical (acima disso aparece o horizonte).
 Falta o Davi ver e ouvir no celular.
 
-## 5.0 "corte de editor" (27/12/2026, versão principal): `corte.py`
+## 5.0 "corte de editor" (27/12/2026, substituída pela 6.0: "parece uma sequência de cenas em ordem")
 Davi pediu refazer a **abordagem**: "prefiro poucos efeitos, mas extremamente bem executada"; nada que pareça IA mostrando efeito. Recomeçada do zero, sem o motor antigo.
 
 **Erro de base das 4 anteriores:** o drop não é em 2,18 s, é em **5,75 s** (a voz para e entra só grave e palma). Descoberto no espectrograma (`mus.py`), não no detector de batida.
@@ -73,4 +73,17 @@ Davi pediu refazer a **abordagem**: "prefiro poucos efeitos, mas extremamente be
 - **Quadro repetido na fonte** vira tranco na câmera lenta: `dup()` acha e reconstrói entre os vizinhos.
 - Conferência: `rev.py` (cortes quadro a quadro), `treme.py` (tranco e brilho por plano).
 - Áudio original inteiro, sem efeito de som.
+Falta o Davi ver e ouvir no celular.
+
+## 6.0 "montagem" (27/12/2026, versão principal): `montagem.py`
+Davi: "não quero mais efeitos, quero uma montagem melhor". Decupagem refeita (`bruto.py`, 41 tomadas) e ordem nova; `corte.py` ficou só com cor e velocidade.
+
+- **Espinha:** uma ação só, ele pegando e erguendo o fuzil (B6), partida em 4 pedaços na construção (2,18 · 3,61 · 4,51 · drop em 5,75), com o rosto entre eles.
+- **Introdução** 0–2,18: luz no olho, cigarro no escuro. **Construção** 2,18–5,75: corta nas sílabas da voz (4,05 · 4,51 · 4,74 · 5,02, medidas), encurtando de 0,72 pra 0,23 s, e segura no sorriso antes do drop. **Impacto** 5,75: mira. **Respiro** 8,61: silhueta. **Segunda subida** 10,75: bota cruza a tela, caminhada cada vez mais perto, espingarda, olhares.
+- **Final em causa e efeito:** ele mira (15,75) → contraplano dele rendido (16,47) → deitado no escuro (17,18).
+- **Loop:** abertura e final são a mesma tomada (A8) partida ao meio; o último quadro emenda no primeiro, na mesma velocidade e zoom.
+- **Repetição cortada:** A2 aparecia 2x, B20/B23 eram o mesmo mangue. Fora: B2, B3, B5, B8, B12, B13, B15, B18, B20, B21, B22, B26, B30, A1, A9, A11 (parado, repetido ou cor que não conversa).
+- **Câmera:** só 6 planos têm movimento criado (descida do olho pra brasa, aproximações lentas); no resto o movimento é da própria tomada. Nenhum chicote.
+- **Quadros escolhidos** olhando os rostos ampliados: nada de olho fechando no corte (A3, B14, B24, B11).
+- `dup()` agora conserta trava de até 2 quadros. Trecho mudado = renderizar **todos** os blocos da tomada.
 Falta o Davi ver e ouvir no celular.
