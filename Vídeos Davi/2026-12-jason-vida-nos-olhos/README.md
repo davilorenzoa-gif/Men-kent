@@ -33,10 +33,18 @@ Render: `python3 k/edit2.py saida.mp4 f0 f1` em 4 processos (~4 min). Fonte da l
 - **Cor que corre só em 2 lugares:** em 3 já parecia filtro.
 Falta o Davi ver e ouvir no celular.
 
-## 3.0 (27/12/2026, versão principal): `edit3.py` + `fx3.py`
+## 3.0 (27/12/2026; código evoluiu pro `edit4.py`)
 Davi sobre a 2.0: "tira esse mãos para cima, tira essa parte também (rosto fatiado) e faz umas transições melhores com batidas ou rotações, ou mescla os dois."
 - Saíram o texto da abertura e o rosto em metades/fatias. No lugar, 6 tomadas curtas cortadas na **levada medida**: batida, palma (+0,5) e bumbo (+0,75).
 - **Giro na batida** (`GIRO`): a tomada velha gira e aproxima acelerando, a nova chega girando no **mesmo sentido** e assenta; o centro do giro são os olhos. De 60 a 180 graus de cada lado. Borrão calculado pela velocidade (até 76 amostras).
 - **Pancada** (`SOCO`): zoom de 5 a 10% nas palmas e bumbos dentro da tomada, só pra frente, sem tremida.
 - Saiu o chicote; ficaram anel de luz, metal líquido, neon, giroflex e mergulhos (agora girando também).
+Falta o Davi ver e ouvir no celular.
+
+## 4.0 (27/12/2026, versão principal): `edit4.py` + `fx4.py`
+Davi: "essa rotação ficou legal, só que é edit muito repetitiva": jogar pro lado, pro outro, dar zoom e aparecer com zoom afastando, baixar, outro tipo de rotação.
+- `MOV` é a tabela de transições: **um gesto por corte, nunca o mesmo duas vezes seguidas**. Gestos: `x`/`y` (joga a tela), `rot` (giro nos olhos), `pen` (pêndulo, gira preso embaixo), `vy`/`vx` (virada 3D com perspectiva), `z`.
+- `igual()`: o novo chega no mesmo sentido (o movimento atravessa o corte). `bate()`: entra no zoom, aparece perto e **afasta** (aqui a inversão é de propósito, foi pedido dele).
+- Na mesma tomada a tela também pula pro lado e ele aparece do outro (batidas 10,5, 12,5, 15,5).
+- Virada 3D precisa de lente curta (foco 1300) e ~5 quadros a mais que o resto, senão ninguém percebe. Limite de ângulo: 64° na horizontal, 50° na vertical (acima disso aparece o horizonte).
 Falta o Davi ver e ouvir no celular.

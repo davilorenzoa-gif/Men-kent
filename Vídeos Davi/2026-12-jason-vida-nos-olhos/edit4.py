@@ -1,7 +1,7 @@
 """Jason: a vida passa diante dos olhos. Uso: edit.py saida.mp4 f0 f1 [passo] [escala]  |  edit.py quadros saida.jpg t1 t2 ..."""
 import sys,os,subprocess;sys.path.insert(0,'k')
 from base import *
-import fx3 as fx
+import fx4 as fx
 from functools import lru_cache
 from PIL import Image,ImageDraw,ImageFont
 W,HH,FPS=1080,1920,60
@@ -22,28 +22,69 @@ R=[(0,'B23',2,50,455),(1,'B20',10,59,640),(2,'B3',4,56,790),(3,'B7',4,56,905),
 T0=[B(r[0]) for r in R]+[FIM/FPS]
 def ease(t,a=.045,b=.085):           # acelera antes da batida, cruza nela, assenta depois; velocidade continua
     k=a/(a+b);return k*np.exp(t/a) if t<0 else 1-(1-k)*np.exp(-t/b)
-# ---------- giro na batida: (batida, graus de cada lado, zoom, antes, depois). Sai girando, o novo chega girando no MESMO sentido
-GIRO=[((1.12-D)/P,14,.10,.045,.10),(0,115,.0,.075,.085),(1,-32,.30,.045,.080),(2,90,.28,.045,.080),(3,-90,.28,.045,.080),(4,-38,.0,.10,.10),(5,100,.30,.045,.080),
-      (6,70,.22,.036,.055),(6.5,60,.20,.030,.040),(6.75,60,.20,.026,.040),(7,70,.22,.030,.055),(7.5,60,.20,.030,.040),(7.75,60,.20,.026,.040),(8,90,.25,.030,.075),
-      (9,75,.0,.085,.075),(11,-95,.30,.045,.080),(12,180,.35,.060,.095),(13,-60,.30,.045,.080),(14,-120,.0,.075,.060),(15,90,.28,.045,.070),
-      (16,60,.22,.040,.055),(16.5,60,.22,.036,.055),(17,60,.22,.036,.055),(17.5,60,.22,.036,.055),(18,60,.22,.036,.055),(18.5,60,.22,.036,.055),(19,60,.22,.036,.055),
-      (20,70,.0,.05,.10),(21,-22,.18,.05,.10)]
+# ---------- transicoes: um movimento por corte, nunca o mesmo duas vezes seguidas.
+# (batida, saida, chegada, antes, depois). rot=graus, z=zoom(log), x/y=telas, vy/vx=virada 3D em graus, pen=pendulo (gira preso embaixo)
+def M_(**k):return k
+def igual(b,p,q,**k):return (b,k,{c:-v for c,v in k.items()},p,q)      # o novo chega no MESMO sentido
+def bate(b,p,q,z):return (b,dict(z=z),dict(z=z),p,q)                   # entra no zoom, aparece perto e afasta
+MOV=[igual((1.12-D)/P,.045,.10,z=.10),
+     igual(0,.075,.085,rot=115),            # mergulho girando nos olhos
+     igual(1,.042,.075,x=-1.0),             # joga pro lado
+     igual(2,.045,.080,rot=90,z=.28),       # giro
+     igual(3,.042,.075,y=.85),              # baixa
+     igual(4,.10,.10,z=.15),                # (anel de luz)
+     bate(5,.050,.110,.95),                 # zoom, aparece perto e afasta
+     igual(6,.036,.055,x=1.0),              # pro lado
+     igual(6.5,.030,.038,x=-1.0),           # pro outro
+     igual(6.75,.026,.040,y=.85),           # baixa
+     igual(7,.040,.085,vy=64,z=.10),              # vira em 3D
+     igual(7.5,.030,.038,y=-.85),           # sobe
+     igual(7.75,.026,.040,rot=-80,z=.15),   # giro pro outro lado
+     bate(8,.036,.100,.80),
+     igual(9,.085,.075,rot=75),             # mergulho na lente
+     igual(10.5,.036,.065,x=1.0),           # a tela pula pro lado e ele aparece do outro
+     igual(11,.045,.085,pen=-42),           # pendulo
+     igual(12,.060,.095,rot=180,z=.35),     # o giro grande
+     igual(12.5,.034,.065,y=-.85),          # pula pra cima
+     igual(13,.042,.075,x=-1.0),
+     igual(14,.075,.060,rot=-120),          # mergulho no olho
+     igual(15,.065,.115,vx=50,z=.12),             # cambalhota 3D
+     igual(15.5,.034,.060,x=1.0),
+     bate(16,.045,.095,.85),
+     igual(16.5,.036,.055,x=-1.0),
+     igual(17,.036,.055,y=.85),
+     igual(17.5,.048,.085,vy=-64,z=.10),
+     igual(18,.036,.055,pen=42),
+     igual(18.5,.036,.055,x=1.0),
+     bate(19,.036,.070,.70),
+     igual(21,.05,.10,z=.18)]
 # pancadas dentro da tomada (palma e bumbo medidos na musica)
-SOCO=[(2.25,.05),(3.25,.05),(4.25,.05),(5.75,.10),(8.5,.05),(10.5,.09),(10.75,.07),(11.5,.09),(11.75,.07),(12.5,.07),(14.5,.09),(14.75,.07),(15.5,.09),(15.75,.07)]
+SOCO=[(2.25,.05),(3.25,.05),(4.25,.05),(5.75,.10),(8.5,.05),(10.75,.08),(11.5,.10),(11.75,.07),(14.5,.09),(14.75,.07),(15.75,.08)]
+CORTES=sorted(B(m[0]) for m in MOV)
 def giro(t):
-    a=v=0.
-    for b,A,Z,p,q in GIRO:
+    c=dict(rot=0.,z=0.,x=0.,y=0.,vx=0.,vy=0.,pen=0.)
+    for b,sai,che,p,q in MOV:
         x=t-B(b)
-        if -.45<x<0:e=np.exp(x/p)
-        elif 0<=x<.6:e=-np.exp(-x/q)
+        if -.45<x<0:d,e=sai,np.exp(x/p)
+        elif 0<=x<.7:d,e=che,np.exp(-x/q)
         else:continue
-        a+=A*e;v+=Z*e
-    if B(19)<=t<B(20):a+=150*((t-B(19))/P)**4
+        for k,v in d.items():c[k]+=v*e
     for b,z in SOCO:
         x=t-B(b)
-        if 0<=x<.5:v+=z*min(1,(x*60+1)/2)*np.exp(-x/.085)
-    k=np.radians(a);c,n=np.cos(k)*np.exp(v),np.sin(k)*np.exp(v)
-    return a,v,np.array([[c,-n,540-c*540+n*EY],[n,c,EY-n*540-c*EY],[0,0,1.]])
+        if 0<=x<.5:c['z']+=z*min(1,(x*60+1)/2)*np.exp(-x/.085)
+    def R2(g,px,py,s=1.):
+        k=np.radians(g);a,n=np.cos(k)*s,np.sin(k)*s;return np.array([[a,-n,px-a*px+n*py],[n,a,py-n*px-a*py],[0,0,1.]])
+    G=R2(c['rot'],540,EY,np.exp(c['z']))
+    if c['pen']:G=R2(c['pen'],540,2350)@G
+    if c['vx'] or c['vy']:
+        FO=1300. if abs(c['vy'])>abs(c['vx']) else 1750.
+        a,b_=np.radians(c['vy']),np.radians(c['vx'])
+        Ry=np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]]);Rx=np.array([[1,0,0],[0,np.cos(b_),-np.sin(b_)],[0,np.sin(b_),np.cos(b_)]])
+        r=Rx@Ry;K=np.array([[FO,0,540],[0,FO,EY],[0,0,1.]]);G=K@np.c_[r[:,0],r[:,1],[0,0,1.]]@np.array([[1/FO,0,-540/FO],[0,1/FO,-EY/FO],[0,0,1.]])@G
+    G=np.array([[1,0,c['x']*W],[0,1,c['y']*HH],[0,0,1.]])@G
+    return G,max(abs(v) for v in c.values())
+def cantos(t):
+    G=giro(t)[0];p=np.array([[0,0,1],[W,0,1],[0,HH,1],[W,HH,1],[540,EY,1.]])@G.T;return p[:,:2]/p[:,2:]
 KS=[(B(r[0]),np.log(r[4])) for r in R]
 MERG={B(9):('lente',),}
 def cam(t):
@@ -110,6 +151,10 @@ class Cap:                           # uma tomada pronta pra ser desenhada em qu
         i=float(np.clip(i,0,SH[n][2]-SH[n][1]));s.n=n;s.i=i;s.t=tex(n,int(round(i*8)));s.p=pose(n,i);s.ex=ex
     def M(s,c):return mat(s.p,*c)
     def draw(s,M,z,it=1):
+        if len(M)==3:
+            A=np.diag([z,z,1.])@M
+            if abs(A[2,0])+abs(A[2,1])>1e-9:return cv2.warpPerspective(s.t,A,(int(W*z),int(HH*z)),flags=it,borderMode=cv2.BORDER_REFLECT)
+            return cv2.warpAffine(s.t,A[:2],(int(W*z),int(HH*z)),flags=it,borderMode=cv2.BORDER_REFLECT)
         A=(np.diag([z,z,1.])@H3(M))[:2]
         return cv2.warpAffine(s.t,A,(int(W*z),int(HH*z)),flags=it,borderMode=cv2.BORDER_REFLECT)
 # ---------- letra atras dele
@@ -166,10 +211,10 @@ def mergulho(t):                     # camera que entra na lente: zoom Z em torn
     x=t-B(9);return np.exp(3.1*np.exp(x/.105)-3.1*np.exp((B(8)-B(9))/.105))
 PROX=None
 def desenha(L,t,z):
-    c=cam(t);ga,gv,GG=giro(t);mexe=abs(ga)>.05 or abs(gv)>.002;out=np.zeros((int(HH*z),int(W*z),3),'u1')
+    c=cam(t);GG,gm=giro(t);mexe=gm>.002;out=np.zeros((int(HH*z),int(W*z),3),'u1')
     for cap,tp,dd in L:
         it=1
-        if tp=='cheia':out=cap.draw((GG@H3(cap.M(c)))[:2],z,it)
+        if tp=='cheia':out=cap.draw(GG@H3(cap.M(c)),z,it)
         elif tp=='letra':
             M=cap.M(c);out=cap.draw(M,z,it);tx=LT[dd];h,w=tx.shape[:2];b=R[0 if dd=='B23' else 1]
             e=t-B(b[0]);s=(c[0]/b[4])**.45*(1+.55*np.exp(-e/.07));cy=385 if dd=='B23' else 330
@@ -201,7 +246,7 @@ def desenha(L,t,z):
             tint=np.array([.45,.80,.88])*(1-k)+k;vid=w2*tint*(.72+.28*k)+out*.30*(1-k)
             out=(out*(1-m)+vid*m).clip(0,255).astype('u1')
     if mexe and L[0][1]!='cheia':
-        D3=np.diag([z,z,1.]);out=cv2.warpAffine(out,(D3@GG@np.linalg.inv(D3))[:2],out.shape[1::-1],flags=1,borderMode=cv2.BORDER_REFLECT)
+        D3=np.diag([z,z,1.]);out=cv2.warpPerspective(out,D3@GG@np.linalg.inv(D3),out.shape[1::-1],flags=1,borderMode=cv2.BORDER_REFLECT)
     return out
 PW=(np.arange(256,dtype='f4')**1.6).astype('f4')
 def luz(t):
@@ -223,15 +268,14 @@ def quadro(f,z=1.):
     k=seg(t) if t>=D else -1
     # desfoque: quantas amostras a camera pede
     lo=T0[k] if k>=0 else 0;hi=T0[k+1] if k>=0 else D
-    if B(20)<=t<B(21):hi=B(21)
-    elif t>=B(21):lo=B(21)
+    lo=max([lo]+[c for c in CORTES if c<=t+1e-6]);hi=min([hi]+[c for c in CORTES if c>t+1e-6])
     if t<1.12:hi=1.12
     elif t<D:lo=1.12
     sh=.62/FPS;t1=min(max(t+sh/2,lo),hi-1e-5);t0=max(min(t-sh/2,hi-1e-5),lo)
     def ref(q):
         c=cam(q);s=c[0]/300;Z=mergulho(q) if L[0][1]=='lente' else 1
-        e=(1-ease(q-L[-1][2][4],.03,.075))*W if L[-1][1]=='faixa' else 0;g=giro(q);return np.array([c[1]+e+s*Z*200,c[2]+s*Z*330,s*Z*330,(c[3]+g[0])*11,g[1]*900])
-    d=np.abs(ref(t1)-ref(t0)).max();N=int(np.clip(np.ceil(d*z/5),1,76))
+        e=(1-ease(q-L[-1][2][4],.03,.075))*W if L[-1][1]=='faixa' else 0;return np.array([c[1]+e+s*Z*200,c[2]+s*Z*330,s*Z*330,c[3]*11])
+    d=np.abs(ref(t1)-ref(t0)).max()+np.abs(cantos(t1)-cantos(t0)).max();N=int(np.clip(np.ceil(d*z/5),1,76))
     acc=np.zeros((int(HH*z),int(W*z),3),'f4')
     for q in(np.linspace(t0,t1,N) if N>1 else [t]):acc+=PW[desenha(L,q,z)] if N>1 else desenha(L,q,z)
     x=(acc/N)**(1/1.6) if N>1 else acc
