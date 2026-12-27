@@ -781,3 +781,8 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - Testar: Playwright com `javaScriptEnabled:false`.
 
 **Foto livre pelo Flickr (26/12/2026):** quando Commons, Openverse e Unsplash travam, a busca do site do Flickr com filtro de licença (`license=4,5,9,10`) abre daqui. Ferramenta: `Vídeos Davi/2026-12-cinco-carros/busca_flickr.py`. A página de cada foto limita rápido: pedir autor e licença com ~50 s entre uma e outra. Foto deitada virando vertical: conferir a emenda do chão em tamanho real, porque na miniatura ela some.
+
+## Bonecos 3D em código e botões por cima do 3D (27/12/2026, Bianca)
+- **Boneco com cara de brinquedo sem Tripo:** formas simples no Blender, as da mesma cor fundidas (Remesh em voxel + Smooth), cores diferentes em malhas separadas (borda nítida), cor e oclusão gravadas no vértice. 8 bonecos em 14 s e 441 KB, sem textura (`sites/bianca/blender/`).
+- **Assar oclusão com os outros objetos no mesmo lugar mancha tudo:** esconder os que ainda não foram assados (`hide_render`).
+- **Botão HTML por cima de objeto 3D:** o tamanho sai da distância da câmera **até o objeto**, não do z da câmera. Errado, cada botão ficou do tamanho da tela e cobriu o resto. Só o clique de verdade do Playwright pegou; na foto não aparece.
