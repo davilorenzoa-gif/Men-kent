@@ -1115,3 +1115,4 @@ Palavras: Jason Duval, GTA VI, GTA 6, clipe de graça, scenepack, rosto travado,
 **Feito:** `Vídeos Davi/2026-12-jason-vida-nos-olhos/` (18 s, 60 q/s). Técnica nova: travar os olhos com o YuNet e trocar o mundo na batida. Falta o Davi ver e ouvir no celular.
 
 **2.0 no mesmo dia:** o Davi mandou estudar **@marcin_future** (TikTok). Palavras: marcin_future, Smallville, Clark Kent, anel de luz, metal líquido, cor que corre, chicote, letra acesa, neon em volta, pulso preto e branco. Gestos medidos em `Vídeos Davi/REFERENCIA-MARCIN-FUTURE.md`, prontos em código no `fx.py` da pasta do Jason. Usar em todo edit pessoal novo.
+**3.0 no mesmo dia:** sem o texto "mãos pra cima" e sem rosto fatiado; transições de **giro na batida** (palavras: rotação, giro, pancada, palma, bumbo, spin). Código `edit3.py`/`fx3.py`.

@@ -25,10 +25,18 @@ Batida: 84 bpm, 1ª forte em 2,18 s, uma a cada 0,7143 s. Cortes conferidos no a
 - Mundo dentro da lente: reduzir pouco (expoente 0,12), senão a borda espelhada mostra uma cabeça de ponta-cabeça.
 - Recorte e render juntos estouram a memória: terminar o recorte antes, senão algum quadro sai com a letra na frente.
 
-## 2.0 (27/12/2026, versão principal)
+## 2.0 (27/12/2026)
 "Vai no marcin_future e faz o que você aprendeu na edit do Jason." Estudo em `../REFERENCIA-MARCIN-FUTURE.md`.
 Mesma história, olhos travados e loop; por cima, `fx.py` (chamado por `edit2.py`): letra acesa curva na abertura ("MÃOS PRA CIMA / VOCÊ TÁ CERCADO") mudando com a sirene, cor que corre no drop, chicote (batidas 2 e 12), anel de luz nascendo entre os olhos (4), assinatura "DAVI" que derrete em metal líquido (10), neon que passa por trás da silhueta (14), giroflex no reflexo do óculos (15), rajada colorida e metal líquido de volta pra polícia (20).
 Render: `python3 k/edit2.py saida.mp4 f0 f1` em 4 processos (~4 min). Fonte da letra: Syncopate Bold (Google Fonts).
 - **Metal líquido:** ruído grande e pouco (2 a 8 ondas na largura); ruído fino vira papel-alumínio e não se lê.
 - **Cor que corre só em 2 lugares:** em 3 já parecia filtro.
+Falta o Davi ver e ouvir no celular.
+
+## 3.0 (27/12/2026, versão principal): `edit3.py` + `fx3.py`
+Davi sobre a 2.0: "tira esse mãos para cima, tira essa parte também (rosto fatiado) e faz umas transições melhores com batidas ou rotações, ou mescla os dois."
+- Saíram o texto da abertura e o rosto em metades/fatias. No lugar, 6 tomadas curtas cortadas na **levada medida**: batida, palma (+0,5) e bumbo (+0,75).
+- **Giro na batida** (`GIRO`): a tomada velha gira e aproxima acelerando, a nova chega girando no **mesmo sentido** e assenta; o centro do giro são os olhos. De 60 a 180 graus de cada lado. Borrão calculado pela velocidade (até 76 amostras).
+- **Pancada** (`SOCO`): zoom de 5 a 10% nas palmas e bumbos dentro da tomada, só pra frente, sem tremida.
+- Saiu o chicote; ficaram anel de luz, metal líquido, neon, giroflex e mergulhos (agora girando também).
 Falta o Davi ver e ouvir no celular.
