@@ -57,6 +57,7 @@ def tempo(k,c,n):
     c0,c1=CL[k][4:6]
     if k=='tras':
         f=c/2;x=min(max((f-62)/63,0),1);return float((n-1)*np.interp(f,[62,90,132,165],[0,.38,.86,1]))
+    if k in('lado','frj'):return float((c-c0)/(c1-c0)*(n-1))   # cena com dois carros: velocidade constante, sem pulsar
     if k not in _U:
         f=(c0+np.arange((c1-c0)*4+1)/4)/2;v=np.full(len(f),1.)
         for h,g in BATE:v+=max(g-.55,0)*2.2*np.exp(-((f-h-1)/3.2)**2)
