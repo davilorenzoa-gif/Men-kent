@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um fio de lã pra Bianca</title>
+<meta name="claude:search" content="Presente interativo em 3D: um fio de lã escreve um nome, desmancha na rolagem e vira um coelhinho de crochê ponto por ponto. Dá pra fazer carinho, escolher a cor da lã, dar um nome, ler uma coberta de quadradinhos e pôr ele pra dormir numa nuvem.">
+<meta name="description" content="Um fio de lã que vira um coelhinho de crochê. Do Davi, pra Bianca.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c4b3f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f0617e'/%3E%3Cpath d='M4 12q12-8 24 2M3 18q13-9 26 1M6 25q9-9 20-1' stroke='%23fff1df' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Grandstander;src:url(fonts/grandstander.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --fundo:#c4b3f3;   /* lilás de quarto: a lã cor de leite salta em cima dele */
+  --tinta:#33205c;   /* texto (8:1 no lilás) */
+  --leite:#fff6ea;   /* papel, etiqueta, texto da noite */
+  --morango:#c2375a; /* só o que se aperta */
+  --pad:clamp(20px,4.4vw,72px)
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--fundo);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font:500 18px/1.45 Grandstander,ui-rounded,'Trebuchet MS',sans-serif;color:var(--tinta);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:color .5s}
+body.noite{color:var(--leite)}
+canvas#cena{position:fixed;inset:0;width:100%;height:100lvh;touch-action:pan-y;z-index:0;cursor:grab;display:block}
+canvas#cena:active{cursor:grabbing}
+main{position:relative;z-index:1;pointer-events:none}
+main a,main button,main input,main label,.cartao{pointer-events:auto}
+h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,76px)}
+p{text-wrap:pretty}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bt{font:700 18px/1 Grandstander,sans-serif;min-height:54px;padding:4px 26px 0;border:0;border-radius:99px;background:var(--morango);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;box-shadow:inset 0 0 0 4px var(--morango),inset 0 0 0 5.5px #ffd9e1;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.bt:hover{transform:scale(1.05) rotate(-1deg)}.bt:active{transform:scale(.95)}
+.link{font:700 17px/1 Grandstander,sans-serif;color:inherit;background:none;border:0;min-height:48px;padding:4px 2px 0;cursor:pointer;text-decoration:underline 2px;text-underline-offset:6px}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:12px}.noite :focus-visible{outline-color:var(--leite)}
+#som{position:fixed;z-index:5;right:var(--pad);top:max(14px,env(safe-area-inset-top));color:inherit}
+section{position:relative}
+.preso{position:sticky;top:0;height:100svh}
+#topo{height:100svh}
+#topo .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,7svh,80px);max-width:520px}
+#topo .txt b{display:block;font-size:clamp(24px,2.7vw,40px);font-weight:700;line-height:1.12;letter-spacing:-.01em}
+#topo .txt p{margin:.5em 0 1.1em}
+#feito{height:820svh}
+.passos{position:absolute;left:var(--pad);top:50%;width:min(36vw,520px);height:0}
+.passo{position:absolute;left:0;top:0;width:100%;transform:translateY(-50%);visibility:hidden}
+.passo span{display:block;overflow:hidden;padding:.08em .06em .12em 0}
+.passo i{display:block;font-style:normal;will-change:transform}
+.passo p{font-size:clamp(18px,1.6vw,24px)}
+#conta{position:absolute;left:var(--pad);bottom:clamp(24px,6svh,64px);font-weight:600;font-variant-numeric:tabular-nums;opacity:0}
+#vivo{height:150svh}
+#vivo .txt,#noite .txt{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(36vw,480px)}
+.txt h2+p{margin-top:.6em}
+form{margin-top:26px}
+label.nome{display:block;font-weight:700;margin-bottom:6px}
+#nomeCoelho{font:700 22px/1 Grandstander,sans-serif;color:var(--tinta);width:100%;max-width:330px;height:58px;padding:6px 20px 0;border:2.5px dashed #ec8fa3;border-radius:16px;background:var(--leite)}
+#nomeCoelho::placeholder{color:#7d6b98;opacity:1}
+fieldset{border:0;padding:0;margin-top:20px}legend{font-weight:700;padding:0;margin-bottom:8px}
+.las{display:flex;gap:10px}
+.las input{position:absolute;opacity:0;width:48px;height:48px;margin:0;cursor:pointer}
+.las span{display:block;width:48px;height:48px;border-radius:50%;border:4px solid #fff6ea;background:repeating-radial-gradient(circle at 20% 120%,var(--c) 0 5px,color-mix(in srgb,var(--c),#8a4a78 16%) 5px 6.5px);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.las input:checked+span{transform:scale(1.14);box-shadow:0 0 0 3px var(--tinta)}.las input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:6px}
+#colcha{height:430svh}
+#colcha .txt{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(30vw,400px)}
+#quads{position:fixed;inset:0;z-index:2;pointer-events:none;visibility:hidden}
+#quads.on{visibility:visible}
+#quads button{position:absolute;left:0;top:0;background:none;border:0;padding:0;cursor:pointer;pointer-events:auto;border-radius:14px;touch-action:pan-y}
+.cartao{position:fixed;z-index:4;left:50%;top:50%;width:min(420px,calc(100vw - 40px));margin:0;padding:34px 30px 24px;border:0;background:var(--leite);color:var(--tinta);border-radius:10px;translate:-50% -50%;visibility:hidden;opacity:0;scale:.6;rotate:-8deg;transition:scale .5s cubic-bezier(.2,1.5,.4,1),rotate .5s cubic-bezier(.2,1.5,.4,1),opacity .18s,visibility 0s .2s;box-shadow:0 18px 50px #33205c55}
+.cartao::before{content:'';position:absolute;inset:9px;border:2.5px dashed var(--c,#ec8fa3);border-radius:6px;pointer-events:none}
+.cartao.on{visibility:visible;opacity:1;scale:1;rotate:-1.5deg;transition-delay:0s}
+.cartao h3{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.cartao p{font-size:20px;margin:.5em 0 .4em}
+.cartao .link{position:relative}.cartao div{display:flex;gap:22px}
+#noite{height:330svh}
+#noite .txt{opacity:0}
+#noite .acoes{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;flex-direction:column;align-items:flex-start}
+.ass{margin-top:.8em;font-weight:700}
+.bolha{position:fixed;z-index:3;left:0;top:0;font-weight:800;font-size:clamp(24px,2.4vw,36px);pointer-events:none;color:var(--tinta);white-space:nowrap}
+.parado{display:none}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  body{font-size:17px}
+  .passos{top:auto;bottom:clamp(120px,19svh,170px);width:auto;right:calc(var(--pad) + 66px)}
+  .passo{transform:none;top:auto;bottom:0;translate:0 60%}
+  h2{font-size:clamp(32px,9.4vw,60px)}
+  #conta{bottom:22px;font-size:15px}
+  #vivo .txt,#noite .txt{top:auto;bottom:26px;transform:none;width:auto;right:var(--pad)}
+  #vivo .txt>p{margin-top:.3em}form{margin-top:12px}fieldset{margin-top:12px}#nomeCoelho{max-width:none;height:52px}
+  #noite .acoes{flex-direction:row;align-items:center}.cartao{top:68%}
+  #colcha .txt{top:max(16px,env(safe-area-inset-top));transform:none;width:calc(100% - 2*var(--pad) - 64px)}#colcha h2{font-size:clamp(24px,7vw,44px)}#colcha .txt p{margin-top:.2em}
+}
+@media (max-height:520px){h2{font-size:30px}body{font-size:15px}form{margin-top:8px}fieldset{margin-top:8px}#nomeCoelho{height:44px}.las span,.las input{width:40px;height:40px}#topo .txt{bottom:14px}#topo .txt b{font-size:22px}}
+/* sem script ou sem 3D: a história parada, mas inteira */
+html:is(:not(.js),.sem3d) :is(#cena,#som,#quads,.cartao,#conta,form,.bt,.link){display:none!important}
+html:is(:not(.js),.sem3d) :is(section,.preso){height:auto!important;position:static}
+html:is(:not(.js),.sem3d) main{pointer-events:auto;max-width:620px;margin:auto;padding:28px var(--pad) 60px}
+html:is(:not(.js),.sem3d) :is(.txt,.passos,.passo){position:static!important;transform:none!important;translate:none!important;width:auto!important;height:auto!important;visibility:visible!important;opacity:1!important;margin-top:26px;max-width:none}
+html:is(:not(.js),.sem3d) :is(#topo .txt p,#vivo,#feito,#colcha .txt p){display:none!important}
+html:is(:not(.js),.sem3d) .parado{display:block}
+html:is(:not(.js),.sem3d) .so-leitor{position:static;width:auto;height:auto;clip-path:none;font-size:72px}
+.parado img{width:100%;height:auto;display:block;border-radius:18px}.parado li{margin:.5em 0}.parado ul{padding-left:1.1em}
+</style>
+</head>
+<body>
+<canvas id="cena" role="img" aria-label="Um fio de lã escreve Bianca, desmancha e vira um coelhinho de crochê"></canvas>
+<button id="som" class="link" type="button" aria-pressed="true">Som</button>
+<main>
+  <section id="topo"><h1 class="so-leitor">Bianca</h1>
+    <div class="parado"><img src="poster.webp" width="600" height="720" alt="Coelhinho de crochê com cachecol e uma etiqueta escrito Bianca"></div>
+    <div class="txt"><b>Este fio de lã é pra você.</b><p>Passa o dedo no nome. Depois puxa o fio.</p><button class="bt" type="button" id="puxar">Puxar o fio</button></div>
+  </section>
+  <section id="feito"><div class="preso"><div class="passos" id="passos"></div><p id="conta" aria-hidden="true"></p></div></section>
+  <section id="vivo"><div class="preso"><div class="txt"><h2>Faz carinho nele.</h2><p>Cabeça, barriga, nariz, orelha, pé. Cada lugar responde de um jeito.</p>
+    <form id="form"><label class="nome" for="nomeCoelho">Que nome ele vai ter?</label><input id="nomeCoelho" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Escreve aqui">
+    <fieldset><legend>Cor da lã</legend><div class="las" id="las"></div></fieldset></form></div></div></section>
+  <section id="colcha"><div class="preso"><div class="txt"><h2>Uma coberta pra ele.</h2><p>Toca no quadradinho do seu dia.</p></div></div></section>
+  <div class="parado"><ul id="listaParada"><li><b>Dia ruim.</b> Ele não precisa acabar bem. Só precisa acabar. Amanhã começa outro.</li><li><b>Dia de prova.</b> Respira e começa pela que você sabe.</li><li><b>Dia de chuva.</b> Meia, coberta e nenhuma culpa.</li><li><b>Segunda-feira.</b> Ninguém tá bem. Pelo menos vocês são muitos.</li><li><b>Dia bom.</b> Conta pra alguém. Dia bom dividido dura mais.</li><li><b>Dia de preguiça.</b> O coelho passa o dia sentado e todo mundo acha ele ótimo.</li><li><b>Dia de vergonha.</b> Semana que vem só você lembra. Mês que vem já é história boa.</li><li><b>Dia de fome.</b> Come primeiro, decide depois.</li><li><b>Dia de choro.</b> Pode. O coelho é de lã, seca rápido.</li><li><b>Dia de coragem.</b> Vai com medo mesmo. Se der errado, a gente ri depois.</li><li><b>Dia sem graça.</b> Troca o caminho, a música ou o lanche. Um dos três resolve.</li><li><b>Dia qualquer.</b> Só pra lembrar que você é uma amiga muito boa.</li></ul></div>
+  <section id="noite"><div class="preso"><div class="txt"><h2 id="boa">Boa noite, coelho.</h2><p>E, Bianca, valeu por ser uma amiga tão boa.</p><p class="ass">Davi</p><div class="acoes"><button class="bt" type="button" id="acordar">Acordar ele</button><button class="link" type="button" id="rever">Ver os quadradinhos</button></div></div></div></section>
+</main>
+<div id="quads"></div>
+<aside class="cartao" id="cartao" role="dialog" aria-labelledby="cT" aria-describedby="cP"><h3 id="cT"></h3><p id="cP"></p><div><button class="link" type="button" id="cOutro">Outro</button><button class="link" type="button" id="cFecha">Fechar</button></div></aside>
+<script defer src="js/app.js"></script>
+</body>
+</html>
