@@ -11,13 +11,35 @@ sai=lambda f,a,b:1-(1-cl((f-a)/(b-a)))**3
 ent=lambda f,a,b:cl((f-a)/(b-a))**3
 def M(px,py,X,Y,s,r=0):
     c,d=np.cos(np.radians(r))*s,np.sin(np.radians(r))*s;return np.array([[c,-d,X-c*px+d*py],[d,c,Y-d*px-c*py],[0,0,1.]])
-def pose(f,K):
+def pose_(f,K):
     """K=[(quadro,X,Y,escala,giro,tipo)]: tipo l = segue andando devagar, s = golpe com aceleração e freio"""
     if f<=K[0][0]:return K[0][1:5]
     for a,b in zip(K,K[1:]):
         if f<b[0]:
             k=S(f,a[0],b[0]) if (b[5] if len(b)>5 else 's')=='s' else (f-a[0])/(b[0]-a[0]);return mix(a[1],b[1],k),mix(a[2],b[2],k),float(np.exp(mix(np.log(a[3]),np.log(b[3]),k))),mix(a[4],b[4],k)
     return K[-1][1:5]
+GX=np.linspace(-2.2,2.2,13);GW=np.exp(-GX**2/2);GW/=GW.sum()
+def pose(f,K,sg=2.0):
+    """a mesma pose com o movimento em onda larga: nada começa nem para seco"""
+    P=np.array([pose_(f+d*sg,K) for d in GX]);P[:,2]=np.log(P[:,2]);X,Y,z,r=GW@P;return X,Y,float(np.exp(z)),r
+def _cam():
+    V=np.load('c/ref.npy').copy();t=np.arange(len(V))/2;g=np.interp(t,[0,42,47,58,61,64,70,83,118,120],[1,1,0,0,0,0,0,1,1,0]);V[:,2]*=g;V[:,3]*=np.interp(t,[45,47,57,59],[1,.25,.25,1]);G=[np.eye(3)]
+    for x,y,r,z in V:G.append(M(540,960,540+x,960+y,np.exp(z),r)@G[-1])
+    return np.array(G)
+CAM=_cam()
+def cref(f):c=cl(f*2/1199)*1199;i=int(c);return CAM[i]*(1-c+i)+CAM[min(i+1,1199)]*(c-i)
+def segue(f,K,anc,ini=None,fim=None):
+    """câmera medida na referência, ancorada nas poses K nos tempos `anc`; antes de ini e depois de fim volta pra K"""
+    def de(a):
+        X,Y,s,r=pose_(a,K);B=cref(f)@np.linalg.inv(cref(a));q=B@[X,Y,1];return np.array([q[0],q[1],np.log(s*np.hypot(B[0,0],B[1,0])),r+np.degrees(np.arctan2(B[1,0],B[0,0]))])
+    i=sum(f>=a for a in anc)-1
+    if i<0:v=de(anc[0])
+    elif i>=len(anc)-1:v=de(anc[-1])
+    else:k=S(f,anc[i],anc[i+1],2);v=de(anc[i])*(1-k)+de(anc[i+1])*k
+    w=0 if (ini is None or f>=ini[1]) else 1-S(f,*ini,2)
+    if fim and f>fim[0]:w=S(f,*fim,2)
+    if w>0:X,Y,s,r=pose(f,K);v=v*(1-w)+np.array([X,Y,np.log(s),r])*w
+    return v[0],v[1],float(np.exp(v[2])),v[3]
 Q=[0]
 def nq(k):return int(min(max(Q[0],CL[k][4]),CL[k][5]))
 @lru_cache(4)
@@ -94,22 +116,22 @@ def peca(o,k,E,A,s,r=0,op=1.):
 FAROL=((575,1014),188,246,-5);RODA=((513,1171),167,187,0);FQ=((552,948),142,252,18);RODP=((503,1024),288,300,0)
 exec(open(os.path.join(os.path.dirname(os.path.realpath(__file__)),'cenas.py')).read())
 from clipes import BATE
-def tremor(f):
-    """batida: soco de zoom, giro e sacudida que morrem em ~8 quadros, em cima de câmera na mão que nunca para"""
-    z,r,x,y=1.035,.38*np.sin(f*.21)+.22*np.sin(f*.47+1),8*np.sin(f*.17+.5)+5*np.sin(f*.39),9*np.sin(f*.14+2)+5*np.sin(f*.33+1)
-    for i,(h,g) in enumerate(BATE):
-        t=f-h+.8
-        if 0<t<16:
-            e=g*min(t/.8,1)*np.exp(-t/3.1);d=1 if i%2 else -1;z+=.060*e;r+=1.5*d*e*np.cos(t*1.35);x+=20*d*e*np.sin(t*1.75);y+=26*e*np.cos(t*1.6)
-    return M(540,960,540+x,960+y,z,r)
-def treme(o,f):return cv2.warpAffine(o.astype(f32),tremor(f)[:2],(W,H),flags=1,borderMode=cv2.BORDER_REFLECT_101)
+FORTE=[h for h,g in BATE if g>=1 and h>200]
+def balanco(f):
+    """a câmera desliza de um lado pro outro: passa pelo meio na batida forte e troca de lado; a letra vai junto"""
+    N=[205]+[(a+b)/2 for a,b in zip(FORTE,FORTE[1:])]+[FORTE[-1]+9];i=sum(f>=n for n in N)-1
+    if i<0:return np.eye(3)
+    if i>=len(N)-1:u=(-1.)**(len(N)-1)
+    else:k=(f-N[i])/(N[i+1]-N[i]);u=(-1.)**i*np.cos(np.pi*k)
+    w=cl((f-205)/12);w=w*w*(3-2*w);w*=1-cl((f-588)/10);return M(540,960,540+28*u*w,960+5*u*w,1+.055*w,-.22*u*w)
+def treme(o,f):return cv2.warpAffine(o.astype(f32),balanco(f)[:2],(W,H),flags=1,borderMode=cv2.BORDER_REFLECT_101)
 def cena(f):
     for a,g in reversed(CENAS):
         if f>=a:return g(f)
 def final(o,c):
     Y,X=GR();o=o*(1.03-.26*(((X-540)/540)**2*.30+((Y-960)/960)**2*.70))[...,None];b=bor(cv2.resize(np.clip(o.max(2)-205,0,60)/60,(W,H)),22);o=o+(255-o).clip(0)*(b*.10)[...,None];r=np.random.default_rng(c).normal(0,1.6,(H,W,1)).astype(f32);return np.clip(o+r+.5,0,255).astype(np.uint8)
 def frame(c):
-    Q[0]=c;f=c/2;r=any(a<=f<=b for a,b in RAP);B=any(-.8<=f-h<=4 for h,_ in BATE);n=(5 if r else 1) if SUB>1 else (56 if any(x<=f<=y for x,y in((27,29),(42.2,45.6),(49.8,54.8))) else 24 if r else 9 if B else 4);d=.46;P=[x for x in CORTES if f<x<f+d];d=min([d]+[x-f-1e-4 for x in P]);return sum(treme(cena(f+d*j/n),f+d*j/n) for j in range(n))/n
+    Q[0]=c;f=c/2;r=any(a<=f<=b for a,b in RAP);n=(5 if r else 1) if SUB>1 else (56 if any(x<=f<=y for x,y in((27,29),(42.2,45.6),(49.8,54.8))) else 24 if r else 6);d=.46;P=[x for x in CORTES if f<x<f+d];d=min([d]+[x-f-1e-4 for x in P]);return sum(treme(cena(f+d*j/n),f+d*j/n) for j in range(n))/n
 if __name__=='__main__':
     O=os.environ.get('SAIDA','out');os.makedirs(O,exist_ok=True)
     for c in map(int,os.environ['LISTA'].split()):cv2.imwrite(f'{O}/{c:05d}.png',final(frame(c),c),[16,1])
