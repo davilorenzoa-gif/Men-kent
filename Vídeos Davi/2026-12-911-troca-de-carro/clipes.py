@@ -53,13 +53,13 @@ def fonte(k):
 BATE=[(4,.6),(27.4,.7),(50.2,1),(65,1),(80.4,.6),(86,.9),(93.7,.7),(102.4,.8),(112,1),(127,1),(137.7,.8),(154.7,.7),(172.7,.7),(180.4,.7),(188,1),(208.4,1),(215.7,.7),(225,1),(240.4,.8),(248,.8),(257,1),(270,.6),(281,1),(289.5,1),(296,.6),(304,.6),(313,.8)]+[(321.7+8.67*i,1 if i%2==0 else .62) for i in range(33)]
 _U={}
 def tempo(k,c,n):
-    """velocidade do clipe: dispara na batida e volta a andar, nunca para"""
+    """velocidade do clipe: anda sempre e acelera em onda larga na batida, sem tranco"""
     c0,c1=CL[k][4:6]
     if k=='tras':
         f=c/2;x=min(max((f-62)/63,0),1);return float((n-1)*(.12*x+.88*(x*x*(3-2*x)) if f<125 else 1-.62*(1-np.exp(-(f-125)/9))))
     if k not in _U:
-        f=(c0+np.arange((c1-c0)*4+1)/4)/2;v=np.full(len(f),.75)
-        for h,g in BATE:d=f-h+.6;v+=g*2.6*np.where(d>0,np.exp(-np.maximum(d,0)/2.4)*np.minimum(d/.9,1),0)
+        f=(c0+np.arange((c1-c0)*4+1)/4)/2;v=np.full(len(f),1.)
+        for h,g in BATE:v+=max(g-.55,0)*2.2*np.exp(-((f-h-1)/3.2)**2)
         u=np.r_[0,np.cumsum((v[1:]+v[:-1])/2)];_U[k]=u/u[-1]
     return float(np.interp((c-c0)*4,np.arange(len(_U[k])),_U[k]))*(n-1)
 def S01(x,a,b):x=np.clip((x-a)/(b-a),0,1);return x*x*(3-2*x)

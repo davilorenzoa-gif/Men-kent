@@ -5,7 +5,9 @@ Edit pessoal do Davi (27/12/2026). 20 s, 1080×1920, 60 q/s. **Só o código est
 **Pedido:** "quero que você use esse mesmo áudio, as mesmas fontes do vídeo, com as letras exatamente parecidas. Tente ser o mais fiel possível à referência."
 **Referência:** @quentin.fx1, "Probably my best edit yet" (TikTok `7673600070226349345`). Música: "MONTAGEM URANIUM (Slowed)", ZAYLO.
 
-**2.0 (mesmo dia, versão principal):** o Davi achou a abertura da 1.0 "muito irreal, não parece que ela tá na rua" e as cenas do GT3 "travadas, parece que a imagem tá congelada". Agora é **só filmagem real** (nada ampliado por IA, nenhum céu pintado), o branco é um GT3 num estacionamento de verdade, a câmera gira em volta do carro o tempo todo e cada batida tem soco de zoom, giro e sacudida. Cortes, transições e letras seguem a referência; o cenário é inspiração, não cópia. Letreiro 3D: **DAVI.FX**.
+**3.0 (mesmo dia, versão principal):** o Davi achou a 2.0 "tremendo demais": a referência **não treme**, a câmera "mexe bem suave de um lado pro outro, seguindo as letras". Saiu o tremor. A câmera agora usa o **caminho medido na própria referência** (`ref.py`): passeia atrás de "I DON'T PLAY THAT FACT" e desliza com NO → YOU → NEVER → COME. No GT3 entra um balanço lateral largo que cruza o meio na batida forte e troca de lado (`balanco()`).
+
+**2.0 (mesmo dia):** o Davi achou a abertura da 1.0 "muito irreal, não parece que ela tá na rua" e as cenas do GT3 "travadas, parece que a imagem tá congelada". Agora é **só filmagem real** (nada ampliado por IA, nenhum céu pintado), o branco é um GT3 num estacionamento de verdade, a câmera gira em volta do carro o tempo todo e cada batida tem soco de zoom, giro e sacudida. Cortes, transições e letras seguem a referência; o cenário é inspiração, não cópia. Letreiro 3D: **DAVI.FX**.
 
 ## Fontes (medidas quadro a quadro)
 
@@ -40,7 +42,7 @@ Pasta de trabalho com `v/` (os .mp4), `r/` (quadros da referência) e estes scri
 5. `bash n/render.sh`: os 1200 quadros (retoma de onde parou); ffmpeg junta com o áudio da referência.
 6. `python3 n/mexe.py nosso.mp4 ref.mp4`: compara o **movimento** dos dois; `n/confere.py`: ritmo e arquivo.
 
-`BATE` (em `clipes.py`) é a lista de batidas com força: manda na velocidade dos clipes e no `tremor()` do `edit.py`. `cenas.py` tem o roteiro; `letras.py`, a tipografia.
+`BATE` (em `clipes.py`) é a lista de batidas com força: manda na velocidade dos clipes e no `balanco()` do `edit.py`. Antes de tudo, `python3 n/ref.py` mede a câmera da referência (ignora as letras). `n/suave.py` compara velocidade e tranco com ela. `cenas.py` tem o roteiro; `letras.py`, a tipografia.
 
 ## Lições
 
@@ -55,3 +57,6 @@ Pasta de trabalho com `v/` (os .mp4), `r/` (quadros da referência) e estes scri
 - **Foto ou clipe ampliado por IA entrega na hora** em edit de carro real. Melhor trocar de clipe do que ampliar.
 - Rastreio quadro a quadro acumula erro: o aro saía do lugar entre as chaves. Casar cada quadro direto com a chave conferida mais próxima (`fino.py`, ECC) não deriva.
 - Trocar o cenário por baixo do carro: o novo nasce **de baixo do carro pra fora**, senão aparece o borrão de onde o carro antigo foi apagado.
+- **"Falta movimento" não se resolve com tremor.** O primeiro conserto pôs sacudida na batida e piorou (tranco 3x o da referência). Desenhar a velocidade da câmera quadro a quadro, dela e nossa, mostrou na hora: a dela é onda larga e lisa, a nossa era agulha. Fazer esse gráfico (`camera.py` + `grafico.py`) **antes** de mexer.
+- Câmera de edit se **copia da referência**, não se inventa: medir passo a passo (sem as letras), somar e ancorar em 2 ou 3 poses do nosso carro.
+- Batida em clipe: acelerar em onda larga (~6 quadros), nunca com arranque seco.
