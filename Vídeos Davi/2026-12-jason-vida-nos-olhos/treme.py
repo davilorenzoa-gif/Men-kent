@@ -1,5 +1,5 @@
 import cv2,numpy as np,sys;sys.path.insert(0,'k')
-import montagem;from corte import T0,R
+import filme;from corte import T0,R
 c=cv2.VideoCapture(sys.argv[1]);F=[]
 while 1:
     ok,x=c.read()
