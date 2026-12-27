@@ -20,3 +20,6 @@ Bonecos: `blender/bonecos.py` (100% em código) → `blender/converter.mjs`. Let
 ## Verificado (Chromium daqui, sem placa de vídeo)
 Fotos em 390, 768, 900, 1100 e 1440; giro da manivela com o mouse, as 8 cápsulas seguidas, puxar letra, tocar e pausar a banda, recarregar, teclado, movimento reduzido, sem JavaScript, offline, console limpo.
 **Não verificado:** celular de verdade (fluidez) e o som ouvido.
+
+## Tom (27/12/2026, ajuste do Davi: "pode ser mais fofo, fala que ela é uma boa amiga")
+Cada papel diz uma coisa boa dela **como amiga** e o fim agradece ("Valeu por ser uma amiga tão boa."). Continua sem elogio de aparência, coração ou convite. Os textos ficam em `src/textos.js` (a lista sem JavaScript, no `index.html`, repete os mesmos).
