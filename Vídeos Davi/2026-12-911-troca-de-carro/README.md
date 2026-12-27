@@ -5,7 +5,7 @@ Edit pessoal do Davi (27/12/2026). 20 s, 1080×1920, 60 q/s. **Só o código est
 **Pedido:** "quero que você use esse mesmo áudio, as mesmas fontes do vídeo, com as letras exatamente parecidas. Tente ser o mais fiel possível à referência."
 **Referência:** @quentin.fx1, "Probably my best edit yet" (TikTok `7673600070226349345`). Música: "MONTAGEM URANIUM (Slowed)", ZAYLO.
 
-Mesmos cortes, tempos, transições e letras; a filmagem é outra e o letreiro 3D virou **DAVI.FX**.
+**2.0 (mesmo dia, versão principal):** o Davi achou a abertura da 1.0 "muito irreal, não parece que ela tá na rua" e as cenas do GT3 "travadas, parece que a imagem tá congelada". Agora é **só filmagem real** (nada ampliado por IA, nenhum céu pintado), o branco é um GT3 num estacionamento de verdade, a câmera gira em volta do carro o tempo todo e cada batida tem soco de zoom, giro e sacudida. Cortes, transições e letras seguem a referência; o cenário é inspiração, não cópia. Letreiro 3D: **DAVI.FX**.
 
 ## Fontes (medidas quadro a quadro)
 
@@ -28,18 +28,19 @@ Impact e Times são da Microsoft: não entram no repo (variável `MS` aponta a p
 
 ## Filmagem (creditar na legenda)
 
-911 branco: @blake.carspots e @craigtheporscheguy. GT3 RS prata: @motorcarsofjackson. Detalhes: @porscheforeverbro / @knightsbridgeqatar, @d.hague04, @r3motorcars. Os IDs e os tempos de cada trecho estão no `CL` do `clipes.py`.
+911 branco: @belui_carspotter (farol), @chassayautomobiles (traseira), @valoy.studios (volta e roda). GT3 RS prata: @motorcarsofjackson. Detalhes: @porscheforeverbro / @knightsbridgeqatar, @r3motorcars. IDs e tempos no `CL` do `clipes.py`.
 
 ## Refazer
 
-Pasta de trabalho com `v/` (os .mp4) e os scripts em `ed/`:
-1. `python3 ed/clipes.py fonte <nomes>`: extrai, recorta (ISNet) e amplia.
-2. `sh ed/um.sh <nomes>`: um quadro por 1/60 s, com cor, e o rastro do carro.
-3. `python3 ed/lado.py folha.jpg 10 20 30`: referência em cima, nosso embaixo.
-4. `EDIT=ed/edit.py sh ed/blocos.sh f 1 0 1199`; refazer só uns quadros: `sh ed/refz.sh g 300 301`.
-5. ffmpeg junta com o áudio da referência.
+Pasta de trabalho com `v/` (os .mp4), `r/` (quadros da referência) e estes scripts em `n/`:
+1. `python3 n/clipes.py fonte <nomes>`: extrai e recorta o carro (BiRefNet, ~4,5 s por quadro).
+2. `python3 n/clipes.py rastro <nomes>` e, pra farol e roda, `python3 n/fino.py dh rod far fq` + `python3 n/clipes.py ajusta dh rod far fq`. Conferir com `python3 n/vel.py folha.png dh rod far fq`. `n/masc_far.py` depois dos quadros do `far`.
+3. `python3 n/falta.py 0 1 <nomes>`: um quadro por 1/60 s, com cor (só faz o que falta).
+4. `bash n/prova.sh folha.jpg 10 20 30`: rascunho com a referência em cima e o nosso embaixo.
+5. `bash n/render.sh`: os 1200 quadros (retoma de onde parou); ffmpeg junta com o áudio da referência.
+6. `python3 n/mexe.py nosso.mp4 ref.mp4`: compara o **movimento** dos dois; `n/confere.py`: ritmo e arquivo.
 
-`cenas.py` tem o roteiro (câmera por quadro-chave, em quadros de 1/30 s); `edit.py` é o motor; `letras.py`, a tipografia.
+`BATE` (em `clipes.py`) é a lista de batidas com força: manda na velocidade dos clipes e no `tremor()` do `edit.py`. `cenas.py` tem o roteiro; `letras.py`, a tipografia.
 
 ## Lições
 
@@ -50,3 +51,7 @@ Pasta de trabalho com `v/` (os .mp4) e os scripts em `ed/`:
 - Corte seco dentro de uma cena precisa entrar em `CORTES`, senão o motion blur mistura as duas tomadas num quadro.
 - Giro muito rápido (o anel de texto) precisa de 56 amostras; com 24 a letra vira "pente".
 - `pgrep -f nome` dentro de um laço acha o próprio laço e nunca termina.
+- **"Parece congelado" = falta paralaxe, não falta zoom.** Medido: a 1.0 andava de 3 a 12 vezes menos que a referência. O clipe era de carro parado com câmera quase parada, em câmera lenta. Conserto: escolher filmagem em que a câmera **dá a volta no carro**, deixar o clipe disparar na batida e nunca parar, e somar tremor de câmera na mão. Medir com `mexe.py` antes de entregar.
+- **Foto ou clipe ampliado por IA entrega na hora** em edit de carro real. Melhor trocar de clipe do que ampliar.
+- Rastreio quadro a quadro acumula erro: o aro saía do lugar entre as chaves. Casar cada quadro direto com a chave conferida mais próxima (`fino.py`, ECC) não deriva.
+- Trocar o cenário por baixo do carro: o novo nasce **de baixo do carro pra fora**, senão aparece o borrão de onde o carro antigo foi apagado.

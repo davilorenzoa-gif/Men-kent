@@ -1,5 +1,5 @@
 """911 branco -> GT3 RS, recriação do edit de referência com filmagem própria
-LISTA="10 20" SAIDA=pasta SUB=2 python3 ed/edit.py     f = quadro a 30/s (o mesmo número da referência); saída a 60/s"""
+LISTA="10 20" SAIDA=pasta SUB=2 python3 n/edit.py     f = quadro a 30/s (o mesmo número da referência); saída a 60/s"""
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.realpath(__file__)))
 from letras import *
 from clipes import CL
@@ -30,11 +30,29 @@ def _pm(k,c):
     if n>2:m=m*(cv2.GaussianBlur((l==1+np.argmax(s[1:,4])).astype(f32),(0,0),3)>.03)
     m=cv2.GaussianBlur(np.minimum(m,cv2.erode(m,np.ones((3,3)))*1.15).clip(0,1),(0,0),.8);m=cv2.resize(m,(x.shape[1],x.shape[0]),interpolation=1);return np.dstack([x*m[...,None],m*255]).clip(0,255).astype(np.uint8)
 @lru_cache(None)
-def _T(k):return np.load(f'c/{k}.npy')
+def _T(k):return np.load(f'c/{k}.npy')@norma(k)
+@lru_cache(None)
+def norma(k):
+    """leva as coordenadas da 1ª versão das cenas (carro no mesmo lugar e tamanho) pro clipe novo"""
+    g=lambda x,y,X,Y,s:np.array([[s,0,X-s*x],[0,s,Y-s*y],[0,0,1.]])
+    if k in FIXO:return g(*FIXO[k])
+    if k in CAIXA:
+        x0,x1,y0,y1=CAIXA[k][:4];L=np.load(f'c/{k}_cx.npy');i=CAIXA[k][4];a=L[i];b=L[0];s=(a[1]-a[0])*(b[3]-b[2])/(a[3]-a[2])/(x1-x0);return g((x0+x1)/2,(y0+y1)/2,(b[0]+b[1])/2,(b[2]+b[3])/2,s)
+    return np.eye(3)
+FIXO=dict(far=(575,1014,480,967,.862),rod=(513,1171,561,956,.69),dh=(503,1024,436,1114,.52),fq=(552,948,282,629,.667),ct=(276,628,300,815,.70),tl=(573,895,470,936,.74))
+CAIXA=dict(tras=(119,974,716,1336,0),orb=(158,933,768,1349,0),tqb=(122,915,786,1196,0),orc=(165,959,784,1193,-1),jz=(56,938,670,1229,0),lado=(60,930,900,1180,0),fr=(71,930,778,1319,0))
 def T(k,c=None):return _T(k)[(nq(k) if c is None else c)-CL[k][4]]
+def cobre(k,s,r,A):
+    """com a câmera parada, o quadro da filmagem sempre cobre a tela (sem borda espelhada)"""
+    if s<.8 or k not in('orb','tqb','orc','jz','lado','fr','tras','tl'):return A
+    w=1-cl((abs(r)-.6)/1.6);z=np.hypot(A[0,0],A[1,0]);A=A.copy()
+    if w<=0:return A
+    if z<1:A=M(540,960,540,960,1/z**w)@A;z=np.hypot(A[0,0],A[1,0])
+    for i,L in((0,W),(1,H)):A[i,2]+=w*(min(max(A[i,2],L-L*z),0)-A[i,2]) if z>=1 else 0
+    return A
 def preso(k,p,X,Y,s,r=0,fixo=1.):
     """ponto p do 1º quadro do clipe vai pra (X,Y) na tela, com o carro travado"""
-    t=T(k);q=t@[p[0],p[1],1];s0=np.hypot(t[0,0],t[1,0])**fixo;r0=np.degrees(np.arctan2(t[1,0],t[0,0]))*fixo;return M(q[0],q[1],X,Y,s/s0,r-r0)
+    t=T(k);q=t@[p[0],p[1],1];s0=np.hypot(t[0,0],t[1,0])**fixo;r0=np.degrees(np.arctan2(t[1,0],t[0,0]))*fixo;return cobre(k,s,r,M(q[0],q[1],X,Y,s/s0,r-r0))
 def placa(k,A):
     c=nq(k);im=_im(k,c);q=im.shape[1]/W;s=np.hypot(A[0,0],A[1,0])/q
     if s<.55:im=_im2(k,c);q/=2
@@ -73,15 +91,25 @@ def funda(f_,m):
 def peca(o,k,E,A,s,r=0,op=1.):
     """pedaço redondo do clipe (roda, farol) encolhido no próprio centro"""
     c=(A@T(k)@[*E[0],1])[:2];B=M(c[0],c[1],c[0],c[1],s,r)@A;m=elipse(k,*E,B)*op;return o*(1-m)+placa(k,B)*m
-FAROL=((575,1014),174,246,9);RODA=((513,1171),165,187,0);FQ=((552,948),181,252,-3);RODP=((503,1024),357,335,0)
+FAROL=((575,1014),188,246,-5);RODA=((513,1171),167,187,0);FQ=((552,948),142,252,18);RODP=((503,1024),288,300,0)
 exec(open(os.path.join(os.path.dirname(os.path.realpath(__file__)),'cenas.py')).read())
+from clipes import BATE
+def tremor(f):
+    """batida: soco de zoom, giro e sacudida que morrem em ~8 quadros, em cima de câmera na mão que nunca para"""
+    z,r,x,y=1.035,.38*np.sin(f*.21)+.22*np.sin(f*.47+1),8*np.sin(f*.17+.5)+5*np.sin(f*.39),9*np.sin(f*.14+2)+5*np.sin(f*.33+1)
+    for i,(h,g) in enumerate(BATE):
+        t=f-h+.8
+        if 0<t<16:
+            e=g*min(t/.8,1)*np.exp(-t/3.1);d=1 if i%2 else -1;z+=.060*e;r+=1.5*d*e*np.cos(t*1.35);x+=20*d*e*np.sin(t*1.75);y+=26*e*np.cos(t*1.6)
+    return M(540,960,540+x,960+y,z,r)
+def treme(o,f):return cv2.warpAffine(o.astype(f32),tremor(f)[:2],(W,H),flags=1,borderMode=cv2.BORDER_REFLECT_101)
 def cena(f):
     for a,g in reversed(CENAS):
         if f>=a:return g(f)
 def final(o,c):
     Y,X=GR();o=o*(1.03-.26*(((X-540)/540)**2*.30+((Y-960)/960)**2*.70))[...,None];b=bor(cv2.resize(np.clip(o.max(2)-205,0,60)/60,(W,H)),22);o=o+(255-o).clip(0)*(b*.10)[...,None];r=np.random.default_rng(c).normal(0,1.6,(H,W,1)).astype(f32);return np.clip(o+r+.5,0,255).astype(np.uint8)
 def frame(c):
-    Q[0]=c;f=c/2;r=any(a<=f<=b for a,b in RAP);n=(5 if r else 1) if SUB>1 else (56 if any(x<=f<=y for x,y in((27,29),(42.2,45.6),(49.8,54.8))) else 24 if r else 3);d=.46;P=[x for x in CORTES if f<x<f+d];d=min([d]+[x-f-1e-4 for x in P]);return sum(cena(f+d*j/n) for j in range(n))/n
+    Q[0]=c;f=c/2;r=any(a<=f<=b for a,b in RAP);B=any(-.8<=f-h<=4 for h,_ in BATE);n=(5 if r else 1) if SUB>1 else (56 if any(x<=f<=y for x,y in((27,29),(42.2,45.6),(49.8,54.8))) else 24 if r else 9 if B else 4);d=.46;P=[x for x in CORTES if f<x<f+d];d=min([d]+[x-f-1e-4 for x in P]);return sum(treme(cena(f+d*j/n),f+d*j/n) for j in range(n))/n
 if __name__=='__main__':
     O=os.environ.get('SAIDA','out');os.makedirs(O,exist_ok=True)
     for c in map(int,os.environ['LISTA'].split()):cv2.imwrite(f'{O}/{c:05d}.png',final(frame(c),c),[16,1])
