@@ -60,11 +60,17 @@ def cru(n,i):
 def dup(n):                                   # quadro repetido na fonte (isolado): vira quadro reconstruido
     G=[cv2.cvtColor(cv2.resize(load(n,i),None,fx=.33,fy=.33,interpolation=3),6).astype('f4') for i in range(SH[n][2]-SH[n][1]+1)]
     d=np.array([np.abs(a-b).mean() for a,b in zip(G,G[1:])]);m=np.median(d)
-    return {i+1 for i in range(1,len(d)-1) if d[i]<.35*m and d[i-1]>.5*m and d[i+1]>.5*m}
+    o=set();i=1
+    while i<len(d)-1:                         # trava de ate 2 quadros, com movimento dos dois lados
+        j=i
+        while j<len(d) and d[j]<.35*m:j+=1
+        if 0<j-i<3 and j<len(d) and d[i-1]>.5*m and d[j]>.5*m:o|=set(range(i+1,j+1))
+        i=max(j,i+1)
+    return o
 def entre(n,p):                               # quadro intermediario por fluxo
     p=float(p);a=int(p);c=a+1
-    if a in dup(n):a-=1
-    if c in dup(n):c+=1
+    while a in dup(n):a-=1
+    while c in dup(n):c+=1
     f=np.float32((p-a)/(c-a));A=cru(n,a)
     if f<.06:return A.astype('f4')
     if f>.94:return cru(n,c).astype('f4')
