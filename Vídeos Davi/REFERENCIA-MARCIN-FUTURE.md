@@ -1,0 +1,20 @@
+# @marcin_future (TikTok): a linguagem dele, medida
+
+O Davi indicou em 27/12/2026: "ótimo para pegar suas referências de edição". 86 mil seguidores, After Effects, quase tudo Clark Kent/Smallville, 1:1 a 60 q/s. 8 vídeos baixados e 6 olhados quadro a quadro. Dele se copia o **gesto e o tempo**, nunca o vídeo.
+
+| Gesto | Como é (quadros a 60 q/s) |
+|---|---|
+| **Anel de luz** | anel branco nasce de um objeto da cena, ~20 quadros crescendo; o miolo acende branco; 2 a 5 quadros de tela branca; a cena nova abre num círculo com borda dupla em ~14 |
+| **Metal líquido** | a imagem derrete das bordas em ~9 quadros, vira cromo no meio e a cena nova sai derretida em ~10 |
+| **Chicote** | 5 quadros acelerando com a imagem espelhada na lateral, barra branca atravessando de cima pra baixo, ~10 assentando |
+| **Cor que corre** | no impacto o fundo vira vermelho → roxo → azul → ciano → verde em ~18 quadros, com riscos saindo das luzes; a pele segura a cor dela |
+| **Pulso P&B** | entre as batidas a cena perde a cor e o foco por ~8 quadros e volta |
+| **Entrada borrada** | corte seco com borrão de zoom que limpa em 6 a 8 quadros |
+| **Letra acesa** | fina, larga, curva, branca com brilho, presa no corpo; entra letra por letra e escurece o que está atrás |
+| **Neon em volta** | uma linha dá a volta no personagem e fica fraca onde é escuro |
+| **Faixas de cinema tortas** | entram inclinadas com borda vermelha acesa e abrem no golpe |
+| **Refrão** | a 2ª metade repete a ideia mais escura e com franja de cor na beira |
+
+**Onde usamos:** `2026-12-jason-vida-nos-olhos/fx.py` (cada gesto é uma função; serve pra qualquer edit).
+**Lição:** ele não faz um efeito por corte. Uns 3 cortes grandes levam transição de verdade; os outros são secos, com pulso e borrão.
+Não reproduzido: sala 3D com a TV antiga (Blender) e títulos em 3D.
