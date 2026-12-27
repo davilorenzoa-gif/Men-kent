@@ -19,4 +19,4 @@ O Davi indicou em 27/12/2026: "ótimo para pegar suas referências de edição".
 **Lição:** ele não faz um efeito por corte. Uns 3 cortes grandes levam transição de verdade; os outros são secos, com pulso e borrão.
 Não reproduzido: sala 3D com a TV antiga (Blender) e títulos em 3D.
 
-**Gosto do Davi (27/12/2026):** não quis texto na abertura nem o rosto cortado em fatias; pediu transição com **batida + rotação**. Padrão novo: giro contínuo nos olhos caindo na batida, palma e bumbo (`GIRO` e `SOCO` no `edit3.py` do Jason).
+**Gosto do Davi (27/12/2026):** não quis texto na abertura nem o rosto cortado em fatias; pediu transição com **batida + rotação**. Padrão novo: giro contínuo nos olhos caindo na batida, palma e bumbo (`SOCO` e `MOV` no `edit4.py` do Jason). **E nunca só um gesto:** giro em todo corte ele achou repetitivo; alternar lado, outro lado, baixar, zoom que afasta, giro, pêndulo e virada 3D.

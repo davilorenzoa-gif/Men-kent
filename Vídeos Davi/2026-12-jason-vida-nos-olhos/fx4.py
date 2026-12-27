@@ -169,5 +169,5 @@ def giroflex(x,t,z,cam):                       # a policia ja aparece no reflexo
     for a in(-.21,.24):m=m+np.exp(-(((u-a)/.17)**4+((v-.0)/.12)**4))
     m=m*(1-ss(28,78,cv2.GaussianBlur(x,(0,0),1.5*z+.1).mean(2)));f=2*np.pi*(t-B(15))/(P/2)
     a=np.clip(np.sin(f),0,1);b=np.clip(-np.sin(f),0,1);sw=np.exp(-((u-.35*np.sin(f*.5))/.10)**2)
-    m=m*ss(B(15)+.14,B(15)+.24,t)*ss(B(16)-.05,B(16)-.12,t)
+    m=m*ss(B(15)+.14,B(15)+.24,t)*ss(B(16)-.05,B(16)-.12,t)*(1-ss(.17,.10,abs(t-B(15.5))))
     return x+(m*(.10+.95*sw+.35*np.exp(-((v+.05)/.03)**2)))[...,None]*(np.float32([20,26,205])*a+np.float32([215,80,22])*b)
