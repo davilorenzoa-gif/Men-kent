@@ -8,8 +8,10 @@ export type Edicao = any;
 export const Q = 1 / 30;
 export const segundo = (p: any, m: Marcas, s = '') => (p['b' + s] !== undefined ? m.fase + (p['b' + s] * 60) / m.bpm : p['t' + s] ?? p[s]);
 export function monta(e: Edicao, m: Marcas) {
-  const pl = e.planos.map((p: any) => ({ ...p, t: segundo(p, m), tr: TR[p.entra ?? 'corte'] as Transicao })); pl.forEach((p: any, i: number) => { p.fim = pl[i + 1]?.t ?? e.fim; if (!p.tr) throw new Error('transição desconhecida: ' + p.entra); });
-  const tx = (e.textos ?? []).map((x: any) => ({ ...x, t: segundo(x, m), ate: x.bate !== undefined ? segundo({ b: x.bate }, m) : x.ateb !== undefined ? segundo({ b: x.ateb }, m) : x.ate })); return { ...e, planos: pl, textos: tx };
+  // A imagem chega um tico ANTES do som (adianta): atrasada o olho percebe na hora, adiantada não. assenta encurta a volta de toda transição.
+  const ad = e.adianta ?? 0.042, as = e.assenta ?? 0.7, bat = (x: any, s = '') => segundo(x, m, s) - (x['b' + s] !== undefined ? ad : 0);
+  const pl = e.planos.map((p: any) => { const tr = TR[p.entra ?? 'corte'] as Transicao; return { ...p, t: bat(p) - (tr?.centro ?? 0) * Q, tr: tr && { ...tr, pos: tr.pos > 5 ? Math.max(5, Math.round(tr.pos * as)) : tr.pos } }; }); pl.forEach((p: any, i: number) => { p.fim = pl[i + 1]?.t ?? e.fim; if (!p.tr) throw new Error('transição desconhecida: ' + p.entra); });
+  const tx = (e.textos ?? []).map((x: any) => ({ ...x, t: bat(x), golpes: x.golpesb ? x.golpesb.map((b: number) => bat({ b })) : x.golpes, ate: x.bate !== undefined ? segundo({ b: x.bate }, m) : x.ateb !== undefined ? segundo({ b: x.ateb }, m) : x.ate })); return { ...e, planos: pl, textos: tx };
 }
 export type Montada = ReturnType<typeof monta>;
 export const qual = (M: Montada, t: number) => { let k = 0; while (k < M.planos.length - 1 && t >= M.planos[k + 1].t - 1e-4) k++; return k; };
@@ -19,7 +21,7 @@ export function efeito(M: Montada, k: number, t: number): Fx {
   if (n?.tr.pre && n.tr.sai) { const q = (t - n.t) / Q + n.tr.pre; if (q > 0) f = soma(f, n.tr.sai(lim(q / n.tr.pre), Math.floor(q + 1e-3)), F); }
   if (p.pb) f.pb = Math.max(f.pb, mix(p.pb[0], p.pb[1], suave((t - p.t) / p.pb[2])));
   if (p.sirene) f.sirene += p.sirene;
-  for (const g of p.golpes ?? []) { const s = segundo({ b: g }, M.marcas) , d = t - s; if (d >= 0 && d < 0.3) f = soma(f, { zoom: 1 + 0.045 * Math.exp(-d / 0.07), exp: 1 + 0.25 * Math.exp(-d / 0.06) }); }
+  for (const g of p.golpes ?? []) { const s = segundo({ b: g }, M.marcas) - (M.adianta ?? 0.042), d = t - s; if (d >= 0 && d < 0.3) f = soma(f, { zoom: 1 + 0.045 * Math.exp(-d / 0.07), exp: 1 + 0.25 * Math.exp(-d / 0.06) }); }
   return f;
 }
 /** Onde a câmera está: foto(px) no centro da tela + escala. O zoom é sempre em volta dos olhos. */

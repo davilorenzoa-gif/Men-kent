@@ -34,6 +34,15 @@ Composições: `-quadrado` (1080×1080), `-vertical` (1080×1920) e as duas com 
 - Drop: 6 quadros de riscos verticais → 1 branco → volta da distorção em preto e branco → a cor entra em ~12 quadros.
 - Antes do drop, um plano só, aproximação lenta e **uma palavra** em brasa. Nunca a mesma transição duas vezes seguidas.
 
+## Sincronia (27/12/2026, "as batidas tão meio atrasadas")
+A grade estava certa (erro de 0 a 10 ms); o atraso era do que se VÊ e OUVE. Regras que já estão no motor:
+- `adianta` (0,042 s): a imagem chega 1 quadro antes do som. Atrasada o olho percebe, adiantada não.
+- `assenta` (0,7): encurta a volta das transições. A cena tem que estar legível em ~100 ms.
+- Cortar no bumbo cheio; no contratempo só um `golpes` (pancada de luz e zoom).
+- `velocidade` começa rápida **no corte** (280% → 55%); pico aos 22% da cena soa atrasado.
+- Grave sintetizado com ataque de 1 ms e curto; o do drop chegava no pico 212 ms depois do bumbo. Sopro termina antes da batida.
+- `conferir.py` mede contra o ataque real da música: média tem que dar entre -20 e -40 ms.
+
 ## Lições
 - **WebGL na nuvem:** um navegador com várias abas engasga (um processo de GPU só). `render.mjs` abre um navegador por núcleo.
 - Borrão de movimento = até 40 instantes somados dentro do obturador (220°). Serve pra qualquer transição sem truque.
