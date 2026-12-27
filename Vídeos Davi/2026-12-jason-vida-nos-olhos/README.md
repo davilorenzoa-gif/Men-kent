@@ -41,10 +41,36 @@ Davi sobre a 2.0: "tira esse mãos para cima, tira essa parte também (rosto fat
 - Saiu o chicote; ficaram anel de luz, metal líquido, neon, giroflex e mergulhos (agora girando também).
 Falta o Davi ver e ouvir no celular.
 
-## 4.0 (27/12/2026, versão principal): `edit4.py` + `fx4.py`
+## 4.0 (27/12/2026, reprovada: efeito demais): `edit4.py` + `fx4.py`
 Davi: "essa rotação ficou legal, só que é edit muito repetitiva": jogar pro lado, pro outro, dar zoom e aparecer com zoom afastando, baixar, outro tipo de rotação.
 - `MOV` é a tabela de transições: **um gesto por corte, nunca o mesmo duas vezes seguidas**. Gestos: `x`/`y` (joga a tela), `rot` (giro nos olhos), `pen` (pêndulo, gira preso embaixo), `vy`/`vx` (virada 3D com perspectiva), `z`.
 - `igual()`: o novo chega no mesmo sentido (o movimento atravessa o corte). `bate()`: entra no zoom, aparece perto e **afasta** (aqui a inversão é de propósito, foi pedido dele).
 - Na mesma tomada a tela também pula pro lado e ele aparece do outro (batidas 10,5, 12,5, 15,5).
 - Virada 3D precisa de lente curta (foco 1300) e ~5 quadros a mais que o resto, senão ninguém percebe. Limite de ângulo: 64° na horizontal, 50° na vertical (acima disso aparece o horizonte).
+Falta o Davi ver e ouvir no celular.
+
+## 5.0 "corte de editor" (27/12/2026, versão principal): `corte.py`
+Davi pediu refazer a **abordagem**: "prefiro poucos efeitos, mas extremamente bem executada"; nada que pareça IA mostrando efeito. Recomeçada do zero, sem o motor antigo.
+
+**Erro de base das 4 anteriores:** o drop não é em 2,18 s, é em **5,75 s** (a voz para e entra só grave e palma). Descoberto no espectrograma (`mus.py`), não no detector de batida.
+| Trecho | Música | Imagem |
+|---|---|---|
+| 0–2,18 | só voz | rendido, mão vazia, câmera lenta |
+| 2,18–5,66 | entra o grave | cada plano mais perto: sentado, cigarro, luz no olho |
+| 5,66 | fim da voz | 5 quadros de preto |
+| 5,75–8,61 | drop | as mesmas mãos, com a arma |
+| 8,61–10,04 | levada | respira: um plano só (silhueta) |
+| 10,04–11,47 | varredura longa | avião, abre no plano aberto |
+| 11,47–13,61 | palmas | caminhada em 5 roupas, rosto no mesmo ponto (match cut) |
+| 14,32–16,47 | clímax | óculos com óculos, depois 4 olhares no mesmo ponto |
+| 16,47 | varredura que parece sirene | volta pra noite, mão levantada |
+| 17,18 | último golpe | vira as costas, preto em 17,72 |
+
+- 25 pontos de corte medidos (0 a 1 quadro da música); o resto das batidas fica sem corte de propósito.
+- Só 2 chicotes, os dois nas varreduras, usando a lateral **real** da imagem (nada espelhado).
+- Velocidade acelera no golpe e assenta; acelerado junta quadros reais (obturador), lento usa fluxo.
+- **Uma cor pra tudo**, tirada do clipe original: sombra funda e fria, pele quente, realce que dobra, saturação menor.
+- **Quadro repetido na fonte** vira tranco na câmera lenta: `dup()` acha e reconstrói entre os vizinhos.
+- Conferência: `rev.py` (cortes quadro a quadro), `treme.py` (tranco e brilho por plano).
+- Áudio original inteiro, sem efeito de som.
 Falta o Davi ver e ouvir no celular.
