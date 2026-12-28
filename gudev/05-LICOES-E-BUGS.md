@@ -798,3 +798,11 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 
 - **Voo com personagem (Bianca 2.0, 28/12/2026):** o personagem viaja **de frente pra câmera** e o cenário vem de trás dele e passa pela tela: não perde o rosto nem precisa girar a câmera. Mundo = faixa de uma esfera grande (raio 70) com uma rotação só; objeto fora de vista fica invisível. Entardecer → noite direto do coral pro azul dá marrom: passar por um roxo no meio. Lã com cara de plástico: 3 a 5 fiapos curtos por ponto (0,2 a 0,6 da largura; comprido parece estática).
 - **`cat > arquivo` sem entrada trava o comando inteiro** esperando digitação.
+
+## Carro 3D em túnel e som real (28/12/2026, 911 GTS)
+- **Malha com emissão na textura = cada triângulo vira lâmpada** no Cycles (1,9 milhão). `material.cycles.emission_sampling = 'NONE'` e acender só as luminárias do trecho filmado: de 14 s pra 4 s por quadro.
+- **Carro cinza em túnel some.** Precisa de faixa de luz comprida acima e nas laterais, invisível pra câmera, só pra correr na lataria.
+- **Título do arquivo não prova que o som é real:** "Fast car drive by" era efeito de estúdio, "wet road" tinha passarinho e fala. Passar no `ouvido.py` antes e depois de mixar.
+- **Som real pode virar whoosh na mixagem:** entrada e saída curtas + filtro + reverb. Deixar a passagem durar 2 s ou mais.
+- **Gravação de carro parado acelerando não serve de som contínuo de estrada.** Quem segura a cena é túnel + pneu; o motor entra nos momentos.
+- **Site que responde 429 com "espere 600 s":** parar e esperar. Laço insistindo só prolonga.

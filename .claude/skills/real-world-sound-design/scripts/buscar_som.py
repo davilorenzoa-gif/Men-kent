@@ -89,7 +89,7 @@ def baixar(i, pasta, uso, conferido=''):
         n = i[13:]; r = dict(id=i, licenca='BigSoundBank livre', veredito='OK livre', credito=False, autor='Joseph Sardin', url=f'https://bigsoundbank.com/UPLOAD/mp3/{n}.mp3', pagina='https://bigsoundbank.com/licenses.html')
     elif i.startswith('archive:'):
         n = i[8:]; d = json.loads(pega('https://archive.org/metadata/'+n)); m = d['metadata']; l = m.get('licenseurl', ''); v, c = julga(l)
-        a = [f for f in d['files'] if re.search(r'\.(wav|flac|mp3|ogg)$', f['name'], re.I)]; a.sort(key=lambda f: (f.get('source') != 'original', f['name']))
+        a = [f for f in d['files'] if re.search(r'\.(wav|flac|mp3|ogg)$', f['name'], re.I)]; a.sort(key=lambda f: (int(f.get('size') or 0) > 25e6, f.get('source') != 'original', f['name']))   # original, menos quando é gigante
         if not a: sys.exit('sem áudio em '+i)
         r = dict(id=i, licenca=l, veredito=v, credito=c, autor=limpo(m.get('creator')), descricao=(limpo(m.get('title'))+' | '+limpo(m.get('description')))[:300], pagina='https://archive.org/details/'+n,
                  url='https://archive.org/download/'+n+'/'+urllib.parse.quote(a[0]['name']))

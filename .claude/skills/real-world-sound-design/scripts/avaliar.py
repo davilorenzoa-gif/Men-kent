@@ -9,7 +9,7 @@ SR = mx.SR; db = lambda v: 20*np.log10(max(v, 1e-9)); rms = lambda x: float(np.s
 def faixa(x, a, b): return sg.sosfilt(sg.butter(4, [a, b], 'bp', fs=SR, output='sos'), x.mean(1))
 def main(mapa, wav, out=None):
     M = json.load(open(mapa)); base = os.path.join(os.path.dirname(os.path.abspath(mapa)), M.get('pasta', '')); D = os.path.splitext(wav)[0]+'_camadas'; out = out or os.path.dirname(os.path.abspath(wav)); R = []
-    def r(ok, nome, txt): R.append((ok, nome, txt)); print({True: '✅', False: '❌', None: '⚠️ '}[ok], nome, '|', txt)
+    def r(ok, nome, txt): ok = None if ok is None else bool(ok); R.append((ok, nome, txt)); print({True: '✅', False: '❌', None: '⚠️ '}[ok], nome, '|', txt)
     x = mx.le(wav); I, L, P = mx.lufs(wav); alvo = M.get('lufs', -14)
     r(abs(I-alvo) <= 1, 'volume', f'{I} LUFS (alvo {alvo})'); r(P <= -1, 'pico real', f'{P} dBTP (máx. -1)'); r(L >= 3 or None, 'dinâmica', f'LRA {L} (menos de 3 = tudo no mesmo volume)')
     r(abs(len(x)/SR-M['dur']) < .1, 'duração', f'{len(x)/SR:.2f} s de {M["dur"]} s'); m = db(rms(x.mean(1)))-db(rms(x)); r(m > -4, 'soma em mono (celular)', f'perde {-m:.1f} dB')
@@ -30,8 +30,8 @@ def main(mapa, wav, out=None):
     # sincronia: a subida mais forte da camada tem que cair na marca (tolerância 2 quadros)
     for e in E:
         if 'marca' not in e: continue
-        c = mx.le(f"{D}/{e['camada']}.wav"); i = int((e['marca']-.25)*SR); s = c[max(0, i):i+int(.5*SR)].mean(1); h = np.array([rms(s[k:k+480]) for k in range(0, len(s)-480, 240)])
-        t = np.argmax(np.diff(np.log(h+1e-4), n=1))*240/SR+max(0, i)/SR+.0025; r(abs(t-e['marca']) <= .085, 'sincronia', f"{e['camada']} ({e.get('nota', e['arq'])}): imagem {e['marca']:.2f} s, som {t:.2f} s")
+        c = mx.le(f"{D}/{e['camada']}.wav"); i = int((e['marca']-.25)*SR); s = c[max(0, i):i+int(.5*SR)].mean(1); h = np.array([rms(s[k:k+1440]) for k in range(0, len(s)-1440, 240)])
+        t = (np.argmax(np.log(h[12:]+1e-3)-np.log(h[:-12]+1e-3))*240+720+1440)/SR+max(0, i)/SR; r(abs(t-e['marca']) <= .085, 'sincronia', f"{e['camada']} ({e.get('nota', e['arq'])}): imagem {e['marca']:.2f} s, som {t:.2f} s")
     # hierarquia e saltos
     j = int(.1*SR); C = {n[:-4]: mx.le(f'{D}/{n}') for n in sorted(os.listdir(D)) if n.endswith('.wav')}; V = np.array([db(rms(x[k:k+j])) for k in range(0, len(x)-j, j)])
     pl = float(np.percentile(V, 99)-np.median(V)); r(pl < 14, 'nada estourando', f'o momento mais alto passa {pl:.1f} dB do normal (máx. 14)'); bur = [round(k*.1, 1) for k in range(8, len(V)-8) if V[k] < -58]; r(not bur, 'buraco mudo', str(bur[:6]) if bur else 'o ambiente nunca some')
@@ -42,8 +42,8 @@ def main(mapa, wav, out=None):
     for n in list(C)+['MIX']:
         p = wav if n == 'MIX' else f'{D}/{n}.wav'; y = ov.le(p); w = 16000*4; e = [(float((y[k:k+w]**2).mean()), k) for k in range(0, max(1, len(y)-w), w//2)]; e = [k for v, k in sorted(e, reverse=True)[:3]]
         for k in sorted(e):
-            z = ov.ouve(K, y[k:k+w], 5); print(f'  {n:10s} {k/16000:5.1f}s', ' · '.join(f'{a} {b:.0%}' for a, b in z)); ruim = [a for a, b in z[:2] if b > .25 and a.startswith(ov.RUIM)]
-            if ruim and n not in sint and n != 'MIX': r(False, 'soa artificial', f'{n} em {k/16000:.1f} s: {ruim}')
+            z = ov.ouve(K, y[k:k+w], 5); print(f'  {n:10s} {k/16000:5.1f}s', ' · '.join(f'{a} {b:.0%}' for a, b in z)); ruim = [a for a, b in z[:2] if b > .25 and a.startswith(ov.RUIM)]+[a for a, b in z[:3] if b > .10 and a.startswith(ov.INTRUSO) and not M.get('aceita_vida')]
+            if ruim and n not in sint and n != 'MIX': r(False, 'som que não devia estar ali', f'{n} em {k/16000:.1f} s: {ruim}')
     # ficha e desenho
     os.system(f"ffmpeg -v error -y -i '{wav}' -lavfi 'showspectrumpic=s=1800x420:legend=1:fscale=log:gain=2:stop=14000' '{out}/espectro.png'")
     ruins = [x for x in R if x[0] is False]; F = open(f'{out}/AVALIACAO-AUDITIVA.md', 'w')

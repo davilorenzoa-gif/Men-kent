@@ -4,6 +4,7 @@ ouvido.py arquivo.wav [ini-fim ...]   Modelo (90 MB) baixado na 1ª vez pra ~/.c
 import os, sys, json, subprocess, urllib.request, numpy as np
 D = os.path.expanduser('~/.cache/ouvido'); U = 'https://huggingface.co/Xenova/ast-finetuned-audioset-10-10-0.4593/resolve/main/'
 RUIM = ('Video game', 'Synthe', 'Sound effect', 'Electronic', 'Beep', 'Buzz', 'Static', 'White noise', 'Pink noise', 'Cartoon', 'Whoosh')
+INTRUSO = ('Bird', 'Speech', 'Chirp', 'Dog', 'Conversation', 'Crow')          # vida que não aparece na imagem
 def modelo():
     import onnxruntime as ort; os.makedirs(D, exist_ok=True)
     for f in ('onnx/model_quantized.onnx', 'config.json'):

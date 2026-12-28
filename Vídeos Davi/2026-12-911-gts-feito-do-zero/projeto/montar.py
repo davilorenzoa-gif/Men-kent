@@ -117,7 +117,7 @@ def modo(m, f):
     if m == 'luz': return tom('luz', f)
     im = amplia(lido(f'{R}/{m}/{f:04d}.png'), .25)
     if m == 'cinza':
-        o = contorno()*out(4, 12, f); im = im*(1-o)+np.array([245, 135, 40], 'f4')*o
+        x = coluna(1, f); o = contorno()*out(4, 12, f)*np.clip((xx-x-.32*W if x > -W else xx*0+1), 0, 1)[..., None]; im = im*(1-o)+np.array([245, 135, 40], 'f4')*o
         t = [f'({f+1}) Porsche 911 GTS | corpo', f'Triângulos  {int(np.load(S+"/pontos.npz")["tris"]):,}'.replace(',', '.')]
         im = texto(im, [([(x, (225,)*3)], 'Inter-Medium', 27) for x in t], 86, 1640, out(6, 14, f), sombra=True, esp=1.25)
         for a, cr, nm in (((1, 0, 0), (232, 80, 90), 'X'), ((0, 1, 0), (125, 200, 60), 'Y'), ((0, 0, 1), (80, 150, 240), 'Z')):
