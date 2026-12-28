@@ -18,6 +18,10 @@ CC0/PD: livre. **CC BY: usa com crédito** (nome, autor, licença, link, "editad
 |---|---|---|
 | Túnel de estrada A40, Essen | `archive:aporee_22621_26258` | 3 min contínuos, carros reais, estéreo |
 | Carros em túnel, Madri | `archive:aporee_42168_48069` | passagens isoladas em 0–5 s e 15–18 s; porta em 25 s |
+| Carros de corrida acelerando na subida, Nürburgring | `archive:aporee_58983_67686` | **aceleração longa de verdade**: 46,5–54,6 s, 29,6–36 s, 177–185,8 s, 13,6–20 s; modelo do carro não identificado |
+| Acervo SSE/USC de veículos (Hollywood) | `archive:SSE_Library_VEHICLES` | CC0, 288 arquivos; tem um Porsche 1972 passando e chegando |
+
+**Vídeo de carro andando pede puxada longa (5 s ou mais com o giro subindo).** Gravação de carro parado só tem aceleradinha de 1 s e fica curta (reclamação do Davi, 28/12/2026).
 
 ## Reprovados
 `mixkit:1538` "Fast car drive by": o segundo ouvido deu 50% whoosh, 42% efeito sonoro. É de estúdio.

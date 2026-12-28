@@ -26,7 +26,7 @@ A licença desse som é CC BY 3.0 declarada no Wikimedia, mas a revisão de lá 
 ## Refazer
 `carro.py` → `cena.py` (tomadas) → `pontos.py` → `montar.py` → `musica.py` → `mapa.py` → `mixar.py` → `avaliar.py`. Os sons e o modelo não estão no repo: origem de cada um em `projeto/sons/sons.json`, modelo pelo id do Tripo.
 
-## Versão de 10 s (`911-gts-10s.mp4`, 28/12/2026, principal)
+## Versão de 10 s (`911-gts-10s.mp4`, 28/12/2026)
 
 Só o carro andando, sem texto e sem música (pedido do Davi: a de 32 s ficou "pipocada" e com a roda saindo do eixo).
 - **Base:** clipe de IA que o Davi gerou e mandou (720p, ampliado pra 1080p com 65% Real-ESRGAN + 35% original). A fusão com dois carros (quadros 75 a 87) virou corte seco.
@@ -34,3 +34,10 @@ Só o carro andando, sem texto e sem música (pedido do Davi: a de 32 s ficou "p
 - **Som:** só gravações reais (`mapa.py`). Mesmo motor 991.2 e mesmo crédito da versão de 32 s.
 - **Limite:** o emblema "911 Carrera GTS" da traseira sai meio embolado no clipe de IA.
 - O clipe original e as fotos não estão no repo.
+
+## Versão de 15 s (`911-gts-15s.mp4`, 28/12/2026, principal)
+
+Pedido do Davi sobre a de 10 s: mais tempo de motor acelerando, tirar o close com água ("ficou muito estranho") e 15 s.
+- **Imagem:** só o clipe de IA dele, uns 1,6x mais lento com RIFE (`projeto-10s/montar15.py`): traseira, frente, frente fechada (recorte do próprio clipe) e frente.
+- **Som (`mapa15.py`):** pisada do 911 991.2 GTS (0 a 1 s) e depois duas puxadas longas de carros de corrida em Nürburgring, com troca de marcha no corte (`archive:aporee_58983_67686`, domínio público). **O modelo desses carros não é identificado: não dizer que é um Porsche.**
+- Se o Davi mandar um áudio de referência, trocar só o som.
