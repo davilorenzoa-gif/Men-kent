@@ -9,6 +9,15 @@ export const PASSOS = [
   ['Um cachecol.', 'Vai que esfria.'],
   ['E um rostinho.', 'Pronto. Ele já gostou de você.'],
 ];
+// legendas do voo: [começo, fim, texto] em fração da seção
+export const VOO = [
+  [.02, .13, 'Coberta também voa.'],
+  [.2, .31, 'A ovelha pegou carona.'],
+  [.36, .52, 'Ô, olha pra trás!'],
+  [.58, .67, 'O pingo do i veio junto.'],
+  [.71, .8, 'Todo mundo a bordo.'],
+  [.85, .94, 'Longe fica perto quando vai a turma.'],
+];
 // um quadradinho da coberta pra cada tipo de dia (12)
 export const DIAS = [
   ['Dia ruim', 'Ele não precisa acabar bem. Só precisa acabar. Amanhã começa outro.'],

@@ -14,3 +14,6 @@
 **Paleta:** lilás `#C4B3F3`, lã leite `#FFF1DF`, tinta `#33205C`, morango `#C2375A` só no que se aperta; noite `#2F2560`. **Letra:** Grandstander.
 **Não vai ter:** envelope, flor, dente-de-leão (Ana), cápsula, estante, banda (Bianca 1), coração, elogio de aparência.
 **Diferença do ENTRElinhas:** lá o crochê é 2D e vira foto; aqui é 3D, ponto por ponto, e vira personagem.
+
+## 2.0 (28/12/2026)
+**Crítica da 1.0:** depois do coelho pronto, nada mais andava: fundo liso, bicho parado, lã com cara de plástico. **Resposta:** a coberta que ela já costurou vira tapete voador; ele viaja de frente pra ela (o rosto nunca some) e o mundo passa pela câmera; cada bicho que entra fica até o fim (ideia: amizade é a turma que vai junto).

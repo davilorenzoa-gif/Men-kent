@@ -795,3 +795,6 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Tecido caindo sobre corpo:** função de altura no shader (corpo + pés + dobras) com a normal recalculada. Se algo furar, subir a altura.
 - **Peça escondida embaixo de outra:** desligar os pontos dela alivia o celular sem mudar a foto.
 - Foto de teste em aparelho lento pega a abertura no meio: deixar um atalho (`__croche.fim()`) antes de julgar a composição.
+
+- **Voo com personagem (Bianca 2.0, 28/12/2026):** o personagem viaja **de frente pra câmera** e o cenário vem de trás dele e passa pela tela: não perde o rosto nem precisa girar a câmera. Mundo = faixa de uma esfera grande (raio 70) com uma rotação só; objeto fora de vista fica invisível. Entardecer → noite direto do coral pro azul dá marrom: passar por um roxo no meio. Lã com cara de plástico: 3 a 5 fiapos curtos por ponto (0,2 a 0,6 da largura; comprido parece estática).
+- **`cat > arquivo` sem entrada trava o comando inteiro** esperando digitação.
