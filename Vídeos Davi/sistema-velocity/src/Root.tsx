@@ -8,8 +8,9 @@ import { Palco } from './componentes/Palco';
 import TR from './transicoes';
 import jason from '../configuracoes/jason.json';
 import previa from '../configuracoes/previa.json';
+import clark from '../configuracoes/clark.json';
 // Edição nova: criar configuracoes/<nome>.json, importar aqui e pôr na lista.
-const EDICOES: Record<string, any> = { jason, previa };
+const EDICOES: Record<string, any> = { jason, previa, clark };
 // catálogo: número e nome na tela, pra aprovar pelo número (TRANSITIONS-LIBRARY.md)
 const Rotulo: React.FC<{ nomes: string[] }> = ({ nomes }) => { const i = Math.floor(useCurrentFrame() / useVideoConfig().fps + 0.25); return nomes[i] ? <div style={{ position: 'absolute', left: 18, bottom: 16, font: '800 26px Montserrat', color: '#fff', background: 'rgba(0,0,0,.72)', padding: '7px 13px' }}>{i} · {nomes[i]}</div> : null; };
 const Edit: React.FC<any> = ({ edicao, marcas, rastros }) => (
