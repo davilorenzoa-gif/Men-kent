@@ -25,3 +25,12 @@ A licença desse som é CC BY 3.0 declarada no Wikimedia, mas a revisão de lá 
 
 ## Refazer
 `carro.py` → `cena.py` (tomadas) → `pontos.py` → `montar.py` → `musica.py` → `mapa.py` → `mixar.py` → `avaliar.py`. Os sons e o modelo não estão no repo: origem de cada um em `projeto/sons/sons.json`, modelo pelo id do Tripo.
+
+## Versão de 10 s (`911-gts-10s.mp4`, 28/12/2026, principal)
+
+Só o carro andando, sem texto e sem música (pedido do Davi: a de 32 s ficou "pipocada" e com a roda saindo do eixo).
+- **Base:** clipe de IA que o Davi gerou e mandou (720p, ampliado pra 1080p com 65% Real-ESRGAN + 35% original). A fusão com dois carros (quadros 75 a 87) virou corte seco.
+- **Close da roda (5,4 a 7,2 s):** feito aqui em `projeto-10s/`. A foto real do Davi projetada na câmera casada com o 3D; roda gira em volta do eixo medido na foto, pinça parada; túnel com luz calculada uma vez só; água e farol na neblina.
+- **Som:** só gravações reais (`mapa.py`). Mesmo motor 991.2 e mesmo crédito da versão de 32 s.
+- **Limite:** o emblema "911 Carrera GTS" da traseira sai meio embolado no clipe de IA.
+- O clipe original e as fotos não estão no repo.
