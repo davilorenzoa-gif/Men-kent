@@ -5,7 +5,7 @@ G, E, W, N = 'porsche-991-2-carrera-gts-armytrix.opus', 'archive-aporee-22621-26
 ev = []; a = lambda **k: ev.append(k); corpo = [[130, 5, .8], [300, 2, .8], [2600, 3, .6]]; eq = dict(hp=60, lp=9500, sinos=corpo)
 a(arq=E, camada='ambiente', em=0, de=30, dur=F, ganho=-10, fade=[.05, .4])
 p = lambda em, de, dur, g: a(arq=W, camada='pneus', em=em, de=de, dur=dur, ganho=g, fade=[.2, .2], eq=dict(hp=140, lp=6500))
-p(0, 249.8, 2.05, 0); p(1.8, 45.0, 1.7, 0); p(3.25, 99.0, 2.4, -1); p(5.4, 51.0, 1.7, -1); p(6.85, 104.2, 1.9, -6); p(8.6, 105.9, 1.7, -6); p(10.05, 47.6, 3.7, -1); p(13.7, 249.8, 2.0, -5)
+p(0, 249.8, 2.05, 0); p(1.8, 45.0, 1.7, 0); p(3.25, 99.0, 2.4, -1); p(5.4, 51.0, 1.7, -1); p(6.85, 104.2, 1.9, -6); p(8.6, 105.9, 1.7, -6); p(10.05, 47.6, 1.75, -1); p(11.6, 100.9, 2.3, -1); p(13.7, 52.7, 1.1, -5)
 m = lambda em, de, dur, g, nota, **k: a(arq=N, camada='motor', em=em, de=de, dur=dur, ganho=g, nota=nota, eq=eq, **{**dict(reverb=.18, fade=[.02, .05]), **k})
 m(0, 29.7, A+.04, 13, '1: colado na traseira, puxada longa', auto=[[0, -2], [2, 1], [A, 4]], pan=[[0, -.3], [A, -.2]], fade=[.12, .05])
 m(A-.02, 46.4, B-A+.04, 9, '2: sai do vácuo e ultrapassa', auto=[[A, -4], [A+1.2, 1], [B-.6, 5], [B, 6]], pan=[[A, 0], [B, .1]])
