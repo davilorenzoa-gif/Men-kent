@@ -1,5 +1,5 @@
 // Tipografia. Tudo desenhado num canvas que vira textura e entra na cena, então treme, borra e brilha junto com a imagem.
-import { inCubic, lim, mix, outBack, outCubic, outExpo, ruido, sorte, suave } from './curvas';
+import { bezier, inCubic, lim, mix, outBack, outCubic, outExpo, ruido, sorte, suave } from './curvas';
 export type Ponto = { x: number; y: number };
 type G = CanvasRenderingContext2D;
 const F = { grossa: '"Montserrat"', placa: '"Anton"', bloco: '"Archivo Black"', alta: '"Bebas Neue"' };
@@ -23,6 +23,19 @@ export function curvaTexto(g: G, o: any, t: number, c: Ponto, u: number) {
       g.shadowColor = chave ? o.cor : 'rgba(255,255,255,.75)'; g.shadowBlur = tam * (chave ? 0.8 : 0.42); g.fillText(k, 0, 0); g.restore();
     });
     pal++; atraso += [...txt].length * 0.038 + 0.1;
+  });
+}
+const pancada = bezier(0.12, 0.9, 0.18, 1);
+/** Uma palavra por batida. modo `troca` (uma por vez, no mesmo lugar) ou `empilha` (vão formando a frase). Legível em ~100 ms: 94% -> 100% já aberta, só o espaço entre as letras ainda fecha. */
+export function batidaTexto(g: G, o: any, t: number, c: Ponto, u: number) {
+  const P: [string, number][] = o.palavras, tam = o.tam * u, fam = F[(o.fonte ?? 'placa') as keyof typeof F], alt = tam * (o.entre ?? 0.98), pilha = o.modo === 'empilha', x = lim((t - (o.ate - 0.13)) / 0.13);
+  P.forEach(([w, ti], i) => {
+    if (t < ti) return; const prox = P[i + 1]?.[1] ?? 1e9; if (!pilha && t >= prox) return;
+    const e = pancada((t - ti) / 0.2), z = 0.94 + 0.06 * e, chave = o.destaque === w, y = pilha ? (i - (P.length - 1) / 2) * alt : 0, vivo = lim((t - ti) / 0.8);
+    g.save(); g.translate(c.x, c.y + y + (1 - e) * tam * 0.22 - inCubic(x) * tam * 0.35); g.scale(z * (1 + 0.025 * vivo), z * (1 + 0.025 * vivo)); g.transform(1, 0, -0.1 * (1 - e), 1, 0, 0); g.globalAlpha = lim((t - ti) / 0.05 + 0.35) * (1 - x);
+    g.font = `${fam.includes('Mont') ? 800 : 400} ${tam}px ${fam}`; g.textBaseline = 'middle'; g.textAlign = 'center'; const L = [...w], esp = tam * mix(0.16, o.espaco ?? 0.012, e), l = L.map((k) => g.measureText(k).width), tot = l.reduce((a, b) => a + b, 0) + esp * (L.length - 1); let s = -tot / 2;
+    L.forEach((k, j) => { const X = s + l[j] / 2; s += l[j] + esp; g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = tam * 0.16; g.fillStyle = chave ? o.cor ?? '#ff6a1a' : '#fff'; g.fillText(k, X, 0); if (e < 0.97) { g.shadowBlur = 0; g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,255,255,${0.7 * (1 - e)})`; g.fillText(k, X, 0); g.globalCompositeOperation = 'source-over'; } });
+    g.restore();
   });
 }
 /** Letra de metal com luz correndo, presa ao corpo. */

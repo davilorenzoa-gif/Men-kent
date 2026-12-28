@@ -1,0 +1,29 @@
+# O gosto do Davi em edit
+Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velha.
+
+## Vale sempre
+| Regra | O que ele disse | De onde |
+|---|---|---|
+| **Poucos efeitos, muito bem executados.** | "prefiro poucos efeitos, mas extremamente bem executada" | Jason 5.0, 27/12 |
+| **Corte cravado na batida, mas nem toda batida é corte.** | "acerte mais nas batidas e nas transições, sem deixar muita batida exagerada. Faça o simples." / "muita batida, toda hora pá" | RS6, 25/12; KATSEYE v3, 17/12 |
+| **Cada troca sai de um objeto da cena e a ação continua.** Se o carro arranca, o próximo plano é ele andando. | "transições sem sal"; "você monta o carro e faz ele andando, depois ele aparece no mesmo lugar, não fez sentido" | C63, 25/12 |
+| **Não repetir gesto.** Um por corte, nunca o mesmo duas vezes seguidas. | "muito repetitiva" | 765LT; Jason 4.0, 27/12 |
+| **Sem tremida.** Impacto é o contraste entre correr e assentar. | "muito tremida"; "tremendo demais" | M3 2.0, 25/12; 911 2.0, 27/12 |
+| **Nada congelado.** A câmera sempre deriva um pouco. | "muito estático, meio travadão"; "parece que a imagem tá congelada" | M3 1.0; 911 1.0 |
+| **Edit de carro é com vídeo, nunca foto.** | "usa vídeo, fica melhor nessas edições; foto não combina" | 5 carros, 26/12 |
+| **Tem que ter história e continuidade.** | "parece uma sequência de cenas em ordem"; "não quero mais efeitos, quero uma montagem melhor" | Jason 5.0 e 6.0, 27/12 |
+| **Imagem um tico antes do som.** | "as batidas tão meio atrasadas" | Jason 8.0, 27/12 |
+| **Com referência, ser fiel** em corte, transição e fonte. | "tente ser o mais fiel possível à referência" | 911, 27/12 |
+
+## Gestos que ele elogiou
+- Rotação em volta dos olhos ("essa rotação ficou legal"), desde que não seja só ela. Jason 3.0.
+- Montagem do carro em rajada na batida (M3 4.1, "amou"). Mais rápida é melhor.
+- Câmera "bem suave de um lado pro outro, seguindo as letras" (911 3.0).
+- Velocity com acelerão a cada 2 batidas (KATSEYE v3.2, pedido dele).
+
+## Ele não quer
+- Rosto fatiado em metades, "mãos para cima" (Jason 2.0). Fotos paradas em edit de carro. Cara de IA mostrando efeito.
+
+## Esperando resposta dele
+- [ ] Prévia de 5 s "Só mais uma volta" (28/12/2026): íris saindo da roda, risco lateral, carro travado, letra que gira com o carro.
+- [ ] Transições 31 a 35 do catálogo.

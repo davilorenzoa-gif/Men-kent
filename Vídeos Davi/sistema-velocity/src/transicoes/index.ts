@@ -2,7 +2,7 @@
 // O gesto atravessa o corte (o velho acelera, o novo já chega em movimento e freia), que é o que faz parecer uma coisa só.
 // pre/pos em quadros de 30 fps. p vai de 0 a 1 em cada lado.
 import { Fx } from '../efeitos/fx';
-import { inCubic, inExpo, outBack, outCubic, outExpo, sorte, suave } from '../efeitos/curvas';
+import { inCubic, inExpo, inOutQuart, outBack, outCubic, outExpo, sorte, suave } from '../efeitos/curvas';
 export type Transicao = { pre: number; pos: number; sai?: (p: number, q: number) => Partial<Fx>; entra?: (p: number, q: number) => Partial<Fx>; som?: string; mostraDois?: boolean; centro?: number }; // centro: quadros que a mistura começa antes, pra o meio dela cair na batida
 const R = outExpo; // o que ainda falta assentar
 const r = (p: number) => 1 - R(p);
@@ -42,6 +42,16 @@ const T: Record<string, Transicao> = {
   matchCut: { pre: 0, pos: 0 }, // casa os olhos dos dois planos: a conta está em efeitos/linha.ts (vista)
   // página de gibi: o quadro velho vira impresso e as tiras do novo entram na diagonal
   quadrinho: { pre: 5, pos: 12, mostraDois: true, sai: (p) => ({ hq: suave(p), zoom: 1 + 0.05 * p }), entra: (p) => ({ hq: p < 0.62 ? 1 : 1 - suave((p - 0.62) / 0.38), mistura: 1 - outCubic(p * 1.7), tipoMistura: 3, zoom: 1.12 - 0.12 * outBack(p) }), som: 'camera' },
+  // ---- 28/12/2026
+  // pixel stretch de verdade: uma linha varre a tela e o que ela passa vira risco; o plano novo se solta do risco no mesmo sentido
+  linhaLado: { pre: 6, pos: 9, sai: (p) => ({ linha: inCubic(p) }), entra: (p) => ({ linha: -(1 - outCubic(p)), zoom: 1 + 0.05 * r(p) }), som: 'whooshRapido' },
+  linhaBaixo: { pre: 6, pos: 9, sai: (p) => ({ linha: inCubic(p), linhaEixo: 1 }), entra: (p) => ({ linha: -(1 - outCubic(p)), linhaEixo: 1, zoom: 1 + 0.05 * r(p) }), som: 'whooshRapido' },
+  // a cena nova abre de dentro do objeto rastreado no plano anterior (roda, farol, lente) enquanto a câmera mergulha nele
+  iris: { pre: 0, pos: 14, centro: 4, mostraDois: true, entra: (p) => ({ mistura: 1 - suave(p), tipoMistura: 5, zoom: 1 + 0.4 * (1 - outCubic(p)) }), som: 'whoosh' },
+  // o plano novo empurra o velho pra fora: nada fica transparente
+  empurra: { pre: 0, pos: 13, centro: 3, mostraDois: true, entra: (p) => ({ mistura: 1 - inOutQuart(p), tipoMistura: 6, px: 0.45 * (1 - inOutQuart(p)) }), som: 'whooshRapido' },
+  // o plano velho se desfaz em ~50 mil partículas com a cor dele (Palco.tsx desenha os pontos)
+  particulas: { pre: 0, pos: 26, centro: 4, mostraDois: true, entra: (p) => ({ mistura: 1 - p, tipoMistura: 7, zoom: 1 + 0.06 * (1 - outCubic(p)) }), som: 'reverso' },
   lumaFade: { pre: 0, pos: 13, centro: 4, mostraDois: true, entra: (p) => ({ mistura: 1 - suave(p), tipoMistura: 1 }) },
   congela: { pre: 5, pos: 5, entra: (p) => ({ flash: 0.5 * r(p) }), som: 'camera' }, // o Palco segura o relógio do plano no pre
   flicker: { pre: 5, pos: 6, sai: (_, q) => ({ exp: q % 2 ? 0.25 : 1.25 }), entra: (p, q) => ({ exp: q < 5 ? (q % 2 ? 0.45 : 1.5) : 1, zoom: 1 + 0.12 * r(p) }), som: 'camera' },

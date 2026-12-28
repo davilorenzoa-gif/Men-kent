@@ -4,12 +4,15 @@ float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
 float fb(vec2 p){float a=0.,b=.5;for(int i=0;i<4;i++){a+=b*no(p);p=mat2(1.6,1.2,-1.2,1.6)*p;b*=.5;}return a;}`;
+// Quando cada ponto do plano velho se desfaz (0 a ~0,6 do caminho). A máscara e as partículas usam a mesma conta, senão abre buraco.
+const SOME = `float some(vec2 q){return clamp((q.x/W0+.5)*.42+(.5-q.y/uRes.y)*.16+.42*fb(q/W0*6.+3.),0.,1.)*.62;}`;
 // Um passe = um instante dentro do obturador. O borrão de movimento é a soma de vários instantes.
 export const CENA = `${COMUM}
-uniform sampler2D uA,uB,uX;uniform vec4 uVA,uVB;uniform vec2 uTA,uTB,uOlho,uOlhoB,uPan,uEst;uniform float uZoom,uRot,uTurb,uLiq,uRisco,uFatia,uLente,uRGB,uFan,uMis,uTipo,uHq,uSem,uTemB,uTexto;
+uniform sampler2D uA,uB,uX;uniform vec4 uVA,uVB;uniform vec2 uTA,uTB,uOlho,uOlhoB,uPan,uEst;uniform float uZoom,uRot,uTurb,uLiq,uRisco,uLinha,uLinhaEixo,uFatia,uLente,uRGB,uFan,uMis,uTipo,uHq,uSem,uTemB,uTexto;
 vec2 esp(vec2 u){return 1.-abs(mod(u,2.)-1.);}
 vec2 base(vec2 q,vec4 V,vec2 T){return (V.xy+q/V.z)/T;}      // tela (px, centro) -> foto (0-1); borda espelhada
 float W0=1080.;
+${SOME}
 vec3 gibi(vec2 q,vec4 V,vec2 T,sampler2D t){
   vec2 d=vec2(W0*.002,0.);vec3 c=texture2D(t,esp(base(q,V,T))).rgb;float l=dot(c,vec3(.25,.65,.1));
   float gx=dot(texture2D(t,esp(base(q+d.xy,V,T))).rgb-texture2D(t,esp(base(q-d.xy,V,T))).rgb,vec3(.4)),gy=dot(texture2D(t,esp(base(q+d.yx,V,T))).rgb-texture2D(t,esp(base(q-d.yx,V,T))).rgb,vec3(.4));
@@ -19,6 +22,8 @@ vec3 gibi(vec2 q,vec4 V,vec2 T,sampler2D t){
   vec3 o=clamp(k*n,0.,1.);o=mix(o,vec3(1.,.95,.84)*n,.18);return o*mix(1.,tr,.9);}
 void main(){
   vec2 q=(vec2(v.x,1.-v.y)-.5)*uRes,q0=q;float W=uRes.x;W0=W;
+  if(abs(uLinha)>.001){float E=uLinhaEixo>.5?uRes.y:W,c=uLinhaEixo>.5?q.y:q.x,k=abs(uLinha),L=uLinha>0.?(.5-k)*E:(k-.5)*E;
+    if(uLinha>0.?c>L:c<L)c=L+(c-L)*.025;if(uLinhaEixo>.5)q.y=c;else q.x=c;}
   q*=1.+uLente*dot(q,q)/(W*W);
   if(uFatia>0.001){float a=floor(q.y/(W*.035)+h1(uSem)*9.),b=floor(q.y/(W*.13)+h1(uSem+3.)*7.);
     q.x+=(h1(a+uSem*7.)-.5)*step(.62,h1(a*1.7+uSem))*uFatia*W*.35+(h1(b+uSem*5.)-.5)*step(.5,h1(b+uSem*2.))*uFatia*W*.30;}
@@ -36,10 +41,28 @@ void main(){
     else if(uTipo<2.5){float d=length((q0-uOlhoB)/W)+.22*(fb(q0/W*5.)-.5);float R=(1.-uMis)*1.35;m=smoothstep(R-.02,R+.02,d);c+=vec3(1.,.5,.15)*1.6*smoothstep(.05,.0,abs(d-R))*uMis;}
     else if(uTipo<3.5){float d=(q0.x*.94+q0.y*.34)/W;float i=floor((d+.8)*3.1);float f=fract((d+.8)*3.1);float a=clamp((1.-uMis)*2.2-h1(i+4.)*1.1,0.,1.);float y=mod(i,2.)<.5?v.y:1.-v.y;m=step(a*1.02,y);
       if(uHq>.001)o=mix(o,gibi(qb,uVB,uTB,uB),uHq);float b=step(f,.018)*step(.02,uMis);c=mix(c,vec3(.97,.94,.86),b);o=mix(o,vec3(.97,.94,.86),b);}
-    else {m=uMis;}
+    else if(uTipo<4.5)m=uMis;
+    else if(uTipo<5.5){float a=1.-uMis,d=length(q0-uOlhoB),R=a*a*1.25*length(uRes);qb=uOlhoB+(q0-uOlhoB)/(1.+2.2*a*a);o=texture2D(uB,esp(base(qb,uVB,uTB))).rgb;m=smoothstep(R-W*.0015,R+W*.0015,d);c*=mix(.35,1.,smoothstep(0.,W*.07,R-d));}
+    else if(uTipo<6.5){float a=1.-uMis,x=q0.x+q0.y*.22,L=mix(.5*W+.11*uRes.y,-.5*W-.11*uRes.y,a);o=texture2D(uB,esp(base(q0+vec2(.45*a*W,0.),uVB,uTB))).rgb;m=step(x,L);c*=mix(.45,1.,smoothstep(0.,W*.06,x-L));}
+    else m=smoothstep(-.004,.004,some(q0)-(1.-uMis));
     c=mix(c,o,m);}
   if(uTexto>.5){vec2 u=q/uRes+.5;vec4 x=texture2D(uX,u);if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)c=c*(1.-x.a)+x.rgb;}
   gl_FragColor=vec4(c,1.);}`;
+// Partículas: cada ponto nasce no lugar dele no plano velho, com a cor dele, e sai voando quando a frente passa.
+export const PONTO_V = `precision highp float;attribute vec2 p;uniform vec2 uRes,uTB;uniform vec4 uVB;uniform sampler2D uB;uniform float uMis,uCel;varying vec4 vC;
+float h1(float n){return fract(sin(n*127.1)*43758.5453);}
+float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=0.,b=.5;for(int i=0;i<4;i++){a+=b*no(p);p=mat2(1.6,1.2,-1.2,1.6)*p;b*=.5;}return a;}
+float W0;
+${SOME}
+void main(){W0=uRes.x;vec2 q=(p-.5)*uRes;float r=h2(p*917.),s=h2(p*331.+7.),a=(1.-uMis)-some(q),v=clamp(a/(.20+.22*r),0.,1.);
+  vec2 u=(uVB.xy+q/uVB.z)/uTB;u=1.-abs(mod(u,2.)-1.);vec3 c=texture2D(uB,u).rgb;
+  float e=v*v*(1.6-.6*v);vec2 g=vec2(no(q/W0*5.+vec2(v*1.6,0.)),no(q/W0*5.+vec2(4.,v*1.6)))-.5;
+  q+=vec2(.30+.34*r,-.16-.24*s)*e*W0+g*e*W0*.55;
+  vC=vec4(c*(1.+1.1*v*(1.-v)*4.*step(.75,s)),(1.-v*v)*step(0.,a));gl_PointSize=uCel*(1.45-.95*v)*(1.+1.2*step(.96,r)*v);
+  gl_Position=a<0.||v>=1.?vec4(9.):vec4(q.x/uRes.x*2.,-q.y/uRes.y*2.,0.,1.);}`;
+export const PONTO_F = `precision highp float;varying vec4 vC;void main(){float d=length(gl_PointCoord-.5);float a=vC.a*(1.-smoothstep(.38,.5,d));gl_FragColor=vec4(vC.rgb*a,a);}`;
 export const BORRAO = `precision highp float;varying vec2 v;uniform sampler2D uA;uniform vec2 uD;uniform float uCorte;
 void main(){vec3 s=vec3(0.);float w=0.;for(int i=-6;i<=6;i++){float f=float(i);float k=exp(-f*f/14.);vec3 c=texture2D(uA,v+uD*f).rgb;if(uCorte>0.){float l=max(c.r,max(c.g,c.b));c*=smoothstep(uCorte,uCorte+.32,l);c*=c;}s+=c*k;w+=k;}gl_FragColor=vec4(s/w,1.);}`;
 export const FINAL = `${COMUM}
