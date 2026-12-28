@@ -73,11 +73,16 @@ if CENA == 3:
 def amostra(img, fase):
     if CENA == 3: h = h_+fase/95.; Q = np.stack([700.+r_*np.sin(h), 95.-r_*np.cos(h), 0*r_], -1)
     else: Q = P.copy(); Q[..., 0] += fase
-    x, y, z = proj(Q); v = (z > .3)*su(-20*E, 130*E, x)*su(-20*E, 130*E, W-1-x)*su(-40*E, 4*E, H-1-y)*su(-40*E, 4*E, y); return x, y, v.astype(f32)
+    x, y, z = proj(Q)
+    if CENA == 3: return x, y, (su(2, 60*E, x)*su(2, 60*E, W-1-x)*su(2, 60*E, H-1-y)*su(2, 60*E, y)).astype(f32)
+    v = (z > .3)*su(-20*E, 130*E, x)*su(-20*E, 130*E, W-1-x)*su(-40*E, 4*E, H-1-y)*su(-40*E, 4*E, y); return x, y, v.astype(f32)
 def ciclo(img, desl, per):
-    u = (desl % per)/per; ac, pe = 0, 1e-4
-    for fa, w in ((u*per, 1-su(.40, .60, u)), ((u-1)*per, su(.40, .60, u))):
-        x, y, v = amostra(img, fa); k = (max(w, .02)*v+1e-6)[..., None]; ac = ac+warp(img, x, y)*k; pe = pe+k
+    u = (desl % per)/per; ac, pe = 0, 1e-4 if CENA != 3 else 1e-9
+    fases = [(u*per, 1-su(.40, .60, u)), ((u-1)*per, su(.40, .60, u))]
+    if CENA == 3: fases += [((u+k)*per, 1e-4) for k in (-3, -2, 1, 2)]                  # canto que cairia fora da foto busca outro trecho da zebra
+    for fa, w in fases:
+        x, y, v = amostra(img, fa); k = ((max(w, .02) if w > 2e-4 or w == 0 else w)*v+(1e-6 if CENA != 3 else 0))[..., None]; ac = ac+warp(img, x, y)*k; pe = pe+k
+    if CENA == 3: ac, pe = ac+img*3e-6, pe+3e-6                                    # sem trecho nenhum: o próprio pixel da foto (grama do canto)
     return ac/pe
 def base(t, sub=6):
     env = np.dstack([fundo*mata[..., None], mata]).astype(f32) if CENA != 3 else fundo; q = 0
