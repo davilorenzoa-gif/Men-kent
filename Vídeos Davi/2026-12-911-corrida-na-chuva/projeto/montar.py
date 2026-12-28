@@ -2,7 +2,7 @@
 Se existir ../do-flow/N.mp4 (o clipe N que voltou do Google Flow), ele entra no lugar do 3D. Também gera os guias em ../guias-pro-flow/."""
 import subprocess, sys, os
 Q, SAI = sys.argv[1:3]; PAS = int(sys.argv[3]) if len(sys.argv) > 3 else 1; AQ = os.path.dirname(os.path.abspath(__file__))
-TRECHO = {1: (.7, 3.0), 2: (.4, 3.6), 3: (.5, 3.0), 4: (.9, 3.0), 5: (.5, 3.4)}
+TRECHO = {1: (.4, 3.3), 2: (.4, 3.6), 3: (.4, 3.2), 4: (.4, 3.6), 5: (.75, 2.3)}
 ff = lambda *a: subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
 os.makedirs(AQ+'/../guias-pro-flow', exist_ok=True); W, H = 1080, 1920; ent, fil = [], []
 for k, (n, (de, dur)) in enumerate(TRECHO.items()):
