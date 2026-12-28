@@ -1,9 +1,8 @@
 # 911 GTS feito do zero ("Esse carro não foi filmado")
 
-35 s, 9:16, 24 q/s, 1080x1920. Making-of no formato do vídeo de referência que o Davi mandou, com o 911 Carrera GTS (992) cinza dele.
+32,2 s, 9:16, 24 q/s, 1080x1920. Making-of no formato do vídeo de referência que o Davi mandou, com o 911 Carrera GTS (992) cinza dele.
 
-- `911-gts-feito-do-zero.mp4`: completo, com o cartão da GuDev no fim.
-- `911-gts-feito-do-zero-sem-cartao.mp4`: termina no "Só criação." (32,4 s).
+Vídeo: `911-gts-feito-do-zero.mp4`. Termina em "Só criação." e emenda no começo. Sem marca da GuDev (edição pessoal do Davi).
 
 ## Como foi feito (o vídeo mostra o processo de verdade)
 1. **O traço:** contorno a lápis calculado da imagem dianteira.

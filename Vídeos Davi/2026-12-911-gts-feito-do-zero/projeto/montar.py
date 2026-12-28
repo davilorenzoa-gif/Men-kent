@@ -6,7 +6,7 @@ from multiprocessing import Pool
 S = sys.argv[1]; R = S+'/r'; W, H, FPS = 1080, 1920, 24
 AZUL = (95, 217, 247); LAR = (255, 122, 26); rng = np.random.default_rng(1)
 # início de cada parte, em quadros (12 = 1 batida a 120 bpm)
-A, B, C, D, E_, F, J, K, L, M, N, FIM = 0, 60, 96, 168, 240, 312, 564, 612, 648, 696, 768, 840
+A, B, C, D, E_, F, J, K, L, M, N, FIM = 0, 60, 96, 168, 240, 312, 564, 612, 648, 696, 772, 772
 def sm(a, b, x): t = min(1, max(0, (x-a)/(b-a))); return t*t*(3-2*t)
 def out(a, b, x): t = min(1, max(0, (x-a)/(b-a))); return 1-(1-t)**4
 FT = '/usr/share/fonts/opentype/inter/'
@@ -25,6 +25,7 @@ def texto(im, linhas, x, y, a=1, centro=False, sombra=True, esp=1.12):
     return im*(1-al)+c[..., :3]*al
 def grande(im, l1, l2, f, fim, cor2=AZUL):
     a = out(2, 11, f)*(1-sm(fim-5, fim, f)); y = 1300+18*(1-out(2, 13, f))
+    im = im*(1-.74*np.exp(-np.abs((yy-(1405 if l2 else 1350))/(185 if l2 else 130))**3)*sm(0, 4, f+2))[..., None]     # o reflexo do farol apagava o texto
     im = texto(im, [([(l1, (255, 255, 255))], 'Inter-Bold', 92)], 0, y, a, True); a2 = out(6, 15, f)*(1-sm(fim-5, fim, f))
     return texto(im, [([(l2, cor2)], 'Inter-Bold', 92)], 0, y+104, a2, True) if l2 else im
 def titulo(im, n, t, sub, f, fim, claro=False, y=215):
@@ -114,7 +115,7 @@ def coluna(k, f):
 def contorno():
     a = [cv2.imread(f'{R}/id/{i:04d}.png', 0) for i in (0, 70)]; m = (cv2.resize(cv2.max(*a), (W, H), interpolation=cv2.INTER_CUBIC) > 127).astype('u1')*255; m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((31, 31), 'u1')); return cv2.GaussianBlur((cv2.dilate(m, np.ones((7, 7), 'u1'))-m).astype('f4')/255, (0, 0), .8)[..., None]
 def modo(m, f):
-    if m == 'luz': return tom('luz', f)
+    if m == 'luz': return tom('luz', f)*(1-.62*np.exp(-((yy-290)/150)**2)*np.clip(1.15-xx/900, 0, 1))[..., None]   # a lâmpada passa atrás do texto
     im = amplia(lido(f'{R}/{m}/{f:04d}.png'), .25)
     if m == 'cinza':
         x = coluna(1, f); o = contorno()*out(4, 12, f)*np.clip((xx-x-.32*W if x > -W else xx*0+1), 0, 1)[..., None]; im = im*(1-o)+np.array([245, 135, 40], 'f4')*o
@@ -138,8 +139,6 @@ def tecnica(f):
             else: m = np.clip(x-xx+.5, 0, 1)[..., None]; im = modo(MODOS[i-1], f)*(1-m)+modo(MODOS[i], f)*m
     if im is None: im = modo(MODOS[min(3, max(k, f//60 if f % 60 > 11 else k))], f)
     i = min(3, (f+2)//60); g = f-i*60 if i == 0 else f-i*60+2; return titulo(im, *TX[i], g, 60 if i < 3 else 66)
-@lru_cache(1)
-def logo(): return cv2.imread(os.environ['LOGO'], cv2.IMREAD_UNCHANGED) if os.environ.get('LOGO') else None
 def quadro(n):
     if n < B: f = n-A; im = grande(tom('T1', f), 'Esse carro', 'não foi filmado.', f, 60)
     elif n < C: f = n-B; im = grande(tom('T2', f), 'Veja como', 'foi feito.', f, 40)
@@ -158,13 +157,7 @@ def quadro(n):
     elif n < K: f = n-J; im = grande(tom('T3', f), 'Sem câmera.', '', f, 50)
     elif n < L: f = n-K; im = grande(tom('T4', f), 'Sem pista.', '', f, 38)
     elif n < M: f = n-L; im = grande(tom('T5', f), 'Sem filmagem.', '', f, 50)
-    elif n < N: f = n-M; im = tom('T6', f); im = texto(im, [([('Só criação.', AZUL)], 'Inter-Bold', 112)], 0, 1290, out(2, 12, f), True)
-    else:
-        f = n-N; b = cv2.GaussianBlur(tom('T6', 72+min(3, f//8)), (0, 0), 30)*(.42-.2*sm(0, 20, f)); im = b; l = logo()
-        if l is not None:
-            a = out(4, 18, f); e = 620/l.shape[1]*(.96+.04*out(4, 40, f)); w, h = int(l.shape[1]*e), int(l.shape[0]*e); q = cv2.resize(l, (w, h), interpolation=cv2.INTER_AREA).astype('f4'); x0, y0 = (W-w)//2, 800-h//2; m = q[..., 3:]/255*a; im[y0:y0+h, x0:x0+w] = im[y0:y0+h, x0:x0+w]*(1-m)+q[..., 2::-1]*m
-        im = texto(im, [([('Sites que vendem.', (255,)*3)], 'Inter-Bold', 58)], 0, 985, out(12, 26, f), True); im = texto(im, [([('@gudev.ofc', (255, 122, 26))], 'Inter-SemiBold', 46)], 0, 1075, out(18, 32, f), True)
-    if n >= FIM-8: im = im*(1-sm(FIM-8, FIM-1, n))
+    else: f = n-M; im = tom('T6', f); im = texto(im, [([('Só criação.', AZUL)], 'Inter-Bold', 112)], 0, 1290, out(2, 12, f), True)
     r = np.random.default_rng(n); g = r.standard_normal((H//2, W//2)).astype('f4'); g = cv2.resize(g, (W, H))*(2.6 if not C <= n < D else 1.2); return np.clip(im+g[..., None], 0, 255).astype('u1')
 if __name__ == '__main__':
     cv2.setNumThreads(1)

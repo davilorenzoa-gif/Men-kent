@@ -1135,4 +1135,4 @@ Palavras: Jason Duval, GTA VI, GTA 6, clipe de graça, scenepack, rosto travado,
 
 ## 28/12/2026: 911 GTS feito do zero + skill de som real (pessoal do Davi)
 Palavras: esse carro não foi filmado, making-of, ComfyUI, 911 Carrera GTS, 992, túnel, traço a lápis, nuvem de pontos, malha, peças, colunas que trocam a etapa, REAL-WORLD-SOUND-DESIGN, som real, ronco, sonoplastia, segundo ouvido, avaliação auditiva, sons.json
-**Feito:** `Vídeos Davi/2026-12-911-gts-feito-do-zero/` (35 s) e a skill `.claude/skills/real-world-sound-design/`. Falta o Davi ouvir (ficha `AVALIACAO-AUDITIVA.md`) e, se der, trocar o ronco do 991.2 GTS pelo do 992 GTS.
+**Feito:** `Vídeos Davi/2026-12-911-gts-feito-do-zero/` (32 s) e a skill `.claude/skills/real-world-sound-design/`. Falta o Davi ouvir (ficha `AVALIACAO-AUDITIVA.md`) e, se der, trocar o ronco do 991.2 GTS pelo do 992 GTS.

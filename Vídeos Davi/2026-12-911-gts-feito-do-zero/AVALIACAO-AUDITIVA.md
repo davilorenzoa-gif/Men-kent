@@ -4,11 +4,11 @@
 
 - ✅ **volume**: -14.0 LUFS (alvo -14)
 - ✅ **pico real**: -1.5 dBTP (máx. -1)
-- ✅ **dinâmica**: LRA 7.4 (menos de 3 = tudo no mesmo volume)
-- ✅ **duração**: 35.00 s de 35.0 s
+- ✅ **dinâmica**: LRA 7.2 (menos de 3 = tudo no mesmo volume)
+- ✅ **duração**: 32.17 s de 32.1667 s
 - ✅ **soma em mono (celular)**: perde 0.3 dB
 - ✅ **caixinha de celular**: acima de 300 Hz sobra -7.7 dB do total
-- ✅ **aspereza 2,5 a 5,5 kHz**: -13.9 dB contra o corpo
+- ✅ **aspereza 2,5 a 5,5 kHz**: -13.7 dB contra o corpo
 - ✅ **licença archive-aporee-22621-26258.mp3**: http://creativecommons.org/publicdomain/mark/1.0/ | Frank Schulte
 - ✅ **licença archive-aporee-42168-48069.wav**: http://creativecommons.org/publicdomain/mark/1.0/ | erica.arredondo
 - ✅ **licença archive-aporee-70247-81850.mp3**: https://creativecommons.org/publicdomain/mark/1.0/ | Flavien Gillié
@@ -21,7 +21,7 @@
 - ✅ **sincronia**: motor (traseira: escape na cara): imagem 2.50 s, som 2.42 s
 - ✅ **sincronia**: motor (sem câmera): imagem 23.50 s, som 23.54 s
 - ✅ **sincronia**: motor (só criação): imagem 29.00 s, som 29.01 s
-- ✅ **nada estourando**: o momento mais alto passa 8.1 dB do normal (máx. 14)
+- ✅ **nada estourando**: o momento mais alto passa 7.8 dB do normal (máx. 14)
 - ✅ **buraco mudo**: o ambiente nunca some
 
 ## 2. Ouvido humano (nota 1 a 5; menos de 4 em qualquer uma = volta pra mixagem)
