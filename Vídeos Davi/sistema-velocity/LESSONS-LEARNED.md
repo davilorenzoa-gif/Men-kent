@@ -30,3 +30,11 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - `estudar.py` testado contra o catálogo (41 trocas, uma de cada tipo, posição conhecida): achou 39, duplicou 1 (`lightLeak`) e perdeu `fantasma` e `particulas`. **Fusão suave ele não vê.** O nome do gesto acerta em whip, giro e zoom; em efeito de borrão ou glitch sai "parado": olhar `cortes.jpg`.
 - Velocidade medida é a da tela, não a do clipe original.
 - Um navegador por núcleo no render; várias abas no mesmo engasgam.
+
+## Edit com fala (Clark, 28/12/2026)
+- **Casar a boca:** baixar um clipe limpo da mesma cena na mesma dublagem e achar a diferença por correlação do som em vários trechos. Se ela é constante, é só um número somado ao `de` (quadro = (tempo − início do clipe) × fps + 1). Nunca mudar a velocidade de um plano com boca falando.
+- **A imagem mostra o que a fala diz:** "passado" corta pro passado. Vale mais que qualquer transição.
+- Diálogo em 408 px de altura: recortar perto do quadrado, tirar os quadros repetidos (24 → 30) e ampliar 4x só os únicos. ~1 quadro/s com 4 processos de 1 thread.
+- Montar com os clipes pequenos primeiro e trocar pelos ampliados depois: a câmera do JSON não muda.
+- `matchCut` com pouca sobra na fonte espelha a borda. Conferir na folha.
+- Marca de quem fez o clipe fica; crédito no README.

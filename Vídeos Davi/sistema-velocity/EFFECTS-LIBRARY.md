@@ -31,3 +31,6 @@ Recorte de carro/pessoa (BiRefNet, ISNet: `../ferramentas/recortar.py`), paralla
 ## Ainda não existe aqui
 - Letra **atrás** da pessoa dentro deste motor (precisa ligar o recorte). Já foi feita fora dele.
 - Tracking 3D de câmera (posição no espaço). O de hoje é 2D: posição, tamanho e giro.
+
+## Pálpebra (28/12/2026)
+A tela abre ou fecha como um olho, com fio de luz na borda enquanto se mexe. No plano: `"palpebra": {"abre": [0.12, 1.15], "fecha": [38.36, 38.84]}` (segundos do vídeo; qualquer um dos dois). Exemplo: `configuracoes/clark.json`.

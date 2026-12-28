@@ -110,3 +110,13 @@ export function fagulhas(g: G, t: number, forca: number, W: number, H: number, u
     const G_ = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, m * 1.6); G_.addColorStop(0, `rgba(255,190,110,${a})`); G_.addColorStop(0.45, `rgba(255,96,20,${a * 0.8})`); G_.addColorStop(1, 'rgba(200,20,0,0)'); g.fillStyle = G_; g.fillRect(x * W - m * 2, y * H - m * 2, m * 4, m * 4);
   } g.restore();
 }
+/** Pálpebra: a tela abre (ou fecha) como um olho. a = 0 fechado, 1 aberto. A borda acende enquanto se mexe. */
+export function palpebra(g: G, a: number, W: number, H: number, u: number) {
+  if (a >= 0.999) return; const cy = H * 0.5, m = W * 0.06, alt = a * H * 1.05, reta = a * H * 0.62;
+  for (const s of [-1, 1]) {
+    const borda = () => { g.moveTo(-m, cy + s * reta * a); g.bezierCurveTo(W * 0.25, cy + s * alt, W * 0.75, cy + s * alt, W + m, cy + s * reta * a); };
+    g.save(); g.beginPath(); borda(); g.lineTo(W + m, cy + s * H * 1.2); g.lineTo(-m, cy + s * H * 1.2); g.closePath(); g.fillStyle = '#000'; g.shadowColor = '#000'; g.shadowBlur = 26 * u; g.fill(); g.shadowBlur = 0;
+    const luz = Math.sin(Math.PI * lim(a * 1.15)) * 0.9 + (a > 0 && a < 0.12 ? 0.35 : 0); if (luz > 0.01) { g.globalCompositeOperation = 'lighter'; g.beginPath(); borda(); g.strokeStyle = `rgba(255,214,150,${0.75 * luz})`; g.shadowColor = '#ffb347'; g.shadowBlur = 30 * u; g.lineWidth = 2.6 * u; g.stroke(); }
+    g.restore();
+  }
+}

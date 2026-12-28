@@ -59,13 +59,14 @@ def alvo(p):
     o=np.array(o);o[:,7]=np.unwrap(o[:,7]);return np.stack([suave(o[:,k],1.5) if len(o)>12 else o[:,k] for k in range(8)],1),False
 def rosto(p):
     if 'alvo' in p:return alvo(p)
-    f,a,b=p['fonte'],p['de'],p['ate'];h,w=cru(f,a).shape[:2];D=None if 'olho' in p else cv2.FaceDetectorYN.create(M+'/yunet.onnx','',(w//2,h//2),.4);I=[];V=[]
+    f,a,b=p['fonte'],p['de'],p['ate'];h,w=cru(f,a).shape[:2]
+    if 'olho' in p:x,y,s=p['olho'];return np.tile([x*w,y*h,s*h,x*w-s*h*.2,y*h,x*w+s*h*.2,y*h],(b-a+1,1)).astype(float),False   # ponto fixo, sem detector
+    D=cv2.FaceDetectorYN.create(M+'/yunet.onnx','',(w//2,h//2),.4);I=[];V=[]
     for i in range(a,b+1,2):
         g=cv2.resize(cru(f,i),(w//2,h//2));g=np.clip(255*(g/255.)**.6,0,255).astype('u1');_,o=D.detect(g)
         if o is None:continue
         o=o[np.argmax(o[:,2]*o[:,3]*o[:,14])].astype(float)*2;I.append(i-a);V.append([(o[4]+o[6])/2,(o[5]+o[7])/2,o[3],o[4],o[5],o[6],o[7]])
     n=np.arange(b-a+1)
-    if 'olho' in p:x,y,s=p['olho'];return np.tile([x*w,y*h,s*h,x*w-s*h*.2,y*h,x*w+s*h*.2,y*h],(len(n),1)).astype(float),False
     if len(I)<4:return np.tile([w*.5,h*.4,h*.4,w*.42,h*.4,w*.58,h*.4],(len(n),1)).astype(float),False
     I,V=np.array(I),np.array(V);m=np.median(V,0);g=np.hypot(*(V[:,:2]-m[:2]).T)<m[2]*.6;I,V=I[g],V[g]
     return np.stack([suave(np.interp(n,I,V[:,k]),2.5) for k in range(7)],1),True

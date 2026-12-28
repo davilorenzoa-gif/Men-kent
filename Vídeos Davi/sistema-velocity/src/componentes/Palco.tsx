@@ -4,7 +4,7 @@ import { BORRAO, CENA, FINAL, PONTO_F, PONTO_V, VERT } from '../shaders/cena';
 import { efeito, monta, Montada, qual, Rastro, vista } from '../efeitos/linha';
 import { Fx } from '../efeitos/fx';
 import { assinatura } from '../efeitos/assinatura';
-import { batidaTexto, brasaTexto, curvaTexto, fagulhas, marcaTexto } from '../efeitos/texto';
+import { batidaTexto, brasaTexto, curvaTexto, fagulhas, marcaTexto, palpebra } from '../efeitos/texto';
 import { lim, sorte, suave } from '../efeitos/curvas';
 type GL = WebGLRenderingContext;
 type Alvo = { t: WebGLTexture; f: WebGLFramebuffer; w: number; h: number };
@@ -45,8 +45,8 @@ export async function desenha(m: Motor, M: Montada, R: Rastro, t: number) {
   if (A) m.sobe('A', A); else { assinatura(m.as.getContext('2d')!, t - p.t, p.fim - p.t, M.marca, W, H, u); m.sobe('A', m.as); }
   const vb = dois ? vista(M, k - 1, t, R, W, H) : v; if (B) m.sobe('B', B);
   // textos
-  const ts = M.textos.filter((x: any) => t >= x.t && t < x.ate && !!p.fonte), fag = p.fagulhas ? p.fagulhas[0] + (p.fagulhas[1] - p.fagulhas[0]) * lim((t - p.t) / (p.fim - p.t)) : 0, tem = ts.length > 0 || fag > 0;
-  if (tem) { const c = m.tx.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); if (fag) fagulhas(c, t, fag, W, H, u);
+  const ts = M.textos.filter((x: any) => t >= x.t && t < x.ate && !!p.fonte), fag = p.fagulhas ? p.fagulhas[0] + (p.fagulhas[1] - p.fagulhas[0]) * lim((t - p.t) / (p.fim - p.t)) : 0, pb = p.palpebra, abre = pb ? (pb.abre ? suave(lim((t - pb.abre[0]) / (pb.abre[1] - pb.abre[0]))) : 1) * (pb.fecha ? 1 - suave(lim((t - pb.fecha[0]) / (pb.fecha[1] - pb.fecha[0]))) : 1) : 1, tem = ts.length > 0 || fag > 0 || abre < 1;
+  if (tem) { const c = m.tx.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); if (fag) fagulhas(c, t, fag, W, H, u); if (pb) palpebra(c, abre, W, H, u);
     for (const x of ts) { const s = x.segue === 'olho' || x.tipo === 'marca', al = H > W ? 1.45 : 1, po = { x: W / 2 + (s ? v.olho.x * (x.tipo === 'marca' ? 1 : 0.55) : 0) + (x.dx ?? 0) * W, y: H / 2 + (s ? v.olho.y + (x.dy ?? 0.3) * lado * al : (x.dy ?? 0) * lado * al) }; po.y = lim(po.y, H * 0.1, H * 0.84); const u2 = H > W ? u * 1.22 : u; if (x.preso) { // letra colada no objeto rastreado: anda, cresce e gira com ele
         const r0 = R[p.id].rosto, i = Math.min(r0.length - 1, Math.max(0, Math.round((x.t - p.t) * 60))), a0 = r0[i], k2 = v.face / (a0[2] * v.V[2]) * lim(v.V[2] / vista(M, k, Math.max(p.t, x.t), R, W, H).V[2], 0.3, 4);
         c.save(); c.translate(v.olho.x + W / 2 + (x.dx ?? 0) * v.face, v.olho.y + H / 2 + (x.dy ?? 0) * v.face); c.rotate(v.giro - (a0[7] ?? 0)); c.scale(k2, k2); batidaTexto(c, x, t, { x: 0, y: 0 }, u2); c.restore(); }
