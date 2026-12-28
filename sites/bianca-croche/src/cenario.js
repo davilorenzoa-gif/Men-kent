@@ -7,7 +7,7 @@ export function fazNome(cor) {
   const mat = la({ a: cor, inst: false, fio: { uDedo, uPuxa, uRaio } });
   const cru = new T.CatmullRomCurve3(N.map(([x, y], i) => V(x - 3.9, y - .95, .085 * Math.sin(i * 1.9))), false, 'centripetal').getSpacedPoints(640);
   const pts = cru.map((_, i) => { const q = V(0, 0, 0); let w = 0; for (let k = -7; k <= 7; k++) { const p = cru[Math.min(640, Math.max(0, i + k))], g = Math.exp(-k * k / 11); q.addScaledVector(p, g); w += g; } return q.multiplyScalar(1 / w); }).filter((_, i) => i % 3 === 0 || i === 640);
-  const grupo = new T.Group(), t = tuboLa(pts, .098, innerWidth < 700 ? 720 : 1000, mat, 10, 11); t.mesh.castShadow = true; grupo.add(t.mesh);
+  const grupo = new T.Group(), t = tuboLa(pts, .098, innerWidth < 700 ? 720 : 1000, mat, 10, 11, 7); t.mesh.castShadow = true; grupo.add(t.mesh);
   const sm = new T.Mesh(t.mesh.geometry, new T.MeshBasicMaterial({ color: '#8f78d6', transparent: true, opacity: .42 })); sm.position.set(.09, -.13, -.35); sm.frustumCulled = false; grupo.add(sm);
   // o pingo do i é um botão
   const bt = new T.Group(), mb = new T.MeshPhongMaterial({ color: '#f0617e', shininess: 70, specular: '#ffb8c6' });
@@ -52,13 +52,13 @@ export function fazColcha(cols) {
     if (c === r) continue; for (let k = -1; k <= 1; k++) { let x, y, an; if (canto) { an = ang + .785 + k * .5; x = -h * .98 - Math.sin(an) * .0; y = h * .98; const dx = -Math.sin(an), dy = Math.cos(an); x = -h * .86 + dx * .055 * 1; y = h * .86 + dy * .055 * 1; an = .785 + k * .5; x = -h * .88 - Math.sin(an) * .07; y = h * .88 + Math.cos(an) * .07; } else { an = -k * .28; x = u + k * .046; y = h; } const ca = Math.cos(ang), sa = Math.sin(ang); pt(x * ca - y * sa, x * sa + y * ca, an + ang, .072, .118, r, .012 * (3 - r) / 3); } } } }
   const nb = 15, hb = LADO / 2 - .035; for (let s = 0; s < 4; s++) for (let i = 0; i < nb; i++) { const u = (i / nb * 2 - 1) * hb, a = s * 1.5708; pt(u * Math.cos(a) - hb * Math.sin(a), u * Math.sin(a) + hb * Math.cos(a), a - 1.57, .05, .05, 4, .01); }
   const mk = (geo, sel) => { const id = anel.map((r, i) => i).filter(i => sel(anel[i])); const g = new T.InstancedBufferGeometry(); g.index = geo.index; for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.setAttribute('aOrd', new T.InstancedBufferAttribute(new Float32Array(id.map((_, i) => i)), 1)); g.setAttribute('aRosa', new T.InstancedBufferAttribute(new Float32Array(id.map(i => (anel[i] === 2 || anel[i] === 0 ? 1 : 0))), 1)); return [g, id.map(i => M[i])]; };
-  const [gm, mm] = mk(geoPA, r => r < 4), [gb, mbb] = mk(geoV, r => r === 4), uCobre = { value: 0 }, uAba = { value: 0 }, colcha = { uCobre, uAba };
+  const [gm, mm] = mk(geoPA, r => r < 4), [gb, mbb] = mk(geoV, r => r === 4), uCobre = { value: 0 }, uAba = { value: 0 }, uVoo = { value: 0 }, uMeio = { value: 0 }, uManta = { value: new T.Matrix4() }, colcha = { uCobre, uAba, uVoo, uMeio, uManta };
   const borda = la({ a: '#fff6ea', colcha }), grupo = new T.Group(), quad = [], fundoG = new T.PlaneGeometry(LADO * 1.0, LADO * 1.0, 10, 10);
   for (let i = 0; i < 12; i++) { const ka = ((i % cols) * 2 + Math.floor(i / cols) * 3) % 5, a = PAL[ka], b = PAL[(ka === 0 ? [4, 2, 1] : ka === 4 ? [5, 3, 0] : [4, 5, 0])[(i * 7) % 3]]; const g = new T.Group();
     const m1 = new T.InstancedMesh(gm, la({ a, b, colcha }), mm.length); mm.forEach((m, k) => m1.setMatrixAt(k, m)); const m2 = new T.InstancedMesh(gb, borda, mbb.length); mbb.forEach((m, k) => m2.setMatrixAt(k, m));
     const f = new T.Mesh(fundoG, la({ a, inst: false, colcha, escuro: .72, lado: T.DoubleSide })); f.position.z = -.03 - i * .0012; for (const m of [m1, m2, f]) { m.frustumCulled = false; m.receiveShadow = true; g.add(m); }
     g.userData = { x: ((i % cols) - (cols - 1) / 2) * LADO, y: -(Math.floor(i / cols) + .5) * LADO, cor: a, pulo: 0, v: 0 }; grupo.add(g); quad.push(g); }
-  return { grupo, quad, uCobre, uAba, cols, rows };
+  return { grupo, quad, uCobre, uAba, uVoo, uMeio, uManta, cols, rows };
 }
 export function fazCeu() {
   const g = new T.Group(), nuvem = new T.Group(), mob = new T.Group(); const mat = la({ a: '#ffffff', b: '#ffffff' }), fr = la({ a: '#f3ecff', inst: false, escuro: .75 });

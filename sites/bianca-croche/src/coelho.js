@@ -8,7 +8,7 @@ export function fazCoelho(LEITE) {
   const matC = la({ a: MOR, b: '#fff1df' }), forroC = la({ a: MOR, inst: false, escuro: .55 });
   const raiz = new T.Group(), tronco = new T.Group(), cabeca = new T.Group(); raiz.add(tronco); tronco.add(cabeca); cabeca.position.set(0, .52, 0);
   let ord = 0; const partes = {};
-  const p = (nome, pai, op, pos, rot, voo) => { const c = casca({ mat, forro, ord0: ord, ...op }); if (!op.mat) ord += c.n; const piv = new T.Group(); piv.position.set(...pos); if (rot) piv.rotation.set(...rot); piv.add(c.grupo); pai.add(piv); c.piv = piv; c.base = piv.position.clone(); c.rot = piv.rotation.clone(); c.voo = V(...(voo || [0, 0, 0])); c.dentro.userData.lugar = nome; partes[nome] = c; return c; };
+  const p = (nome, pai, op, pos, rot, voo) => { const c = casca({ mat, forro, ord0: ord, pelo: 5, ...op }); if (!op.mat) ord += c.n; const piv = new T.Group(); piv.position.set(...pos); if (rot) piv.rotation.set(...rot); piv.add(c.grupo); pai.add(piv); c.piv = piv; c.base = piv.position.clone(); c.rot = piv.rotation.clone(); c.voo = V(...(voo || [0, 0, 0])); c.dentro.userData.lugar = nome; partes[nome] = c; return c; };
   const bochecha = (q) => { let m = 0; for (const s of [-1, 1]) m = Math.max(m, 1 - T.MathUtils.smoothstep(Math.hypot((q.x - s * .7) * .95, q.y + .2), .12, .27)); return q.z > .2 ? m * .8 : 0; };
   p('cabeca', cabeca, { f: elips(1.16, .98, 1.0, (r, y) => [r * (1 - .08 * y), y]), rosa: bochecha }, [0, .86, 0]);
   const orelha = cai => (a, v) => { const h = -Math.PI / 2 + Math.PI * v, r = Math.pow(Math.cos(h), .75), y = (Math.sin(h) + 1) * .84; const larg = .3 * (.78 + .32 * Math.sin(v * 3)); const q = V(larg * r * Math.sin(a), y, .15 * r * Math.cos(a) - .05 * r * (Math.cos(a) > 0 ? Math.cos(a) : 0));

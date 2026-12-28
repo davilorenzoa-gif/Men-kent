@@ -42,7 +42,9 @@ section{position:relative}
 #topo .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,7svh,80px);max-width:520px}
 #topo .txt b{display:block;font-size:clamp(24px,2.7vw,40px);font-weight:700;line-height:1.12;letter-spacing:-.01em}
 #topo .txt p{margin:.5em 0 1.1em}
-#feito{height:820svh}
+#feito{height:720svh}
+#voo{height:900svh}
+.etq{position:absolute;left:var(--pad);bottom:clamp(28px,8svh,84px);max-width:min(440px,calc(100% - 2*var(--pad)));padding:20px 26px 15px;background:var(--leite);color:var(--tinta);border-radius:12px;outline:2.5px dashed #ec8fa3;outline-offset:-8px;font-weight:800;font-size:clamp(23px,2.5vw,38px);line-height:1.08;letter-spacing:-.01em;visibility:hidden;transform-origin:0 100%}
 .passos{position:absolute;left:var(--pad);top:50%;width:min(36vw,520px);height:0}
 .passo{position:absolute;left:0;top:0;width:100%;transform:translateY(-50%);visibility:hidden}
 .passo span{display:block;overflow:hidden;padding:.08em .06em .12em 0}
@@ -73,6 +75,7 @@ fieldset{border:0;padding:0;margin-top:20px}legend{font-weight:700;padding:0;mar
 .cartao .link{position:relative}.cartao div{display:flex;gap:22px}
 #noite{height:330svh}
 #noite .txt{opacity:0}
+@media (min-aspect-ratio:1/1) and (min-width:821px){#noite .txt{width:min(29vw,400px)}}
 #noite .acoes{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;flex-direction:column;align-items:flex-start}
 .ass{margin-top:.8em;font-weight:700}
 .bolha{position:fixed;z-index:3;left:0;top:0;font-weight:800;font-size:clamp(24px,2.4vw,36px);pointer-events:none;color:var(--tinta);white-space:nowrap}
@@ -94,7 +97,7 @@ html:is(:not(.js),.sem3d) :is(#cena,#som,#quads,.cartao,#conta,form,.bt,.link){d
 html:is(:not(.js),.sem3d) :is(section,.preso){height:auto!important;position:static}
 html:is(:not(.js),.sem3d) main{pointer-events:auto;max-width:620px;margin:auto;padding:28px var(--pad) 60px}
 html:is(:not(.js),.sem3d) :is(.txt,.passos,.passo){position:static!important;transform:none!important;translate:none!important;width:auto!important;height:auto!important;visibility:visible!important;opacity:1!important;margin-top:26px;max-width:none}
-html:is(:not(.js),.sem3d) :is(#topo .txt p,#vivo,#feito,#colcha .txt p){display:none!important}
+html:is(:not(.js),.sem3d) :is(#topo .txt p,#vivo,#feito,#voo,#colcha .txt p){display:none!important}
 html:is(:not(.js),.sem3d) .parado{display:block}
 html:is(:not(.js),.sem3d) .so-leitor{position:static;width:auto;height:auto;clip-path:none;font-size:72px}
 .parado img{width:100%;height:auto;display:block;border-radius:18px}.parado li{margin:.5em 0}.parado ul{padding-left:1.1em}
@@ -113,8 +116,9 @@ html:is(:not(.js),.sem3d) .so-leitor{position:static;width:auto;height:auto;clip
     <form id="form"><label class="nome" for="nomeCoelho">Que nome ele vai ter?</label><input id="nomeCoelho" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Escreve aqui">
     <fieldset><legend>Cor da lã</legend><div class="las" id="las"></div></fieldset></form></div></div></section>
   <section id="colcha"><div class="preso"><div class="txt"><h2>Uma coberta pra ele.</h2><p>Toca no quadradinho do seu dia.</p></div></div></section>
+  <section id="voo"><div class="preso" id="legVoo"></div></section>
   <div class="parado"><ul id="listaParada"><li><b>Dia ruim.</b> Ele não precisa acabar bem. Só precisa acabar. Amanhã começa outro.</li><li><b>Dia de prova.</b> Respira e começa pela que você sabe.</li><li><b>Dia de chuva.</b> Meia, coberta e nenhuma culpa.</li><li><b>Segunda-feira.</b> Ninguém tá bem. Pelo menos vocês são muitos.</li><li><b>Dia bom.</b> Conta pra alguém. Dia bom dividido dura mais.</li><li><b>Dia de preguiça.</b> O coelho passa o dia sentado e todo mundo acha ele ótimo.</li><li><b>Dia de vergonha.</b> Semana que vem só você lembra. Mês que vem já é história boa.</li><li><b>Dia de fome.</b> Come primeiro, decide depois.</li><li><b>Dia de choro.</b> Pode. O coelho é de lã, seca rápido.</li><li><b>Dia de coragem.</b> Vai com medo mesmo. Se der errado, a gente ri depois.</li><li><b>Dia sem graça.</b> Troca o caminho, a música ou o lanche. Um dos três resolve.</li><li><b>Dia qualquer.</b> Só pra lembrar que você é uma amiga muito boa.</li></ul></div>
-  <section id="noite"><div class="preso"><div class="txt"><h2 id="boa">Boa noite, coelho.</h2><p>E, Bianca, valeu por ser uma amiga tão boa.</p><p class="ass">Davi</p><div class="acoes"><button class="bt" type="button" id="acordar">Acordar ele</button><button class="link" type="button" id="rever">Ver os quadradinhos</button></div></div></div></section>
+  <section id="noite"><div class="preso"><div class="txt"><h2 id="boa">Boa noite, coelho.</h2><p>Boa noite, ovelha, baleia e pintinho. E, Bianca, valeu por ser uma amiga tão boa.</p><p class="ass">Davi</p><div class="acoes"><button class="bt" type="button" id="acordar">Acordar ele</button><button class="link" type="button" id="rever">Ver os quadradinhos</button></div></div></div></section>
 </main>
 <div id="quads"></div>
 <aside class="cartao" id="cartao" role="dialog" aria-labelledby="cT" aria-describedby="cP"><h3 id="cT"></h3><p id="cP"></p><div><button class="link" type="button" id="cOutro">Outro</button><button class="link" type="button" id="cFecha">Fechar</button></div></aside>
