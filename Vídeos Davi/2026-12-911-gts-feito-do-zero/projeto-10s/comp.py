@@ -97,7 +97,7 @@ def cena(t, f, pasta=None):
 def final(x):
     b = np.clip(x-.8, 0, 6); hb = cv2.resize(b, (W//4, H//4), interpolation=cv2.INTER_AREA); g = sum(cv2.GaussianBlur(hb, (0, 0), s)*w for s, w in ((3, .10), (11, .07), (38, .05))); x = x+cv2.resize(g, (W, H))
     x = x*(1-.26*np.clip(np.hypot((xx-W/2)/W, (yy-H*.47)/H)-.25, 0, 1)[..., None]); y = np.clip(srgb(ombro(x)), 0, 1); return np.clip(y+.055*(y-.42)*np.clip(1-np.abs(y-.42)/.6, 0, 1)*2, 0, 1)      # vinheta e contraste leves
-if __name__ == '__main__':
+if __name__ == "__main__":
     if sys.argv[2] == 'quadro':
         for a in sys.argv[3:]:
             t, f, *p = a.split(':'); cv2.imwrite(f'{S}/q/n_{t}{int(f):03d}.png', (final(cena(t, int(f), p[0] if p else None))[..., ::-1]*255).astype('u1'))
