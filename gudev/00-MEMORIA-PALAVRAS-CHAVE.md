@@ -1136,3 +1136,10 @@ Palavras: Jason Duval, GTA VI, GTA 6, clipe de graça, scenepack, rosto travado,
 ## 28/12/2026: 911 GTS feito do zero + skill de som real (pessoal do Davi)
 Palavras: esse carro não foi filmado, making-of, ComfyUI, 911 Carrera GTS, 992, túnel, traço a lápis, nuvem de pontos, malha, peças, colunas que trocam a etapa, REAL-WORLD-SOUND-DESIGN, som real, ronco, sonoplastia, segundo ouvido, avaliação auditiva, sons.json
 **Feito:** `Vídeos Davi/2026-12-911-gts-feito-do-zero/` (32 s) e **versão de 15 s, principal** (`911-gts-15s.mp4`, só o clipe, motor acelerando o tempo todo) e a de 10 s (`911-gts-10s.mp4`, clipe de IA do Davi + close com a foto real, som real) e a skill `.claude/skills/real-world-sound-design/`. Falta o Davi ouvir (ficha `AVALIACAO-AUDITIVA.md`) e, se der, trocar o ronco do 991.2 GTS pelo do 992 GTS.
+
+## 28/12/2026: referência @rabbitchyy (corrida de F1) = 3D no Blender + IA de vídeo por cima
+Palavras: rabbitchyy, Higgsfield MCP, previz, prévia em 3D, Seedance, vídeo de referência, "Preciso atingir esse nível", 911 GTS, corrida na chuva.
+O vídeo compara a cena feita só em 3D pelo Claude com a mesma cena passada pela Higgsfield (a legenda dele diz isso): **o 3D decide câmera, posição e corte; a IA de vídeo troca material, luz, água e fumaça.** É o caminho pro nível que o Davi quer em vídeo de carro.
+- Conectores (28/12): Higgsfield com login incompleto (`https://mcp.higgsfield.ai/mcp`), Buzzy pedindo pra reconectar. Falta confirmar se o Buzzy aceita vídeo de referência.
+- Preço visto em blogs, conferir no site: Higgsfield Plus US$ 59/mês, 1.200 créditos; Seedance 2.5 de 5 s = 35 créditos em 720p, 80 em 1080p. O plano de US$ 19 só teria Seedance Fast e Mini.
+- Gerar só com ok do Davi e custo dito antes.
