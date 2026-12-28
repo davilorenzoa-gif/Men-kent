@@ -34,8 +34,32 @@ def cru(f,i):
     return np.clip(x*(1-m)+sum(V)/len(V)*m,0,255).astype('u1')
 def suave(x,s):r=int(3*s)+1;k=np.exp(-.5*(np.arange(-r,r+1)/s)**2);return np.convolve(np.pad(x,r,'reflect',reflect_type='odd'),k/k.sum(),'valid')
 # ---------- rosto (YuNet) -> olhos, tamanho
+def alvo(p):
+    """Segue qualquer coisa (roda, farol, placa) a partir de uma caixa no 1o quadro: [x,y,larg,alt] de 0 a 1.
+    Pontos por Lucas-Kanade conferidos ida e volta + similaridade por RANSAC. Devolve centro, altura e giro; avisa se perdeu."""
+    f,a,b=p['fonte'],p['de'],min(p.get('limite',p['ate']),len(lista(p['fonte'])));G=lambda i:cv2.cvtColor(cru(f,i),6);g=G(a);h,w=g.shape;x,y,l,al=p['alvo'];q=np.float32([[x,y],[x+l,y],[x+l,y+al],[x,y+al]])*[w,h];q=q.astype('f4')
+    LK=dict(winSize=(21,21),maxLevel=4,criteria=(3,30,.01));P=None;o=[];fr=0;ultimo=0;semente=q.copy()
+    def sem(g,q):
+        m=np.zeros_like(g);cv2.fillConvexPoly(m,q.astype(int),255);return cv2.goodFeaturesToTrack(g,220,.006,4,mask=m)
+    def linha(q):
+        c=q.mean(0);e=q[1]-q[0];al=np.hypot(*(q[3]-q[0]));an=float(np.arctan2(e[1],e[0]));return[*c,al,c[0]-al*.2,c[1],c[0]+al*.2,c[1],an]
+    o.append(linha(q));P=sem(g,q)
+    for i in range(a+1,b+1):
+        n=G(i);ok=False
+        if P is not None and len(P)>=6:
+            r,s,_=cv2.calcOpticalFlowPyrLK(g,n,P,None,**LK);v,s2,_=cv2.calcOpticalFlowPyrLK(n,g,r,None,**LK);bom=(s.ravel()>0)&(s2.ravel()>0)&(np.abs(v-P).reshape(-1,2).max(1)<1.)
+            if bom.sum()>=6:
+                M,inl=cv2.estimateAffinePartial2D(P[bom],r[bom],method=cv2.RANSAC,ransacReprojThreshold=2.5)
+                if M is not None and inl.sum()>=5 and .8<np.hypot(M[0,0],M[1,0])<1.25:q=(q@M[:,:2].T+M[:,2]).astype('f4');P=r[bom][inl.ravel()>0].reshape(-1,1,2);ok=True
+        if ok:ultimo=i
+        else:fr+=1
+        if P is None or len(P)<60 or not ok:P=sem(n,q)
+        g=n;o.append(linha(q))
+    if fr>.1*len(o):print(f"  AVISO {p['id']}: alvo perdido em {fr} de {len(o)} quadros (ultimo bom {ultimo}). Conferir a folha ou trocar a caixa.",flush=True)
+    o=np.array(o);o[:,7]=np.unwrap(o[:,7]);return np.stack([suave(o[:,k],1.5) if len(o)>12 else o[:,k] for k in range(8)],1),False
 def rosto(p):
-    f,a,b=p['fonte'],p['de'],p['ate'];h,w=cru(f,a).shape[:2];D=cv2.FaceDetectorYN.create(M+'/yunet.onnx','',(w//2,h//2),.4);I=[];V=[]
+    if 'alvo' in p:return alvo(p)
+    f,a,b=p['fonte'],p['de'],p['ate'];h,w=cru(f,a).shape[:2];D=None if 'olho' in p else cv2.FaceDetectorYN.create(M+'/yunet.onnx','',(w//2,h//2),.4);I=[];V=[]
     for i in range(a,b+1,2):
         g=cv2.resize(cru(f,i),(w//2,h//2));g=np.clip(255*(g/255.)**.6,0,255).astype('u1');_,o=D.detect(g)
         if o is None:continue
@@ -55,14 +79,27 @@ def repetidos(p):
         if 0<j-i<3 and j<len(d) and d[i-1]>.5*m and d[j]>.5*m:o|=set(range(i+1,j+1))
         i=max(j,i+1)
     return o
-# ---------- velocidade: [[posicao 0-1, %]...] com curva suave entre os pontos; a area vira o trecho de..ate
+# ---------- velocidade: [[posicao 0-1, %, [x1,y1,x2,y2]?]...]; a area vira o trecho de..ate.
+# O 3o valor e a curva Bezier daquele ponto ate o proximo, igual as alcas do After Effects. Sem ele, curva suave.
+def bez(x1,y1,x2,y2,x):
+    s=np.linspace(0,1,400);f=lambda p,q:3*(1-s)**2*s*p+3*(1-s)*s*s*q+s**3;return np.interp(x,f(x1,x2),f(y1,y2))
 def curva(p):
     v=p.get('velocidade',[[0,100],[1,100]]);u=np.linspace(0,1,600);x=[a[0] for a in v];y=np.array([a[1] for a in v],float);k=np.clip(np.searchsorted(x,u,'right')-1,0,len(x)-2)
-    q=np.clip((u-np.array(x)[k])/(np.array(x)[k+1]-np.array(x)[k]),0,1);q=q*q*q*(q*(6*q-15)+10);z=y[k]+(y[k+1]-y[k])*q;c=np.r_[0,np.cumsum((z[1:]+z[:-1])/2)];return u,c/c[-1],z/z.mean()
+    q=np.clip((u-np.array(x)[k])/(np.array(x)[k+1]-np.array(x)[k]),0,1);s=q*q*q*(q*(6*q-15)+10)
+    for i,a in enumerate(v[:-1]):
+        if len(a)>2:s=np.where(k==i,bez(*a[2],q),s)
+    q=s;z=np.maximum(1,y[k]+(y[k+1]-y[k])*q);c=np.r_[0,np.cumsum((z[1:]+z[:-1])/2)];return u,c/c[-1],z/z.mean()
 DIS=None
-def entre(f,a,b,q,rep):
+@lru_cache(12)
+def fluxo(f,i,j):                                      # movimento do quadro i pro j, em resolucao cheia
     global DIS
-    DIS=DIS or cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);q=float(np.clip(q,0,b-a));i=int(q);j=min(i+1,b-a)
+    DIS=DIS or cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);g=[cv2.resize(cv2.cvtColor(cru(f,k),6),None,fx=.5,fy=.5,interpolation=3) for k in(i,j)];h,w=cru(f,i).shape[:2];return cv2.resize(DIS.calc(g[0],g[1],None),(w,h))*2
+def exposto(f,a,b,q,rep,anda,px=3.):
+    """Obturador de verdade: soma varios instantes da propria filmagem (roda, asfalto, gente), nao so da camera. anda = quadros da fonte com o obturador aberto."""
+    i=int(np.clip(q,0,max(0,b-a-1)));m=float(np.percentile(np.hypot(*np.moveaxis(fluxo(f,a+i,a+i+1),2,0)),97))*anda if b>a else 0;n=int(np.clip(np.ceil(m/px),1,15))
+    return sum(entre(f,a,b,q+((k+.5)/n-.5)*anda,rep) for k in range(n))/n if n>1 else entre(f,a,b,q,rep)
+def entre(f,a,b,q,rep):
+    q=float(np.clip(q,0,b-a));i=int(q);j=min(i+1,b-a)
     while i in rep:i-=1
     while j in rep and j<b-a:j+=1
     A=cru(f,a+i)
@@ -71,9 +108,9 @@ def entre(f,a,b,q,rep):
     if t<.05:return A.astype('f4')
     B=cru(f,a+j)
     if t>.95:return B.astype('f4')
-    g=[cv2.resize(cv2.cvtColor(z,6),None,fx=.5,fy=.5,interpolation=3) for z in(A,B)];h,w=A.shape[:2];gx,gy=np.meshgrid(np.arange(w,dtype='f4'),np.arange(h,dtype='f4'));o=0
-    for X,(m,n),s,pe in((A,g,t,1-t),(B,g[::-1],1-t,t)):
-        fl=cv2.resize(DIS.calc(m,n,None),(w,h))*2;o=o+pe*cv2.remap(X,(gx-s*fl[...,0]).astype('f4'),(gy-s*fl[...,1]).astype('f4'),1,borderMode=2).astype('f4')
+    h,w=A.shape[:2];gx,gy=np.meshgrid(np.arange(w,dtype='f4'),np.arange(h,dtype='f4'));o=0
+    for X,(m,n),s,pe in((A,(a+i,a+j),t,1-t),(B,(a+j,a+i),1-t,t)):
+        fl=fluxo(f,m,n);o=o+pe*cv2.remap(X,(gx-s*fl[...,0]).astype('f4'),(gy-s*fl[...,1]).astype('f4'),1,borderMode=2).astype('f4')
     return o
 # ---------- cor: a pele de todo plano chega no mesmo ponto
 PELE=C.get('pele',[50,14,20])
@@ -109,12 +146,13 @@ def desfoca(x,D,q,t,f):
 def faz(p):
     f,a,b=p['fonte'],p['de'],p['ate'];sai=f"{PUB}/{p['id']}";os.makedirs(sai,exist_ok=True)
     for z in glob.glob(sai+'/*.jpg'):os.remove(z)
-    R,tem=rosto(p);rep=repetidos(p);u,c,vel=curva(p);d=dur(p);m=medir(p,R,tem);D=profundidade(p) if p.get('dof') else None;tot=int(np.ceil((d+SOBRA)*FPS))+1;out=[]
+    R,tem=rosto(p);rep=repetidos(p);u,c,vel=curva(p);d=dur(p);m=medir(p,R,tem);D=profundidade(p) if p.get('dof') else None;k=C['planos'].index(p);sob=.72 if C['planos'][min(k+1,len(C['planos'])-1)].get('entra')=='particulas' else SOBRA;tot=int(np.ceil((d+sob)*FPS))+1;out=[]
     fim=min(len(lista(f)),p.get('limite',b))
     for i in range(tot):
         s=i/FPS/d
         q=np.interp(s,u,c)*(b-a) if s<=1 else (b-a)+(s-1)*d*FPS*.4
-        q=min(q,fim-a);x=entre(f,a,max(b,fim),q,rep);t=R[min(int(round(q)),len(R)-1)]
+        q=min(q,fim-a);x=exposto(f,a,max(b,fim),q,rep,(b-a)/d*float(np.interp(min(s,1),u,vel))/30*p['obturador']/360) if p.get('obturador') else entre(f,a,max(b,fim),q,rep);qi=min(int(q),len(R)-1);t=R[qi]+(R[min(qi+1,len(R)-1)]-R[qi])*(q-qi)   # posicao entre quadros, igual a imagem: arredondar aqui da microssalto na camera travada
+       
         if D is not None:x=desfoca(x,D,min(q,b-a),t,p['dof'])
         if p.get('limpa'):                                                  # compressao da fonte aparece na sombra: alisa so o plano liso
             for r,e in((8,4.),(3,2.6)):                                         # filtro guiado por ele mesmo: segura contorno, desfaz bloco

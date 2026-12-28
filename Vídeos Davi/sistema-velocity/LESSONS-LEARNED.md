@@ -1,0 +1,32 @@
+# Lições dos edits
+As específicas de cada vídeo estão no README da pasta dele. Aqui só o que vale pra todos.
+
+## Ritmo
+- **Achar o drop pelo som, não pelo detector.** No Jason, 4 versões erradas: o drop era em 5,75 s, não 2,18. Olhar onde a voz para e entra o grave.
+- Introdução sem bumbo: a batida é o ataque no médio (200 a 1500 Hz), não o pico de volume (M3).
+- Imagem 20 a 40 ms antes do som; cena legível em ~100 ms; grave com ataque seco. `conferir.py` mede.
+- Transição que abre aos poucos (`iris`, `empurra`) parece atrasada mesmo com a grade certa: adiantar pelo `centro` e medir (28/12: de +16 pra −17 ms).
+- 60 q/s corta o erro de corte pela metade.
+
+## Movimento
+- **Referência primeiro se mede, depois se imita** (escala e deslocamento por quadro).
+- O gesto atravessa o corte no mesmo sentido: o velho acelera, o novo chega em movimento e freia.
+- Tranco em toda batida vira tremedeira. No máximo 1 ou 2 por vídeo.
+- **Câmera presa em objeto: a posição do rastreio tem que ser interpolada entre quadros, igual à imagem.** Arredondar pro quadro inteiro dá microssalto a cada quadro (28/12, achado medindo; no olho parecia só "travado").
+- Recorte que falha por alguns quadros também faz a câmera saltar: usar pontos da lataria, não a caixa do recorte (911).
+
+## Imagem
+- Cor igual entre planos vem da pele (ou da lataria), não de um filtro por cima.
+- Câmera lenta: `minterpolate` do ffmpeg faz fantasma na dança. Fluxo do motor pra lentidão leve, RIFE pra forte.
+- Clipe da internet: checar quadro repetido, poeira de filme e corte escondido do autor.
+
+## Letra
+- Entra legível: 94% → 100% em ~6 quadros. Animação que assenta devagar parece atrasada.
+- **A letra faz parte da cena e recebe o zoom da transição.** Terminar o texto antes do 1º quadro da próxima, senão ela cresce do nada no corte (28/12).
+- Olhar a cor sobre o fundo de verdade: laranja sobre reflexo laranja sumiu, branco resolveu.
+- Ninguém falou na cena? O texto é nosso, não vira legenda de fala inventada.
+
+## Ferramenta
+- `estudar.py` testado contra o catálogo (41 trocas, uma de cada tipo, posição conhecida): achou 39, duplicou 1 (`lightLeak`) e perdeu `fantasma` e `particulas`. **Fusão suave ele não vê.** O nome do gesto acerta em whip, giro e zoom; em efeito de borrão ou glitch sai "parado": olhar `cortes.jpg`.
+- Velocidade medida é a da tela, não a do clipe original.
+- Um navegador por núcleo no render; várias abas no mesmo engasgam.

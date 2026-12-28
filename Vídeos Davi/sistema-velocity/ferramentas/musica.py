@@ -23,7 +23,7 @@ P=60/bpm;J=dict(bpm=round(float(bpm),2),fase=round(float(fase),3),duracao=round(
  golpes=[[round(float(t(i)),3),round(float(env[i]),2)] for i in librosa.onset.onset_detect(onset_envelope=env,sr=SR,hop_length=H)],
  bumbo=picos(30,130),caixa=picos(1500,6000),mudancas=[[round(float(t(i+n)),2),round(float(r[i]),2)] for i in vi])
 json.dump(J,open(sai,'w'),indent=1)
-W=1600;im=np.full((300,W,3),18,'u8');X=lambda s:int(s/J['duracao']*(W-1))
+W=1600;im=np.full((300,W,3),18,'u1');X=lambda s:int(s/J['duracao']*(W-1))
 for i,v in enumerate(rms):cv2.line(im,(X(t(i)),290),(X(t(i)),int(290-v/rms.max()*170)),(90,90,90),1)
 for b in J['batidas']:cv2.line(im,(X(b),20),(X(b),300),(60,120,255),1)
 for k,c,y in(('bumbo',(80,255,120),40),('caixa',(255,200,60),60),('golpes',(255,255,255),80)):
