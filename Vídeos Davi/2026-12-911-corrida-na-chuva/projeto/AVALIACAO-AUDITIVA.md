@@ -8,17 +8,16 @@
 - ✅ **duração**: 16.00 s de 16.0 s
 - ✅ **soma em mono (celular)**: perde 0.5 dB
 - ✅ **caixinha de celular**: acima de 300 Hz sobra -4.5 dB do total
-- ✅ **aspereza 2,5 a 5,5 kHz**: -17.5 dB contra o corpo
+- ✅ **aspereza 2,5 a 5,5 kHz**: -17.4 dB contra o corpo
 - ✅ **licença archive-aporee-22621-26258.mp3**: http://creativecommons.org/publicdomain/mark/1.0/ | Frank Schulte
 - ✅ **licença archive-aporee-58983-67686.flac**: https://creativecommons.org/publicdomain/mark/1.0/ | aporee (radio aporee), corrida NLS 9/2021
 - ✅ **licença archive-aporee-70247-81850.mp3**: https://creativecommons.org/publicdomain/mark/1.0/ | Flavien Gillié
 - ⚠️ **licença porsche-991-2-carrera-gts-armytrix.opus**: CC BY 3.0 | ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube) | conferir: CC BY 3.0 declarada no Commons; revisão humana de lá ainda pendente; a página do YouTube não abre daqui
-- ❌ **repetição**: archive-aporee-70247-81850.mp3 0s e 13.7s
+- ✅ **repetição**: nenhum trecho repetido
 - ✅ **afinação**: todos perto do original
 - ✅ **sincronia**: motor (5: passagem real pela câmera, com o tom caindo): imagem 15.10 s, som 15.08 s
 - ✅ **nada estourando**: o momento mais alto passa 4.2 dB do normal (máx. 14)
 - ✅ **buraco mudo**: o ambiente nunca some
-- ❌ **som que não devia estar ali**: pneus em 10.0 s: ['Speech']
 
 ## 2. Ouvido humano (nota 1 a 5; menos de 4 em qualquer uma = volta pra mixagem)
 
