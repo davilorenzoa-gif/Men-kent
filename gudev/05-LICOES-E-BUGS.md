@@ -806,3 +806,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Som real pode virar whoosh na mixagem:** entrada e saída curtas + filtro + reverb. Deixar a passagem durar 2 s ou mais.
 - **Gravação de carro parado acelerando não serve de som contínuo de estrada.** Quem segura a cena é túnel + pneu; o motor entra nos momentos.
 - **Site que responde 429 com "espere 600 s":** parar e esperar. Laço insistindo só prolonga.
+
+## Carro real em vídeo: foto projetada em vez de 3D de IA (28/12/2026)
+- **Modelo do Tripo não aguenta tela cheia**: lataria ondulada e roda recortada torta (gira fora do eixo). Melhor: achar a câmera da foto (pontos em comum + `solvePnP`), usar o 3D só pra profundidade e reflexo, e pôr a **foto** por cima.
+- **Roda:** medir aro e cubo na foto (os centros são diferentes, a roda é funda), girar em coordenada polar entre os dois e deixar a pinça parada.
+- **"Pipoco"** = luz pequena refletida no chão com pouca amostra e limpeza quadro a quadro. Pré-calcular a luz (radiosidade) e desenhar o reflexo do farol por conta direta.
+- **Mais realista ainda:** o Davi gera o clipe por IA com as fotos dele e o Claude corta defeito, amplia, põe close e som real. Propor isso logo no começo. Código: `Vídeos Davi/2026-12-911-gts-feito-do-zero/projeto-10s/`.
