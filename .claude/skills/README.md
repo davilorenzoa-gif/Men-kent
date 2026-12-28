@@ -25,6 +25,7 @@ Como usar no dia a dia: `gudev/06-SISTEMA-DE-DESIGN.md`.
 | `storytelling-hooks/` | github.com/yaxeen/storytelling-skills | `24ef3c1` (2026-07-16) | MIT |
 | `google-em-dia/` | criada pelo Claude (24/12/2026), adaptada de boringmarketer/boring-marketing-skills `bd5aaed` e garrettjsmith/localseoskills `fe9818c` | — | própria; origens MIT (licenças na pasta) |
 | `edits-cinematic/` | mandada pelo Davi (28/12/2026, 3 arquivos; o zip não chegou), lida inteira: texto + um extrator de quadros com ffmpeg, sem rede | — | do Davi |
+| `real-world-sound-design/` | criada pelo Claude a pedido do Davi (28/12/2026): buscar som real, conferir licença, mixar em camadas e avaliar | — | própria; o segundo ouvido usa o modelo AST do MIT (BSD-3), baixado fora do repo |
 
 Os arquivos são os originais, sem edição (exceto a `google-em-dia` e a `wan-2-2-video-generation`, que é nossa, e a linha de licença da `remotion-best-practices`, trocada por uma regra da GuDev). As regras da GuDev ficam em `gudev/` e têm prioridade sobre as skills.
 
