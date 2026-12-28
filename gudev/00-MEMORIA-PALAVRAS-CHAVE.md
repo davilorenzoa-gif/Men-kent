@@ -1143,3 +1143,7 @@ O vídeo compara a cena feita só em 3D pelo Claude com a mesma cena passada pel
 - Conectores (28/12): Higgsfield com login incompleto (`https://mcp.higgsfield.ai/mcp`), Buzzy pedindo pra reconectar. Falta confirmar se o Buzzy aceita vídeo de referência.
 - Preço visto em blogs, conferir no site: Higgsfield Plus US$ 59/mês, 1.200 créditos; Seedance 2.5 de 5 s = 35 créditos em 720p, 80 em 1080p. O plano de US$ 19 só teria Seedance Fast e Mini.
 - Gerar só com ok do Davi e custo dito antes.
+- **Orçamento (28/12): o Davi quer gastar uns R$ 50; Buzzy e Higgsfield ficaram caros.** Palavras: Akool, Starter, fal.ai, Seedance 2.6 Flash, barato.
+  - **Akool (conector voltou a funcionar em 28/12; conta grátis com 20 créditos):** Seedance pede o plano Starter, US$ 12/mês e 200 créditos (preço lido em sites de terceiros, conferir na compra). `generate_quote` é grátis; medido com vídeo guia de 10 s: Seedance 2.6 Flash = 30 créditos em 720p e 60 em 1080p; Seedance 2.6 normal = 100 em 720p.
+  - **fal.ai (paga por uso, compra mínima US$ 10):** cobra o vídeo de entrada e o de saída. Seedance 2.5 Flash 720p ~US$ 0,19/s de cada; Wan 2.7 edit US$ 0,10/s em 720p, guia de até 10 s.
+  - Combinado: prévia em 3D pronta e aprovada antes de pagar qualquer coisa.
