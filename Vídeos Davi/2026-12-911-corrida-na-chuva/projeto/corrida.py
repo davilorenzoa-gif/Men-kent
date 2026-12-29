@@ -115,7 +115,7 @@ for c in range(2):
 # ---------- câmera e planos
 cam = D.objects.new('cam', D.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 24; cam.data.clip_end = 900
 su = lambda a, b, x: (lambda u: u*u*(3-2*u))(min(1, max(0, (x-a)/(b-a)))); mix = lambda a, b, u: a+(b-a)*u
-VEL = 58.; DUR = {1: 4., 2: 4., 3: 4., 4: 4., 5: 4.}
+VEL = 58.; DUR = {1: 4., 2: 4., 3: 4., 4: 4., 5: 4., 6: 4.}
 def estado(t):
     """-> (s,d,guina) de cada carro, câmera (pos), alvo, lente, giro"""
     u = t/4; tr = lambda f, a, e=0: a*noise.noise(Vector((t*f, e*7.3+PL, .5)))
@@ -127,6 +127,8 @@ def estado(t):
         s = RETA+12+44*t; g = (s, 2.1, .06+tr(1, .02)); v = (s+mix(1.8, -1.2, u), -1.6, .06+tr(1, .02, 1)); c = pista(s+mix(-7, 3, u), mix(7, 2, u), mix(12.5, 9.5, u))[0]; a = pista(s+1.2, .3, 0)[0]; f = 26; g_ = mix(-.55, .35, u)
     elif PL == 4:                                                       # na frente, olhando pra trás: o 911 põe o bico na frente
         s = 150+VEL*t; g = (s, -1.25, tr(1.1, .012)); v = (s+mix(1.0, -3.2, su(.3, 3.6, t)), 1.25, tr(1, .015, 1)); c = pista(s+mix(8.6, 6.6, su(0, 4, t)), mix(-3.3, -2.3, u)+tr(3, .05, 2), mix(.42, .62, u)+tr(5, .025, 3))[0]; a = pista(s, -.2, .72)[0]; f = 45; g_ = tr(2, .04, 4)
+    elif PL == 6:                                                       # fechamento: o cinza na frente, a câmera fica pra trás
+        s = 210+VEL*t; r = su(0, 3, t); g = (s, mix(-1.7, -1.0, r), tr(1, .012)); v = (s-mix(2.2, 6.5, r), 2.0, tr(1, .015, 1)); c = pista(s-mix(5.6, 17, r), mix(-.9, -.2, r)+tr(3, .05, 2), mix(.75, 1.1, r)+tr(5, .03, 3))[0]; a = pista(s+4, mix(-.7, .1, r), .75)[0]; f = 30; g_ = tr(2, .025, 4)
     else:                                                               # chegada: câmera parada no chão, chicote quando passam
         s = CH-118+VEL*t; g = (s, -1.0, 0); v = (s-5.6, 2.1, .01); c = pista(CH+6.5, -5.4, .42)[0]; x = min(s-1.0, CH+90); a = pista(x, .1, .85)[0]; f = 40; g_ = .03
     return g, v, c, a, f, g_
