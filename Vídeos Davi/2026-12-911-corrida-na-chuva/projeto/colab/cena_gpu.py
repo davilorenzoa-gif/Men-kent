@@ -17,6 +17,6 @@ if os.environ.get('GPU', '1') == '1':
     for d in pf.devices: d.use = d in achou
     cy.device = 'GPU'; cy.denoising_use_gpu = True; print('PLACA', tipo, [d.name for d in achou], flush=True)
 os.makedirs(OUT, exist_ok=True); AN = """)
-t("    sc.frame_set(fr); sc.render.filepath = f;", "    t0 = time.time(); a_ = estado(t)[3]; agua.poe(bpy, sc, estado, t, tuple(c), tuple(a_))\n    sc.frame_set(fr); sc.render.filepath = f;")
+t("    sc.frame_set(fr); sc.render.filepath = f;", "    t0 = time.time(); a_ = estado(t)[3]; agua.poe(bpy, sc, estado, t, tuple(c), tuple(a_), PL)\n    sc.frame_set(fr); sc.render.filepath = f;")
 t("print('OK', PL, i, flush=True)", "print('FOTO', PL, i, '%.0f s' % (time.time()-t0), flush=True)")
 open(sys.argv[2], 'w').write(s)

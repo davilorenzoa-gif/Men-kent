@@ -33,6 +33,13 @@ def nuvem(bpy, sc, nome, p, v, r, claro):
         L = g.links.new; L(e.outputs[0], mp.inputs['Mesh']); L(na.outputs[0], mp.inputs['Radius']); L(mp.outputs[0], sm.inputs[0]); L(sm.outputs[0], sa.inputs[0]); o.modifiers.new('g', 'NODES').node_group = g; POOL[nome] = o
     o = POOL[nome]; velha = o.data; me = bpy.data.meshes.new(nome); me.vertices.add(len(p)); me.vertices.foreach_set('co', np.asarray(p, 'f4').ravel())
     me.attributes.new('raio', 'FLOAT', 'POINT').data.foreach_set('value', np.asarray(r, 'f4')); me.attributes.new('velocity', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', np.asarray(v, 'f4').ravel()); o.data = me; bpy.data.meshes.remove(velha)
-def poe(bpy, sc, estado, t, c, alvo):
-    p, v, r = pneus(estado, t); m = np.linalg.norm(p-np.array(c), axis=1) > .7; nuvem(bpy, sc, 'gotas_pneu', p[m], v[m], r[m], .93)
-    q, w, rr = chuva(t, c, alvo); k = np.linalg.norm(q-np.array(c), axis=1) > .9; nuvem(bpy, sc, 'chuva', q[k], w[k], rr[k], .9); print('gotas', int(m.sum()), 'chuva', int(k.sum()), flush=True)
+AJUSTE = {1: (.7, .6, 2.6), 6: (.75, .6, 2.6)}                          # cena: (água que sobra, chuva que sobra, distância livre na frente da lente). Nestas a câmera anda dentro da água do outro carro
+def poe(bpy, sc, estado, t, c, alvo, pl=0):
+    qa, qc, perto = AJUSTE.get(pl, (1., .7, 1.4)); c = np.array(c); e = estado(t+.01)[2]-estado(t)[2]; eixo = np.array(tuple(e)); an = np.linalg.norm(eixo); eixo = eixo/an if an > .02 else None
+    def sobra(p, q, sem):
+        """tira o que está colado na lente e, em volta do ponto pra onde a câmera corre (ali as gotas viram estrela), deixa só um pouco"""
+        d = p-c; r = np.linalg.norm(d, axis=1); k = q*np.clip((r-perto)/3., 0, 1)
+        if eixo is not None: a = np.degrees(np.arccos(np.clip(np.abs(d@eixo)/np.maximum(r, 1e-6), 0, 1))); k = k*np.clip((a-1.2)/6., .0, 1) if pl in (1, 6) else k
+        return ((np.arange(len(p))*.6180339887) % 1) < k
+    p, v, r = pneus(estado, t); m = sobra(p, qa, 1); nuvem(bpy, sc, 'gotas_pneu', p[m], v[m], r[m], .93)
+    q, w, rr = chuva(t, c, alvo); k = sobra(q, qc, 2); nuvem(bpy, sc, 'chuva', q[k], w[k], rr[k]*.75, .9); print('gotas', int(m.sum()), 'chuva', int(k.sum()), flush=True)
