@@ -1169,7 +1169,7 @@ Palavras: Péçaí, açaí desmontado, copo montado, PixVerse V6, Akool grátis,
 
 ## 29/12/2026: Comercial da Péçaí com a música "ACAI" do CORTIS (Blender)
 - **Palavras:** Coreia, K-pop, CORTIS, ACAI, música em alta, Astra texturização, kit do Astra, coroa de chocolate, copos pulando, HasData sem crédito.
-- O Davi mostrou o vídeo que o Astra fez (fotos recortadas em camadas, 15 s) e pediu um mais elaborado no 3D, com música em alta. Feito em `gudev/videos/pecai-coreia/` (15,9 s). Depois o Astra faz as texturas (kit na pasta) e o Claude aplica.
+- O Davi mostrou o vídeo que o Astra fez (fotos recortadas em camadas, 15 s) e pediu um mais elaborado no 3D, com música em alta. Feito em `gudev/videos/pecai-coreia/` (15,9 s). O Astra fez morango, banana e açaí; o Claude aplicou, refez chocolate, granola e folha e renderizou a v2 (o Davi tinha reclamado do chocolate).
 - Música em alta: ferramentas do GitHub leem só Spotify (SpotifyScraper, fycharts quebrado); o que funcionou foi kworb (paradas do dia) + HasData pro TikTok. O crédito grátis do HasData acabou em 29/12.
 
 

@@ -22,11 +22,11 @@ giro=bpy.data.objects.new('giro',None); sc.collection.objects.link(giro)
 def filho(o): o.parent=giro; return o
 # ---- peças
 copo(); recheio(); ms=mats_granola()
-for m,c in zip(ms,[(.66,.30,.055),(.78,.46,.13),(.50,.19,.035),(.84,.60,.26)]): # mel tostado
-    e=[n for n in m.node_tree.nodes if n.type=='VALTORGB'][0].color_ramp.elements; e[0].color=(*[x*.6 for x in c],1); e[1].color=(*[min(1,x*1.25) for x in c],1); m.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=.55
+for m,c in zip(ms,[(.52,.20,.035),(.64,.31,.075),(.36,.12,.022),(.72,.42,.15)]): # mel tostado
+    e=[n for n in m.node_tree.nodes if n.type=='VALTORGB'][0].color_ramp.elements; e[0].color=(*[x*.6 for x in c],1); e[1].color=(*[min(1,x*1.25) for x in c],1); m.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=.30
 ent=enterrados(ms); FIXO=[o for o in sc.collection.objects if o.type=='MESH' and o.name!='fundo']
 for o in FIXO: filho(o)
-T=filho(topo_pronto()); mc=mat_choc(); mc.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.15,.040,.014,1)
+T=filho(topo_pronto()); mc=mat_choc()
 CAL=filho(liquido(D+'/calda.npz',mc)); FR={}
 POSE.update(m1=((-.27,-.10,1.60),(-.22,-.46,.30),.37),m2=((-.02,.07,1.70),(-.25,.16,-.35),.35),b2=((.21,.03,1.63),(1.10,.16,-.12),.30),b1=((.32,-.17,1.50),(.92,.30,.12),.31))
 for k,o in dict(m1=morango('m1',True,1),m2=morango('m2',False,2),b1=banana('b1'),b2=banana('b2',3)).items(): poe(o,k); FR[k]=filho(o)

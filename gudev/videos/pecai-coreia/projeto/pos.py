@@ -38,7 +38,7 @@ def quadro(f,exato=True):
     return np.clip(b,0,255).astype(np.uint8)
 if len(sys.argv)>1:
     cv2.imwrite('f.png',np.hstack([cv2.resize(quadro(int(f),False),(405,720),interpolation=cv2.INTER_AREA) for f in sys.argv[1:]])); sys.exit()
-N=478; p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 mudo.mp4'.split(),stdin=subprocess.PIPE)
+N=478; p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 mudo.mp4'.split(),stdin=subprocess.PIPE)
 for f in range(N): p.stdin.write(quadro(f).tobytes())
 p.stdin.close(); assert p.wait()==0
 D=N/30; W1=[(0,.35),(46/30-.12,.5),(94/30-.12,.5),(118/30-.1,.5),(312/30-.05,.4),(408/30-.1,.4)]
