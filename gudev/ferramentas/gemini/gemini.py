@@ -17,7 +17,9 @@ import json
 import os
 import re
 import ssl
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -27,6 +29,7 @@ from pathlib import Path
 HOST = "generativelanguage.googleapis.com"
 BASE = f"https://{HOST}/v1beta"
 MODELO_VER = "gemini-helium"            # tem plano grátis (docs de 12/2026)
+MODELO_RESERVA = "gemini-4-hydrogen"    # também tem plano grátis; entra se o padrão estiver lotado
 MODELO_VIDEO = "gemini-omni-1.2-flash"  # só no plano pago
 US_POR_SEGUNDO = {"360p": 0.023, "720p": 0.07, "1080p": 0.104, "4k": 0.209}
 FORMATOS = ("9:16", "16:9")
@@ -90,7 +93,7 @@ def _http(url: str, dados=None, cab=None, metodo=None, limite=600):
             msg = str(e.reason)
         dica = {400: "pedido inválido ou chave errada", 401: "falta a chave no ambiente",
                 403: "chave ausente ou sem permissão", 404: "modelo não existe nesta conta",
-                429: "limite do plano grátis ou falta de saldo"}.get(e.code, "")
+                429: "limite do plano grátis ou falta de saldo", 503: "Google lotado; tentar depois"}.get(e.code, "")
         raise ErroGemini(limpar(f"Gemini respondeu {e.code}: {msg} ({dica})"))
     except TimeoutError:
         raise ErroGemini(f"o Gemini não respondeu em {limite} s; não repetir geração sem conferir o gasto")
@@ -155,9 +158,26 @@ def _midia(c: str, fps=None) -> dict:
             b["data"] = base64.b64encode(p.read_bytes()).decode()
         else:
             b["uri"] = _enviar(p, tipo)
-    if fps and b["type"] == "video":
+    if b["type"] == "video" and "youtu" not in b.get("uri", ""):
+        # Só os quadros: em 29/12/2026 os pedidos com o som dentro do MP4 travaram (o servidor também estava lotado). O som vai à parte.
+        b["processing"] = {"type": "static", "fps": float(fps or 2), "content_layers": ["frames"]}
+    elif b["type"] == "video" and fps:
         b["processing"] = {"type": "static", "fps": float(fps)}
     return b
+
+
+def _som(c: str) -> dict:
+    """Som do vídeo em WAV mono 16 kHz (até 5 min)."""
+    with tempfile.TemporaryDirectory() as d:
+        w = Path(d) / "som.wav"
+        try:
+            p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(_caminho(c)), "-vn", "-t", "300", "-ac", "1",
+                                "-ar", "16000", str(w)], capture_output=True, timeout=120)
+        except FileNotFoundError:
+            raise ErroGemini("falta o ffmpeg pra separar o som")
+        if p.returncode or not w.is_file():
+            raise ErroGemini(f"'{Path(c).name}' não tem som ou o ffmpeg não abriu")
+        return {"type": "audio", "mime_type": "audio/wav", "data": base64.b64encode(w.read_bytes()).decode()}
 
 
 def _saida(r: dict, tipo: str) -> list[dict]:
@@ -165,7 +185,7 @@ def _saida(r: dict, tipo: str) -> list[dict]:
             for c in s.get("content") or [] if c.get("type") == tipo]
 
 
-def ver(pergunta: str, midias: list[str], fps=None, modelo=None) -> str:
+def ver(pergunta: str, midias: list[str], fps=None, modelo=None, som=False) -> str:
     if not (pergunta or "").strip():
         raise ErroGemini("a pergunta está vazia")
     if len(midias) > 8:
@@ -175,13 +195,25 @@ def ver(pergunta: str, midias: list[str], fps=None, modelo=None) -> str:
     if sum(_caminho(m).stat().st_size for m in midias if not YOUTUBE.match(m) and _caminho(m).is_file()
            and _caminho(m).stat().st_size <= MAX_INLINE) > MAX_INLINE:
         raise ErroGemini("mídias pequenas somam mais de 14 MB; mande menos por vez")
-    r = _json(f"{BASE}/interactions", {
-        "model": modelo or MODELO_VER, "store": False,
-        "input": [_midia(m, fps) for m in midias] + [{"type": "text", "text": pergunta.strip()}]})
+    blocos = [_midia(m, fps) for m in midias]
+    if som:
+        blocos += [_som(m) for m, b in zip(midias, blocos) if b["type"] == "video" and not YOUTUBE.match(m)]
+    corpo = {"store": False, "input": blocos + [{"type": "text", "text": pergunta.strip()}]}
+    # Só aqui repete (não gera vídeo): 503 do Google é passageiro.
+    fila = [modelo] * 2 if modelo else [MODELO_VER, MODELO_RESERVA, MODELO_VER]
+    for i, m in enumerate(fila):
+        try:
+            r = _json(f"{BASE}/interactions", {"model": m, **corpo}, limite=120)
+            break
+        except ErroGemini as e:
+            cota = "respondeu 429" in str(e)  # grátis: 20 pedidos/dia por modelo; o reserva tem cota própria
+            if not (cota or "respondeu 503" in str(e)) or i == len(fila) - 1 or (cota and fila[i + 1] == m):
+                raise
+            time.sleep(0 if cota else 4)
     t = "\n".join(c.get("text", "") for c in _saida(r, "text")).strip()
     if not t:
         raise ErroGemini(f"resposta vazia ({r.get('status')})")
-    return f"{t}\n\n— {r.get('model') or modelo or MODELO_VER}"
+    return f"{t}\n\n— {r.get('model') or m}"
 
 
 def gerar(prompt: str, saida: str = "", imagens=None, segundos=5, formato="9:16", resolucao="720p",
@@ -239,7 +271,7 @@ def main() -> int:
     sp = ap.add_subparsers(dest="acao", required=True)
     a = sp.add_parser("ver")
     a.add_argument("pergunta"); a.add_argument("--midia", action="append", default=[])
-    a.add_argument("--fps", type=float); a.add_argument("--modelo")
+    a.add_argument("--som", action="store_true", help="manda também o som do vídeo"); a.add_argument("--fps", type=float); a.add_argument("--modelo")
     g = sp.add_parser("gerar")
     g.add_argument("prompt"); g.add_argument("--imagem", action="append", default=[])
     g.add_argument("--segundos", type=int, default=5); g.add_argument("--formato", default="9:16", choices=FORMATOS)
@@ -248,7 +280,7 @@ def main() -> int:
     g.add_argument("--confirmar", action="store_true", help="gera de verdade e COBRA")
     o = ap.parse_args()
     try:
-        print(ver(o.pergunta, o.midia, o.fps, o.modelo) if o.acao == "ver" else
+        print(ver(o.pergunta, o.midia, o.fps, o.modelo, o.som) if o.acao == "ver" else
               gerar(o.prompt, o.saida, o.imagem, o.segundos, o.formato, o.resolucao, o.confirmar, o.livre))
     except ErroGemini as e:
         print(f"erro: {e}", file=sys.stderr)

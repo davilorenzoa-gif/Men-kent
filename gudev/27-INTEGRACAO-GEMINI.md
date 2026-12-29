@@ -2,11 +2,13 @@
 
 Desde 29/12/2026. Servidor próprio em `gudev/ferramentas/gemini/` (só biblioteca padrão), registrado no `.mcp.json` como `gemini`. É a **API do Gemini**, não o aplicativo: não vê as conversas do app, e o que o app aprende não passa pra cá (nem o contrário).
 
-**Situação: código pronto e testado até a porta da chave; falta o Davi salvar a chave.** Nenhuma resposta real recebida ainda.
+**Situação (30/12/2026): `gemini_ver` testado de verdade e funcionando; falta salvar a chave no ambiente** (o teste usou uma chave colada no chat, que não foi salva e deve ser apagada). `gemini_video` nunca gerou nada: só o modo que mostra o custo foi testado.
+
+Testado: achou o ghost do vídeo do Fusca em 6,7 a 7,1 s (igual à conferência quadro a quadro) e disse "nenhum" no consertado; resumiu um vídeo do YouTube pelo link. **Limites vistos:** 20 pedidos por dia por modelo no grátis (o reserva `gemini-4-hydrogen` entra sozinho), e o Google às vezes lota (503 ou demora de mais de 50 s). O som do vídeo vai separado, em WAV (`som=true`), porque dentro do MP4 travou. **Quadros + som no mesmo pedido ainda não teve resposta nenhuma (passou de 90 s); só o som sozinho em WAV respondeu.** Ele erra detalhe: chamou o motor do Fusca de moto. Economizar: juntar tudo numa pergunta só.
 
 | Ferramenta | O que faz | Custo |
 |---|---|---|
-| `gemini_ver` | assiste vídeo (com som), olha imagem e **vídeo público do YouTube por link**; `fps` 8 a 24 em clipe curto pra achar ghost | `gemini-helium` tem plano grátis, com limite |
+| `gemini_ver` | assiste vídeo (com `som=true` também ouve), olha imagem e **vídeo público do YouTube por link**; `fps` 8 a 24 em clipe curto pra achar ghost | `gemini-helium` tem plano grátis, com limite |
 | `gemini_video` | gera vídeo de 3 a 15 s com som (`gemini-omni-1.2-flash`), até 6 imagens | **pago, sem plano grátis**: por segundo, US$ 0,023 (360p), 0,07 (720p), 0,104 (1080p), 0,209 (4K). 10 s em 720p ≈ US$ 0,70 |
 
 Preços e modelos lidos na documentação oficial em 29/12/2026 (ai.google.dev/gemini-api/docs/pricing). O Veo saiu da API em 22/10/2026.
