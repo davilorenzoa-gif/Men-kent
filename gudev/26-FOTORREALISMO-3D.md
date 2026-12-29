@@ -74,3 +74,10 @@ Código: `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/corrida_real.py`. Cu
 - Regra do Colab grátis (FAQ oficial, 29/12): placa "muito restrita", até 12 h, sem garantia; render em caderno não está na lista de proibidos, controle remoto (SSH) está.
 - **Rodou em 29/12 na conta grátis do Davi (Tesla T4, OptiX), pelo celular:** 6 fotos 1080x1920 com 256 amostras, 89 a 146 s cada (média 121 s). Salto grande: água, letreiro traseiro e folhas nítidos. A corrigir antes do vídeo inteiro: riscos de chuva em leque demais nas cenas 1 e 6 e estrela de gotas em cima do carro na 6. 438 quadros nessa qualidade = ~15 h: baixar amostras e salvar em partes no Drive. Caderno abre por link do GitHub (o upload deu erro de cópia no celular); trocar de app derruba o botão de envio do zip.
 - Caderno do vídeo inteiro (29/12): água corrigida em `agua.py` (tirar gotas coladas na lente e em volta do ponto pra onde a câmera corre, senão viram estrela), 128 amostras, cada quadro gravado no Drive e retomada testada aqui sem placa. Celular aberto a noite toda no Colab grátis: sem garantia, pode cair.
+
+## Roda de carro em 3D (29/12, erro que o Davi viu antes de mim)
+- **Antes de animar roda, olhar de lado com um círculo desenhado em volta do cubo.** Modelo de IA recortado "no olho" sai com eixo fora do lugar. O centro é o do parafuso, não o da caixa da peça.
+- Pneu e disco sempre torneados (redondos por construção); aro = um gomo bom repetido.
+- Em velocidade a roda dá mais de uma volta por quadro: ângulo corrido (nunca `% 2π`, nunca quaternion) e `motion_steps` alto. O certo é virar disco prateado, com pinça e carroceria paradas. Aro escuro some; usar prata.
+- Conserto localizado: renderizar só a caixa em volta da peça e colar com borda macia (1 h em vez de 3 h). Conferir que a caixa cobre a peça toda e que **todos** os quadros da montagem receberam.
+- Modelo do Tripo pode ter mancha "acesa" embaixo do carro: pintar o assoalho de preto.

@@ -31,3 +31,9 @@ Som: só gravação real, sem música. Motor principal: passagens em Nürburgrin
 ## Versão de 29/12 (som ElevenLabs + névoa) e render na placa
 - `911-corrida-realista-so-corrida.mp4`: 18,25 s, 1080x1920, névoa por distância, menos chiado, torcida, som 3ª versão. A versão com música fica fora do git.
 - **Render na placa em andamento:** caderno `gudev/ferramentas/colab/911-video.ipynb` (código em `projeto/colab/celula_video.py`). O Davi roda na conta dele; os 438 quadros vão pro Drive dele (`911-video`), um zip por cena em partes de até 20 MB. Quando chegarem: os quadros já vêm em 1080x1920 (pular a nitidez por IA), passar `cor3d.py` com o `mq/` da névoa (refazer com `render_nevoa.sh`), montar com `sfx3`/`final3` (`mapa_musica3.py`).
+
+## Rodas refeitas (29/12, versão principal)
+O Davi reclamou das rodas e estava certo: as da frente giravam 10 cm fora do cubo (recorte errado do modelo), o pneu tinha 2 cm de torto e o borrão usava rotação pelo caminho mais curto.
+- `projeto/conserta_rodas.py` (carro.blend → carro2.blend): pneu, canal e disco torneados, aro = 1 gomo bom repetido 5x em volta do cubo real, pinça parada, assoalho preto. Ângulo corrido em euler + `motion_steps` 4 no `corrida_real.py`.
+- Só a região das rodas foi renderizada de novo (`RODAS=1`, `render_rodas.sh`) e colada com `junta_rodas.py`; `finaliza_rodas.sh` faz o resto. **A cena 5 usa os quadros 13 a 64.**
+- **O Colab do vídeo inteiro está parado** (difícil pelo celular). O `911-colab.zip` e o link antigos levam o carro com as rodas erradas: antes de usar de novo, refazer o pacote (`prepara.py`) com o `carro2.blend`.

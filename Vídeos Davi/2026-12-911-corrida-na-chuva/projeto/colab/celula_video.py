@@ -3,7 +3,7 @@ QUALIDADE = 128 #@param {type:"integer"}
 import os, subprocess, sys, zipfile, time, shutil, glob, urllib.request
 VERSAO = '@@SHA@@'; REPO = 'https://raw.githubusercontent.com/davilorenzoa-gif/Men-kent/'+VERSAO+'/V%C3%ADdeos%20Davi/2026-12-911-corrida-na-chuva/projeto/colab/'
 B = '/content/c911v'; DR = '/content/drive/MyDrive/911-video'; os.makedirs(B, exist_ok=True); os.chdir(B); os.environ['PWD'] = B
-CENAS = [(5, 52), (6, 60), (2, 93), (4, 76), (3, 76), (1, 81)]; TOTAL = sum(n for _, n in CENAS)
+CENAS = [(5, 65), (6, 60), (2, 93), (4, 76), (3, 76), (1, 81)]; TOTAL = sum(n for _, n in CENAS)
 if subprocess.run('nvidia-smi -L', shell=True).returncode:
     raise SystemExit('Sem placa de vídeo. Menu "Ambiente de execução" > "Alterar o tipo de ambiente de execução" > escolha "GPU T4" > Salvar, e aperte o play de novo.')
 from google.colab import files, drive
