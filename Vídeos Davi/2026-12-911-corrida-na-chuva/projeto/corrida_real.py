@@ -92,7 +92,7 @@ class Chao:
             if isinstance(v, (int, float, tuple)): m.inputs[i].default_value = v
             else: c.L(v, m.inputs[i])
         return m.outputs[2]
-as_ = Chao('asfalto', 'asphalt_track', 3.1, 1., ganho=.55, pneu=True).m; brita_ = Chao('fuga', 'asphalt_track', 2.3, .9, ganho=.75).m; mata_ = Chao('mata', 'forrest_ground_01', 4., 0., ganho=.16, relevo=.3).m; terra = Chao('terra', 'forrest_ground_01', 3., 0., ganho=.55, relevo=.05).m
+as_ = Chao('asfalto', 'asphalt_track', 3.1, 1., ganho=.55, pneu=True).m; brita_ = Chao('fuga', 'asphalt_track', 2.3, .9, ganho=.75).m; mata_ = Chao('mata', 'forrest_ground_01', 4., 0., ganho=.16, relevo=.3).m; terra = Chao('terra', 'forrest_ground_01', 3., 0., ganho=.34 if PL == 3 else .55, tom=(.72, 1., .58) if PL == 3 else (1, 1, 1), relevo=.05).m
 br, az, grama, metal, conc, preto = Chao('br', 'asphalt_track', 3.1, .8, ganho=.5, cor=(.46, .45, .42), relevo=.003).m, Chao('az', 'asphalt_track', 3.1, .8, ganho=.4, cor=(.022, .075, .26), relevo=.003).m, terra, mat('metal', (.35, .36, .38), .3, .9), mat('conc', (.2, .2, .2), .6), mat('preto', (.01, .01, .012), .5)
 faixa('grama', -120, 120, -.06, -.06, grama); faixa('asfalto', -7, 7, 0, 0, as_, passo=4)
 for d in (-6.6, 6.45): faixa('linha', d, d+.16, .006, .006, br)
@@ -129,7 +129,7 @@ for s in np.arange(-140, 1240, 1.9):
         for d0, e0 in ((16.2, .16), (21, .30), (33, .42)):
             if RETA-30 < s < RETA+RAIO*ARCO+30 and l == 1 and d0 > 20: continue
             if PL == 5 and abs(s-520) < 62 and d0 < 27: continue
-            if R.random() < .22: continue
+            if R.random() < (.0 if PL == 3 else .22): continue
             p, h = pista(s+R.uniform(-1, 1), l*(d0+R.uniform(-1.6, 1.6))); e = e0*R.uniform(.6, 1.35); inst(AV[2], p+Vector((0, 0, .55)), R.random()*6.283, (e*1.5, e*1.5, e))
 for me in AV:
     for m in me.materials:
@@ -183,7 +183,7 @@ def estado(t):
     elif PL == 2:                                                       # atrás e acima do teto, saindo do vácuo pra ultrapassar
         s = 90+VEL*t; k = su(.9, 2.4, t); g = (s, mix(1.2, -2.0, k), -.05*math.sin(math.pi*k)); v = (s+mix(10.5, 1.2, su(.2, 4, t)), mix(1.2, 1.7, k), tr(1, .015, 1)); c = pista(s-5.4, mix(1.2, -1.6, su(1.05, 2.7, t))+tr(3, .05, 2), 1.95+tr(5, .03, 3))[0]; a = pista(s+7, mix(1.2, -.7, su(.9, 2.5, t)), .1)[0]; f = 23; g_ = .06*math.sin(math.pi*k)+tr(2, .02, 4)
     elif PL == 3:                                                       # drone na curva, lado a lado
-        s = RETA+12+44*t; g = (s, 2.1, .06+tr(1, .02)); v = (s+mix(1.8, -1.2, u), -1.6, .06+tr(1, .02, 1)); c = pista(s+mix(-7, 3, u), mix(7, 2, u), mix(12.5, 9.5, u))[0]; a = pista(s+1.2, .3, 0)[0]; f = 26; g_ = mix(-.55, .35, u)
+        s = RETA+12+44*t; g = (s, 2.1, .06+tr(1, .02)); v = (s+mix(1.8, -1.2, u), -1.6, .06+tr(1, .02, 1)); c = pista(s+mix(-7, 3, u), mix(7, 2, u), mix(12.5, 9.5, u))[0]; a = pista(s+1.2, .3, 0)[0]; f = 26; g_ = mix(-.16, .06, u)
     elif PL == 4:                                                       # na frente, olhando pra trás: o 911 põe o bico na frente
         s = 150+VEL*t; g = (s, -1.25, tr(1.1, .012)); v = (s+mix(1.0, -3.2, su(.3, 3.6, t)), 1.25, tr(1, .015, 1)); c = pista(s+mix(8.6, 6.6, su(0, 4, t)), mix(-3.3, -2.3, u)+tr(3, .05, 2), mix(.42, .62, u)+tr(5, .025, 3))[0]; a = pista(s, -.2, .72)[0]; f = 45; g_ = tr(2, .04, 4)
     elif PL == 6:                                                       # fechamento: o cinza na frente, a câmera fica pra trás
