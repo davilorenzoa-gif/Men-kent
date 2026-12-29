@@ -33,5 +33,7 @@ Claro mediano ~31, tons médios ~36% da imagem, preto esmagado ~1%, cor máxima 
 | Carro limpo demais | Gotas no normal do verniz |
 | Farol estourando a pista | Baixar o facho; a pista molhada já reflete a lâmpada |
 | Grão nas folhas | Denoise com albedo só (sem normal), prefiltro ACCURATE |
+| Pista piscando de um quadro pro outro (poça × úmido em alta velocidade) | `estabiliza.py`: suaviza no tempo o brilho por linha, sem renderizar de novo |
+| Câmera de cima girando | Inclinação quase fixa (−9° a +3°) |
 
-Código: `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/corrida_real.py`. Custo: ~20 s por quadro em 540x960 (4 núcleos).
+Código: `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/corrida_real.py`. Custo: ~20 s por quadro em 540x960 (4 núcleos). Render de fundo aqui morre em 2 h: script tem que retomar de onde parou.
