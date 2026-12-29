@@ -50,3 +50,18 @@ Código: `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/corrida_real.py`. Cu
 | Água de pneu em nuvenzinhas | Malha contínua por pneu, com ruído esticado no sentido do movimento e sumindo pra trás (3 camadas) |
 | Torcida de bloquinho | 21 pessoas simples (corpo + cabeça, capa escura, guarda-chuva em algumas); cor viva é exceção |
 | 540p ampliado, mole | `nitidez_ia.py` misturada a 65% só na faixa dos carros; em árvore ela vira pintura |
+
+## Varredura no GitHub (29/12, pedido do Davi) — lidos, nada instalado
+| Repositório | O que tem | Veredito |
+|---|---|---|
+| **`matthewthedude/rallybench-film`** (MIT, `54c4b27`) | 45 s de carro de rali em **estrada molhada na floresta**, tudo por script no Blender. É a referência mais próxima da nossa corrida | **Estudar antes de qualquer carro na chuva.** Usado: névoa pela distância e halo quente do filme. Ainda não usado: gotas com física atrás da roda, chuva caindo, remendo e poça na pista. Render dele: placa de 12 GB, ~5 s por quadro em 1080p |
+| `Pankaj3112/morning-near-fuji` (MIT, `c256772`) | Vídeo em 1ª pessoa que parece filmado | Usado: média de quadros vizinhos seguindo o movimento, contra o chiado. Lição: foto parada nota 8 antes de animar; tirar o que não convence. Nuvem custou ~US$ 50 no total |
+| `Bartindigital/blender-hyperrealism-skill` (MIT, `6e68c82`) | 57 tutoriais resumidos, com números | Boa consulta. "Não simule a realidade, simule uma FOTO dela"; obturador 0,5; todo efeito um passo abaixo do que parece legal |
+| `ClaudeWorkflows/claude-photoreal-shots` (MIT, `c21cfed`) | Lista do que denuncia o falso | Boa consulta: "borrifo parece fumaça = nuvem grande e macia; usar muitas gotas pequenas esticadas pela velocidade" |
+| `joffewilliam/colab-blender` (MIT, `e41cfa1`) | Render do Blender na placa de vídeo do Google Colab | **Caminho pro nosso maior limite.** T4 ~US$ 0,11 a 0,17/h, L4 ~US$ 0,30 a 0,48/h (números do autor); grátis tem T4 limitada. Precisa da conta Google do Davi; não testado, conferir os termos do Colab |
+| `cbevss/claude-photorealistic-materials` (MIT) | Valores PBR | Já temos equivalente |
+
+| Dedo-duro | Conserto |
+|---|---|
+| Árvore ao longe tão nítida quanto a de perto | `render_nevoa.sh` (mapa de distância em 270 px, 4 amostras, ~4 s por quadro) + névoa no `cor3d.py`. **A cor da névoa é a do céu daquele pedaço**; com cor fixa aparece contorno claro nas árvores |
+| Chiado nas folhas e no reflexo | `firma.py`: média com os 2 quadros vizinhos seguindo o movimento, só onde batem (chiado −7% a −15%, detalhe −5%) |

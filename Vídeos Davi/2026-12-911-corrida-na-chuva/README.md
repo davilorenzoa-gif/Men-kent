@@ -13,6 +13,8 @@ Como: as imagens batem com o quadro 3D, então `projeto/mascaras.py` exporta má
 
 Som (2ª versão): **Porsche 911 GT3 RS (991) de verdade** nas 4 primeiras cenas (puxada, troca de marcha até o topo, aceleradas; arquivo baixado pelo Davi) + corrida em Nürburgring como rival e na passagem final (modelo não identificado: não dizer que é 911). O 911 GTS Armytrix saiu. Não usar da gravação do GT3 RS: 9–19 s (música), 82–98 s (voz), 139–141,8 s (tom).
 
+**Som, 3ª versão (29/12):** entram 5 áudios da ElevenLabs que o Davi mandou, um por plano (`projeto/mapa_musica3.py`): rotação subindo na 1, giro no topo na 2, motor cheio na vista de cima, dentro do carro na 4 e a passagem na 5/6. São **som de IA**, por baixo do GT3 RS real, nunca chamados de gravação de Porsche; uso comercial depende do plano da conta. O 6º arquivo era uma narração de notícias da África, não usado.
+
 Legenda do post: crédito "Som: Porsche 911 GT3 RS (991), Automotion Media, CC BY 3.0" e rótulo de conteúdo de IA. Falta ouvir no celular.
 
 **Opinião do Davi (28/12): "parece estar em print".** Cada cena nasce de uma foto só, então os carros quase não mudam de lugar. O Astra renderizou uma sequência (~480 quadros, vimos o 0464 a 0480: os carros se afastam, a câmera gira, mas o asfalto perto da lente fica parado). Ele pediu o MP4 (`PEDIDO-VIDEO-ASTRA.md`), viu e reprovou.

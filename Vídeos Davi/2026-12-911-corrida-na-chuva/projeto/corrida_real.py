@@ -231,6 +231,9 @@ sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = int
 sc.render.use_persistent_data = True; sc.render.resolution_x = LARG; sc.render.resolution_y = LARG*16//9; sc.render.resolution_percentage = 100; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .45; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .35; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 95; sc.use_nodes = False
 # o sol fica sempre no mesmo lugar: na frente dos carros, um pouco à esquerda
 CEU.inputs['Rotation'].default_value = (0, 0, math.radians(-47))
+if os.environ.get('NEVOA'):                                              # só a distância de cada ponto (0 a 420 m, com o borrão do movimento), pra névoa da finalização
+    w = sc.world.mist_settings; w.use_mist = True; w.start = 0; w.depth = 420; w.falloff = 'LINEAR'; sc.view_layers[0].use_pass_mist = True; cy.samples = int(os.environ.get("AM", "4")); cy.use_adaptive_sampling = False; cy.use_denoising = False; cy.max_bounces = cy.glossy_bounces = cy.diffuse_bounces = 0; cy.use_light_tree = False
+    sc.use_nodes = True; q = sc.node_tree; q.nodes.clear(); rl = q.nodes.new('CompositorNodeRLayers'); co = q.nodes.new('CompositorNodeComposite'); q.links.new(rl.outputs['Mist'], co.inputs[0]); sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0; sc.render.image_settings.color_mode = 'BW'
 os.makedirs(OUT, exist_ok=True); AN = [G[0], V[0], cam]+[o for o, *_ in G[1]+V[1]]
 for i in range(INI, FIM, PAS):
     f = f'{OUT}/{i:04d}.jpg'
