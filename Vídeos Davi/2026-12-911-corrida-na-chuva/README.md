@@ -3,7 +3,9 @@
 Vídeo pessoal do Davi (nunca case da GuDev). Meta: o nível da referência do @rabbitchyy, em que o 3D guia e a IA de vídeo dá o realismo.
 
 
-**Versão principal: `911-corrida-realista-so-corrida.mp4`** (18,25 s, 1080x1920): as imagens que o ChatGPT Astra deixou com cara de foto, postas em movimento. A versão com *Do I Wanna Know?* (Arctic Monkeys) foi entregue no chat e **fica fora do git** (música de terceiro).
+**Versão principal desde 29/12: `911-corrida-3d-so-corrida.mp4`** (18,25 s, 1080x1920), o 3D animado nos cortes da música. O Davi: "foi a melhor coisa que a gente teve até agora". O vídeo que o Astra animou ele achou "horrível"; as **imagens** do Astra continuam aprovadas ("muito insanas"), e só elas servem de alvo visual. Com a música, entregue no chat e fora do git. Quadros do `corrida.py` (cenas 1 a 5 + cena 6, fechamento novo: cinza na frente, câmera ficando pra trás) → `cor3d.py` (cor e luz puxadas pras imagens do Astra, horizonte quente, brilho nas luzes, grão) → mesmo som do GT3 RS. Quadros são 540x960 ampliados; se aprovar, renderizar em 1080. **Próximo passo:** realismo por cima deste movimento (Flow, imagem do Astra + plano 3D de guia).
+
+Versão das fotos em movimento (reprovada, "parece print"): `911-corrida-realista-so-corrida.mp4` (18,25 s, 1080x1920): as imagens que o ChatGPT Astra deixou com cara de foto, postas em movimento. A versão com *Do I Wanna Know?* (Arctic Monkeys) foi entregue no chat e **fica fora do git** (música de terceiro).
 
 Como: as imagens batem com o quadro 3D, então `projeto/mascaras.py` exporta máscara dos carros e câmera, e `projeto/animar.py` projeta a foto no corredor da pista (a mata e os postes andam em ciclos de 32 m, a distância entre postes), prende o reflexo à câmera, corre a textura do asfalto e move cada carro numa camada. A passagem na frente da câmera (14,9 a 15,4 s) é o 3D puro no borrão. Ordem: `mascaras.py` → `limpa5.py` → `animar.py` → `mapa_musica.py` → `mixar.py` → `juntar_musica.py` → `montar_musica.py`. Imagens em `imagens-astra/`.
 
@@ -11,7 +13,7 @@ Som (2ª versão): **Porsche 911 GT3 RS (991) de verdade** nas 4 primeiras cenas
 
 Legenda do post: crédito "Som: Porsche 911 GT3 RS (991), Automotion Media, CC BY 3.0" e rótulo de conteúdo de IA. Falta ouvir no celular.
 
-**Opinião do Davi (28/12): "parece estar em print".** Cada cena nasce de uma foto só, então os carros quase não mudam de lugar. O Astra renderizou uma sequência (~480 quadros, vimos o 0464 a 0480: os carros se afastam, a câmera gira, mas o asfalto perto da lente fica parado). **Próximo passo:** ele manda essa sequência num MP4 (`PEDIDO-VIDEO-ASTRA.md`) e ela entra no lugar das cenas paradas, com este mesmo som.
+**Opinião do Davi (28/12): "parece estar em print".** Cada cena nasce de uma foto só, então os carros quase não mudam de lugar. O Astra renderizou uma sequência (~480 quadros, vimos o 0464 a 0480: os carros se afastam, a câmera gira, mas o asfalto perto da lente fica parado). Ele pediu o MP4 (`PEDIDO-VIDEO-ASTRA.md`), viu e reprovou.
 
 - `911-corrida-previa-3d.mp4`: prévia de 16 s, só 3D + som. **Não é o final.**
 - `guias-pro-flow/1..5.mp4`: planos de 4 s que entram como vídeo guia no Google Flow (plano pago do Davi).
