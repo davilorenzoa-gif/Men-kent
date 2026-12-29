@@ -25,6 +25,8 @@ Como usar no dia a dia: `gudev/06-SISTEMA-DE-DESIGN.md`.
 | `storytelling-hooks/` | github.com/yaxeen/storytelling-skills | `24ef3c1` (2026-07-16) | MIT |
 | `google-em-dia/` | criada pelo Claude (24/12/2026), adaptada de boringmarketer/boring-marketing-skills `bd5aaed` e garrettjsmith/localseoskills `fe9818c` | — | própria; origens MIT (licenças na pasta) |
 | `edits-cinematic/` | mandada pelo Davi (28/12/2026, 3 arquivos; o zip não chegou), lida inteira: texto + um extrator de quadros com ffmpeg, sem rede | — | do Davi |
+| `3d-product/` | github.com/nicceasy/3d-product → `skills/3d-product` | `b7e2025` (2026-10-08) | MIT |
+| `blender-core/`, `blender-lighting-lookdev/`, `blender-pbr-materials/` | github.com/el4cteo/blender-skills → `skills/` (feitas pro Blender 5.2; `turntable.py`, `build_pbr_material.py` e `decal.py` editados aqui pro 4.5 com `use_nodes`) | `d26a132` (2026-12-26) | MIT |
 | `real-world-sound-design/` | criada pelo Claude a pedido do Davi (28/12/2026): buscar som real, conferir licença, mixar em camadas e avaliar | — | própria; o segundo ouvido usa o modelo AST do MIT (BSD-3), baixado fora do repo |
 
 Os arquivos são os originais, sem edição (exceto a `google-em-dia` e a `wan-2-2-video-generation`, que é nossa, e a linha de licença da `remotion-best-practices`, trocada por uma regra da GuDev). As regras da GuDev ficam em `gudev/` e têm prioridade sobre as skills.

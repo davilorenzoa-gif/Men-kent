@@ -36,7 +36,7 @@ As 5 de fora são só texto, licença MIT, sem script. Ainda **não foram usadas
 | `goul4rt/lgpd-skills` | Site que guarda dado de cliente. Olhar antes de ligar o cartão fidelidade da Péçaí |
 | `boringmarketer` → `first-screen-check` | Checar a primeira tela do site de um lead no celular |
 | `vidmoat/skills` | Regras de corte, ritmo e legenda (CC BY, já citada no `19`) |
-| `el4cteo/blender-skills` | Feita pro Blender 5.2; o nosso é 4.5 |
+| `el4cteo/blender-skills` | Feita pro Blender 5.2; o nosso é 4.5. **Em 29/12 entraram 3, ajustadas (ver `26`)** |
 | `netlify/context-and-tools` | Se um site precisar de formulário ou função no Netlify |
 
 ## O que não serve
