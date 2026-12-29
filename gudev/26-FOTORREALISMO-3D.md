@@ -65,3 +65,10 @@ Código: `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/corrida_real.py`. Cu
 |---|---|
 | Árvore ao longe tão nítida quanto a de perto | `render_nevoa.sh` (mapa de distância em 270 px, 4 amostras, ~4 s por quadro) + névoa no `cor3d.py`. **A cor da névoa é a do céu daquele pedaço**; com cor fixa aparece contorno claro nas árvores |
 | Chiado nas folhas e no reflexo | `firma.py`: média com os 2 quadros vizinhos seguindo o movimento, só onde batem (chiado −7% a −15%, detalhe −5%) |
+
+## Render em placa de vídeo pelo Google Colab (pacote pronto em 29/12, ainda não rodado numa placa)
+- `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/colab/`: `pacote.py` gera `911-teste-colab.ipynb` + `911-colab.zip` (11 MB, **fora do git**: leva o carro). O Davi abre o caderno com a conta dele, aperta play, manda o zip e devolve `911-fotos.zip`. Sem senha nossa no meio. 6 fotos, 1080x1920, 256 amostras.
+- Carro de 190 MB virou 7 MB em Draco (`prepara.py` / `monta_carro.py`), com o mesmo número de faces. Cenário (270 MB) baixa da Poly Haven e é conferido por md5.
+- **Água de verdade (`agua.py`):** ~340 mil gotas saindo dos 8 pneus + ~250 mil de chuva, por fórmula (qualquer quadro sai sozinho). O que fez aparecer: raio 3x maior (cada ponto vale pelas vizinhas) e um pouco de luz própria, porque a água espalha a luz pra frente. Pra depurar, pintar as gotas de vermelho aceso.
+- Ensaiado aqui do upload ao zip final, sem placa. Bug achado no ensaio: o Blender usa a variável `PWD`, que o `os.chdir` do Python não muda; usar caminho completo.
+- Regra do Colab grátis (FAQ oficial, 29/12): placa "muito restrita", até 12 h, sem garantia; render em caderno não está na lista de proibidos, controle remoto (SSH) está.
