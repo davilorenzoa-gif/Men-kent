@@ -41,6 +41,8 @@ def carro(nome, pinta=None):
     for y in (-.7, .7):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=.075, segments=16, ring_count=8); o = bpy.context.object; o.scale = (.5, 1, 1); o.location = (1.83, y, .69); o.parent = e; o.data.materials.append(em)
         l = D.lights.new(nome+'fl', 'SPOT'); l.energy = 110; l.spot_size = math.radians(48); l.spot_blend = .8; l.color = (.88, .94, 1); l.shadow_soft_size = .06; o = D.objects.new('fl', l); sc.collection.objects.link(o); o.parent = e; o.location = (2.05, y, .68); o.rotation_euler = (math.radians(84), 0, math.radians(-90))
+    if PL in (4, 5):                                                        # tampa preta no fundo do carro: sem ela o reflexo da lanterna de trás aparece por baixo do para-choque da frente
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (.05, 1.5, .36); o.location = (-1.75, 0, .22); o.parent = e; o.data.materials.append(mat(nome+'_fundo', (.004, .004, .004), .95))
     return e, rodas
 base = next(m for m in D.materials if m.name == 'carro'); [setattr(n.outputs[0], 'default_value', float(os.environ.get('LUZ', '5'))) for n in base.node_tree.nodes if n.name == 'luzes']; print('LUZ', [(n.outputs[0].default_value) for n in base.node_tree.nodes if n.name == 'luzes']); verm = base.copy(); verm.name = 'carro_vermelho'; nt = verm.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); i = b.inputs['Base Color']; lk = i.links[0].from_socket if i.links else None
 mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; mx.inputs[7].default_value = (1.7, .055, .035, 1)
@@ -220,13 +222,13 @@ def estado(t):
     return g, v, c, a, f, g_
 def pose(e, rodas, s, d, gu):
     p, h = pista(s, d); e.matrix_world = Matrix.Translation(p)@Matrix.Rotation(h+gu, 4, 'Z')
-    for o, mw, c in rodas: o.matrix_basis = Matrix.Translation(c)@Matrix.Rotation((s/.35) % (2*math.pi), 4, 'Y')@Matrix.Translation(-c)@mw
+    for o, mw, c in rodas: o.location = mw.translation; o.rotation_euler = (0, s/.366, 0)   # ângulo corrido, sem voltar a zero: a roda dá mais de uma volta por quadro e o borrão tem que seguir a volta inteira
 def quadro(t):
     g, v, c, a, f, gi = estado(t); pose(*G, *g); pose(*V, *v); cam.location = c; cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = (a-c).to_track_quat('-Z', 'Y')@Matrix.Rotation(gi, 3, 'Z').to_quaternion(); cam.data.lens = f*.8
     return g, v, c
 def chaves(o, fr): [o.keyframe_insert(k, frame=fr) for k in ('location', 'rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler')]
 for e in (G[0], V[0]): e.rotation_mode = 'QUATERNION'
-for o, *_ in G[1]+V[1]: o.rotation_mode = 'QUATERNION'
+for o, *_ in G[1]+V[1]: o.rotation_mode = 'XYZ'; o.cycles.use_motion_blur = True; o.cycles.motion_steps = 4
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = int(os.environ.get('AM', '12')); cy.use_adaptive_sampling = True; cy.adaptive_threshold = .05; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO'; cy.denoising_prefilter = 'ACCURATE'; cy.max_bounces = 4; cy.glossy_bounces = 2; cy.diffuse_bounces = 1; cy.transparent_max_bounces = 16; cy.sample_clamp_indirect = 3; cy.caustics_reflective = cy.caustics_refractive = False
 sc.render.use_persistent_data = True; sc.render.resolution_x = LARG; sc.render.resolution_y = LARG*16//9; sc.render.resolution_percentage = 100; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .45; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .35; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 95; sc.use_nodes = False
 # o sol fica sempre no mesmo lugar: na frente dos carros, um pouco à esquerda
@@ -234,9 +236,10 @@ CEU.inputs['Rotation'].default_value = (0, 0, math.radians(-47))
 if os.environ.get('NEVOA'):                                              # só a distância de cada ponto (0 a 420 m, com o borrão do movimento), pra névoa da finalização
     w = sc.world.mist_settings; w.use_mist = True; w.start = 0; w.depth = 420; w.falloff = 'LINEAR'; sc.view_layers[0].use_pass_mist = True; cy.samples = int(os.environ.get("AM", "4")); cy.use_adaptive_sampling = False; cy.use_denoising = False; cy.max_bounces = cy.glossy_bounces = cy.diffuse_bounces = 0; cy.use_light_tree = False
     sc.use_nodes = True; q = sc.node_tree; q.nodes.clear(); rl = q.nodes.new('CompositorNodeRLayers'); co = q.nodes.new('CompositorNodeComposite'); q.links.new(rl.outputs['Mist'], co.inputs[0]); sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0; sc.render.image_settings.color_mode = 'BW'
+if os.environ.get('RODAS'): sc.render.image_settings.file_format = 'PNG'
 os.makedirs(OUT, exist_ok=True); AN = [G[0], V[0], cam]+[o for o, *_ in G[1]+V[1]]
 for i in range(INI, FIM, PAS):
-    f = f'{OUT}/{i:04d}.jpg'
+    f = f'{OUT}/{i:04d}.'+('png' if os.environ.get('RODAS') else 'jpg')
     if os.path.exists(f) and os.path.getsize(f): continue
     for o in AN:
         if o.animation_data: o.animation_data_clear()
@@ -253,4 +256,12 @@ for i in range(INI, FIM, PAS):
         vida = .85; id_ = (t/vida+f0) % 1; nasc = t-id_*vida; e = estado(nasc)[k]; agora = (g, v)[k]; at = (agora[0]-e[0])*.42; p, h = pista(agora[0]-1.7-at, e[1]+lado+dx*id_*3, .22+id_*1.5*br_); ta = .30+id_*1.9*br_
         o.location = p; o.rotation_mode = 'QUATERNION'; dv = c-p; o.rotation_quaternion = dv.to_track_quat('Z', 'Y')@Matrix.Rotation(ro, 3, 'Z').to_quaternion(); ta *= 1.7 if PL == 3 else 1.15; o.scale = (ta, ta, ta); perto = min(1, max(0, (dv.length-1.5)/4)); o.color = (*sem, (.35 if PL == 1 and k else 0. if PL == 3 else .7)*br_*min(1, id_*8)*(1-id_)**.8*(.25+.75*perto))
     if RAS: RAS.inputs['Location'].default_value = (g[0]*.6*.5*.55, 0, t*1.3)
+    if os.environ.get('RODAS'):                                             # só o pedaço da imagem onde as rodas (e o reflexo delas no chão) aparecem; juntar com junta_rodas.py
+        sc.frame_set(fr); bpy.context.view_layer.update(); from bpy_extras.object_utils import world_to_camera_view as w2c; P = []
+        for o, *_ in G[1]+V[1]:
+            eY = o.matrix_world.to_3x3().col[1].normalized(); eX = eY.cross(Vector((0, 0, 1))); la = 1 if o.name[-2:] == 'e' or o.name.split('.')[0].endswith('e') else -1; q = [o.matrix_world.translation+eY*la*y+eX*x+Vector((0, 0, z)) for x in (-.42, .42) for y in (.66, 1.05) for z in (-1.0, .42)]; q = [w2c(sc, cam, x) for x in q]
+            if all(x.z > .3 for x in q) and max(x.x for x in q) > 0 and min(x.x for x in q) < 1 and max(x.y for x in q) > 0 and min(x.y for x in q) < 1: P += q
+        if not P: open(f.replace('.png', '.nada'), 'w').write('sem roda'); continue
+        r_ = sc.render; r_.use_border = True; r_.use_crop_to_border = False; r_.border_min_x = max(0, min(x.x for x in P)-.02); r_.border_max_x = min(1, max(x.x for x in P)+.02); r_.border_min_y = max(0, min(x.y for x in P)-.012); r_.border_max_y = min(1, max(x.y for x in P)+.012); cx = f.replace('.png', '.txt'); open(f.replace('.png', '.txt'), 'w').write('%f %f %f %f' % (r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y))
+        if os.environ.get('SO_CAIXA'): continue
     sc.frame_set(fr); sc.render.filepath = f; bpy.ops.render.render(write_still=True); print('OK', PL, i, flush=True)
