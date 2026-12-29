@@ -1179,4 +1179,4 @@ O Davi odiou o ghost aos 6,7 s de um vídeo do Gemini. Entregue um prompt pra pe
 
 ### 29/12/2026 · Gemini por MCP
 Palavras: Gemini, MCP, API do Google, AI Studio, Omni Flash, gemini_ver, gemini_video, assistir YouTube, chave do Gemini, regra anti-ghost.
-O Davi pediu integração com o Gemini. Servidor feito em `gudev/ferramentas/gemini/`, detalhe no `27`. Falta salvar a chave e testar a 1ª resposta real.
+O Davi pediu integração com o Gemini. Servidor feito em `gudev/ferramentas/gemini/`, detalhe no `27`. Testado com vídeo e YouTube: funciona. O Davi colou a chave no chat: apagar e criar outra, salvar só no ambiente.
