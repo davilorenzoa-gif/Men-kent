@@ -3,6 +3,8 @@
 Vídeo pessoal do Davi (nunca case da GuDev). Meta: o nível da referência do @rabbitchyy, em que o 3D guia e a IA de vídeo dá o realismo.
 
 
+**Em produção (29/12): versão fotorrealista.** `projeto/corrida_real.py` (mesma câmera e carros; pinheiros, asfalto, chão e mureta escaneados da Poly Haven, CC0) → `render_real.sh 0` e `1` juntos → `cor3d.py` → mesmo som. Antes e depois em `antes-depois.jpg`. Método no `gudev/26`.
+
 **Versão principal desde 29/12: `911-corrida-3d-so-corrida.mp4`** (18,25 s, 1080x1920), o 3D animado nos cortes da música. O Davi: "foi a melhor coisa que a gente teve até agora". O vídeo que o Astra animou ele achou "horrível"; as **imagens** do Astra continuam aprovadas ("muito insanas"), e só elas servem de alvo visual. Com a música, entregue no chat e fora do git. Quadros do `corrida.py` (cenas 1 a 5 + cena 6, fechamento novo: cinza na frente, câmera ficando pra trás) → `cor3d.py` (cor e luz puxadas pras imagens do Astra, horizonte quente, brilho nas luzes, grão) → mesmo som do GT3 RS. Quadros são 540x960 ampliados; se aprovar, renderizar em 1080. **Próximo passo:** realismo por cima deste movimento (Flow, imagem do Astra + plano 3D de guia).
 
 Versão das fotos em movimento (reprovada, "parece print"): `911-corrida-realista-so-corrida.mp4` (18,25 s, 1080x1920): as imagens que o ChatGPT Astra deixou com cara de foto, postas em movimento. A versão com *Do I Wanna Know?* (Arctic Monkeys) foi entregue no chat e **fica fora do git** (música de terceiro).
