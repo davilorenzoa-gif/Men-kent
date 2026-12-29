@@ -1166,3 +1166,8 @@ Palavras: Péçaí, açaí desmontado, copo montado, PixVerse V6, Akool grátis,
 - **Palavras:** copo que se monta, calda, chocolate, morango, banana, granola, comercial de 10 s, sem ghost, 3D da Péçaí.
 - O Davi não gostou do PixVerse e pediu em 3D. Feito em `gudev/videos/pecai-copo-3d/` (10 s, 9:16, sem som). Falta ele aprovar e mandar foto real do copo, medida, granola, vídeo da calda e logo em vetor.
 - Tripo: 4 gerações, só o açaí foi aproveitado.
+
+## 29/12/2026: Comercial da Péçaí com a música "ACAI" do CORTIS (Blender)
+- **Palavras:** Coreia, K-pop, CORTIS, ACAI, música em alta, Astra texturização, kit do Astra, coroa de chocolate, copos pulando, HasData sem crédito.
+- O Davi mostrou o vídeo que o Astra fez (fotos recortadas em camadas, 15 s) e pediu um mais elaborado no 3D, com música em alta. Feito em `gudev/videos/pecai-coreia/` (15,9 s). Depois o Astra faz as texturas (kit na pasta) e o Claude aplica.
+- Música em alta: ferramentas do GitHub leem só Spotify (SpotifyScraper, fycharts quebrado); o que funcionou foi kworb (paradas do dia) + HasData pro TikTok. O crédito grátis do HasData acabou em 29/12.

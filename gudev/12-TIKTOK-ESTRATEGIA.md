@@ -258,3 +258,6 @@ Vídeo de site bonito atrai quem quer **fazer** site. Pra chegar no dono da loja
 
 ## Série dos sócios + correção (26/12/2026)
 Formato novo a testar: **"Abrindo uma empresa de sites aos 17, dia X"** (abertura sempre igual, 1 acontecimento real, fim aberto, 20 a 40 s, celular na mão). 7 episódios prontos em `gudev/aprendizados/pesquisa-geral-2026-12-26.md`, seção 4. **Reels de teste não dá agora:** pedem 200 seguidores em conta profissional.
+
+## Som pra açaí (29/12/2026)
+*ACAI*, do **CORTIS** (K-pop, 2026): edits no TikTok com 1,3 mi (maio), 418 mil (novembro) e 572 mil views (21/12). Forte em edit e K-pop, não está no topo do Spotify Brasil. Letra não conferida. Usado em `gudev/videos/pecai-coreia/`.
