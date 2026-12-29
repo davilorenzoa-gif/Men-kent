@@ -21,7 +21,9 @@ def objeto(nome, partes, mats, lugar):
     me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(38)); o = D.objects.new(nome, me); sc.collection.objects.link(o); o.location = lugar; return o
 # corpo: tira tudo que sobrou dentro do círculo da roda
 c = D.objects['corpo']; p = mundo(c); fora = np.zeros(len(p), bool)
-for x, l in CUBO.values(): fora |= (np.hypot(p[:, 0]-x, p[:, 2]-RP) < RP+.003) & (p[:, 1]*l > .60)
+for x, l in CUBO.values():
+    fora |= (np.hypot(p[:, 0]-x, p[:, 2]-RP) < RP+.003) & (p[:, 1]*l > .60)
+    fora |= (np.hypot(p[:, 0]-x, p[:, 2]-RP) < .335) & (p[:, 1]*l > .40)   # pinça antiga: o modelo pintou de vermelho aceso e ela brilhava por baixo do carro
 b = bmesh.new(); b.from_mesh(c.data); b.verts.ensure_lookup_table(); bmesh.ops.delete(b, geom=[b.verts[i] for i in np.where(fora)[0]], context='VERTS'); b.to_mesh(c.data); b.free(); print('corpo perdeu', int(fora.sum()), 'de', len(p))
 # gomo bom do aro: lado do carro pra trás na roda dianteira direita (ali o recorte antigo pegou o raio inteiro)
 o = D.objects['roda_dd']; p = mundo(o); q = np.c_[p[:, 0]-1.202, p[:, 1], p[:, 2]-.370]; r = np.hypot(q[:, 0], q[:, 2]); an = np.degrees(np.arctan2(q[:, 2], -q[:, 0])); t = 36.
@@ -42,4 +44,8 @@ for k, (x, l) in CUBO.items():
     objeto('roda_'+k, [torno(tyre, 0), torno(canal, 1), torno(dc, 2, n=96)]+pr, [pneu, aroc, disco], (x, 0, RP))
     m = math.pi if k[0] == 'd' else 0.                                    # pinça atrás do eixo na frente, na frente do eixo atrás (como no modelo)
     objeto('fundo_roda_'+k, [torno([(.150, Y(.120)), (.238, Y(.120)), (.246, Y(.135)), (.246, Y(.200)), (.150, Y(.200))], 0, m-.52, m+.52, 24), torno([(.005, Y(w-.01)), (.362, Y(w-.01)), (.362, Y(w+.03)), (.005, Y(w+.03))], 1, n=64)], [red, preto], (x, 0, RP))
+# assoalho preto: a textura do modelo tem manchas vermelhas embaixo, que o material lê como luz acesa e apareciam no reflexo do chão
+c.data.materials.append(preto); p = mundo(c); me = c.data; n = len(me.polygons); N = np.empty(n*3, 'f4'); me.polygons.foreach_get('normal', N); N = N.reshape(-1, 3)@np.array(c.matrix_world)[:3, :3].T; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+C = np.empty(n*3, 'f4'); me.polygons.foreach_get('center', C); C = C.reshape(-1, 3)@np.array(c.matrix_world)[:3, :3].T+np.array(c.matrix_world)[:3, 3]; mi = np.zeros(n, 'i4'); me.polygons.foreach_get('material_index', mi)
+baixo = (C[:, 2] < .20) & (N[:, 2] < -.5) & (np.abs(C[:, 0]) < 1.95) & (np.abs(C[:, 1]) < .92); baixo |= (np.abs(C[:, 0]) < 1.72) & (np.abs(C[:, 1]) < .84) & (C[:, 2] < .42); mi[baixo] = len(me.materials)-1; me.polygons.foreach_set('material_index', mi); print('corpo: assoalho', int(baixo.sum()), 'faces')
 D.orphans_purge(do_recursive=True); bpy.ops.wm.save_as_mainfile(filepath=SAI, copy=True); print('SALVO', SAI)

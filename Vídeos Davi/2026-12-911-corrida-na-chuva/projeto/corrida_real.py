@@ -41,6 +41,8 @@ def carro(nome, pinta=None):
     for y in (-.7, .7):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=.075, segments=16, ring_count=8); o = bpy.context.object; o.scale = (.5, 1, 1); o.location = (1.83, y, .69); o.parent = e; o.data.materials.append(em)
         l = D.lights.new(nome+'fl', 'SPOT'); l.energy = 110; l.spot_size = math.radians(48); l.spot_blend = .8; l.color = (.88, .94, 1); l.shadow_soft_size = .06; o = D.objects.new('fl', l); sc.collection.objects.link(o); o.parent = e; o.location = (2.05, y, .68); o.rotation_euler = (math.radians(84), 0, math.radians(-90))
+    if PL in (4, 5):                                                        # tampa preta no fundo do carro: sem ela o reflexo da lanterna de trás aparece por baixo do para-choque da frente
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (.05, 1.5, .36); o.location = (-1.75, 0, .22); o.parent = e; o.data.materials.append(mat(nome+'_fundo', (.004, .004, .004), .95))
     return e, rodas
 base = next(m for m in D.materials if m.name == 'carro'); [setattr(n.outputs[0], 'default_value', float(os.environ.get('LUZ', '5'))) for n in base.node_tree.nodes if n.name == 'luzes']; print('LUZ', [(n.outputs[0].default_value) for n in base.node_tree.nodes if n.name == 'luzes']); verm = base.copy(); verm.name = 'carro_vermelho'; nt = verm.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); i = b.inputs['Base Color']; lk = i.links[0].from_socket if i.links else None
 mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; mx.inputs[7].default_value = (1.7, .055, .035, 1)
@@ -257,8 +259,9 @@ for i in range(INI, FIM, PAS):
     if os.environ.get('RODAS'):                                             # só o pedaço da imagem onde as rodas (e o reflexo delas no chão) aparecem; juntar com junta_rodas.py
         sc.frame_set(fr); bpy.context.view_layer.update(); from bpy_extras.object_utils import world_to_camera_view as w2c; P = []
         for o, *_ in G[1]+V[1]:
-            q = [o.matrix_world.translation+o.matrix_world.to_3x3().col[1].normalized()*y+Vector((x, 0, z)) for x in (-.42, .42) for y in (-.32, .32) for z in (-1.0, .42)]; q = [w2c(sc, cam, x) for x in q]
+            eY = o.matrix_world.to_3x3().col[1].normalized(); eX = eY.cross(Vector((0, 0, 1))); la = 1 if o.name[-2:] == 'e' or o.name.split('.')[0].endswith('e') else -1; q = [o.matrix_world.translation+eY*la*y+eX*x+Vector((0, 0, z)) for x in (-.42, .42) for y in (.66, 1.05) for z in (-1.0, .42)]; q = [w2c(sc, cam, x) for x in q]
             if all(x.z > .3 for x in q) and max(x.x for x in q) > 0 and min(x.x for x in q) < 1 and max(x.y for x in q) > 0 and min(x.y for x in q) < 1: P += q
         if not P: open(f.replace('.png', '.nada'), 'w').write('sem roda'); continue
-        r_ = sc.render; r_.use_border = True; r_.use_crop_to_border = False; r_.border_min_x = max(0, min(x.x for x in P)-.02); r_.border_max_x = min(1, max(x.x for x in P)+.02); r_.border_min_y = max(0, min(x.y for x in P)-.012); r_.border_max_y = min(1, max(x.y for x in P)+.012); open(f.replace('.png', '.txt'), 'w').write('%f %f %f %f' % (r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y))
+        r_ = sc.render; r_.use_border = True; r_.use_crop_to_border = False; r_.border_min_x = max(0, min(x.x for x in P)-.02); r_.border_max_x = min(1, max(x.x for x in P)+.02); r_.border_min_y = max(0, min(x.y for x in P)-.012); r_.border_max_y = min(1, max(x.y for x in P)+.012); cx = f.replace('.png', '.txt'); open(f.replace('.png', '.txt'), 'w').write('%f %f %f %f' % (r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y))
+        if os.environ.get('SO_CAIXA'): continue
     sc.frame_set(fr); sc.render.filepath = f; bpy.ops.render.render(write_still=True); print('OK', PL, i, flush=True)
