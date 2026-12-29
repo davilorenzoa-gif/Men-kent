@@ -1154,3 +1154,10 @@ O vídeo compara a cena feita só em 3D pelo Claude com a mesma cena passada pel
 - **Motion Skill do @osantosslucas (29/12):** paga (R$ 97), é edição de Reels, não 3D; não comprar pro 911. Pesquisa e skills de Blender (mromidev, Lume, CTLT) no `gudev/26`. Palavras: Motion Skill, Lucas Santos, blender-forest, blender-car-film.
 
 - **Colab / placa de vídeo / 911 na chuva (29/12/2026):** render do Blender no Colab grátis pelo celular do Davi. Teste de 6 fotos na T4 aprovado (~2 min cada); caderno do vídeo inteiro em `gudev/ferramentas/colab/911-video.ipynb`. Detalhe no `26` e no README do vídeo.
+
+## 29/12/2026: Teste da Péçaí no PixVerse V6 (foto → vídeo com primeiro e último quadro)
+Palavras: Péçaí, açaí desmontado, copo montado, PixVerse V6, Akool grátis, Kling 4.5, fantasma, ghosting, primeiro e último quadro, marca d'água, comercial 10 s.
+- O Davi pediu um comercial de 10 s sem fantasma a partir de 5 fotos de IA. Usadas só 2: desmontado (início) e montado (fim). Um take, sem corte, um ingrediente caindo por vez.
+- **PixVerse V6 roda na conta grátis do Akool** (15 créditos: 10 s, 720p, sem som; sobraram 5 dos 20), mas **sai com a marca d'água do Akool**. Os outros modelos com último quadro (Kling, Seedance) pedem o Starter; Kling 4.5 em 1080p, 10 s = 88 créditos.
+- Resultado: rótulo, copo e frutas certos, sem imagem dupla nos quadros conferidos. Defeitos: um pedaço de calda **nasce do nada em ~2,7–3,3 s** e a câmera fecha demais (rótulo cortado de ~2 a 6 s).
+- Pra próxima: câmera parada, copo inteiro no quadro o tempo todo e "a calda só desce, nenhum pedaço novo aparece". Falta a opinião do Davi.
