@@ -12,7 +12,7 @@ def junta(obs,nome):
 def morango(nome,folhas=True,seed=1,L=1.12):
     # metade: corte olhando -Y, casca pra +Y. origem no centro
     rnd=random.Random(seed)
-    mc=mat(nome+'_corte',Roughness=.5,Specular_IOR_Level=.3,Subsurface_Weight=.3,Subsurface_Scale=.05,Coat_Weight=.08,Coat_Roughness=.3); mc.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.2,.1); imgtex(mc,'tx_morango.png'); bump(mc,[(18,.4),(70,.4)],.02)
+    mc=mat(nome+'_corte',Roughness=.36,Specular_IOR_Level=.4,Subsurface_Weight=.3,Subsurface_Scale=.05,Coat_Weight=.30,Coat_Roughness=.16); mc.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.2,.1); imgtex(mc,'tx_morango.png'); bump(mc,[(14,.35),(60,.18)],.009)
     ms=mat(nome+'_casca',Base_Color=(.50,.006,.008),Roughness=.24,Subsurface_Weight=.25,Subsurface_Scale=.05,Coat_Weight=.6,Coat_Roughness=.1); ms.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.1,.05); bump(ms,[(50,.12)],.008)
     me=mat(nome+'_semente',Base_Color=(.62,.36,.07),Roughness=.4)
     seeds=[]; n=0
@@ -57,9 +57,9 @@ def morango(nome,folhas=True,seed=1,L=1.12):
     sem=novo('s',bm,me); obs=[casca,corte,sem]
     if folhas:
         mf=mat(nome+'_folha',Base_Color=(.07,.17,.015),Roughness=.42,Subsurface_Weight=.0,Transmission_Weight=0,Coat_Weight=.15); nt=mf.node_tree; p=nt.nodes['Principled BSDF']
-        uvn=nt.nodes.new('ShaderNodeUVMap'); w=nt.nodes.new('ShaderNodeTexWave'); w.bands_direction='DIAGONAL'; w.inputs['Scale'].default_value=4; w.inputs['Distortion'].default_value=1.5; nt.links.new(uvn.outputs[0],w.inputs['Vector'])
-        cr=nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color=(.045,.12,.01,1); cr.color_ramp.elements[1].color=(.16,.27,.04,1); nt.links.new(w.outputs['Fac'],cr.inputs[0]); nt.links.new(cr.outputs[0],p.inputs['Base Color'])
-        bp=nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.4; bp.inputs['Distance'].default_value=.01; nt.links.new(w.outputs['Fac'],bp.inputs['Height']); nt.links.new(bp.outputs[0],p.inputs['Normal'])
+        uvn=nt.nodes.new('ShaderNodeUVMap'); w=nt.nodes.new('ShaderNodeTexWave'); w.bands_direction='DIAGONAL'; w.inputs['Scale'].default_value=2.2; w.inputs['Distortion'].default_value=3.5; w.inputs['Detail'].default_value=3; nt.links.new(uvn.outputs[0],w.inputs['Vector'])
+        cr=nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color=(.060,.150,.014,1); cr.color_ramp.elements[1].color=(.092,.200,.024,1); nt.links.new(w.outputs['Fac'],cr.inputs[0]); nt.links.new(cr.outputs[0],p.inputs['Base Color'])
+        bp=nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.22; bp.inputs['Distance'].default_value=.01; nt.links.new(w.outputs['Fac'],bp.inputs['Height']); nt.links.new(bp.outputs[0],p.inputs['Normal'])
         tr=nt.nodes.new('ShaderNodeBsdfTranslucent'); tr.inputs[0].default_value=(.25,.42,.04,1); mx=nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.3; nt.links.new(p.outputs[0],mx.inputs[1]); nt.links.new(tr.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],nt.nodes['Material Output'].inputs[0])
         bm=bmesh.new(); uv=bm.loops.layers.uv.new()
         for f in range(12):
@@ -77,7 +77,7 @@ def morango(nome,folhas=True,seed=1,L=1.12):
         bpy.context.view_layer.objects.active=fo; bpy.ops.object.modifier_apply(modifier='s'); obs.append(fo)
     return junta(obs,nome)
 def banana(nome,seed=1,R=.5,E=.36):
-    mf=mat(nome+'_face',Roughness=.38,Subsurface_Weight=.4,Subsurface_Scale=.08,Coat_Weight=.25,Coat_Roughness=.2); mf.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.7,.35); imgtex(mf,'tx_banana.png'); bump(mf,[(25,.2),(110,.2)],.008)
+    mf=mat(nome+'_face',Roughness=.38,Subsurface_Weight=.22,Subsurface_Scale=.03,Coat_Weight=.25,Coat_Roughness=.2); mf.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.7,.35); imgtex(mf,'tx_banana.png'); bump(mf,[(25,.2),(110,.2)],.008)
     ml=mat(nome+'_lado',Base_Color=(.80,.60,.27),Roughness=.5,Subsurface_Weight=.4,Subsurface_Scale=.08); ml.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.7,.35); bump(ml,[(20,.25),(90,.25)],.01)
     bm=bmesh.new(); uv=bm.loops.layers.uv.new(); N=200; perfil=[(0,E/2)]+[(R*u,E/2+.004*math.sin(u*9+seed)) for u in np.linspace(.08,.95,16)]+[(R*.98,E/2-.008),(R,E/2-.025)]+[(R*(1+.012*math.sin(z*9)),z) for z in np.linspace(E/2-.05,-E/2+.05,12)]+[(R*.98,-E/2+.01),(R*.9,-E/2),(0,-E/2)]
     g=[]
@@ -96,7 +96,7 @@ def banana(nome,seed=1,R=.5,E=.36):
 def mats_granola():
     r=[]
     for i,c in enumerate([(.62,.30,.07),(.72,.44,.14),(.45,.18,.04),(.80,.56,.25)]):
-        m=mat('aveia%d'%i,Base_Color=c,Roughness=.36,Subsurface_Weight=.2,Subsurface_Scale=.02,Coat_Weight=.35,Coat_Roughness=.2); nt=m.node_tree
+        m=mat('aveia%d'%i,Base_Color=c,Roughness=.50,Subsurface_Weight=.2,Subsurface_Scale=.02,Coat_Weight=.35,Coat_Roughness=.2); nt=m.node_tree
         n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=22; n.inputs['Detail'].default_value=5; tc=nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'],n.inputs[0]); cr=nt.nodes.new('ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.35; e[1].position=.65; e[0].color=(*[x*.55 for x in c],1); e[1].color=(*[min(1,x*1.3) for x in c],1)
         nt.links.new(n.outputs[0],cr.inputs[0]); nt.links.new(cr.outputs[0],nt.nodes['Principled BSDF'].inputs['Base Color']); bump(m,[(35,.4),(130,.4)],.006); r.append(m)
     return r
@@ -104,9 +104,9 @@ def granola(nome,ms,seed,n):
     rnd=random.Random(seed); bm=bmesh.new(); base=bmesh.new(); bmesh.ops.create_icosphere(base,subdivisions=4,radius=1); bv=[v.co.copy() for v in base.verts]; bf=[[v.index for v in f.verts] for f in base.faces]
     for k in range(n):
         d=Vector((rnd.gauss(0,1),rnd.gauss(0,1),rnd.gauss(0,.8))).normalized()*(.055*n**.42*rnd.uniform(.55,1) if n>1 else 0); q=Euler((rnd.uniform(0,6),rnd.uniform(0,6),rnd.uniform(0,6))).to_matrix()
-        a,b,c=rnd.uniform(.075,.10),rnd.uniform(.048,.064),rnd.uniform(.017,.026); of=Vector((rnd.random()*50,)*3); do=rnd.uniform(-1,1); vs=[]
+        a,b,c=rnd.uniform(.075,.10),rnd.uniform(.048,.064),rnd.uniform(.013,.019); of=Vector((rnd.random()*50,)*3); do=rnd.uniform(-1,1); vs=[]
         for v in bv:
-            nn=1+.22*noise.noise(v*1.8+of)+.10*noise.noise(v*5+of); vin=-.5*math.exp(-(v.y/.16)**2)*(1-abs(v.x)**3)
+            nn=1+.26*noise.noise(v*1.8+of)+.13*noise.noise(v*5+of)+.05*noise.noise(v*13+of); vin=-.38*math.exp(-(v.y/.09)**2)*(1-abs(v.x)**3)
             p=Vector((v.x*a*nn,v.y*b*nn,v.z*c*(1+.25*noise.noise(v*4+of))*(1+vin)+do*.012*(v.x**2))); vs.append(bm.verts.new(q@p+d))
         mi=rnd.choice((0,0,1,1,2,3))
         for f in bf: bm.faces.new([vs[i] for i in f]).material_index=mi

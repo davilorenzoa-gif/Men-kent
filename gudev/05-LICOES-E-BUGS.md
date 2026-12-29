@@ -827,3 +827,8 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Rascunho do vídeo inteiro em 160 px, 1 quadro a cada 3 (4 min)** antes do render de 2h40: ritmo e enquadramento se resolvem ali.
 - **Texto que "pula" estoura a borda:** com 80% da largura, o exagero do pulo tem que ficar abaixo de 1,2x. Texto final nunca em cima do rótulo do produto.
 - **Pra outra IA texturizar:** pedir só imagem quadrada, de frente e sem sombra, uma por vez; não entregar o 3D inteiro pra ela mexer.
+- **Textura de outra IA:** usar o desenho, mas manter a cor da marca (a do açaí veio vinho). Conferir se emenda antes de repetir.
+- **Calda de chocolate:** cor escura, verniz liso e só ondulação larga. Ruído fino com brilho vira risco de plástico.
+- **Jato de líquido com gominhos** = bolinhas ou cápsulas somadas. Fazer como tubo contínuo que afina até a ponta e só depois juntar com a massa.
+- **Julgar cor de comida já com o tratamento final** do vídeo: no render cru o chocolate parece mais laranja.
+- **Vermelho saindo laranja no MP4 = padrão de cor trocado na gravação.** Mandar RGB cru pro ffmpeg com `-colorspace bt709` só etiqueta, não converte (ele usa bt601). Pôr sempre `-vf scale=out_color_matrix=bt709:out_range=tv` e comparar um quadro tirado do MP4 com o PNG original. Vídeo já pronto se conserta sem renderizar nem perder qualidade: `ffmpeg -i v.mp4 -c copy -bsf:v h264_metadata=matrix_coefficients=6 novo.mp4`. Gravados do mesmo jeito errado, conferir antes de repostar: Beyond Digital (1 a 3), Cidade Invisível, Mãe Solteira e Porta Aberta.
