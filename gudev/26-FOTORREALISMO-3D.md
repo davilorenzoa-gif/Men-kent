@@ -37,3 +37,16 @@ Claro mediano ~31, tons médios ~36% da imagem, preto esmagado ~1%, cor máxima 
 | Câmera de cima girando | Inclinação quase fixa (−9° a +3°) |
 
 Código: `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/corrida_real.py`. Custo: ~20 s por quadro em 540x960 (4 núcleos). Render de fundo aqui morre em 2 h: script tem que retomar de onde parou.
+
+## Pesquisa de 29/12 (vídeo do @osantosslucas + YouTube + GitHub)
+- **Motion Skill** (@osantosslucas, `osantosslucas.site/motion-skill`): **paga, R$ 97** (Pro R$ 127, sob medida R$ 347). É edição de Reels: texto animado, corte na batida, B-roll. **Não é 3D realista. Não comprar pra isso;** o que ela faz já temos (HyperFrames, GSAP, `edits-cinematic`). As ideias dele que valem: destacar a palavra que muda o sentido; animar o caminho, não a palavra solta; som só em mudança importante; pausa antes do resultado; cada objeto se move com o peso dele.
+- **`mromidev/claude-blender-skills`** (MIT, `567116b`, lida): `blender-forest` (Porsche numa floresta), `blender-car-film` e `blender-film`. Feitas pra Blender 5.2 + placa NVIDIA, por isso **não instaladas**. O método serve: **seguir um tutorial longo de alguém bom em vez de "fazer a cena"**; modelo e árvore sempre baixados, nunca modelados; 128 amostras com denoise = 256 e 45% mais rápido; prévia em argila antes; som gravado de verdade.
+- **Lume Media** ("Ultra-Realistic 3D Films"): um segundo revisor que **só diz não** pega erro que a gente não vê mais. **CTLT** (Aidan Stanik/Dan Kieft): decidir Câmera, Tom, Luz e Textura antes de construir. (Li título, descrição e capítulos; o vídeo não abre daqui.)
+- **O maior limite aqui é a placa de vídeo**: eles renderizam 1440p com 128 amostras; nós, 540p com 10. GPU alugada só com ok do Davi e custo dito antes.
+
+## Mais consertos que funcionaram
+| Dedo-duro | Conserto |
+|---|---|
+| Água de pneu em nuvenzinhas | Malha contínua por pneu, com ruído esticado no sentido do movimento e sumindo pra trás (3 camadas) |
+| Torcida de bloquinho | 21 pessoas simples (corpo + cabeça, capa escura, guarda-chuva em algumas); cor viva é exceção |
+| 540p ampliado, mole | `nitidez_ia.py` misturada a 65% só na faixa dos carros; em árvore ela vira pintura |
