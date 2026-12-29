@@ -812,3 +812,11 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Roda:** medir aro e cubo na foto (os centros são diferentes, a roda é funda), girar em coordenada polar entre os dois e deixar a pinça parada.
 - **"Pipoco"** = luz pequena refletida no chão com pouca amostra e limpeza quadro a quadro. Pré-calcular a luz (radiosidade) e desenhar o reflexo do farol por conta direta.
 - **Mais realista ainda:** o Davi gera o clipe por IA com as fotos dele e o Claude corta defeito, amplia, põe close e som real. Propor isso logo no começo. **Não enxertar close em 3D no meio do clipe**: o Davi estranhou o corte e a água feita por código. Melhor recortar mais de perto o próprio clipe e, se faltar tempo, deixar mais lento com RIFE (1080p leva ~6 s por quadro aqui). Código: `Vídeos Davi/2026-12-911-gts-feito-do-zero/projeto-10s/`.
+
+## Comida em 3D: calda, fruta e granola (29/12/2026, copo da Péçaí)
+- **Calda no Mantaflow escorrega** pra fora do copo (não tem atrito com o açaí). Resolveu com partículas próprias em Python (`gudev/videos/pecai-copo-3d/projeto/goo.py`): fio em queda exata, gruda ao tocar, engrossa com o tempo; ~4 min pro vídeo todo.
+- **Encurtar a caixa da simulação** fez a calda travar no topo. Mudou a caixa, conferir a altura mínima nos primeiros 10 quadros.
+- **Granola com corpo rígido quica pra fora** (14 de 58 ficaram). Usar queda exata que para no primeiro contato, com limite de altura e de pedaços por lugar, senão vira torre.
+- **Morango, banana e granola do Tripo** saem ocos ou de plástico: melhor geometria própria com a textura tirada da foto. Massa orgânica (açaí) o Tripo faz bem.
+- **Conteúdo preto dentro de copo transparente** no Cycles: material transparente só pros raios de sombra.
+- Sem placa de vídeo: renderizar os quadros ímpares primeiro e depois os pares dá pra ver o movimento na metade do tempo.

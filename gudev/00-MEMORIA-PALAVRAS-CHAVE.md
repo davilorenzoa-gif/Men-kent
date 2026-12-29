@@ -1161,3 +1161,8 @@ Palavras: Péçaí, açaí desmontado, copo montado, PixVerse V6, Akool grátis,
 - **PixVerse V6 roda na conta grátis do Akool** (15 créditos: 10 s, 720p, sem som; sobraram 5 dos 20), mas **sai com a marca d'água do Akool**. Os outros modelos com último quadro (Kling, Seedance) pedem o Starter; Kling 4.5 em 1080p, 10 s = 88 créditos.
 - Resultado: rótulo, copo e frutas certos, sem imagem dupla nos quadros conferidos. Defeitos: um pedaço de calda **nasce do nada em ~2,7–3,3 s** e a câmera fecha demais (rótulo cortado de ~2 a 6 s).
 - Pra próxima: câmera parada, copo inteiro no quadro o tempo todo e "a calda só desce, nenhum pedaço novo aparece". Falta a opinião do Davi.
+
+## 29/12/2026: Copo da Péçaí em 3D (Blender)
+- **Palavras:** copo que se monta, calda, chocolate, morango, banana, granola, comercial de 10 s, sem ghost, 3D da Péçaí.
+- O Davi não gostou do PixVerse e pediu em 3D. Feito em `gudev/videos/pecai-copo-3d/` (10 s, 9:16, sem som). Falta ele aprovar e mandar foto real do copo, medida, granola, vídeo da calda e logo em vetor.
+- Tripo: 4 gerações, só o açaí foi aproveitado.
