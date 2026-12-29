@@ -1176,3 +1176,7 @@ Palavras: Péçaí, açaí desmontado, copo montado, PixVerse V6, Akool grátis,
 ### 29/12/2026 · Fantasma no vídeo do Fusca azul (Gemini)
 Palavras: ghost, fantasma, Gemini, Fusca azul, Bianca, volta 360, câmera em volta do carro, prompt sem fusão, bumerangue, vai e volta.
 O Davi odiou o ghost aos 6,7 s de um vídeo do Gemini. Entregue um prompt pra pedir de novo e o mesmo vídeo consertado (vai até a traseira e volta, 10 s, sem fusão; não está no repo). Lição no `05`.
+
+### 29/12/2026 · Gemini por MCP
+Palavras: Gemini, MCP, API do Google, AI Studio, Omni Flash, gemini_ver, gemini_video, assistir YouTube, chave do Gemini, regra anti-ghost.
+O Davi pediu integração com o Gemini. Servidor feito em `gudev/ferramentas/gemini/`, detalhe no `27`. Falta salvar a chave e testar a 1ª resposta real.
