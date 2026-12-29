@@ -13,6 +13,8 @@ Como: as imagens batem com o quadro 3D, então `projeto/mascaras.py` exporta má
 
 Som (2ª versão): **Porsche 911 GT3 RS (991) de verdade** nas 4 primeiras cenas (puxada, troca de marcha até o topo, aceleradas; arquivo baixado pelo Davi) + corrida em Nürburgring como rival e na passagem final (modelo não identificado: não dizer que é 911). O 911 GTS Armytrix saiu. Não usar da gravação do GT3 RS: 9–19 s (música), 82–98 s (voz), 139–141,8 s (tom).
 
+**Som, 3ª versão (29/12):** entram 5 áudios da ElevenLabs que o Davi mandou, um por plano (`projeto/mapa_musica3.py`): rotação subindo na 1, giro no topo na 2, motor cheio na vista de cima, dentro do carro na 4 e a passagem na 5/6. São **som de IA**, por baixo do GT3 RS real, nunca chamados de gravação de Porsche; uso comercial depende do plano da conta. O 6º arquivo era uma narração de notícias da África, não usado.
+
 Legenda do post: crédito "Som: Porsche 911 GT3 RS (991), Automotion Media, CC BY 3.0" e rótulo de conteúdo de IA. Falta ouvir no celular.
 
 **Opinião do Davi (28/12): "parece estar em print".** Cada cena nasce de uma foto só, então os carros quase não mudam de lugar. O Astra renderizou uma sequência (~480 quadros, vimos o 0464 a 0480: os carros se afastam, a câmera gira, mas o asfalto perto da lente fica parado). Ele pediu o MP4 (`PEDIDO-VIDEO-ASTRA.md`), viu e reprovou.
@@ -25,3 +27,7 @@ Legenda do post: crédito "Som: Porsche 911 GT3 RS (991), Automotion Media, CC B
 Como foi feito: `projeto/corrida.py` (Blender/Cycles, 480 quadros em ~1h10; precisa do `carro.blend` do vídeo anterior, fora do git) → `render.sh` → `mapa.py` → `mixar.py` → `montar.py`. Céu: `belfast_sunset_puresky`, Poly Haven, CC0.
 
 Som: só gravação real, sem música. Motor principal: passagens em Nürburgring (domínio público, **modelo do carro não identificado: não dizer que é um 911**) + 1 s de um 911 GTS 991.2 (CC BY 3.0, crédito na legenda; origem em `sons.json` do vídeo anterior). Falta o ouvido do Davi.
+
+## Versão de 29/12 (som ElevenLabs + névoa) e render na placa
+- `911-corrida-realista-so-corrida.mp4`: 18,25 s, 1080x1920, névoa por distância, menos chiado, torcida, som 3ª versão. A versão com música fica fora do git.
+- **Render na placa em andamento:** caderno `gudev/ferramentas/colab/911-video.ipynb` (código em `projeto/colab/celula_video.py`). O Davi roda na conta dele; os 438 quadros vão pro Drive dele (`911-video`), um zip por cena em partes de até 20 MB. Quando chegarem: os quadros já vêm em 1080x1920 (pular a nitidez por IA), passar `cor3d.py` com o `mq/` da névoa (refazer com `render_nevoa.sh`), montar com `sfx3`/`final3` (`mapa_musica3.py`).

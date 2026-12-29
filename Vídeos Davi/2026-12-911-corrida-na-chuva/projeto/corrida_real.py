@@ -141,15 +141,24 @@ for s in np.arange(-120, 1240, 32):
     for l in (-1, 1): p, h = pista(s, l*13.5); inst(poste, p+Vector((0, 0, 6.5)), h); inst(lamp, pista(s, l*12.6, 13)[0], h, (.34, .9, .09))
 # arquibancada perto da chegada (s = 520)
 CH = 520.
-gente = [mat('g'+str(k), c, .8) for k, c in enumerate(((.35, .05, .04), (.4, .4, .4), (.03, .08, .25), (.4, .28, .05), (.02, .02, .02)))]
-deg = [D.meshes.new('pessoa'+str(k)) for k in range(5)]
-for k, me in enumerate(deg): me.from_pydata([(-.22, -.15, 0), (.22, -.15, 0), (.22, .15, 0), (-.22, .15, 0), (-.13, -.1, 1.1), (.13, -.1, 1.1), (.13, .1, 1.1), (-.13, .1, 1.1)], [], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)]); me.materials.append(gente[k])
+gente = [mat('g'+str(k), c, .7) for k, c in enumerate(((.012, .014, .018), (.03, .035, .045), (.05, .05, .048), (.016, .025, .05), (.09, .085, .08), (.12, .02, .018), (.02, .03, .024)))]
+pele = [mat('pele'+str(k), c, .6) for k, c in enumerate(((.30, .17, .11), (.12, .06, .04), (.02, .018, .016)))]
+import bmesh
+def pessoa(k):
+    b = bmesh.new(); an = [2*math.pi*i/8 for i in range(8)]; pf = ((0, .20, .15), (.45, .21, .15), (.95, .25, .15), (1.18, .23, .13), (1.30, .08, .07)); an_ = [[b.verts.new((rx*math.cos(q), ry*math.sin(q)+.02*z, z)) for q in an] for z, rx, ry in pf]
+    for x, y in zip(an_, an_[1:]): [b.faces.new((x[i], x[(i+1) % 8], y[(i+1) % 8], y[i])) for i in range(8)]
+    n0 = len(b.faces); r = bmesh.ops.create_icosphere(b, subdivisions=2, radius=.115); bmesh.ops.scale(b, verts=r['verts'], vec=(.9, 1, 1.2)); bmesh.ops.translate(b, verts=r['verts'], vec=(0, .02, 1.45)); b.faces.ensure_lookup_table()
+    for i, f in enumerate(b.faces): f.smooth = True; f.material_index = int(i >= n0)
+    if k % 7 == 3:                                                      # guarda-chuva
+        c = b.verts.new((.1, 0, 2.02)); a = [b.verts.new((.1+.55*math.cos(q), .55*math.sin(q), 1.80)) for q in an]; [b.faces.new((c, a[i], a[(i+1) % 8])) for i in range(8)]
+    me = D.meshes.new('pessoa'+str(k)); b.to_mesh(me); me.materials.append(gente[k % 7]); me.materials.append(pele[k % 3]); return me
+deg = [pessoa(k) for k in range(21)]
 bloco = D.meshes.new('b'); bpy.ops.mesh.primitive_cube_add(size=1); bloco = bpy.context.object.data; bpy.context.object.hide_render = True; bloco.materials.append(conc)
 for l in ((1, -1) if PL == 5 else ()):
     for g in range(9):
         p, h = pista(CH, l*(14+g*.9), .6+g*.55); inst(bloco, p, h, (110, .9, .5))
-        for x in np.arange(-54, 54, .85):
-            if R.random() < .72: q, _ = pista(CH+x+R.uniform(-.2, .2), l*(14+g*.9), .85+g*.55); inst(deg[R.randrange(5)], q, R.random(), (1, 1, R.uniform(.85, 1.15)))
+        for x in np.arange(-54, 54, .62):
+            if R.random() < .80: q, _ = pista(CH+x+R.uniform(-.17, .17), l*(14+g*.9+R.uniform(-.12, .12)), .85+g*.55); e = R.uniform(.92, 1.08); inst(deg[R.randrange(21)], q, (0 if l < 0 else math.pi)+R.uniform(-.7, .7), (e*R.uniform(.9, 1.15), e, e*R.uniform(.93, 1.05)))
     p, h = pista(CH, l*18, 9.5); inst(bloco, p, h, (112, 11, .3)); [inst(lamp, pista(CH+x, l*13, 9.2)[0], h, (3, .25, .1)) for x in range(-50, 51, 10)]
 xq = [mat('xb', (.7, .7, .7), .2), mat('xp', (.01, .01, .01), .2)]
 for a in range(3):
@@ -167,10 +176,28 @@ q.links.new(cx.outputs['Object'], gr.inputs[0]); q.links.new(cx.outputs['Object'
 mr = q.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value, mr.inputs[2].default_value = .3, .72; q.links.new(nz.outputs[0], mr.inputs[0]); m1 = q.nodes.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; q.links.new(gr.outputs[1], m1.inputs[0]); q.links.new(mr.outputs[0], m1.inputs[1]); m2 = q.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; q.links.new(m1.outputs[0], m2.inputs[0]); q.links.new(oi.outputs['Alpha'], m2.inputs[1])
 q.links.new(m2.outputs[0], mi.inputs[0]); q.links.new(tr.outputs[0], mi.inputs[1]); q.links.new(df.outputs[0], mi.inputs[2]); q.links.new(mi.outputs[0], o_.inputs[0])
 qm = D.meshes.new('q'); qm.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)]); qm.materials.append(ne)
-NP = 40; PUF = []
+CURVA = -1.; NP = 40; PUF = []
 for c in range(2):
     for k in range(NP):
         r = random.Random(c*1000+k); o = D.objects.new('puf', qm); sc.collection.objects.link(o); o.visible_shadow = False; o.visible_glossy = False; o.visible_diffuse = False; PUF.append((o, c, k/NP, r.choice((-.8, .8)), r.uniform(-.5, .5), r.uniform(.5, 1), r.random()*6, (r.random()*9, r.random()*9, r.random()*9)))
+RAS = None
+if PL == 3:
+    ra = D.materials.new('rastro'); ra.use_nodes = True; q = ra.node_tree; q.nodes.clear(); N = q.nodes.new; K = q.links.new
+    at = N('ShaderNodeAttribute'); at.attribute_name = 'uvw'; RAS = mp = N('ShaderNodeMapping'); K(at.outputs['Vector'], mp.inputs[0]); sp = N('ShaderNodeSeparateXYZ'); K(at.outputs['Vector'], sp.inputs[0]); oi = N('ShaderNodeObjectInfo')
+    mp.inputs['Scale'].default_value = (.55, 3.4, 1); ad = N('ShaderNodeVectorMath'); ad.operation = 'ADD'; K(mp.outputs[0], ad.inputs[0]); K(oi.outputs['Color'], ad.inputs[1])
+    def ruido(e, d, a, b): z = N('ShaderNodeTexNoise'); z.inputs['Scale'].default_value = e; z.inputs['Detail'].default_value = d; K(ad.outputs[0], z.inputs['Vector']); r = N('ShaderNodeMapRange'); r.inputs[1].default_value, r.inputs[2].default_value, r.inputs[3].default_value = a, b, .12; K(z.outputs[0], r.inputs[0]); return r.outputs[0]
+    def mu(a, b): m = N('ShaderNodeMath'); m.operation = 'MULTIPLY'; K(a, m.inputs[0]); K(b, m.inputs[1]); return m.outputs[0]
+    f = mu(mu(ruido(1., 5, .34, .70), ruido(3.1, 4, .25, .62)), sp.outputs['Z']); mi = N('ShaderNodeMixShader'); tr = N('ShaderNodeBsdfTransparent'); em = N('ShaderNodeEmission'); em.inputs[0].default_value = (.60, .59, .62, 1); em.inputs[1].default_value = .43; ou = N('ShaderNodeOutputMaterial'); K(f, mi.inputs[0]); K(tr.outputs[0], mi.inputs[1]); K(em.outputs[0], mi.inputs[2]); K(mi.outputs[0], ou.inputs[0])
+    for e, sem in ((G[0], 0), (V[0], 31)):
+        for y in (-.80, .80):
+            for cam_, (z0, z1, lg, al, comp) in enumerate(((.03, .05, .20, .85, 7.), (.10, .55, .34, .42, 11.), (.16, .95, .55, .20, 13.))):
+                NX, NY = 40, 10; vs, uv, fs = [], [], []
+                for i in range(NX+1):
+                    a = i/NX; x = -1.25-comp*a; l_ = lg*(.45+1.9*a**.7); xx_ = max(-x, 0); cv = -xx_*xx_/(2*RAIO)*CURVA
+                    for j in range(NY+1):
+                        b = 2*j/NY-1; vs.append((x, y+b*l_+cv, z0+(z1-z0)*math.sin(min(1, a*1.6)*math.pi/2)*(1-.4*b*b))); uv += [x*.5, b*l_+y, al*min(1, a*9)*(1-a)**1.7*(1-b*b)**1.3]
+                fs = [(i*(NY+1)+j, (i+1)*(NY+1)+j, (i+1)*(NY+1)+j+1, i*(NY+1)+j+1) for i in range(NX) for j in range(NY)]
+                me = D.meshes.new('rastro'); me.from_pydata(vs, [], fs); me.attributes.new('uvw', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', uv); me.materials.append(ra); o = D.objects.new('rastro', me); sc.collection.objects.link(o); o.parent = e; o.color = (sem+cam_*7.3, sem*.7+y*5, 0, 1); o.visible_shadow = o.visible_diffuse = False
 # ---------- câmera e planos
 cam = D.objects.new('cam', D.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 24; cam.data.clip_end = 900
 su = lambda a, b, x: (lambda u: u*u*(3-2*u))(min(1, max(0, (x-a)/(b-a)))); mix = lambda a, b, u: a+(b-a)*u
@@ -204,6 +231,9 @@ sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = int
 sc.render.use_persistent_data = True; sc.render.resolution_x = LARG; sc.render.resolution_y = LARG*16//9; sc.render.resolution_percentage = 100; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .45; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .35; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 95; sc.use_nodes = False
 # o sol fica sempre no mesmo lugar: na frente dos carros, um pouco à esquerda
 CEU.inputs['Rotation'].default_value = (0, 0, math.radians(-47))
+if os.environ.get('NEVOA'):                                              # só a distância de cada ponto (0 a 420 m, com o borrão do movimento), pra névoa da finalização
+    w = sc.world.mist_settings; w.use_mist = True; w.start = 0; w.depth = 420; w.falloff = 'LINEAR'; sc.view_layers[0].use_pass_mist = True; cy.samples = int(os.environ.get("AM", "4")); cy.use_adaptive_sampling = False; cy.use_denoising = False; cy.max_bounces = cy.glossy_bounces = cy.diffuse_bounces = 0; cy.use_light_tree = False
+    sc.use_nodes = True; q = sc.node_tree; q.nodes.clear(); rl = q.nodes.new('CompositorNodeRLayers'); co = q.nodes.new('CompositorNodeComposite'); q.links.new(rl.outputs['Mist'], co.inputs[0]); sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0; sc.render.image_settings.color_mode = 'BW'
 os.makedirs(OUT, exist_ok=True); AN = [G[0], V[0], cam]+[o for o, *_ in G[1]+V[1]]
 for i in range(INI, FIM, PAS):
     f = f'{OUT}/{i:04d}.jpg'
@@ -221,5 +251,6 @@ for i in range(INI, FIM, PAS):
     g, v, c = quadro(i/FPS); t = i/FPS
     for o, k, f0, lado, dx, br_, ro, sem in PUF:                        # cada nuvem nasce no pneu traseiro e fica pra trás
         vida = .85; id_ = (t/vida+f0) % 1; nasc = t-id_*vida; e = estado(nasc)[k]; agora = (g, v)[k]; at = (agora[0]-e[0])*.42; p, h = pista(agora[0]-1.7-at, e[1]+lado+dx*id_*3, .22+id_*1.5*br_); ta = .30+id_*1.9*br_
-        o.location = p; o.rotation_mode = 'QUATERNION'; dv = c-p; o.rotation_quaternion = dv.to_track_quat('Z', 'Y')@Matrix.Rotation(ro, 3, 'Z').to_quaternion(); ta *= 1.7 if PL == 3 else 1.15; o.scale = (ta, ta, ta); perto = min(1, max(0, (dv.length-1.5)/4)); o.color = (*sem, (.35 if PL == 1 and k else .28 if PL == 3 else .7)*br_*min(1, id_*8)*(1-id_)**.8*(.25+.75*perto))
+        o.location = p; o.rotation_mode = 'QUATERNION'; dv = c-p; o.rotation_quaternion = dv.to_track_quat('Z', 'Y')@Matrix.Rotation(ro, 3, 'Z').to_quaternion(); ta *= 1.7 if PL == 3 else 1.15; o.scale = (ta, ta, ta); perto = min(1, max(0, (dv.length-1.5)/4)); o.color = (*sem, (.35 if PL == 1 and k else 0. if PL == 3 else .7)*br_*min(1, id_*8)*(1-id_)**.8*(.25+.75*perto))
+    if RAS: RAS.inputs['Location'].default_value = (g[0]*.6*.5*.55, 0, t*1.3)
     sc.frame_set(fr); sc.render.filepath = f; bpy.ops.render.render(write_still=True); print('OK', PL, i, flush=True)
