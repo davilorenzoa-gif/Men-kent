@@ -820,3 +820,9 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Morango, banana e granola do Tripo** saem ocos ou de plástico: melhor geometria própria com a textura tirada da foto. Massa orgânica (açaí) o Tripo faz bem.
 - **Conteúdo preto dentro de copo transparente** no Cycles: material transparente só pros raios de sombra.
 - Sem placa de vídeo: renderizar os quadros ímpares primeiro e depois os pares dá pra ver o movimento na metade do tempo.
+
+## Comercial 3D na batida (Péçaí Coreia, 29/12/2026)
+- **Cada plano é um render separado:** o desfoque de movimento não vaza de um corte pro outro.
+- **Rascunho do vídeo inteiro em 160 px, 1 quadro a cada 3 (4 min)** antes do render de 2h40: ritmo e enquadramento se resolvem ali.
+- **Texto que "pula" estoura a borda:** com 80% da largura, o exagero do pulo tem que ficar abaixo de 1,2x. Texto final nunca em cima do rótulo do produto.
+- **Pra outra IA texturizar:** pedir só imagem quadrada, de frente e sem sombra, uma por vez; não entregar o 3D inteiro pra ela mexer.
