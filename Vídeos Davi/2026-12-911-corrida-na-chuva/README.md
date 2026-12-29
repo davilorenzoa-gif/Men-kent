@@ -27,3 +27,7 @@ Legenda do post: crédito "Som: Porsche 911 GT3 RS (991), Automotion Media, CC B
 Como foi feito: `projeto/corrida.py` (Blender/Cycles, 480 quadros em ~1h10; precisa do `carro.blend` do vídeo anterior, fora do git) → `render.sh` → `mapa.py` → `mixar.py` → `montar.py`. Céu: `belfast_sunset_puresky`, Poly Haven, CC0.
 
 Som: só gravação real, sem música. Motor principal: passagens em Nürburgring (domínio público, **modelo do carro não identificado: não dizer que é um 911**) + 1 s de um 911 GTS 991.2 (CC BY 3.0, crédito na legenda; origem em `sons.json` do vídeo anterior). Falta o ouvido do Davi.
+
+## Versão de 29/12 (som ElevenLabs + névoa) e render na placa
+- `911-corrida-realista-so-corrida.mp4`: 18,25 s, 1080x1920, névoa por distância, menos chiado, torcida, som 3ª versão. A versão com música fica fora do git.
+- **Render na placa em andamento:** caderno `gudev/ferramentas/colab/911-video.ipynb` (código em `projeto/colab/celula_video.py`). O Davi roda na conta dele; os 438 quadros vão pro Drive dele (`911-video`), um zip por cena em partes de até 20 MB. Quando chegarem: os quadros já vêm em 1080x1920 (pular a nitidez por IA), passar `cor3d.py` com o `mq/` da névoa (refazer com `render_nevoa.sh`), montar com `sfx3`/`final3` (`mapa_musica3.py`).
