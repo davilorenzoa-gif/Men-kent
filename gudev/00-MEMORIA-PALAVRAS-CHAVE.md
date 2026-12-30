@@ -1199,3 +1199,4 @@ Palavras: cpp-3d-styles, petergpt, 630 estilos, C++, code-to-video-cpp, monstro 
 ### 30/12/2026 · YouTube + edit KATSEYE "bare minimum :)"
 Palavras: YouTube, acesso, KATSEYE, bare minimum, Neymar, edit de referência, loop, porta preta, rolagem 3D, luma, scenepack, caranthirs, HasData sem crédito
 Busca do YouTube pelo MCP testada e ok. Edit 1:1 de 17 s em `Vídeos Davi/2026-12-katseye-bare-minimum/` (código e medidas; mídia fora do repo), com o som da referência a pedido do Davi. **Créditos do HasData acabaram**; `yt-dlp --flat-playlist` no perfil do TikTok lista vídeos e hashtags de graça. Falta o Davi ver no celular.
+**Versão 2 no mesmo dia** (a 1ª foi reprovada: faltava o reverse e as transições não batiam): movimento medido quadro a quadro na referência (`medir.py` → `curvas.json`) e cenas escolhidas pelo mesmo gesto. É pra irmã do Davi. Usar esse método em todo "faz igual a este edit".

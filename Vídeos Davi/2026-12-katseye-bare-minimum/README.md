@@ -7,10 +7,15 @@ Edit 1:1 (1080×1080, 60 q/s, 17 s) recriando a estrutura de um edit do Neymar m
 - Todo plano **chega desfocado e claro, assenta em ~5 quadros (30 q/s), e escurece nos últimos 4**. Cada corte tem um gesto: onda, porta preta que abre no meio → faixa que alarga, rolagem 3D com fundo cinza e branco no corte, aparição pelas partes claras (luma), foco, risco de lado, raio.
 - `estudar.py` usa q/s médio: em vídeo de quadros irregulares os tempos saem esticados (aqui 1,7%). **Conferir com o PTS.**
 
-## Planos
-Abertura Lara · fusão com o texto e Daniela · loop: Daniela, Yoonchae, Megan, Lara, grupo (GAP), Manon, Sophia, grupo (Gnarly).
-Fontes: scenepacks do @caranthirs no TikTok (uso livre, sem exigir crédito), baixados com yt-dlp; a hashtag de cada post diz quem é a integrante. Links = `tiktok.com/@caranthirs/video/<id>`:
-`lara1` 7722435384596024582 · `lara2` 7709459585052052756 · `dani2` 7714593309708127509 · `yoon2` 7714600581410671879 · `megan2` 7714597502460251413 · `manon2` 7701720239599504660 · `sophia1` 7709458445577080085 · `grupo3` (GAP) 7710940624287026453 · `grupo6` (Gnarly) 7706853289345715477
+## Versão 2 (principal, 30/12/2026)
+A 1ª foi reprovada: "não tá condizente, tem um reverse, as transições estão diferentes, quero exatamente igual". O erro: medi os **cortes** e imitei o miolo de cada cena no olho. Na 2:
+- **Movimento copiado por medida.** `medir.py` alinha cada quadro da cena com o do meio dela e tira escala, giro, posição, desfoque e luz; vira `curvas.json`, que o `edit.py` toca. As pontas em que a medida se perde (porta, faixa, rolagem, cena seguinte entrando) foram corrigidas olhando os quadros.
+- **Vai e volta:** em quase toda cena o zoom entra e depois recua pelo mesmo caminho até o corte. **A imagem anda pra trás de verdade** no fim das cenas 7 (vira aos 0,49 s) e 8 (0,53 s). Na abertura o gesto abre, volta e abre (vira em 1,76 s), em pulsos de velocidade.
+- **Rolagem 3D:** a cena fica em pé; quem gira é a faixa (24° → 2°, clarão, 2° → 34°).
+- Planos escolhidos pelo gesto e pela cor do Neymar: abertura e giro `k2`; loop `k2`, `yoon4` (mãos na cabeça), `lara3` (olha pro lado, blusa branca), `dani2` (encara), `grupo6` (mão no rosto), `megan4` (ri de lado), `sophia1`, `g8` (blusa amarela andando).
+- Conferido: 1023 quadros, 0 repetidos, curva de nitidez 0,85 a 0,98 igual à da referência nas 8 cenas.
+
+Fontes: scenepacks do @caranthirs no TikTok, `tiktok.com/@caranthirs/video/<id>`: `k2` 7709882926409829684 · `yoon4` 7706044494919159061 · `lara3` 7697482041138416916 · `dani2` 7714593309708127509 · `grupo6` 7706853289345715477 · `megan4` 7697485197779963156 · `sophia1` 7709458445577080085 · `g8` 7709737537094438164
 
 ## Refazer
 `K=<pasta fora do repo>` com `src/<nome>.mp4` e `ref/ref.wav` (som da referência). `python3 edit.py folha 4.8 7.2 0.033 folha.jpg` pra olhar, `python3 edit.py render saida.mp4`. Trocar cena = linha em `CENAS`.
@@ -20,5 +25,7 @@ Fontes: scenepacks do @caranthirs no TikTok (uso livre, sem exigir crédito), ba
 - Olhar o olho: em plano de 0,7 s, uma piscada ocupa metade da cena.
 - Créditos do HasData acabaram em 30/12: `yt-dlp --flat-playlist` no perfil lista os vídeos e as hashtags sem gastar nada.
 
+- **"Igual à referência" = medir dentro da cena, não só o corte**, e montar os dois lado a lado antes de entregar.
+
 ## Falta
-O Davi ver e ouvir no celular. A porta preta divide o rosto da Daniela ao meio, como na referência (no Jason 2.0 ele não gostou de rosto fatiado).
+O Davi ver e ouvir no celular.

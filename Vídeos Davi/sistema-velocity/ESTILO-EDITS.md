@@ -14,6 +14,7 @@ Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velh
 | **Tem que ter história e continuidade.** | "parece uma sequência de cenas em ordem"; "não quero mais efeitos, quero uma montagem melhor" | Jason 5.0 e 6.0, 27/12 |
 | **Imagem um tico antes do som.** | "as batidas tão meio atrasadas" | Jason 8.0, 27/12 |
 | **Com referência, ser fiel** em corte, transição e fonte. | "tente ser o mais fiel possível à referência" | 911, 27/12 |
+| **Fiel também dentro da cena:** vai e volta (reverse), curva do zoom, gesto e cor do plano. Medir com o `medir.py` do bare minimum e comparar lado a lado antes de mandar. | "tem um reverse, se você reparar"; "exatamente igual o vídeo do Neymar" | KATSEYE bare minimum, 30/12 |
 
 ## Gestos que ele elogiou
 - Rotação em volta dos olhos ("essa rotação ficou legal"), desde que não seja só ela. Jason 3.0.
