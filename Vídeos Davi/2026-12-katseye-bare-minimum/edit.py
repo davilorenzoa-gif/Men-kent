@@ -14,7 +14,7 @@ HIT = 3.565                      # a imagem do Neymar bate aqui (3,58 s é o 1º
 C0, FIM, DUR = G(-2), G(14), 17.05
 # fonte, trecho (s), recorte (centro x, y, lado) no quadrado, cor (gama, saturação, calor). Gesto e cor casados com a cena do Neymar
 CENAS = {
- 'abre':   ('k2', 8.2583, 8.634, (.52, .50, .92), (.92, 1.12, 5)),
+ 'abre':   ('k2', 10.32, 12.03, (.55, .47, .74), (.87, 1.10, 5)),
  'vira':   ('k2', 7.55, 8.02, (.54, .52, .92), (.92, 1.08, 1)),
  'c0': ('k2', 2.26, 2.55, (.47, .47, .80), (.94, 1.08, 1)),
  'c1': ('yoon4', 1.37, 2.03, (.50, .47, .86), (.92, 1.04, 0)),
@@ -74,9 +74,9 @@ IV = np.concatenate([[0], np.cumsum((V[1:] + V[:-1]) / 2)]); IV /= IV[-1]
 # ida e volta: segundos desde o corte -> posição no trecho. Nas cenas 7 e 8 a imagem anda pra trás no fim, como na referência
 VOLTA = {'c6': PchipInterpolator([0, .10, .20, .35, .47, .52, .57, .63, .7042], [0, .30, .55, .84, .97, 1, .95, .78, .45]),
          'c7': PchipInterpolator([0, .10, .20, .35, .47, .535, .58, .64, .7042], [0, .26, .48, .78, .96, 1, .93, .66, .25])}
-# abertura: o gesto abre, volta de trás pra frente e abre de novo; arranca e freia em pulsos
-ABRE = PchipInterpolator([0, .40, .50, .72, .82, 1.12, 1.26, 1.46, 1.76, 2.06, 2.24, 2.40, 2.52, 3.50, 3.60, 4.45],
-                         [0, .08, .14, .50, .56, .62, .75, .95, 1.0, .95, .74, .50, .42, .16, .20, .55])
+# abertura: um cosseno só, vai (vira em 1,76 s), volta de trás pra frente e recomeça. Sem patamar: patamar = "travadão"
+def ABRE(t): return .5 - .5 * math.cos(math.radians(35 + 145 * t / 1.76))
+def mira(s): return -.108 * (1 - s) ** 3, .100 * (1 - s) ** 2      # o recorte acompanha o rosto
 
 def cena(nome, a):
     q = fonte(nome); s = float(ABRE(a)) if nome == 'abre' else float(VOLTA[nome](a)) if nome in VOLTA else float(np.interp(a / P, U, IV)) if nome != 'vira' else a / .95
@@ -190,9 +190,9 @@ def bruto(t):
     if t < C0:
         o = cena('abre', t)
         if t < HIT:
-            q = quad(1 - (HIT - t) / .10); o = cor('abre', camera('abre', o, 1.03 + .03 * t / HIT)) * (1 - .55 * q)
+            q = quad(1 - (HIT - t) / .10); mx, my = mira(ABRE(t)); o = cor('abre', camera('abre', o, 1.02 + .05 * t / HIT, .5 * math.sin(t * 1.3), mx, my)) * (1 - .55 * q)
         else:
-            e, g, dx, dy, bx, by, luz = mov('hit', t + .001); o = borra(cor('abre', camera('abre', o, e * 1.29, g, dx, dy + .04)) * luz, bx, by)
+            e, g, dx, dy, bx, by, luz = mov('hit', t + .001); o = borra(cor('abre', camera('abre', o, e * 1.29, g, dx + mira(ABRE(t))[0] * 1.2, dy + mira(ABRE(t))[1] * 1.0)) * luz, bx, by)
         f = float(ss((t - 4.00) / .42))
         if f > 0:
             e, g, dx, dy, bx, by, luz = mov('fus', t); b = cor('vira', camera('vira', cena('vira', t - 4.0), e, g, dx, dy)) * (luz if t > 4.6 else max(luz, .9))
