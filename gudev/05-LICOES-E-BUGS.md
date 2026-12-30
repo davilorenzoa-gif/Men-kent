@@ -835,6 +835,11 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 
 ## Produto de cliente em 3D: embalagem real primeiro (30/12/2026)
 O copo da Péçaí foi modelado transparente a partir de fotos de IA, com a foto do copo de verdade já no repo (`sites/pecai/cardapio/img/copo-g.webp`). Antes de modelar, procurar a embalagem real no material do cliente. Foto de frente basta: planificar a estampa e aplicar no cilindro. Trocar o copo melhorou mais que toda a luz nova.
+- **Vários tamanhos do mesmo copo:** medir na foto se a boca é igual. Sendo, uma cobertura só serve pra todos: modelar tudo a partir da borda e mudar só a altura do corpo.
+- **Copo que gira precisa de estampa em volta inteira.** Espelhar a frente deixa o texto ao contrário; repetir a arte com um respiro de folhagem funciona. Avisar que a parte de trás é suposição.
+- **Mexeu em qualquer peça que usa sorteio, os sorteios seguintes mudam:** o morango do close virou pra luz e ficou pálido só porque a granola mudou. Fixar em número a posição e o giro do que aparece de perto.
+- **Mesa escura ficando cinza = reflexo da luz de trás.** Tirar só a mesa do alcance dessa luz (`light_linking` com `EXCLUDE`), sem apagar a luz do produto.
+- **Queda rápida com borrão longo faz copo preto parecer plástico transparente** (as letras e a borda brancas viram risco). Na queda, obturador curto (0,18 em vez de 0,55); no quadro em que o objeto aparece do nada, sem borrão. Conferir quadro a quadro, não só o copo parado.
 
 ### Comida em 3D: olhar como a coisa é cortada e montada (30/12/2026)
 As folhinhas do morango pareciam falsas mesmo com textura boa, porque tinha folha na frente do corte. Fruta cortada ao meio tem o cálice cortado junto: folha só dos lados e atrás. Granola de um formato só parece barro: misturar floco solto, torrão com mel, amêndoa e passa, com tom diferente por pedaço. Trocou a luz? Conferir de novo a cor de tudo (chocolate virou caramelo). Render longo: renderizar primeiro 1 a cada 4 quadros pra ver o movimento cedo; a tarefa em segundo plano para em 2 h, então o script precisa retomar.
