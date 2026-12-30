@@ -19,3 +19,6 @@ Trocar rótulo: `rotulo.png`. Cor da calda: `mat_choc` no `base.py`. Tempos: `F_
 Foto do copo de verdade (frente e cima), tamanho e tampa, vídeo da calda caindo, foto da granola, logo em vetor. As referências usadas são fotos de IA do Davi: **o copo ainda não é o produto real**. Depois: render em 1080 com placa de vídeo (Colab), som real e texto/preço.
 
 Tripo: 4 gerações, só o açaí (`d_acai.glb`) foi usado.
+
+## Luz nova (30/12/2026)
+`antes-depois.jpg` e `realismo-depois.jpg`: só o quadro final, o vídeo ainda é o antigo. Pra renderizar com ela: `REAL=1` antes do comando do passo 4 (`realismo.py`), e `camera_pos.py` em cada quadro.

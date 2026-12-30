@@ -1180,3 +1180,7 @@ O Davi odiou o ghost aos 6,7 s de um vídeo do Gemini. Entregue um prompt pra pe
 ### 29/12/2026 · Gemini por MCP
 Palavras: Gemini, MCP, API do Google, AI Studio, Omni Flash, gemini_ver, gemini_video, assistir YouTube, chave do Gemini, regra anti-ghost.
 O Davi pediu integração com o Gemini. Servidor feito em `gudev/ferramentas/gemini/`, detalhe no `27`. Testado com vídeo e YouTube: funciona. O Davi colou a chave no chat: apagar e criar outra, salvar só no ambiente.
+
+### 30/12/2026 · Chave do Gemini salva e 1º estudo de tutoriais
+Palavras: tutorial, YouTube, realismo, Segredos de rede, antes e depois, luz de produto, kelvin, softbox, copo da Péçaí.
+O Davi salvou a chave (claude.ai/code no navegador > ambiente > Segredos de rede). 3 de 5 tutoriais assistidos; faltam cerveja (Andy M) e stache. Resultado em `gudev/aprendizados/tutoriais-realismo-2026-12-30.md`. Falta o Davi escolher se o filme do copo é refeito com a luz nova.

@@ -98,6 +98,7 @@ else:
             if ant and ant.dot(q)<0: q.negate()
             ant=q.copy(); g.location=l; g.rotation_quaternion=q; g.scale=s; g.keyframe_insert('location',frame=f); g.keyframe_insert('rotation_quaternion',frame=f)
         g.scale=(.62,)*3; linear(g); gs.append(g)
+    if os.environ.get('REAL'): import realismo; realismo.aplica(sc)
     sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=.45; old=None
     for f in range(F0,F1+1,PA):
         out=OUT+'/%04d.png'%f

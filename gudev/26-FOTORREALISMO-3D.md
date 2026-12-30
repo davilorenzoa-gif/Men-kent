@@ -81,3 +81,6 @@ Código: `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/corrida_real.py`. Cu
 - Em velocidade a roda dá mais de uma volta por quadro: ângulo corrido (nunca `% 2π`, nunca quaternion) e `motion_steps` alto. O certo é virar disco prateado, com pinça e carroceria paradas. Aro escuro some; usar prata.
 - Conserto localizado: renderizar só a caixa em volta da peça e colar com borda macia (1 h em vez de 3 h). Conferir que a caixa cobre a peça toda e que **todos** os quadros da montagem receberam.
 - Modelo do Tripo pode ter mancha "acesa" embaixo do carro: pintar o assoalho de preto.
+
+## Produto e comida em estúdio (30/12)
+Receita testada de luz, abertura e acabamento de câmera: `gudev/aprendizados/tutoriais-realismo-2026-12-30.md`. Código: `realismo.py` e `camera_pos.py` em `gudev/videos/pecai-copo-3d/projeto/`.
