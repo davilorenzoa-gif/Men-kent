@@ -49,14 +49,21 @@ def mat_acai():
     m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.15,.35)
     bump(m,[(60,.25),(210,.4)],.012); acai_astra(m,(1.25,)*3,(.15,.010,.060)); return m
 def mat_choc():
-    # calda: marrom-escuro avermelhado, verniz nítido, borda fina que deixa passar luz âmbar, fluxo e microbolhas
-    m=mat('choc',Roughness=.30,Subsurface_Weight=.30,Subsurface_Scale=.045,Specular_IOR_Level=.5,Coat_Weight=1.,Coat_Roughness=.035,Coat_IOR=1.45); nt=m.node_tree; p=nt.nodes['Principled BSDF']; N=nt.nodes.new; L=nt.links.new
-    p.inputs['Subsurface Radius'].default_value=(1,.30,.09)
-    tc=N('ShaderNodeTexCoord'); mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(3.2,3.2,1.1); L(tc.outputs['Object'],mp.inputs[0])
-    n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=2.2; n.inputs['Detail'].default_value=4; n.inputs['Distortion'].default_value=1.6; L(mp.outputs[0],n.inputs[0])
-    cr=N('ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.32; e[1].position=.70; e[0].color=(.088,.0225,.0084,1); e[1].color=(.165,.0460,.0165,1); L(n.outputs[0],cr.inputs[0]); L(cr.outputs[0],p.inputs['Base Color'])
-    g=N('ShaderNodeTexNoise'); g.inputs['Scale'].default_value=4.5; g.inputs['Detail'].default_value=0; L(tc.outputs['Object'],g.inputs[0]) # ondulação larga e lisa: quebra o reflexo sem riscar
-    b=N('ShaderNodeBump'); b.inputs['Strength'].default_value=.45; b.inputs['Distance'].default_value=.03; L(g.outputs[0],b.inputs['Height']); L(b.outputs[0],p.inputs['Normal']); L(b.outputs[0],p.inputs['Coat Normal']); return m
+    # calda de chocolate ao leite, medida na foto da casa (copo-calda.webp): marrom fechado sem laranja, película molhada (reflexo pequeno e nítido), quase sem luz atravessando
+    m=mat('choc',Roughness=.24,Subsurface_Weight=.10,Subsurface_Scale=.02,Specular_IOR_Level=.25,Coat_Weight=1.,Coat_Roughness=.012,Coat_IOR=1.5); nt=m.node_tree; p=nt.nodes['Principled BSDF']; N=nt.nodes.new; L=nt.links.new
+    p.inputs['Subsurface Radius'].default_value=(1,.38,.16)
+    tc=N('ShaderNodeTexCoord'); n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=3.4; n.inputs['Detail'].default_value=3; n.inputs['Distortion'].default_value=1.2; L(tc.outputs['Object'],n.inputs[0])
+    cr=N('ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.35; e[1].position=.70; e[0].color=(*CHOC[0],1); e[1].color=(*CHOC[1],1); L(n.outputs[0],cr.inputs[0]); L(cr.outputs[0],p.inputs['Base Color'])
+    g=N('ShaderNodeTexNoise'); g.inputs['Scale'].default_value=7; g.inputs['Detail'].default_value=1; L(tc.outputs['Object'],g.inputs[0]) # leve ondulação: quebra a borda do reflexo
+    b=N('ShaderNodeBump'); b.inputs['Strength'].default_value=.18; b.inputs['Distance'].default_value=.02; L(g.outputs[0],b.inputs['Height']); L(b.outputs[0],p.inputs['Normal']); L(b.outputs[0],p.inputs['Coat Normal']); return m
+CHOC=((.054,.0172,.0076),(.104,.0360,.0160))
+def luz_choc(sc,forca=1.):
+    # caixas de luz que só o chocolate enxerga: é o que dá o risco branco nítido de calda molhada
+    c=bpy.data.collections.new('brilho')
+    for n,loc,al,en,sx,sy in (('faixaE',(-1.7,-2.6,2.5),(0,0,1.45),27,.20,1.7),('faixaD',(2.3,-1.7,2.2),(0,0,1.4),14,.14,1.5),('teto',(.3,-.6,4.2),(0,0,1.4),30,1.0,.26)):
+        l=bpy.data.lights.new(n,'AREA'); l.shape='RECTANGLE'; l.size=sx; l.size_y=sy; l.energy=en*forca; l.color=(1,.96,.92)
+        o=bpy.data.objects.new(n,l); sc.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(al)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=False; o.light_linking.receiver_collection=c
+    return c
 def cor_choc(m,c):
     p=m.node_tree.nodes['Principled BSDF']; [m.node_tree.links.remove(l) for l in list(p.inputs['Base Color'].links)]; p.inputs['Base Color'].default_value=(*c,1)
 def sombra_clara(m,cor):

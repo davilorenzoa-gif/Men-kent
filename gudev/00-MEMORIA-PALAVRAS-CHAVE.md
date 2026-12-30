@@ -1187,6 +1187,8 @@ O Davi salvou a chave (claude.ai/code no navegador > ambiente > Segredos de rede
 
 **Copo da Péçaí, no mesmo dia (30/12):** "tá como se fosse transparente". Trocado pelo copo G de papel estampado do cardápio. Palavras: copo de papel, não é só açaí, estampa planificada, embalagem real. Filme refeito no mesmo dia com folhinhas do morango e granola novas (palavras: cálice, sépala, floco de aveia, torrão); falta ele aprovar.
 **Comercial da Coreia com os copos P, M e G (30/12):** "troca esse copo pelo modelo que você tem de médio grande e pequeno". Os três copos de papel do cardápio em 3D, um tamanho por corte. Palavras: copo P, copo M, copo G, pequeno médio grande, estampa repetida, v3. Falta ele aprovar.
+
+**Chocolate do comercial da Coreia, v4 (30/12):** "dá um jeito nesse chocolate". Coroa e fita trocadas por simulação de fluido; calda e cor pela foto real da casa. Palavras: respingo, splash, coroa de chocolate, Mantaflow, simulação de líquido, calda molhada, fio de calda. Falta ele aprovar.
 **Som do copo da Péçaí (30/12):** foley de comida com gravação real. Palavras: granola crocante, massa de pão, cereal, calda. Falta o Davi ouvir.
 
 ### 30/12/2026 · Dois vídeos de ferramenta (cpp-3d-styles e Lupa)
