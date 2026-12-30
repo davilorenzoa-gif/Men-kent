@@ -22,3 +22,8 @@ Tripo: 4 gerações, só o açaí (`d_acai.glb`) foi usado.
 
 ## Luz nova (30/12/2026)
 `antes-depois.jpg` e `realismo-depois.jpg`: só o quadro final, o vídeo ainda é o antigo. Pra renderizar com ela: `REAL=1` antes do comando do passo 4 (`realismo.py`), e `camera_pos.py` em cada quadro.
+
+## Copo de verdade (30/12/2026, versão que vale)
+O Davi: "o maior problema é o copo, tá como se fosse transparente". O transparente era invenção das fotos de IA. Agora é o **copo G de papel "não é só açaí"**, do cardápio (`copo-real.jpg`, comparação em `copo-antes-depois.jpg`). `estampa.py` planifica a foto (`foto-copo-g.jpg`, `copo-g.webp` ampliado 4x); `copo_papel()` no `base.py` faz papel, borda enrolada e fundo.
+Mudou o formato do copo: **refazer `sdf.py` e `goo.py` antes de renderizar**. Render com `REAL=1`. O vídeo `pecai-3d.mp4` ainda é o antigo.
+Pra gráfica ou close: pedir a arte do copo em PDF (o @ pequeno embaixo veio da foto e está borrado).

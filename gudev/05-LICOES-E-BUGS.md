@@ -832,3 +832,6 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 - **Jato de líquido com gominhos** = bolinhas ou cápsulas somadas. Fazer como tubo contínuo que afina até a ponta e só depois juntar com a massa.
 - **Julgar cor de comida já com o tratamento final** do vídeo: no render cru o chocolate parece mais laranja.
 - **Vermelho saindo laranja no MP4 = padrão de cor trocado na gravação.** Mandar RGB cru pro ffmpeg com `-colorspace bt709` só etiqueta, não converte (ele usa bt601). Pôr sempre `-vf scale=out_color_matrix=bt709:out_range=tv` e comparar um quadro tirado do MP4 com o PNG original. Vídeo já pronto se conserta sem renderizar nem perder qualidade: `ffmpeg -i v.mp4 -c copy -bsf:v h264_metadata=matrix_coefficients=6 novo.mp4`. Gravados do mesmo jeito errado, conferir antes de repostar: Beyond Digital (1 a 3), Cidade Invisível, Mãe Solteira e Porta Aberta.
+
+## Produto de cliente em 3D: embalagem real primeiro (30/12/2026)
+O copo da Péçaí foi modelado transparente a partir de fotos de IA, com a foto do copo de verdade já no repo (`sites/pecai/cardapio/img/copo-g.webp`). Antes de modelar, procurar a embalagem real no material do cliente. Foto de frente basta: planificar a estampa e aplicar no cilindro. Trocar o copo melhorou mais que toda a luz nova.

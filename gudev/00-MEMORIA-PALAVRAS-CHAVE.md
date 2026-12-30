@@ -1184,3 +1184,5 @@ O Davi pediu integração com o Gemini. Servidor feito em `gudev/ferramentas/gem
 ### 30/12/2026 · Chave do Gemini salva e 1º estudo de tutoriais
 Palavras: tutorial, YouTube, realismo, Segredos de rede, antes e depois, luz de produto, kelvin, softbox, copo da Péçaí.
 O Davi salvou a chave (claude.ai/code no navegador > ambiente > Segredos de rede). 3 de 5 tutoriais assistidos; faltam cerveja (Andy M) e stache. Resultado em `gudev/aprendizados/tutoriais-realismo-2026-12-30.md`. Falta o Davi escolher se o filme do copo é refeito com a luz nova.
+
+**Copo da Péçaí, no mesmo dia (30/12):** "tá como se fosse transparente". Trocado pelo copo G de papel estampado do cardápio. Palavras: copo de papel, não é só açaí, estampa planificada, embalagem real. Falta ele aprovar e o filme ser refeito; o comercial da Coreia ainda usa o copo antigo.

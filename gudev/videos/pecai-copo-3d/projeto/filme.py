@@ -10,7 +10,7 @@ def linear(o):
     for c in o.animation_data.action.fcurves:
         for k in c.keyframe_points: k.interpolation='LINEAR'
 def monta(w,h,s):
-    sc=cena(w,h,s); copo(); recheio(); ms=mats_granola(); enterrados(ms); t=topo_pronto(); P=dict(t=t)
+    sc=cena(w,h,s); copo_papel(); recheio(); ms=mats_granola(); t=topo_pronto(); P=dict(t=t)
     for k,o in dict(m1=morango('m1',True,1),m2=morango('m2',False,2),b1=banana('b1'),b2=banana('b2',3)).items(): poe(o,k); P[k]=o
     return sc,ms,P
 def anima(P):
@@ -95,6 +95,8 @@ else:
         g.rotation_mode='QUATERNION'; ant=None
         for f in range(F_GRA-1,min(N,F_GRA+93)+1):
             M=Matrix(tr[str(i)][min(93,max(0,f-F_GRA))]); l,q,s=M.decompose()
+            fz=tr[str(i)][-1]; rr=math.hypot(fz[0][3],fz[1][3])
+            if fz[2][3]<.3 and rr<RB+.17: l.x*=(RB+.17)/rr; l.y*=(RB+.17)/rr  # copo novo é mais largo embaixo
             if ant and ant.dot(q)<0: q.negate()
             ant=q.copy(); g.location=l; g.rotation_quaternion=q; g.scale=s; g.keyframe_insert('location',frame=f); g.keyframe_insert('rotation_quaternion',frame=f)
         g.scale=(.62,)*3; linear(g); gs.append(g)
