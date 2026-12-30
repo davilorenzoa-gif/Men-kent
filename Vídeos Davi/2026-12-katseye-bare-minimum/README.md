@@ -20,8 +20,11 @@ Fontes: scenepacks do @caranthirs no TikTok, `tiktok.com/@caranthirs/video/<id>`
 ## Versão 3: só a abertura mudou
 O Davi achou o começo da 2 "meio travadão" e pediu "um reverse mais suave". Medido: eram 11 quadros reais esticados em 3,5 s e uma curva com patamares (velocidade de 10 a 0,1 e de volta). Agora: `k2` 10,32 a 12,03 s (42 quadros reais, câmera chegando e braços mexendo) e **um cosseno só** (`ABRE`), que vira em 1,76 s; o recorte acompanha o rosto (`mira`). 0 quadros repetidos.
 
-## Versões 4 e 5 (a 5 é a principal): volta mais lenta
+## Versões 4 e 5 : volta mais lenta
 "Tá muito rápido o reverse, deixa um pouquinho mais lento." Pico da velocidade ~29% menor pela curva. Na 5 ele pediu "só mais um pouquinho lento": `RITMO` 65 → 54, vira em 1,45 s. Ajuste numa linha só do `edit.py`: `VIRA, RITMO, CURSO` (menor `RITMO` = mais lento). A virada parava 6 quadros porque a interpolação grudava no quadro real, e o clipe tinha passos desiguais: resolvido com `passo_igual`. Só a abertura precisa ser renderizada de novo (quadros 0 a 383).
+
+## Versão 6 (principal): os reverses de dentro do bloco
+O Davi esclareceu: o reverse rápido demais era o das **cenas do meio** ("vai muito rápido e volta muito rápido"; quer "mais suave, mais clean"), não o da abertura. Nas 8 cenas: trecho de clipe mais curto (câmera lenta), velocidade quase constante, vai e volta da câmera a 55% do medido no Neymar (`SUAVE`) e sem quina, avanço leve constante pra nunca parar. As cenas 7 e 8, com reverse de verdade, usam um cosseno só (`ida_volta`). Pico de velocidade da 7: 5,0 → 1,8; da 8: 4,6 → 0,9. Cortes, textos, cor e abertura (a da 5) iguais.
 
 ## Refazer
 `K=<pasta fora do repo>` com `src/<nome>.mp4` e `ref/ref.wav` (som da referência). `python3 edit.py folha 4.8 7.2 0.033 folha.jpg` pra olhar, `python3 edit.py render saida.mp4`. Trocar cena = linha em `CENAS`.
