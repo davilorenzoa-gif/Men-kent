@@ -46,11 +46,11 @@ if A[0]=='prepara':
     from mathutils import Matrix
     from mathutils.kdtree import KDTree
     ob2=bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); b2=bmesh.new(); b2.from_mesh(ob2); BV=BVHTree.FromBMesh(b2)
-    rnd=random.Random(11); R2=random.Random(21); T0=json.load(open(D+'/granola0.json')); mesa=[k for k in T0 if T0[k][-1][2][3]<.3 and abs(T0[k][-1][0][3])<.95][:9]; print('mesa',len(mesa)); caidos=[]; tr={}; fora=0
-    for i in range(58):
-        g=granola('gr%d'%i,ms,300+i,rnd.choice((1,2,3,4,5))); rnd.uniform(0,1); rnd.random(); rnd.uniform(0,1); [rnd.uniform(0,6) for _ in range(3)]
+    R2=random.Random(21); T0=json.load(open(D+'/granola0.json')); mesa=[k for k in T0 if T0[k][-1][2][3]<.3 and abs(T0[k][-1][0][3])<.95][:9]; print('mesa',len(mesa)); caidos=[]; tr={}; fora=0
+    for i in range(NG):
+        g=granola('gr%d'%i,ms,300+i,tam(i))
         if str(i) in mesa: tr[i]=T0[str(i)]; continue
-        VS=[v.co*.62 for v in g.data.vertices][::9]; f0=int(i/58*40); e0=[R2.uniform(0,6) for _ in range(3)]; w=[R2.uniform(-.09,.09) for _ in range(3)]; dx=R2.uniform(-.0015,.0015); ks=None; t=[]; z0=2.42
+        VS=[v.co*.62 for v in g.data.vertices]; VS=VS[::max(1,len(VS)//(260+60*tam(i)))]; f0=int(i/NG*44); e0=[R2.uniform(0,6) for _ in range(3)]; w=[R2.uniform(-.09,.09) for _ in range(3)]; dx=R2.uniform(-.0015,.0015); ks=None; t=[]; z0=2.42
         if caidos:
             ks=KDTree(len(caidos)); [ks.insert(v,n) for n,v in enumerate(caidos)]; ks.balance()
         def pose(q): return Matrix.Translation((a+dx*q,c,z0-.045*q-.5*G*q*q))@Euler([e0[x]+w[x]*q for x in range(3)]).to_matrix().to_4x4()
@@ -64,13 +64,13 @@ if A[0]=='prepara':
                 if n>=4: return True
             return False
         for tent in range(40):
-            a=R2.uniform(-.36,.36); c=R2.uniform(-.42,-.08); q=8.; cont=None
+            a=R2.uniform(-.36,.36); c=R2.uniform(-.44,.0); q=8.; cont=None
             while q<34:
                 M=pose(q)
                 if M.translation.z<1.95 and toca(M): cont=q; break
                 q+=.4
             if cont is None: continue
-            zc=pose(cont).translation.z; perto=sum(1 for v in caidos[::20] if (v-pose(cont).translation).length<.10)
+            zc=pose(cont).translation.z; perto=sum(1 for v in caidos[::14] if (v-pose(cont).translation).length<.10)
             if zc<1.63 and zc>1.2 and perto<9: break
         if cont is None: fora+=1; cont=60
         Mf=pose(cont); 
@@ -85,13 +85,10 @@ if A[0]=='prepara':
     json.dump(tr,open(D+'/granola.json','w')); print('FICOU',sum(1 for v in tr.values() if v[-1][2][3]>1.1))
 else:
     F0,F1,PA,S=map(int,A[1:5]); W=int(A[5]) if len(A)>5 else 540; OUT=D+'/'+(A[6] if len(A)>6 else 'q'); os.makedirs(OUT,exist_ok=True)
-    sc,ms,P=monta(W,W*16//9,S); anima(P); m=mat_choc(); tr=json.load(open(D+'/granola.json')); rnd=random.Random(11); from mathutils import Matrix
-    for i in range(58):
-        n=rnd.choice((1,2,3,4,5)); [rnd.random() for _ in range(6)]
-        pass
-    rnd=random.Random(11); gs=[]
-    for i in range(58):
-        g=granola('gr%d'%i,ms,300+i,rnd.choice((1,2,3,4,5))); rnd.uniform(0,1); rnd.random(); rnd.uniform(0,1); [rnd.uniform(0,6) for _ in range(3)]
+    sc,ms,P=monta(W,W*16//9,S); anima(P); m=mat_choc(); tr=json.load(open(D+'/granola.json')); from mathutils import Matrix
+    gs=[]
+    for i in range(NG):
+        g=granola('gr%d'%i,ms,300+i,tam(i))
         g.rotation_mode='QUATERNION'; ant=None
         for f in range(F_GRA-1,min(N,F_GRA+93)+1):
             M=Matrix(tr[str(i)][min(93,max(0,f-F_GRA))]); l,q,s=M.decompose()

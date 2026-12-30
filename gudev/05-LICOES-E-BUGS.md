@@ -835,3 +835,6 @@ O modelo era bom; o falso era a foto. O que resolveu, em ordem de impacto: (1) *
 
 ## Produto de cliente em 3D: embalagem real primeiro (30/12/2026)
 O copo da Péçaí foi modelado transparente a partir de fotos de IA, com a foto do copo de verdade já no repo (`sites/pecai/cardapio/img/copo-g.webp`). Antes de modelar, procurar a embalagem real no material do cliente. Foto de frente basta: planificar a estampa e aplicar no cilindro. Trocar o copo melhorou mais que toda a luz nova.
+
+### Comida em 3D: olhar como a coisa é cortada e montada (30/12/2026)
+As folhinhas do morango pareciam falsas mesmo com textura boa, porque tinha folha na frente do corte. Fruta cortada ao meio tem o cálice cortado junto: folha só dos lados e atrás. Granola de um formato só parece barro: misturar floco solto, torrão com mel, amêndoa e passa, com tom diferente por pedaço. Trocou a luz? Conferir de novo a cor de tudo (chocolate virou caramelo). Render longo: renderizar primeiro 1 a cada 4 quadros pra ver o movimento cedo; a tarefa em segundo plano para em 2 h, então o script precisa retomar.

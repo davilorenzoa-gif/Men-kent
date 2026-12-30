@@ -31,14 +31,34 @@ def bump(m,escalas,dist,nome='Normal'):
         if prev: nt.links.new(prev.outputs[0],b.inputs['Normal'])
         prev=b
     nt.links.new(prev.outputs[0],p.inputs[nome])
+ACAI_MEDIA=(.0945,.0138,.0317) # cor média linear de tx_acai.png
+def acai_astra(m,esc,cor):
+    # textura do Astra repetida nos 3 lados (caixa com transição), na cor do açaí da marca; claro/escuro vira relevo
+    nt=m.node_tree; p=nt.nodes['Principled BSDF']; N=nt.nodes.new; L=nt.links.new
+    tc=N('ShaderNodeTexCoord')
+    mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=esc; L(tc.outputs['Object'],mp.inputs[0])
+    t=N('ShaderNodeTexImage'); t.image=bpy.data.images.load(D+'/../../pecai-coreia/texturas-astra/tx_acai.jpg',check_existing=True); t.projection='BOX'; t.projection_blend=.35; L(mp.outputs[0],t.inputs[0])
+    mu=N('ShaderNodeVectorMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=[c/k for c,k in zip(cor,ACAI_MEDIA)]; L(t.outputs[0],mu.inputs[0]); L(mu.outputs[0],p.inputs['Base Color'])
+    b=N('ShaderNodeBump'); b.inputs['Strength'].default_value=.55; b.inputs['Distance'].default_value=.012; bw=N('ShaderNodeRGBToBW'); L(mu.outputs[0],bw.inputs[0]); mm=N('ShaderNodeMath'); mm.operation='MULTIPLY'; mm.inputs[1].default_value=18; L(bw.outputs[0],mm.inputs[0]); L(mm.outputs[0],b.inputs['Height'])
+    ant=p.inputs['Normal'].links; 
+    if ant: L(ant[0].from_socket,b.inputs['Normal'])
+    L(b.outputs[0],p.inputs['Normal'])
 def mat_acai():
     # creme gelado: difuso escuro + SSS curto + cristais de gelo na aspereza
-    m=mat('acai',Base_Color=(.13,.008,.055),Roughness=.42,Subsurface_Weight=.25,Subsurface_Scale=.03,Specular_IOR_Level=.5,Coat_Weight=.4,Coat_Roughness=.13)
+    m=mat('acai',Base_Color=(.13,.008,.055),Roughness=.42,Subsurface_Weight=.25,Subsurface_Scale=.03,Specular_IOR_Level=.28,Coat_Weight=.38,Coat_Roughness=.12)
     m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.15,.35)
-    bump(m,[(14,.35),(60,.45),(210,.5)],.012); return m
+    bump(m,[(60,.25),(210,.4)],.012); acai_astra(m,(1.25,)*3,(.070,.0040,.030)); return m
 def mat_choc():
-    m=mat('choc',Base_Color=(.105,.027,.011),Roughness=.17,Subsurface_Weight=.12,Subsurface_Scale=.02,Specular_IOR_Level=.55,Coat_Weight=.35,Coat_Roughness=.06)
-    m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(1,.4,.2); return m
+    # calda: marrom-escuro avermelhado, verniz nítido, borda fina que deixa passar luz âmbar, fluxo e microbolhas
+    m=mat('choc',Roughness=.30,Subsurface_Weight=.30,Subsurface_Scale=.045,Specular_IOR_Level=.5,Coat_Weight=.7,Coat_Roughness=.05,Coat_IOR=1.45); nt=m.node_tree; p=nt.nodes['Principled BSDF']; N=nt.nodes.new; L=nt.links.new
+    p.inputs['Subsurface Radius'].default_value=(1,.30,.09)
+    tc=N('ShaderNodeTexCoord'); mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(3.2,3.2,1.1); L(tc.outputs['Object'],mp.inputs[0])
+    n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=2.2; n.inputs['Detail'].default_value=4; n.inputs['Distortion'].default_value=1.6; L(mp.outputs[0],n.inputs[0])
+    cr=N('ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.32; e[1].position=.70; e[0].color=(.050,.0125,.0050,1); e[1].color=(.092,.0245,.0095,1); L(n.outputs[0],cr.inputs[0]); L(cr.outputs[0],p.inputs['Base Color'])
+    g=N('ShaderNodeTexNoise'); g.inputs['Scale'].default_value=4.5; g.inputs['Detail'].default_value=0; L(tc.outputs['Object'],g.inputs[0]) # ondulação larga e lisa: quebra o reflexo sem riscar
+    b=N('ShaderNodeBump'); b.inputs['Strength'].default_value=.45; b.inputs['Distance'].default_value=.03; L(g.outputs[0],b.inputs['Height']); L(b.outputs[0],p.inputs['Normal']); L(b.outputs[0],p.inputs['Coat Normal']); return m
+def cor_choc(m,c):
+    p=m.node_tree.nodes['Principled BSDF']; [m.node_tree.links.remove(l) for l in list(p.inputs['Base Color'].links)]; p.inputs['Base Color'].default_value=(*c,1)
 def sombra_clara(m,cor):
     # raio de sombra atravessa o vidro (senão o recheio fica preto sem cáustica)
     nt=m.node_tree; out=nt.nodes['Material Output']; p=nt.nodes['Principled BSDF']; lp=nt.nodes.new('ShaderNodeLightPath'); mx=nt.nodes.new('ShaderNodeMixShader'); tr=nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(*cor,1)
@@ -49,7 +69,7 @@ def mat_plast():
 def cena(w=540,h=960,samp=32):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
     r=sc.render; r.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=samp; c.use_denoising=True; c.use_adaptive_sampling=True; c.adaptive_threshold=.03
-    c.max_bounces=12; c.transmission_bounces=10; c.glossy_bounces=5; c.diffuse_bounces=3; c.transparent_max_bounces=12; c.caustics_refractive=False; c.caustics_reflective=False; c.sample_clamp_indirect=4
+    c.max_bounces=5; c.transmission_bounces=2; c.glossy_bounces=3; c.diffuse_bounces=3; c.transparent_max_bounces=4; c.caustics_refractive=False; c.caustics_reflective=False; c.sample_clamp_indirect=4
     r.resolution_x,r.resolution_y=w,h; r.fps=24; r.use_persistent_data=True; sc.frame_start,sc.frame_end=1,240
     sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Punchy'; sc.view_settings.exposure=.75
     wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; nt=wd.node_tree; bg=nt.nodes['Background']
@@ -119,7 +139,7 @@ def recheio():
     ma=mat_acai(); ma.name='acai_copo'; mc=mat_choc(); mc.name='choc_copo'; g=.020
     for m in (ma,mc):
         p=m.node_tree.nodes['Principled BSDF']; p.inputs['Coat Weight'].default_value=0; p.inputs['Specular IOR Level'].default_value=.2; p.inputs['Roughness'].default_value=.6
-    mc.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.20,.06,.022,1); mc.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.5; mc.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.28
+    cor_choc(mc,(.14,.040,.015)); mc.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.5; mc.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.28
     perf=[(0,.045)]+[(raio(z)-g,z) for z in [.045+(ZC-.045)*i/150 for i in range(151)]]+[((raio(ZC)-g)*(1-i/40),ZC+.02*math.sin(i/40*3)) for i in range(1,41)]
     o=torno('recheio',perf,320,ma); o.data.materials.append(mc)
     for v in o.data.vertices:
