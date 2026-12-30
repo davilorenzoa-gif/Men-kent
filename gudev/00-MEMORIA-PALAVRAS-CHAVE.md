@@ -1187,3 +1187,8 @@ O Davi salvou a chave (claude.ai/code no navegador > ambiente > Segredos de rede
 
 **Copo da Péçaí, no mesmo dia (30/12):** "tá como se fosse transparente". Trocado pelo copo G de papel estampado do cardápio. Palavras: copo de papel, não é só açaí, estampa planificada, embalagem real. Filme refeito no mesmo dia com folhinhas do morango e granola novas (palavras: cálice, sépala, floco de aveia, torrão); falta ele aprovar; o comercial da Coreia ainda usa o copo antigo.
 **Som do copo da Péçaí (30/12):** foley de comida com gravação real. Palavras: granola crocante, massa de pão, cereal, calda. Falta o Davi ouvir.
+
+### 30/12/2026 · Dois vídeos de ferramenta (cpp-3d-styles e Lupa)
+Palavras: cpp-3d-styles, petergpt, 630 estilos, C++, code-to-video-cpp, monstro no lago, Lupa, lupa.art, foto em 3D, Civic, @tetra.ia.
+- **cpp-3d-styles** (`github.com/petergpt/cpp-3d-styles`): o vídeo diz que são 630 estilos de filme em C++ com skill, sem IA de vídeo. **Só visto pelo vídeo:** repo não aberto, licença e código não conferidos. Vale testar em filme estilizado da GuDev.
+- **Lupa** (`lupa.art`, MCP `https://mcp.lupa.art/mcp`): foto vira 3D, 115 tokens por objeto; teste grátis com marca d'água; planos com 2.500, 6.000 e 22.000+ tokens/mês (a página mostra valores em dólar e em euro, conferir). **Não assinar:** o Tripo já faz isso.
