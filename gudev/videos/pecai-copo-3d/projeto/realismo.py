@@ -16,7 +16,7 @@ def aplica(sc):
     # refletindo no plástico, e quase nada enchendo do lado direito (sombra de verdade)
     muda('chave', (-2.6, -.9, 2.7), (0, 0, 1.2), 95, 4800, .7, 1.0, 80)
     muda('contraE', (-1.7, 1.5, 1.4), (0, 0, 1.0), 22, 5600, .30, 2.6, 70)
-    muda('contraD', (1.8, 1.3, 1.4), (0, 0, 1.0), 34, 6500, .30, 2.6, 70)
+    muda('contraD', (1.8, 1.3, 1.4), (0, 0, 1.0), 17, 6000, .30, 2.6, 70)
     muda('enche', (1.9, -2.6, 1.3), (0, 0, .8), 9, 5600, .28, 2.6, 90)
     ob['clarao'].data.energy = 110; ob['clarao'].data.color = (1, .22, .75); ob['clarao'].data.size = ob['clarao'].data.size_y = 1.4
     sc.world.node_tree.nodes['Background'].inputs[1].default_value = .16
@@ -31,12 +31,12 @@ def aplica(sc):
     sc.camera.data.dof.aperture_fstop = .56; sc.camera.data.dof.aperture_blades = 9
     sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .1
     # comida: açaí mais escuro e frutas com a cor cheia (a textura do morango estava lavada)
-    for n in ('acai', 'acai_copo'):
+    for n in ():
         bpy.data.materials[n].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.085, .006, .036, 1)
     for m in bpy.data.materials:
         if not m.use_nodes: continue
         nt = m.node_tree
         for t in [x for x in nt.nodes if x.type == 'TEX_IMAGE' and x.image and x.image.name.startswith(('tx_morango', 'tx_banana'))]:
-            g = nt.nodes.new('ShaderNodeGamma'); g.inputs[1].default_value = 1.35 if 'morango' in t.image.name else 1.0
+            g = nt.nodes.new('ShaderNodeGamma'); g.inputs[1].default_value = 1.0
             alvo = [l.to_socket for l in t.outputs[0].links]; nt.links.new(t.outputs[0], g.inputs[0])
             for a in alvo: nt.links.new(g.outputs[0], a)
