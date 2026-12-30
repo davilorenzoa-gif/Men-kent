@@ -59,8 +59,9 @@ def fluxo(nome, i):
 def quadro(nome, x1000):
     """quadro fracionado: fluxo óptico nos dois sentidos; onde os dois discordam, fica o quadro real mais perto"""
     q = fonte(nome); x = min(max(x1000 / 1000, 0), len(q) - 1.001); i = int(x); f = x - i
-    if f < .04: return q[i]
-    if f > .96: return q[i + 1]
+    g = .002 if nome == 'abre' else .04                 # na abertura não gruda no quadro real: grudar parava a imagem na virada
+    if f < g: return q[i]
+    if f > 1 - g: return q[i + 1]
     ab, ba = fluxo(nome, i); l = q[i].shape[0]
     gx, gy = np.meshgrid(np.arange(l, dtype=np.float32), np.arange(l, dtype=np.float32))
     A = cv2.remap(q[i], gx - f * ab[..., 0], gy - f * ab[..., 1], 1, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
@@ -74,12 +75,20 @@ IV = np.concatenate([[0], np.cumsum((V[1:] + V[:-1]) / 2)]); IV /= IV[-1]
 # ida e volta: segundos desde o corte -> posição no trecho. Nas cenas 7 e 8 a imagem anda pra trás no fim, como na referência
 VOLTA = {'c6': PchipInterpolator([0, .10, .20, .35, .47, .52, .57, .63, .7042], [0, .30, .55, .84, .97, 1, .95, .78, .45]),
          'c7': PchipInterpolator([0, .10, .20, .35, .47, .535, .58, .64, .7042], [0, .26, .48, .78, .96, 1, .93, .66, .25])}
-# abertura: um cosseno só, vai (vira em 1,76 s), volta de trás pra frente e recomeça. Sem patamar: patamar = "travadão"
-def ABRE(t): return .5 - .5 * math.cos(math.radians(35 + 145 * t / 1.76))
+# abertura: um cosseno só, vai, vira e volta de trás pra frente. Sem patamar: patamar = "travadão"
+VIRA, RITMO, CURSO = 1.60, 65, .90   # quando vira (s), velocidade (graus/s; menor = volta mais lenta), quanto do clipe percorre
+def ABRE(t): return 1 - CURSO * (.5 - .5 * math.cos(math.radians(min(180, RITMO * abs(t - VIRA)))))
 def mira(s): return -.108 * (1 - s) ** 3, .100 * (1 - s) ** 2      # o recorte acompanha o rosto
 
+@functools.lru_cache(None)
+def passo_igual(nome):
+    """o clipe tem passos desiguais entre quadros: distribui pelo movimento real, não pelo número do quadro"""
+    q = [cv2.resize(x, (216, 216), interpolation=cv2.INTER_AREA).astype(np.float32) for x in fonte(nome)]
+    d = np.array([np.abs(a - b).mean() for a, b in zip(q, q[1:])]); base = cv2.GaussianBlur(d[None].astype(np.float32), (0, 0), 4)[0]
+    w = np.concatenate([[0], np.cumsum(d / base)]); return w / w[-1], np.linspace(0, 1, len(q))
+
 def cena(nome, a):
-    q = fonte(nome); s = float(ABRE(a)) if nome == 'abre' else float(VOLTA[nome](a)) if nome in VOLTA else float(np.interp(a / P, U, IV)) if nome != 'vira' else a / .95
+    q = fonte(nome); s = float(np.interp(ABRE(a), *passo_igual(nome))) if nome == 'abre' else float(VOLTA[nome](a)) if nome in VOLTA else float(np.interp(a / P, U, IV)) if nome != 'vira' else a / .95
     return quadro(nome, int(round(np.clip(s, 0, 1) * (len(q) - 1.01) * 1000)))
 
 @functools.lru_cache(None)
@@ -190,7 +199,7 @@ def bruto(t):
     if t < C0:
         o = cena('abre', t)
         if t < HIT:
-            q = quad(1 - (HIT - t) / .10); mx, my = mira(ABRE(t)); o = cor('abre', camera('abre', o, 1.02 + .05 * t / HIT, .5 * math.sin(t * 1.3), mx, my)) * (1 - .55 * q)
+            q = quad(1 - (HIT - t) / .10); mx, my = mira(ABRE(t)); o = cor('abre', camera('abre', o, 1.02 + .05 * t / HIT, 1.1 * math.sin((t - VIRA) * 1.1), mx, my)) * (1 - .55 * q)
         else:
             e, g, dx, dy, bx, by, luz = mov('hit', t + .001); o = borra(cor('abre', camera('abre', o, e * 1.29, g, dx + mira(ABRE(t))[0] * 1.2, dy + mira(ABRE(t))[1] * 1.0)) * luz, bx, by)
         f = float(ss((t - 4.00) / .42))
