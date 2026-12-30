@@ -1185,7 +1185,8 @@ O Davi pediu integração com o Gemini. Servidor feito em `gudev/ferramentas/gem
 Palavras: tutorial, YouTube, realismo, Segredos de rede, antes e depois, luz de produto, kelvin, softbox, copo da Péçaí.
 O Davi salvou a chave (claude.ai/code no navegador > ambiente > Segredos de rede). 3 de 5 tutoriais assistidos; faltam cerveja (Andy M) e stache. Resultado em `gudev/aprendizados/tutoriais-realismo-2026-12-30.md`. Falta o Davi escolher se o filme do copo é refeito com a luz nova.
 
-**Copo da Péçaí, no mesmo dia (30/12):** "tá como se fosse transparente". Trocado pelo copo G de papel estampado do cardápio. Palavras: copo de papel, não é só açaí, estampa planificada, embalagem real. Filme refeito no mesmo dia com folhinhas do morango e granola novas (palavras: cálice, sépala, floco de aveia, torrão); falta ele aprovar; o comercial da Coreia ainda usa o copo antigo.
+**Copo da Péçaí, no mesmo dia (30/12):** "tá como se fosse transparente". Trocado pelo copo G de papel estampado do cardápio. Palavras: copo de papel, não é só açaí, estampa planificada, embalagem real. Filme refeito no mesmo dia com folhinhas do morango e granola novas (palavras: cálice, sépala, floco de aveia, torrão); falta ele aprovar.
+**Comercial da Coreia com os copos P, M e G (30/12):** "troca esse copo pelo modelo que você tem de médio grande e pequeno". Os três copos de papel do cardápio em 3D, um tamanho por corte. Palavras: copo P, copo M, copo G, pequeno médio grande, estampa repetida, v3. Falta ele aprovar.
 **Som do copo da Péçaí (30/12):** foley de comida com gravação real. Palavras: granola crocante, massa de pão, cereal, calda. Falta o Davi ouvir.
 
 ### 30/12/2026 · Dois vídeos de ferramenta (cpp-3d-styles e Lupa)
