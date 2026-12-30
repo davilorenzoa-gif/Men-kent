@@ -27,11 +27,13 @@ for m in ms: # tostado claro nesta luz
         if n.type=='MAP_RANGE': n.inputs['To Min'].default_value=.95; n.inputs['To Max'].default_value=1.9
 bpy.data.materials['fundo'].node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.07
 for n in('contraE','contraD'): bpy.data.objects[n].data.energy*=.55 # senão vira contorno branco em volta do copo
-ex=bpy.data.collections.new('sem_chao'); ex.objects.link(bpy.data.objects['fundo']); ex.collection_objects[0].light_linking.link_state='EXCLUDE'
+ex=SEMC=bpy.data.collections.new('sem_chao'); ex.objects.link(bpy.data.objects['fundo']); ex.collection_objects[0].light_linking.link_state='EXCLUDE'
 for n in('contraE','contraD'): bpy.data.objects[n].light_linking.receiver_collection=ex # o reflexo delas deixava a mesa cinza
 COPO={k:[filho(o) for o in copo_papel(k)] for k in 'PMG'}; TP=filho(tampo())
-T=filho(topo_pronto()); mc=mat_choc()
-CALS={k:filho(liquido(D+'/calda_%s.npz'%k,mc)) for k in 'PMG'}; CAL=CALS['G']; FR={}
+T=filho(topo_pronto()); mc=mat_choc(); BR=luz_choc(sc,.6 if PL=='A' else 1.)
+if PL=='A': mc.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.12; mc.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=.34 # de perto a luz principal cobre a calda de cinza
+def choc(arq): o=liquido(arq,mc); BR.objects.link(o); return o
+CALS={k:filho(choc(D+'/calda_%s.npz'%k)) for k in 'PMG'}; CAL=CALS['G']; FR={}
 TAMANHO=dict(C1='P',C2='M').get(PL,'G'); DZ=OFF[TAMANHO] # quanto o copo menor desce pra ficar no chão
 for k in 'PMG':
     for o in COPO[k]+[CALS[k]]: o.hide_render=k!=TAMANHO
@@ -91,7 +93,7 @@ FILA=[('P',-.78,-.38),('M',.02,.02),('G',.82,.42)] # P na frente: a letra de cad
 if PL=='A':
     fundo(ROXO); some(CAL); some(TP); EXR=[[3.265, 2.22, 3.624], [0.393, 0.079, 5.025], [1.406, 5.974, 2.822], [2.858, 3.834, 0.904], [5.208, 3.139, 4.448], [0.384, 4.549, 3.547]]
     DRV=[((0.933, -0.601, 0.787), 0.515), ((-0.07, -0.554, 0.659), 3.693), ((0.284, 0.523, 0.743), 2.076), ((0.206, -0.109, -0.778), 5.012), ((0.189, 0.63, -0.588), 3.235), ((-0.072, 0.456, -0.846), 2.077), ((-0.031, -0.857, 0.105), 4.412), ((-0.154, 0.297, 0.212), 1.285), ((-0.299, 0.991, -0.33), 2.585), ((-0.832, -0.564, -0.669), 5.586), ((0.453, 0.749, 0.973), 3.673)] # deriva das frutas (escolhida: o corte do morango fica fora do reflexo)
-    fita=filho(liquido(D+'/fita.npz',mc)); r=random.Random(3); EX={}
+    fita=filho(choc(D+'/fita.npz')); r=random.Random(3); EX={}
     EX[T]=(Vector((0,0,1.86)),(.05,.06,.4)); EX[FR['m1']]=(Vector((-.40,-.34,3.02)),(-.22,-.30,.10)); EX[FR['m2']]=(Vector((.10,.36,3.38)),(-.3,.5,-.5)); EX[FR['b1']]=(Vector((.50,-.32,2.92)),(1.28,.25,.35)); EX[FR['b2']]=(Vector((-.30,.42,2.72)),(.9,.4,.8))
     ex=[]
     for i,(k,p) in enumerate([('b1',(.42,.40,3.30)),('m2',(.62,.10,2.45)),('m1',(-.72,.20,2.40)),('b2',(-.62,-.30,3.52)),('b1',(.05,-.62,3.62)),('m2',(-.10,-.15,3.86))]): # extras somem no copo no impacto
@@ -145,7 +147,7 @@ elif PL=='B':
         for o,v in gv: chave(o,f,location=Vector((0,0,1.4))+Vector((v.x,v.y,0)).normalized()*.3+v*Tt+g,rotation_euler=(v.x+Tt*9,v.y+Tt*7,v.z))
         tr=.05*math.exp(-max(q,0)/4) if q>=0 else 0; z=sai(q/7,3); u=suave((q-6)/42)
         camera(f,(mix(-.9,.9,u)+tr*math.sin(q*2.7),mix(-5.4,-7.9,z)+.7*u,mix(1.3,2.0,z)+tr*math.cos(q*3.9)),(0,0,mix(1.2,1.36,z)),85,1.6,rol=tr*.8*math.sin(q*3.1))
-    VAR['coroa']=lambda f:D+'/coroa/%03d.npz'%max(0,min(48,f-168))
+    VAR['coroa']=lambda f:D+'/coroa_sim/%03d.npz'%max(0,min(48,f-168))
 elif PL in('C1','C2','C3','C4'):
     ini=dict(C1=216,C2=240,C3=264,C4=288)[PL]; fundo(dict(C1=LIMA,C2=VERM,C3=AMAR,C4=ROXO)[PL]); CL=(1,.97,.90)
     fl=dict(C1=lambda:rain(9,2,[FR['b1'],FR['m1'],FR['b2'],FR['m2']],(.7,1),((-1.25,1.25),(.5,1.3),(.2,1.55))),C2=lambda:rain(11,4,[FR['m1']],(.8,1.2),((-1.3,1.3),(-.2,1.4),(.3,2.0))),C3=lambda:rain(12,9,[FR['b1'],FR['b2']],(.8,1.2),((-1.0,1.0),(.25,1.2),(.2,2.0))),C4=list)[PL]()
@@ -202,7 +204,10 @@ for f in range(F0,F1+1,PASSO):
     if os.path.exists(arq): continue
     for k,fn in VAR.items():
         if tmp: me=tmp.data; bpy.data.objects.remove(tmp); bpy.data.meshes.remove(me)
-        tmp=liquido(fn(f),mc)
+        tmp=choc(fn(f))
     if PL=='C4': sc.render.use_motion_blur=f not in(288,292,296) # quadro em que o copo aparece: com borrão ficava meio transparente
     if PL=='E': sc.render.motion_blur_shutter=.18 if f<424 else .55 # queda rápida: borrão longo deixava o copo preto com cara de plástico
+    if PL=='A' and f>=120 and fita.name not in SEMC.objects: # de longe as contraluzes pintam a ponta da fita de branco, parece papel
+        SEMC.objects.link(fita)
+        for c in SEMC.collection_objects: c.light_linking.link_state='EXCLUDE'
     sc.frame_set(f); sc.render.filepath=os.path.abspath(arq); bpy.ops.render.render(write_still=True)

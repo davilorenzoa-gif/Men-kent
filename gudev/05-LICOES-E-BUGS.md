@@ -840,6 +840,15 @@ O copo da Péçaí foi modelado transparente a partir de fotos de IA, com a foto
 - **Mexeu em qualquer peça que usa sorteio, os sorteios seguintes mudam:** o morango do close virou pra luz e ficou pálido só porque a granola mudou. Fixar em número a posição e o giro do que aparece de perto.
 - **Mesa escura ficando cinza = reflexo da luz de trás.** Tirar só a mesa do alcance dessa luz (`light_linking` com `EXCLUDE`), sem apagar a luz do produto.
 - **Queda rápida com borrão longo faz copo preto parecer plástico transparente** (as letras e a borda brancas viram risco). Na queda, obturador curto (0,18 em vez de 0,55); no quadro em que o objeto aparece do nada, sem borrão. Conferir quadro a quadro, não só o copo parado.
+- **Chocolate, leite e calda jogados no ar: simular, nunca desenhar** (30/12, 2ª reclamação do Davi). Coroa feita de cones vira tigela com espinhos; fita feita de tubo vira mangueira. O simulador do Blender (Mantaflow) roda sem placa: coroa de 49 quadros em ~3 min. O que deu certo (`gudev/videos/pecai-coreia/projeto/sim.sh`):
+  - lançar o líquido em 30 a 150 gomos, cada um com a sua velocidade; a física estica, junta, fura e solta gota. Gomo de menos em alta resolução deixa marca de engrenagem;
+  - frente mais fraca (30%) que os lados e o fundo, pra não tampar o produto;
+  - câmera lenta com o `time_scale` animado (0,8 na explosão → 0,11 congelando), e não pulando quadros;
+  - anel invisível na boca do copo segura a base; testar em resolução 64 a 84 (~25 a 50 s) e só assar em 120+ o escolhido; alisar a malha no fim.
+- **Cor e brilho de calda:** medir numa foto real antes. Marrom fechado sem laranja, quase sem luz atravessando (senão vira cera) e brilho estreito e nítido. Luz grande perto cobre a calda de cinza: baixar o verniz no close e dar uma luz fina só pra ela (`light_linking`). Contraluz de raspão pinta a ponta da fita de branco, parece papel: tirar a fita do alcance dela.
+- **Escorrido no copo afina até virar fio com uma gota na ponta** e passa por cima da borda. Largura igual de cima a baixo parece massinha.
+- **Reclamou duas vezes da mesma coisa: parar de ajustar e trocar o método.**
+- **Render longo: pares primeiro, ímpares depois.** Na metade do tempo já dá pra ver o filme inteiro em movimento e corrigir antes de gastar o resto (foi assim que a ponta branca apareceu). Script que espera outro com `pgrep -f "nome"` acha a si mesmo e trava: esperar pelo PID (`kill -0`).
 
 ### Comida em 3D: olhar como a coisa é cortada e montada (30/12/2026)
 As folhinhas do morango pareciam falsas mesmo com textura boa, porque tinha folha na frente do corte. Fruta cortada ao meio tem o cálice cortado junto: folha só dos lados e atrás. Granola de um formato só parece barro: misturar floco solto, torrão com mel, amêndoa e passa, com tom diferente por pedaço. Trocou a luz? Conferir de novo a cor de tudo (chocolate virou caramelo). Render longo: renderizar primeiro 1 a cada 4 quadros pra ver o movimento cedo; a tarefa em segundo plano para em 2 h, então o script precisa retomar.
