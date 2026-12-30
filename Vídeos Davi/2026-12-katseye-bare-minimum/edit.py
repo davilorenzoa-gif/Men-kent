@@ -17,13 +17,13 @@ CENAS = {
  'abre':   ('k2', 10.32, 12.03, (.55, .47, .74), (.87, 1.10, 5)),
  'vira':   ('k2', 7.55, 8.02, (.54, .52, .92), (.92, 1.08, 1)),
  'c0': ('k2', 2.26, 2.55, (.47, .47, .80), (.94, 1.08, 1)),
- 'c1': ('yoon4', 1.37, 2.03, (.50, .47, .86), (.92, 1.04, 0)),
- 'c2': ('lara3', 12.0, 13.1, (.50, .42, .74), (1.08, 1.08, 0)),
- 'c3': ('dani2', 9.98, 10.72, (.585, .47, .60), (1.12, 1.10, 1)),
- 'c4': ('grupo6', 2.75, 3.43, (.52, .50, .90), (1.05, 1.02, 0)),
- 'c5': ('megan4', 11.32, 11.80, (.55, .46, .78), (1.05, 1.12, 0)),
- 'c6': ('sophia1', 16.42, 17.27, (.50, .56, .84), (1.0, .94, 1)),
- 'c7': ('g8', 12.0, 13.1, (.53, .33, .56), (1.12, 1.05, 0)),
+ 'c1': ('yoon4', 1.42, 1.90, (.50, .47, .86), (.92, 1.04, 0)),
+ 'c2': ('lara3', 12.2, 12.80, (.50, .42, .74), (1.08, 1.08, 0)),
+ 'c3': ('dani2', 10.05, 10.55, (.585, .47, .60), (1.12, 1.10, 1)),
+ 'c4': ('grupo6', 2.80, 3.27, (.52, .50, .90), (1.05, 1.02, 0)),
+ 'c5': ('megan4', 11.42, 11.80, (.55, .46, .78), (1.05, 1.12, 0)),
+ 'c6': ('sophia1', 16.62, 17.05, (.50, .56, .84), (1.0, .94, 1)),
+ 'c7': ('g8', 12.45, 12.95, (.53, .33, .56), (1.12, 1.05, 0)),
 }
 LOOP = [f'c{i}' for i in range(8)]
 # curvas medidas na referência (medir.py): t, escala, giro, dx, dy, desfoque x, desfoque y (fração do quadro), luz
@@ -59,7 +59,7 @@ def fluxo(nome, i):
 def quadro(nome, x1000):
     """quadro fracionado: fluxo óptico nos dois sentidos; onde os dois discordam, fica o quadro real mais perto"""
     q = fonte(nome); x = min(max(x1000 / 1000, 0), len(q) - 1.001); i = int(x); f = x - i
-    g = .002 if nome == 'abre' else .04                 # na abertura não gruda no quadro real: grudar parava a imagem na virada
+    g = .002                                            # não gruda no quadro real: grudar parava a imagem na virada
     if f < g: return q[i]
     if f > 1 - g: return q[i + 1]
     ab, ba = fluxo(nome, i); l = q[i].shape[0]
@@ -70,11 +70,13 @@ def quadro(nome, x1000):
     perto = A if f < .5 else B
     return np.clip((A * (1 - f) + B * f) * (1 - m) + perto * m, 0, 255).astype(np.uint8)
 
-U = np.linspace(0, 1, 401); V = .55 + 1.7 * np.exp(-U / .13) + 1.0 * np.exp(-(1 - U) / .10)   # rápido no corte, lento no meio, acelera pra sair
+U = np.linspace(0, 1, 401); V = 1 + .45 * np.exp(-U / .22) + .15 * np.exp(-(1 - U) / .2)   # quase constante: o Davi achou a arrancada rápida demais
 IV = np.concatenate([[0], np.cumsum((V[1:] + V[:-1]) / 2)]); IV /= IV[-1]
-# ida e volta: segundos desde o corte -> posição no trecho. Nas cenas 7 e 8 a imagem anda pra trás no fim, como na referência
-VOLTA = {'c6': PchipInterpolator([0, .10, .20, .35, .47, .52, .57, .63, .7042], [0, .30, .55, .84, .97, 1, .95, .78, .45]),
-         'c7': PchipInterpolator([0, .10, .20, .35, .47, .535, .58, .64, .7042], [0, .26, .48, .78, .96, 1, .93, .66, .25])}
+# ida e volta (cenas 7 e 8): um cosseno só, vira no meio e volta no mesmo passo
+def ida_volta(a, vira=.37, w=205): return .5 + .5 * math.cos(math.radians(w * abs(a - vira)))
+VOLTA = {'c6': ida_volta, 'c7': ida_volta}
+SUAVE = .55                      # quanto do vai e volta da câmera do Neymar fica (1 = igual à medida)
+
 # abertura: um cosseno só, vai, vira e volta de trás pra frente. Sem patamar: patamar = "travadão"
 VIRA, RITMO, CURSO = 1.45, 54, .90   # quando vira (s), velocidade (graus/s; menor = volta mais lenta), quanto do clipe percorre
 def ABRE(t): return 1 - CURSO * (.5 - .5 * math.cos(math.radians(min(180, RITMO * abs(t - VIRA)))))
@@ -98,7 +100,11 @@ def curva(nome):
         v = m[:, k].copy(); m[1:-1, k] = v[:-2] * .22 + v[1:-1] * .56 + v[2:] * .22
     i = int(nome[1]) if nome[0] == 'c' else None
     if i is not None: t = (t - CORTE[i]) / (CORTE[i + 1] - CORTE[i]) * P
-    return t[0], t[-1], PchipInterpolator(t, m[:, 1:8])
+    v = m[:, 1:8].copy()
+    if i is not None:                                   # mesmo desenho, mais curto e sem quina
+        v[:, 0] = 1 + (v[:, 0] - 1) * SUAVE; v[:, 1:4] *= SUAVE; v[:, 4:6] *= .8
+        d = np.exp(-((t[:, None] - t[None]) / .032) ** 2 / 2); v[:, :4] = (d / d.sum(1, keepdims=True)) @ v[:, :4]
+    return t[0], t[-1], PchipInterpolator(t, v)
 def mov(nome, x):
     a, b, f = curva(nome); v = f(np.clip(x, a, b))
     if x < a: v = v + f.derivative()(a) * (x - a) * .6      # meio quadro antes da 1a medida
@@ -172,8 +178,8 @@ def faixa(o, alt, ang, cz):
 
 def plano(nome, a, r):
     """um plano do loop: a = s desde o corte, r = s até o próximo. O movimento é o medido no Neymar"""
-    e, g, dx, dy, bx, by, luz = mov(nome, a); sy = 1; onda = 0
-    if nome == 'c0': onda = 40 * math.exp(-a / .055)
+    e, g, dx, dy, bx, by, luz = mov(nome, a); e *= 1 + .045 * a / P; sy = 1; onda = 0   # avanço constante: nunca para no meio
+    if nome == 'c0': onda = 26 * math.exp(-a / .055)
     if nome == 'c1': sy = T(r, [.02, .035, .07, .10, .15], [.50, .55, .85, .97, 1])
     if nome == 'c2': sy = T(a, [0, .03, .06, .09, .125], [.45, .60, .82, .94, 1])
     o = cor(nome, camera(nome, cena(nome, a), e, g, dx, dy, onda, a * 40, sy)) * luz
@@ -216,7 +222,7 @@ def bruto(t):
     k = int((t - C0) / P); k = min(k, 15); a = t - G(k - 2); r = G(k - 1) - t; nome = LOOP[k % 8]
     o = plano(nome, a, r)
     if nome == 'c2' and r < .20:                        # a próxima invade pelas partes claras e está inteira no corte
-        b = cor('c3', camera('c3', cena('c3', 0), .82, 0, -.02, -.05)); y = cv2.GaussianBlur(b @ np.float32([.114, .587, .299]), (0, 0), 1.2)
+        e, g, dx, dy = mov('c3', 0)[:4]; b = cor('c3', camera('c3', cena('c3', 0), e, g, dx, dy)); y = cv2.GaussianBlur(b @ np.float32([.114, .587, .299]), (0, 0), 1.2)
         m = np.clip((y - (250 - 285 * (1 - r / .20) ** .8)) / 22, 0, 1)[..., None]; o = o * (1 - m) + b * m
     return o
 

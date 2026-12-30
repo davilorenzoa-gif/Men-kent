@@ -15,6 +15,7 @@ Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velh
 | **Imagem um tico antes do som.** | "as batidas tão meio atrasadas" | Jason 8.0, 27/12 |
 | **Com referência, ser fiel** em corte, transição e fonte. | "tente ser o mais fiel possível à referência" | 911, 27/12 |
 | **Reverse suave:** uma curva só, sem quase parar no meio, e clipe com quadro real de sobra. | "tá meio travadão"; "um reverse mais suave"; depois "muito rápido, um pouquinho mais lento" (~30% a menos) e "só mais um pouquinho" (mais ~17%) | KATSEYE bare minimum v3 a v5, 30/12 |
+| **Vai e volta dentro da cena curta: suave e limpo**, mesmo que a referência seja mais agressiva (55% do movimento medido, clipe em câmera lenta). "O reverse" pode ser o de dentro do vídeo: confirmar qual. | "vai muito rápido e volta muito rápido"; "mais suave, mais clean" | KATSEYE bare minimum v6, 30/12 |
 | **Fiel também dentro da cena:** vai e volta (reverse), curva do zoom, gesto e cor do plano. Medir com o `medir.py` do bare minimum e comparar lado a lado antes de mandar. | "tem um reverse, se você reparar"; "exatamente igual o vídeo do Neymar" | KATSEYE bare minimum, 30/12 |
 
 ## Gestos que ele elogiou
