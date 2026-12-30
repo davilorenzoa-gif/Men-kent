@@ -2,7 +2,7 @@
 import bpy,bmesh,math,random,os
 from mathutils import Vector,noise,Euler
 D=os.path.dirname(os.path.abspath(__file__)); HD=os.environ.get('HDRI') or os.path.join(D,'../../../efeitos/hdri/studio.exr')
-H=1.15; RB=.31; RT=.455
+H=1.15; RB=.388; RT=.475
 def raio(z): return RB+(RT-RB)*z/H
 def novo(nome,bm,mat=None,smooth=True):
     me=bpy.data.meshes.new(nome); bm.to_mesh(me); bm.free()
@@ -131,3 +131,25 @@ def recheio():
         a=math.atan2(p.center.y,p.center.x)
         if p.center.z<ZC-.05 and borda_baixo(a)<p.center.z<borda_choc(a): p.material_index=1
     return o
+
+def copo_papel():
+    # copo G de verdade: papel cartão estampado, borda enrolada branca, fundo recuado
+    m=mat('papel_estampa',Roughness=.36,Specular_IOR_Level=.45,Coat_Weight=.22,Coat_Roughness=.16); nt=m.node_tree; p=nt.nodes['Principled BSDF']
+    tx=nt.nodes.new('ShaderNodeTexImage'); tx.image=bpy.data.images.load(D+'/tx_copo.jpg'); tx.extension='EXTEND'; nt.links.new(tx.outputs[0],p.inputs['Base Color']); bump(m,[(5,.10),(260,.05)],.006)
+    br=mat('papel_branco',Base_Color=(.80,.78,.74),Roughness=.45,Subsurface_Weight=.15,Subsurface_Scale=.02); bump(br,[(9,.12),(200,.05)],.006)
+    N,M=256,90; bm=bmesh.new(); uv=bm.loops.layers.uv.new(); g=[]
+    def fora(a,z): return raio(z)+.0022*noise.noise(Vector((math.cos(a)*1.7,math.sin(a)*1.7,z*1.6)))
+    for j in range(M+1):
+        z=.006+(H-.006)*j/M; ln=[]
+        for i in range(N+1):
+            a=-math.pi+math.tau*i/N; R=fora(a,z)-.004*math.exp(-z/.006); ln.append((bm.verts.new((R*math.sin(a),-R*math.cos(a),z)),(i/N,z/H)))
+        g.append(ln)
+    for j in range(M):
+        for i in range(N):
+            q=[g[j][i],g[j][i+1],g[j+1][i+1],g[j+1][i]]; f=bm.faces.new([x[0] for x in q])
+            for l,x in zip(f.loops,q): l[uv].uv=x[1]
+    novo('copo',bm,m)
+    r=.024; cx,cz=RT+.020,H+.010
+    borda=torno('borda',[(cx+r*1.05*math.cos(t),cz+r*math.sin(t)) for t in [math.radians(200-i*400/40) for i in range(41)]],256,br)
+    for v in borda.data.vertices: a=math.atan2(v.co.y,v.co.x); v.co.z+=.0025*noise.noise(Vector((math.cos(a)*2,math.sin(a)*2,3)))
+    torno('dentro',[(raio(.05)-.01,.05),(raio(H)-.008,H)],128,br); torno('fundo_copo',[(0,.05),(raio(.05)-.004,.05)],96,br)

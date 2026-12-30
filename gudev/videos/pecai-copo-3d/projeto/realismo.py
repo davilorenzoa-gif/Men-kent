@@ -18,10 +18,10 @@ def aplica(sc):
     muda('contraE', (-1.7, 1.5, 1.4), (0, 0, 1.0), 22, 5600, .30, 2.6, 70)
     muda('contraD', (1.8, 1.3, 1.4), (0, 0, 1.0), 34, 6500, .30, 2.6, 70)
     muda('enche', (1.9, -2.6, 1.3), (0, 0, .8), 9, 5600, .28, 2.6, 90)
-    ob['clarao'].data.energy = 48; ob['clarao'].data.color = (1, .22, .75); ob['clarao'].data.size = ob['clarao'].data.size_y = 1.4
+    ob['clarao'].data.energy = 110; ob['clarao'].data.color = (1, .22, .75); ob['clarao'].data.size = ob['clarao'].data.size_y = 1.4
     sc.world.node_tree.nodes['Background'].inputs[1].default_value = .16
     # fundo: papel de estúdio, menos neon; mesa com aspereza irregular
-    for n, c in (('fundo', (.050, .010, .058)), ('parede', (.050, .010, .058))):
+    for n, c in (('fundo', (.075, .012, .075)), ('parede', (.075, .012, .075))):
         bpy.data.materials[n].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*c, 1)
     nt = bpy.data.materials['fundo'].node_tree; p = nt.nodes['Principled BSDF']
     tc = nt.nodes.new('ShaderNodeTexCoord'); no = nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 14; no.inputs['Detail'].default_value = 9
@@ -37,6 +37,6 @@ def aplica(sc):
         if not m.use_nodes: continue
         nt = m.node_tree
         for t in [x for x in nt.nodes if x.type == 'TEX_IMAGE' and x.image and x.image.name.startswith(('tx_morango', 'tx_banana'))]:
-            g = nt.nodes.new('ShaderNodeGamma'); g.inputs[1].default_value = 1.2 if 'morango' in t.image.name else 1.1
+            g = nt.nodes.new('ShaderNodeGamma'); g.inputs[1].default_value = 1.35 if 'morango' in t.image.name else 1.0
             alvo = [l.to_socket for l in t.outputs[0].links]; nt.links.new(t.outputs[0], g.inputs[0])
             for a in alvo: nt.links.new(g.outputs[0], a)
