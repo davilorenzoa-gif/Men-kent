@@ -1186,3 +1186,4 @@ Palavras: tutorial, YouTube, realismo, Segredos de rede, antes e depois, luz de 
 O Davi salvou a chave (claude.ai/code no navegador > ambiente > Segredos de rede). 3 de 5 tutoriais assistidos; faltam cerveja (Andy M) e stache. Resultado em `gudev/aprendizados/tutoriais-realismo-2026-12-30.md`. Falta o Davi escolher se o filme do copo é refeito com a luz nova.
 
 **Copo da Péçaí, no mesmo dia (30/12):** "tá como se fosse transparente". Trocado pelo copo G de papel estampado do cardápio. Palavras: copo de papel, não é só açaí, estampa planificada, embalagem real. Filme refeito no mesmo dia com folhinhas do morango e granola novas (palavras: cálice, sépala, floco de aveia, torrão); falta ele aprovar; o comercial da Coreia ainda usa o copo antigo.
+**Som do copo da Péçaí (30/12):** foley de comida com gravação real. Palavras: granola crocante, massa de pão, cereal, calda. Falta o Davi ouvir.
