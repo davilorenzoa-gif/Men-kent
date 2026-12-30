@@ -76,7 +76,7 @@ IV = np.concatenate([[0], np.cumsum((V[1:] + V[:-1]) / 2)]); IV /= IV[-1]
 VOLTA = {'c6': PchipInterpolator([0, .10, .20, .35, .47, .52, .57, .63, .7042], [0, .30, .55, .84, .97, 1, .95, .78, .45]),
          'c7': PchipInterpolator([0, .10, .20, .35, .47, .535, .58, .64, .7042], [0, .26, .48, .78, .96, 1, .93, .66, .25])}
 # abertura: um cosseno só, vai, vira e volta de trás pra frente. Sem patamar: patamar = "travadão"
-VIRA, RITMO, CURSO = 1.60, 65, .90   # quando vira (s), velocidade (graus/s; menor = volta mais lenta), quanto do clipe percorre
+VIRA, RITMO, CURSO = 1.45, 54, .90   # quando vira (s), velocidade (graus/s; menor = volta mais lenta), quanto do clipe percorre
 def ABRE(t): return 1 - CURSO * (.5 - .5 * math.cos(math.radians(min(180, RITMO * abs(t - VIRA)))))
 def mira(s): return -.108 * (1 - s) ** 3, .100 * (1 - s) ** 2      # o recorte acompanha o rosto
 

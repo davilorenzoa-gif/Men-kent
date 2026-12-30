@@ -20,8 +20,8 @@ Fontes: scenepacks do @caranthirs no TikTok, `tiktok.com/@caranthirs/video/<id>`
 ## Versão 3: só a abertura mudou
 O Davi achou o começo da 2 "meio travadão" e pediu "um reverse mais suave". Medido: eram 11 quadros reais esticados em 3,5 s e uma curva com patamares (velocidade de 10 a 0,1 e de volta). Agora: `k2` 10,32 a 12,03 s (42 quadros reais, câmera chegando e braços mexendo) e **um cosseno só** (`ABRE`), que vira em 1,76 s; o recorte acompanha o rosto (`mira`). 0 quadros repetidos.
 
-## Versão 4 (principal): volta mais lenta
-"Tá muito rápido o reverse, deixa um pouquinho mais lento." Pico da velocidade ~29% menor pela curva. Ajuste numa linha só do `edit.py`: `VIRA, RITMO, CURSO` (menor `RITMO` = mais lento). A virada parava 6 quadros porque a interpolação grudava no quadro real, e o clipe tinha passos desiguais: resolvido com `passo_igual`. Só a abertura precisa ser renderizada de novo (quadros 0 a 383).
+## Versões 4 e 5 (a 5 é a principal): volta mais lenta
+"Tá muito rápido o reverse, deixa um pouquinho mais lento." Pico da velocidade ~29% menor pela curva. Na 5 ele pediu "só mais um pouquinho lento": `RITMO` 65 → 54, vira em 1,45 s. Ajuste numa linha só do `edit.py`: `VIRA, RITMO, CURSO` (menor `RITMO` = mais lento). A virada parava 6 quadros porque a interpolação grudava no quadro real, e o clipe tinha passos desiguais: resolvido com `passo_igual`. Só a abertura precisa ser renderizada de novo (quadros 0 a 383).
 
 ## Refazer
 `K=<pasta fora do repo>` com `src/<nome>.mp4` e `ref/ref.wav` (som da referência). `python3 edit.py folha 4.8 7.2 0.033 folha.jpg` pra olhar, `python3 edit.py render saida.mp4`. Trocar cena = linha em `CENAS`.
