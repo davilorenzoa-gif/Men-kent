@@ -12,7 +12,7 @@ Vídeo novo que ele mandar: medir (`estudar.py`: cortes, batida, transição, co
 | Homem-Aranha Symbiote | ver README da pasta | `../2026-12-homem-aranha-symbiote/` | citou como modelo de transição |
 | KATSEYE | transições | `../2026-12-katseye-bare-minimum/`, `../2026-12-katseye-gabriela/` | "ficou bastante legal as transições" |
 | @jakkaee (Brian) | corte a cada 0,5 s, luz e foco na batida, moldura que gira, cor bronze | `../2026-12-brian-tokyo-drift/` (v4), `../2026-12-brian-e-dom/` | "Ta ótimo" e "tá top" |
-| **@musaedits_9 (Michael Jackson)** | redemoinho líquido, lavagem vermelha antes do corte, nome com cena dentro, empurra e volta na batida, separação vermelho/ciano | `../2026-12-michael-jackson/` (tabela quadro a quadro; 13 s, 4:5, 60 q/s, 0,325 s por golpe) | pediu "muito semelhante" a ela |
+| **@musaedits_9 (Michael Jackson)** | redemoinho líquido, lavagem vermelha antes do corte, nome com cena dentro, empurra e volta na batida, separação vermelho/ciano | `../2026-12-michael-jackson/` (tabela quadro a quadro; 13 s, 4:5, 60 q/s, 0,325 s por golpe) | pediu "muito semelhante"; v1 reprovada por qualidade e efeito diferente, v2 entregue |
 | @editsby_jesse (Mustang) | fantasma espelhado em caleidoscópio na batida, cor que vira dessaturada, telas pretas entre golpes no começo | 15,7 s, 60 q/s, quase 3:4, 24 viradas, uma a cada ~0,77 s | mandou em 31/12 |
 | @clawzedit | frase na tela que fica vermelha quando a cena escurece antes do drop; depois closes que chegam desfocados | 15,7 s, 30 q/s, 4:5, 21 viradas (~0,63 s), ~92 bpm | mandou em 31/12 |
 | @tobxct.exe (Homem-Aranha) | entrada desfocada, P&B com afastamento na meia-batida, brilho no contorno do recorte | 19,9 s, 30 q/s, quadrado, 17 viradas (~1 s), ~99 bpm | mandou em 31/12 |
