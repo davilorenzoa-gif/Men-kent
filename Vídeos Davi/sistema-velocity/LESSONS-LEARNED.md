@@ -59,3 +59,9 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - Recorte de gente em movimento: Robust Video Matting (~1 q/s aqui, 4 processos). Leva embora o cavalo; pra isso, BiRefNet, **um processo só** (dois ou mais estouram a memória).
 - **Contorno colorido denuncia recorte ruim:** preencher buracos (contorno externo + máscara cheia), alisar a máscara antes da linha e nunca usar fonte com o chapéu cortado (a linha desenha a borda reta). Fonte com contraluz de sol deixa halo laranja no cabelo: trocar a fonte.
 - **Olho aceso:** escolher cena em que a íris aparece (na sombra do chapéu não funciona), ampliar a fonte com grade pra marcar o centro, seguir com `matchTemplate` e pintar só a íris, em amêndoa. Conferir sempre com zoom no olho.
+
+## Homem-Aranha SYMBIOTE (31/12/2026)
+- **Medir onde o borrão da transição começa e acaba**, não só que ele existe: comparar a nitidez quadro a quadro com a referência (`nit.py`). Borrão longo antes do corte come a cena.
+- Luz dentro de olho ou lente: a forma tem que **acompanhar o movimento do clipe** (marcar no começo e no fim e interpolar). Forma parada vaza pra fora.
+- Vídeo pequeno (720 px) em corte quadrado: ampliar com `nitidez_ia.py` antes.
+- HasData ficou sem crédito (renova em 22/01/2027): `yt-dlp` lista e baixa perfil do TikTok sozinho.

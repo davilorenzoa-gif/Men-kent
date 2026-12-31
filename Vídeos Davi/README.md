@@ -118,3 +118,4 @@ Nesse caso valem as regras da GuDev: só dado real do cliente, nada inventado.
 - **Inserir uma parte no meio** sem reescrever o roteiro: bloco `INSERCAO` no fim do `timeline.js` empurra tudo depois do corte; na trilha, `put()` desloca os eventos depois do corte. Só renderiza de novo do corte pra frente.
 - **Gravação ruidosa de celular:** redução espectral com o perfil de ruído tirado de um trecho sem fala (`audio/editar_paulin.py`), depois conferir transcrevendo.
 - Trilha sem direito autoral: `audio/trilha.py` (drone, pulso, percussão grave, piano, cordas, vento nas aproximações) + `audio/mix.py` (limpeza da voz, −16 LUFS, ducking).
+- `2026-12-homem-aranha-symbiote/`: Homem-Aranha traje preto, 11,2 s, 1080x1080; 1º edit usando a referência só como base e mesclando os anteriores (história do simbionte, vermelho só no traje antigo, lente que acende).
