@@ -68,12 +68,19 @@ OLHOQ=[0.]
 def olho(r,k,x,h):
     f=OLHOQ[0]
     if f<=0: return r
-    xs=[p[0] for p in OLHO[k]]; cx=np.interp(x,xs,[p[1] for p in OLHO[k]])*1080; cy=np.interp(x,xs,[p[2] for p in OLHO[k]])*h; e=AJ[k].get("eye",1)
-    yy,xx=np.mgrid[0:r.shape[0],0:r.shape[1]].astype(np.float32); d=np.hypot((xx-cx)/1.15,yy-cy)/e
-    m=np.exp(-(d/95)**2)*f; y=cinza(r)[...,None]
-    r=r*(1-.75*m[...,None])+m[...,None]*(y*np.array([.10,.10,1.5],np.float32)+np.array([.01,0,.16],np.float32))
-    b=(np.exp(-(d/11)**2)*1.5)[...,None]*np.array([.75,.75,1.],np.float32)+(np.exp(-(d/34)**2)*.95)[...,None]*np.array([.05,.03,1.],np.float32)
-    return r+b*f
+    """v3: a propria iris acende, cortada pela palpebra; so um halo pequeno em volta"""
+    xs=[p[0] for p in OLHO[k]]; cx=np.interp(x,xs,[p[1] for p in OLHO[k]])*1080; cy=np.interp(x,xs,[p[2] for p in OLHO[k]])*h; rx,ry=AJ[k]["iris"]
+    yy,xx=np.mgrid[0:r.shape[0],0:r.shape[1]].astype(np.float32); X,Y=xx-cx,yy-cy; y=cinza(r)
+    d=np.hypot(X,Y)/rx; am=ry*np.clip(1-(X/(rx*2.1))**2,0,1)
+    fenda=np.clip((am-np.abs(Y))/(ry*.30)+.35,0,1); fenda=fenda*fenda*(3-2*fenda)          # palpebra em amendoa
+    disco=np.clip((1.05-d)/.35,0,1); disco=disco*disco*(3-2*disco)*fenda
+    sombra=np.clip(.45+.55*(Y+ry)/(ry*.9),.45,1)                                           # palpebra de cima faz sombra
+    fibra=1+.10*np.cos(np.arctan2(Y,X)*23+3*d)+.06*np.cos(np.arctan2(Y,X)*11+1)
+    I=disco*sombra*(.30+.75*np.exp(-(d/.62)**2)*fibra)
+    nuc=np.exp(-(np.hypot(X+rx*.05,Y)/(rx*.20))**2)*fenda
+    halo=np.exp(-(np.hypot(X,Y*1.3)/(rx*1.35))**2)*.26+np.exp(-(np.hypot(X*.8,Y)/(rx*3.4))**2)*.09
+    luz=I[...,None]*np.array([.03,.03,1.],np.float32)+nuc[...,None]*np.array([.42,.45,.75],np.float32)+(disco*np.clip(y,0,1)*.5)[...,None]
+    return r*(1-.80*f*disco[...,None])+f*(luz+(halo*(.30+y*1.7))[...,None]*np.array([.02,.01,1.],np.float32))
 # curvas medidas na referencia (quadro desde o corte: escala relativa ao plato, giro). Metade 1 e metade 2 usam a mesma
 CV={
 1:[(0,2.25,26),(3,1.66,20),(6,1.48,16),(9,1.37,13),(12,1.29,11.5),(15,1.23,9),(18,1.18,8),(21,1.145,6.5),(24,1.115,5),(27,1.09,2),(30,1.067,-1),(33,1.04,-4),(39,1.02,-6.3),(60,1.0,-5),(110,.985,-1),(140,.98,1.5),(156,1.05,-4),(172,1.35,-14)],

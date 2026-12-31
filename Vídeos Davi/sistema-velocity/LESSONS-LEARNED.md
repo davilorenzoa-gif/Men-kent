@@ -58,3 +58,4 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - Antes de medir, comparar um quadro com o vídeo que o Davi mandou: o mesmo autor tinha outro edit do Arthur com a mesma duração.
 - Recorte de gente em movimento: Robust Video Matting (~1 q/s aqui, 4 processos). Leva embora o cavalo; pra isso, BiRefNet, **um processo só** (dois ou mais estouram a memória).
 - **Contorno colorido denuncia recorte ruim:** preencher buracos (contorno externo + máscara cheia), alisar a máscara antes da linha e nunca usar fonte com o chapéu cortado (a linha desenha a borda reta). Fonte com contraluz de sol deixa halo laranja no cabelo: trocar a fonte.
+- **Olho aceso:** escolher cena em que a íris aparece (na sombra do chapéu não funciona), ampliar a fonte com grade pra marcar o centro, seguir com `matchTemplate` e pintar só a íris, em amêndoa. Conferir sempre com zoom no olho.

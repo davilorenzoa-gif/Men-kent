@@ -40,7 +40,7 @@ As edições usam fotos de figuras públicas e música de terceiros. Elas são p
 | `2026-12-jason-vida-nos-olhos/` | Jason do GTA VI: olhos cravados num ponto da tela e a vida dele troca em volta na batida; rosto em metades e fatias, mergulho na lente do óculos, nome atrás da cabeça, loop. **2.0 com a linguagem do @marcin_future** (anel de luz, metal líquido, cor que corre, letra acesa: `fx.py` + `REFERENCIA-MARCIN-FUTURE.md`). **4.0: um gesto diferente por corte** (joga pro lado, baixa, zoom que afasta, giro, pêndulo, virada 3D; tabela `MOV` no `edit4.py`). **Só o código no repo** | v4 |
 | `2026-12-911-gts-feito-do-zero/` | 911 Carrera GTS cinza no túnel, making-of "Esse carro não foi filmado": traço a lápis, 2 imagens, nuvem de pontos, 3D, malha, peças e luz, com colunas trocando a etapa. 1º vídeo com som real pela skill `real-world-sound-design`. |
 | `2026-12-sentry-it-shines/` | Sentry/Void (Thunderbolts) recriando o "It shines" do @phznyl: 24 planos, 4 clarões, 3 fusões e 6 janelas nos quadros exatos, outras cenas | v1 (aprovada na edição), v2 (principal, 7 cenas trocadas) |
-| `2026-12-arthur-morgan/` | Arthur Morgan no fundo preto (referência @dyxz__0): zoom e giro medidos, 21 cenas sem repetir, olho vermelho, contorno colorido com cópias, letreiro com auréola. **Só o código no repo** | v2 (cenas sérias, mais limpo, vai-e-volta suave), esperando o Davi ver |
+| `2026-12-arthur-morgan/` | Arthur Morgan no fundo preto (referência @dyxz__0): zoom e giro medidos, 21 cenas sem repetir, olho vermelho, contorno colorido com cópias, letreiro com auréola. **Só o código no repo** | v3 (cenas sérias, mais limpo, olho vermelho na íris), esperando o Davi ver |
 
 ## Como fazer uma edição nova a partir de um vídeo de referência
 
