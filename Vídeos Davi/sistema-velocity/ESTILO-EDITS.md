@@ -40,3 +40,6 @@ Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velh
 ## Pedido de 31/12/2026 (Homem-Aranha)
 - O Davi quer que o edit comece a **mudar aos poucos em relação à referência**: usar como base e mesclar o que já aprendemos nos outros. Se ficar tosco, voltar pra referência e ser o mais fiel possível.
 - Aranha v1: mandou arrumar a colagem em moldura com a máscara vermelha cortada e contorno neon. Trocada por cena em tela cheia.
+
+## Pedido de 31/12/2026 (Brian)
+- Sem referência: juntar transições, efeitos e rotações dos edits anteriores, **mais clean e não tão rápido**. "Quero algo digno." Falta a opinião dele.
