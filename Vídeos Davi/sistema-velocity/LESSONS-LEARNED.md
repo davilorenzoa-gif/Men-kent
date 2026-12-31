@@ -66,3 +66,14 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - Vídeo pequeno (720 px) em corte quadrado: ampliar com `nitidez_ia.py` antes.
 - HasData ficou sem crédito (renova em 22/01/2027): `yt-dlp` lista e baixa perfil do TikTok sozinho.
 - **Cena de destaque com recorte (v2 do Aranha):** antes de fazer colagem, tentar o fundo do próprio plano recolorido em volta do recorte: nada fica cortado e erro de borda não aparece. Conferir a máscara de **todos** os quadros (mão e braço somem primeiro) e consertar pelos vizinhos com fluxo óptico.
+
+## Brian · Tokyo Drift (31/12/2026)
+- **Sem referência, escolher uma forma que amarra tudo** (aqui, o círculo): cada passagem deixa de ser efeito solto e vira continuação da cena.
+- **Janela dentro de um objeto** (velocímetro na íris): a cena nova fica presa no objeto pela mesma matriz da câmera e assume sozinha no corte. Se o filme corta o objeto embaixo, completar girando ele em torno do eixo.
+- **Letreiro com o rosto no lugar de uma letra:** BRIAN tem o I no meio; seguir a cabeça pelo topo da máscara mantém ela na posição.
+- Recorte por cima de fundo novo: multiplicar a cena pela máscara antes de mover, e apagar o fundo antigo com a máscara dilatada, senão sobra um fio na borda.
+- **Fusão entre dois rostos vira fantasma:** passar pela luz (clarão do sol) ou por uma faixa de luz.
+- Fluxo óptico em plano muito rápido ondula: escolher outro trecho em vez de esticar.
+- A introdução da própria música (só o sino) serve de abertura e de despedida.
+- Pacotes de cena bons pro TikTok: @movieclips tem as cenas oficiais; conferir se o arquivo é 720p antes de fixar recorte em pixel.
+- **Luz que pisca rasga o carro na câmera lenta:** mover o carro como bloco rígido (`rigido()` no `edit.py` do Brian: transformação única por RANSAC) e deixar a luz só fundir. Olhar quadro a quadro onde a diferença entre vizinhos dá pico.
