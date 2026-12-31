@@ -23,7 +23,7 @@ Modelo: `../2026-12-homem-de-ferro-back-in-black/` (aprovado). Não entregar sem
 5. **Conferir contra o original:** cortes no mesmo quadro, nenhum congelado, letra a poucos px (olhar os 3 primeiros quadros de cada palavra), som casado, folha lado a lado.
 6. **Dizer o que ficou diferente** e por quê. A assinatura do autor nunca é copiada: sai ou vira "DAVI".
 
-Sem referência no pedido: perguntar se ele tem uma; se não tiver, valem o `ESTILO-EDITS.md` e os passos abaixo.
+Sem referência no pedido: **usar as do `REFERENCIAS.md`** (regra do Davi, 31/12/2026: abrir em todo edit), junto com o `ESTILO-EDITS.md` e os passos abaixo.
 
 ## Quando for produzir
 1. Primeiro a montagem em corte seco: que história, o que leva de um plano pro próximo. Efeito vem depois.
