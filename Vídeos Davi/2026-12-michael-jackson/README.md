@@ -2,9 +2,11 @@
 
 Edit pessoal, 13,05 s, 1440x1800, 60 q/s, com a música da referência (@musaedits_9, contínua, sem emenda). Vídeo, música e clipes ficam fora do repo.
 
-**Pedido:** "uma edição muito semelhante à do Michael Jackson que eu te mandei", podendo pegar efeito dos outros vídeos. **Estado:** v2 entregue, falta a opinião do Davi. O Claude não ouviu o som.
+**Pedido:** "uma edição muito semelhante à do Michael Jackson que eu te mandei", podendo pegar efeito dos outros vídeos. **Estado:** v3 entregue, falta a opinião do Davi. O Claude não ouviu o som.
 
 **v1 reprovada:** "tá com baixa qualidade" (sobretudo o começo), efeitos "não estão muito igual" e o nome DAVI "não combinou". **v2:** cenas trocadas por fontes nítidas (quase tudo Smooth Criminal 1080p, como na referência), IA de nitidez em todos os quadros, cada golpe comparado lado a lado com a referência, curva de cor das cenas azuis tirada da mesma cena de lá, nome MICHAEL e nada que não exista na referência (saíram KING / OF / POP e o fantasma).
+
+**v3:** da v2 ele disse "tá legal, mas tá faltando alguma coisa" e pediu diagnóstico. Medido com `diag.py` (movimento, luz e contraste por quadro, nosso × referência): faltava a **curva de velocidade**. Lá a cena corre no golpe, quase congela e acelera pro próximo; na v2 o movimento era constante. Corrigido: tempo da cena curvado por batida (`BT` e `tempo`), tranco com borrão de movimento (14 instantes por quadro), luz que sobe no golpe (`pulso`), nome que pisca em 743 e 747, cor menos saturada e azuis mais claras. Três trancos (496, 651, 693) não existem na referência: caem em ataques fortes da música.
 
 ## O que foi medido na referência (e copiado, no quadro exato)
 Grade de ~19,5 quadros a 60 q/s (0,325 s, ~92 bpm).

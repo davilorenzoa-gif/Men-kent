@@ -35,7 +35,7 @@ def cor(a,n,pb=0):
     if n in("mira","azul"):     # curva por canal, tirada da mesma cena na referencia
         a=np.clip(a,0,255); m=[a[...,0]*.45+a[...,1]*.55,a[...,1]*.9+a[...,2]*.1,a[...,1]*.72+a[...,2]*.28]; o=[]
         for c in range(3):
-            x=np.maximum.accumulate(np.concatenate([[0],CO[f"{n}{c}x"]+np.arange(13)*.3,[262]])); y=CO[f"{n}{c}y"]*np.interp(CO[f"{n}{c}y"],[0,40,140,230],[1,.9,.86,1] if n=="azul" else [1,.95,.94,1]); y=np.concatenate([[0],y,[255]]); k=np.arange(0,263); g=np.interp(k,x,y); g=np.convolve(np.pad(g,9,"edge"),np.ones(19)/19,"valid"); o.append(np.interp(m[c],k,g))
+            x=np.maximum.accumulate(np.concatenate([[0],CO[f"{n}{c}x"]+np.arange(13)*.3,[262]])); y=CO[f"{n}{c}y"]*np.interp(CO[f"{n}{c}y"],[0,40,140,230],[1,1.04,1.06,1] if n=="azul" else [1,1.10,1.12,1]); y=np.concatenate([[0],y,[255]]); k=np.arange(0,263); g=np.interp(k,x,y); g=np.convolve(np.pad(g,9,"edge"),np.ones(19)/19,"valid"); o.append(np.interp(m[c],k,g))
         return np.dstack(o).astype(np.float32)
     c=P[n][9]; azul=c.get("azul",.06); pb=max(pb,c.get("pb",0)); a=np.clip(a,0,255)
     l=(a@LU) if not azul>.3 else a@np.float32([.34,.42,.24]); nl=np.interp(l,np.arange(256),curva(n)).astype(np.float32)
@@ -43,6 +43,8 @@ def cor(a,n,pb=0):
     o=a*np.clip((nl+2)/(l+2),0,2.8)[...,None]; o=nl[...,None]*.14+o*.86
     w=np.clip(1-nl/150,0,1)[...,None]; o+=w*np.float32([9,2,-4])
     if azul: o=o*(1-azul)+nl[...,None]*np.float32([1.27,.97,.73])*azul
+    if "sat" in c: g=(o@LU)[...,None]; o=g+(o-g)*c["sat"]
+    if "con" in c: k=np.clip(o,0,255)/255; o=255*(k*(1-c["con"])+(k*k*(3-2*k))*c["con"])
     if pb: o=o*(1-pb)+nl[...,None]*np.float32([.97,.99,1.03])*pb
     return np.clip(o,0,255).astype(np.float32)
 def M(n,z,r,q):
@@ -50,32 +52,49 @@ def M(n,z,r,q):
     hw=W/2/zz; cx=min(max(cx,hw),SS-hw) if hw*2<SS else SS/2; hh=H/2/zz; cy=min(max(cy,hh),SS-hh) if hh*2<SS else SS/2
     R=cv2.getRotationMatrix2D((cx,cy),r,zz); R[0,2]+=W/2-cx; R[1,2]+=H/2-cy; return R
 def nit(a): return np.clip(a+.20*(a-cv2.GaussianBlur(a,(0,0),1.3))+.14*(a-cv2.GaussianBlur(a,(0,0),3.5)),0,255)
+# batidas dentro de cada cena: o tempo da cena corre no golpe e quase para ate o proximo
+BT={"aba":(159,183),"bracos":(182,198),"palco":(199,217,218,239),"azul":(239,259,280,296,316),"preto":(316,341,356),"billie":(356,374),"grupo":(375,395),"pista":(395,415,436,450,473),"briga":(473,496,514),"foco":(514,531),"lean":(531,554,571,592,604,630),"amarela":(629,651,672),"bad":(672,693,710),"grito":(710,740)}
+def seg(n,q):
+    B=BT[n]; i=max(k for k in range(len(B)-1) if B[k]<=q or k==0); return i,B[i],B[i+1]
+def tempo(n,q):
+    if n not in BT: return q
+    i,a,b=seg(n,q); u=min(1,max(0,(q-a)/(b-a))); p=.16*u+.68*(1-np.exp(-6*u))/(1-np.exp(-6))+.16*u**7; return a+(b-a)*min(p,.9999)
+AM={"azul":(.15,6),"lean":(.13,5),"pista":(.10,4),"briga":(.13,-4),"amarela":(.12,5),"bad":(.10,-4)}   # tranco nas batidas internas
 def gesto(n,q):
-    s=P[n]; z=1+.05*(q-s[1])/(s[2]-s[1]); r=s[8]
-    B={"azul":(239,259,280,296,317),"lean":(531,554,571,592,604,631),"pista":(395,415,436,450,474)}.get(n)
-    if B:
-        k=[i for i in range(len(B)-1) if B[i]<=q][-1]; u=(q-B[k])/(B[k+1]-B[k]); e=u**2.2; sg=1 if k%2 else -1; A={"azul":(.14,6),"lean":(.12,4),"pista":(.06,3)}[n]
-        z=1+A[0]*e+.015*k; r=(s[8] if n=="azul" else 0)+sg*A[1]*e
-        if k and q-B[k]<4: z*=1+.035*(1-(q-B[k])/4)
-    if n=="mira": z=1+.12*q/158; r=-3+4*sm(q/158)
-    if n=="aba": z=1+.10*sm((q-159)/23)
-    if n=="preto": z=1+.03*(q-316)/24 if q<341 else 1.0+.34*((q-341)/14)**2.6
+    s=P[n]; r=s[8]
+    if n=="mira": return 1+.12*q/158,-3+4*sm(q/158)
+    i,a,b=seg(n,q); k=q-a; f=b-q; z=1+.045*(1-np.exp(-k/14)); sg=1 if i%2 else -1
+    if n in AM:
+        A=AM[n]
+        if i: d=np.exp(-k/2.4); z*=1+A[0]*d; r+=sg*A[1]*d
+        if i<len(BT[n])-2: e=max(0,1-f/7)**2.6; z*=1+A[0]*.55*e; r+=sg*A[1]*.6*e      # puxa antes de soltar
+        r+=sg*1.2*(1-np.exp(-k/12))
+    if n=="preto" and q>=341: z=1.0+.34*((q-341)/14)**2.6
     if n=="grupo" and q>=391: z=1.14-.04*(q-391)
-    if n=="palco" and q>=218: z=1.05+.05*(q-218)/21
-    if n=="grito": z=1+.10*sm((q-710)/30)
     return z,r
+def pulso(n,q):      # a luz sobe junto com o golpe
+    if n not in BT: return 1.
+    i,a,b=seg(n,q); k=q-a; f=b-q; return 1+.30*np.exp(-k/5)+(.16*max(0,1-f/5)**2 if n in AM else 0)
+def luz(a,g): return a if g<1.01 else 255*(1-(1-np.clip(a,0,255)/255)**g)*.6+np.clip(a*g,0,255)*.4
 # chegada de cada cena: (zoom, giro, desfoque, duracao), medidos na referencia
 ENT={"aba":(159,.10,2,7,1.8),"bracos":(182,.36,-9,6,1.3),"palco":(199,.05,0,2,1.6),"azul":(239,.10,3,9,1.1),"preto":(316,.62,0,6,2.3),"billie":(356,.75,-16,5,1.7),"grupo":(375,.42,6,3,2.2),"pista":(395,.07,0,7,1.2),"briga":(473,.10,0,5,1.6),"foco":(514,.08,0,6,1.5),"lean":(531,.09,0,7,1.4)}
+def cena(n,q,pb,z=1,r=0,it=1):
+    t=tempo(n,q); s=P[n]; x=L(t,[k[0] for k in s[4]],[k[1] for k in s[4]]); g=gesto(n,q); return cv2.warpAffine(cru(n,x),M(n,g[0]*z,g[1]+r,t),(W,H),flags=it,borderMode=REF)
 def fig(n,q,pb=0):
-    q=max(P[n][1],min(P[n][2],q)); s=P[n]; x=L(q,[k[0] for k in s[4]],[k[1] for k in s[4]]); c=cor(cru(n,x),n,pb); z,r=gesto(n,q); e=99
+    q=max(P[n][1],min(P[n][2],q)); e=99; am=gi=df=0; du=1
     if n in ENT: q0,am,gi,df,du=ENT[n]; e=q-q0
-    if 0<=e<9:
-        d=np.exp(-e/du); K=11 if e<4 else 5; o=0
-        for k in range(K): o=o+cv2.warpAffine(c,M(n,z*(1+am*d*(1.12-.35*k/K)),r+gi*d*(1.1-.35*k/K),q),(W,H),flags=1,borderMode=REF)/K
-        o=gb(o,df*np.exp(-e/1.5)); return nit(np.clip(o,0,255)) if e>=3 else np.clip(o,0,255)
-    if n=="preto" and q>346:   # zoom que foge, com rastro
-        z2=gesto(n,min(355.9,q+.7))[0]; return np.clip(sum(cv2.warpAffine(c,M(n,z+(z2-z)*k/7,r,q),(W,H),flags=1,borderMode=REF) for k in range(8))/8,0,255)
-    return nit(cv2.warpAffine(c,M(n,z,r,q),(W,H),flags=cv2.INTER_LANCZOS4,borderMode=REF))
+    ent=0<=e<9; g=pulso(n,q); bat=0
+    if n in BT:
+        i,a,b=seg(n,q); bat=(q-a<4 and (i or n not in ENT)) or (n in AM and b-q<=3 and i<len(BT[n])-2)
+    if ent:
+        d=np.exp(-e/du); K=11 if e<4 else 5; T=np.linspace(-.35,.35,3 if e<3 else 1) if e>=1 else [0]; o=0
+        for k in range(K):
+            o=o+cena(n,q+(T[k%len(T)] if len(T)>1 else 0),pb,1+am*d*(1.12-.35*k/K),gi*d*(1.1-.35*k/K))/K
+        o=luz(cor(gb(o,df*np.exp(-e/1.5)),n,pb),g); return nit(o) if e>=3 else np.clip(o,0,255)
+    if bat or (n=="preto" and q>346):     # borrao de movimento de verdade: 7 instantes dentro do quadro
+        lo,hi=(P[n][1],P[n][2]) if n not in BT else (a,b-1e-3); K=14; w=.9 if n!="preto" else .7
+        o=sum(cena(n,min(hi,max(lo,q+w*(k/(K-1)-.5))),pb) for k in range(K))/K; o=luz(cor(o,n,pb),g); return nit(o) if q-a>=2 and b-q>2 else np.clip(o,0,255)
+    return nit(luz(cor(cena(n,q,pb,it=cv2.INTER_LANCZOS4),n,pb),g))
 def risco(a,ang,n):
     n*=E; D=int(1900*E); s=.5; R=cv2.getRotationMatrix2D((W/2,H/2),ang,s); R[0,2]+=D/2-W/2; R[1,2]+=D/2-H/2
     b=cv2.warpAffine(a,R,(D,D),flags=1,borderMode=REF); k1,k2=max(1,int(n*s)),max(1,int(n*s*.45)); b=cv2.blur(cv2.blur(b,(k1,1)),(k2,1)); return cv2.warpAffine(b,cv2.invertAffineTransform(R),(W,H),flags=1)
@@ -111,7 +130,7 @@ PO=np.random.default_rng(7).random((80,6))
 def poeira(a,q,k=1):
     c=np.zeros((H,W),np.float32)
     for x,y,v,s,f,b in PO: cv2.circle(c,(int(((x*W+q*(v-.5)*2.6+18*np.sin(q/40+f*9))%W)*8),int(((y*H-q*(.4+v))%H)*8)),int((.9+2.2*s**3)*8*E*.8),float(60+170*b*(.6+.4*np.sin(q/11+f*20))),-1,16,4)
-    return a+cv2.GaussianBlur(c,(0,0),1.1)[...,None]*k*.62
+    return a+cv2.GaussianBlur(c,(0,0),1.1)[...,None]*k*.9
 def lav(a,q,p): k=L(q,p,[0,.62]); return tinge(a,k) if k>0 else a      # cor subindo antes do corte
 def seca(a,q,q0,f=.8): k=f*np.exp(-(q-q0-1)/1.7) if q>q0 else 0; return tinge(a,k) if k>.02 else a
 def corpo(q):
@@ -154,7 +173,7 @@ def corpo(q):
         return a
     if q<710: a=fig("bad",q); return vira(a,q-672,"claro") if q<678 else a
     if q<740: a=fig("grito",q); return vira(a,q-710,"claro") if q<716 else a
-    m=cv2.warpAffine(nome(),cv2.getRotationMatrix2D((W/2,H/2),0,1+.0012*(q-740)),(W,H),flags=1)[...,None]; return np.repeat(m,3,2)*250.*L(q,[775,782],[1,0])
+    m=np.zeros((H,W,1),np.float32) if q in(743,747) else cv2.warpAffine(nome(),cv2.getRotationMatrix2D((W/2,H/2),0,1+.0012*(q-740)),(W,H),flags=1)[...,None]; return np.repeat(m,3,2)*250.*L(q,[775,782],[1,0])
 def quadro(q):
     a=corpo(q).astype(np.float32)
     if q not in(217,227,341,374):
