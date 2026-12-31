@@ -1,6 +1,16 @@
 # Brian O'Conner · Tokyo Drift (31/12/2026)
 
-## v3 (31/12/2026, versão principal): direção própria
+## v4 (31/12/2026, versão principal): fiel ao edit do @jakkaee
+O Davi mandou um edit do Brian feito por @jakkaee (TikTok) e pediu "assim as batidas, que fique mais semelhante a isso possível". A v3 **não era** o alvo. 20,3 s, 1080×1080, 60 q/s, música da própria referência (contínua, do 0).
+- **Batida:** um corte a cada 0,5 s (120 bpm). Os 17 clarões brancos caem nos mesmos quadros da referência.
+- **Cada cena é um golpe:** entra em ~0,87x ou ~1,2x, desfocada como lente (luz vira bolinha) e escura; assenta em 5 quadros; câmera lenta; nos 6 últimos quadros a luz cai até ~40%. Isso, repetido, é o soco. Curvas medidas quadro a quadro (`mede.py`).
+- **Giro:** quem gira é a **moldura**; a pessoa fica em pé, com borrão horizontal. Cantos brancos (ou pretos) em 5, 12, 30, 65 graus, 1 quadro branco, a cena nova entra com a moldura em 42, 21, 10, 5, 0.
+- **Chicote** vertical de 1 quadro nas outras passagens. No meio de 2 cenas por volta: clarão + salto de zoom de 1,3x em preto e branco. Carros com tarja preta.
+- **Cor:** curva tirada comparando 5 cenas com o filme original: meio-tom sobe muito, preto fundo, pele bronze apagada, neon azul-lilás, vermelho vira coral.
+- **Diferença de propósito:** a referência repete os 8 s finais; aqui são 32 cenas diferentes + abertura. Marca pequena "davi" no lugar da do autor.
+- Código em `projeto-v4/`. Falta o Davi ver e ouvir.
+
+## v3 (31/12/2026): direção própria
 Pedido depois da v2 ("isso tá legal"): "umas rotação, umas câmeras lentas, umas batidas"; misturar Arthur, Aranha e KATSEYE; "crie uma direção própria, não fique preso a um efeito".
 - **Três tempos:** preto e prata só com a íris e o painel em azul → a cor explode no grave (batida 4) com o Skyline → câmera lenta dourada até "FOR PAUL".
 - **Rotação (Arthur, Jason):** sai de uma cena e continua na outra, em volta do olho, farol ou volante (`AN`); 7 a 9° saindo em ~15 quadros e assentando em ~26. Zoom sempre cobre a tela (`cobre`), sem borda espelhada. Nos DRIFT o mundo gira 3x pro mesmo lado e a palavra fica parada.
