@@ -1204,4 +1204,4 @@ Busca do YouTube pelo MCP testada e ok. Edit 1:1 de 17 s em `Vídeos Davi/2026-1
 
 ### 31/12/2026 · Edit do Homem de Ferro "Back in Black"
 Palavras: Homem de Ferro, Iron Man, Back in Black, AC/DC, ollytoxic111, shin.scps, scenepack, quadro branco, letra de vidro, janela, CC, edit igual à referência.
-Edit pessoal 1:1 (22 s, 1920×1080, 60 q/s) em `Vídeos Davi/2026-12-homem-de-ferro-back-in-black/` (código e medidas; mídia fora do repo). Achado o pacote de cenas que o autor usou, o CC saiu como curva exata. Lições no `LESSONS-LEARNED.md` do sistema-velocity. Falta o Davi ver e ouvir.
+Edit pessoal 1:1 (22 s, 1920×1080, 60 q/s) em `Vídeos Davi/2026-12-homem-de-ferro-back-in-black/` (código e medidas; mídia fora do repo). Achado o pacote de cenas que o autor usou, o CC saiu como curva exata. Lições no `LESSONS-LEARNED.md` do sistema-velocity. **Aprovado** ("Parabéns Claude") e virou o padrão: toda edição segue fielmente a referência.

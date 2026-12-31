@@ -23,5 +23,5 @@ Rodar numa pasta com `rp/` (quadros da referência), `pl3/` e `pl2/` (máscaras 
 - Cenas diferentes das dele, menos a do raio vermelho: o clarão da tela faz parte do filme.
 - "CAT'S EYES'S" está escrito assim no original e ficou igual.
 
-## Falta
-O Davi assistir e ouvir (o Claude confere por medida, não ouve). Música e filme de terceiros: só uso pessoal.
+## Status
+**Aprovado pelo Davi em 31/12/2026** e virou o padrão de toda edição. Música e filme de terceiros: só uso pessoal.

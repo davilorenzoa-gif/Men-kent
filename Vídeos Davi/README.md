@@ -3,6 +3,8 @@
 Edições de vídeo pessoais do Davi. **Não é GuDev**: não usar como case, portfólio nem divulgar pela GuDev.
 As edições usam fotos de figuras públicas e música de terceiros. Elas são pra guardar, não pra postar.
 
+**Padrão de toda edição (31/12/2026):** seguir fielmente a referência, como no `2026-12-homem-de-ferro-back-in-black/`. Os 6 passos estão no `sistema-velocity/CLAUDE.md`.
+
 ## Edições
 
 | Pasta | O que é | Versões |
