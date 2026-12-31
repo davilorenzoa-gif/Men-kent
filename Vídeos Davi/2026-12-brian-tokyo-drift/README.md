@@ -22,7 +22,7 @@ Olhar → Skyline → nome → corrida de 2001 → Velozes 2 (os dois "drift") �
 | 20–23 | semáforo, verde no "go" | entra no verde | novo |
 | 23–27 | Supra e rosto ("fast and furious") | chicote, zoom com giro | Arthur |
 | 27–34 | cavalo de pau do Evo e salto da ponte, um em cada "drift" | vertical | |
-| 34–36 | pôr do sol | luz do sol | Sentry |
+| 34–36 | pôr do sol (a faísca estoura e vira céu) | luz do sol | Sentry |
 | 36–58 (só sino) | filho, sorriso, dois carros, estrada, FOR PAUL | faixa de luz, fusões longas | |
 
 ## Música

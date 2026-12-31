@@ -16,7 +16,7 @@ sm=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1))
 A={"E1":dict(c0=(.505,.5),c1=(.505,.5),z0=.56,z1=.60,g=2.1,s=0),
 "E2":dict(c0=(.50,.5),c1=(.50,.5),z0=1.02,z1=1.09,g=.62,s=.95,a=0),
 "E3":dict(c0=(.50,.55),c1=(.33,.56),z0=1.03,z1=1.08,g=1.35,s=.9),
-"K1":dict(c0=(0,0),c1=(0,0),z0=1.2,z1=1.27,g=1.0,s=.74,a=0),
+"K1":dict(c0=(0,0),c1=(0,0),z0=1.32,z1=1.37,g=1.0,s=.74,a=0),
 "E4":dict(c0=(.43,.48),c1=(.51,.47),z0=1.04,z1=1.12,g=1.75,s=.85),
 "E5":dict(c0=(.52,.45),c1=(.68,.42),z0=1.05,z1=1.10,g=1.5,s=.9),
 "F1":dict(c0=(.50,.47),c1=(.52,.45),z0=1.16,z1=1.26,g=2.0,s=.8,ro=(-3.5,3.5)),
@@ -63,12 +63,19 @@ def fluxo(k,i):
     I,J=[np.uint8(255*np.clip(cinza(cru(k,j)[0])*A[k]["g"],0,1)**.6) for j in(i,i+1)]; h,w=I.shape; q=cv2.DISOpticalFlow_create(2)
     return cv2.resize(q.calc(cv2.resize(I,(w//2,h//2)),cv2.resize(J,(w//2,h//2)),None),(w,h))*2
 @lru_cache(8)
+@lru_cache(8)
+def rigido(k,i):
+    """fluxo do carro como bloco unico (a mureta de luz pisca e rasgaria o fluxo comum)"""
+    f=fluxo(k,i); h,w=f.shape[:2]; Y,X=np.mgrid[int(.22*h):int(.72*h):12,int(.25*w):int(.95*w):12]; P0=np.stack([X.ravel(),Y.ravel()],1).astype(np.float32); P1=P0+f[Y.ravel(),X.ravel()]
+    M,ok=cv2.estimateAffinePartial2D(P0,P1,method=cv2.RANSAC,ransacReprojThreshold=.004*w,maxIters=5000); s=math.hypot(M[0,0],M[1,0])
+    if ok.mean()<.25 or not .9<s<1.12: M=np.float32([[1,0,np.median(P1[:,0]-P0[:,0])],[0,1,np.median(P1[:,1]-P0[:,1])]])
+    X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); return np.stack([M[0,0]*X+M[0,1]*Y+M[0,2]-X,M[1,0]*X+M[1,1]*Y+M[1,2]-Y],-1).astype(np.float32)
 def clip(k,x):
     n=len(F[k])-1; x=min(max(x,0),n-.001); i=int(x); t=x-i
     if t<.1: a,al=cru(k,i)
     elif t>.9: a,al=cru(k,i+1)
     else:
-        f=fluxo(k,i); h,w=f.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); g=lambda im,s:cv2.remap(im,X+s*f[...,0],Y+s*f[...,1],1,borderMode=1)
+        f=rigido(k,i) if k=='E3' else fluxo(k,i); h,w=f.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); g=lambda im,s:cv2.remap(im,X+s*f[...,0],Y+s*f[...,1],1,borderMode=1)
         (a0,l0),(a1,l1)=cru(k,i),cru(k,i+1); a=(1-t)*g(a0,-t)+t*g(a1,1-t); al=None if l0 is None else (1-t)*g(l0,-t)+t*g(l1,1-t)
     return grade(a,k),al
 def N(k): return CUT[k][1]-CUT[k][0]
@@ -167,6 +174,8 @@ def painel():
     g,_=clip("E2",0); h,w=g.shape[:2]; cx,cy=.497*w,.925*h; H=int(2*cy); M=np.float32([[-1,0,2*cx],[0,-1,2*cy]])
     b=cv2.warpAffine(g,M,(w,H),borderMode=1); b=G(b,2); o=b.copy(); o[:h]=g; k=np.clip((np.arange(H)-(h-60))/50,0,1)[:,None,None].astype(np.float32); return o*(1-k)+b*k if True else o
 def junta(p,a,b,t):
+    if p=="D3":                                   # a faisca estoura e vira ceu
+        k=float(sm((t-.34)/.30)); l=.75*math.sin(math.pi*min(max(t,0),1))**2; return (a*(1-k)+b*k)*(1-.45*l)+l*np.float32([.70,.80,.90])
     if p=="K2":                                   # atravessa a luz do sol
         k=sm((t-.36)/.28)[...,None] if np.ndim(t) else float(sm((t-.36)/.28)); l=math.sin(math.pi*min(max(t,0),1))**2; return (a*(1-k)+b*k)*(1-.55*l)+l*np.float32([.62,.80,.90])+l*.25*G(a*(1-k)+b*k,60)
     if p=="B1":                                   # faixa de luz varre da direita pra esquerda

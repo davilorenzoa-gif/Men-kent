@@ -76,3 +76,4 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - Fluxo óptico em plano muito rápido ondula: escolher outro trecho em vez de esticar.
 - A introdução da própria música (só o sino) serve de abertura e de despedida.
 - Pacotes de cena bons pro TikTok: @movieclips tem as cenas oficiais; conferir se o arquivo é 720p antes de fixar recorte em pixel.
+- **Luz que pisca rasga o carro na câmera lenta:** mover o carro como bloco rígido (`rigido()` no `edit.py` do Brian: transformação única por RANSAC) e deixar a luz só fundir. Olhar quadro a quadro onde a diferença entre vizinhos dá pico.
