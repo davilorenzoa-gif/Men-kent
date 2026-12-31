@@ -3,8 +3,8 @@ BT=.47312*60; Q=lambda b:round(b*BT)
 C={
 "olho":("pink",1368,1383,.5,1.5,"E1"),"veloc":("bridge",2786,2806,.5,.75,"E2"),"r34":("bridge",2709,2736,.5,1.9,"E3"),"azul":("bridge",1549,1563,.5,1.9,"E4"),
 "serio":("kai",1160,1232,.5,1.,None),"dupla":("mc1",552,588,.5,1.,None),"eclipse":("fq",524,600,.55,2.2,None),"branca":("kai",330,482,.5,1.15,None),
-"noite":("kai",955,1022,.5,1.5,None),"evo":("kai",1856,1884,.5,1.,None),"perfil":("kai",1926,1966,.5,1.05,None),"cruz":("kai",1590,1662,.5,1.,None),
-"volante":("mc1",362,398,.30,1.1,None),"verde":("mc1",640,659,.5,1.05,None),"supra":("mc1",861,881,.5,1.,None),"quente":("mc1",1392,1424,.45,1.05,None),
+"noite":("kai",955,1022,.5,1.5,None),"evo":("kai",1856,1884,.5,1.,None),"perfil":("kai",1936,1966,.5,1.05,None),"cruz":("kai",1590,1662,.5,1.,None),
+"volante":("mc1",362,398,.30,1.1,None),"verde":("mc1",640,659,.5,1.05,None),"supra":("mc1",863,881,.5,1.,None),"quente":("mc1",1392,1424,.45,1.05,None),
 "cavalo":("audr",3312,3341,.5,1.,None),"salto":("bridge",3292,3306,.35,2.2,"D2"),"faisca":("bridge",3333,3342,.5,1.9,"D3"),
 "sol":("kai",3040,3140,.5,1.35,None),"filho":("f7",1193,1218,.33,.92,None),"sorriso":("f7",4478,4537,.36,.95,None),"lado":("f7",6060,6152,.5,.95,None),"estrada":("f7",6470,6575,.5,.98,None),"ceu":("f7",6850,6990,.5,1.,None)}
 # tela cheia: clipe, batida de entrada, de saida
