@@ -57,3 +57,4 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - Quando der pra achar o pacote de cenas que o autor usou, casar os quadros dele com a fonte (SIFT + `estimateAffinePartial2D`) entrega zoom, giro e velocidade exatos de cada plano.
 - Antes de medir, comparar um quadro com o vídeo que o Davi mandou: o mesmo autor tinha outro edit do Arthur com a mesma duração.
 - Recorte de gente em movimento: Robust Video Matting (~1 q/s aqui, 4 processos). Leva embora o cavalo; pra isso, BiRefNet, **um processo só** (dois ou mais estouram a memória).
+- **Contorno colorido denuncia recorte ruim:** preencher buracos (contorno externo + máscara cheia), alisar a máscara antes da linha e nunca usar fonte com o chapéu cortado (a linha desenha a borda reta). Fonte com contraluz de sol deixa halo laranja no cabelo: trocar a fonte.

@@ -5,7 +5,8 @@ from ajuste import AJ,OLHO
 cv2.setNumThreads(1)
 W=1080
 C3={"S7","S1","S2","T2","T7","C1","C3"}
-PRETO={"S4","S5","S6","S8","S9","T10"}
+PRETO={"S4","S8","T10"}
+ZF,GF=.50,.45 # v2: vai-e-volta com metade da forca
 ck=lambda k:sorted(glob.glob(f"cl/{k}/*.jpg"))
 F={k:ck(k) for k in P}
 def cinza(a): return a@np.array([.114,.587,.299],np.float32)
@@ -14,7 +15,7 @@ def grade(a,al,k):
     g=AJ[k].get("g",1.); a=np.clip(a*g,0,1.6)
     y=cinza(a)
     d=y-cv2.GaussianBlur(y,(0,0),14); f=y-cv2.GaussianBlur(y,(0,0),1.6)
-    y2=np.clip(y+d*.45+f*1.0,0,None)
+    n=AJ[k].get("n",1.); y2=np.clip(y+d*.25*n+f*.30*n,0,None)
     p=AJ[k].get("p",.035); y2=np.clip((y2-p)/(1-p),0,None); y2=y2**1.12*1.12
     y2=1-np.exp(-y2*1.55); 
     c=(a-y[...,None])/(y[...,None]+.05)
@@ -24,12 +25,18 @@ def grade(a,al,k):
     return np.clip(r,0,1.3)*al[...,None]
 @lru_cache(10)
 def cru(k,i):
-    a=cv2.imread(F[k][i]).astype(np.float32)/255; h,w=a.shape[:2]
+    a=cv2.imread(F[k][i])
+    if AJ[k].get("n",1)<1: a=cv2.bilateralFilter(cv2.GaussianBlur(a,(0,0),.8),7,40,5)
+    a=a.astype(np.float32)/255; h,w=a.shape[:2]
     if k in PRETO and k!="S9":
         al=np.clip((cv2.GaussianBlur(cinza(a),(0,0),6)-.004)/.02,0,1)
     else:
         al=cv2.imread(f"mt/{k}/{i:03d}.png",0).astype(np.float32)/255; al=cv2.resize(al,(w,h),interpolation=2)
-        al=np.clip((al-.12)/.8,0,1) if k=="S9" else np.clip((al-.35)/.62,0,1)
+        al=np.clip((al-.35)/.62,0,1)
+    if k in("S9","T9") or k[0]=="C":
+        b=np.uint8(cv2.GaussianBlur(al,(0,0),2)>.5); c=max(cv2.findContours(b,0,2)[0],key=cv2.contourArea); m=np.zeros_like(b); cv2.drawContours(m,[c],-1,1,-1)
+        dentro=cv2.GaussianBlur(cv2.erode(m,np.ones((9,9))).astype(np.float32),(0,0),2); fora=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9))).astype(np.float32),(0,0),2); al=np.maximum(al,dentro)*fora
+    if k=="C4": al=al*np.clip((.84-np.linspace(0,1,w,dtype=np.float32))/.03,0,1)[None]
     if k in PRETO: a[:40]*=np.clip((np.arange(40,dtype=np.float32)-26)/14,0,1)[:,None,None]; a[-26:]*=np.linspace(1,0,26,dtype=np.float32)[:,None,None]
     if k=="S2":
         yy,xx=np.mgrid[0:h,0:w].astype(np.float32); al=al*np.clip(1-np.maximum((xx/w-.60)/.05,0)*np.clip((yy/h-.56)/.05,0,1),0,1)
@@ -37,8 +44,7 @@ def cru(k,i):
     if k[0]!="C" and k not in PRETO:
         lx,ly=AJ[k].get("b",(.05,.10)); e=np.clip(np.minimum(X,1-X)/lx,0,1)*np.clip((1-Y)/ly,0,1); e=e*e*(3-2*e); a=a*e[...,None]
         if k in("S1","S10","T11"): al=al*e
-    if k=="S3": e=1-np.clip((X+.35*Y-.96)/.05,0,1)*np.clip((Y-.52)/.05,0,1); al=al*e
-    if k=="C1": al=al*np.clip((.80-X)/.04,0,1)
+    if k=="S3": e=1-np.clip((X+.30*Y-.93)/.05,0,1)*np.clip((Y-.50)/.05,0,1); al=al*e
     if w<1080: a=cv2.resize(a,(1080,int(h*1080/w)),interpolation=4); al=cv2.resize(al,(a.shape[1],a.shape[0]),interpolation=2)
     return np.clip(a,0,1),al
 @lru_cache(8)
@@ -93,8 +99,10 @@ def curva(c,t):
     return r
 DIR={2:(1,.35),3:(-.2,1),4:(1,-.5),5:(0,1),6:(0,1),7:(-1,.3),8:(1,.6),9:(-.6,.5),10:(-1,.2),11:(1,.1),1:(.5,-.3)}
 def mat(k,t,n):
-    e,r=curva(CV[tipo(k)],t); a=AJ[k]; dx,dy=DIR[tipo(k)]; sg=-1 if k[0]=="T" and tipo(k)!=1 else 1
-    f=150*math.exp(-max(t,0)/2.6) if tipo(k)>1 else 0; o=150*math.exp(-(n-t)/2.2)
+    e,r=curva(CV[tipo(k)],t); a=AJ[k]
+    if tipo(k)!=1: e=e**ZF; r*=GF
+    dx,dy=DIR[tipo(k)]; sg=-1 if k[0]=="T" and tipo(k)!=1 else 1
+    f=60*math.exp(-max(t,0)/4.) if tipo(k)>1 else 0; o=60*math.exp(-(n-t)/4.)
     px,py=a["c"]; s=a["z"]*e; tx,ty=a.get("t",(540,540)); r*=sg*a.get("r",1)
     ca,sa=math.cos(math.radians(r))*s,math.sin(math.radians(r))*s; H=1080*a.get("h",1)
     x0,y0=px*1080,py*H; ox=sg*dx*(f-o)+tx; oy=dy*(f-o)+ty
@@ -115,14 +123,15 @@ def cena(k,q,n):
     if tipo(k)==1: x=m*u
     else: x=m*vel(q,n)
     if "v" in a: i,j=a["v"]; x=i+(j-i)*(u if tipo(k)==1 else vel(q,n))
-    return warp(clip(k,round(x*4)/4),k,q,n)
+    return warp(clip(k,round(x*8)/8),k,q,n)
 def hsv(h):
     c=cv2.cvtColor(np.uint8([[[int(h*180)%180,170,255]]]),cv2.COLOR_HSV2BGR)[0,0]; return c.astype(np.float32)/255
 HU=[(0,.93),(2,.10),(4,.22),(6,.40),(8,.52),(11,.72),(13,.86),(16,1.1),(18,1.35),(20,1.48),(24,1.8),(27,2.1),(30,2.35),(34,2.6),(36,2.85),(38,3.1),(42,3.35),(45,3.5),(48,3.75)]
 def borda(al,cor,f=1):
-    g=lambda s:cv2.GaussianBlur(al,(0,0),s)
-    fina=np.clip(al-g(5),0,1)*al*2.6; larga=np.clip(g(16)-.02,0,1)*(1-al)*.42+np.clip(al-g(22),0,1)*al*.55
-    return ((fina+larga)*f)[...,None]*cor
+    """v2: linha fina e lisa por fora do recorte + brilho suave"""
+    b=np.clip((cv2.GaussianBlur(al,(0,0),4)-.5)/.12+.5,0,1); d=cv2.GaussianBlur(cv2.dilate(b,cv2.getStructuringElement(2,(9,9))),(0,0),1.2)
+    l=np.clip(d-al,0,1); g=cv2.GaussianBlur(l,(0,0),14)*(1-al)*1.5+cv2.GaussianBlur(l,(0,0),9)*al*.5
+    return ((l*1.1+g)*f)[...,None]*cor
 def caixa(z):
     m=np.zeros((W,W),np.float32); a=int(540-468*z); b=int(540+468*z); r=16; a2=max(a,-40); b2=min(b,W+40)
     cv2.rectangle(m,(a2+r,a2),(b2-r,b2),1,-1); cv2.rectangle(m,(a2,a2+r),(b2,b2-r),1,-1)
@@ -130,10 +139,10 @@ def caixa(z):
         for y in(a2+r,b2-r): cv2.circle(m,(x,y),r,1,-1,16)
     return cv2.GaussianBlur(m,(0,0),1)
 def clone(k,x,lado,z,ap):
-    im=clip(k,x); a=AJ[k]; s=a["z"]*(.93+.07*z); H=1080*a.get("h",1); tx=(255 if lado<0 else 835); ty=330
+    im=clip(k,x); a=AJ[k]; s=a["z"]*(.93+.07*z); H=1080*a.get("h",1); tx=(250 if lado<0 else 830); ty=310
     tx=540+(tx-540)*z; ty=540+(ty-540)*z
     M=np.array([[s,0,tx-s*a["c"][0]*1080],[0,s,ty-s*a["c"][1]*H]],np.float32); r=cv2.warpAffine(im,M,(W,W),flags=1)
-    c=r[...,:3]; y=cinza(c)[...,None]; c=np.clip((c*.55+y*.45)*1.55,0,1.1)
+    c=r[...,:3]; y=cinza(c)[...,None]; c=np.clip((c*.45+y*.55)*1.25,0,1.05)
     return c*ap+borda(r[...,3],np.array([.92,.80,1.],np.float32),.9)*ap*np.clip((860-np.arange(W,dtype=np.float32))/120,0,1)[:,None,None],r[...,3]*ap
 def cena9(k,q,n):
     r=cena(k,q,n); al=np.clip(r[...,3],0,1); c=r[...,:3]*.85; cor=hsv(np.interp(q,*zip(*HU))%1)
@@ -143,7 +152,7 @@ def cena9(k,q,n):
         b=max(fl(q-t1),fl(q-t2)); bg+=b*np.array([1.,.985,1.],np.float32)+.012
         for i,(kk,t,l) in enumerate(((L[0],t1,-1),(L[1],t2,1))):
             if q>=t:
-                cc,ca=clone(kk,(q-t)*.6,l,z,1.); bg=bg*(1-ca[...,None])+cc
+                cc,ca=clone(kk,(q-t)*.22,l,z,1.); bg=bg*(1-ca[...,None])+cc
         mk=caixa(z)[...,None]
     else: mk=1
     o=bg*(1-al[...,None])+c+borda(al,cor,1.0)
@@ -165,17 +174,11 @@ def cola(m,cx,cy,sx=1,sy=1,sh=0):
     return cv2.warpAffine(m,np.array([[sx,sh,cx-sx*w/2-sh*yc],[0,sy,cy-sy*yc]],np.float32),(W,W),flags=1)
 TX,_=letra("ARTHUR",38,10)
 def texto(im,q):
-    if not 548<=q<580 or q in(549,563,564): return im
-    sx,sy,sh,b=1,1,0,0
-    if q==548: sx=1.35
-    elif q in(554,555,556,557): sh,b=-.6,(q-553)*2.2; sy=.8
-    elif q==558: b=5
-    elif q in(572,573): sx,sy=1.4,.6
-    m=cola(TX,540,540,sx*1.4,sy*.92,sh)
-    if b: m=cv2.blur(m,(1,int(b*3)|1))*.75
-    g=cv2.GaussianBlur(m,(0,0),9)*.9+cv2.GaussianBlur(m,(0,0),34)*1.1
-    esc=1-.55*np.clip(cv2.GaussianBlur(m,(0,0),60)*4,0,1); im=im*esc[...,None]*.8
-    return im*(1-m[...,None])+m[...,None]*1.05+(g*.6)[...,None]
+    """v2: nome no peito, sem piscar e sem cobrir o rosto"""
+    if not 550<=q<594: return im
+    f=np.interp(q,[550,557,584,594],[0,1,1,0]); m=cola(TX,540,850,1.35+.05*(q-550)/44,1.0)*f
+    g=cv2.GaussianBlur(m,(0,0),9)*.6+cv2.GaussianBlur(m,(0,0),30)*.6
+    return im*(1-m[...,None])*(1-.35*np.clip(g,0,1))[...,None]+m[...,None]*1.0+(g*.35)[...,None]
 LG,LP=letra("MORGAN",76,4); SB,SP=letra("1863 — 1899",25,16,"a.ttf")
 COR=[(.10,.10,.95),(.12,.30,1.),(.45,.72,1.),(.80,.95,1.),(.62,.80,.55),(.60,.72,.18)]
 def logo(q):
@@ -209,10 +212,9 @@ def logo(q):
 SQ=[(P[k][0],P[k][1],k) for k in P if k[0]!="C"]
 def ganho(d,n,t):
     g=1.
-    if t>2 and d<4: g=[.42,.62,1.28,1.12][d] if t not in(5,6) else [.06,.10,.55,.8][d]
+    if t>2 and d<4: g=[.42,.62,1.28,1.12][d] if t not in(5,6) else [.30,.60,1.05,1.][d]
     e=n-1-d
-    if e<2 and t!=1: g*=([.55,.42] if t not in(4,5,6) else [.05,.35])[e]
-    if t in(5,6): g*=1+.12*(-1)**d
+    if e<2 and t!=1: g*=([.55,.42] if 1 else [0,0])[e]
     return g
 def quadro(q):
     if q>=926: im=logo(q)
@@ -227,9 +229,6 @@ def quadro(q):
                 im=im*np.interp(d,[155,166,171],[1,.35,.12])
         if T==2 and d<12: im=im*np.interp(d,[0,3,12],[.15,.7,1.])
         im=im*ganho(d,n,T)
-        if T==4: im=meio(im,np.interp(d,[n-9,n-5],[0,1]),q,k)
-        if T==5: im=meio(im,np.interp(d,[0,5,9,14,20],[1,.8,.3,.4,1]),q,k)
-        if T==6: im=meio(im,np.interp(d,[0,7,11],[1,1,0]),q,k)
         im=texto(im,q)
         l=np.clip(im-.62,0,1); im=im+cv2.GaussianBlur(l,(0,0),10)*.45+cv2.GaussianBlur(l,(0,0),40)*.35
     if q>=1049: im=im*.8
