@@ -42,6 +42,7 @@ Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velh
 - Aranha v1: mandou arrumar a colagem em moldura com a máscara vermelha cortada e contorno neon. Trocada por cena em tela cheia.
 
 ## Pedido de 31/12/2026 (Brian)
+- **Batida que ele quer (referência @jakkaee, 31/12):** corte a cada 0,5 s, cada cena como um golpe (entra desfocada e escura, acende, câmera lenta, apaga), moldura que gira com canto branco, clarão de 1 quadro, sem letra. "Quero assim as batidas... mais semelhante a isso possível." A v3, com direção própria, não era isso.
 - Sem referência: juntar transições, efeitos e rotações dos edits anteriores, **mais clean e não tão rápido**. "Quero algo digno." Falta a opinião dele.
 - **v1 reprovada:** música emendada ("fica recomeçando e parando") e giros rápidos ("virando muito rápido, não tá clean").
 - **REGRA: música sempre num trecho contínuo, sem pular nem repetir pedaço.** Se o edit ficar curto ou longo, muda a duração do edit, nunca a música.

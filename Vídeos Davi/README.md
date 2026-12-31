@@ -119,4 +119,4 @@ Nesse caso valem as regras da GuDev: só dado real do cliente, nada inventado.
 - **Gravação ruidosa de celular:** redução espectral com o perfil de ruído tirado de um trecho sem fala (`audio/editar_paulin.py`), depois conferir transcrevendo.
 - Trilha sem direito autoral: `audio/trilha.py` (drone, pulso, percussão grave, piano, cordas, vento nas aproximações) + `audio/mix.py` (limpeza da voz, −16 LUFS, ducking).
 - `2026-12-homem-aranha-symbiote/`: Homem-Aranha traje preto, 11,2 s, 1080x1080; 1º edit usando a referência só como base e mesclando os anteriores (história do simbionte, vermelho só no traje antigo, lente que acende).
-- `2026-12-brian-tokyo-drift/`: Brian O'Conner (Velozes 1, 2 e 7), v3 de 28,9 s em 1920x1080 com direção própria: rotação contínua, câmera lenta e batida (v2 no modelo do Homem de Ferro; v1 reprovada).
+- `2026-12-brian-tokyo-drift/`: Brian O'Conner (Velozes 1, 2 e 7), **v4 de 20,3 s, 1080x1080, fiel ao edit do @jakkaee** (corte a cada 0,5 s, moldura que gira, entrada desfocada; v3 com direção própria; v2 no modelo do Homem de Ferro; v1 reprovada).
