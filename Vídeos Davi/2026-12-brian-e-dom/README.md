@@ -16,4 +16,4 @@ Edit pessoal do Davi, nunca case da GuDev. 20,3 s, 1080x1080, 60 q/s. Pedido dep
 
 **Refazer:** pôr os pacotes de cena em `../e5/pk/`, o RVM em `../e3/mod/rvm.onnx` e a música em `ref.m4a`; `ext.py 0..3`, depois `rend.sh`. `conf.py` confere quadros parados e clarões e compara com a referência (`../e8/ref.mp4`). Trocar cenas só em `plano.py`.
 
-Vídeo, música e cenas ficam fora do repo (público). Falta o Davi ver e ouvir no celular.
+Vídeo, música e cenas ficam fora do repo (público). O Davi aprovou ("tá top, deixa assim") e apontou cenas repetidas (mesma multidão e mesmo carro várias vezes): não mexer, corrigir no próximo.
