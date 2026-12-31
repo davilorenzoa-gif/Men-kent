@@ -36,3 +36,6 @@ Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velh
 - [ ] Prévia de 5 s "Só mais uma volta" (28/12/2026): íris saindo da roda, risco lateral, carro travado, letra que gira com o carro.
 - [ ] Transições 31 a 35 do catálogo.
 - [ ] **Clark, "O herói é feito no momento"** (28/12/2026): 1ª versão nossa a partir de um edit do @marcin_future. Pedido: "tentando ser fiel ao vídeo que eu te mandei, mas não copie, faz algo nosso". Perguntar o que achou das lembranças dentro do diálogo, das 3 cores com sentido e da tela que abre como olho.
+
+## Pedido de 31/12/2026 (Homem-Aranha)
+- O Davi quer que o edit comece a **mudar aos poucos em relação à referência**: usar como base e mesclar o que já aprendemos nos outros. Se ficar tosco, voltar pra referência e ser o mais fiel possível.
