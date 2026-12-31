@@ -14,5 +14,8 @@ Pessoal, não é GuDev. Recriação fiel do edit de @phznyl (tiktok.com/@phznyl/
 ## Refazer
 Baixar `o.mp4` (referência), `pk/iuli.mp4` e `pk/big4.mp4`; `extrai.py` → `folha.py` (enquadramento) → `edit.py q0 q1 parte.mp4` em paralelo → concat com o áudio do `o.mp4` → `confere.py`. Trocar cena ou enquadramento: `plano.py`.
 
+## v2 (31/12/2026, principal)
+O Davi gostou da v1 ("Ótimo, mantém assim") e pediu "só mude algumas cenas, para não parecer cópia". Edição idêntica, 7 planos trocados: abertura (Bob na rua), poltrona com milk-shake, rosto no asfalto, mão sobre a torre, Void com o Empire State e o helicóptero, Bob caído no laboratório e, no fim, o Void derrubando o helicóptero. `projeto/plano.py` = v2; `plano_v1.py` = v1.
+
 ## Falta
-O Davi ver e ouvir. Música e cenas são de terceiros: só uso pessoal.
+O Davi ver e ouvir a v2. Música e cenas são de terceiros: só uso pessoal.
