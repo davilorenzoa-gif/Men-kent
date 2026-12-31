@@ -38,3 +38,10 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - Montar com os clipes pequenos primeiro e trocar pelos ampliados depois: a câmera do JSON não muda.
 - `matchCut` com pouca sobra na fonte espelha a borda. Conferir na folha.
 - Marca de quem fez o clipe fica; crédito no README.
+
+## "Faz igual a este edit" (Homem de Ferro, 31/12/2026)
+- **Procurar o pacote de cenas do autor** (scenepack no TikTok) antes de medir cor: comparando o clipe cru com o edit, o CC sai como curva exata, e dá pra ver se existe zoom ou não (ali não existia).
+- **Transição pode ser só 1 quadro branco.** Medir antes de inventar flash com fade.
+- **Texto em perspectiva que desliza gira junto:** cada ponto anda `t × (1 + inclinação × distância)`. Mover a letra como figurinha deixa os primeiros quadros errados em até 60 px.
+- Fonte não achada: redesenhar o alfabeto em polígonos sobre os quadros fica mais limpo que recortar a letra do vídeo.
+- Conferir **os 3 primeiros quadros** de cada palavra lado a lado: é onde o rastreio erra.

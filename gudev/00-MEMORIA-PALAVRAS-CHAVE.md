@@ -1201,3 +1201,7 @@ Palavras: YouTube, acesso, KATSEYE, bare minimum, Neymar, edit de referência, l
 Busca do YouTube pelo MCP testada e ok. Edit 1:1 de 17 s em `Vídeos Davi/2026-12-katseye-bare-minimum/` (código e medidas; mídia fora do repo), com o som da referência a pedido do Davi. **Créditos do HasData acabaram**; `yt-dlp --flat-playlist` no perfil do TikTok lista vídeos e hashtags de graça. Falta o Davi ver no celular.
 **Versão 2 no mesmo dia** (a 1ª foi reprovada: faltava o reverse e as transições não batiam): movimento medido quadro a quadro na referência (`medir.py` → `curvas.json`) e cenas escolhidas pelo mesmo gesto. É pra irmã do Davi. Usar esse método em todo "faz igual a este edit".
 **Versão 6 (principal):** vai e volta das 8 cenas do meio bem mais lento e limpo (era esse o reverse que ele queria). **Versão 5:** abertura trocada, reverse suave num cosseno só, desacelerado duas vezes a pedido dele. Falta o Davi aprovar.
+
+### 31/12/2026 · Edit do Homem de Ferro "Back in Black"
+Palavras: Homem de Ferro, Iron Man, Back in Black, AC/DC, ollytoxic111, shin.scps, scenepack, quadro branco, letra de vidro, janela, CC, edit igual à referência.
+Edit pessoal 1:1 (22 s, 1920×1080, 60 q/s) em `Vídeos Davi/2026-12-homem-de-ferro-back-in-black/` (código e medidas; mídia fora do repo). Achado o pacote de cenas que o autor usou, o CC saiu como curva exata. Lições no `LESSONS-LEARNED.md` do sistema-velocity. Falta o Davi ver e ouvir.
