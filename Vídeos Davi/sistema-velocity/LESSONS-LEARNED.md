@@ -65,3 +65,4 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - Luz dentro de olho ou lente: a forma tem que **acompanhar o movimento do clipe** (marcar no começo e no fim e interpolar). Forma parada vaza pra fora.
 - Vídeo pequeno (720 px) em corte quadrado: ampliar com `nitidez_ia.py` antes.
 - HasData ficou sem crédito (renova em 22/01/2027): `yt-dlp` lista e baixa perfil do TikTok sozinho.
+- **Cena de destaque com recorte (v2 do Aranha):** antes de fazer colagem, tentar o fundo do próprio plano recolorido em volta do recorte: nada fica cortado e erro de borda não aparece. Conferir a máscara de **todos** os quadros (mão e braço somem primeiro) e consertar pelos vizinhos com fluxo óptico.

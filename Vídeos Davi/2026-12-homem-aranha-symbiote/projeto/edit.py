@@ -71,7 +71,7 @@ def mat(k,q,n,w):
     else: lz+=.035*np.clip(q/n,0,1)
     if k=="B16": v=np.clip((q-(n-9))/9,0,1.1)**2.2; lz+=1.75*v; ro+=8*v
     z=j["z"]*math.exp(lz); tx,ty=j.get("t",(540,540)); x0,y0=j["c"][0]*w,j["c"][1]*W
-    if k!="B7": zz=j["z"]; my=min(540/zz+12,W/2); mx=min(540/zz+12,w/2); y0=min(max(y0,my),W-my); x0=min(max(x0,mx),w-mx)
+    zz=j["z"]; my=min(540/zz+12,W/2); mx=min(540/zz+12,w/2); y0=min(max(y0,my),W-my); x0=min(max(x0,mx),w-mx)
     if k=="B16": f=np.clip((q-(n-13))/11,0,1); f=f*f*(3-2*f); x0+=f*(.445-j["c"][0])*w; y0+=f*(.37-j["c"][1])*W
     ca,sa=math.cos(math.radians(ro))*z,math.sin(math.radians(ro))*z
     return np.array([[ca,-sa,tx+dx*W-ca*x0+sa*y0],[sa,ca,ty+dy*W-sa*x0-ca*y0]],np.float32)
@@ -106,24 +106,28 @@ def limpa(al):
 def atras(k,x,tx,ty,s):
     r,al=clip(k,x); al=limpa(al); j=AJ[k]; h,w=r.shape[:2]; z=j["z"]*s; M=np.array([[z,0,tx-z*j["c"][0]*w],[0,z,ty-z*j["c"][1]*h]],np.float32)
     return cv2.warpAffine(r,M,(W,W)),cv2.warpAffine(al,M,(W,W))
+def limpa7(al):
+    n,l,st,_=cv2.connectedComponentsWithStats(np.uint8(al>.4)); ok=[i for i in range(1,n) if st[i,4]>2500 and st[i,1]+st[i,3]>70]
+    return al*G(cv2.dilate(np.isin(l,ok).astype(np.uint8),np.ones((7,7))).astype(np.float32),1.5)
+def mb7(x):
+    i=int(x); t=x-i; g=lambda j:limpa7(np.clip((cv2.imread(f"mb/B7/{min(j,32):03d}.png",0).astype(np.float32)/255-.3)/.6,0,1))
+    if t<.13: return g(i)
+    if t>.87: return g(i+1)
+    f=fluxo("B7",i); X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(W,dtype=np.float32)); h=lambda m,s:cv2.remap(m,X+s*f[...,0],Y+s*f[...,1],1,borderMode=1)
+    return (1-t)*h(g(i),-t)+t*h(g(i+1),1-t)
 def b7(q,n):
-    """ele de preto na frente; atras, quem ele era (o unico vermelho depois do drop)"""
-    r,al=base("B7",q,n); al=limpa(al); T1,T2=9,28
-    p=warp(np.dstack([r*al[...,None],al]),"B7",q,n,0); fr,fa=p[...,:3],np.clip(p[...,3],0,1)
-    cen=warp(r,"B7",q,n); e=np.clip((q-T1+4)/4,0,1); bg=cen*(1-e)*.9
-    fl=lambda t:[1.2,.9,.55,.34,.22,.14,.08,.04][int(t)] if 0<=t<8 else 0
-    if q>=T1:
-        bg=bg*0+max(fl(q-T1),fl(q-T2))*np.float32([1,1,1])+.012
-        for kk,t,tx,ty in(("C1",T1,300,350),("C2",T2,800,330)):
-            if q>=t:
-                u=(q-t)/20; c,ca=atras(kk,min((q-t)*.35,19),tx,ty,1+.03*u); en=np.clip((q-t+1)/3,0,1); bg=bg*(1-ca[...,None]*en)+c*.80*ca[...,None]*en
-    o=bg*(1-fa[...,None])+fr
-    if q>=T1-3:
-        o=o+linha(fa,(.20,.16,1.) if q>=T1 else (1,1,1),np.clip((q-T1+4)/4,0,1)*.95)
-    if q>=T1: o=o*(caixa(1+.012*(q-T1)/36)[...,None])
-    if q>n-NO:                                        # sai no mesmo borrao dos outros cortes
-        v=np.clip((q-(n-NO))/NO,0,1)**2.6*W*.95; b=int(v*.45)|1; o=cv2.blur(o.astype(np.float32),(max(b,1),1)); o=cv2.warpAffine(o,np.float32([[1,0,-v],[0,1,0]]),(W,W),borderMode=4)
-    return o
+    """tela cheia: ele em prata, a cidade de verdade atras acende em vermelho na batida"""
+    u=q/max(n-1,1); x=round((6+25.9*(u+.06*math.sin(2*math.pi*u)))*8)/8
+    r,_=clip("B7",x); al=mb7(x); T1,T2=9,28
+    on=np.clip((q-T1+2)/3,0,1); pul=lambda t:math.exp(-t/6) if t>=0 else 0; k=on*(1+.9*pul(q-T1)+.7*pul(q-T2))
+    y=cinza(r); lum=G(y,2.2)*.9+G(y,16)*1.1+G(y,60)*.9+.018                 # cidade desfocada, vira luz
+    lum=lum*np.clip((np.arange(W)/W-.045)/.12,0,1)[:,None]
+    bg=r*(1-on)+lum[...,None]*np.float32([.09,.06,1.0])*k
+    if x<20: z=np.zeros_like(y); z[90:250,890:1005]=1; v=G(cv2.dilate(np.clip((G(y,2)-.55)/.15,0,1)*z,np.ones((11,11))),3); al=al*(1-v)   # luz da cidade entre os dedos
+    m=G(al,.8)[...,None]; fr=r*1.12
+    dentro=np.clip(G(1-al,13)-.05,0,1)*al                                     # a luz vermelha pega na borda dele
+    fr=fr+(dentro*(.25+1.6*y)*.55*k)[...,None]*np.float32([.10,.07,1.])
+    return warp(bg*(1-m)+fr*m,"B7",q,n)
 def texto():
     ft=ImageFont.truetype("t.ttf",150); s="SYMBIOTE"; im=Image.new("L",(1080,300),0); d=ImageDraw.Draw(im); e=10; w=sum(ft.getlength(c)+e for c in s)-e; x=540-w/2
     for c in s: d.text((x,60),c,font=ft,fill=255); x+=ft.getlength(c)+e
