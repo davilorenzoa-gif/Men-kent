@@ -1203,6 +1203,7 @@ Busca do YouTube pelo MCP testada e ok. Edit 1:1 de 17 s em `Vídeos Davi/2026-1
 **Versão 6 (principal):** vai e volta das 8 cenas do meio bem mais lento e limpo (era esse o reverse que ele queria). **Versão 5:** abertura trocada, reverse suave num cosseno só, desacelerado duas vezes a pedido dele. Falta o Davi aprovar.
 
 ### 31/12/2026 · Edit do Sentry "It shines"
+- **Arthur Morgan / RDR2 / Red Dead / dyxz (31/12/2026):** edit pessoal, 17,5 s, fundo preto, 21 cenas sem repetir, em `Vídeos Davi/2026-12-arthur-morgan/`.
 Palavras: Sentry, Sentinela, Void, Bob, Thunderbolts, phznyl, It shines, iuliscenepacks, janela, clarão, fusão. Recriação fiel em `Vídeos Davi/2026-12-sentry-it-shines/`. HasData sem crédito até 22/01/2027. Falta o Davi ver e ouvir.
 
 ### 31/12/2026 · Edit do Homem de Ferro "Back in Black"

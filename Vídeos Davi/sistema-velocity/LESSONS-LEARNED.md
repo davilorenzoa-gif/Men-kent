@@ -52,3 +52,8 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - Clarão e fusão: mínimos quadrados quadro a quadro (`I = a·A + b·B + c·branco`) dá a opacidade exata.
 - Janela recortada: conferir o que cai dentro dela em 3 quadros; na 1ª versão ficou preta porque o rosto estava fora.
 - "Stretched" = filme 2,39:1 espremido em quadrado e esticado 1,374×; dá pra usar o filme em 1920 na mesma geometria.
+
+## Medir zoom e giro pela fonte (Arthur Morgan, 31/12/2026)
+- Quando der pra achar o pacote de cenas que o autor usou, casar os quadros dele com a fonte (SIFT + `estimateAffinePartial2D`) entrega zoom, giro e velocidade exatos de cada plano.
+- Antes de medir, comparar um quadro com o vídeo que o Davi mandou: o mesmo autor tinha outro edit do Arthur com a mesma duração.
+- Recorte de gente em movimento: Robust Video Matting (~1 q/s aqui, 4 processos). Leva embora o cavalo; pra isso, BiRefNet, **um processo só** (dois ou mais estouram a memória).
