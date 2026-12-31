@@ -46,3 +46,4 @@ Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velh
 - **v1 reprovada:** música emendada ("fica recomeçando e parando") e giros rápidos ("virando muito rápido, não tá clean").
 - **REGRA: música sempre num trecho contínuo, sem pular nem repetir pedaço.** Se o edit ficar curto ou longo, muda a duração do edit, nunca a música.
 - **REGRA: sem giro inventado.** Quando não houver referência nova, o modelo padrão é o **Homem de Ferro "Back in Black"** ("é só seguir aquele modelo que eu te mando"): 1 quadro branco, janelas, letra na voz, sem câmera acrescentada.
+- **v2 (modelo Homem de Ferro):** "isso tá legal", mas faltou movimento: quer **rotação, câmera lenta e batida**, misturando Arthur, Aranha e KATSEYE, com **direção própria, "não fique preso a um efeito"**. A regra "sem giro" vale pra giro rápido e solto; giro que sai de uma cena e continua na outra pode. v3 esperando a opinião dele.
