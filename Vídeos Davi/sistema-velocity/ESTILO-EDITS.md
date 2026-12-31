@@ -43,3 +43,6 @@ Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velh
 
 ## Pedido de 31/12/2026 (Brian)
 - Sem referência: juntar transições, efeitos e rotações dos edits anteriores, **mais clean e não tão rápido**. "Quero algo digno." Falta a opinião dele.
+- **v1 reprovada:** música emendada ("fica recomeçando e parando") e giros rápidos ("virando muito rápido, não tá clean").
+- **REGRA: música sempre num trecho contínuo, sem pular nem repetir pedaço.** Se o edit ficar curto ou longo, muda a duração do edit, nunca a música.
+- **REGRA: sem giro inventado.** Quando não houver referência nova, o modelo padrão é o **Homem de Ferro "Back in Black"** ("é só seguir aquele modelo que eu te mando"): 1 quadro branco, janelas, letra na voz, sem câmera acrescentada.

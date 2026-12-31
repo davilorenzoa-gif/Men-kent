@@ -77,3 +77,4 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - A introdução da própria música (só o sino) serve de abertura e de despedida.
 - Pacotes de cena bons pro TikTok: @movieclips tem as cenas oficiais; conferir se o arquivo é 720p antes de fixar recorte em pixel.
 - **Luz que pisca rasga o carro na câmera lenta:** mover o carro como bloco rígido (`rigido()` no `edit.py` do Brian: transformação única por RANSAC) e deixar a luz só fundir. Olhar quadro a quadro onde a diferença entre vizinhos dá pico.
+- **v2 do Brian:** pedido sem referência não é licença pra inventar linguagem: usar o sistema do último edit aprovado. Pacote de cenas deixa sobra de outro plano nas pontas: cortar pelo pico de diferença entre quadros antes de montar.
