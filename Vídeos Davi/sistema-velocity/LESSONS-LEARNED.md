@@ -45,3 +45,10 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - **Texto em perspectiva que desliza gira junto:** cada ponto anda `t × (1 + inclinação × distância)`. Mover a letra como figurinha deixa os primeiros quadros errados em até 60 px.
 - Fonte não achada: redesenhar o alfabeto em polígonos sobre os quadros fica mais limpo que recortar a letra do vídeo.
 - Conferir **os 3 primeiros quadros** de cada palavra lado a lado: é onde o rastreio erra.
+
+## Achar o pacote e medir a opacidade (Sentry, 31/12/2026)
+- Referência baixada do app vem em 576p 30 q/s; pelo `yt-dlp` no perfil do autor costuma ter 1080p 60 q/s. Medir sempre no original.
+- Sem busca do TikTok (HasData sem crédito até 22/01/2027): abrir `tiktok.com/discover/<assunto>-scene-pack` no Playwright e colher os links; o pacote certo mostra as cenas na mesma ordem do edit.
+- Clarão e fusão: mínimos quadrados quadro a quadro (`I = a·A + b·B + c·branco`) dá a opacidade exata.
+- Janela recortada: conferir o que cai dentro dela em 3 quadros; na 1ª versão ficou preta porque o rosto estava fora.
+- "Stretched" = filme 2,39:1 espremido em quadrado e esticado 1,374×; dá pra usar o filme em 1920 na mesma geometria.
