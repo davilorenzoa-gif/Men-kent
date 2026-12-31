@@ -4,7 +4,7 @@ C={
 "olho":("pink",1368,1383,.5,1.5,"E1"),"veloc":("bridge",2786,2806,.5,.75,"E2"),"r34":("bridge",2709,2736,.5,1.9,"E3"),"azul":("bridge",1549,1563,.5,1.9,"E4"),
 "serio":("kai",1160,1232,.5,1.,None),"dupla":("mc1",552,588,.5,1.,None),"eclipse":("fq",524,600,.55,2.2,None),"branca":("kai",330,482,.5,1.15,None),
 "noite":("kai",955,1022,.5,1.5,None),"evo":("kai",1856,1884,.5,1.,None),"perfil":("kai",1936,1966,.5,1.05,None),"cruz":("kai",1590,1662,.5,1.,None),
-"volante":("mc1",362,398,.30,1.1,None),"verde":("mc1",640,659,.5,1.05,None),"supra":("mc1",863,881,.5,1.,None),"quente":("mc1",1392,1424,.45,1.05,None),
+"volante":("mc1",362,398,.30,1.1,None),"verde":("mc1",640,659,.5,1.05,None),"supra":("mc1",863,881,.5,1.,None),"quente":("mc1",1412,1448,.45,1.05,None),
 "cavalo":("audr",3312,3341,.5,1.,None),"salto":("bridge",3292,3306,.35,2.2,"D2"),"faisca":("bridge",3333,3342,.5,1.9,"D3"),
 "sol":("kai",3040,3140,.5,1.35,None),"filho":("f7",1193,1218,.33,.92,None),"sorriso":("f7",4478,4537,.36,.95,None),"lado":("f7",6060,6152,.5,.95,None),"estrada":("f7",6470,6575,.5,.98,None),"ceu":("f7",6850,6990,.5,1.,None)}
 # tela cheia: clipe, batida de entrada, de saida
@@ -28,7 +28,7 @@ L=[("BRIAN",Q(15.75),seg(18),w,(70,600,330,760),"esq"),("O'CONNER",Q(16.5),seg(1
 ("DRIFT",Q(40)+1,seg(41),"vidro",(380,1540,99,981),"nada"),("DRIFT",Q(41)+1,seg(42),"vidroc",(380,1540,99,981),"nada"),("DRIFT",Q(42)+1,seg(43),"vermelho",(380,1540,99,981),"nada")]
 
 # trecho usado de cada clipe (camera lenta de verdade) e ponto em volta do qual a camera gira (olho, farol, volante)
-U={"olho":(0,15),"veloc":(0,20),"r34":(0,23),"azul":(0,14),"serio":(0,39),"dupla":(0,30),"eclipse":(10,38),"branca":(62,105),"noite":(0,30),"evo":(0,25),"perfil":(0,27),"cruz":(8,38),"volante":(0,28),"verde":(0,8),"supra":(0,18),"quente":(0,30),"cavalo":(6,22),"salto":(1,12),"faisca":(0,9),"sol":(0,28),"filho":(0,25),"sorriso":(22,50),"lado":(0,34),"estrada":(28,74),"ceu":(0,62)}
+U={"olho":(0,15),"veloc":(0,20),"r34":(0,23),"azul":(0,14),"serio":(0,39),"dupla":(0,30),"eclipse":(10,38),"branca":(62,105),"noite":(0,30),"evo":(0,25),"perfil":(0,27),"cruz":(8,38),"volante":(0,28),"verde":(0,8),"supra":(0,18),"quente":(0,8),"cavalo":(6,22),"salto":(1,12),"faisca":(0,9),"sol":(0,28),"filho":(0,25),"sorriso":(22,50),"lado":(0,34),"estrada":(28,74),"ceu":(0,62)}
 AN={"olho":(.79,.46),"veloc":(.5,.82),"r34":(.5,.52),"azul":(.47,.34),"serio":(.43,.44),"dupla":(.5,.6),"eclipse":(.47,.38),"branca":(.47,.36),"noite":(.55,.4),"evo":(.45,.5),"perfil":(.5,.45),"cruz":(.5,.35),"volante":(.35,.35),"verde":(.5,.5),"supra":(.55,.55),"quente":(.35,.38),"cavalo":(.42,.5),"salto":(.42,.52),"faisca":(.55,.55),"sol":(.5,.42),"filho":(.4,.45),"sorriso":(.47,.4),"lado":(.5,.6),"estrada":(.5,.5),"ceu":(.5,.5)}
 # passagem ao entrar em cada cena: (dx,dy,giro,zoom), quadros de saida e de entrada
 GE={"veloc":((0,0,9,.35),16,26),"r34":((0,0,0,.45),14,24),"azul":((0,0,-8,.30),15,26),"serio":((0,0,8,.32),16,30),"dupla":((0,0,0,.04),13,22),"eclipse":((0,0,-9,.35),16,30),"branca":((0,0,7,.34),14,26),
