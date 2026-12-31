@@ -1,5 +1,16 @@
 # Brian O'Conner · Tokyo Drift (31/12/2026)
 
+## v2 (31/12/2026, versão principal)
+O Davi reprovou a v1: "a música fica recomeçando e parando", "essa rotação tá muito rápida, não tá clean", "faz exatamente igual esses últimos vídeos" (o modelo é o Homem de Ferro, o do "CAT'S EYES").
+- **Música:** um trecho contínuo do arquivo (1,98 s a 30,85 s), sem emenda; só um fade no fim.
+- **Sistema do Homem de Ferro:** 16:9 1920×1080 60 q/s, corte seco com 1 quadro branco na batida, janelas com a próxima cena, mesma curva de cor, a letra da música palavra por palavra (branca e vermelha, com sombra dura, entrando em perspectiva), palavras gigantes de vidro (BRIAN, TOKYO, GO, DRIFT) e DAVI pequeno. **Nenhum giro nem zoom acrescentado.**
+- Do Aranha: clarão quando o grave entra. Do Sentry: só 2 fusões, na estrada do final.
+- Cena casada com a palavra: SEEN = ele olhando, GO = semáforo verde, FAST AND FURIOUS = Supra, cada DRIFT = um corte de carro.
+- 28,9 s, 1.732 quadros. Código em `projeto-v2/` (usa `caminhos3d.json` do Homem de Ferro, a pasta de clipes e os quadros ampliados da v1). Letras W e F desenhadas agora em `glifos.py`.
+- Falta o Davi ver e ouvir.
+
+# v1 (reprovada)
+
 Edit pessoal do Davi (não é GuDev). 27,4 s, 1080×1080, 60 q/s. Música: Teriyaki Boyz, "Tokyo Drift". **1º edit sem vídeo de referência**: direção nossa, somando os anteriores. Vídeo, música e cenas ficam fora do repo.
 
 Pedido: "tudo que você aprendeu, as transições dos vídeos que eu te mandei, as rotações, não pode ser tão rápido, algo mais clean, digna".
