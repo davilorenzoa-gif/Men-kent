@@ -1,0 +1,2 @@
+ls b/*.mkv | sort | sed "s/^/file '/;s/$/'/" > l.txt
+ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -i r6.mp4 -map 0:v -map 1:a -af "atrim=0:13.05,afade=t=out:st=12.93:d=0.12" -t 13.05 -c:v libx264 -vf scale=in_color_matrix=bt601:out_color_matrix=bt709 -preset slow -crf 16 -threads 4 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -movflags +faststart mj.mp4; ls -la mj.mp4
