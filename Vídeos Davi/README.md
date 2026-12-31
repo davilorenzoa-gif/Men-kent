@@ -121,4 +121,4 @@ Nesse caso valem as regras da GuDev: só dado real do cliente, nada inventado.
 - `2026-12-homem-aranha-symbiote/`: Homem-Aranha traje preto, 11,2 s, 1080x1080; 1º edit usando a referência só como base e mesclando os anteriores (história do simbionte, vermelho só no traje antigo, lente que acende).
 - `2026-12-brian-tokyo-drift/`: Brian O'Conner (Velozes 1, 2 e 7), **v4 de 20,3 s, 1080x1080, fiel ao edit do @jakkaee** (corte a cada 0,5 s, moldura que gira, entrada desfocada; v3 com direção própria; v2 no modelo do Homem de Ferro; v1 reprovada).
 - `2026-12-brian-e-dom/`: Brian e Dom (Velozes 1 a 7), 20,3 s, mesmo estilo e música da v4 do Brian, cenas todas novas: moldura passando atrás da pessoa e próxima cena nos cantos da virada.
-- `2026-12-michael-jackson/`: Michael Jackson, 13 s, 4:5, igual à referência @musaedits_9 golpe por golpe, em 1440x1800 (v2: fontes nítidas + IA de nitidez, nome MICHAEL).
+- `2026-12-michael-jackson/`: Michael Jackson, 13 s, 4:5, igual à referência @musaedits_9 golpe por golpe, em 1440x1800 (v3: fontes nítidas + IA de nitidez, cena que corre na batida e segura no meio).
