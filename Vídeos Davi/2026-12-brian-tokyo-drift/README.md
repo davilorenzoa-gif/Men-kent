@@ -1,6 +1,16 @@
 # Brian O'Conner · Tokyo Drift (31/12/2026)
 
-## v2 (31/12/2026, versão principal)
+## v3 (31/12/2026, versão principal): direção própria
+Pedido depois da v2 ("isso tá legal"): "umas rotação, umas câmeras lentas, umas batidas"; misturar Arthur, Aranha e KATSEYE; "crie uma direção própria, não fique preso a um efeito".
+- **Três tempos:** preto e prata só com a íris e o painel em azul → a cor explode no grave (batida 4) com o Skyline → câmera lenta dourada até "FOR PAUL".
+- **Rotação (Arthur, Jason):** sai de uma cena e continua na outra, em volta do olho, farol ou volante (`AN`); 7 a 9° saindo em ~15 quadros e assentando em ~26. Zoom sempre cobre a tela (`cobre`), sem borda espelhada. Nos DRIFT o mundo gira 3x pro mesmo lado e a palavra fica parada.
+- **Câmera lenta (KATSEYE velocity):** corre no corte, desacelera no meio, empurrão na batida (`rampa`); trecho de cada clipe em `U`.
+- **Batida:** só nos graves medidos (`PU`): zoom de 4,5% que entra em 3 quadros e solta devagar, leve separação de cor. Sem tremida.
+- **Empurrão:** 3 cenas entram empurrando a anterior (`DESL`), na direção do carro. **Clarão** do Aranha nos graves. Do Homem de Ferro ficaram a letra, o vidro e um par de janelas antes do DRIFT.
+- BRIAN | O'CONNER dos dois lados do rosto, sem cobrir. Plano do olho estabilizado pela íris (`iris.json`).
+- Mesma música contínua da v2. Código em `projeto-v3/`. Falta o Davi ver e ouvir.
+
+## v2 (31/12/2026)
 O Davi reprovou a v1: "a música fica recomeçando e parando", "essa rotação tá muito rápida, não tá clean", "faz exatamente igual esses últimos vídeos" (o modelo é o Homem de Ferro, o do "CAT'S EYES").
 - **Música:** um trecho contínuo do arquivo (1,98 s a 30,85 s), sem emenda; só um fade no fim.
 - **Sistema do Homem de Ferro:** 16:9 1920×1080 60 q/s, corte seco com 1 quadro branco na batida, janelas com a próxima cena, mesma curva de cor, a letra da música palavra por palavra (branca e vermelha, com sombra dura, entrando em perspectiva), palavras gigantes de vidro (BRIAN, TOKYO, GO, DRIFT) e DAVI pequeno. **Nenhum giro nem zoom acrescentado.**
