@@ -1,5 +1,5 @@
 import cv2,numpy as np,subprocess
-S="sentry-it-shines.mp4"; r=lambda f:np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f,"-fps_mode","passthrough","-vf","scale=108:108:flags=area","-pix_fmt","bgr24","-f","rawvideo","-"]),np.uint8).reshape(-1,108,108,3).astype(np.float32)
+S="sentry-it-shines-v2.mp4"; r=lambda f:np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f,"-fps_mode","passthrough","-vf","scale=108:108:flags=area","-pix_fmt","bgr24","-f","rawvideo","-"]),np.uint8).reshape(-1,108,108,3).astype(np.float32)
 A,B=r("o.mp4"),r(S); print("quadros",len(A),len(B))
 j=lambda X:np.abs(X[1:]-X[:-1]).mean((1,2,3)); a,b=j(A),j(B)
 C=[62,155,230,275,320,407,450,542,584,675,753,800,840,923,965,1055,1140,1184,1229,1280,1442,197,360,620,713,875,1094]
