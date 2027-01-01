@@ -35,4 +35,4 @@ Legendas: Times Bold. Nome no peito: Game of Squids. Texto inclinado: Montserrat
 - O quadro colorido do flash (1532) é aproximado; a mão que passa na frente no plano do sobretudo não existe na nossa fonte.
 
 ## Status
-Entregue em 01/01/2027. Falta a opinião do Davi.
+Entregue em 01/01/2027. **Aprovado pelo Davi no mesmo dia e virou a régua do gosto dele:** ver `MODELO-DE-GOSTO.md`.
