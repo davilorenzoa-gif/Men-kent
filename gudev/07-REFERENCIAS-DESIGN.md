@@ -374,3 +374,6 @@ teenage.engineering (1 fonte, 2 fundos, objeto solto) e eucatex.com.br (instituc
 
 ## Cara de gente (26/12/2026)
 6 sites abertos no computador e no celular: Bub & Grandma's (fachada desenhada + 3 botões de pedir), Délice (letra que vira a forma da foto), MANA (sabor troca o cenário), Chambres d'Amis (nome em dois cantos), B.Y.O.B. (letra que é o objeto), MOXIE (1 cor + 1 letra, bom pra lead sem foto). Tabela por nicho e números de 137 sites em `gudev/aprendizados/pesquisa-geral-2026-12-26.md`, seção 5.
+
+## Estrada e viagem (01/01/2027)
+Endless Road (mundo leve, carro parado e estrada correndo; sem licença, só observar), MotionSites `Alpine Tower Ride` (palco fixo, contador de altitude, 4% de descanso no fim) e 24 fotos reais da Serra do Rio do Rastro no Wikimedia. Tabela em `sites/primeira-marcha/DIRECAO.md`.

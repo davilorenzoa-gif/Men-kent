@@ -1,0 +1,78 @@
+@font-face{font-family:Overpass;src:url(fontes/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Overpass Mono";src:url(fontes/overpass-mono.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--noite:#070b14;--noite2:#0e1627;--linha:#2a3550;--texto:#f4f0e7;--texto2:#bcc2d0;--am:#ffb53e;--am2:#ffc769;--tinta:#1a1204;--r:6px;--m:clamp(20px,4vw,64px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--noite)}
+body{font:400 1.0625rem/1.5 Overpass,system-ui,sans-serif;color:var(--texto);background:var(--noite);-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:800;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+p{text-wrap:pretty}a{color:inherit;text-underline-offset:.2em}
+fieldset{border:0;padding:0;min-width:0}legend{padding:0}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px;border-radius:var(--r)}
+.pula{position:fixed;left:var(--m);top:-80px;z-index:20;background:var(--am);color:var(--tinta);padding:14px 20px;border-radius:var(--r);font-weight:700}.pula:focus{top:12px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:4px 24px 0;border:0;border-radius:var(--r);background:var(--am);color:var(--tinta);font:700 1.0625rem/1.1 Overpass,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .18s,transform .18s cubic-bezier(.2,.8,.2,1);touch-action:manipulation}
+.bt:active{transform:scale(.97)}@media(hover:hover){.bt:hover{background:var(--am2)}}
+
+.topo{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) var(--m) 14px;transition:background-color .3s}
+.coberta .topo{background:rgba(7,11,20,.94)}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;letter-spacing:-.01em;font-size:1.125rem;text-decoration:none;white-space:nowrap}
+.marca svg{width:26px;fill:var(--am);stroke:var(--am);stroke-width:2.4;stroke-linecap:round}.marca path{fill:none}
+.topo nav{display:flex;align-items:center;gap:8px}.topo nav a:not(.bt){display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:600}.topo .bt{min-height:44px;padding:3px 18px 0;font-size:1rem}
+@media(hover:hover){.topo nav a:not(.bt):hover{text-decoration:underline}}
+
+#subida{position:relative;height:1150vh}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#03060d;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.palco img,.palco canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#luzes{opacity:0}.acesa #luzes{opacity:1}#cena{opacity:0;transition:opacity .5s}.viva #cena{opacity:1}
+.veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(4,7,14,.62),rgba(4,7,14,0) 17%),linear-gradient(0deg,rgba(4,7,14,.66),rgba(4,7,14,0) 20%)}
+.fala{position:absolute;left:var(--m);top:clamp(110px,20vh,210px);width:min(31rem,42vw);will-change:transform,opacity}
+.js .fala:not(.f1){visibility:hidden;opacity:0}
+.fala::before{content:"";position:absolute;inset:-180px -340px -200px -260px;z-index:-1;background:radial-gradient(closest-side,rgba(6,9,18,.56),rgba(6,9,18,.48) 28%,rgba(6,9,18,.27) 54%,rgba(6,9,18,.09) 78%,rgba(6,9,18,0));pointer-events:none}
+.fala h2{font-size:clamp(2.1rem,4.2vw,3.9rem)}.fala h1{font-size:clamp(2.9rem,5.9vw,6.2rem);letter-spacing:-.045em;line-height:.92}
+.fala p{margin-top:18px;font-size:1.1875rem;line-height:1.42;max-width:27rem}
+.f1{left:auto;right:var(--m);top:auto;bottom:clamp(92px,13vh,150px);width:min(44rem,50vw)}
+.f1::before{display:none}
+.acoes{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.fala .acoes{margin-top:26px;max-width:none}.role{display:inline-flex;align-items:center;gap:10px;font-size:1rem;color:var(--texto2)}
+.role::after{content:"";width:2px;height:26px;border-radius:2px;background:var(--am);transform-origin:top;animation:desce 1.9s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes desce{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fala.baixa{top:auto;bottom:104px}
+.bordo{position:absolute;left:var(--m);right:var(--m);bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:22px;font:500 1rem/1 "Overpass Mono",monospace;pointer-events:none}
+.bordo p{white-space:nowrap}.bordo b{font-weight:600;font-size:1.25rem;font-variant-numeric:tabular-nums}.bordo p:nth-of-type(1){min-width:7.2ch}
+#perfil{width:200px;height:34px;overflow:visible}#perfil path,#mapa path{fill:none;stroke-linejoin:round;stroke-linecap:round}#perfil .t{stroke:rgba(255,255,255,.4);stroke-width:1.5}#perfil .f{stroke:var(--am);stroke-width:2.2;stroke-dasharray:1 1.2}#perfil circle{fill:var(--am)}
+.mirante{left:auto;right:var(--m);top:auto;bottom:clamp(76px,11vh,112px);width:min(25rem,40vw)}.mirante::before{display:none}
+.painel{background:rgba(7,11,20,.88);border-radius:12px;padding:24px;display:grid;gap:18px}.painel h2{font-size:2.25rem}
+.sol{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;font-weight:600}.sol output{font:600 1.375rem/1 "Overpass Mono",monospace;color:var(--am)}
+.sol input{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:grab;touch-action:pan-y}
+.sol input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#16264e,#4a4a78 45%,#d9773a 60%,#ffc45e 76%,#8fc1ea)}.sol input::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#16264e,#4a4a78 45%,#d9773a 60%,#ffc45e 76%,#8fc1ea)}
+.sol input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff3d6;border:5px solid var(--am)}.sol input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff3d6;border:5px solid var(--am)}
+.cores{display:flex;flex-wrap:wrap;gap:4px}.cores legend,.gente legend,.campo label,.rot{font-weight:600;margin-bottom:8px;float:left;width:100%}
+.cores label{position:relative;display:grid;place-items:center;width:48px;height:48px;cursor:pointer}.cores input,.gente input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cores i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:box-shadow .18s}
+.cores input:checked+i{box-shadow:0 0 0 3px var(--noite),0 0 0 6px var(--am)}.cores input:focus-visible+i,.gente input:focus-visible+span{outline:3px solid #fff;outline-offset:7px}
+.cores span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#caminho,#reserva,footer{padding-inline:var(--m);max-width:1440px;margin-inline:auto}
+#caminho{padding-block:clamp(96px,14vh,168px) clamp(72px,10vh,120px)}#caminho h2,.fita h2{font-size:clamp(2.4rem,5.4vw,5rem);max-width:13ch}
+#mapa{display:block;width:100%;height:auto;margin-block:clamp(36px,7vh,80px);overflow:visible}#mapa .t{stroke:var(--linha);stroke-width:5}#mapa .f{stroke:var(--am);stroke-width:5;stroke-dasharray:1 1.2;stroke-dashoffset:0}#mapa circle{fill:#fff3d6;stroke:var(--am);stroke-width:4}
+#caminho dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px clamp(40px,8vw,128px)}#caminho dt{color:var(--texto2)}#caminho dd{margin:2px 0 0;font:600 clamp(1.5rem,2.6vw,2.25rem)/1.1 "Overpass Mono",monospace;letter-spacing:-.04em}
+#caminho ol{list-style:none;padding:0;margin-top:clamp(56px,9vh,104px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px)}#caminho li b{display:block;font:600 1.375rem/1 "Overpass Mono",monospace;color:var(--am);margin-bottom:12px}
+#reserva{display:grid;grid-template-columns:1fr minmax(0,30rem);gap:clamp(40px,8vw,140px);padding-block:clamp(72px,10vh,120px) clamp(96px,14vh,160px);scroll-margin-top:30px;align-items:start}
+.fita p{margin-top:20px;color:var(--texto2);font-size:1.1875rem;max-width:30ch}
+form{display:grid;gap:26px}.campo label{display:block;float:none}.campo input{width:100%;min-height:54px;padding:5px 16px 0;border:1px solid #66728f;border-radius:var(--r);background:var(--noite2);color:var(--texto);font:500 1.0625rem Overpass,sans-serif}
+.gente{display:flex;flex-wrap:wrap}.gente label{position:relative;flex:1}.gente span{display:grid;place-items:center;min-height:54px;padding-top:4px;border:1px solid #66728f;margin-left:-1px;font:600 1.125rem "Overpass Mono",monospace;background:var(--noite2)}.gente label:nth-of-type(1) span{border-radius:var(--r) 0 0 var(--r);margin-left:0}.gente label:nth-of-type(4) span{border-radius:0 var(--r) var(--r) 0}.gente input:checked+span{background:var(--texto);color:var(--noite);border-color:var(--texto)}
+.msg{background:var(--noite2);border-radius:12px;padding:20px}.rot{float:none;color:var(--texto2);font-size:1rem}#recibo{font-size:1.125rem;overflow-wrap:anywhere}#saida:empty{display:none}#saida a{color:var(--am)}
+footer{padding-block:40px max(48px,env(safe-area-inset-bottom));border-top:1px solid var(--linha);color:var(--texto2);font-size:1rem;display:grid;grid-template-columns:1fr 1.6fr;gap:20px clamp(32px,6vw,96px)}footer b{color:var(--texto)}footer a{padding-block:6px}
+
+@media(max-width:900px){#reserva,footer{grid-template-columns:minmax(0,1fr)}#caminho ol{grid-template-columns:minmax(0,1fr)}#caminho li{display:grid;grid-template-columns:5.5rem 1fr}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .fala{width:auto;right:var(--m);top:max(92px,11vh)}.fala::before{inset:-170px -200px -150px}.fala h2{font-size:clamp(2.1rem,9.4vw,3.6rem)}.fala p{font-size:1.125rem;margin-top:12px}
+  .f1{top:auto;bottom:88px;left:var(--m);right:var(--m)}.f1 h1{font-size:clamp(3rem,14.6vw,6rem)}.fala.baixa{bottom:84px}
+  .mirante{top:auto;bottom:60px;left:12px;right:12px}.painel{padding:16px;gap:10px}.painel h2{font-size:1.75rem}.painel .cores{justify-content:space-between}.painel legend{position:absolute;clip-path:inset(50%)}
+  .veu{background:linear-gradient(rgba(4,7,14,.6),rgba(4,7,14,0) 15%),linear-gradient(0deg,rgba(4,7,14,.82),rgba(4,7,14,.55) 26%,rgba(4,7,14,0) 52%)}
+  #perfil{flex:1;width:auto;min-width:0}.some{display:none!important}#caminho dl{grid-template-columns:minmax(0,1fr)}#mapa{max-height:78svh}#subida{height:1000vh}
+}
+@media(max-height:560px){.fala{top:72px}.fala h2{font-size:1.9rem}.f1{bottom:64px}.f1 h1{font-size:2.8rem}.painel{padding:12px;gap:6px}.painel h2{display:none}.mirante{bottom:52px}}
+
+/* sem JavaScript: a mesma história, lida de cima a baixo */
+html:not(.js) #subida{height:auto}html:not(.js) .palco{position:relative;height:auto;display:grid;gap:72px;padding:110px var(--m) 90px}html:not(.js) .palco picture img{height:100vh}html:not(.js) .fala{position:static;width:auto;max-width:44rem}html:not(.js) .fala::before{display:none}html:not(.js) :is(.bordo,.mirante,.role,canvas){display:none}html:not(.js) .f1{padding-top:36vh}html:not(.js) :is(#mapa,form>:not(noscript)){display:none}
+.embed #subida{height:100vh}.embed :is(#caminho,#reserva,footer,.bordo){display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role::after{animation:none}#cena,.bt{transition:none}}

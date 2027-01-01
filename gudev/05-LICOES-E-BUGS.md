@@ -854,3 +854,11 @@ O copo da Péçaí foi modelado transparente a partir de fotos de IA, com a foto
 As folhinhas do morango pareciam falsas mesmo com textura boa, porque tinha folha na frente do corte. Fruta cortada ao meio tem o cálice cortado junto: folha só dos lados e atrás. Granola de um formato só parece barro: misturar floco solto, torrão com mel, amêndoa e passa, com tom diferente por pedaço. Trocou a luz? Conferir de novo a cor de tudo (chocolate virou caramelo). Render longo: renderizar primeiro 1 a cada 4 quadros pra ver o movimento cedo; a tarefa em segundo plano para em 2 h, então o script precisa retomar.
 ### Som de comida (30/12/2026)
 Cereal caindo em tigela de louça soa como moeda: usar cereal seco crocante e, da tigela, só o grave (abaixo de 480 Hz). Água vira calda cortando acima de ~950 Hz. Fundo de cozinha alto vira motor: cortar abaixo de 220 Hz e deixar baixo. O Wikimedia pede pausas de 10 min depois de um limite: tentar uma vez e seguir com outra fonte.
+
+### Estrada real em 3D no navegador (01/01/2027, `sites/primeira-marcha`)
+- **Lugar de verdade sai de graça:** traçado do OpenStreetMap (crédito ODbL), relevo do Terrain Tiles e cor do Sentinel-2 2016 da EOX. 6,9 km de serra viram 406 KB.
+- **Foto parada não mostra tranco de câmera.** Medir graus de giro por 0,1% de rolagem (`ferramentas/conferir-camera.js`): estava em 48°, caiu pra 7°. Plano perto do carro só em trecho reto; curva fechada se passa de cima; indo do carro pro drone, a câmera não gira junto com a curva; voar em volta (distância, giro, altura), nunca em linha reta.
+- **Luz de poste de sódio apaga o verde.** Sem isso a mata vira verde-limão: misturar 72% da cor com o brilho dela antes de aplicar a luz.
+- **Modelo com roda e vidro no mesmo material transparente** mostra roda fora do para-lama: desenhar em dois passes (opaco primeiro, vidro depois).
+- **Abertura sem 3D:** foto apagada + foto acesa reveladas por círculos na posição real de cada poste. Máscara em 1/5 do tamanho: o travamento no Lighthouse foi de 1.290 ms pra 0.
+- **Teste de 3D pesado aqui** (sem placa de vídeo): renderizar um quadro por vez (`window.__pausa` + `__site.cola()`), senão estoura o tempo.
