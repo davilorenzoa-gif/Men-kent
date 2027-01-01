@@ -1,73 +1,87 @@
-import ROTA from './rota.json'; import POSTES from './postes.json'; import { sDe, hDe } from './tempo.js';
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (x, a, b) => Math.min(b, Math.max(a, x)), suave = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-const calmo = matchMedia('(prefers-reduced-motion: reduce)'), emb = new URLSearchParams(location.search).has('embed'), celular = matchMedia('(max-width:760px), (pointer:coarse)').matches;
-const doc = document.documentElement; doc.classList.add('js'); if (emb) doc.classList.add('embed');
-const sub = $('#subida'), palco = $('.palco'), cena = $('#cena'), luzes = $('#luzes'), falas = $$('.fala').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, v: -1 })), fim = $('.mirante');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (x, a, b) => Math.min(b, Math.max(a, x)), suave = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
+const calmo = matchMedia('(prefers-reduced-motion: reduce)'), doc = document.documentElement, ROTA = window.ROTA, CARRO = window.CARRO; doc.classList.add('js');
+const sub = $('#subida'), palco = $('.palco'), cena = $('#cena'), falas = $$('.fala').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, v: -1 }));
+const arq = f => (window.ARQ && window.ARQ[f]) || f; // no arquivo único tudo vem embutido
 
-// ---------- leituras: altitude, hora, perfil ----------
-const altDe = s => { const a = ROTA.alt, x = clamp(s / ROTA.comp, 0, 1) * (a.length - 1), i = Math.min(a.length - 2, x | 0); return a[i] + (a[i + 1] - a[i]) * (x - i); };
+// ---------- as cinco fotos ----------
+// fx/fy: pra onde a foto é enquadrada; cx: no celular em pé; min: largura mínima da foto que precisa aparecer
+const CENAS = [
+  { n: 'noite', w: 1920, h: 1280, a: 0, b: .165, fx: .45, fy: .62, cx: .25, z: .10, nev: .0, cn: [.1, .13, .24], clara: 0 },
+  { n: 'vale', w: 1920, h: 1440, a: .225, b: .345, fx: .5, fy: .46, cx: .60, z: .10, nev: .5, cn: [1, .93, .78], clara: 1 },
+  { n: 'curva', w: 1920, h: 1440, a: .405, b: .645, fx: .5, fy: .5, cx: .3, z: .035, nev: 0, cn: [1, 1, 1], clara: 0 },
+  { n: 'mirante', w: 1920, h: 1080, a: .705, b: .855, fx: .5, fy: .6, cx: .70, min: .36, z: .05, nev: .85, cn: [.80, .82, .815], clara: 1 },
+  { n: 'nuvem', w: 1920, h: 1080, a: .915, b: 1, fx: .5, fy: .5, cx: .55, z: .09, nev: .45, cn: [.95, .96, .98], clara: 1 }];
+const NUVEM = [[.10, .12, .20], [.97, .86, .66], [.90, .90, .88], [.88, .89, .89], [.95, .96, .97]];
+const onde = p => { for (let i = 0; i < 5; i++) { const c = CENAS[i]; if (p <= c.b || i === 4) return [i, 0]; if (p < CENAS[i + 1].a) return [i, (p - c.b) / (CENAS[i + 1].a - c.b)]; } };
+
+// ---------- leituras do painel ----------
+const altDe = f => { const a = ROTA.alt, x = clamp(f, 0, 1) * (a.length - 1), i = Math.min(a.length - 2, x | 0); return a[i] + (a[i + 1] - a[i]) * (x - i); };
+const tab = (p, t) => { let i = 1; while (i < t.length - 1 && p > t[i][0]) i++; const [a, b] = [t[i - 1], t[i]]; return mix(a[1], b[1], clamp((p - a[0]) / (b[0] - a[0]), 0, 1)); };
+const sDe = p => tab(p, [[0, 0], [.165, .12], [.345, .5], [.645, .86], [.72, 1], [1, 1]]), hDe = p => tab(p, [[0, 4.667], [.165, 5.2], [.235, 6.17], [.345, 6.5], [.43, 7.9], [.645, 8.1], [.72, 8.5], [1, 9]]);
 const hora = h => { const m = Math.round(h * 60); return (m / 60 | 0) + 'h' + String(m % 60).padStart(2, '0'); };
-const pf = $('#perfil'), N = ROTA.alt.length - 1, X = i => i / N * 200, Y = a => 30 - (a - 802) / 613 * 26; const pd = ROTA.alt.map((a, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(a).toFixed(1)).join('');
+const pf = $('#perfil'), N = ROTA.alt.length - 1, Y = a => 30 - (a - 802) / 613 * 26, pd = ROTA.alt.map((a, i) => (i ? 'L' : 'M') + (i / N * 200).toFixed(1) + ' ' + Y(a).toFixed(1)).join('');
 pf.innerHTML = `<path class="t" d="${pd}"/><path class="f" d="${pd}" pathLength="1"/><circle r="3.2"/>`; const pfF = $('.f', pf), pfC = $('circle', pf), oAlt = $('#alt'), oHora = $('#hora');
-const mapa = $('#mapa'); const emPe = innerWidth < 760; // no celular o mapa fica em pé: o pé da serra embaixo, o mirante em cima
+const mapa = $('#mapa'), emPe = innerWidth < 760;
 mapa.setAttribute('viewBox', emPe ? `${-ROTA.h - 14} -14 ${ROTA.h + 28} 1028` : `-14 -14 1028 ${ROTA.h + 28}`); mapa.innerHTML = `<g${emPe ? ' transform="rotate(90)"' : ''}><path class="t" d="${ROTA.d}"/><path class="f" d="${ROTA.d}" pathLength="1"/><circle r="7"/></g>`; const mF = $('.f', mapa), mC = $('circle', mapa), mL = mF.getTotalLength();
-let ult = ''; const le = (s, h) => { const a = Math.round(altDe(s)), k = a + hora(h); if (k === ult) return; ult = k; oAlt.textContent = a.toLocaleString('pt-BR'); oHora.textContent = hora(h); const f = clamp(s / ROTA.comp, 0, 1); pfF.style.strokeDashoffset = 1 - f; pfC.setAttribute('cx', f * 200); pfC.setAttribute('cy', Y(a)); };
+let ult = ''; const le = p => { const f = sDe(p), a = Math.round(altDe(f)), k = a + hora(hDe(p)); if (k === ult) return; ult = k; oAlt.textContent = a.toLocaleString('pt-BR'); oHora.textContent = hora(hDe(p)); pfF.style.strokeDashoffset = 1 - f; pfC.setAttribute('cx', f * 200); pfC.setAttribute('cy', Y(a)); };
 
-// ---------- abertura: os postes acendem um a um, na posição real, antes de existir 3D ----------
-const foto = $('#apagada'), acesa = new Image(); let onda = calmo.matches ? 1 : 0, P, g2 = luzes.getContext('2d');
-const qual = () => innerWidth / innerHeight < .8 ? 'c' : 'd';
-// a máscara de luz é pequena (1/5 do tamanho) e cada poste pronto fica desenhado: sai barato até em celular fraco
-const mas = document.createElement('canvas'), gm = mas.getContext('2d'); let feitos = 0;
-const bola = (g, a, b, R, f) => { const z = g.createRadialGradient(a, b, 0, a, b, R); z.addColorStop(0, `rgba(0,0,0,${f})`); z.addColorStop(.45, `rgba(0,0,0,${f * .85})`); z.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = z; g.fillRect(a - R, b - R, 2 * R, 2 * R); };
-const pinta = () => { const W = palco.clientWidth, H = palco.clientHeight, q = Math.min(devicePixelRatio || 1, 1.5), cw = Math.round(W * q), ch = Math.round(H * q); if (luzes.width !== cw || luzes.height !== ch) { luzes.width = cw; luzes.height = ch; mas.width = Math.ceil(W / 5); mas.height = Math.ceil(H / 5); feitos = 0; } if (!acesa.naturalWidth) return;
-  const iw = acesa.naturalWidth, ih = acesa.naturalHeight, k = Math.max(W / iw, H / ih), x0 = (W - iw * k) / 2, y0 = (H - ih * k) / 2; g2.setTransform(q, 0, 0, q, 0, 0); g2.globalCompositeOperation = 'source-over'; g2.clearRect(0, 0, W, H); if (onda >= 1) { g2.drawImage(acesa, x0, y0, iw * k, ih * k); return; }
-  gm.setTransform(mas.width / W, 0, 0, mas.height / H, 0, 0); const n = P.length, arg = (i, f) => [P[i][0] * iw * k + x0, P[i][1] * ih * k + y0, P[i][2] * ih * k * (.4 + .6 * suave(f)), f];
-  while (feitos < n && (onda * 1.12 - feitos / n) * 9 >= 1) bola(gm, ...arg(feitos++, 1));
-  g2.drawImage(mas, 0, 0, W, H); for (let i = feitos; i < n; i++) { const f = clamp((onda * 1.12 - i / n) * 9, 0, 1); if (!f) break; bola(g2, ...arg(i, f)); }
-  const t = suave((onda - .8) / .2); if (t) { g2.fillStyle = `rgba(0,0,0,${t})`; g2.fillRect(0, 0, W, H); }
-  g2.globalCompositeOperation = 'source-in'; g2.drawImage(acesa, x0, y0, iw * k, ih * k); };
-const abre = () => { const q = qual(); P = POSTES[q]; acesa.src = $(q === 'c' ? '#src-c' : '#src-d').href; acesa.decode().then(() => { doc.classList.add('acesa'); const t0 = performance.now(); if (calmo.matches) { onda = 1; return pinta(); } const passo = t => { onda = clamp((t - t0) / 2300, 0, 1); pinta(); if (onda < 1 && !M) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }).catch(() => {}); };
+// ---------- carregar: a noite já; o resto no primeiro gesto, na ordem da subida ----------
+let M = null, cor = 'vermelho', corAntes = null, troca = 1, onda = calmo.matches ? 1 : 0, ta = 0, cur = 0, alvo = 0, visto = true, esc = 1, lentos = 0, quadros = 0, mx = 0, my = 0, px = 0, py = 0, raf = 0, morto = false;
+// data: dentro do app às vezes não passa pelo fetch: abre na mão
+const blobDe = async f => { const u = arq(f); if (!u.startsWith('data:')) { const r = await fetch(u); if (!r.ok) throw Error(f); return r.blob(); } const i = u.indexOf(','), b = atob(u.slice(i + 1)), a = new Uint8Array(b.length); for (let k = 0; k < b.length; k++) a[k] = b.charCodeAt(k); return new Blob([a], { type: u.slice(5, u.indexOf(';')) }); };
+const imagem = async f => createImageBitmap(await blobDe(f), { premultiplyAlpha: 'premultiply' });
+const foto = c => c.p ??= Promise.all([imagem(`fotos/${c.n}.webp`), imagem(`fotos/${c.n}-d.webp`)]).then(([a, d]) => { c.t = M.textura(a, 1); c.d = M.textura(d); a.close(); d.close(); pede(); });
+const noite = {}, carros = {};
+const abre = async () => { try { M = window.MOTOR(cena); cena.addEventListener('webglcontextlost', e => { e.preventDefault(); falha(Error('contexto perdido')); });
+  const [t, n] = await Promise.all([imagem('fotos/noite-t.webp'), imagem('fotos/noite-apagada.webp'), foto(CENAS[0])]); noite.t = M.textura(t); noite.n = M.textura(n, 1); mede(); doc.classList.add('viva'); pede(); } catch (e) { falha(e); } };
+const falha = e => { console.warn('Sem WebGL aqui:', e.message); morto = true; M = null; doc.classList.remove('viva'); doc.classList.add('sem3d'); pede(); };
+// quadros do Fusca: um arquivo só; decodifica em volta de onde a rolagem está
+let bin = null, tCar = null, tCar2 = null, noCar = -1; const qd = new Map();
+const quadroCarro = i => { let c = qd.get(i); if (!c && bin) { const [a, n] = CARRO.pos[i]; if (!n) return null; c = { im: null, u: 0 }; qd.set(i, c); createImageBitmap(bin.slice(a, a + n, 'image/webp'), { premultiplyAlpha: 'premultiply' }).then(im => { c.im = im; pede(); }); } if (c) c.u = ++uso; return c; };
+let uso = 0; const poda = () => { if (qd.size < 26) return; [...qd].sort((a, b) => a[1].u - b[1].u).slice(0, 8).forEach(([k, c]) => { c.im?.close(); qd.delete(k); }); };
+const carroCor = async c => { if (!M || carros[c]) return; carros[c] = 1; try { const im = await imagem(`fotos/fusca-${c}.webp`); carros[c] = { t: M.textura(im) }; im.close(); pede(); } catch { carros[c] = null; } };
+let acordou = false; const GESTOS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown'];
+const acorda = async () => { if (acordou || morto) return; if (!M) return setTimeout(acorda, 200); acordou = true; GESTOS.forEach(e => removeEventListener(e, acorda));
+  for (const c of CENAS.slice(1, 3)) await foto(c).catch(() => {}); blobDe('fotos/fusca.bin').then(b => { bin = b; pede(); }).catch(() => {}); for (const c of CENAS.slice(3)) await foto(c).catch(() => {}); await carroCor(cor); $$('input[name=cor]').forEach(i => carroCor(i.value)); };
 
-// ---------- 3D: só entra no primeiro gesto ----------
-let M = null, pedindo = false, cor = '#9c0c07', hx = null, giro = 0, giroA = 0, embalo = 0, parado = 0, cur = 0, alvo = 0, ta = 0, visto = true, esc = 1, lentos = 0, quadros = 0, fundo = false;
-const script = () => new Promise((ok, ruim) => { if (window.SERRA) return ok(); const s = document.createElement('script'), b = $('#serra-js'); if (b) { s.textContent = b.textContent; document.head.append(s); return window.SERRA ? ok() : ruim(Error('3D')); } s.src = 'serra.js'; s.onload = ok; s.onerror = () => ruim(Error('serra.js')); document.head.append(s); });
-const acorda = async () => { if (pedindo) return; pedindo = true; GESTOS.forEach(e => removeEventListener(e, acorda)); doc.classList.add('buscando');
-  try { await script(); const m = await window.SERRA.liga({ canvas: cena, celular }); m.cor(cor); m.E.tinta.set(cor); m.onda = 9999; m.quadro(calmo.matches ? cap(cur) : cur, 0, 0); cena.addEventListener('webglcontextlost', e => { e.preventDefault(); M = null; doc.classList.remove('viva'); doc.classList.add('sem3d'); }); M = m; ta = 0; doc.classList.add('viva'); pede(); }
-  catch (e) { console.warn('Sem 3D neste aparelho:', e.message); doc.classList.add('sem3d'); } doc.classList.remove('buscando'); };
-const GESTOS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown'];
+// ---------- enquadramento ----------
+const mede = () => { const d = Math.min(devicePixelRatio || 1, 2) * esc; cena.width = Math.round(palco.clientWidth * d); cena.height = Math.round(palco.clientHeight * d); };
+const janela = (c, fx) => { const va = palco.clientWidth / palco.clientHeight, ia = c.w / c.h, pe = va < .9; let w = va / ia, h = 1; if (w > 1) { w = 1; h = ia / va; } if (pe && c.min && w < c.min) { w = c.min; h = w * ia / va; }
+  const k = .95; w *= k; h *= k; const x = clamp((pe ? (fx ?? c.cx) : c.fx) - w / 2, .02, .98 - w), y = h > .96 ? .975 - h : clamp(c.fy - h / 2, .02, .975 - h); return [x, y, w, h]; };
+// posição do Fusca entre um quadro e outro: desliza e cresce pela perspectiva, sem borrar
+const chao = F => { const n = CARRO.chao.length - 1, i = clamp(F | 0, 0, n - 1), t = clamp(F - i, 0, 1), a = CARRO.chao[i], b = CARRO.chao[i + 1]; return [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)]; };
+const desenha = t => { const [i, q] = onde(cur), A = CENAS[i], B = CENAS[i + 1]; if (!A.t) return false; const va = cena.width / cena.height, u = M.poe; let carA = -1;
+  const des = (c, lado) => { const ini = c === CENAS[0] ? 0 : c.a - .06, fim = c.b + .06, l = clamp((cur - ini) / (fim - ini), 0, 1), cv = c === CENAS[2]; let fx;
+    if (cv) { const F = clamp((cur - .40) / .238, 0, 1) * (CARRO.chao.length - 1), i = Math.round(F), g = chao(F); fx = clamp(g[0] / 1920 + .04, .2, .66); let k = quadroCarro(i), j = i; for (let e = 1; !k?.im && e < 7; e++) for (const s of [i - e, i + e]) if (!k?.im && s >= 0 && s < CARRO.pos.length && qd.get(s)?.im) { k = qd.get(s); j = s; } for (let e = 1; e < 6; e++) if (CARRO.pos[i + e]) quadroCarro(i + e); poda();
+      if (k?.im && cur > .385) { if (noCar !== j) { tCar ? M.muda(tCar, k.im) : tCar = M.textura(k.im); noCar = j; } const b = CARRO.cx[j], o = CARRO.chao[j], s = (g[1] - 665) / (o[1] - 665); u('car', (g[0] + (b[0] - o[0]) * s) / 1920, (g[1] + (b[1] - o[1]) * s) / 1440, (b[2] - b[0]) * s / 1920, (b[3] - b[1]) * s / 1440); u('carp', g[2], lado, 0); M.liga(6, tCar); carA = lado; } }
+    if (c === CENAS[3] && carros[cor]?.t) { const b = CARRO.mirante, v = corAntes && carros[corAntes]?.t && troca < 1; u('car', b[0] / 1920, b[1] / 1080, (b[2] - b[0]) / 1920, (b[3] - b[1]) / 1080); u('carp', b[4], lado, v ? troca : 0); M.liga(6, v ? carros[corAntes].t : carros[cor].t); M.liga(7, carros[cor].t); carA = lado; }
+    const L = lado ? 'B' : 'A', j = janela(c, fx), o = cv ? .012 : .022; u('j' + L, ...j); u('p' + L, -px * o + (calmo.matches ? 0 : (l - .5) * (cv ? .006 : .018)), -py * o * .6, calmo.matches ? 0 : c.z * l, 0); u('no' + L, c === CENAS[0] ? 1 : 0); u('nv' + L, c.nev); u('c' + L, ...c.cn); };
+  des(A, 0); M.liga(0, A.t); M.liga(1, A.d); let qq = q; if (q > 0) { if (B.t) { des(B, 1); M.liga(2, B.t); M.liga(3, B.d); } else qq = Math.min(q, .49); u('c0', ...NUVEM[i]); u('c1', ...NUVEM[i + 1]); }
+  if (carA < 0) u('carp', 0, -1, 0); M.liga(4, noite.t); M.liga(5, noite.n); u('q', qq); u('onda', onda); u('tm', calmo.matches ? 0 : t / 1000 % 3600); u('ar', va); M.desenha(); doc.classList.toggle('clara', q > 0 ? (i ? q > .25 && (q < .8 || !!B.clara) : q > .6) : !!A.clara); return true; };
 
 // ---------- rolagem ----------
-const conta = () => { const r = sub.getBoundingClientRect(); alvo = clamp(-r.top / (r.height - innerHeight), 0, 1); visto = r.bottom > 0; doc.classList.toggle('coberta', r.bottom < innerHeight * .5); const m = mapa.getBoundingClientRect(); if (m.bottom > 0 && m.top < innerHeight) { const f = calmo.matches ? 1 : clamp((innerHeight * .92 - m.top) / (innerHeight * .75), 0, 1); mF.style.strokeDashoffset = 1 - f; const q = mF.getPointAtLength(f * mL); mC.setAttribute('cx', q.x); mC.setAttribute('cy', q.y); } };
-// com "reduzir movimento" a câmera não voa: cada capítulo é um quadro parado
-const MEIO = [0, .185, .27, .42, .55, .735, .86, 1], LIM = [.07, .225, .33, .485, .65, .79, .925, 2], cap = p => MEIO[LIM.findIndex(l => p < l)];
+const conta = () => { const r = sub.getBoundingClientRect(); alvo = clamp(-r.top / (r.height - innerHeight), 0, 1); visto = r.bottom > 0; doc.classList.toggle('coberta', r.bottom < 70); const m = mapa.getBoundingClientRect(); if (m.bottom > 0 && m.top < innerHeight) { const f = calmo.matches ? 1 : clamp((innerHeight * .92 - m.top) / (innerHeight * .75), 0, 1); mF.style.strokeDashoffset = 1 - f; const q = mF.getPointAtLength(f * mL); mC.setAttribute('cx', q.x); mC.setAttribute('cy', q.y); } };
+// com "reduzir movimento" nada voa: cada capítulo é uma foto parada
+const cap = p => { const [i, q] = onde(p), k = q > .5 ? i + 1 : i, f = [.05, .29, .54, .78, .97]; return k === 0 && p > .085 ? .13 : f[k]; };
 const mostra = p => { for (const f of falas) { const e = .018, v = f.a <= 0 ? 1 - suave((p - f.b + e) / e) : f.b >= 1 ? suave((p - f.a) / e) : Math.min(suave((p - f.a) / e), 1 - suave((p - f.b + e) / e)); if (Math.abs(v - f.v) < .002) continue; f.v = v; f.el.style.opacity = v; f.el.style.visibility = v < .01 ? 'hidden' : 'visible'; f.el.style.transform = calmo.matches ? '' : `translate3d(0,${((1 - v) * (p < (f.a + f.b) / 2 ? 18 : -18)).toFixed(1)}px,0)`; } };
-let raf = 0; const pede = () => { if (!raf && !window.__pausa) raf = requestAnimationFrame(quadro); };
-const quadro = t => { raf = 0; const dt = Math.min(.05, ta ? (t - ta) / 1000 : .016); const bruto = ta ? t - ta : 16; ta = t; const antes = cur;
-  cur = calmo.matches ? alvo : Math.abs(alvo - cur) < .00002 ? alvo : cur + (alvo - cur) * (1 - Math.exp(-dt * 5.5)); mostra(cur); parado = Math.abs(cur - antes) < .00002 ? parado + dt : 0;
-  const s = sDe(cur); le(s, cur > .93 && hx !== null ? hx : hDe(cur)); if (cur < .9 && hx !== null) { hx = null; rg.value = 6.58; legenda(); }
-  if (!M) { if (alvo !== cur) pede(); else ta = 0; return; }
+const pede = () => { if (!raf && !window.__pausa) raf = requestAnimationFrame(quadro); };
+const quadro = t => { raf = 0; const bruto = ta ? t - ta : 16, dt = Math.min(.05, bruto / 1000); ta = t; cur = calmo.matches ? cap(alvo) : Math.abs(alvo - cur) < .00002 ? alvo : cur + (alvo - cur) * (1 - Math.exp(-dt * 6)); mostra(cur); le(cur);
+  if (!M || !noite.n) { if (morto) { const [i, q] = onde(cur), c = CENAS[q > .5 ? i + 1 : i], s = arq(`fotos/${c.n}.webp`), im = $('#poster'); if (im.dataset.n !== c.n) { im.dataset.n = c.n; im.closest('picture').querySelector('source')?.remove(); im.src = s; im.style.objectPosition = c.cx * 100 + '% 50%'; doc.classList.toggle('clara', !!c.clara); } } if (!calmo.matches && alvo !== cur) pede(); else ta = 0; return; }
   if (!visto) { ta = 0; return; }
-  if (!calmo.matches) { if (parado > .15) embalo += dt * 9 * Math.exp(-embalo / 45); giro += (giroA - giro) * (1 - Math.exp(-dt * 7)); M.embalo = embalo; M.giro = giro * suave((cur - .9) / .06); if (cur < .88) giroA = 0; }
-  const w = cur > .93 ? suave((cur - .93) / .03) : 0; M.quadro(calmo.matches ? cap(cur) : cur, t / 1000, calmo.matches ? 0 : dt, hx === null ? null : hDe(cur) + (hx - hDe(cur)) * w);
-  // aparelho fraco: baixa a resolução aos poucos, nunca a cena
-  if (document.visibilityState === 'visible') { quadros++; if (bruto > 27) lentos++; if (quadros >= 40) { if (lentos > 20 && esc > .55) { esc = Math.max(.55, esc * .82); M.escala(esc); } quadros = lentos = 0; } }
-  if (calmo.matches && alvo === cur) { ta = 0; return; } pede(); };
-addEventListener('scroll', () => { conta(); pede(); }, { passive: true }); addEventListener('resize', () => { conta(); if (M) M.mede(); else pinta(); pede(); });
+  if (onda < 1) onda = Math.min(1, onda + dt / 2.6); if (troca < 1) troca = Math.min(1, troca + dt / .85); px += (mx - px) * (1 - Math.exp(-dt * 4)); py += (my - py) * (1 - Math.exp(-dt * 4)); desenha(t);
+  if (document.visibilityState === 'visible' && !window.__fixo) { quadros++; if (bruto > 27) lentos++; if (quadros >= 40) { if (lentos > 20 && esc > .5) { esc = Math.max(.5, esc * .8); mede(); } quadros = lentos = 0; } }
+  if (calmo.matches && onda >= 1 && troca >= 1) { ta = 0; return; } pede(); };
+addEventListener('scroll', () => { conta(); pede(); }, { passive: true }); addEventListener('resize', () => { conta(); if (M) mede(); pede(); });
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calmo.matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
-// ---------- mirante: segurar a hora, girar em volta, trocar a cor ----------
-const rg = $('#sol'), oS = $('#sol-h'), nomes = { '#9c0c07': 'vermelho', '#e3d3ac': 'bege', '#2f6f9f': 'azul', '#2f5a3c': 'verde', '#e9a51c': 'amarelo' };
-const legenda = () => { const v = +rg.value; oS.textContent = hora(v); rg.setAttribute('aria-valuetext', hora(v)); rg.style.setProperty('--f', (v - 4.6) / 2.9); };
-rg.addEventListener('input', () => { hx = +rg.value; legenda(); acorda(); pede(); }); legenda();
-$$('input[name=cor]').forEach(i => i.addEventListener('change', () => { cor = i.value; $$('input[name=cor],input[name=cor2]').forEach(k => k.checked = k.value === cor); M?.cor(cor); acorda(); recibo(); pede(); }));
-$$('input[name=cor2]').forEach(i => i.addEventListener('change', () => { const k = $(`input[name=cor][value="${i.value}"]`); k.checked = true; k.dispatchEvent(new Event('change')); }));
-let px = null; palco.addEventListener('pointerdown', e => { if (cur > .92 && !e.target.closest('.painel,a,button')) px = [e.clientX, giroA]; }); addEventListener('pointermove', e => { if (px) { giroA = clamp(px[1] - (e.clientX - px[0]) * .005, -.9, .75); pede(); } }); ['pointerup', 'pointercancel'].forEach(k => addEventListener(k, () => px = null));
-
-// ---------- pedido ----------
-const fo = $('#pedido'), rec = $('#recibo'); const dataBR = v => v ? v.split('-').reverse().join('/') : '';
-function texto() { const d = new FormData(fo), n = (d.get('nome') || '').trim(); return `Oi! ${n ? 'Aqui é ' + n + '. ' : ''}Quero subir a serra com o Fusca ${nomes[cor]}${d.get('dia') ? ' no dia ' + dataBR(d.get('dia')) : ''}, ${d.get('gente') === '1' ? 'só eu' : 'em ' + d.get('gente') + ' pessoas'}. Tem vaga?`; }
+// ---------- cor do Fusca e pedido ----------
+const fo = $('#pedido'), rec = $('#recibo'), dataBR = v => v.split('-').reverse().join('/');
+const pinta = c => { if (c === cor) return; corAntes = cor; cor = c; troca = calmo.matches ? 1 : 0; $$('input[name=cor],input[name=cor2]').forEach(k => k.checked = k.value === c); $$('.qual').forEach(e => e.textContent = c); carroCor(c); recibo(); pede(); };
+$$('input[name=cor],input[name=cor2]').forEach(i => i.addEventListener('change', () => pinta(i.value)));
+function texto() { const d = new FormData(fo), n = (d.get('nome') || '').trim(); return `Oi! ${n ? 'Aqui é ' + n + '. ' : ''}Quero subir a serra com o Fusca ${cor}${d.get('dia') ? ' no dia ' + dataBR(d.get('dia')) : ''}, ${d.get('gente') === '1' ? 'só eu' : 'em ' + d.get('gente') + ' pessoas'}. Tem vaga?`; }
 function recibo() { rec.textContent = texto(); } fo.addEventListener('input', recibo); recibo();
-const dia = $('#dia'); { const h = new Date(); dia.min = new Date(h - h.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
-fo.addEventListener('submit', e => { e.preventDefault(); const u = 'https://wa.me/5511964650141?text=' + encodeURIComponent(texto()); const w = window.open(u, '_blank', 'noopener'); $('#saida').innerHTML = `Abrimos o WhatsApp com a mensagem pronta. Não abriu? <a href="${u}" target="_blank" rel="noopener">Abrir agora</a>`; });
+{ const h = new Date(); $('#dia').min = new Date(h - h.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+fo.addEventListener('submit', e => { e.preventDefault(); const u = 'https://wa.me/5511964650141?text=' + encodeURIComponent(texto()); window.open(u, '_blank', 'noopener'); $('#saida').innerHTML = `Abrimos o WhatsApp com a mensagem pronta. Não abriu? <a href="${u}" target="_blank" rel="noopener">Abrir agora</a>`; });
 
-conta(); cur = alvo; mostra(cur); le(sDe(cur), hDe(cur)); if (!emb) GESTOS.forEach(e => addEventListener(e, acorda, { passive: true })); abre(); if (scrollY > 40) acorda();
-window.__site = { get M() { return M; }, get cur() { return cur; }, acorda, cola() { conta(); cur = alvo; ta = 0; quadro(performance.now()); } };
+conta(); cur = calmo.matches ? cap(alvo) : alvo; mostra(cur); le(cur); GESTOS.forEach(e => addEventListener(e, acorda, { passive: true })); addEventListener('load', () => setTimeout(abre, 60)); if (scrollY > 40) acorda();
+window.__site = { acorda, get cur() { return cur; }, get M() { return M; }, pronto: () => CENAS.every(c => c.t) && Object.values(carros).filter(c => c?.t).length === 5 && !!bin, qd, fim() { onda = troca = 1; conta(); cur = alvo; mostra(cur); le(cur); px = py = 0; }, tira() { conta(); cur = alvo; mostra(cur); le(cur); desenha(1000); } };
