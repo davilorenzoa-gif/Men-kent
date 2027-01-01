@@ -1,6 +1,8 @@
 # O gosto do Davi em edit
 Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velha.
 
+**Modelo do gosto dele (01/01/2027): Clark igual à referência.** "esse é meu gosto de edits, esse tipo de edição é o que eu acho boa". Ficha com os números: `../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md`.
+
 ## Vale sempre
 | Regra | O que ele disse | De onde |
 |---|---|---|

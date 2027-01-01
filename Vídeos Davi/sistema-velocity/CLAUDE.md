@@ -2,6 +2,7 @@
 Pessoal, não é GuDev. Este é o motor de todo edit: character edit, velocity, beat sync, tipografia e VFX por código.
 
 ## Antes de editar, ler nesta ordem
+0. **`../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md`**: o edit que o Davi escolheu como régua do gosto dele (01/01/2027, "toda vez que eu pedir para você editar algo você veja esse vídeo"). Obrigatório em todo pedido.
 1. `ESTILO-EDITS.md`: o gosto do Davi, com as palavras dele. **Manda em tudo, menos no pedido atual.**
 2. `EFFECTS-LIBRARY.md` e `TRANSITIONS-LIBRARY.md`: usar o que já existe antes de criar.
 3. `LESSONS-LEARNED.md`: erros que já custaram uma versão.
