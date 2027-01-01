@@ -883,3 +883,5 @@ Entreguei a paisagem toda modelada e o Davi viu na hora que era base sem acabame
 - Misturar dois quadros sempre com a cor já multiplicada pela transparência, senão o verde vaza como fantasma cinza.
 - Worker de blob: a página baixa o vídeo e manda o buffer; testar com a CSP do link (`connect-src 'self'`).
 - Celular: 72 quadros abertos dão uns 300 MB; guardar 36.
+- **Nunca decodificar vídeo no aparelho do visitante pra rolagem** (WebCodecs + conversão): travou pro Davi. Exportar os quadros antes, em folhas JPEG de 4, chegando espalhadas, e mostrar sempre o quadro pronto mais perto. Testar com CPU 6x mais lenta e 4G **antes** de entregar (`sites/red-tile-soda/ferramentas/medir-atraso.js`): passar é reagir em menos de 1 s e atraso mediano até 0,2 s.
+- O link (artifact) recusa JPEG dentro de `.bin`: publicar como `.jpg`, até 256 arquivos por vez.
