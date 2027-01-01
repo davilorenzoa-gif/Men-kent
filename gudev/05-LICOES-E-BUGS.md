@@ -876,3 +876,10 @@ Entreguei a paisagem toda modelada e o Davi viu na hora que era base sem acabame
 - **`z-index` nas seções por cima de um canvas fixo:** o Chrome juntava as seções numa camada e pintava de preto um pedaço da cena na entrada da seção. Sem `z-index` (só `position:relative`) resolveu. Conferir sempre a tela com a seção entrando pela metade.
 - **3D só no primeiro gesto, com a foto do mesmo quadro na abertura:** Lighthouse do celular foi de 42 pra 97, sem pulo na troca.
 - Texto do celular em faixa no rodapé da tela e título no teto da cena: nada em cima do que é o assunto.
+
+### Recorte de fundo verde em WebGL (Red Tile Soda, 01/01/2027)
+- Peça fina e esverdeada (cabinho de cereja, folha, canudo) some no recorte normal: usar um limite mais solto **só naquela região e naquele trecho do vídeo**. Afrouxar pela cor no quadro inteiro deixou o dourado e o cacau com borda verde.
+- O verde decodificado não bate com o hex do projeto: testar o limite olhando o fundo inteiro.
+- Misturar dois quadros sempre com a cor já multiplicada pela transparência, senão o verde vaza como fantasma cinza.
+- Worker de blob: a página baixa o vídeo e manda o buffer; testar com a CSP do link (`connect-src 'self'`).
+- Celular: 72 quadros abertos dão uns 300 MB; guardar 36.
