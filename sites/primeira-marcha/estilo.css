@@ -22,6 +22,8 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0}
 #subida{position:relative;height:1000vh}
 .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#03060d;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .palco img,.palco canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@property --o{syntax:'<percentage>';inherits:false;initial-value:0%}
+#acesa{visibility:hidden;max-width:none}#poster{max-width:none}.acesa #acesa{visibility:visible;--o:130%;-webkit-mask:linear-gradient(0deg,#000 calc(var(--o) - 30%),transparent var(--o));mask:linear-gradient(0deg,#000 calc(var(--o) - 30%),transparent var(--o));animation:acende 3.2s cubic-bezier(.45,.2,.6,1)}@keyframes acende{from{--o:0%}}
 #cena{opacity:0;transition:opacity .5s}.viva #cena{opacity:1}
 .veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(4,7,14,.62),rgba(4,7,14,0) 17%),linear-gradient(0deg,rgba(4,7,14,.66),rgba(4,7,14,0) 20%)}
 .fala{position:absolute;left:var(--m);top:clamp(110px,20vh,210px);width:min(31rem,42vw);will-change:transform,opacity}
@@ -73,5 +75,5 @@ footer{padding-block:40px max(48px,env(safe-area-inset-bottom));border-top:1px s
 @media(max-height:560px){.fala{top:72px}.fala h2{font-size:1.9rem}.f1{bottom:64px}.f1 h1{font-size:2.8rem}}
 
 /* sem JavaScript: a mesma história, lida de cima a baixo */
-html:not(.js) #subida{height:auto}html:not(.js) .palco{position:relative;height:auto;display:grid;gap:72px;padding:110px var(--m) 90px}html:not(.js) .palco img{height:100vh;bottom:auto;object-position:22% 50%}html:not(.js) .palco{align-content:start}html:not(.js) .escolha{color:inherit}html:not(.js) .fala{position:static;width:auto;max-width:44rem}html:not(.js) .fala::before{display:none}html:not(.js) :is(.bordo,.cores,.role,canvas){display:none}html:not(.js) .f1{padding-top:36vh}html:not(.js) :is(#mapa,form>:not(noscript)){display:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role::after{animation:none}#cena,.bt{transition:none}}
+html:not(.js) #subida{height:auto}html:not(.js) .palco{position:relative;height:auto;display:grid;gap:72px;padding:110px var(--m) 90px}html:not(.js) .palco img{height:100vh;bottom:auto;object-position:22% 50%}html:not(.js) .palco{align-content:start}html:not(.js) .escolha{color:inherit}html:not(.js) .fala{position:static;width:auto;max-width:44rem}html:not(.js) .fala::before{display:none}html:not(.js) :is(#acesa,.bordo,.cores,.role,canvas){display:none}html:not(.js) .f1{padding-top:36vh}html:not(.js) :is(#mapa,form>:not(noscript)){display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role::after{animation:none}#cena,.bt{transition:none}.acesa #acesa{animation:none}}

@@ -1,4 +1,4 @@
-# junta os quadros do Fusca num binário só + tabela (posição no chão, caixa, profundidade)
+# junta os quadros do Fusca em webp + tabela (posição no chão, caixa, profundidade)
 exec(open('quadro.py').read())
 import io,os
 from concurrent.futures import ThreadPoolExecutor as TP
@@ -15,21 +15,23 @@ def borda(x,z,r):
                     t=math.radians(r);X=x+a_*math.cos(t)-b_*math.sin(t)+s_;Z=max(.8,z+a_*math.sin(t)+b_*math.cos(t));q.append((W/2+X*k['f']/Z,k['hor']+(k['alt']-h)*k['f']/Z))
     return [max(0,int(min(u[0] for u in q))-14),max(0,int(min(u[1] for u in q))-14),min(W,int(max(u[0] for u in q))+14),min(H,int(max(u[1] for u in q))+14)]
 def faz(n):
-    f=f'q/a{n:03d}.exr';B=borda(*P[n])
+    f=f'q2/a{n:03d}.exr';B=borda(*P[n])
     if not os.path.exists(f) or os.path.getsize(f)<500:return B,b''
     sh=exr(f).shape;B[2]=B[0]+sh[1];B[3]=B[1]+sh[0]  # o Blender arredonda a borda em até 1 px
     im=camada(f,k,mo if n>=34 else None,B)
     b=io.BytesIO();im.save(b,'WEBP',quality=80,alpha_quality=85,method=5);return B,b.getvalue()
 with TP(3) as t:R=list(t.map(faz,range(len(P))))
 o=0;pos=[]
-with open(D+'fusca.bin','wb') as g:
-    for B,b in R:pos.append([o,len(b)]);g.write(b);o+=len(b)
+os.makedirs(D+'fusca',exist_ok=True)
+for i,(B,b) in enumerate(R):
+    pos.append(int(len(b)>0));o+=len(b)
+    if b:open(D+f'fusca/{i:02d}.webp','wb').write(b)
 ch=[]
 for x,z,r in P:
     X,Y=960+x*1920/z,665+3072/z;ch.append([round(X,1),round(Y,1),round(float(dm[min(479,int(Y/3)),int(np.clip(X/3,0,639))]),3)])
 q=json.load(open('c17.json'));B=q['caixa'];d17=cv2.imread('d-mirante.png',0)/255.
 open(D+'carro.js','w').write('window.CARRO='+json.dumps(dict(pos=pos,cx=[r[0] for r in R],chao=ch,mirante=[*B,round(float(d17[290,490]),3)]),separators=(',',':'))+';')
-print(o//1024,'KB',sum(1 for p in pos if p[1]),'quadros',ch[::12])
+print(o//1024,'KB',sum(pos),'quadros',ch[::12])
 q.update(nevoa=.10,cor_nevoa=[.78,.80,.80],desfoque=.55,corsomb=[.05,.045,.045],somb=[.05,.05,.05])
 for c in('vermelho','bege','azul','verde','amarelo'):
     f=f'q/m-{c}.exr'

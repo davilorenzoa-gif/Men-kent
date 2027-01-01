@@ -12,7 +12,6 @@ for i,(px,py,_) in enumerate(P):
 best=cv2.GaussianBlur((best.clip(0,1.3)/1.3*255).astype('f'),(0,0),1.5);Image.fromarray(best.astype('u1')).save(D+'noite-t.webp',quality=90)
 f=a.astype('f')/255;l=f.mean(2,keepdims=True);ceu=np.clip((f[...,0]-f[...,2]-.03)/.06,0,1).astype('f');ceu[700:]=0;ceu=cv2.GaussianBlur(ceu,(0,0),3)[...,None];chao=np.minimum(l,.16)*np.array([.34,.22,.15])+np.array([.016,.010,.007]);ap=f*ceu+chao*(1-ceu)
 im(ap*255).save(D+'noite-apagada.webp',quality=78,method=6)
-b=im(ap*255).crop((430,0,1060,1280));b.save(D+'noite-apagada-c.webp',quality=74,method=6)
 for k,s,q in(('noite','g13.jpg',80),('vale','g1.jpg',80),('curva','p25.png',82),('mirante','p17.png',82),('nuvem','g18.jpg',80)):
     i=cv2.imread(s)
     if k=='mirante': # tira o roxo da câmera

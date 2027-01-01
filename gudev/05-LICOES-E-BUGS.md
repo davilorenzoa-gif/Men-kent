@@ -867,3 +867,4 @@ Cereal caindo em tigela de louça soa como moeda: usar cereal seco crocante e, d
 Entreguei a paisagem toda modelada e o Davi viu na hora que era base sem acabamento. **Não entregar paisagem 3D como realista:** usar foto real e renderizar só o produto (receita no `26`). Prova antes de refazer: 1 quadro só, lado a lado com foto.
 - `createImageBitmap` com `premultiplyAlpha: 'premultiply'` evita borda escura em recorte no WebGL.
 - Render do Blender com borda pode sair 1 px menor: usar o tamanho do arquivo, não o calculado.
+- Artifact recusa imagem empacotada em `.bin`: mandar cada quadro como `.webp`.

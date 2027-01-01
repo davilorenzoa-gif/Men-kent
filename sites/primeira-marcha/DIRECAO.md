@@ -8,6 +8,6 @@
 | "Ultra-Realistic 3D Environment Using Claude" (Mr omi, YouTube, assistido pelo Gemini) | o próprio autor descarta o que a IA modela do zero; usar coisa escaneada ou foto e comparar lado a lado |
 | `gudev/efeitos/foto-que-vira-lugar` (nosso) | profundidade na foto |
 
-**3 WOWs:** os postes de verdade acendem um a um; o Fusca contorna a curva real na rolagem e some atrás do barranco; no mirante com neblina a tinta do carro muda e vai no pedido.
+**3 WOWs:** os postes de verdade acendem de baixo pra cima; o Fusca contorna a curva real na rolagem e some atrás do barranco; no mirante com neblina a tinta do carro muda e vai no pedido.
 
 **Refeito na autocrítica:** janela preta → vidro que deixa ver dentro; ondinha na tampa do motor → normais recalculadas; carro sem motorista → silhueta; roxo da foto do mirante → corrigido.

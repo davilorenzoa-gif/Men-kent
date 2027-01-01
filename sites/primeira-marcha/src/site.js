@@ -26,7 +26,7 @@ mapa.setAttribute('viewBox', emPe ? `${-ROTA.h - 14} -14 ${ROTA.h + 28} 1028` : 
 let ult = ''; const le = p => { const f = sDe(p), a = Math.round(altDe(f)), k = a + hora(hDe(p)); if (k === ult) return; ult = k; oAlt.textContent = a.toLocaleString('pt-BR'); oHora.textContent = hora(hDe(p)); pfF.style.strokeDashoffset = 1 - f; pfC.setAttribute('cx', f * 200); pfC.setAttribute('cy', Y(a)); };
 
 // ---------- carregar: a noite já; o resto no primeiro gesto, na ordem da subida ----------
-let M = null, cor = 'vermelho', corAntes = null, troca = 1, onda = calmo.matches ? 1 : 0, ta = 0, cur = 0, alvo = 0, visto = true, esc = 1, lentos = 0, quadros = 0, mx = 0, my = 0, px = 0, py = 0, raf = 0, morto = false;
+let M = null, cor = 'vermelho', corAntes = null, troca = 1, onda = 1, ta = 0, cur = 0, alvo = 0, visto = true, esc = 1, lentos = 0, quadros = 0, mx = 0, my = 0, px = 0, py = 0, raf = 0, morto = false;
 // data: dentro do app às vezes não passa pelo fetch: abre na mão
 const blobDe = async f => { const u = arq(f); if (!u.startsWith('data:')) { const r = await fetch(u); if (!r.ok) throw Error(f); return r.blob(); } const i = u.indexOf(','), b = atob(u.slice(i + 1)), a = new Uint8Array(b.length); for (let k = 0; k < b.length; k++) a[k] = b.charCodeAt(k); return new Blob([a], { type: u.slice(5, u.indexOf(';')) }); };
 const imagem = async f => createImageBitmap(await blobDe(f), { premultiplyAlpha: 'premultiply' });
@@ -34,16 +34,16 @@ const foto = c => c.p ??= Promise.all([imagem(`fotos/${c.n}.webp`), imagem(`foto
 const TINTA = { bege: [.86, .78, .60], azul: [.20, .42, .66], verde: [.17, .34, .23], amarelo: [.90, .62, .10] };
 const noite = {}, carros = {};
 const abre = async () => { try { M = window.MOTOR(cena); cena.addEventListener('webglcontextlost', e => { e.preventDefault(); falha(Error('contexto perdido')); });
-  const [t, n] = await Promise.all([imagem('fotos/noite-t.webp'), imagem('fotos/noite-apagada.webp'), foto(CENAS[0])]); noite.t = M.textura(t); noite.n = M.textura(n, 1); mede(); doc.classList.add('viva'); pede(); } catch (e) { falha(e); } };
+  const [t, n] = await Promise.all([imagem('fotos/noite-t.webp'), imagem('fotos/noite-apagada.webp'), foto(CENAS[0])]); noite.t = M.textura(t); noite.n = M.textura(n, 1); mede(); desenha(performance.now()); doc.classList.add('viva'); pede(); } catch (e) { falha(e); } };
 const falha = e => { console.warn('Sem WebGL aqui:', e.message); morto = true; M = null; doc.classList.remove('viva'); doc.classList.add('sem3d'); pede(); };
-// quadros do Fusca: um arquivo só; decodifica em volta de onde a rolagem está
-let bin = null, tCar = null, tCar2 = null, noCar = -1; const qd = new Map();
-const quadroCarro = i => { let c = qd.get(i); if (!c && bin) { const [a, n] = CARRO.pos[i]; if (!n) return null; c = { im: null, u: 0 }; qd.set(i, c); createImageBitmap(bin.slice(a, a + n, 'image/webp'), { premultiplyAlpha: 'premultiply' }).then(im => { c.im = im; pede(); }); } if (c) c.u = ++uso; return c; };
+// quadros do Fusca: baixa todos; decodifica em volta de onde a rolagem está
+const bin = [], faltam = [...CARRO.pos.keys()].filter(i => CARRO.pos[i]).sort((a, b) => a % 4 - b % 4 || a - b); let bin2 = 0, tCar = null, tCar2 = null, noCar = -1; const qd = new Map();
+const quadroCarro = i => { let c = qd.get(i); if (!c && bin[i]) { c = { im: null, u: 0 }; qd.set(i, c); createImageBitmap(bin[i], { premultiplyAlpha: 'premultiply' }).then(im => { c.im = im; pede(); }); } if (c) c.u = ++uso; return c; };
 let uso = 0; const poda = () => { if (qd.size < 26) return; [...qd].sort((a, b) => a[1].u - b[1].u).slice(0, 8).forEach(([k, c]) => { c.im?.close(); qd.delete(k); }); };
 const carroCor = async c => { if (!M || carros[c]) return; carros[c] = 1; try { const im = await imagem(`fotos/fusca-${c}.webp`); carros[c] = { t: M.textura(im) }; im.close(); pede(); } catch { carros[c] = null; } };
 let acordou = false; const GESTOS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown'];
-const acorda = async () => { if (acordou || morto) return; if (!M) return setTimeout(acorda, 200); acordou = true; GESTOS.forEach(e => removeEventListener(e, acorda));
-  for (const c of CENAS.slice(1, 3)) await foto(c).catch(() => {}); blobDe('fotos/fusca.bin').then(b => { bin = b; pede(); }).catch(() => {}); for (const c of CENAS.slice(3)) await foto(c).catch(() => {}); await carroCor(cor); $$('input[name=cor]').forEach(i => carroCor(i.value)); };
+const acorda = async () => { if (acordou || morto) return; acordou = true; GESTOS.forEach(e => removeEventListener(e, acorda)); await abre(); if (!M) return;
+  for (const c of CENAS.slice(1, 3)) await foto(c).catch(() => {}); const puxa = async () => { while (faltam.length) { const i = faltam.shift(); await blobDe(`fotos/fusca/${String(i).padStart(2, '0')}.webp`).then(b => { bin[i] = b; pede(); }).catch(() => {}); bin2++; } }; puxa(); puxa(); puxa(); puxa(); for (const c of CENAS.slice(3)) await foto(c).catch(() => {}); await carroCor(cor); $$('input[name=cor]').forEach(i => carroCor(i.value)); };
 
 // ---------- enquadramento ----------
 const mede = () => { const d = Math.min(devicePixelRatio || 1, 2) * esc; cena.width = Math.round(palco.clientWidth * d); cena.height = Math.round(palco.clientHeight * d); };
@@ -56,7 +56,7 @@ const desenha = t => { const [i, q] = onde(cur), A = CENAS[i], B = CENAS[i + 1];
     if (cv) { const F = clamp((cur - .40) / .238, 0, 1) * (CARRO.chao.length - 1), i = Math.round(F), g = chao(F); fx = clamp(g[0] / 1920 + .04, .2, .66); let k = quadroCarro(i), j = i; for (let e = 1; !k?.im && e < 7; e++) for (const s of [i - e, i + e]) if (!k?.im && s >= 0 && s < CARRO.pos.length && qd.get(s)?.im) { k = qd.get(s); j = s; } for (let e = 1; e < 6; e++) if (CARRO.pos[i + e]) quadroCarro(i + e); poda();
       if (k?.im && cur > .385) { if (noCar !== j) { tCar ? M.muda(tCar, k.im) : tCar = M.textura(k.im); noCar = j; } const b = CARRO.cx[j], o = CARRO.chao[j], s = (g[1] - 665) / (o[1] - 665); u('car', (g[0] + (b[0] - o[0]) * s) / 1920, (g[1] + (b[1] - o[1]) * s) / 1440, (b[2] - b[0]) * s / 1920, (b[3] - b[1]) * s / 1440); u('carp', g[2], lado, 0); u('tin', ...(TINTA[cor] || [-1, 0, 0])); M.liga(6, tCar); carA = lado; } }
     if (c === CENAS[3] && carros[cor]?.t) { const b = CARRO.mirante, v = corAntes && carros[corAntes]?.t && troca < 1; u('car', b[0] / 1920, b[1] / 1080, (b[2] - b[0]) / 1920, (b[3] - b[1]) / 1080); u('carp', b[4], lado, v ? troca : 0); u('tin', -1, 0, 0); M.liga(6, v ? carros[corAntes].t : carros[cor].t); M.liga(7, carros[cor].t); carA = lado; }
-    const L = lado ? 'B' : 'A', j = janela(c, fx), o = cv ? .012 : .022; u('j' + L, ...j); u('p' + L, -px * o + (calmo.matches ? 0 : (l - .5) * (cv ? .006 : .018)), -py * o * .6, calmo.matches ? 0 : c.z * l, 0); u('no' + L, c === CENAS[0] ? 1 : 0); u('nv' + L, c.nev); u('c' + L, ...c.cn); };
+    const L = lado ? 'B' : 'A', j = janela(c, fx), o = cv ? .012 : .022; u('j' + L, ...j); u('p' + L, -px * o + (calmo.matches ? 0 : (c === CENAS[0] ? l : l - .5) * (cv ? .006 : .018)), -py * o * .6, calmo.matches ? 0 : c.z * l, 0); u('no' + L, c === CENAS[0] ? 1 : 0); u('nv' + L, c.nev); u('c' + L, ...c.cn); };
   des(A, 0); M.liga(0, A.t); M.liga(1, A.d); let qq = q; if (q > 0) { if (B.t) { des(B, 1); M.liga(2, B.t); M.liga(3, B.d); } else qq = Math.min(q, .49); u('c0', ...NUVEM[i]); u('c1', ...NUVEM[i + 1]); }
   if (carA < 0) u('carp', 0, -1, 0); M.liga(4, noite.t); M.liga(5, noite.n); u('q', qq); u('onda', onda); u('tm', calmo.matches ? 0 : t / 1000 % 3600); u('ar', va); M.desenha(); doc.classList.toggle('clara', q > 0 ? (i ? q > .25 && (q < .8 || !!B.clara) : q > .6) : !!A.clara); doc.classList.toggle('dia', i === 2 && q < .5 || i === 1 && q > .6); return true; };
 
@@ -67,13 +67,13 @@ const cap = p => { const [i, q] = onde(p), k = q > .5 ? i + 1 : i, f = [.05, .29
 const mostra = p => { for (const f of falas) { const e = .018, v = f.a <= 0 ? 1 - suave((p - f.b + e) / e) : f.b >= 1 ? suave((p - f.a) / e) : Math.min(suave((p - f.a) / e), 1 - suave((p - f.b + e) / e)); if (Math.abs(v - f.v) < .002) continue; f.v = v; f.el.style.opacity = v; f.el.style.visibility = v < .01 ? 'hidden' : 'visible'; f.el.style.transform = calmo.matches ? '' : `translate3d(0,${((1 - v) * (p < (f.a + f.b) / 2 ? 18 : -18)).toFixed(1)}px,0)`; } };
 const pede = () => { if (!raf && !window.__pausa) raf = requestAnimationFrame(quadro); };
 const quadro = t => { raf = 0; const bruto = ta ? t - ta : 16, dt = Math.min(.05, bruto / 1000); ta = t; cur = calmo.matches ? cap(alvo) : Math.abs(alvo - cur) < .00002 ? alvo : cur + (alvo - cur) * (1 - Math.exp(-dt * 6)); mostra(cur); le(cur);
-  if (!M || !noite.n) { if (morto) { const [i, q] = onde(cur), c = CENAS[q > .5 ? i + 1 : i], s = arq(`fotos/${c.n}.webp`), im = $('#poster'); if (im.dataset.n !== c.n) { im.dataset.n = c.n; im.closest('picture').querySelector('source')?.remove(); im.src = s; im.style.objectPosition = c.cx * 100 + '% 50%'; doc.classList.toggle('clara', !!c.clara); } } if (!calmo.matches && alvo !== cur) pede(); else ta = 0; return; }
+  if (!M || !noite.n) { if (morto) { const [i, q] = onde(cur), c = CENAS[q > .5 ? i + 1 : i], s = arq(`fotos/${c.n}.webp`), im = $('#poster'); if (im.dataset.n !== c.n) { im.dataset.n = c.n; im.src = s; im.style.cssText = ''; im.style.objectPosition = c.cx * 100 + '% 50%'; $('#acesa').hidden = true; doc.classList.toggle('clara', !!c.clara); } } if (!calmo.matches && alvo !== cur) pede(); else ta = 0; return; }
   if (!visto) { ta = 0; return; }
   if (onda < 1) onda = Math.min(1, onda + dt / 2.6); if (troca < 1) troca = Math.min(1, troca + dt / .85); px += (mx - px) * (1 - Math.exp(-dt * 4)); py += (my - py) * (1 - Math.exp(-dt * 4)); desenha(t);
   if (document.visibilityState === 'visible' && !window.__fixo) { quadros++; if (bruto > 27) lentos++; if (quadros >= 40) { if (lentos > 20 && esc > .5) { esc = Math.max(.5, esc * .8); mede(); } quadros = lentos = 0; } }
-  if (calmo.matches && onda >= 1 && troca >= 1) { ta = 0; return; } pede(); };
+  const quieto = onda >= 1 && troca >= 1 && cur === alvo && Math.abs(mx - px) + Math.abs(my - py) < .004, [i, q] = onde(cur); if (quieto && (calmo.matches || (!q && !CENAS[i].nev))) { ta = 0; return; } pede(); };
 addEventListener('scroll', () => { conta(); pede(); }, { passive: true }); addEventListener('resize', () => { conta(); if (M) mede(); pede(); });
-if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calmo.matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calmo.matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; pede(); }, { passive: true });
 
 // ---------- cor do Fusca e pedido ----------
 const fo = $('#pedido'), rec = $('#recibo'), dataBR = v => v.split('-').reverse().join('/');
@@ -84,5 +84,9 @@ function recibo() { rec.textContent = texto(); } fo.addEventListener('input', re
 { const h = new Date(); $('#dia').min = new Date(h - h.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
 fo.addEventListener('submit', e => { e.preventDefault(); const u = 'https://wa.me/5511964650141?text=' + encodeURIComponent(texto()); window.open(u, '_blank', 'noopener'); $('#saida').innerHTML = `Abrimos o WhatsApp com a mensagem pronta. Não abriu? <a href="${u}" target="_blank" rel="noopener">Abrir agora</a>`; });
 
-conta(); cur = calmo.matches ? cap(alvo) : alvo; mostra(cur); le(cur); GESTOS.forEach(e => addEventListener(e, acorda, { passive: true })); addEventListener('load', () => setTimeout(abre, 60)); if (scrollY > 40) acorda();
-window.__site = { acorda, get cur() { return cur; }, get M() { return M; }, pronto: () => CENAS.every(c => c.t) && Object.values(carros).filter(c => c?.t).length === 5 && !!bin, qd, fim() { onda = troca = 1; conta(); cur = alvo; mostra(cur); le(cur); px = py = 0; }, tira() { conta(); cur = alvo; mostra(cur); le(cur); desenha(1000); } };
+conta(); cur = calmo.matches ? cap(alvo) : alvo; mostra(cur); le(cur); GESTOS.forEach(e => addEventListener(e, acorda, { passive: true })); 
+// abertura sem WebGL: a foto acesa sobe por cima da apagada, no mesmo enquadramento que o WebGL usa depois
+const acesa = $('#acesa'), cola2 = () => { if (morto) return; const [x, y, w, h] = janela(CENAS[0]); for (const i of [$('#poster'), acesa]) i.style.cssText = `width:${100 / w}%;height:${100 / h}%;left:${-x / w * 100}%;top:${-y / h * 100}%;object-fit:fill`; };
+cola2(); addEventListener('resize', cola2); addEventListener('load', () => { acesa.src = arq('fotos/noite.webp'); acesa.decode().then(() => doc.classList.add('acesa')).catch(() => {}); });
+ if (scrollY > 40) acorda();
+window.__site = { acorda, get cur() { return cur; }, get M() { return M; }, pronto: () => CENAS.every(c => c.t) && Object.values(carros).filter(c => c?.t).length === 5 && bin2 === CARRO.pos.length, qd, fim() { onda = troca = 1; conta(); cur = alvo; mostra(cur); le(cur); px = py = 0; }, tira() { conta(); cur = alvo; mostra(cur); le(cur); desenha(1000); } };
