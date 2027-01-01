@@ -18,7 +18,7 @@ if '--local' in sys.argv:
         p = out / 'media' / nome
         if not p.exists():
             p.write_bytes(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})).read())
-    html = re.sub(r'/\*ASSETS\*/.*?/\*END\*/', "{ clips: ['media/a.mp4', 'media/b.mp4'], empty: 'media/empty.webp', full: 'media/full.webp' }", html, flags=re.S)
+    html = re.sub(r'/\*ASSETS\*/.*?/\*END\*/', "{ clips: ['media/a.mp4', 'media/b.mp4'], empty: 'media/empty.webp', full: 'media/full.webp', sheets: 'f/' }", html, flags=re.S)
     (out / 'index.html').write_text(html)
 else:
     (D / 'index.html').write_text(html)

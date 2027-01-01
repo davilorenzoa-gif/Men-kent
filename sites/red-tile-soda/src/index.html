@@ -256,7 +256,7 @@ const s1 = $('#s1'), pin = $('.pin');
 let G = {}, lastKey = '';
 function layout() {
   const W = document.documentElement.clientWidth, H = pin.offsetHeight, phone = small.matches;
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const dpr = Math.min(devicePixelRatio || 1, phone ? 1.5 : 2);
   const Hf = phone ? Math.min(W * 16 / 9, .84 * H) : H, Wf = Hf * 9 / 16;
   let fx, ext = 1;
   if (phone && Wf >= W - .5) fx = (W - Wf) / 2;
@@ -302,7 +302,7 @@ function initGL() {
   const vec3 K = vec3(.024, .635, .259);
   float matte(vec3 c){ return 1. - smoothstep(.07, .24, c.g - max(c.r, c.b)); }
   vec4 key(sampler2D t){
-    vec2 px = 1. / vec2(textureSize(t, 0));
+    vec2 px = 1. / vec2(textureSize(t, 0)), uv = vec2(min(uv.x, 1. - 4. * px.x), uv.y);   // the outermost columns carry colour from the neighbour in the sheet
     vec3 c = texture(t, uv).rgb;
     float a = matte(c);
     // above the rim, once only the cherries are left: a gentler matte, so their thin green stems survive
@@ -373,6 +373,7 @@ const slots = [], bitmaps = new Map(), inFlight = new Set();
 const CAP = small.matches ? 36 : 72;      // phones keep fewer decoded frames: 72 would take about 300 MB
 let avail = 0, playable = !reduced, tries = 0;
 function load() {
+  if (ASSETS.sheets) return loadSheets();
   if (!('VideoDecoder' in window && 'OffscreenCanvas' in window && gl)) { playable = false; return; }
   const ch = clamp(Math.ceil(G.Hf * G.dpr / 64) * 64, 640, 1920), cw = Math.round(ch * 9 / 16 / 2) * 2;
   const url = id => URL.createObjectURL(new Blob([$(id).textContent], { type: 'text/javascript' }));
@@ -394,16 +395,41 @@ function load() {
   Promise.all(ASSETS.clips.map(u => fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject('HTTP ' + r.status))))
     .then(clips => w.postMessage({ mp4box: MP4BOX, clips, cw, ch, encoderURL: url('#encoder-src') }, clips), failed);
 }
+// Ready-made frames: each sheet is a 2 x 2 JPEG with four consecutive frames. Sheets arrive spread out (1 in 4, then
+// the gaps), so the whole build answers to the scroll early and only gets finer.
+const PER = ASSETS.sheets ? 4 : 1;
+async function loadSheets() {
+  const count = Math.ceil((LAST + 1) / PER), order = [];
+  for (const [step, from] of [[4, 0], [4, 2], [2, 1]]) for (let k = from; k < count; k += step) order.push(k);
+  const get = async k => {
+    for (let tries = 0; tries < 4; tries++) try {
+      const r = await fetch(ASSETS.sheets + (small.matches ? 'p' : 'g') + String(k).padStart(2, '0') + '.jpg');
+      if (!r.ok) throw Error(r.status);
+      slots[k] = await r.blob(); avail = LAST + 1; return;
+    } catch (e) { await new Promise(d => setTimeout(d, 700 * (tries + 1))); }
+  };
+  await Promise.all(Array.from({ length: 6 }, async () => { while (order.length) await get(order.shift()); }));
+  if (!avail) playable = false;
+}
+async function decode(u) {                                  // one blob in, one or four bitmaps out
+  const sheet = await createImageBitmap(slots[u]);
+  if (PER === 1) { bitmaps.set(u, sheet); return; }
+  const w = sheet.width / 2, h = sheet.height / 2;
+  const four = await Promise.all([0, 1, 2, 3].map(k => createImageBitmap(sheet, k % 2 * w, (k >> 1) * h, w, h)));
+  sheet.close();
+  four.forEach((b, k) => { const f = u * PER + k; if (f > LAST || bitmaps.has(f)) b.close(); else bitmaps.set(f, b); });
+}
 let shown = [-1, -1];
 function request(i, goalFrame) {
   const dir = goalFrame >= i ? 1 : -1, want = [i, i + 1], ahead = Math.abs(goalFrame - i) + 24;
   for (let k = dir > 0 ? 2 : 1; k <= ahead && want.length < CAP - 8; k++) want.push(i + k * dir);
   for (let k = 1; k <= 3; k++) want.push(dir > 0 ? i - k : i + 1 + k);
   for (const f of want) {
-    if (inFlight.size >= 8) break;
-    if (f < 0 || f >= avail || bitmaps.has(f) || inFlight.has(f)) continue;
-    inFlight.add(f);
-    createImageBitmap(slots[f]).then(b => { bitmaps.set(f, b); evict(); }, () => {}).finally(() => inFlight.delete(f));
+    const u = Math.floor(f / PER);
+    if (inFlight.size >= (PER === 1 ? 8 : 3)) break;
+    if (f < 0 || f > LAST || !slots[u] || bitmaps.has(f) || inFlight.has(u)) continue;
+    inFlight.add(u);
+    decode(u).then(evict, () => {}).finally(() => inFlight.delete(u));
   }
 }
 function evict() {
@@ -427,7 +453,7 @@ const clipTime = v => {
 let t = 0, settled = null, prev = performance.now(), noteNow = null;
 let lenis = null;
 if (!reduced && window.Lenis) {
-  lenis = new Lenis({ duration: 1.4, wheelMultiplier: .9, smoothWheel: true, easing: x => Math.min(1, 1.001 - Math.pow(2, -10 * x)) });
+  lenis = new Lenis({ duration: .9, wheelMultiplier: 1, smoothWheel: true, easing: x => Math.min(1, 1.001 - Math.pow(2, -10 * x)) });
 }
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   if (!lenis) return;
@@ -449,13 +475,18 @@ function frame(now) {
     if (settled !== null && Math.abs(goal - settled) > .001) settled = null;
     if (settled === null && Math.abs(goal - t) < .01) settled = goal;
     if (settled !== null) t += (Math.round(goal * FPS) / FPS - t) * Math.min(1, 12 * dt);   // rest on a whole frame
-    else t += clamp((goal - t) * (1 - Math.exp(-9 * dt)), -4 * dt, 4 * dt);
+    else t += clamp((goal - t) * (1 - Math.exp(-14 * dt)), -12 * dt, 12 * dt);
 
     if (avail > 2) {
       const f = clamp(t * FPS, 0, LAST), i = Math.min(Math.floor(f + 1e-4), LAST - 1, avail - 2);
       request(i, Math.round(goal * FPS));
       const a = bitmaps.get(i), b = bitmaps.get(i + 1);
       if (a && b) { shown = [i, i + 1]; draw(a, b, clamp(f - i, 0, 1), i); }
+      else {                                               // never stall: show the closest frame that is ready
+        let n = -1, d = shown[0] < 0 ? 1e9 : Math.abs(shown[0] - f);
+        for (const k of bitmaps.keys()) if (Math.abs(k - f) < d - .5) { d = Math.abs(k - f); n = k; }
+        if (n >= 0) { shown = [n, n]; draw(bitmaps.get(n), bitmaps.get(n), 0, n); }
+      }
     }
   }
   if (gl && shown[0] < 0) {
