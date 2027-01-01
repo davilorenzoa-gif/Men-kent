@@ -1225,3 +1225,5 @@ Edit pessoal 1:1 (22 s, 1920×1080, 60 q/s) em `Vídeos Davi/2026-12-homem-de-fe
 - **Clark igual à referência, marcin_future, Smallville, "exatamente igual essa", KAL-EL, CLARK_KENT, letra em brasa, LEMBRE-SE DISSO, escudo 3D, refrão repetido (01/01/2027):** edit pessoal 1:1 de 41 s em `Vídeos Davi/2027-01-clark-igual-a-referencia/` (código e medidas; mídia fora do repo). A versão livre do mesmo vídeo é a `2026-12-clark-momento`. Falta a opinião do Davi.
 
 - **Réstia, vitral, vitrais, vidro colorido, luz no chão, sol de São Paulo, chumbo, solda, monte sua janela (01/01/2027):** "Claude escolhe ai um nicho e faça um site". Nicho novo: ateliê de vitrais. `sites/restia/`, conceito, nunca case. Celular: https://claude.ai/artifact/WuPkwqppMsD9XDuFy5J572. Falta ver no celular.
+
+- **Red Tile Soda, Cherry Float, Redtile, refrigerante de cereja, copo que se monta, fundo verde, chroma key, WebCodecs, MotionSites (01/01/2027):** o Davi colou o prompt e pediu "como está no motion". `sites/red-tile-soda/`, estudo fiel, nunca case. Celular: https://claude.ai/artifact/Nm5KCqkY7CXmmm5jPHD7Bj. Falta ver no celular.
