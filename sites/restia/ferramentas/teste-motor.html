@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Grenze Gotisch";src:url(../fontes/grenze-gotisch.woff2);font-weight:100 900}body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script>window.GUARDA=1</script><script src=../dados/desenhos.js></script><script src=../dados/sala.js></script><script src=../src/motor.js></script>
+<script>c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;window.ARQ=new Proxy({},{get:(o,k)=>'../img/'+String(k)+'.webp'});
+MOTOR.inicia(c,{desenho:'ipe',paleta:'ipe'}).then(()=>setTimeout(()=>window.OK=1,600)).catch(e=>{document.title='ERRO '+e.message;console.error(e)});</script>

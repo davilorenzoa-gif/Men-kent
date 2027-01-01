@@ -868,3 +868,11 @@ Entreguei a paisagem toda modelada e o Davi viu na hora que era base sem acabame
 - `createImageBitmap` com `premultiplyAlpha: 'premultiply'` evita borda escura em recorte no WebGL.
 - Render do Blender com borda pode sair 1 px menor: usar o tamanho do arquivo, não o calculado.
 - Artifact recusa imagem empacotada em `.bin`: mandar cada quadro como `.webp`.
+
+### Luz realista ao vivo no navegador e a tela preta que só aparecia às vezes (01/01/2027, `sites/restia`)
+- **Luz pronta em partes:** o Blender renderiza a mesma câmera uma vez por fonte de luz (céu, 12 pedaços do chão, 4 da parede) e guarda só a luz, separada da cor dos objetos. O site soma as partes multiplicando cada uma pela cor da hora. Dá cor rebatendo de verdade, leve no celular (4 imagens, ~160 KB por câmera).
+- **Uma câmera deitada e outra em pé.** Recortar a deitada no celular corta a janela ou a luz.
+- **Tela preta intermitente = conta com 0 ÷ 0.** O toque chegava antes de a página medir a largura (`x / VW` com `VW = 0`) e o valor inválido apagava a cena toda. Acontecia em quase metade das cargas. Em evento de ponteiro usar `innerWidth` na hora, e **testar a abertura no celular várias vezes seguidas**, não uma só.
+- **`z-index` nas seções por cima de um canvas fixo:** o Chrome juntava as seções numa camada e pintava de preto um pedaço da cena na entrada da seção. Sem `z-index` (só `position:relative`) resolveu. Conferir sempre a tela com a seção entrando pela metade.
+- **3D só no primeiro gesto, com a foto do mesmo quadro na abertura:** Lighthouse do celular foi de 42 pra 97, sem pulo na troca.
+- Texto do celular em faixa no rodapé da tela e título no teto da cena: nada em cima do que é o assunto.
