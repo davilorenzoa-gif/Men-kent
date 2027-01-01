@@ -4,7 +4,7 @@ const FRAG = `#version 300 es
 precision highp float; in vec2 s; out vec4 o;
 uniform sampler2D A,Da,B,Db,T,N,C1,C2;
 uniform vec4 jA,jB,pA,pB; uniform vec4 car; uniform vec3 carp; // carp: profundidade, qual cena (0 A, 1 B, -1 nenhuma), troca de cor
-uniform float q,onda,tm,noA,noB,nvA,nvB,ar; uniform vec3 cA,cB,c0,c1;
+uniform float q,onda,tm,noA,noB,nvA,nvB,ar; uniform vec3 tin,cA,cB,c0,c1;
 float h(vec2 p){p=fract(p*vec2(.1031,.103));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float r(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fb(vec2 p){float a=.5,v=0.;for(int i=0;i<5;i++){v+=a*r(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
@@ -16,7 +16,7 @@ vec3 cena(sampler2D F,sampler2D D,vec4 j,vec4 p,float noite,float nev,vec3 cn,fl
   if(noite>.5){float t=texture(T,w).r*1.3;float k=smoothstep(t,t+.10,onda*1.42);vec3 ap=texture(N,w).rgb;float f=k*(1.-k)*1.6;c=mix(ap,c*(1.+f),k);}
   vec2 m=vec2(u.x*ar,u.y);float n=0.;
   if(nev>0.){n=fb(m*2.3+vec2(tm*.021,tm*.006));float n2=fb(m*4.1+n*1.4+vec2(tm*.035,-tm*.01));n=smoothstep(.34,.86,n*.55+n2*.5);c=mix(c,cn,nev*n*(1.-d)*(1.-d));}
-  if(carp.y==meu){vec2 l=(mv(u,carp.x,p)-car.xy)/car.zw;if(l.x>0.&&l.y>0.&&l.x<1.&&l.y<1.){vec4 k=texture(C1,l);if(carp.z>0.){float b=l.x+(r(l*vec2(9,7))-.5)*.16;k=mix(k,texture(C2,l),smoothstep(0.,.10,carp.z*1.35-.1-b));}
+  if(carp.y==meu){vec2 l=(mv(u,carp.x,p)-car.xy)/car.zw;if(l.x>0.&&l.y>0.&&l.x<1.&&l.y<1.){vec4 k=texture(C1,l);if(tin.r>=0.){float e=min(k.g,k.b),m=smoothstep(.04,.24,(k.r-max(k.g,k.b))/max(k.r,.02));k.rgb=mix(k.rgb,min(tin*(k.r-e*.55)/.76+e*.62,vec3(k.a)),m);}if(carp.z>0.){float b=l.x+(r(l*vec2(9,7))-.5)*.16;k=mix(k,texture(C2,l),smoothstep(0.,.10,carp.z*1.35-.1-b));}
     c=c*(1.-k.a)+k.rgb;if(nev>0.)c=mix(c,cn,nev*n*.13*k.a);}}
   return c;}
 void main(){float dA,dB;vec3 a=cena(A,Da,jA,pA,noA,nvA,cA,0.,dA);

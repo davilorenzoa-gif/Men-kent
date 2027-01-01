@@ -84,3 +84,15 @@ Código: `Vídeos Davi/2026-12-911-corrida-na-chuva/projeto/corrida_real.py`. Cu
 
 ## Produto e comida em estúdio (30/12)
 Receita testada de luz, abertura e acabamento de câmera: `gudev/aprendizados/tutoriais-realismo-2026-12-30.md`. Código: `realismo.py` e `camera_pos.py` em `gudev/videos/pecai-copo-3d/projeto/`.
+
+## Cenário é foto, 3D é só o produto (01/01/2027, `sites/primeira-marcha`)
+O Davi reprovou a serra inteira em 3D: "tudo parece que saiu de um jogo barato, tem uma base mas não foi acabado". Paisagem modelada por mim não convence. O que resolveu, sem pagar nada, foi o jeito da propaganda de carro: **foto real do lugar + só o carro renderizado com a luz da foto.**
+1. **Foto:** Wikimedia, miniatura de 1920 px, licença livre (BY-SA: a montagem herda a licença; pra cliente, foto do cliente). Escolher com horizonte visível, chão livre e sombra que dá pra medir.
+2. **Limpar:** LaMa (`Carve/LaMa-ONNX`, roda no processador em ~4 s por recorte). Ele borra área grande: colocar por cima a textura fina copiada de um pedaço vizinho da mesma foto (asfalto da mesma linha, capim do lado).
+3. **Medir a câmera:** linha do horizonte em px, altura ~1,6 m, lente em px. Posição no chão = (x, z): `X = cx + x*f/z`, `Y = horizonte + 1,6*f/z`. Se os pneus caem na faixa certa e a sombra aponta igual à das outras coisas da foto, está certo.
+4. **Render:** só a caixa do carro (`use_crop_to_border`), piso que só recebe sombra, HDRI **sem o sol** + sol próprio, 26 amostras + denoiser. ~1 min por quadro grande, ~1 s no fundo.
+5. **Colar:** sombra azulada (nunca preta), desfoque leve igual ao da foto, grão.
+6. **No site:** quadros com transparência (sem a foto assada); entre um quadro e outro desliza e escala pela perspectiva, sem borrar. 52 quadros = ~1,4 MB.
+
+**O que denunciava o carro:** ondinha na lataria (normal map do modelo: zerar na pintura e recalcular as normais), vidro preto (deixar ver dentro), **carro andando sem motorista** (silhueta basta), pneu cinza, tom roxo da foto.
+Código: `sites/primeira-marcha/ferramentas/`.

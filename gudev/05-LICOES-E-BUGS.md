@@ -862,3 +862,8 @@ Cereal caindo em tigela de louça soa como moeda: usar cereal seco crocante e, d
 - **Modelo com roda e vidro no mesmo material transparente** mostra roda fora do para-lama: desenhar em dois passes (opaco primeiro, vidro depois).
 - **Abertura sem 3D:** foto apagada + foto acesa reveladas por círculos na posição real de cada poste. Máscara em 1/5 do tamanho: o travamento no Lighthouse foi de 1.290 ms pra 0.
 - **Teste de 3D pesado aqui** (sem placa de vídeo): renderizar um quadro por vez (`window.__pausa` + `__site.cola()`), senão estoura o tempo.
+
+### Serra em 3D com cara de jogo (01/01/2027, `sites/primeira-marcha`)
+Entreguei a paisagem toda modelada e o Davi viu na hora que era base sem acabamento. **Não entregar paisagem 3D como realista:** usar foto real e renderizar só o produto (receita no `26`). Prova antes de refazer: 1 quadro só, lado a lado com foto.
+- `createImageBitmap` com `premultiplyAlpha: 'premultiply'` evita borda escura em recorte no WebGL.
+- Render do Blender com borda pode sair 1 px menor: usar o tamanho do arquivo, não o calculado.

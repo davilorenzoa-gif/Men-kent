@@ -314,4 +314,5 @@ Não é cliente. `sites/natal/`: cada nota da música é um site nosso, que no f
 @mixferragens, Itaim Paulista-SP, WhatsApp (11) 5128-7000, fixo (11) 2569-4279. MDF, corte, filetagem, CNC, portas de vidro, ferragens, entrega própria na Zona Leste. Prévia em `sites/mix-ferragens/`. Gancho de venda: o link "Nos conheça melhor!" do Linktree deles cai num domínio expirado. Falta confirmar número, horário, chapa/serra e autorização das fotos (README).
 
 ## Primeira Marcha · passeio de Fusca · conceito (01/01/2027) · nunca case
+**2.0 no mesmo dia, versão principal: foto real da serra + Fusca renderizado.** Pra um cliente: foto do lugar dele e o carro dele. O texto abaixo é da 1.0 (`v1/`).
 `sites/primeira-marcha/`. Empresa fictícia, serra real. O motor serve pra turismo de estrada, pousada, locadora de clássico, oficina e pro Fusca Itamar: troca a estrada (`ferramentas/baixa.py`), o carro e os textos.
