@@ -17,8 +17,8 @@ def borda(x,z,r):
 def faz(n):
     f=f'q/a{n:03d}.exr';B=borda(*P[n])
     if not os.path.exists(f) or os.path.getsize(f)<500:return B,b''
-    im=camada(f,k,mo if n>=34 else None,B) if exr(f).shape[:2]==(B[3]-B[1],B[2]-B[0]) else None
-    if im is None:print('tamanho',n,exr(f).shape,B);return B,b''
+    sh=exr(f).shape;B[2]=B[0]+sh[1];B[3]=B[1]+sh[0]  # o Blender arredonda a borda em até 1 px
+    im=camada(f,k,mo if n>=34 else None,B)
     b=io.BytesIO();im.save(b,'WEBP',quality=80,alpha_quality=85,method=5);return B,b.getvalue()
 with TP(3) as t:R=list(t.map(faz,range(len(P))))
 o=0;pos=[]

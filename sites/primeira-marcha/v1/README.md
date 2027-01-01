@@ -2,7 +2,7 @@
 
 Empresa **fictícia**. A serra é real. Feito em 01/01/2027, depois do vídeo do Endless Road ("bora fazer a estrada brasileira com o Fusca").
 
-- Abrir: `primeira-marcha-arquivo-unico.html` (3,6 MB, offline). Passa dos 2 MB da prévia do app: no celular usar o link do artifact (no `CLAUDE.md`).
+- **Versão 1.0, guardada em `v1/`.** Abrir: `primeira-marcha-arquivo-unico.html` (3,6 MB, offline). Passa dos 2 MB da prévia do app: no celular usar o link do artifact (no `CLAUDE.md`).
 - Site de verdade: `index.html` + `estilo.css` + `site.js` + `serra.js` + `img/` + `fontes/`.
 - Mexeu no `src/`? `./build.sh <pasta com node_modules: three@0.170, esbuild@0.24, delaunator@5>` e `python3 montar.py`.
 - Mudou a câmera da abertura? Refazer as 4 fotos de `img/` e `src/postes.json` com `ferramentas/poster.js`.

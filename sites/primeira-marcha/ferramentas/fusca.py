@@ -52,7 +52,7 @@ def material(m,i):
     no=n('ShaderNodeTexNoise');no.inputs['Scale'].default_value=3;no.inputs['Detail'].default_value=9;L.new(tc.outputs['Object'],no.inputs['Vector'])
     fi=n('ShaderNodeTexNoise');fi.inputs['Scale'].default_value=55;fi.inputs['Detail'].default_value=6;L.new(tc.outputs['Object'],fi.inputs['Vector'])
     bo=n('ShaderNodeBevel',samples=3) if 0 else None
-    cor=mix(tinta,tex.outputs[0],tuple(K['cor']));cor=mix(cromo,cor,(.62,.61,.6));cor=mix(pneu,cor,(.022,.021,.02));cor=mix(aro,cor,tuple(K.get('aro',(.5,.47,.4))));cor=mix(calota,cor,(.62,.61,.6))
+    cor=mix(tinta,tex.outputs[0],tuple(K['cor']));cor=mix(cromo,cor,(.62,.61,.6));cor=mix(pneu,cor,(.013,.0125,.012));cor=mix(aro,cor,tuple(K.get('aro',(.5,.47,.4))));cor=mix(calota,cor,(.62,.61,.6))
     # poeira da estrada: mais embaixo, manchada; e fina por cima de tudo
     alt=M('SUBTRACT',1,M('DIVIDE',M('SUBTRACT',Z,zmin),.75/esc),cl=True);po=M('MULTIPLY',M('POWER',alt,1.6),M('MULTIPLY_ADD',no.outputs[0],1.5,-.25),cl=True);po=M('ADD',M('MULTIPLY',po,M('MULTIPLY_ADD',pneu,-.3,K.get('poeira',.4))),M('MULTIPLY',fi.outputs[0],.02),cl=True)
     cor=mix(po,cor,(.19,.155,.12));L.new(cor,b.inputs['Base Color'])

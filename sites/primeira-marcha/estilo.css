@@ -35,6 +35,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0}
 .role::after{content:"";width:2px;height:26px;border-radius:2px;background:var(--am);transform-origin:top;animation:desce 1.9s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes desce{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .fala.baixa{top:auto;bottom:104px}
+.dia .veu{background:linear-gradient(rgba(4,12,26,.5),rgba(4,12,26,0) 20%),linear-gradient(0deg,rgba(4,7,14,.6),rgba(4,7,14,0) 16%)!important}
 .fala.dir{left:auto;right:var(--m);top:clamp(96px,14vh,150px)}
 /* foto clara: cabeçalho e texto viram tinta escura */
 .topo{color:var(--texto)}.clara:not(.coberta) .topo{color:#10151d}.clara:not(.coberta) .marca svg{fill:#10151d;stroke:#10151d}
@@ -63,9 +64,10 @@ footer{padding-block:40px max(48px,env(safe-area-inset-bottom));border-top:1px s
 
 @media(max-width:900px){#reserva,footer{grid-template-columns:minmax(0,1fr)}#caminho ol{grid-template-columns:minmax(0,1fr)}#caminho li{display:grid;grid-template-columns:5.5rem 1fr}}
 @media(max-width:760px),(max-aspect-ratio:4/5){
+  .fala.dir{left:var(--m);top:max(92px,11vh)}.fala.dir::before{opacity:.55}
   .fala{width:auto;right:var(--m);top:max(92px,11vh)}.fala::before{inset:-170px -200px -150px}.fala h2{font-size:clamp(2.1rem,9.4vw,3.6rem)}.fala p{font-size:1.125rem;margin-top:12px}
   .f1{top:auto;bottom:88px;left:var(--m);right:var(--m)}.f1 h1{font-size:clamp(3rem,14.6vw,6rem)}.fala.baixa{bottom:84px}
-  .veu{background:linear-gradient(rgba(4,7,14,.6),rgba(4,7,14,0) 15%),linear-gradient(0deg,rgba(4,7,14,.82),rgba(4,7,14,.55) 26%,rgba(4,7,14,0) 52%)}
+  .veu{background:linear-gradient(rgba(4,7,14,.6),rgba(4,7,14,0) 15%),linear-gradient(0deg,rgba(4,7,14,.8),rgba(4,7,14,.4) 26%,rgba(4,7,14,0) 50%)}
   #perfil{flex:1;width:auto;min-width:0}.some{display:none!important}#caminho dl{grid-template-columns:minmax(0,1fr)}#mapa{max-height:78svh}#subida{height:900vh}
 }
 @media(max-height:560px){.fala{top:72px}.fala h2{font-size:1.9rem}.f1{bottom:64px}.f1 h1{font-size:2.8rem}}
