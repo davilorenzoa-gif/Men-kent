@@ -1227,3 +1227,5 @@ Edit pessoal 1:1 (22 s, 1920×1080, 60 q/s) em `Vídeos Davi/2026-12-homem-de-fe
 - **Réstia, vitral, vitrais, vidro colorido, luz no chão, sol de São Paulo, chumbo, solda, monte sua janela (01/01/2027):** "Claude escolhe ai um nicho e faça um site". Nicho novo: ateliê de vitrais. `sites/restia/`, conceito, nunca case. Celular: https://claude.ai/artifact/WuPkwqppMsD9XDuFy5J572. Falta ver no celular.
 
 - **Red Tile Soda, Cherry Float, Redtile, refrigerante de cereja, copo que se monta, fundo verde, chroma key, WebCodecs, MotionSites (01/01/2027):** o Davi colou o prompt e pediu "como está no motion". `sites/red-tile-soda/`, estudo fiel, nunca case. Celular: https://claude.ai/artifact/Nm5KCqkY7CXmmm5jPHD7Bj. Falta ver no celular.
+
+- **Nítido, gelo, gelo transparente, cubo transparente, cubo de vidro, Glasscube, design-world, refração, nome no gelo, bar (01/01/2027):** "tem um cubo lá transparente que eu achei legal". `sites/nitido/`, conceito, nunca case. Celular: https://claude.ai/artifact/MoTw9pS3VUSR1G7SuNGSRk. Falta ver no celular. Red Tile no mesmo dia: travava e o copo estava feio; os dois corrigidos.

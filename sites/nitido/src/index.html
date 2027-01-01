@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nítido · gelo transparente para bar</title>
+<meta name="description" content="Gelo transparente em cubo, esfera e bastão, com o nome do seu bar gravado dentro. Marca fictícia, conceito da GuDev.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Crect x='8' y='8' width='16' height='16' rx='4' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face{font-family:RH;src:url(red-hat-display-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{
+  --bg:#000;            /* o cubo só aparece contra o escuro (Glasscube, MotionSites) */
+  --tx:#fff; --ap:#a9b0b6; --fio:rgba(255,255,255,.22);
+  --m:clamp(20px,4.2vw,64px);
+  --giga:min(15.2vw,25.5svh);
+}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;background:#000;scroll-behavior:smooth}
+body{font:500 17px/1.5 RH,system-ui,sans-serif;color:var(--tx);background:var(--bg);transition:background-color .9s;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2{font-weight:800;line-height:.9;font-size:var(--giga);letter-spacing:-.045em}
+h1 span,h2 span{display:block;width:max-content}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.fr{position:relative;z-index:4}
+section{overflow-x:clip}
+#pega{position:fixed;z-index:3;border-radius:50%;touch-action:pan-y;cursor:grab;left:0;top:0;width:10px;height:10px}
+#pega:active{cursor:grabbing}
+.anc{position:absolute;pointer-events:none}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:0;background:#fff;color:#000;font:700 16px RH,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.bt:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #8fd0ff;outline-offset:3px}
+header{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px var(--m)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none}
+header nav{display:flex;gap:30px}header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}
+
+#topo{position:relative;height:100svh;min-height:600px}
+#topo h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%)}
+#topo h1 span:nth-child(1){margin-left:-.35em}#topo h1 span:nth-child(3){margin-left:.55em}
+#topo .anc{left:50%;top:50%;width:1px;height:min(60svh,54vw);translate:0 -52%}
+#topo img{width:auto;aspect-ratio:1;position:absolute;left:50%;top:50%;height:min(60svh,54vw);translate:-50% -52%;z-index:1;pointer-events:none}
+.on #topo img{display:none}
+.pe{position:absolute;left:var(--m);right:var(--m);bottom:clamp(22px,4.5svh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.pe>*{pointer-events:auto}
+.pe p{max-width:19em;margin-bottom:16px}
+.forma{text-align:right}
+.forma b{display:block;font-size:20px}.forma small{display:block;color:var(--ap);font-size:15px;margin-bottom:12px}
+.seta{width:52px;height:52px;border-radius:50%;border:1.5px solid #fff;background:none;color:#fff;cursor:pointer;margin-left:8px;transition:background .2s,color .2s}
+.seta svg{width:20px;height:20px;display:block;margin:auto}
+@media(hover:hover){.seta:hover{background:#fff;color:#000}}
+
+.longa{position:relative;display:grid}.longa .tela{grid-area:1/1}.longa .fr{pointer-events:none}.longa .tela{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip}
+#processo{height:420svh}#conta{height:330svh}
+.longa h2{position:absolute;left:var(--m);top:50%;transform:translateY(-50%);font-size:min(12.4vw,23svh)}
+.longa .anc{width:1px}
+#processo .anc{left:60%;top:20%;height:58%}
+#conta h2{left:50%;transform:translate(-50%,-50%);font-size:var(--giga)}#conta h2 span{margin-inline:auto}
+#conta .anc{left:50%;top:23%;height:54%}
+.leg{position:absolute;right:var(--m);bottom:clamp(26px,6svh,60px);width:min(300px,80vw);display:grid}
+#conta .leg{right:auto;left:var(--m)}
+.leg p{grid-area:1/1;align-self:end;opacity:0;transition:opacity .35s}
+.leg p.v{opacity:1}
+.leg b{display:block;font-size:22px;line-height:1.15;margin-bottom:6px}
+.leg p{color:#d3d8dc}.leg b{color:#fff}
+
+#pedido{position:relative;min-height:112svh;padding:16svh var(--m) 10svh;display:grid;grid-template-columns:1fr minmax(0,440px);gap:5vw;align-items:center}
+#pedido .palco{align-self:stretch;position:relative;min-height:86svh}
+#pedido .gruda{position:sticky;top:8svh;height:84svh}
+#pedido h2{font-size:min(10.4vw,20svh);position:absolute;left:0;top:0}
+#pedido .anc{left:56%;top:33%;height:66%}
+form{display:grid;gap:26px}
+label.n,legend{font-weight:700;font-size:16px;margin-bottom:10px;display:block;padding:0}
+fieldset{border:0;padding:0;min-width:0}
+input[type=text]{width:100%;height:60px;background:rgba(0,0,0,.35);border:1.5px solid #fff;border-radius:14px;color:#fff;font:700 22px RH,sans-serif;padding:0 18px}
+input::placeholder{color:#a9b0b6}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{position:relative}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.op span{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 17px;border-radius:99px;border:1.5px solid rgba(255,255,255,.45);font-weight:600;font-size:16px;background:rgba(0,0,0,.25)}
+.op i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
+.op input:checked+span{background:#fff;color:#000;border-color:#fff}
+.op input:focus-visible+span{outline:3px solid #8fd0ff;outline-offset:3px}
+input[type=range]{width:100%;height:44px;accent-color:#fff;margin:0}
+output{float:right;font-weight:800}
+form .bt{width:100%;min-height:60px;font-size:18px}
+form small{color:#d3d8dc;font-size:15px;margin-top:-14px}
+footer{position:relative;z-index:2;padding:34px var(--m) 40px;border-top:1px solid var(--fio);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#d3d8dc;font-size:15px}
+
+@media(min-width:760px) and (max-aspect-ratio:1/1){#processo .anc{left:72%;top:32%;height:34%}#conta .anc{top:30%;height:36%}#pedido .gruda{height:58svh}#pedido .palco{min-height:58svh}}
+@media(max-width:759px){
+  header nav a:not(:last-child){display:none}
+  :root{--giga:min(23vw,17svh)}
+  #topo h1{transform:translate(-50%,-72%)}
+  #topo h1 span:nth-child(1){margin-left:0}#topo h1 span:nth-child(3){margin-left:.3em}
+  #topo .anc{height:min(34svh,72vw);top:41%;left:54%}#topo img{height:min(34svh,72vw);top:41%;left:54%}
+  .pe{flex-direction:column-reverse;align-items:stretch;gap:16px}.pe p{margin-bottom:14px}.pe .bt{width:100%}
+  .forma{display:grid;grid-template-columns:1fr auto auto;text-align:left;align-items:center}.forma div{grid-column:1}.forma small{margin:0}
+  .longa h2{font-size:min(20vw,15svh);top:11svh;transform:none}
+  #processo .anc{left:54%;top:34%;height:35%}
+  #conta h2{top:42%;transform:translate(-50%,-50%);font-size:min(23vw,16svh)}#conta .anc{left:52%;top:26%;height:32%}
+  .leg,#conta .leg{left:var(--m);right:var(--m);width:auto}
+  #pedido{display:block;padding-top:9svh}
+  #pedido .palco{min-height:0;height:58svh;position:sticky;top:0}
+  #pedido .gruda{position:relative;top:0;height:100%}
+  #pedido h2{font-size:min(17.5vw,13svh);top:2svh}
+  #pedido .anc{left:56%;top:36%;height:60%}
+  form{position:relative;z-index:3;margin:0 calc(-1*var(--m));padding:26px var(--m) 30px;background:rgba(0,0,0,.78);border-radius:26px 26px 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.leg p{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="pega" aria-hidden="true"></div>
+<header><a class="logo" href="#topo">nítido</a><nav><a href="#processo">Como é feito</a><a href="#conta">Por que grande</a><a href="#pedido">Encomendar</a></nav></header>
+<main>
+<section id="topo">
+  <h1 data-v><span>Gelo</span><span>que não</span><span>se vê.</span></h1>
+  <img src="cubo.webp" alt="" width="760" height="760">
+  <div class="anc"></div>
+  <div class="pe fr">
+    <div><p>Gelo transparente pra bar, com o nome da casa gravado dentro.</p><a class="bt" href="#pedido">Pôr meu nome no gelo</a></div>
+    <div class="forma"><div aria-live="polite"><b id="fn">Cubo</b><small id="fm">5 cm, cerca de 115 g</small></div>
+      <button class="seta" id="ant" aria-label="Formato anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><button class="seta" id="pro" aria-label="Próximo formato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+<section class="longa" id="processo"><div class="tela">
+  <h2 data-v><span>Congela</span><span>de cima</span><span>pra baixo.</span></h2>
+  <div class="anc"></div>
+  </div><div class="tela fr"><div class="leg">
+    <p class="v"><b>O branco é ar preso.</b>Na forma comum o frio vem de todo lado e tranca o ar no meio.</p>
+    <p><b>Aqui o frio só entra por cima.</b>A água congela devagar e vai empurrando o ar pro fundo.</p>
+    <p><b>A parte turva é serrada.</b>Sobra só o pedaço transparente.</p>
+  </div>
+</div></section>
+<section class="longa" id="conta"><div class="tela">
+  <h2 data-v><span>Um dura.</span><span>Oito</span><span>aguam.</span></h2>
+  <div class="anc"></div>
+  </div><div class="tela fr"><div class="leg">
+    <p class="v"><b>Um cubo de 5 cm</b>150 cm² encostando na bebida.</p>
+    <p><b>O mesmo gelo em 8 cubinhos</b>300 cm². O dobro de contato, então derrete mais rápido.</p>
+  </div>
+</div></section>
+<section id="pedido">
+  <div class="palco"><div class="gruda"><h2 data-v><span>Seu nome</span><span>dentro.</span></h2><div class="anc"></div></div></div>
+  <form class="fr" id="f">
+    <div><label class="n" for="nome">Nome do bar</label><input type="text" id="nome" maxlength="12" placeholder="Escreva aqui" autocomplete="off"></div>
+    <fieldset><legend>Formato</legend><div class="op" id="of"></div></fieldset>
+    <fieldset><legend>Ver dentro de</legend><div class="op" id="ob"></div></fieldset>
+    <div><label class="n" for="qt">Por semana <output id="qo">200 peças</output></label><input type="range" id="qt" min="50" max="1000" step="50" value="200"></div>
+    <button class="bt">Pedir orçamento no WhatsApp</button>
+    <small>Abre o WhatsApp com a mensagem pronta. Quem envia é você.</small>
+  </form>
+</section>
+</main>
+<footer><span>Nítido é uma marca fictícia, criada pela GuDev pra mostrar um site. O WhatsApp é o da GuDev.</span><span>@gudev.ofc</span></footer>
+<script>
+/* ===== TROQUE AQUI ===== */
+const ZAP = '5511964650141';
+const FORMAS = [
+  {n:'Cubo',   m:'5 cm, cerca de 115 g',      b:[1,1,1],         r:.15, k:1},
+  {n:'Esfera', m:'6 cm, cerca de 104 g',      b:[1.16,1.16,1.16],r:1.16,k:1},
+  {n:'Bastão', m:'3 × 3 × 12 cm, cerca de 99 g', b:[.47,1.5,.47],  r:.1,  k:1}
+];
+const BEBIDAS = [{n:'Nada',c:[0,0,0]},{n:'Uísque',c:[116,54,8]},{n:'Negroni',c:[128,20,14]},{n:'Gim',c:[20,62,74]}];
+/* ======================= */
+const FRAG = `/*FRAG*/`;
+const $ = s => document.querySelector(s), cl = (x,a=0,b=1) => Math.min(b,Math.max(a,x)), mix = (a,b,t) => a+(b-a)*t;
+const ss = (a,b,x) => { x = cl((x-a)/(b-a)); return x*x*(3-2*x); };
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let forma = 0, bebida = 0;
+$('#of').innerHTML = FORMAS.map((f,i)=>`<label><input type="radio" name="fo" value="${i}"${i?'':' checked'}><span>${f.n}</span></label>`).join('');
+$('#ob').innerHTML = BEBIDAS.map((f,i)=>`<label><input type="radio" name="be" value="${i}"${i?'':' checked'}><span><i style="background:rgb(${f.c.map(x=>x*1.5)})"></i>${f.n}</span></label>`).join('');
+function poeForma(i){ forma = (i+FORMAS.length)%FORMAS.length; $('#fn').textContent = FORMAS[forma].n; $('#fm').textContent = FORMAS[forma].m; document.getElementsByName('fo')[forma].checked = true; vy += calmo?0:5; acorda(); }
+let vx = 0, vy = 0, yaw = 0, pit = 0;
+$('#ant').onclick = () => poeForma(forma-1); $('#pro').onclick = () => poeForma(forma+1);
+$('#of').onchange = e => poeForma(+e.target.value);
+$('#ob').onchange = e => { bebida = +e.target.value; acorda(); };
+$('#qt').oninput = e => $('#qo').textContent = e.target.value+' peças';
+$('#nome').oninput = () => { grava(); acorda(); };
+$('#f').onsubmit = e => { e.preventDefault();
+  const n = $('#nome').value.trim();
+  if (!n) { $('#nome').focus(); $('#nome').placeholder = 'Falta o nome do bar'; return; }
+  const t = `Oi! Quero um orçamento de gelo transparente.\n\nNome gravado: ${n}\nFormato: ${FORMAS[forma].n}\nPor semana: ${$('#qt').value} peças`;
+  open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(t),'_blank','noopener'); };
+
+const cv = $('#gl'), pega = $('#pega');
+const gl = cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});
+const secs = [...document.querySelectorAll('section')], ancs = secs.map(s=>s.querySelector('.anc')), tits = [...document.querySelectorAll('[data-v]')].map(el=>({el}));
+const legs = ['#processo','#conta'].map(s=>[...document.querySelectorAll(s+' .leg p')]);
+let U = {}, eTex, W, H, esc = +new URLSearchParams(location.search).get('q') || 1.3, ativo = 0, acorda = () => { ativo = performance.now(); };
+
+function tex(c, old){ const t = old||gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,c); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); return t; }
+function escreve(x, s, px, py){ if ('letterSpacing' in x) x.fillText(s,px,py); else { const ls = parseFloat(x._ls); for (const ch of s){ x.fillText(ch,px,py); px += x.measureText(ch).width+ls; } } }
+function titulos(){                       // copia cada título pra uma textura: é ela que o gelo entorta
+  for (const t of tits){
+    const r = t.el.getBoundingClientRect(), d = Math.min(2, 2048/r.width), c = document.createElement('canvas'), x = c.getContext('2d'), e = getComputedStyle(t.el), fs = parseFloat(e.fontSize);
+    const pad = t.pad = fs*.2; c.width = (r.width+2*pad)*d; c.height = (r.height+2*pad)*d; x.scale(d,d);
+    x.fillStyle = '#000'; x.fillRect(0,0,c.width,c.height); x.fillStyle = '#fff'; x.font = `800 ${fs}px RH`; x.letterSpacing = x._ls = e.letterSpacing;
+    for (const s of t.el.children){ const q = s.getBoundingClientRect(), m = x.measureText('H'), a = m.fontBoundingBoxAscent, b = m.fontBoundingBoxDescent;
+      escreve(x, s.textContent, q.left-r.left+pad, q.top-r.top+pad+(q.height-a-b)/2+a); }
+    t.t = tex(c, t.t);
+  }
+}
+const gc = document.createElement('canvas'); gc.width = 1024; gc.height = 512;
+function grava(){ const x = gc.getContext('2d'), s = $('#nome').value.trim()||'nítido'; x.fillStyle = '#000'; x.fillRect(0,0,1024,512); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  let f = 300; x.font = `800 ${f}px RH`; f = Math.min(f, f*690/x.measureText(s).width); x.font = `800 ${f}px RH`; x.fillText(s,512,262); eTex = tex(gc,eTex); }
+function mede(){ W = cv.clientWidth; H = cv.clientHeight; tam(); titulos(); acorda(); }
+function tam(){ cv.width = Math.round(W*esc); cv.height = Math.round(H*esc); gl.viewport(0,0,cv.width,cv.height); }
+
+const e = {b:[1,1,1],r:.15,t:[0,0,0],px:0,py:0,o:0};   // estado suavizado
+let ant = 0, lento = 0, n = 0, soma = 0, cen = {x:0,y:0,s:1};
+function rot(y,p,r){ const a=Math.cos(y),b=Math.sin(y),c=Math.cos(p),d=Math.sin(p),f=Math.cos(r),g=Math.sin(r);
+  // Rz(r) * Rx(p) * Ry(y), por coluna
+  const m=[[a,0,b],[d*b,c,-d*a],[-c*b,d,c*a]], k=[m[0].map((v,i)=>f*v-g*m[1][i]), m[0].map((v,i)=>g*v+f*m[1][i]), m[2]];
+  return [k[0][0],k[1][0],k[2][0],k[0][1],k[1][1],k[2][1],k[0][2],k[1][2],k[2][2]]; }
+function prog(s){ const r = s.getBoundingClientRect(); return cl(-r.top/(r.height-H)); }
+let morto = false;
+function quadro(t){
+  if (morto) return; requestAnimationFrame(quadro);
+  const parado = t-ativo > 2500 && !preso;
+  if (document.hidden || (parado && (calmo || t-ant < 30))) return;     // parado: metade dos quadros, celular não esquenta
+  const dt = Math.min(.05,(t-ant)/1000); 
+  if (!parado && !fixo && t-ant < 1500){           // freio: aparelho lento perde nitidez, nunca trava
+    soma += t-ant; n++;
+    if (n >= 20 || soma > 700){ const m = soma/n; n = soma = 0;
+      if (m > 24 && esc > .55) { esc = Math.max(.55,esc*(m > 45 ? .6 : .8)); tam(); }
+      else if (m > 70) { morto = true; cv.remove(); pega.remove(); document.documentElement.classList.remove('on'); return; } } }
+  ant = t;
+  // de qual seção pra qual
+  let i = 0, f = 0;
+  for (let k = 1; k < secs.length; k++){ const q = 1-secs[k].getBoundingClientRect().top/H; if (q > 0){ i = k-1; f = cl(q); } }
+  const A = ancs[i].getBoundingClientRect(), B = ancs[i+1].getBoundingClientRect(), g = ss(0,1,f);
+  cen.x = mix(A.left,B.left,g); cen.y = mix(A.top+A.height/2,B.top+B.height/2,g); cen.s = mix(A.height,B.height,g)/3.05;
+  const ped = i===2 ? g : 0, a = prog(secs[1]), c = prog(secs[2]), noProc = i===0 ? g : 1, sai = i===2 ? 1-ss(.1,.75,f) : 1;
+  // formato: no processo e na conta é sempre o cubo
+  const meio = i===0 ? 1-g : i===2 ? ss(.5,1,f) : 0, F = FORMAS[meio > .5 ? forma : 0], k = calmo ? 1 : 1-Math.exp(-7*dt);
+  for (let j = 0; j < 3; j++){ e.b[j] = mix(e.b[j],F.b[j],k); e.t[j] = mix(e.t[j],BEBIDAS[bebida].c[j]/255*(ped>.3?1:0),1-Math.exp(-4*dt)); }
+  e.r = Math.min(mix(e.r,F.r,k), ...e.b);
+  document.body.style.backgroundColor = ped>.3 ? `rgb(${BEBIDAS[bebida].c})` : '';
+  // giro: arrasto com inércia, volta devagar; no pedido encara quem lê
+  vx *= Math.exp(-2.2*dt); vy *= Math.exp(-2.2*dt); yaw += vy*dt; pit += vx*dt;
+  if (!preso){ const v = 1-Math.exp(-(ped>.4?2.6:.5)*dt); const volta = Math.round(yaw/6.2832)*6.2832; yaw = mix(yaw,volta,v); pit = mix(pit,0,v); }
+  const s = calmo ? 0 : t/1000;
+  const y0 = mix(-.55+.32*Math.sin(s*.33), .1+.13*Math.sin(s*.6), ped) + (i<2? a*1.9*(1-ped):1.9*(1-ped)) + c*1.35*(1-ped);
+  const p0 = mix(.5+.1*Math.sin(s*.41), .14+.06*Math.sin(s*.47), ped), r0 = mix(-.36+.06*Math.sin(s*.29), 0, Math.max(ped,noProc*.72));
+  e.px = mix(e.px,mouse.x,k*.5); e.py = mix(e.py,mouse.y,k*.5);
+  const turvo = ss(0,.13,a)*(1-ss(.84,.92,a)), lajeH = .21*ss(.02,.13,a), laje = lajeH > .005 && a < .97, queda = ss(.76,.96,a);
+  const sp = ss(.12,.24,c)*sai, off = .5+(.3*ss(.2,.62,c))*sai;
+  gl.uniform1f(U.uDpr,cv.width/W); gl.uniform1f(U.uH,cv.height); gl.uniform2f(U.uC,cen.x,cen.y); gl.uniform1f(U.uS,cen.s);
+  gl.uniformMatrix3fv(U.uR,false,rot(y0+yaw+e.px*mix(.3,.12,ped),p0+pit+e.py*.22,r0));
+  gl.uniform3fv(U.uB,e.b); gl.uniform1f(U.uRad,e.r); gl.uniform1f(U.uSplit,sp); gl.uniform1f(U.uOff,off);
+  gl.uniform4f(U.uSlab,-e.b[1]-lajeH-queda*.9,Math.max(lajeH,.01),laje?1:0,1-ss(.3,1,queda));
+  gl.uniform1f(U.uFront,mix(1.9,-1,ss(.2,.72,a))); gl.uniform1f(U.uCloud,turvo);
+  gl.uniform1f(U.uEng,ss(.55,.95,ped)); gl.uniform1f(U.uVert,forma===2?1:0);
+  const lim = Math.max(Math.hypot(...e.b)*(e.r>1?.62:1)*1.12, laje?2.35:0, sp>0?(off+.5)*1.9:0); gl.uniform1f(U.uBound,lim);
+  gl.uniform3fv(U.uTint,e.t); gl.uniform3f(U.uGlow,e.t[0]*.16+.05,e.t[1]*.16+.062,e.t[2]*.16+.075); gl.uniform1f(U.uWave,mix(.012,.02,turvo));
+  // os dois títulos mais perto do cubo
+  const pr = tits.map(o=>({o,r:o.el.getBoundingClientRect()})).sort((a,b)=>Math.abs(a.r.top+a.r.height/2-cen.y)-Math.abs(b.r.top+b.r.height/2-cen.y));
+  for (let j = 0; j < 2; j++){ const {o,r} = pr[j]; gl.activeTexture(gl.TEXTURE0+j); gl.bindTexture(gl.TEXTURE_2D,o.t); gl.uniform4f(U['uK'+j],r.left-o.pad,r.top-o.pad,r.width+2*o.pad,r.height+2*o.pad); }
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,eTex);
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+  const dp = cv.width/W, R = lim*cen.s*dp+2; gl.enable(gl.SCISSOR_TEST); gl.scissor(cen.x*dp-R,cv.height-cen.y*dp-R,2*R,2*R); gl.drawArrays(gl.TRIANGLES,0,3); gl.disable(gl.SCISSOR_TEST);
+  const D = 2.5*cen.s; pega.style.cssText = `width:${D}px;height:${D}px;transform:translate(${cen.x-D/2}px,${cen.y-D/2}px)`;
+  const l0 = a<.3?0:a<.74?1:2, l1 = c<.3?0:1; legs[0].forEach((q,j)=>q.classList.toggle('v',j===l0)); legs[1].forEach((q,j)=>q.classList.toggle('v',j===l1));
+  if (!document.documentElement.classList.contains('on')) document.documentElement.classList.add('on');
+}
+const mouse = {x:0,y:0}; let preso = null; const fixo = /[?&]q=/.test(location.search);
+addEventListener('pointermove', ev => { if (ev.pointerType==='mouse'){ mouse.x = ev.clientX/innerWidth*2-1; mouse.y = ev.clientY/innerHeight*2-1; acorda(); }
+  if (preso && ev.pointerId===preso.id){ const k = 1/(cen.s*1.1), dx = (ev.clientX-preso.x)*k, dy = ev.pointerType==='mouse'?(ev.clientY-preso.y)*k:0, d = Math.max(.008,(ev.timeStamp-preso.t)/1000);
+    yaw += dx; pit += dy; vy = mix(vy,cl(dx/d,-14,14),.5); vx = mix(vx,cl(dy/d,-14,14),.5); preso.x = ev.clientX; preso.y = ev.clientY; preso.t = ev.timeStamp; acorda(); } });
+pega.addEventListener('pointerdown', ev => { preso = {id:ev.pointerId,x:ev.clientX,y:ev.clientY,t:ev.timeStamp}; vx = vy = 0; pega.setPointerCapture(ev.pointerId); acorda(); });
+for (const k of ['pointerup','pointercancel']) pega.addEventListener(k, () => preso = null);
+addEventListener('scroll', () => acorda(), {passive:true});
+async function liga(){
+  if (!gl) { pega.remove(); return; }
+  await document.fonts.load('800 80px RH','Gelo ê');
+  const P = gl.createProgram();
+  for (const [t,s] of [[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,FRAG]]){ const o = gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); gl.attachShader(P,o); P['s'+t] = o; }
+  gl.linkProgram(P);
+  const x = gl.getExtension('KHR_parallel_shader_compile');
+  if (x) while (!gl.getProgramParameter(P,x.COMPLETION_STATUS_KHR)) await new Promise(r=>setTimeout(r,16));
+  if (!gl.getProgramParameter(P,gl.LINK_STATUS)) { console.error(gl.getShaderInfoLog(P['s'+gl.FRAGMENT_SHADER])); pega.remove(); return; }
+  gl.useProgram(P); gl.bindVertexArray(gl.createVertexArray());
+  for (let i = 0, k = gl.getProgramParameter(P,gl.ACTIVE_UNIFORMS); i < k; i++){ const q = gl.getActiveUniform(P,i).name; U[q] = gl.getUniformLocation(P,q); }
+  gl.uniform1i(U.uT0,0); gl.uniform1i(U.uT1,1); gl.uniform1i(U.uE,2); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  grava(); mede(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w || cv.clientHeight !== H){ w = innerWidth; mede(); } });
+  cv.addEventListener('webglcontextlost', ev => { ev.preventDefault(); location.hash || cv.remove(); document.documentElement.classList.remove('on'); });
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(() => setTimeout(liga, 30));
+</script>
+</body>
+</html>
