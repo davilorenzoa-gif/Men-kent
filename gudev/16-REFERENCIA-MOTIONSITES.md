@@ -99,4 +99,5 @@ Conector MCP ligado no claude.ai e funcionando desde 11/12/2026 (ferramentas `mc
 
 - **Réstia (01/01/2027):** lidos os grátis `record-wall` (quadro de desenho fixo preso a uma foto de ambiente) e `facet-glass-hero` (tela repartida em cacos). Só o método; nada copiado.
 
+- **design-world (Glasscube, 01/01/2027):** recriado só pela imagem em `sites/nitido/` (o limite grátis do dia acaba rápido: ler um prompt por dia e guardar os números). Reler o prompt outro dia pra comparar. Na mesma linha: Rimholt (`glass-spiral-portfolio`, espiral de blocos de gelo que viram grãos), grátis.
 - **cherry-float-build (Redtile, 01/01/2027):** refeito fiel em `sites/red-tile-soda/` a pedido do Davi (estudo). Método pra guardar: **vídeo em fundo verde recortado ao vivo em WebGL e preso à rolagem** (o produto flutua sobre a página, sem moldura), decodificado quadro a quadro com WebCodecs num worker (`<video>` não volta liso), 2 clipes emendados com mistura de 3 quadros, tempo que persegue a rolagem com limite de 4 s/s e descansa sempre num quadro inteiro. Rede: `d8j0ntlcm91z4.cloudfront.net` e `images.higgs.ai` **já abrem daqui** (01/01/2027).
