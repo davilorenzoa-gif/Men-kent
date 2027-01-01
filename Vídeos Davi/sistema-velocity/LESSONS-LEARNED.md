@@ -88,3 +88,12 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
 - **Michael Jackson v3 (vale pra todo edit):** comparar quadro parado não mostra o ritmo. Rodar o `diag.py` (`../2026-12-michael-jackson/projeto/`) e sobrepor movimento e luz do nosso com a referência: as curvas têm que andar juntas. O peso da batida vem do contraste: ~70% do movimento da cena nos primeiros quadros do golpe, quase parado no meio, aceleração curta antes do próximo, com borrão e luz no golpe.
 
 - **Três Homens-Aranha (vale pra todo "igual à referência"):** renderizar uma vez, **registrar o resultado na referência** (`fecha.py`) e corrigir a câmera pelo erro: pega o que o casamento por pontos deixa passar. Cor da mesma cena: transporte de cor (MKL) por cena, não mínimos quadrados (desbota). Quadro meio branco ou com letra estraga a cor medida: usar a do quadro vizinho. IA de nitidez em rosto macio: entrar com a imagem menor redesenha melhor. Conferir se a cena volta no tempo antes de forçar ordem crescente.
+
+- **Clark igual à referência (refazer um edit sem o material do autor):**
+  - Cena da série sem clipe limpo: foto de captura + movimento medido na referência (RAFT e pontos) dá plano com vida, em camadas de pessoa e fundo.
+  - **Derretimento líquido** = deslocar a imagem pela própria luminância, com o grão posto antes. Tarja semitransparente: medir a opacidade e desfazer antes de medir qualquer coisa por baixo.
+  - **Encaixe antes da cor.** Rosto com contraste lavado era desalinhamento de 20 a 30 px: registrar com ECC afim quadro a quadro e só então medir a luz. Luz de baixa frequência como **ganho** por canal; ganho + soma achata o contraste onde o encaixe falha.
+  - Nunca mascarar a faixa inteira do texto pra medir luz (cria sombra falsa): mascarar só as letras, dilatadas.
+  - Texto inclinado preso na cena: homografia rastreada em sequência. Fatias deslocadas (glitch): medir o deslocamento por linha.
+  - Segundo refrão costuma ser o primeiro com atraso fixo: achar o atraso e reaproveitar.
+  - Campo de cor separado por camada deixa contorno em volta da pessoa quando a máscara não casa: nesse caso, um campo só.
