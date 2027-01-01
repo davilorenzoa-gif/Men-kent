@@ -1,25 +1,24 @@
-# Primeira Marcha · passeio de Fusca na Serra do Rio do Rastro (conceito, nunca case)
+# Primeira Marcha 2.0 · passeio de Fusca na Serra do Rio do Rastro (conceito, nunca case)
 
-Empresa **fictícia**. A serra é real. Feito em 01/01/2027, depois do vídeo do Endless Road ("bora fazer a estrada brasileira com o Fusca").
+Empresa **fictícia**, serra real. A 1.0 (serra toda em 3D, `v1/`) o Davi achou com "cara de jogo barato". Na 2.0 **a paisagem é foto de verdade** e só o Fusca é feito no computador.
 
-- Abrir: `primeira-marcha-arquivo-unico.html` (3,6 MB, offline). Passa dos 2 MB da prévia do app: no celular usar o link do artifact (no `CLAUDE.md`).
-- Site de verdade: `index.html` + `estilo.css` + `site.js` + `serra.js` + `img/` + `fontes/`.
-- Mexeu no `src/`? `./build.sh <pasta com node_modules: three@0.170, esbuild@0.24, delaunator@5>` e `python3 montar.py`.
-- Mudou a câmera da abertura? Refazer as 4 fotos de `img/` e `src/postes.json` com `ferramentas/poster.js`.
+- Abrir: `primeira-marcha-arquivo-unico.html` (offline). No celular, usar o link do artifact (no `CLAUDE.md`).
+- Site: `index.html`, `estilo.css`, `rota.js`, `src/motor.js` (WebGL2 puro, sem biblioteca), `src/site.js`, `fotos/`, `fontes/`. Não tem build. Depois de mexer: `python3 montar.py`.
+
+## Como foi feito
+1. **Fotos livres** do lugar (Wikimedia). Pessoas, motos e placa de propaganda saíram com o LaMa (`ferramentas/lama.py`, `placa25.py`).
+2. **Medir a câmera da foto** (horizonte, altura, lente, direção e força do sol) e renderizar só o carro no Blender com ela: `ferramentas/fusca.py` + `curva.json` / `mirante.json`. Piso que só recebe sombra; céu de HDRI.
+3. `pacote.py` transforma os 52 quadros em webp com transparência. Entre um quadro e outro o site desliza e escala o carro pela perspectiva.
+4. **Profundidade** (Depth Anything V2 Small, Apache 2.0) dá o movimento de câmera e faz a nuvem entrar pelo fundo.
 
 ## O que é real e o que é exemplo
-| Real (medido) | Exemplo |
-|---|---|
-| Traçado (OpenStreetMap), relevo, cor do solo por satélite | Marca, horários, comboio, cores disponíveis |
-| 6,9 km, 802 a 1.415 m, 27 curvas com mais de 90° (contadas no traçado) | WhatsApp é o da GuDev |
-| Posição do sol no vale (azimute 80°) | Postes a cada 34 m; placas de concreto e mureta são modelo |
+Real: fotos, traçado (OpenStreetMap), altitudes, 6,9 km e 27 curvas com mais de 90°. Exemplo: marca, horários, cores disponíveis. As fotos são de dias diferentes. WhatsApp é o da GuDev.
 
-## Trocar pra um cliente
-`src/site.js` (WhatsApp e mensagem), `index.html` (textos), `src/tempo.js` (ritmo: metro da estrada e hora por rolagem), `src/roteiro.js` (planos de câmera), cores no `index.html`. Outra estrada do Brasil: `ferramentas/baixa.py` e `terreno.py`.
+## Licenças (rodapé obrigatório)
+Fotos CC BY-SA 3.0 (Ffciscato, Antônio João, Ro Pimentel, Patricia Mendes) e 4.0 (Stanglavine): **a montagem feita em cima delas segue a mesma licença**. Pra cliente, trocar por foto do próprio cliente. Fusca de soujagah CC BY 4.0. HDRI `chapmans_drive` CC0.
 
-## Créditos obrigatórios (rodapé)
-OpenStreetMap (ODbL), Terrain Tiles (Mapzen/AWS), Sentinel-2 cloudless 2016 da EOX (CC BY 4.0), Poly Haven (CC0), Fusca de soujagah (CC BY 4.0, alterado).
+## Limites conhecidos
+O carro parado mostra a roda sem girar (calota lisa disfarça). Não conferido em celular de verdade.
 
 ## Conferido em 01/01/2027
-Lighthouse celular 98/100/100, computador 100/100/100 (SEO 63 de propósito: `noindex`). axe 0. Sem estouro de 320 a 1920 px. Formulário, teclado, sem JavaScript, reduzir movimento, `?embed`, rolagem ida e volta.
-**Não conferido:** fluidez em celular de verdade (aqui não há placa de vídeo). O 3D pesa 3,2 MB, baixado só no primeiro gesto, e baixa a resolução sozinho se o aparelho engasgar.
+Lighthouse celular 99/100/100, computador 100 (SEO 63 de propósito: `noindex`). Sem estouro de 320 a 1440 px. Formulário, cor nos dois lugares, sem JavaScript, reduzir movimento, rolagem ida e volta, arquivo único sem internet.

@@ -1,19 +1,13 @@
-# Direção
+# Direção da 2.0
 
-**Ideia:** subir a serra de madrugada, de Fusca, pra ver o sol nascer em cima da nuvem. A rolagem é a subida.
+**Ideia:** a foto é o site. Quem rola atravessa a serra real, de noite acesa até por cima da nuvem; o Fusca entra como numa propaganda de carro: foto do lugar + carro renderizado com a luz da foto.
 
-| Referência | O que foi medido ou visto | O que virou |
-|---|---|---|
-| Endless Road (só observado, sem licença) | mundo leve, carro parado e estrada correndo, troca de câmera | estrada real no lugar da infinita |
-| MotionSites *Alpine Tower Ride* (grátis, só números) | palco fixo, rolagem em linha do tempo, 4% final de descanso, contador de altitude | altitude, hora e perfil real no rodapé da cena |
-| 24 fotos reais da serra (Wikimedia, só comparação) | fio amarelo de postes, concreto em placas, mata até a pista, mar de nuvem | abertura, pista, mata e nuvem |
-| motionsites.ai (medido: título 92 px, peso 700, tracking −0,035em, fundo #0a0a0a) | título enorme com tracking fechado | Overpass 800, −0,045em |
-| Poente (nosso) | carro em foto, paisagem inventada | não repetir: aqui é 3D e lugar que existe |
+| Referência | O que virou |
+|---|---|
+| Propaganda de carro em CGI (*backplate*) | carro com câmera, sol e sombra medidos na foto |
+| "Ultra-Realistic 3D Environment Using Claude" (Mr omi, YouTube, assistido pelo Gemini) | o próprio autor descarta o que a IA modela do zero; usar coisa escaneada ou foto e comparar lado a lado |
+| `gudev/efeitos/foto-que-vira-lugar` (nosso) | profundidade na foto |
 
-Awwwards não abriu pela rede daqui (erro do servidor), então não foi medido.
+**3 WOWs:** os postes de verdade acendem de baixo pra cima; o Fusca contorna a curva real na rolagem e some atrás do barranco; no mirante com neblina a tinta do carro muda e vai no pedido.
 
-**Letra:** Overpass, parente da letra de placa de estrada, e Overpass Mono nos números. **Cor:** noite `#070b14` e uma só, o amarelo do poste `#ffb53e`.
-
-**3 WOWs:** (1) os postes acendem um a um no traçado real; (2) a rolagem dirige, a câmera voa em volta e sai por cima da nuvem; (3) "Segure a hora": arrastar o sol e escolher a cor do Fusca, que vai no pedido.
-
-**Autocrítica, o que foi refeito:** mata de plástico → copas feitas das próprias árvores 3D; verde-limão sob o poste → luz de sódio que apaga a cor; roda fora do para-lama → modelo desenhado em dois passes; câmera girando 48° em 9 px → planos de perto só em trecho reto (pior agora: 7°).
+**Refeito na autocrítica:** janela preta → vidro que deixa ver dentro; ondinha na tampa do motor → normais recalculadas; carro sem motorista → silhueta; roxo da foto do mirante → corrigido.

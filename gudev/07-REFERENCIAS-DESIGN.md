@@ -377,3 +377,5 @@ teenage.engineering (1 fonte, 2 fundos, objeto solto) e eucatex.com.br (instituc
 
 ## Estrada e viagem (01/01/2027)
 Endless Road (mundo leve, carro parado e estrada correndo; sem licença, só observar), MotionSites `Alpine Tower Ride` (palco fixo, contador de altitude, 4% de descanso no fim) e 24 fotos reais da Serra do Rio do Rastro no Wikimedia. Tabela em `sites/primeira-marcha/DIRECAO.md`.
+
+**Realismo sem pagar IA (01/01/2027, Primeira Marcha 2.0):** propaganda de carro em CGI (*backplate*: foto do lugar + carro renderizado com a luz dela); "How to Make an Ultra-Realistic 3D Environment Using Claude" (Mr omi, YouTube `Udahf4a0UwQ`, assistido pelo Gemini): o autor joga fora o que a IA modela do zero e usa material escaneado, comparando lado a lado a cada passo.

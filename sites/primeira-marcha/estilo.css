@@ -19,10 +19,12 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0}
 .topo nav{display:flex;align-items:center;gap:8px}.topo nav a:not(.bt){display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:600}.topo .bt{min-height:44px;padding:3px 18px 0;font-size:1rem}
 @media(hover:hover){.topo nav a:not(.bt):hover{text-decoration:underline}}
 
-#subida{position:relative;height:1150vh}
+#subida{position:relative;height:1000vh}
 .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#03060d;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .palco img,.palco canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#luzes{opacity:0}.acesa #luzes{opacity:1}#cena{opacity:0;transition:opacity .5s}.viva #cena{opacity:1}
+@property --o{syntax:'<percentage>';inherits:false;initial-value:0%}
+#acesa{visibility:hidden;max-width:none}#poster{max-width:none}.acesa #acesa{visibility:visible;--o:130%;-webkit-mask:linear-gradient(0deg,#000 calc(var(--o) - 30%),transparent var(--o));mask:linear-gradient(0deg,#000 calc(var(--o) - 30%),transparent var(--o));animation:acende 3.2s cubic-bezier(.45,.2,.6,1)}@keyframes acende{from{--o:0%}}
+#cena{opacity:0;transition:opacity .5s}.viva #cena{opacity:1}
 .veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(4,7,14,.62),rgba(4,7,14,0) 17%),linear-gradient(0deg,rgba(4,7,14,.66),rgba(4,7,14,0) 20%)}
 .fala{position:absolute;left:var(--m);top:clamp(110px,20vh,210px);width:min(31rem,42vw);will-change:transform,opacity}
 .js .fala:not(.f1){visibility:hidden;opacity:0}
@@ -35,15 +37,15 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0}
 .role::after{content:"";width:2px;height:26px;border-radius:2px;background:var(--am);transform-origin:top;animation:desce 1.9s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes desce{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .fala.baixa{top:auto;bottom:104px}
+.dia .veu{background:linear-gradient(rgba(4,12,26,.5),rgba(4,12,26,0) 20%),linear-gradient(0deg,rgba(4,7,14,.6),rgba(4,7,14,0) 16%)!important}
+.fala.dir{left:auto;right:var(--m);top:clamp(96px,14vh,150px)}
+/* foto clara: cabeçalho e texto viram tinta escura */
+.topo{color:var(--texto)}.clara:not(.coberta) .topo{color:#10151d}.clara:not(.coberta) .marca svg{fill:#10151d;stroke:#10151d}
+.veu{transition:opacity .4s}.clara .veu{background:linear-gradient(0deg,rgba(4,7,14,.66),rgba(4,7,14,0) 22%)}
+.escolha{color:#10151d}.escolha::before{display:none}.escolha .cores{margin-top:20px}.escolha .cores legend{position:absolute;clip-path:inset(50%)}.escolha .cores i{box-shadow:0 0 0 1px rgba(16,21,29,.35)}.escolha .cores input:checked+i{box-shadow:0 0 0 3px #d5d8d7,0 0 0 6px #10151d}.escolha .cores input:focus-visible+i{outline-color:#10151d}
 .bordo{position:absolute;left:var(--m);right:var(--m);bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:22px;font:500 1rem/1 "Overpass Mono",monospace;pointer-events:none}
 .bordo p{white-space:nowrap}.bordo b{font-weight:600;font-size:1.25rem;font-variant-numeric:tabular-nums}.bordo p:nth-of-type(1){min-width:7.2ch}
 #perfil{width:200px;height:34px;overflow:visible}#perfil path,#mapa path{fill:none;stroke-linejoin:round;stroke-linecap:round}#perfil .t{stroke:rgba(255,255,255,.4);stroke-width:1.5}#perfil .f{stroke:var(--am);stroke-width:2.2;stroke-dasharray:1 1.2}#perfil circle{fill:var(--am)}
-.mirante{left:auto;right:var(--m);top:auto;bottom:clamp(76px,11vh,112px);width:min(25rem,40vw)}.mirante::before{display:none}
-.painel{background:rgba(7,11,20,.88);border-radius:12px;padding:24px;display:grid;gap:18px}.painel h2{font-size:2.25rem}
-.sol{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;font-weight:600}.sol output{font:600 1.375rem/1 "Overpass Mono",monospace;color:var(--am)}
-.sol input{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:grab;touch-action:pan-y}
-.sol input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#16264e,#4a4a78 45%,#d9773a 60%,#ffc45e 76%,#8fc1ea)}.sol input::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#16264e,#4a4a78 45%,#d9773a 60%,#ffc45e 76%,#8fc1ea)}
-.sol input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff3d6;border:5px solid var(--am)}.sol input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff3d6;border:5px solid var(--am)}
 .cores{display:flex;flex-wrap:wrap;gap:4px}.cores legend,.gente legend,.campo label,.rot{font-weight:600;margin-bottom:8px;float:left;width:100%}
 .cores label{position:relative;display:grid;place-items:center;width:48px;height:48px;cursor:pointer}.cores input,.gente input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .cores i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:box-shadow .18s}
@@ -64,15 +66,14 @@ footer{padding-block:40px max(48px,env(safe-area-inset-bottom));border-top:1px s
 
 @media(max-width:900px){#reserva,footer{grid-template-columns:minmax(0,1fr)}#caminho ol{grid-template-columns:minmax(0,1fr)}#caminho li{display:grid;grid-template-columns:5.5rem 1fr}}
 @media(max-width:760px),(max-aspect-ratio:4/5){
+  .fala.dir{left:var(--m);top:max(92px,11vh)}.fala.dir::before{opacity:.55}
   .fala{width:auto;right:var(--m);top:max(92px,11vh)}.fala::before{inset:-170px -200px -150px}.fala h2{font-size:clamp(2.1rem,9.4vw,3.6rem)}.fala p{font-size:1.125rem;margin-top:12px}
   .f1{top:auto;bottom:88px;left:var(--m);right:var(--m)}.f1 h1{font-size:clamp(3rem,14.6vw,6rem)}.fala.baixa{bottom:84px}
-  .mirante{top:auto;bottom:60px;left:12px;right:12px}.painel{padding:16px;gap:10px}.painel h2{font-size:1.75rem}.painel .cores{justify-content:space-between}.painel legend{position:absolute;clip-path:inset(50%)}
-  .veu{background:linear-gradient(rgba(4,7,14,.6),rgba(4,7,14,0) 15%),linear-gradient(0deg,rgba(4,7,14,.82),rgba(4,7,14,.55) 26%,rgba(4,7,14,0) 52%)}
-  #perfil{flex:1;width:auto;min-width:0}.some{display:none!important}#caminho dl{grid-template-columns:minmax(0,1fr)}#mapa{max-height:78svh}#subida{height:1000vh}
+  .veu{background:linear-gradient(rgba(4,7,14,.6),rgba(4,7,14,0) 15%),linear-gradient(0deg,rgba(4,7,14,.8),rgba(4,7,14,.4) 26%,rgba(4,7,14,0) 50%)}
+  #perfil{flex:1;width:auto;min-width:0}.some{display:none!important}#caminho dl{grid-template-columns:minmax(0,1fr)}#mapa{max-height:78svh}#subida{height:900vh}
 }
-@media(max-height:560px){.fala{top:72px}.fala h2{font-size:1.9rem}.f1{bottom:64px}.f1 h1{font-size:2.8rem}.painel{padding:12px;gap:6px}.painel h2{display:none}.mirante{bottom:52px}}
+@media(max-height:560px){.fala{top:72px}.fala h2{font-size:1.9rem}.f1{bottom:64px}.f1 h1{font-size:2.8rem}}
 
 /* sem JavaScript: a mesma história, lida de cima a baixo */
-html:not(.js) #subida{height:auto}html:not(.js) .palco{position:relative;height:auto;display:grid;gap:72px;padding:110px var(--m) 90px}html:not(.js) .palco picture img{height:100vh}html:not(.js) .fala{position:static;width:auto;max-width:44rem}html:not(.js) .fala::before{display:none}html:not(.js) :is(.bordo,.mirante,.role,canvas){display:none}html:not(.js) .f1{padding-top:36vh}html:not(.js) :is(#mapa,form>:not(noscript)){display:none}
-.embed #subida{height:100vh}.embed :is(#caminho,#reserva,footer,.bordo){display:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role::after{animation:none}#cena,.bt{transition:none}}
+html:not(.js) #subida{height:auto}html:not(.js) .palco{position:relative;height:auto;display:grid;gap:72px;padding:110px var(--m) 90px}html:not(.js) .palco img{height:100vh;bottom:auto;object-position:22% 50%}html:not(.js) .palco{align-content:start}html:not(.js) .escolha{color:inherit}html:not(.js) .fala{position:static;width:auto;max-width:44rem}html:not(.js) .fala::before{display:none}html:not(.js) :is(#acesa,.bordo,.cores,.role,canvas){display:none}html:not(.js) .f1{padding-top:36vh}html:not(.js) :is(#mapa,form>:not(noscript)){display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role::after{animation:none}#cena,.bt{transition:none}.acesa #acesa{animation:none}}

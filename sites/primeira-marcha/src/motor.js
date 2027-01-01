@@ -1,70 +1,44 @@
-import { WebGLRenderer, Scene, PerspectiveCamera, OrthographicCamera, Vector3, Vector4, Matrix4, Color, TextureLoader, Texture, RepeatWrapping, ClampToEdgeWrapping, SRGBColorSpace, NoColorSpace, LinearMipmapLinearFilter, PMREMGenerator, AgXToneMapping, WebGLRenderTarget, DirectionalLight, PointLight, MathUtils } from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import * as Mu from './mundo.js'; import { carro } from './carro.js'; import { cenas, HORAS } from './roteiro.js';
-import BIN from '../assets/terreno.bin'; import META from '../assets/terreno.json'; import GLB from '../assets/fusca.glb';
-import iA from '../assets/atlas.webp'; import iN from '../assets/atlas-n.webp'; import iR from '../assets/rocha.webp'; import iC from '../assets/chao.webp'; import iP from '../assets/pista.webp'; import iX from '../assets/ruido.webp'; import iK from '../assets/copas.webp'; import iL from '../assets/copas-n.webp';
+// A serra é foto de verdade. Este arquivo dá profundidade às fotos, liga os postes,
+// põe o Fusca renderizado na pista e atravessa a nuvem de uma foto pra outra.
+const FRAG = `#version 300 es
+precision highp float; in vec2 s; out vec4 o;
+uniform sampler2D A,Da,B,Db,T,N,C1,C2;
+uniform vec4 jA,jB,pA,pB; uniform vec4 car; uniform vec3 carp; // carp: profundidade, qual cena (0 A, 1 B, -1 nenhuma), troca de cor
+uniform float q,onda,tm,noA,noB,nvA,nvB,ar; uniform vec3 tin,cA,cB,c0,c1;
+float h(vec2 p){p=fract(p*vec2(.1031,.103));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float r(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=.5,v=0.;for(int i=0;i<5;i++){v+=a*r(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
+vec2 mv(vec2 u,float d,vec4 p){return vec2(.5,.45)+(u+p.xy*(d-.3)-vec2(.5,.45))*(1.-p.z*d);}
+vec2 alto(vec2 u){if(u.y<0.)u.y=-u.y*.22;return u;}
+vec3 cena(sampler2D F,sampler2D D,vec4 j,vec4 p,float noite,float nev,vec3 cn,float meu,out float d){
+  vec2 u=j.xy+s*j.zw,v=u;d=texture(D,alto(v)).r;for(int i=0;i<4;i++){v=mv(u,d,p);d=mix(d,texture(D,alto(v)).r,.75);}
+  vec2 w=alto(v);vec3 c=texture(F,w).rgb;
+  if(noite>.5){float t=texture(T,w).r*1.3;float k=smoothstep(t,t+.10,onda*1.42);vec3 ap=texture(N,w).rgb;float f=k*(1.-k)*1.6;c=mix(ap,c*(1.+f),k);}
+  vec2 m=vec2(u.x*ar,u.y);float n=0.;
+  if(nev>0.){n=fb(m*2.3+vec2(tm*.021,tm*.006));float n2=fb(m*4.1+n*1.4+vec2(tm*.035,-tm*.01));n=smoothstep(.34,.86,n*.55+n2*.5);c=mix(c,cn,nev*n*(1.-d)*(1.-d));}
+  if(carp.y==meu){vec2 l=(mv(u,carp.x,p)-car.xy)/car.zw;if(l.x>0.&&l.y>0.&&l.x<1.&&l.y<1.){vec4 k=texture(C1,l);if(tin.r>=0.){float e=min(k.g,k.b),m=smoothstep(.04,.24,(k.r-max(k.g,k.b))/max(k.r,.02));k.rgb=mix(k.rgb,min(tin*(k.r-e*.55)/.76+e*.62,vec3(k.a)),m);}if(carp.z>0.){float b=l.x+(r(l*vec2(9,7))-.5)*.16;k=mix(k,texture(C2,l),smoothstep(0.,.10,carp.z*1.35-.1-b));}
+    c=c*(1.-k.a)+k.rgb;if(nev>0.)c=mix(c,cn,nev*n*.13*k.a);}}
+  return c;}
+void main(){float dA,dB;vec3 a=cena(A,Da,jA,pA,noA,nvA,cA,0.,dA);
+  if(q>0.){vec2 m=(s-.5)*vec2(ar,1.)*(1.25-q*.6)*2.1;float n=fb(m+vec2(tm*.03,q*.7));n=fb(m*1.3+n*1.7+vec2(q*1.1,0.));float e=clamp((n-.2)*1.9,0.,1.);
+    vec3 nu=mix(c0,c1,smoothstep(.25,.75,q))*(.82+.30*fb(m*1.9+n*2.+4.)+.06*e);
+    float k=clamp(q*2.,0.,1.);a=mix(a,nu,smoothstep(0.,.5,k*1.5-(dA*.55+e*.45)));
+    if(q>.5){vec3 b=cena(B,Db,jB,pB,noB,nvB,cB,1.,dB);k=clamp(q*2.-1.,0.,1.);a=mix(a,b,smoothstep(0.,.5,k*1.5-((1.-dB)*.5+e*.5)));}}
+  a+=(h(gl_FragCoord.xy+fract(tm))-.5)*.012;o=vec4(a,1);}`;
+const VERT = `#version 300 es
+out vec2 s;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);s=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`;
 
-const { lerp, clamp, smoothstep } = MathUtils, V = (x, y, z) => new Vector3(x, y, z);
-const tex = async (b, rep, r) => { const im = await createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); const t = new Texture(im); t.flipY = false; t.premultiplyAlpha = false; t.colorSpace = NoColorSpace; t.wrapS = t.wrapT = rep ? RepeatWrapping : ClampToEdgeWrapping; t.minFilter = LinearMipmapLinearFilter; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t; };
-const respira = () => new Promise(r => setTimeout(r));
-
-export async function liga({ canvas, celular, passo = () => {} }) {
-  const r = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  r.toneMapping = AgXToneMapping; r.outputColorSpace = SRGBColorSpace; r.autoClear = false;
-  const u = v => ({ value: v }), RT = new WebGLRenderTarget(512, 512);
-  const U = { uCam: u(V()), uSun: u(V(0, -1, 0)), uSunC: u(new Color()), uZen: u(new Color()), uHor: u(new Color()), uGlow: u(new Color()), uLampC: u(new Color()), uFar: u(V()), uFarD: u(V(0, 0, 1)), uCarro: u(V()), uAmb: u(1), uStar: u(1), uHaze: u(.00006), uT: u(0), uOnda: u(-50), uFarI: u(1), uSunT: u(-1), uBrumaLuz: u(0), uNuv: u(new Vector4(1200, 16, 0, 160)), uPx: u(800), uSombM: u(new Matrix4()), uBase: u(new Vector4(0, 0, 0, 1)), tSomb: u(RT.texture), tRuido: u(null), tRocha: u(null), tChao: u(null), tPista: u(null), tAtlas: u(null), tAtlasN: u(null), tCopas: u(null), tCopasN: u(null) };
-  const nomes = ['tRuido', 'tRocha', 'tChao', 'tPista', 'tAtlas', 'tAtlasN', 'tCopas', 'tCopasN']; (await Promise.all([[iX, 1], [iR, 1], [iC, 1], [iP, 1], [iA, 0], [iN, 0], [iK, 1], [iL, 1]].map(a => tex(a[0], a[1], r)))).forEach((t, i) => U[nomes[i]].value = t);
-  passo(.25); await respira();
-  const t = Mu.abreTerreno(BIN, META); await respira();
-  t.luzes = Mu.luzes(t); const cena = new Scene(), chao = Mu.terreno(t, U); passo(.4); await respira();
-  // grade de altura e de horizonte do sol, pra câmera não entrar no morro
-  const CE = 5, x0 = -1700, z0 = -820, gw = 600, gh = 340, GH = new Float32Array(gw * gh).fill(-1), GS = new Uint8Array(gw * gh);
-  for (let q = 0; q < t.idx.length; q += 3) { const a = t.idx[q], b = t.idx[q + 1], c = t.idx[q + 2], X = [t.x[a], t.x[b], t.x[c]], Z = [t.z[a], t.z[b], t.z[c]]; const ia = Math.max(0, Math.ceil((Math.min(...X) - x0) / CE)), ib = Math.min(gw - 1, Math.floor((Math.max(...X) - x0) / CE)), ja = Math.max(0, Math.ceil((Math.min(...Z) - z0) / CE)), jb = Math.min(gh - 1, Math.floor((Math.max(...Z) - z0) / CE)); if (ia > ib || ja > jb) continue; const D = (Z[1] - Z[2]) * (X[0] - X[2]) + (X[2] - X[1]) * (Z[0] - Z[2]); for (let j = ja; j <= jb; j++) for (let i = ia; i <= ib; i++) { const px = x0 + i * CE, pz = z0 + j * CE, w = ((Z[1] - Z[2]) * (px - X[2]) + (X[2] - X[1]) * (pz - Z[2])) / D, v = ((Z[2] - Z[0]) * (px - X[2]) + (X[0] - X[2]) * (pz - Z[2])) / D; if (w < -.001 || v < -.001 || w + v > 1.001) continue; GH[j * gw + i] = w * t.y[a] + v * t.y[b] + (1 - w - v) * t.y[c]; GS[j * gw + i] = w * t.hor[a] + v * t.hor[b] + (1 - w - v) * t.hor[c]; } }
-  const am = (G, x, z) => { const a = clamp((x - x0) / CE, 0, gw - 1.01), b = clamp((z - z0) / CE, 0, gh - 1.01), i = a | 0, j = b | 0, f = a - i, g = b - j, k = j * gw + i; return lerp(lerp(G[k], G[k + 1], f), lerp(G[k + gw], G[k + gw + 1], f), g); };
-  const altura = (x, z) => am(GH, x, z); t.hp = (x, z) => am(GS, x, z) / 255;
-  await respira(); const pi = Mu.pista(t, U); await respira(); const po = Mu.postes(t, U), ma = Mu.mata(t, U, celular ? .62 : 1); passo(.6); await respira();
-  const ceu = Mu.ceuMalha(U); cena.add(chao, pi, po, ma, ceu);
-  const glb = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(GLB.buffer.slice(GLB.byteOffset, GLB.byteOffset + GLB.byteLength), ''); const fu = carro(glb, U); cena.add(fu); passo(.8); await respira();
-  const sol = new DirectionalLight(0xffffff, 0), p1 = new PointLight(0xffa040, 0, 40, 1.7), p2 = p1.clone(), p3 = p1.clone(); cena.add(sol, sol.target, p1, p2, p3);
-  const cam = new PerspectiveCamera(40, 1, .25, 26000), so = new OrthographicCamera(-4, 4, 4, -4, 1, 60);
-  // reflexo: céu + chão escuro, refeito quando a luz muda
-  const pm = new PMREMGenerator(r), cEnv = new Scene(); cEnv.add(Mu.ceuMalha(U)); let env = null, envK = '';
-  const P = t.pista, tam = (P.n - 1) * 2;
-  const naPista = (s, o = 0) => { s = clamp(s, 0, tam - .01) / 2; const i = s | 0, f = s - i, k = a => lerp(a[i], a[i + 1], f), nx = lerp(P.N[i][0], P.N[i + 1][0], f), nz = lerp(P.N[i][1], P.N[i + 1][1], f); return V(k(P.x) + nx * o, k(P.y) + .02, k(P.z) + nz * o); };
-  const dirSuave = (s, e) => { const a = naPista(s - e), b = naPista(s + e); return b.sub(a).normalize(); };
-
-  let W = 1, H = 1; const mede = () => { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; const q = Math.min(devicePixelRatio || 1, celular ? 1.5 : 1.75) * esc; r.setPixelRatio(q); r.setSize(W, H, false); cam.aspect = W / H; U.uPx.value = H * q; }; let esc = 1;
-  const K = k => { const a = HORAS; let i = 0; while (i < a.length - 2 && k > a[i + 1].h) i++; const A = a[i], B = a[i + 1], f = clamp((k - A.h) / (B.h - A.h), 0, 1); return { A, B, f, n: x => lerp(A[x], B[x], f), c: (x, o) => o.copy(A[x]).lerp(B[x], f) }; };
-  const E = { tinta: new Color('#9c0c07'), tAlvo: new Color('#9c0c07'), onda: -60, s: 0, sAnt: 0, giro: 0, vel: 0, freio: .25 };
-  const api = { roteiro: cenas, U, E, cam, naPista, altura, tam, postes: po.L, P, r, cena, mata: ma, info: {},
-    cor(h) { E.tAlvo.set(h); }, mede, escala(x) { esc = x; mede(); },
-    quadro(p, tempo, dt, hx = null, giroCam = [0, 0]) {
-      const C = (api.cenas || cenas)(p, api, W / H, tempo), s = C.s; U.uT.value = tempo; E.onda = C.onda; U.uOnda.value = C.onda;
-      const ds = s - E.sAnt; E.sAnt = s; const vv = dt > 0 ? clamp(ds / dt, -40, 40) : 0; E.vel += (vv - E.vel) * (1 - Math.exp(-dt * 6)); E.giro -= clamp(ds, -3, 3) / .315; fu.U.uGiro.value = E.giro; fu.U.uVel.value = Math.abs(E.vel);
-      E.freio += ((Math.abs(E.vel) < .4 ? 1 : .3) - E.freio) * (1 - Math.exp(-dt * 5)); fu.U.uFreio.value = E.freio; E.tinta.lerp(E.tAlvo, 1 - Math.exp(-dt * 7)); fu.U.uTinta.value.copy(E.tinta);
-      // hora do dia
-      const h = hx ?? C.h, k = K(h), el = MathUtils.degToRad(k.n('el')), az = MathUtils.degToRad(80); U.uSun.value.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); U.uSunT.value = Math.tan(el);
-      k.c('zen', U.uZen.value); k.c('hor', U.uHor.value); k.c('glow', U.uGlow.value); k.c('sol', U.uSunC.value); U.uAmb.value = k.n('amb'); U.uStar.value = k.n('est'); U.uHaze.value = k.n('haze'); r.toneMappingExposure = k.n('exp'); const lp = k.n('lamp'); U.uLampC.value.setRGB(1, .53, .17).multiplyScalar(lp);
-      U.uNuv.value.set(C.nuv[0], C.nuv[1], C.nuv[2], C.nuv[3]); U.uBrumaLuz.value = C.bruma || 0;
-      // carro
-      const a = naPista(s + 1.2, 1.75), b = naPista(s - 1.2, 1.75), d = a.clone().sub(b).normalize(), pos = a.clone().add(b).multiplyScalar(.5);
-      fu.position.copy(pos); fu.rotation.set(0, 0, 0); fu.rotation.order = 'YXZ'; fu.rotation.y = Math.atan2(d.x, d.z); fu.rotation.x = -Math.asin(d.y); const d2 = dirSuave(s + 3, 2), cv = d.x * d2.z - d.z * d2.x; const inc = clamp(-cv * Math.abs(E.vel) * .012, -.05, .05); fu.corpo.rotation.z = inc + Math.sin(tempo * 47) * .0006; fu.corpo.position.y = Math.sin(tempo * 9 + s) * .004 * Math.min(1, Math.abs(E.vel) / 4); fu.updateMatrixWorld(true); fu.U.uInv.value.copy(fu.matrixWorld).invert();
-      U.uCarro.value.copy(pos).y += .8; U.uBase.value.set(pos.x, pos.z, d.x, d.z); U.uFar.value.copy(pos).addScaledVector(d, 1.75).y += .72; U.uFarD.value.copy(d).y -= .075; U.uFarD.value.normalize(); const fl = C.farol * k.n('farol'); U.uFarI.value = 4.5 * fl; fu.U.uLuzes.value = fl; fu.extras[1].visible = fu.extras[2].visible = fl > .02;
-      // câmera
-      cam.fov = C.fov; cam.position.copy(C.pos); const g = altura(C.pos.x, C.pos.z) + (C.folga ?? 1.1); if (cam.position.y < g) cam.position.y = g; cam.near = C.perto || .25; cam.lookAt(C.olha); if (C.rola) cam.rotateZ(C.rola); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); U.uCam.value.copy(cam.position);
-      // luzes do carro
-      const svis = h => { const H = Math.tan(h * 1.2 - .2); return smoothstep(U.uSunT.value, H - .02, H + .05) * smoothstep(U.uSun.value.y, -.01, .03); }; const sv = svis(t.hp(pos.x, pos.z));
-      sol.color.copy(U.uSunC.value); sol.intensity = 2.6 * sv; sol.position.copy(pos).addScaledVector(U.uSun.value, 30); sol.target.position.copy(pos); sol.target.updateMatrixWorld();
-      const q0 = Math.round(s / Mu.ENTRE); [p1, p2, p3].forEach((l, i) => { const q = po.L[clamp(q0 + i - 1, 0, po.L.length - 1)]; l.position.set(q.lx, q.ly, q.lz); l.intensity = 95 * lp * smoothstep(C.onda - q.s, -12, 12); });
-      const perto = cam.position.distanceTo(pos) < 400;
-      const ek = [h.toFixed(1), Math.round(C.nuv[2] * 300), Math.round((C.nuv[0] - pos.y) / 40)].join(); if (ek !== envK && perto) { envK = ek; const cc = U.uCam.value.clone(); U.uCam.value.copy(pos).y += 1; const n = pm.fromScene(cEnv, 0, .1, 200); env && env.dispose(); env = n; cena.environment = n.texture; U.uCam.value.copy(cc); }
-      cena.environmentIntensity = lerp(.9, .5, lp);
-      // sombra do carro
-      so.position.copy(pos).addScaledVector(U.uSun.value, 25); so.lookAt(pos); so.updateMatrixWorld(true); U.uSombM.value.multiplyMatrices(so.projectionMatrix, so.matrixWorldInverse);
-      if (sv > .01 && perto) { const vis = cena.children.map(o => o.visible); cena.children.forEach(o => o.visible = o === fu); fu.extras.forEach(o => { o.userData.v = o.visible; o.visible = false; }); cena.overrideMaterial = fu.preto; r.setRenderTarget(RT); r.setClearColor(0, 1); r.clear(); r.render(cena, so); r.setRenderTarget(null); cena.overrideMaterial = null; cena.children.forEach((o, i) => o.visible = vis[i]); fu.extras.forEach(o => o.visible = o.userData.v); } else { r.setRenderTarget(RT); r.setClearColor(0, 1); r.clear(); r.setRenderTarget(null); }
-      fu.visible = perto; api.info = { mata: ma.escolhe(cam, celular ? 420 : 620), s, h, sv, alt: pos.y, vel: Math.abs(E.vel) };
-      r.clear(); r.render(cena, cam); return api.info;
-    } };
-  mede(); passo(1); return api;
-}
+window.MOTOR = tela => {
+  const g = tela.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!g) throw Error('sem WebGL2');
+  const sh = (t, c) => { const x = g.createShader(t); g.shaderSource(x, c); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(x)); return x; };
+  const p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, VERT)); g.attachShader(p, sh(g.FRAGMENT_SHADER, FRAG)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p));
+  g.useProgram(p); g.bindVertexArray(g.createVertexArray());
+  const U = {}; for (let i = 0, n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i < n; i++) { const a = g.getActiveUniform(p, i); U[a.name] = [g.getUniformLocation(p, a.name), a.type]; }
+  ['A', 'Da', 'B', 'Db', 'T', 'N', 'C1', 'C2'].forEach((n, i) => g.uniform1i(U[n][0], i));
+  const poe = (n, ...v) => { if (U[n]) g['uniform' + v.length + 'f'](U[n][0], ...v); };
+  const textura = (im, mip) => { const t = g.createTexture(); muda(t, im, mip); return t; };
+  const muda = (t, im, mip) => { g.activeTexture(g.TEXTURE8); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im);
+    if (mip) g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mip ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); };
+  const vazio = textura(new ImageData(1, 1)); const liga = (i, t) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t || vazio); };
+  return { g, poe, textura, muda, liga, desenha() { g.viewport(0, 0, tela.width, tela.height); g.drawArrays(g.TRIANGLES, 0, 3); } };
+};

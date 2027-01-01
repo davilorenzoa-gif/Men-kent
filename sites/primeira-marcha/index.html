@@ -9,11 +9,9 @@
 <meta name="theme-color" content="#070b14">
 <meta property="og:title" content="A serra se sobe em segunda.">
 <meta property="og:description" content="Passeio de Fusca pela Serra do Rio do Rastro, de madrugada, até o sol nascer.">
-<meta property="og:image" content="img/acesa-d.webp">
+<meta property="og:image" content="fotos/noite.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070b14'/%3E%3Cpath d='M8 8v16M16 8v16M24 8v8M8 16h16' stroke='%23FFB53E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link id="src-d" rel="prefetch" href="img/acesa-d.webp" media="(min-aspect-ratio:4/5)">
-<link id="src-c" rel="prefetch" href="img/acesa-c.webp" media="(max-aspect-ratio:4/5)">
 <link rel="stylesheet" href="estilo.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -27,34 +25,27 @@
 <main>
 <section id="subida" aria-label="A subida da serra">
   <div class="palco">
-    <picture><source media="(max-aspect-ratio:4/5)" srcset="img/apagada-c.webp"><img id="apagada" src="img/apagada-d.webp" alt="Curvas da Serra do Rio do Rastro à noite, vistas de cima" fetchpriority="high" width="1600" height="900"></picture>
-    <noscript><picture><source media="(max-aspect-ratio:4/5)" srcset="img/acesa-c.webp"><img src="img/acesa-d.webp" alt="" width="1600" height="900"></picture></noscript>
-    <canvas id="luzes" aria-hidden="true"></canvas>
+    <img id="poster" src="fotos/noite-apagada.webp" alt="Serra do Rio do Rastro à noite" fetchpriority="high" width="1920" height="1280">
+    <img id="acesa" alt="" width="1920" height="1280">
+    <noscript><img class="semjs" src="fotos/noite.webp" alt="A estrada da Serra do Rio do Rastro acesa à noite" width="1920" height="1280"></noscript>
     <canvas id="cena" aria-hidden="true"></canvas>
     <div class="veu" aria-hidden="true"></div>
 
-    <div class="fala f1" data-a="0" data-b=".065"><h1>A serra se sobe em segunda.</h1><p>Você dirige um Fusca pela Serra do Rio do Rastro, de madrugada, e chega lá em cima com o sol.</p><p class="acoes"><a class="bt" href="#reserva">Reservar um Fusca</a><span class="role">Role pra subir</span></p></div>
-    <div class="fala" data-a=".125" data-b=".225"><h2>Farol aceso, vidro aberto.</h2><p>Saída às 4h40. Nessa hora a serra é só você e os postes.</p></div>
-    <div class="fala" data-a=".245" data-b=".325"><h2>Devagar também é jeito de chegar.</h2><p>O carro pede segunda marcha e um pouco de paciência.</p></div>
-    <div class="fala" data-a=".385" data-b=".475"><h2>27 curvas fechadas em 6,9 km.</h2><p>O desenho é o de verdade: traçado e relevo da SC&#8209;390 tirados de mapa aberto.</p></div>
-    <div class="fala" data-a=".515" data-b=".625"><h2>No meio do caminho tem a nuvem.</h2><p>Aí é seguir a faixa amarela.</p></div>
-    <div class="fala" data-a=".705" data-b=".775"><h2>E então você sai por cima dela.</h2></div>
-    <div class="fala baixa" data-a=".83" data-b=".915"><h2>1.400 metros.</h2><p>Encosta, puxa o freio de mão e desce do carro.</p></div>
-
-    <div class="fala mirante" data-a=".955" data-b="1"><div class="painel">
-      <h2>Segure a hora.</h2>
-      <label class="sol"><span>Arraste o sol</span><output id="sol-h" for="sol">6h35</output><input id="sol" type="range" min="4.6" max="7.5" step="0.01" value="6.58"></label>
+    <div class="fala f1" data-a="0" data-b=".075"><h1>A serra se sobe em segunda.</h1><p>Você dirige um Fusca pela Serra do Rio do Rastro, do escuro até o sol.</p><p class="acoes"><a class="bt" href="#reserva">Reservar um Fusca</a><span class="role">Role pra subir</span></p></div>
+    <div class="fala" data-a=".095" data-b=".165"><h2>Saída às 4h40.</h2><p>Nessa hora a serra é só você e os postes.</p></div>
+    <div class="fala baixa" data-a=".235" data-b=".345"><h2>O sol entra pelo vale.</h2><p>São 27 curvas fechadas em 6,9 km. Daqui já dá pra ver por onde você veio.</p></div>
+    <div class="fala dir" data-a=".425" data-b=".63"><h2>Devagar também é jeito de chegar.</h2><p>O carro pede segunda marcha e um pouco de paciência.</p></div>
+    <div class="fala escolha" data-a=".715" data-b=".85"><h2>Tem dia que o mirante some na nuvem.</h2><p>Encosta e espera passar. Enquanto isso, escolhe o seu:</p>
       <fieldset class="cores"><legend>Cor do seu Fusca</legend>
-        <label style="--c:#9c0c07"><input type="radio" name="cor" value="#9c0c07" checked><i></i><span>Vermelho</span></label>
-        <label style="--c:#e3d3ac"><input type="radio" name="cor" value="#e3d3ac"><i></i><span>Bege</span></label>
-        <label style="--c:#2f6f9f"><input type="radio" name="cor" value="#2f6f9f"><i></i><span>Azul</span></label>
-        <label style="--c:#2f5a3c"><input type="radio" name="cor" value="#2f5a3c"><i></i><span>Verde</span></label>
-        <label style="--c:#e9a51c"><input type="radio" name="cor" value="#e9a51c"><i></i><span>Amarelo</span></label>
-      </fieldset>
-      <a class="bt" href="#reserva">Reservar este Fusca</a>
-    </div></div>
+        <label style="--c:#9c0c07"><input type="radio" name="cor" value="vermelho" checked><i></i><span>Vermelho</span></label>
+        <label style="--c:#e3d3ac"><input type="radio" name="cor" value="bege"><i></i><span>Bege</span></label>
+        <label style="--c:#2f6f9f"><input type="radio" name="cor" value="azul"><i></i><span>Azul</span></label>
+        <label style="--c:#2f5a3c"><input type="radio" name="cor" value="verde"><i></i><span>Verde</span></label>
+        <label style="--c:#e9a51c"><input type="radio" name="cor" value="amarelo"><i></i><span>Amarelo</span></label>
+      </fieldset></div>
+    <div class="fala baixa" data-a=".925" data-b="1"><h2>E então você sai por cima dela.</h2><p>1.415 metros. Ninguém tem pressa de descer.</p><p class="acoes"><a class="bt" href="#reserva"><span>Reservar o Fusca <span class="qual">vermelho</span></span></a></p></div>
 
-    <div class="bordo" aria-hidden="true"><svg id="perfil" viewBox="-4 0 208 34"></svg><p><b id="alt">1.127</b> m</p><p><b id="hora">4h36</b></p></div>
+    <div class="bordo" aria-hidden="true"><svg id="perfil" viewBox="-4 0 208 34"></svg><p><b id="alt">802</b> m</p><p><b id="hora">4h40</b></p></div>
   </div>
 </section>
 
@@ -68,8 +59,8 @@
   </dl>
   <ol>
     <li><b>4h40</b><span>Encontro no pé da serra e cinco minutos pra se entender com o câmbio.</span></li>
-    <li><b>5h20</b><span>Subida em comboio. O nosso carro vai na frente, no ritmo de quem está chegando agora.</span></li>
-    <li><b>6h15</b><span>Mirante. O sol aparece do lado do vale e ninguém tem pressa de descer.</span></li>
+    <li><b>6h10</b><span>O sol entra no vale no meio da subida. O nosso carro vai na frente, sem correr.</span></li>
+    <li><b>8h30</b><span>Mirante. Se tiver nuvem, a gente espera abrir. Se não tiver, também.</span></li>
   </ol>
 </section>
 
@@ -82,11 +73,11 @@
       <label><input type="radio" name="gente" value="1"><span>1</span></label><label><input type="radio" name="gente" value="2" checked><span>2</span></label><label><input type="radio" name="gente" value="3"><span>3</span></label><label><input type="radio" name="gente" value="4"><span>4</span></label>
     </fieldset>
     <fieldset class="cores"><legend>Cor do Fusca</legend>
-      <label style="--c:#9c0c07"><input type="radio" name="cor2" value="#9c0c07" checked><i></i><span>Vermelho</span></label>
-      <label style="--c:#e3d3ac"><input type="radio" name="cor2" value="#e3d3ac"><i></i><span>Bege</span></label>
-      <label style="--c:#2f6f9f"><input type="radio" name="cor2" value="#2f6f9f"><i></i><span>Azul</span></label>
-      <label style="--c:#2f5a3c"><input type="radio" name="cor2" value="#2f5a3c"><i></i><span>Verde</span></label>
-      <label style="--c:#e9a51c"><input type="radio" name="cor2" value="#e9a51c"><i></i><span>Amarelo</span></label>
+      <label style="--c:#9c0c07"><input type="radio" name="cor2" value="vermelho" checked><i></i><span>Vermelho</span></label>
+      <label style="--c:#e3d3ac"><input type="radio" name="cor2" value="bege"><i></i><span>Bege</span></label>
+      <label style="--c:#2f6f9f"><input type="radio" name="cor2" value="azul"><i></i><span>Azul</span></label>
+      <label style="--c:#2f5a3c"><input type="radio" name="cor2" value="verde"><i></i><span>Verde</span></label>
+      <label style="--c:#e9a51c"><input type="radio" name="cor2" value="amarelo"><i></i><span>Amarelo</span></label>
     </fieldset>
     <div class="msg"><p class="rot">Sua mensagem</p><p id="recibo" aria-live="polite">Oi! Quero subir a serra com o Fusca vermelho, em 2 pessoas. Tem vaga?</p></div>
     <button class="bt" type="submit">Mandar no WhatsApp</button>
@@ -97,9 +88,13 @@
 </main>
 
 <footer>
-  <p><b>Primeira Marcha não existe.</b> É um conceito da <a href="https://instagram.com/gudev.ofc" rel="noopener" target="_blank">GuDev</a>: horários e passeio são de exemplo, e o WhatsApp é o nosso. A serra é de verdade.</p>
-  <p>Traçado © colaboradores do <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a> (ODbL). Relevo: Terrain Tiles (Mapzen, AWS). Cor do solo: <a href="https://s2maps.eu" rel="noopener" target="_blank">Sentinel-2 cloudless 2016</a>, EOX IT Services, com dados Copernicus Sentinel modificados (CC BY 4.0). Plantas e texturas: Poly Haven (CC0). Fusca: modelo de soujagah no Sketchfab (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener" target="_blank">CC BY 4.0</a>), com pintura e rodas alteradas.</p>
+  <p><b>Primeira Marcha não existe.</b> É um conceito da <a href="https://instagram.com/gudev.ofc" rel="noopener" target="_blank">GuDev</a>: horários e passeio são de exemplo, e o WhatsApp é o nosso. A serra é de verdade, nas fotos também. O Fusca entrou depois, no computador.</p>
+  <div><p>Fotos da Serra do Rio do Rastro, todas do Wikimedia Commons e modificadas (cor, recorte, pessoas retiradas e Fusca acrescentado): <a href="https://commons.wikimedia.org/wiki/File:Estrada_e_Mierante.jpg" rel="noopener" target="_blank">estrada acesa</a>, de Ffciscato; <a href="https://commons.wikimedia.org/wiki/File:-_panoramio_(4374).jpg" rel="noopener" target="_blank">vale</a>, de Antônio João; <a href="https://commons.wikimedia.org/wiki/File:Passeio_de_motociclistas_na_Serra_do_Rio_do_Rastro.JPG" rel="noopener" target="_blank">curva</a>, de Ro Pimentel; <a href="https://commons.wikimedia.org/wiki/File:Neblina_na_Serra.jpg" rel="noopener" target="_blank">nuvem</a>, de Patricia Mendes (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br" rel="noopener license" target="_blank">CC BY-SA 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Mirante_da_Serra_do_Rio_do_Rastro,_com_neblina.jpg" rel="noopener" target="_blank">mirante</a>, de Stanglavine (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" rel="noopener license" target="_blank">CC BY-SA 4.0</a>). As montagens seguem a mesma licença de cada foto.</p>
+  <p>Fusca: modelo de soujagah no Sketchfab (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener license" target="_blank">CC BY 4.0</a>), alterado. Traçado © colaboradores do <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a> (ODbL). Relevo: Terrain Tiles (Mapzen, AWS).</p></div>
 </footer>
-<script src="site.js" defer></script>
+<script src="rota.js" defer></script>
+<script src="fotos/carro.js" defer></script>
+<script src="src/motor.js" defer></script>
+<script src="src/site.js" defer></script>
 </body>
 </html>
