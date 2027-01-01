@@ -316,3 +316,6 @@ Não é cliente. `sites/natal/`: cada nota da música é um site nosso, que no f
 ## Primeira Marcha · passeio de Fusca · conceito (01/01/2027) · nunca case
 **2.0 no mesmo dia, versão principal: foto real da serra + Fusca renderizado.** Pra um cliente: foto do lugar dele e o carro dele. O texto abaixo é da 1.0 (`v1/`).
 `sites/primeira-marcha/`. Empresa fictícia, serra real. O motor serve pra turismo de estrada, pousada, locadora de clássico, oficina e pro Fusca Itamar: troca a estrada (`ferramentas/baixa.py`), o carro e os textos.
+
+## Réstia · ateliê de vitrais · conceito (01/01/2027) · nunca case
+`sites/restia/`. Marca fictícia, nicho escolhido pelo Claude. O motor (sala realista + luz que muda com a hora, o lado da casa e o produto) serve pra vidraçaria, esquadria, cortina, persiana e iluminação. O que pedir a um cliente real está no README.

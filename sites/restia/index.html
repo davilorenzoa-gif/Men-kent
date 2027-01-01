@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réstia · vitrais feitos à mão em São Paulo</title>
+<meta name="claude:search" content="Site de um ateliê de vitrais fictício. Uma sala realista em que o sol atravessa o vitral e pinta o chão conforme a rolagem muda a hora, o vitral montado peça por peça na bancada e um configurador de janela que gera o pedido. Tons de chumbo com vidro colorido.">
+<meta name="description" content="Vitral sob medida pra porta, janela e banheiro. Monte a sua janela no site e veja a cor que o sol vai jogar na sala.">
+<meta name="robots" content="noindex"><!-- conceito: tirar quando virar site de cliente -->
+<meta name="theme-color" content="#15171a">
+<meta property="og:title" content="Réstia · A gente corta o vidro. O sol pinta a sala."><meta property="og:image" content="img/capa.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315171a'/%3E%3Cpath d='M4 4h11v11H4z' fill='%23f5b80c'/%3E%3Cpath d='M17 4h11v11H17z' fill='%237fb9d8'/%3E%3Cpath d='M4 17h11v11H4z' fill='%2312409f'/%3E%3Cpath d='M17 17h11v11H17z' fill='%23c42a14'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pula" href="#janela">Pular pra montar a janela</a>
+<div id="palco" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/capa-p.webp"><img id="capa" src="img/capa.webp" alt="" width="1600" height="900" fetchpriority="high"></picture><canvas id="tela"></canvas></div>
+<div id="folhas" aria-hidden="true"><i></i><i></i></div>
+
+<header id="topo">
+  <a class="marca" href="#dia">Réstia</a>
+  <nav aria-label="Principal"><a href="#servicos">O que fazemos</a><a href="#vidros">Vidros</a><a href="#processo">Processo</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="bt ouro" href="#janela">Montar minha janela</a>
+</header>
+
+<main>
+<section id="dia" data-cena="sala">
+  <div class="preso">
+    <div class="fala f1 on"><h1>A gente corta o vidro. O&nbsp;sol pinta a&nbsp;sala.</h1><p>Vitral sob medida pra porta, janela e banheiro.</p><p class="bts"><a class="bt ouro" href="#janela">Montar minha janela</a><a class="bt linha" href="#processo">Ver como é feito</a></p></div>
+    <div class="fala f2"><h2>Meio-dia, a&nbsp;cor está no&nbsp;chão.</h2><p>Cada mancha é um pedaço de vidro da janela, no lugar certo e na cor certa.</p></div>
+    <div class="fala f3"><h2>De tarde, ela já mudou de&nbsp;lado.</h2><p>O desenho é um só. A luz dele é outra a cada hora.</p></div>
+    <div class="relogio"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M6 46A54 54 0 0 1 114 46" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><circle id="solzinho" r="5" fill="#f5b80c"/></svg><div><b id="hora">09h10</b><span>Sol de junho em São Paulo, janela virada pro norte</span></div></div>
+  </div>
+</section>
+
+<section id="servicos" class="clara">
+  <h2>Onde entra luz, cabe&nbsp;um vitral.</h2>
+  <div class="painel">
+    <article class="cel c1"><div class="peca"><canvas data-v="janela" width="340" height="460"></canvas><canvas class="luz"></canvas></div><div class="tx"><h3>Janela inteira</h3><p>Desenho próprio, do esboço à instalação. É a que mais muda a sala.</p></div></article>
+    <article class="cel c2"><div class="peca"><canvas data-v="bandeira" width="520" height="260"></canvas><canvas class="luz"></canvas></div><div class="tx"><h3>Porta e bandeira</h3><p>O meio círculo em cima da porta, com o número da casa se você quiser.</p></div></article>
+    <article class="cel c3"><div class="peca"><canvas data-v="banheiro" width="260" height="460"></canvas><canvas class="luz"></canvas></div><div class="tx"><h3>Banheiro e divisória</h3><p>Vidro opalescente: entra claridade, ninguém vê de fora.</p></div></article>
+    <article class="cel c4"><div class="peca"><canvas data-v="restauro" width="400" height="460"></canvas><canvas class="luz"></canvas></div><div class="tx"><h3>Restauro</h3><p>Peça quebrada, chumbo cansado, pedaço que sumiu. A gente refaz só o que falta.</p></div></article>
+  </div>
+</section>
+
+<section id="vidros" data-cena="vidros">
+  <div class="preso">
+    <h2>A mesma vista, cinco&nbsp;vidros.</h2>
+    <div class="tiras" role="tablist" aria-label="Tipos de vidro"></div>
+    <p class="vtx" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="ponte" class="clara"><h2>Do risco no papel à luz na&nbsp;parede.</h2><p>Role pra montar o Ipê, o vitral da sala lá de cima, peça por peça.</p></section>
+
+<section id="processo" data-cena="bancada">
+  <div class="preso"><ol class="passos">
+    <li><h3>O risco</h3><p>O desenho sai em papel, no tamanho real da janela. Cada linha já é um filete de chumbo.</p></li>
+    <li><h3>O corte</h3><p><span data-n="pecas">123</span> peças neste aqui, cortadas uma a uma. A montagem sempre começa por um canto.</p></li>
+    <li><h3>O chumbo</h3><p>O perfil de chumbo abraça a borda de cada vidro e segura os vizinhos.</p></li>
+    <li><h3>A solda</h3><p><span data-n="soldas">218</span> pontos de estanho travam os encontros. Depois entra a massa, que veda contra a chuva.</p></li>
+    <li><h3>A luz</h3><p>Na bancada é vidro colorido. De pé, contra o sol, vira isto.</p></li>
+  </ol></div>
+</section>
+
+<section id="janela" data-cena="sala">
+  <div class="preso">
+    <p class="dica">Arraste a sala pra mover o sol</p>
+    <form id="monta" aria-label="Monte a sua janela">
+      <h2>Sua janela</h2>
+      <div class="abas" role="tablist"><button type="button" role="tab" aria-selected="true" data-aba="desenho">Desenho</button><button type="button" role="tab" aria-selected="false" data-aba="cores">Cores</button><button type="button" role="tab" aria-selected="false" data-aba="sol">Sol</button><button type="button" role="tab" aria-selected="false" data-aba="medida">Medida</button></div>
+      <fieldset data-g="desenho" class="on"><legend>Desenho</legend><div class="des"></div></fieldset>
+      <fieldset data-g="cores"><legend>Cores do vidro</legend><div class="pal"></div></fieldset>
+      <fieldset data-g="sol"><legend>De que lado fica</legend>
+        <div class="seg" id="lado"><label><input type="radio" name="lado" value="N" checked><span>Norte</span></label><label><input type="radio" name="lado" value="L"><span>Leste</span></label><label><input type="radio" name="lado" value="O"><span>Oeste</span></label><label><input type="radio" name="lado" value="S"><span>Sul</span></label></div>
+        <div class="seg dois" id="estacao"><label><input type="radio" name="est" value="inverno" checked><span>Junho</span></label><label><input type="radio" name="est" value="verao"><span>Dezembro</span></label></div>
+        <label class="faixa"><span>Hora</span><output id="h2">10h00</output><input type="range" id="horaR" min="6" max="18" step="0.05" value="10" aria-label="Hora do dia"></label>
+        <p class="veredito" id="veredito" aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-g="medida"><legend>Medida e número da casa</legend>
+        <div class="med"><label>Largura (cm)<input id="larg" inputmode="numeric" maxlength="3" value="85"></label><label>Altura (cm)<input id="altu" inputmode="numeric" maxlength="3" value="115"></label><label>Número ou iniciais<input id="ini" maxlength="4" placeholder="42" autocomplete="off"></label></div>
+      </fieldset>
+      <div class="fecha"><p id="resumo"></p><a class="bt ouro" id="zap" target="_blank" rel="noopener" href="https://wa.me/5511964650141">Pedir orçamento no WhatsApp</a></div>
+    </form>
+  </div>
+</section>
+
+<section id="duvidas" class="clara">
+  <h2>Antes de&nbsp;encomendar</h2>
+  <div class="lista">
+    <details open><summary>Quanto custa?</summary><p>Depende da medida, de quantas peças o desenho tem e do tipo de vidro. Mande a janela que você montou e a gente responde com o valor.</p></details>
+    <details><summary>Minha janela não pega sol. Adianta?</summary><p>Adianta, com outro vidro. Sem sol direto não tem mancha no chão, mas o opalescente segura a claridade e fica aceso o dia todo. No simulador, escolha “Sul” e veja a diferença.</p></details>
+    <details><summary>Pode pegar chuva?</summary><p>Pode. A massa fecha o vão entre o vidro e o chumbo. Em fachada muito exposta, o vitral vai atrás de um vidro liso de proteção.</p></details>
+    <details><summary>E em porta, é seguro?</summary><p>Em porta e perto do chão, o painel é instalado junto de um vidro de segurança. Assim, uma batida não cai direto no vitral.</p></details>
+    <details><summary>Como limpa?</summary><p>Pano macio, quase seco. Nada de esponja áspera nem de produto ácido: eles atacam o chumbo e a pintura.</p></details>
+  </div>
+</section>
+</main>
+
+<footer id="rodape" data-cena="letras">
+  <h2 class="so-leitor">Réstia</h2>
+  <p class="def"><b>réstia</b> <i>s.f.</i> faixa de luz que entra por uma abertura estreita.</p>
+  <div class="base"><a class="bt ouro" href="#janela">Montar minha janela</a><p>Ateliê fictício, site-conceito da <a href="https://instagram.com/gudev.ofc" target="_blank" rel="noopener">GuDev</a>. O WhatsApp daqui é o da GuDev. Modelos, texturas e paisagem: Poly Haven (CC0).</p></div>
+</footer>
+<noscript><style>#folhas{display:none}</style></noscript>
+<script src="dados/desenhos.js" defer></script>
+<script src="src/motor.js" defer></script>
+<script src="src/site.js" defer></script>
+</body>
+</html>
