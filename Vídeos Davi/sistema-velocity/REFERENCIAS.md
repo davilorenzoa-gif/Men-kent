@@ -7,6 +7,7 @@ Vídeo novo que ele mandar: medir (`estudar.py`: cortes, batida, transição, co
 | Referência | O que ela ensina | Estudo e código | Opinião do Davi |
 |---|---|---|---|
 | **@marcin_future (Clark, refrão)** | falas com letra acesa em volta do rosto, frase em brasa, derretimento por luminância, um plano por batida, segunda volta do refrão com arco-íris radial, escudo 3D no fim | `../2027-01-clark-igual-a-referencia/` (41,1 s, quadrado, 60 q/s) | **RÉGUA DO GOSTO (01/01/2027):** "esse é meu gosto de edits, esse tipo de edição é o que eu acho boa". Ler antes de todo edit: `../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md` |
+| **@marcin_future 7720005168363883796 (refrão, 36,2 a 48,3 s)** | **modelo de refrão completo:** 8 trocas diferentes a cada 0,75 s que rodam 2 vezes, a 2ª com franja de arco-íris; alterna claro e escuro em toda batida | `../2027-01-kal-el-krypton/` (`projeto/ref5.py`, tabela no README) |
 | **@marcin_future, 8 vídeos medidos (02/01/2027)** | **TRANSIÇÃO:** dura 0,3 a 0,6 s, borrada dos dois lados, e cada corte tem um gesto próprio. Lista e números em "As passagens do Marcin", abaixo | `../2027-01-kal-el-krypton/` (v2) | "é assim que quero as transições, efeitos e etc" |
 | Homem de Ferro, "Back in Black" | quadro branco, janelas, letra na voz | `../2026-12-homem-de-ferro-back-in-black/` | aprovou: "toda edição siga esse padrão" |
 | Sentry, "It Shines" | ver README da pasta | `../2026-12-sentry-it-shines/` | "Ótimo, mantém assim" |

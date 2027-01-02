@@ -98,6 +98,7 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
   - Segundo refrão costuma ser o primeiro com atraso fixo: achar o atraso e reaproveitar.
   - Campo de cor separado por camada deixa contorno em volta da pessoa quando a máscara não casa: nesse caso, um campo só.
 
+- **Kal-El v5, copiar UM vídeo (02/01/2027):** quatro versões misturando ideias de 8 vídeos do mesmo autor ficaram "sem algo". O que faltava era a ordem dele: claro, escuro, ouro, escuro, apaga, clarão. Escolher um vídeo só, achar o ciclo, mapear corte com batida, manter as trocas na velocidade real (só o miolo estica) e pôr em cada posição uma cena com a mesma luz e o mesmo enquadramento. Conferir com a tira dele em cima da nossa (`par.py`). Se o recorte de um plano mudar, apagar os quadros interpolados antigos dele.
 - **Kal-El v4, segundo bumbo (02/01/2027):** medir só as batidas da grade esconde golpes. Nessa música, depois de cada bumbo vem outro ~0,20 s depois. Olhar o grave (40 a 130 Hz) a cada 30 ms depois de cada batida antes de dizer que o meio do plano é vazio. Nele, um empurrão curto com um tranco de giro, sem corte.
 - **Negativo de cena clara vira preto:** na tela partida, usar a cena nova na metade, não o negativo da velha.
 - **Kal-El v3, batida perdida (02/01/2027):** a v2 tinha 14 gestos diferentes, cortes também no chimbal, luz pulsando e solavanco no meio do plano. Com tudo mexendo o tempo todo (90% dos quadros), nenhuma batida aparece. Menos gestos, só golpe forte e meio do plano calmo. "Mais movimento" não é mais efeito: é a curva da troca.

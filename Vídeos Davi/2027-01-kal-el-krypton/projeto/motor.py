@@ -26,6 +26,7 @@ G={'varreE':(-1.15,.10,-9,-12,.10,.12),'varreE2':(-1.2,-.12,8,12,.12,.15),'varre
 'mergulho':(0,0,16,20,1.25,-.50),'mergulho2':(.10,0,-18,-22,1.15,-.45),'giro':(0,0,62,88,.30,.22),'giro-':(0,0,-58,-95,.20,.22),'giro-2':(0,0,-85,-62,.35,.30),
 'luz':(.25,0,-12,-14,.55,-.30),'partida':(.12,0,9,-11,.55,.45),'blocos':(.18,0,-6,10,.30,.30),'palma':(0,0,10,12,1.45,.22),'corpo':(0,0,-8,-10,.15,.25),
 'anel':(0,0,7,-16,.35,.55),'vermelho':(0,0,0,-10,.16,.0),'cilindro':(0,0,0,0,.0,.12),'derrete':(0,0,0,5,.10,.10),'recorte':(0,0,-7,0,1.25,.0),'apaga':(0,0,0,0,0,0)}
+G['sinal']=(0,0,0,0,0,0)
 TO,TI=.30,.52
 VAI=lambda x:np.clip(x,0,1)**3.0; VEM=lambda x:np.clip(1-x,0,1)**4.0
 def cam(s,t):
@@ -54,7 +55,8 @@ _sm=lambda x:x*x*(3-2*x)
 SEG={k(n)+.20:(f,g) for n,f,g in((2,.7,1),(4,.8,-1),(6,.8,1),(8,.7,-1),(10,1,1),(12,1,-1))}   # o segundo bumbo, medido
 _cv={}
 def gesto(s,t):
-    if s['i']<3 or s['n']=='nome': return gesto_calmo(s,t)
+    if s['i']>=3 and s['n']!='nome': import ref5; return ref5.gesto(s,t)
+    return gesto_calmo(s,t)
     if s['n'] not in _cv: _cv[s['n']]=_curva(s)
     c=_cv[s['n']]; x=t-s['t0']; dx,dy,ro,z=[float(np.interp(x,c[0],v)) for v in c[1:]]
     if s['sai']=='recorte': e=float(VAI((t-s['t1']+TO)/TO)); z+=1.25*e; ro-=7*e
@@ -266,7 +268,7 @@ def blocos(o,o2,t,tc):                         # quebra em blocos com barras cla
         o[y:y+h,X0:X1]=v
     k_=int(12*R*x)+1; o[...,0]=np.roll(o[...,0],k_,1); o[...,2]=np.roll(o[...,2],-k_,1); return o
 # tarja do Marcin, medida: so no chicote lateral; 1 3 5 8 10 12 14 15% ate o corte, 14 12 9 6 4 1 depois
-TAC=[(k(3),.15,-1.7),(k(10),.15,1.7),(k(14),.15,-1.7)]; TAP=PC([-.45,-.35,-.25,-.15,-.05,0,.06,.16,.26,.36,.45],[0,.10,.34,.66,.93,1,.97,.74,.36,.07,0])
+TAC=[(k(2),.15,1.7),(k(10),.15,1.7)]; TAP=PC([-.45,-.35,-.25,-.15,-.05,0,.06,.16,.26,.36,.45],[0,.10,.34,.66,.93,1,.97,.74,.36,.07,0])
 TAR=[(I0+.3,12.3,.085,-1.6,1.6)]                  # a da fala, que ele aprovou
 def _faixa(o,al,an,v,c):
     d1=yy-(al+an*(xx-_c)); d2=(W-al+an*(xx-_c)*.8)-yy; d=np.minimum(d1,d2); m=np.clip(d/(2.5*R)+.5,0,1); bo=np.exp(-(d/(3*R))**2)+.35*np.exp(-np.abs(d)/(12*R))
@@ -281,7 +283,9 @@ def tarjas(o,t):
     return o
 PULSO={}
 def quadro(n):
-    t=n/FPS; s=qual(t); i=s['i']; prox=S[i+1] if i+1<len(S) else None; ant=S[i-1] if i else None; o=None; sai=s['sai']; ent=ant['sai'] if ant else ''
+    t=n/FPS; s=qual(t); i=s['i']
+    if i>=3: import ref5; return ref5.quadro(n,t,s)
+    prox=S[i+1] if i+1<len(S) else None; ant=S[i-1] if i else None; o=None; sai=s['sai']; ent=ant['sai'] if ant else ''
     dt0=t-s['t0']; dt1=s['t1']-t
     if sai=='derrete' and dt1<.34: o=derrete(s,prox,t,s['t1'])
     elif ent=='derrete' and dt0<.16: o=derrete(ant,s,t,s['t0'])

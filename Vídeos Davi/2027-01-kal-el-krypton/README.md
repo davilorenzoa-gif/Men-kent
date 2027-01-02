@@ -17,7 +17,25 @@ Base: a régua do Clark (`../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md
 | 14,4 a 29,1 s | 18 planos: olho, redemoinho, celeiro, raio, decolagem, mãe, nuvem, espaço, Terra, radar, queda, avião, porta, mão, cristal |
 | 29,1 a 30,7 s | preto, só o nome aceso |
 
-## v4 (mesmo dia, versão principal)
+## v5 (02/01/2027, versão principal)
+O Davi achou a v4 "melhorzinho... tá faltando algo... não tá muito envolvente" e deu o caminho: "pega um vídeo ali, escolhe um com as batidas, vê as transições, as batidas e faz igual". Referência única: **@marcin_future 7720005168363883796, 36,2 a 48,3 s**. Cada plano dele dura 0,75 s e cada um nosso 0,9165 s: as trocas correm na velocidade real dele e só o miolo calmo do plano estica. São 8 trocas que rodam 2 vezes; na 2ª, cenas novas e franja de arco-íris. Até 14,38 s idêntico à v4.
+
+| Batida (1ª / 2ª volta) | Troca copiada | Cena nossa |
+|---|---|---|
+| k0 / k8 | branco com tarja curva, cinza até a cor voltar / linhas de falha e blocos | voo no branco / voo na nuvem, com KAL-EL atrás |
+| k0,5 / k8,5 | cortina de cima pra baixo com laterais curvas, laranja | porta do avião / celeiro |
+| k1 / k9 | zoom com giro para cena escura | retrato / ele se vira |
+| k2 / k10 | tarja e chicote empurrando da esquerda, ouro que estoura 0,4 s depois | raio / rosto nas nuvens |
+| k3 / k11 | tela partida: 2 quadros em negativo azul em cima, 3 em negativo branco embaixo; rosto cresce no escuro | espaço / olho |
+| k4 / k12 | fusão desfocada com empurrão | cristal / punho |
+| k4,5 / k12,5 | apaga em lente, clarão com riscos verticais e prisma | nuvem / mergulho |
+| k5 / k13 | borrão radial | pés no chão dourado / mão |
+| k6 / k14 | estouro dourado, reflexo espelhado que troca de lado e vira P&B | avião / mãe |
+| k7 / k15 | borrão radial P&B para o escuro, linhas de falha | Terra / rosto, depois o nome |
+
+Código do refrão: `projeto/ref5.py` (o `motor.py` segue com o início). Conferência: `par.py saida.jpg 0 .5 1 2` monta a tira dele em cima e a nossa embaixo no mesmo quadro. Medido: 1842 quadros, 30,70 s, mudança máxima a até 80 ms da batida (mediana 17 ms). Som não ouvido pelo Claude.
+
+## v4 (mesmo dia)
 Resposta ao "tá chegando lá": cada troca do refrão mistura movimentos (tabela `SAI` no `motor.py`: zoom, lateral, vertical, giro), a tarja só aparece em 3 chicotes (17,15, 23,57 e 27,23 s) e fecha no corte, e o segundo bumbo (`SEG`) ganhou um empurrão. Tela partida sem metade preta. Até 14,3 s idêntico à v3.
 
 ## v3 (mesmo dia)

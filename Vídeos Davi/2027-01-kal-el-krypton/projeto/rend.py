@@ -6,7 +6,7 @@ def parte(j):
     for n in range(n0,n1): p.stdin.write(quadro(n).tobytes())
     p.stdin.close(); assert p.wait()==0; return k
 if __name__=='__main__':
-    o=a[0]; n0,n1=(int(a[1]),int(a[2])) if len(a)>2 else (0,N); T=60; J=[(i,x,min(x+T,n1),o) for i,x in enumerate(range(n0,n1,T))]
+    o=os.path.abspath(a[0]); n0,n1=(int(a[1]),int(a[2])) if len(a)>2 else (0,N); T=60; J=[(i,x,min(x+T,n1),o) for i,x in enumerate(range(n0,n1,T))]
     with Pool(4) as p:
         for k in p.imap_unordered(parte,J): print(k,end=' ',flush=True)
     open(o+'.txt','w').write(''.join(f"file '{o}.{i:03d}.mp4'\n" for i,*_ in J))
