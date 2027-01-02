@@ -35,3 +35,13 @@ Pedido do Davi depois da v1 do Kal-El: "tem que dar mais movimento no edit, tá 
 - **Tarjas tortas:** barras pretas com fio vermelho entram, mudam de inclinação e saem durante 2 ou 3 planos.
 - **Luz:** a exposição pulsa dentro do plano (claro e escuro a cada ~0,2 s).
 - **Fio de luz** que contorna a pessoa, passando por trás dela.
+
+### O método dele, medido quadro a quadro (02/01/2027, é o que vale)
+O Davi pediu de novo: "só tem que acertar nas transições e batidas, vê de novo como o marcin faz". Câmera medida por fluxo óptico em 22 trocas (`curva.py`) e troca contra batida (`sinc.py`), os dois em `../2027-01-kal-el-krypton/projeto/`.
+1. **Cada troca cai num golpe forte** da música (71 a 88% a menos de 50 ms, mediana 0). Medir a força de cada golpe antes (`forca.py`): chimbal não conta.
+2. **Um gesto por troca, no mesmo sentido dos dois lados.** Aproxima até o corte e a cena nova continua aproximando (ou as duas afastam, ou as duas correm para o mesmo lado). Nunca inverte.
+3. **Zoom por quadro (60 q/s):** meio do plano 0,7 a 1%; antes do corte, a 15/11/7/5/3 quadros: 1,3 / 1,8 / 2,9 / 3,9 / 5,4%; depois, a 1/3/5/7/11/15: 7 / 4,5 / 3 / 2,4 / 1,5 / 1%. É uma hipérbole.
+4. **Chicote:** 0,7 / 2,3 / 5,2 / 7,6% da tela por quadro antes (15/11/7/5); some em uns 12 quadros depois.
+5. **Nada bate no meio do plano.** Movimento 2 a 5 no meio contra 60 a 190 na troca: o contraste é que faz a batida.
+6. **Luz:** sobe um pouco antes, estoura no corte e cai em ~0,2 s. Um clarão por golpe.
+7. **Efeito especial** (íris, tela partida, lavagem vermelha, blocos) só a cada 4 ou 5 trocas. O resto é zoom ou chicote puro.

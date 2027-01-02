@@ -17,7 +17,10 @@ Base: a régua do Clark (`../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md
 | 14,4 a 29,1 s | 18 planos: olho, redemoinho, celeiro, raio, decolagem, mãe, nuvem, espaço, Terra, radar, queda, avião, porta, mão, cristal |
 | 29,1 a 30,7 s | preto, só o nome aceso |
 
-## v2 (mesmo dia, versão principal)
+## v3 (mesmo dia, versão principal)
+O Davi aprovou o início ("o início está legal") e pediu de novo as transições e batidas como o Marcin. Até 14,4 s nada mudou. O refrão tem 16 planos, um por golpe forte (a cada 0,9165 s), com a curva de câmera dele (`_curva` no `motor.py`). Especiais só em 5 pontos: íris do drop, silhueta da mãe, anel de luz, tela partida e fecho no ponto de luz. A música bate duas vezes em 28,2 e 28,4 s: é o único golpe no meio de um plano. Saíram raio, radar, tubo, blocos e luz pulsando.
+
+## v2 (mesmo dia)
 O Davi achou a v1 com "transições meio secas" e mandou ver os vídeos do @marcin_future. Estudo em `../sistema-velocity/REFERENCIAS.md`. Mesmas cenas e música, com menos planos curtos (20 viraram 18 depois do drop) e todas as passagens refeitas:
 - fala lavada de vermelho → branco → íris abre no voo com KAL-EL gigante;
 - mergulho no Clark → olho → giro → redemoinho → chicote ondulado → celeiro → clarão → raio → decolagem;

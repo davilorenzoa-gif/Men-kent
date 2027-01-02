@@ -20,7 +20,7 @@ def src(s,t,mate=False):
 SS={s['n']:s for s in S}
 for s in S:
     c=np.array(s['cam'],float); s['pc']=PC(c[:,0],c[:,1:]) ; s['x0']=faixa(s)[0]
-FORTE={0:1,2:.5,3:.3,4:.75,6:.6,7:.45,8:.5,9:.45,10:.4,11:.55,13:.9,15:.7}
+FORTE={0:1,4:.7,9:.6,13:.8,15:.5,15.25:.9}
 # gesto: (dx,dy em telas | giro saida, giro entrada em graus | zoom saida, zoom entrada em ln). A imagem corre para dx,dy e a nova chega no mesmo embalo
 G={'varreE':(-1.15,.10,-9,-12,.10,.12),'varreE2':(-1.2,-.12,8,12,.12,.15),'varreD':(1.15,.14,10,16,.10,.12),'varreC':(.06,-1.1,-6,-8,.15,.10),'varreC2':(-.05,1.15,7,9,.10,.12),
 'mergulho':(0,0,16,20,1.25,-.50),'mergulho2':(.10,0,-18,-22,1.15,-.45),'giro':(0,0,62,88,.30,.22),'giro-':(0,0,-58,-95,.20,.22),'giro-2':(0,0,-85,-62,.35,.30),
@@ -29,10 +29,35 @@ G={'varreE':(-1.15,.10,-9,-12,.10,.12),'varreE2':(-1.2,-.12,8,12,.12,.15),'varre
 TO,TI=.30,.52
 VAI=lambda x:np.clip(x,0,1)**3.0; VEM=lambda x:np.clip(1-x,0,1)**4.0
 def cam(s,t):
-    u=(t-s['t0'])/s['d']; cx,cy,z=s['pc'](np.clip(u,0,1)); roll=(3.2 if s['i']%2 else -3.2)*(1-2*np.clip(u,0,1))
-    if s['n'] in('grua','fala','dor'): roll*=.9
+    u=(t-s['t0'])/s['d']; cx,cy,z=s['pc'](np.clip(u,0,1)); roll=(2.2 if s['i']%2 else -2.2)*(1-2*np.clip(u,0,1))
+    if s['n'] in('grua','fala','dor'): roll*=1.31
     return cx,cy,z,roll
-def gesto(s,t):                                # movimento de tela por cima da camera: entra embalado, assenta, sai embalado
+# ---- metodo do Marcin (medido quadro a quadro): cada troca tem UM gesto; ele acelera ate o corte e a cena nova segue no MESMO sentido, freando
+# velocidade por quadro de 1/60 s. zoom em ln, deslocamento em telas, giro em graus
+DER=.0042                                       # deriva do meio do plano
+SAI={'Z+':(1,0,0,0),'palma':(1.25,0,0,0),'Z-':(-1,0,0,0),'D':(.25,1,.08,0),'E':(.25,-1,-.08,0),'C':(.25,.05,1,0),'G':(.35,0,0,1),'partida':(.8,0,0,0),'anel':(.55,0,0,0),'recorte':(0,0,0,0),'apaga':(0,0,0,0),'vermelho':(0,0,0,0)}
+ZO=lambda j:.105/(1+j/3)*np.clip(1-j/24,0,1); ZI=lambda j:.085/(1+j/3)*np.clip(1-j/30,0,1)
+DO=lambda j:.155*np.clip(1-j/17,0,1)**2.6;     DI=lambda j:.135*np.exp(-j/4.2)*np.clip(1-j/26,0,1)
+RO=lambda j:17*np.clip(1-j/14,0,1)**2.4;       RI=lambda j:15*np.exp(-j/3.8)*np.clip(1-j/26,0,1)
+def _curva(s):
+    n=int(s['d']*240)+1; x=np.arange(n)/4; f=s['d']*60-x; f=np.maximum(f,0); a=SAI[s['sai']]; b=SAI[S[s['i']-1]['sai']]; u=x/x[-1]
+    di=np.sign(b[0]) or np.sign(a[0]) or 1; do=np.sign(a[0]) or 1
+    if s['sai']=='recorte': do=1
+    vz=DER*(di*(1-_sm(u))+do*_sm(u))+b[0]*ZI(x)+a[0]*ZO(f)
+    c=lambda v:np.concatenate([[0],np.cumsum((v[1:]+v[:-1])/8)]); z=c(vz); m=(x>11)&(f>7); z-=z[m].min()
+    dx=c(b[1]*DI(x)); dy=c(b[2]*DI(x)); ro=c(b[3]*RI(x)); w=2*(b[3]!=0)
+    dx=dx-dx[-1]+c(a[1]*DO(f)); dy=dy-dy[-1]+c(a[2]*DO(f)); ro=ro-ro[-1]+c(a[3]*RO(f)); z=z+.62*(abs(dx)+abs(dy)); return x/60,dx,dy,ro,z
+_sm=lambda x:x*x*(3-2*x)
+_cv={}
+def gesto(s,t):
+    if s['i']<3 or s['n']=='nome': return gesto_calmo(s,t)
+    if s['n'] not in _cv: _cv[s['n']]=_curva(s)
+    c=_cv[s['n']]; x=t-s['t0']; dx,dy,ro,z=[float(np.interp(x,c[0],v)) for v in c[1:]]
+    if s['sai']=='recorte': e=float(VAI((t-s['t1']+TO)/TO)); z+=1.25*e; ro-=7*e
+    if s['n']=='cristal':                       # unico golpe no meio de um plano: a musica bate duas vezes ali
+        y=t-k(15.25); z+=.16*float(sm((y+.03)/.045))*np.exp(-max(0,y)/.16) if y>-.03 else 0
+    return dx,dy,ro,z
+def gesto_calmo(s,t):                                # movimento de tela por cima da camera: entra embalado, assenta, sai embalado
     i=s['i']; dx=dy=ro=zl=0.
     if s['sai'] in G:
         g=G[s['sai']]; to=min(TO,s['d']*.62); e=float(VAI((t-s['t1']+to)/to)); dx+=g[0]*e; dy+=g[1]*e; ro+=g[2]*e; zl+=g[4]*e
@@ -166,13 +191,14 @@ def L_nome(t,s):
     return o
 def _desl(o,dx,dy): return cv2.warpAffine(f32(o),f32([[1,0,dx],[0,1,dy]]),(W,W),flags=1,borderMode=cv2.BORDER_CONSTANT)
 # ---------- montagem ----------
+VARRE=('varreE','D','E','C')
 def onda(o,s,t):                               # a imagem ondula enquanto corre
     i=s['i']; v=0
-    if s['sai'].startswith('varre'): v=max(v,float(VAI((t-s['t1']+TO)/TO)))
-    if i and S[i-1]['sai'].startswith('varre'): v=max(v,float(VEM((t-s['t0'])/TI)))
+    if s['sai'] in VARRE: v=max(v,float(VAI((t-s['t1']+TO)/TO)))
+    if i and S[i-1]['sai'] in VARRE: v=max(v,float(VEM((t-s['t0'])/TI)))
     if v<.03: return o
-    h=(S[i-1]['sai'] if t-s['t0']<s['t1']-t and i else s['sai']); am=46*R*v
-    if h[5]=='C': return cv2.remap(o,f32(xx+am*np.sin(yy/W*7+t*20)),yy,1,borderMode=cv2.BORDER_REFLECT_101)
+    h=(S[i-1]['sai'] if t-s['t0']<s['t1']-t and i else s['sai']); am=(46 if h[0]=='v' else 20)*R*v
+    if h=='C': return cv2.remap(o,f32(xx+am*np.sin(yy/W*7+t*20)),yy,1,borderMode=cv2.BORDER_REFLECT_101)
     return cv2.remap(o,xx,f32(yy+am*np.sin(xx/W*7+t*20)),1,borderMode=cv2.BORDER_REFLECT_101)
 def risco(o,t,s):                              # fio de luz que contorna o Clark por tras
     x=(t-s['t0']-.10)/.62
@@ -231,17 +257,17 @@ def blocos(o,o2,t,tc):                         # quebra em blocos com barras cla
         o[y:y+h,X0:X1]=v
     k_=int(12*R*x)+1; o[...,0]=np.roll(o[...,0],k_,1); o[...,2]=np.roll(o[...,2],-k_,1); return o
 # tarjas tortas de borda vermelha: (abre, fecha, altura, inclinacao ini, fim)
-TAR=[(k(4.5)-.05,k(7)-.30,.115,-3.4,3.2),(k(9)+.10,k(10)-.34,.10,3,-3.4),(k(10)+.30,k(11)+.25,.12,-3.5,2.5),(k(12.5)+.05,k(14)+.35,.10,3.2,-3.0),(I0+.3,12.3,.085,-1.6,1.6)]
+TAR=[(k(5)+.02,k(6)+.50,.115,-3.2,2.6),(k(9)+.10,k(11)-.10,.11,3,-3.0),(k(13)+.12,k(14)+.45,.10,-3,2.6),(I0+.3,12.3,.085,-1.6,1.6)]
 def tarjas(o,t):
     for a,b,h,i0,i1 in TAR:
         if a<t<b+.3:
             v=float(sm((t-a)/.34)*(1-sm((t-b)/.30))); p=(t-a)/(b-a); an=np.tan(np.deg2rad(i0+(i1-i0)*float(sm(p)))); bt=0
             for kk in range(4,16): 
-                x=t-k(kk); bt+=.018*np.exp(-x/.1) if 0<=x<.5 else 0
+                x=t-k(kk); bt+=.012*np.exp(-x/.1) if 0<=x<.5 else 0
             al=(h*v+bt*v-(1-v)*.05)*W; d1=yy-(al+an*(xx-_c)); d2=(W-al+an*(xx-_c)*.8)-yy; d=np.minimum(d1,d2); m=np.clip(d/(2.5*R)+.5,0,1); calma=b<14
             bo=np.exp(-(d/(4*R))**2)+.45*np.exp(-np.abs(d)/(15*R)); o=o*m[...,None]+(bo*v)[...,None]*(f32([60,110,190])*.35 if calma else f32([35,15,235]))
     return o
-PULSO={'queda':1,'jato':1,'mao':.8,'rosto':.55,'nuvem':.5,'celeiro':.6}
+PULSO={}
 def quadro(n):
     t=n/FPS; s=qual(t); i=s['i']; prox=S[i+1] if i+1<len(S) else None; ant=S[i-1] if i else None; o=None; sai=s['sai']; ent=ant['sai'] if ant else ''
     dt0=t-s['t0']; dt1=s['t1']-t
@@ -252,9 +278,10 @@ def quadro(n):
     if o is None: o=tela(s,t)
     if s['n']!='nome':
         am=0; ex=0
-        for kk in [q/2 for q in range(0,32)]:
-            f=FORTE.get(kk,.22 if kk%1==0 else .15); x=t-k(kk)
-            if x>=-1e-6: am+=f*np.exp(-x/.13); ex+=(.24+.36*f)*np.exp(-x/.055)*(1 if kk%1==0 else .55)
+        for kk in list(range(16))+[15.25]:
+            f=FORTE.get(kk,.34); x=t-k(kk)
+            if x>=-1e-6: am+=f*np.exp(-x/.12); ex+=(.62+.25*f)*np.exp(-x/.10)
+            elif x>-.10: ex+=.30*(1+x/.10)**2; am+=.22*(1+x/.10)**2
         if s['n'] in PULSO:                       # luz que pulsa dentro do plano
             f=np.cos((t-k(0))/.2291*2*np.pi)*.5+.5; w=PULSO[s['n']]*float(sm((dt0-.12)/.15)*sm((dt1-.05)/.12)); o=o*(1+w*(-.42+.62*f**1.4))
         if sai=='recorte' and dt1<.62:            # a silhueta da mae vira janela para o ceu do filho e a camera entra nela
@@ -262,6 +289,7 @@ def quadro(n):
             tb=prox['t0']+1e-4; f=cor(plano(prox,tb),prox['cor'])*(.58+.30*sm((x-.6)/.4)); bo=np.clip(cv2.GaussianBlur(f32(m),(0,0),9*R)*(1-m)*2.2,0,1)*(1-x*.6)
             o=o*(1-m[...,None])+f*m[...,None]+bo[...,None]*f32([255,190,120])*.7
         if s['t0']>14: o=arco(o,am)
+        if s['t0']>14: cl=float((np.minimum(o[::8,::8],255)@LUM).mean())/255; ex*=float(np.clip(1.35-1.5*cl,.28,1))   # cena clara leva menos clarao
         for z in range(13):
             x=t-(.68+.9165*z-A)
             if 0<=x<.6: ex+=.13*np.exp(-x/.12)
@@ -283,7 +311,7 @@ def quadro(n):
             if abs(x)<.067: o=o+np.exp(-(ln/(3*R))**2)[...,None]*f32([40,30,240])
         if sai=='blocos' and dt1<.15: o=blocos(o,tela(prox,s['t1']),t,s['t1'])
         if ent=='blocos' and dt0<.15: o=blocos(o,tela(ant,s['t0']-1e-4),t,s['t0'])
-        if s['n']=='rosto' and abs(t-k(13)-.008)<.018: l=255-np.clip(o@LUM,0,255); o=l[...,None]*f32([1.1,.6,.35])
+        if s['n']=='cristal' and abs(t-k(15.25)-.008)<.018: l=255-np.clip(o@LUM,0,255); o=l[...,None]*f32([1.1,.6,.35])
         if s['n']=='dor': o=o*sm(t/.68+.02)
         o=tarjas(o,t)
         if sai=='apaga' and dt1<.20:              # fecha em lente ate virar um ponto de luz
