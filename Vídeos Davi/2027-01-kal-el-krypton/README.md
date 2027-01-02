@@ -1,0 +1,26 @@
+# Edit Kal-El de Krypton (02/01/2027)
+Edit 1:1 (1080×1080, 60 q/s, 30,7 s) da cena do primeiro voo (Smallville 4x01). Pedido do Davi: "uma edição dessa cena, com essa música de referência e com esses vídeos... naquele estilo que eu falei que era o meu padrão... tente usar efeitos legais, rotações e batidas maneiras". **Pessoal, não é GuDev, nunca case.** Série e música são de terceiros: aqui só código, nenhuma mídia. Nada de anúncio pago.
+
+Base: a régua do Clark (`../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md`). Herda o jeito, não as cenas nem a ordem.
+
+## Fontes (fora do repo)
+- O vídeo que ele mandou é um edit do TikTok @aex.void (`/video/7710674593572261141`), em 576p com marca. Do original (1080p) saiu **só o áudio**, inteiro e sem emenda.
+- Imagem: clipe oficial da DC "Smallville - First Flight" (YouTube `IRbk8D3BEaM`, 1920×1080, 23,98 q/s). Desta vez o `yt-dlp` baixou do YouTube daqui; os outros três links pediram login.
+
+## Estrutura
+| Tempo | O que acontece |
+|---|---|
+| 0 a 4,3 s | Clark com a dor, nasce do preto; "CLARK KENT" aceso se desfaz |
+| 4,3 a 10,8 s | um plano só: câmera desce do alto até o rosto contra o céu |
+| 10,8 a 14,4 s | a fala, com a boca casada (clipe = edit + 13,363 s); o mundo escurece e "I AM / KAL-EL / OF KRYPTON" acende em volta do rosto |
+| 14,4 s | negativo vermelho, clarão e o voo com KAL-EL gigante atrás dele |
+| 14,4 a 29,1 s | 20 planos: olho, redemoinho, decolagem, mãe, nuvem, espaço, Terra, radar, queda, avião, porta, mão, cristal |
+| 29,1 a 30,7 s | preto, só o nome aceso |
+
+Passagens: derretimento pela luz, giro em volta do centro (olho → redemoinho → pés; Terra → radar → queda), chicote com as duas cenas numa faixa só, mergulho, clarão do raio, corpo que cobre a câmera, fatias, palma que tampa a tela.
+
+## Código (`projeto/`)
+`roteiro.py` (linha do tempo, batidas, câmera, curva de velocidade) → `inter.py` (RIFE 4.9 em ONNX na CPU) → `mate.py` (recorte RVM de `voo` e `fala`) → `rend.py` (render + áudio em `-c:a copy`). `motor.py` tem câmera, passagens, cor, luz e letra. `folhas.py`: folha de quadros sem renderizar; `mede.py`: ritmo por plano. `R=0.5` faz rascunho; trocar os caminhos `B=`.
+
+## Medido
+Grade: bumbo em 14,42 s e a cada 0,9165 s; imagem 22 ms antes.

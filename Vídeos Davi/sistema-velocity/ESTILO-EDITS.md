@@ -57,3 +57,4 @@ Só entra o que ele disse. Data, frase e onde. Regra mais nova vence a mais velh
 - **Três Homens-Aranha (01/01/2027):** pediu "exatamente igual o da referência" (@parker.ap3). Entregue com as mesmas cenas; falta a opinião dele.
 
 - **Clark igual à referência (01/01/2027):** pediu "exatamente igual essa, procure não sacrificar a qualidade, batidas sincronizadas, mesma fonte". Perguntou 3 vezes pelo vídeo ("Cadê o vídeo?", "Quanto falta?"). **REGRA: montar o vídeo inteiro cedo, mandar um rascunho completo e só depois polir; nunca parar esperando ok no meio.**
+- **Kal-El de Krypton (02/01/2027):** pediu a cena do voo "naquele estilo... que era o meu padrão... daquele jeito ou parecido", com "efeitos legais, rotações e batidas maneiras". Ou seja: **rotação ele quer**, no clima do modelo do Clark. v1 entregue, falta a opinião dele.

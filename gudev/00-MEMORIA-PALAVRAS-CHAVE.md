@@ -1229,3 +1229,5 @@ Edit pessoal 1:1 (22 s, 1920×1080, 60 q/s) em `Vídeos Davi/2026-12-homem-de-fe
 - **Red Tile Soda, Cherry Float, Redtile, refrigerante de cereja, copo que se monta, fundo verde, chroma key, WebCodecs, MotionSites (01/01/2027):** o Davi colou o prompt e pediu "como está no motion". `sites/red-tile-soda/`, estudo fiel, nunca case. Celular: https://claude.ai/artifact/Nm5KCqkY7CXmmm5jPHD7Bj. Falta ver no celular.
 
 - **Nítido, gelo, gelo transparente, cubo transparente, cubo de vidro, Glasscube, design-world, refração, nome no gelo, bar (01/01/2027):** "tem um cubo lá transparente que eu achei legal". `sites/nitido/`, conceito, nunca case. Celular: https://claude.ai/artifact/MoTw9pS3VUSR1G7SuNGSRk. Falta ver no celular. Red Tile no mesmo dia: travava e o copo estava feio; os dois corrigidos.
+
+- **Kal-El, "I am Kal-El of Krypton", Smallville, primeiro voo, Crusade, aex.void, avião, cristal, rotação (02/01/2027):** edit pessoal 1:1 de 30,7 s em `Vídeos Davi/2027-01-kal-el-krypton/` (só código; mídia fora do repo), no estilo do modelo do Clark. Falta a opinião do Davi.

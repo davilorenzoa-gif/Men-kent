@@ -97,3 +97,11 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
   - Texto inclinado preso na cena: homografia rastreada em sequência. Fatias deslocadas (glitch): medir o deslocamento por linha.
   - Segundo refrão costuma ser o primeiro com atraso fixo: achar o atraso e reaproveitar.
   - Campo de cor separado por camada deixa contorno em volta da pessoa quando a máscara não casa: nesse caso, um campo só.
+
+- **Kal-El (02/01/2027):**
+  - **Vídeo que ele manda com marca do TikTok:** achar o original no perfil do autor e, para a imagem, o clipe limpo da cena. Casar a fala por correlação do som dá a sincronia da boca com um número só.
+  - **RIFE sem placa de vídeo:** `rife49_ensemble_True_scale_1_sim.onnx` (HF `yuvraj108c/rife-onnx`) no onnxruntime, ~1,7 s por quadro com 4 núcleos, contra ~16 s do binário Vulkan. Guardar por quadro da fonte + fração: mudar o tempo só refaz o que mudou.
+  - **Rascunho em meia resolução** (`R=0.5`): vídeo inteiro em ~35 s depois da interpolação. Acertar tudo nele e só então processar em 1080.
+  - Letra acesa some em céu estourado: escurecer o mundo atrás da pessoa pelo recorte enquanto ela fala.
+  - Giro sem borda espelhada: calcular o zoom que cobre a tela para aquele ângulo (|cos|+|sen|).
+  - Erro dentro de `Pool` com `SystemExit` trava o programa: usar `RuntimeError`.
