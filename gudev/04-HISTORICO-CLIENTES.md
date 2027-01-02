@@ -319,3 +319,5 @@ Não é cliente. `sites/natal/`: cada nota da música é um site nosso, que no f
 
 ## Réstia · ateliê de vitrais · conceito (01/01/2027) · nunca case
 `sites/restia/`. Marca fictícia, nicho escolhido pelo Claude. O motor (sala realista + luz que muda com a hora, o lado da casa e o produto) serve pra vidraçaria, esquadria, cortina, persiana e iluminação. O que pedir a um cliente real está no README.
+
+- **Quentura (02/01/2027):** demo de delivery, pizzaria fictícia. Conceito, nunca case. `sites/quentura/`.
