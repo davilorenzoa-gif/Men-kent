@@ -58,3 +58,33 @@ Nenhuma instrução escondida confirmada: os alertas da varredura eram testes ou
 1. Testar a `real-sound` no próximo vídeo?
 2. Incluir "categoria principal" e "site apontando pro Instagram" nos pontos do Radar? (é com o Gu, que cuida do Radar)
 3. Mudar o 1º contato pra depender menos de WhatsApp frio (visita, indicação, Instagram, tráfego)?
+
+---
+
+# Post "Top 20 Claude Skills" do Instagram (02/01/2027)
+
+O Davi mandou o print. Os repositórios originais foram localizados e baixados; li README e trechos das skills, **não o código inteiro**. Nada foi instalado e **nada foi testado na prática** (a execução não foi liberada na sessão). Antes de instalar qualquer uma, ler inteira.
+
+**Já temos 5 das 20:** Impeccable, Taste Skill, HyperFrames, Superpowers (as 2 partes úteis) e Anthropic (`frontend-design` + documentos pela conta). A UI UX Pro Max continua só como consulta (`03`).
+
+## O que vale
+| Skill | Veredito |
+|---|---|
+| **Impeccable** (`pbakaus/impeccable`) | **Atualizar.** A nossa é 4.8.0, a atual é 4.13.24. Arquivos novos: `critique-rubric`, `motion-reviewer`, `new-work-comp`, `new-work-world`. Copiar só a pasta da skill, sem o gancho do plugin |
+| **`grilling`** (`mattpocock/skills`, MIT) | Útil e curta: antes de construir, pergunta tudo em rodadas, já com resposta sugerida. Serve pra briefing de cliente, não pra site livre. O resto do pacote é engenharia |
+| **Cloudflare security-audit** (MIT) | Só quando site guardar dado de cliente (cartão fidelidade da Péçaí). Abre vários agentes; eles estimam 20 a 40 min num repo pequeno e US$ 17 a 51 num médio |
+
+## Fora da lista, apareceram na busca
+- **`JuneYaooo/rea-video`** (Apache 2.0): desmonta vídeo plano a plano (corte, câmera, luz, cor, legenda, som, batida) e diz se foi filmado, IA, 3D ou código. Roda sem chave. Candidata pro passo "medir a referência" dos edits; comparar com o nosso `estudar.py`. Instruções em chinês, baixa modelos de ~220 MB. A `reverse-any-video` que temos pede HyperFrames Pro (pago).
+- **`artemnovitckii/claude-animation-skills`** (MIT): 16 estilos de vídeo vertical em cima do HyperFrames. Interessam `ps2` (jogo antigo, "MISSION PASSED"), `sims`, `vox` (colagem de papel), `map-route` (rota até a loja) e `breakdown` (celular desmontando). Saem sem som. O `setup.sh` instala outro Chromium: aqui, adaptar pra usar o do ambiente.
+
+## O que não serve
+- **REA** (`morluto/rea`), **Understand Anything**, **Graphify**, **Archify**: pra entender ou desenhar programa grande. Nossos sites são pequenos e a memória já é o `00`.
+- **Ponytail** e **Karpathy**: mandam escrever o mínimo de código. Bom pra sistema, contra os nossos 3 WOWs. A do Karpathy é um arquivo de regras inspirado nele, não feito por ele, parado desde 04/2026.
+- **Everything Claude Code**: 330 skills + ganchos em toda sessão. Briga com as nossas.
+- **GStack**: os testes que o próprio autor publica mostram pouca ou nenhuma vantagem sobre o Claude puro na maioria dos comandos.
+- **Addy Osmani**: 26 skills de processo de time (spec, CI, deploy). Já temos o `20`.
+- **Caveman**: resposta curta já é regra no `CLAUDE.md`. O pacote completo põe um intermediário entre o Claude e a conta e manda estatística de uso por padrão.
+- **Agent Reach**: várias redes só funcionam com login da conta (risco de ban). TikTok só na versão paga deles; já temos HasData.
+- **Career Ops**: procurar emprego.
+- **Taste Skill nova (2.6)**: continua com o gancho que trava o fim da resposta. Ficamos na 2.5.0.

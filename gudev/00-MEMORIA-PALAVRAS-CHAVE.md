@@ -1236,3 +1236,5 @@ Edit pessoal 1:1 (22 s, 1920×1080, 60 q/s) em `Vídeos Davi/2026-12-homem-de-fe
 - **uberdesigner, uberdesingner, hot-slice, snoot, rotunda, biblioteca de templates, Studio (02/01/2027):** o Davi pediu os melhores grátis por nicho. Curadoria, preço e licença em `gudev/29-REFERENCIA-UBERDESIGNER.md`. Conector ficou com o login incompleto; nenhum prompt lido ainda.
 
 - **OpenJarvis, Jarvis, IA local, IA no PC, Ollama, Qwen, assistente pessoal (02/01/2027):** o Davi mandou só o link do GitHub. Lido, não instalado: não serve pro trabalho da GuDev. Veredito no fim do `gudev/23-O-QUE-SERVE-E-O-QUE-NAO-SERVE.md`.
+
+- **Top 20 Claude Skills, REA, rea-video, Ponytail, Matt Pocock, grilling, Everything Claude Code, Karpathy, Graphify, GStack, Caveman, Cloudflare Security Audit, Archify, Agent Reach, Addy Osmani, Career Ops, Understand Anything, claude-animation-skills, ps2 (02/01/2027):** o Davi mandou o print do post e pediu pra ver o que presta. Veredito no fim do `gudev/22-REVISAO-FIND-SKILLS.md`. Nada instalado nem testado. Esperando o ok dele: atualizar a Impeccable (4.8.0 → 4.13.24) e testar `rea-video` e `claude-animation-skills`.
