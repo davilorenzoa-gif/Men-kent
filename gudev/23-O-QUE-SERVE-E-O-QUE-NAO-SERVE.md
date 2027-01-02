@@ -54,3 +54,10 @@ Pedido do Davi: navegar, achar ferramenta nova, **testar na prática** em site e
 
 ## Segunda rodada (24/12/2026)
 Serve: `ouvir_video.sh` (transcreve vídeo), model-viewer (3D na mesa pela câmera), Tripo pra comida (verso inventado), Meu prato na mesa giratória. Não serve em site de cliente: `@imgly/background-removal` (licença). Tabela completa em `gudev/aprendizados/pesquisa-profunda-2026-12-24.md`.
+
+## OpenJarvis (02/01/2027): não serve pro trabalho da GuDev, só curiosidade
+Link que o Davi mandou: `github.com/open-jarvis/OpenJarvis` (Stanford, Apache 2.0). Lidos a documentação e trechos do código no commit `145b366`; **não instalado nem testado**.
+- **O que é:** assistente de IA que roda no próprio PC (Ollama + Qwen3.5), com chat, resumo do dia falado, pesquisa nos arquivos, tarefas agendadas e canais (WhatsApp, Telegram etc.). Não é skill nem MCP.
+- **Por que não:** modelo local é pequeno (PC sem placa com 16 GB usa o de 4B), bem abaixo do Claude pra código e design; a nuvem daqui é temporária, então teria que morar num PC ligado.
+- **Risco:** o canal de WhatsApp `whatsapp_baileys` é conexão não oficial (QR code): nunca no número comercial. `jarvis ask` aprova sozinho comandos no terminal.
+- **Se for testar no PC:** instalar com `--no-analytics`, usar `jarvis chat` (pergunta antes de cada comando), começar sem ligar conta nenhuma.
