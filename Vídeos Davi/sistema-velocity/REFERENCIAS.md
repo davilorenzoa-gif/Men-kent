@@ -7,6 +7,7 @@ Vídeo novo que ele mandar: medir (`estudar.py`: cortes, batida, transição, co
 | Referência | O que ela ensina | Estudo e código | Opinião do Davi |
 |---|---|---|---|
 | **@marcin_future (Clark, refrão)** | falas com letra acesa em volta do rosto, frase em brasa, derretimento por luminância, um plano por batida, segunda volta do refrão com arco-íris radial, escudo 3D no fim | `../2027-01-clark-igual-a-referencia/` (41,1 s, quadrado, 60 q/s) | **RÉGUA DO GOSTO (01/01/2027):** "esse é meu gosto de edits, esse tipo de edição é o que eu acho boa". Ler antes de todo edit: `../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md` |
+| **@marcin_future, 8 vídeos medidos (02/01/2027)** | **TRANSIÇÃO:** dura 0,3 a 0,6 s, borrada dos dois lados, e cada corte tem um gesto próprio. Lista e números em "As passagens do Marcin", abaixo | `../2027-01-kal-el-krypton/` (v2) | "é assim que quero as transições, efeitos e etc" |
 | Homem de Ferro, "Back in Black" | quadro branco, janelas, letra na voz | `../2026-12-homem-de-ferro-back-in-black/` | aprovou: "toda edição siga esse padrão" |
 | Sentry, "It Shines" | ver README da pasta | `../2026-12-sentry-it-shines/` | "Ótimo, mantém assim" |
 | Arthur Morgan | giro limpo, recorte com cor atrás, cenas sérias | `../2026-12-arthur-morgan/` | citou como modelo de transição |
@@ -24,3 +25,13 @@ Vídeo novo que ele mandar: medir (`estudar.py`: cortes, batida, transição, co
 O 7º vídeo de 31/12 foi a mesma do Homem de Ferro. Viradas e bpm acima são medidos por programa (aproximados).
 
 **Próximas:** ele vai mandar mais vídeos. Acrescentar aqui.
+
+## As passagens do Marcin (8 vídeos medidos em 02/01/2027)
+Pedido do Davi depois da v1 do Kal-El: "tem que dar mais movimento no edit, tá meio seco as transições". Vídeos: 7725916315709492488, 7721844775573310740, 7720005168363883796, 7719234518753758516, 7715919951055342854, 7715160297719467285, 7714409889141001493, 7708504001230212370 (`yt-dlp` baixa daqui; a conta inteira sai com `--flat-playlist`).
+
+- **Tempo:** a passagem começa 0,1 a 0,2 s antes do corte e a cena nova leva 0,2 a 0,35 s para assentar. No refrão, 32 a 50% dos quadros estão borrados e 61 a 79% têm movimento forte.
+- **Nunca para:** dentro do plano a câmera segue andando e inclinando.
+- **Gestos:** anel de luz que cresce, estoura no branco e abre a cena nova em íris redonda; lavagem vermelha até fechar; cena que enrola num tubo; tela partida por uma reta inclinada; chicote com a imagem ondulada; quebra em blocos com barras claras; negativo piscando (1 a 2 quadros); corpo que sobe na frente e vira a cena; quadrado branco estourado (1 a 2 quadros).
+- **Tarjas tortas:** barras pretas com fio vermelho entram, mudam de inclinação e saem durante 2 ou 3 planos.
+- **Luz:** a exposição pulsa dentro do plano (claro e escuro a cada ~0,2 s).
+- **Fio de luz** que contorna a pessoa, passando por trás dela.

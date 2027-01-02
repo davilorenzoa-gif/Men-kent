@@ -14,13 +14,21 @@ Base: a régua do Clark (`../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md
 | 4,3 a 10,8 s | um plano só: câmera desce do alto até o rosto contra o céu |
 | 10,8 a 14,4 s | a fala, com a boca casada (clipe = edit + 13,363 s); o mundo escurece e "I AM / KAL-EL / OF KRYPTON" acende em volta do rosto |
 | 14,4 s | negativo vermelho, clarão e o voo com KAL-EL gigante atrás dele |
-| 14,4 a 29,1 s | 20 planos: olho, redemoinho, decolagem, mãe, nuvem, espaço, Terra, radar, queda, avião, porta, mão, cristal |
+| 14,4 a 29,1 s | 18 planos: olho, redemoinho, celeiro, raio, decolagem, mãe, nuvem, espaço, Terra, radar, queda, avião, porta, mão, cristal |
 | 29,1 a 30,7 s | preto, só o nome aceso |
 
-Passagens: derretimento pela luz, giro em volta do centro (olho → redemoinho → pés; Terra → radar → queda), chicote com as duas cenas numa faixa só, mergulho, clarão do raio, corpo que cobre a câmera, fatias, palma que tampa a tela.
+## v2 (mesmo dia, versão principal)
+O Davi achou a v1 com "transições meio secas" e mandou ver os vídeos do @marcin_future. Estudo em `../sistema-velocity/REFERENCIAS.md`. Mesmas cenas e música, com menos planos curtos (20 viraram 18 depois do drop) e todas as passagens refeitas:
+- fala lavada de vermelho → branco → íris abre no voo com KAL-EL gigante;
+- mergulho no Clark → olho → giro → redemoinho → chicote ondulado → celeiro → clarão → raio → decolagem;
+- **a silhueta da mãe vira a janela para o céu onde o filho voa** e a câmera entra nela;
+- anel de luz → íris no espaço, com fio de luz passando por trás dele;
+- queda que **enrola num tubo** e desenrola no jato → tela partida na diagonal → porta → rosto;
+- quebra em blocos → mão → palma tampa a tela → cristal → fecha num ponto de luz, de onde nasce o nome.
+Por cima: tarjas tortas com fio vermelho, luz pulsando no plano e solavanco no bumbo também na parte calma.
 
 ## Código (`projeto/`)
-`roteiro.py` (linha do tempo, batidas, câmera, curva de velocidade) → `inter.py` (RIFE 4.9 em ONNX na CPU) → `mate.py` (recorte RVM de `voo` e `fala`) → `rend.py` (render + áudio em `-c:a copy`). `motor.py` tem câmera, passagens, cor, luz e letra. `folhas.py`: folha de quadros sem renderizar; `mede.py`: ritmo por plano. `R=0.5` faz rascunho; trocar os caminhos `B=`.
+`roteiro.py` (linha do tempo, batidas, câmera, curva de velocidade) → `inter.py` (RIFE 4.9 em ONNX na CPU) → `mate.py` (recorte RVM de `voo`, `fala`, `nuvem` e `espaco`) → `rend.py` (render + áudio em `-c:a copy`). `motor.py` tem câmera, passagens, cor, luz e letra. `folhas.py`: folha de quadros sem renderizar; `mede.py`: ritmo por plano. `R=0.5` faz rascunho; trocar os caminhos `B=`.
 
 ## Medido
 Grade: bumbo em 14,42 s e a cada 0,9165 s; imagem 22 ms antes.

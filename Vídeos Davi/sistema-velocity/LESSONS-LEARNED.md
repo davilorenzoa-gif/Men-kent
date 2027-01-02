@@ -98,6 +98,12 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
   - Segundo refrão costuma ser o primeiro com atraso fixo: achar o atraso e reaproveitar.
   - Campo de cor separado por camada deixa contorno em volta da pessoa quando a máscara não casa: nesse caso, um campo só.
 
+- **Kal-El v2, transição seca (02/01/2027):**
+  - A v1 tinha giro e chicote, mas a passagem era curta e a cena nova chegava quase parada. O que resolve é o embalo: sair acelerando (0,30 s, cúbica) e **chegar ainda correndo** (0,52 s, freando), no mesmo sentido, com obturador aberto (1,25).
+  - Movimento medido não prova transição boa: a v1 já media 20 contra 13 a 18 da referência. Olhar a tira de quadros dos dois lado a lado.
+  - Chicote espelha a borda e duplica o rosto quando freia: o deslocamento tem que acabar antes do giro e do zoom (expoente 1,7) e a entrada ganha zoom para cobrir.
+  - Recorte de corpo pequeno tirado de céu nublado fica com cara de adesivo. Melhor: usar a **silhueta escura** da cena como janela para a próxima e mergulhar nela.
+  - Um render antigo em segundo plano disputa a CPU e faz tudo parecer travado: parar antes de começar outro.
 - **Kal-El (02/01/2027):**
   - **Vídeo que ele manda com marca do TikTok:** achar o original no perfil do autor e, para a imagem, o clipe limpo da cena. Casar a fala por correlação do som dá a sincronia da boca com um número só.
   - **RIFE sem placa de vídeo:** `rife49_ensemble_True_scale_1_sim.onnx` (HF `yuvraj108c/rife-onnx`) no onnxruntime, ~1,7 s por quadro com 4 núcleos, contra ~16 s do binário Vulkan. Guardar por quadro da fonte + fração: mudar o tempo só refaz o que mudou.
