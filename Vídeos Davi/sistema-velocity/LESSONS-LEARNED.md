@@ -97,3 +97,21 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
   - Texto inclinado preso na cena: homografia rastreada em sequência. Fatias deslocadas (glitch): medir o deslocamento por linha.
   - Segundo refrão costuma ser o primeiro com atraso fixo: achar o atraso e reaproveitar.
   - Campo de cor separado por camada deixa contorno em volta da pessoa quando a máscara não casa: nesse caso, um campo só.
+
+- **Kal-El v5, copiar UM vídeo (02/01/2027):** quatro versões misturando ideias de 8 vídeos do mesmo autor ficaram "sem algo". O que faltava era a ordem dele: claro, escuro, ouro, escuro, apaga, clarão. Escolher um vídeo só, achar o ciclo, mapear corte com batida, manter as trocas na velocidade real (só o miolo estica) e pôr em cada posição uma cena com a mesma luz e o mesmo enquadramento. Conferir com a tira dele em cima da nossa (`par.py`). Se o recorte de um plano mudar, apagar os quadros interpolados antigos dele.
+- **Kal-El v4, segundo bumbo (02/01/2027):** medir só as batidas da grade esconde golpes. Nessa música, depois de cada bumbo vem outro ~0,20 s depois. Olhar o grave (40 a 130 Hz) a cada 30 ms depois de cada batida antes de dizer que o meio do plano é vazio. Nele, um empurrão curto com um tranco de giro, sem corte.
+- **Negativo de cena clara vira preto:** na tela partida, usar a cena nova na metade, não o negativo da velha.
+- **Kal-El v3, batida perdida (02/01/2027):** a v2 tinha 14 gestos diferentes, cortes também no chimbal, luz pulsando e solavanco no meio do plano. Com tudo mexendo o tempo todo (90% dos quadros), nenhuma batida aparece. Menos gestos, só golpe forte e meio do plano calmo. "Mais movimento" não é mais efeito: é a curva da troca.
+- **Kal-El v2, transição seca (02/01/2027):**
+  - A v1 tinha giro e chicote, mas a passagem era curta e a cena nova chegava quase parada. O que resolve é o embalo: sair acelerando (0,30 s, cúbica) e **chegar ainda correndo** (0,52 s, freando), no mesmo sentido, com obturador aberto (1,25).
+  - Movimento medido não prova transição boa: a v1 já media 20 contra 13 a 18 da referência. Olhar a tira de quadros dos dois lado a lado.
+  - Chicote espelha a borda e duplica o rosto quando freia: o deslocamento tem que acabar antes do giro e do zoom (expoente 1,7) e a entrada ganha zoom para cobrir.
+  - Recorte de corpo pequeno tirado de céu nublado fica com cara de adesivo. Melhor: usar a **silhueta escura** da cena como janela para a próxima e mergulhar nela.
+  - Um render antigo em segundo plano disputa a CPU e faz tudo parecer travado: parar antes de começar outro.
+- **Kal-El (02/01/2027):**
+  - **Vídeo que ele manda com marca do TikTok:** achar o original no perfil do autor e, para a imagem, o clipe limpo da cena. Casar a fala por correlação do som dá a sincronia da boca com um número só.
+  - **RIFE sem placa de vídeo:** `rife49_ensemble_True_scale_1_sim.onnx` (HF `yuvraj108c/rife-onnx`) no onnxruntime, ~1,7 s por quadro com 4 núcleos, contra ~16 s do binário Vulkan. Guardar por quadro da fonte + fração: mudar o tempo só refaz o que mudou.
+  - **Rascunho em meia resolução** (`R=0.5`): vídeo inteiro em ~35 s depois da interpolação. Acertar tudo nele e só então processar em 1080.
+  - Letra acesa some em céu estourado: escurecer o mundo atrás da pessoa pelo recorte enquanto ela fala.
+  - Giro sem borda espelhada: calcular o zoom que cobre a tela para aquele ângulo (|cos|+|sen|).
+  - Erro dentro de `Pool` com `SystemExit` trava o programa: usar `RuntimeError`.
