@@ -98,6 +98,8 @@ As específicas de cada vídeo estão no README da pasta dele. Aqui só o que va
   - Segundo refrão costuma ser o primeiro com atraso fixo: achar o atraso e reaproveitar.
   - Campo de cor separado por camada deixa contorno em volta da pessoa quando a máscara não casa: nesse caso, um campo só.
 
+- **Kal-El v4, segundo bumbo (02/01/2027):** medir só as batidas da grade esconde golpes. Nessa música, depois de cada bumbo vem outro ~0,20 s depois. Olhar o grave (40 a 130 Hz) a cada 30 ms depois de cada batida antes de dizer que o meio do plano é vazio. Nele, um empurrão curto com um tranco de giro, sem corte.
+- **Negativo de cena clara vira preto:** na tela partida, usar a cena nova na metade, não o negativo da velha.
 - **Kal-El v3, batida perdida (02/01/2027):** a v2 tinha 14 gestos diferentes, cortes também no chimbal, luz pulsando e solavanco no meio do plano. Com tudo mexendo o tempo todo (90% dos quadros), nenhuma batida aparece. Menos gestos, só golpe forte e meio do plano calmo. "Mais movimento" não é mais efeito: é a curva da troca.
 - **Kal-El v2, transição seca (02/01/2027):**
   - A v1 tinha giro e chicote, mas a passagem era curta e a cena nova chegava quase parada. O que resolve é o embalo: sair acelerando (0,30 s, cúbica) e **chegar ainda correndo** (0,52 s, freando), no mesmo sentido, com obturador aberto (1,25).

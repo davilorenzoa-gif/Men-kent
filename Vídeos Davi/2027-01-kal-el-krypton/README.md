@@ -17,7 +17,10 @@ Base: a régua do Clark (`../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md
 | 14,4 a 29,1 s | 18 planos: olho, redemoinho, celeiro, raio, decolagem, mãe, nuvem, espaço, Terra, radar, queda, avião, porta, mão, cristal |
 | 29,1 a 30,7 s | preto, só o nome aceso |
 
-## v3 (mesmo dia, versão principal)
+## v4 (mesmo dia, versão principal)
+Resposta ao "tá chegando lá": cada troca do refrão mistura movimentos (tabela `SAI` no `motor.py`: zoom, lateral, vertical, giro), a tarja só aparece em 3 chicotes (17,15, 23,57 e 27,23 s) e fecha no corte, e o segundo bumbo (`SEG`) ganhou um empurrão. Tela partida sem metade preta. Até 14,3 s idêntico à v3.
+
+## v3 (mesmo dia)
 O Davi aprovou o início ("o início está legal") e pediu de novo as transições e batidas como o Marcin. Até 14,4 s nada mudou. O refrão tem 16 planos, um por golpe forte (a cada 0,9165 s), com a curva de câmera dele (`_curva` no `motor.py`). Especiais só em 5 pontos: íris do drop, silhueta da mãe, anel de luz, tela partida e fecho no ponto de luz. A música bate duas vezes em 28,2 e 28,4 s: é o único golpe no meio de um plano. Saíram raio, radar, tubo, blocos e luz pulsando.
 
 ## v2 (mesmo dia)

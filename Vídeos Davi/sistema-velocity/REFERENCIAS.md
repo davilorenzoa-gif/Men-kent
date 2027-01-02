@@ -45,3 +45,10 @@ O Davi pediu de novo: "só tem que acertar nas transições e batidas, vê de no
 5. **Nada bate no meio do plano.** Movimento 2 a 5 no meio contra 60 a 190 na troca: o contraste é que faz a batida.
 6. **Luz:** sobe um pouco antes, estoura no corte e cai em ~0,2 s. Um clarão por golpe.
 7. **Efeito especial** (íris, tela partida, lavagem vermelha, blocos) só a cada 4 ou 5 trocas. O resto é zoom ou chicote puro.
+
+### Tarja preta e mistura de movimentos (medido em 02/01/2027, `barras.py` e `trocas.py`)
+O Davi: "cuidado com essas bordas em preto, às vezes você tá errando a hora de colocar... tem cenas que elas melhor se encaixam" e "não colocar só um tipo de transição... mescla rotação com saindo de um lado, voltando do outro".
+- **A tarja pertence à troca, não ao plano.** Abre uns 0,4 s antes, chega ao máximo (12 a 16% da altura) **no quadro do corte** e some em ~0,35 s. A cada 0,05 s: 1 3 5 8 10 12 14 **15** 14 12 9 6 4 1. Nunca fica parada na tela nem atravessa dois planos.
+- **Onde:** quase sempre no chicote lateral, de vez em quando quando a cena nova sobe na frente. Uma a cada 4 ou 5 trocas, inclinação de 1 a 3°, fio vermelho fino na beirada.
+- **Mistura:** a cena sai por um lado girando e a nova entra pelo lado oposto ainda torta e termina o giro. Zoom + giro, lateral + giro, vertical + giro. O giro começa ~20 quadros antes, devagar, e a cena nova passa um pouco do ponto e volta. Giro sozinho, rápido e que para de uma vez fica "seco".
+- **Não repetir o mesmo par de movimentos** em duas trocas seguidas.
