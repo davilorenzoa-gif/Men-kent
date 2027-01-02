@@ -788,3 +788,5 @@ Regras: cada efeito preso a uma seção com `position: sticky` e progresso da ro
 **WOWs usados no Gás Nobre (24/12/2026):** letreiro de neon que ilumina a parede e reflete no chão molhado; tubo de vidro dobrado no fogo pela rolagem; nome do visitante em neon 3D que **vira um MP4 baixado do próprio site**. Código em `sites/gas-nobre/src/`.
 
 **WOWs usados no Rola-Bosta (25/12/2026):** bola que engole as letras do título e cresce com a rolagem; bicho que produz enquanto a pessoa segura o botão, com balança e física, e o peso vira pedido; planeta inteiro que floresce em onda.
+
+- **WOWs já usados, Quentura (02/01/2027):** câmera térmica que o dedo liga sobre a foto; plano sem corte da caixa até o bairro real e de volta; temperatura de chegada que muda a cor e a largura do número.

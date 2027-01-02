@@ -42,3 +42,6 @@ Lido em 02/01/2027 pelas páginas públicas (703 modelos: **180 grátis, mas só
 ## Ordem de estudo
 1. hot-slice (delivery é o nicho que mais aparece). 2. snoot. 3. rotunda.
 Comparado com o MotionSites (352 grátis): menos opção de comida, página inteira mais bem amarrada. Entra como **complemento**, não substitui.
+
+## Demo de delivery feita (02/01/2027)
+`sites/quentura/`: conceito próprio, nada do uberdesigner. Da prévia pública do hot-slice veio só a lista do que não repetir.
