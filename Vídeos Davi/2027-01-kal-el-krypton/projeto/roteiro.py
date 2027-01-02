@@ -19,7 +19,7 @@ P=[
 ('espaco', k(3),   1672,1698,(1.3,.9,1.2),[(0,860,560,1.0),(.45,830,600,1.18),(1,800,590,1.62)],'funde','noite'),
 ('escudo', k(4),   3029,3038,(1.2,.9,1.0),[(0,1035,660,1.9),(.5,1010,630,2.0),(1,915,570,2.1)],'clarao','rubro'),
 ('nuvem',  k(4.5), 2216,2226,(1.5,.9,1.3),[(0,1140,500,1.5),(1,1100,530,1.55)],'radial','prata'),
-('pes',    k(5),   1156,1167,(1.4,.8,1.5),[(0,1030,540,1.0),(1,1030,540,1.05)],'estouro','dourado'),
+('pes',    k(5),   1154,1158.5,(1.0,1.0,1.0),[(0,905,540,1.0),(1,905,540,1.0)],'estouro','dourado2'),
 ('agarra', k(6),   2440,2458,(1.6,.7,1.3),[(0,830,500,1.05),(.5,900,500,1.05),(1,930,500,1.12)],'escuro','aco'),
 ('terra',  k(7),   1732,1746,(1.5,.8,1.0),[(0,640,540,1.0),(1,740,550,1.0)],  'blocos','breu'),
 ('desce',  k(8),   2259,2275,(1.4,.8,1.3),[(0,1010,540,1.25),(1,1120,560,1.2)],'desce','prata2'),
@@ -46,7 +46,7 @@ def fonte(s,t):
     u=np.clip((t-s['t0'])/s['d'],0,1); return s['a']+(s['b']-s['a'])*float(np.interp(u,*s['lut']))
 def qf(s,t):                                # quadro da fonte quantizado: 1/8 no lento, 1/2 no rapido
     f=fonte(s,t)
-    if s['i']>=3 and s['n']!='nome': return round(f*64)/64      # refrao: passo liso, um quadro novo por quadro
+    if s['i']>=3 and s['n']!='nome': return round(f*(256 if s['n']=='pes' else 64))/(256 if s['n']=='pes' else 64)      # refrao: passo liso, um quadro novo por quadro
     v=abs(fonte(s,t+1/FPS)-fonte(s,t-1/FPS))/2; q=2 if v>.9 else 4 if v>.6 else 8
     return round(f*q)/q
 def qual(t):

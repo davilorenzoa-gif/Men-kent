@@ -22,6 +22,8 @@ def faz(j):
     x0,x1=faixa(S[i]); k=int(np.floor(f)); u=f-k
     def L(q):
         im=cv2.imread(f'{B}/fr/{q+1:04d}.jpg')[:,x0:x1]
+        if S[i]['n']=='pes':                    # os dois pes nao cabem no quadrado: estreita 13% em volta do centro
+            h,w=im.shape[:2]; c=905-x0; im=cv2.warpAffine(im,np.float32([[.87,0,c*.13],[0,1,0]]),(w,h),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REFLECT_101)
         return im if R==1 else cv2.resize(im,None,fx=R,fy=R,interpolation=cv2.INTER_AREA)
     a=L(k)
     if u>0:
