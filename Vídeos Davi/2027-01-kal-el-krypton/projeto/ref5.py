@@ -12,34 +12,25 @@ rubro=(.05,1.12,1.15,.55,1.05,(.016,-.004,.004),(.85,.95,1.10)),prata=(.10,.92,1
 dourado=(.06,.95,1.05,.55,.55,(-.01,0,.01),(.45,.90,1.14)),breu=(.06,1.25,1.15,.50,.45,(.014,.004,0),(1.12,1.0,.95)),breu2=(.02,.95,1.10,.50,.35,(.014,.004,0),(1.12,1.0,.95)),brasa2=(.03,.60,.85,.50,.95,(0,-.002,.006),(.70,.95,1.12)))
 m.COR.update(ACO)
 SEG2=[k(n)+.20 for n in(2,4,6,8,10,12)]
+# Uma troca = UM movimento que nao para no corte: (zoom, dx, dy, giro) da saida; a cena nova continua no MESMO sentido e freia
+MV={'vermelho':(.30,0,0,0),'desce':(.10,0,.20,0),'gira':(-.34,-.06,0,13),'chic':(0,0,0,0),'neg':(.24,0,0,5),'funde':(.46,.02,0,-7),'clarao':(.16,0,0,0),'radial':(.34,0,0,0),
+'estouro':(.80,.34,0,9),'escuro':(.42,0,0,-5),'blocos':(.20,0,0,0),'sinal':(.06,0,0,0)}
+DS,DE=.40,.62                                   # sai acelerando por 0,40 s; entra freando por 0,62 s
+OU=lambda y:float(np.clip(1-y/DS,0,1)**3.4); IN=lambda x:float(np.clip(1-x/DE,0,1)**4.2)
 def gesto(s,t):
-    x=t-s['t0']; y=s['t1']-t; E=S[s['i']-1]['sai']; Q=s['sai']; dx=dy=ro=0.; u=np.clip(x/s['d'],0,1); z=.10*u
-    if E=='vermelho': z+=.40*VI(x,.34)
-    elif E=='desce': dy-=.30*VI(x+.02,.26); z+=.16*VI(x,.30)
-    elif E=='gira': e=VI(x,.30); z+=.62*e; ro-=17*e; dx+=.10*e; dy+=.10*e
-    elif E=='chic': dx+=CHI(x)-1; z+=.30*VI(x+.06,.50)
-    elif E=='neg': ro-=7*VI(x,.5)
-    elif E=='funde': z+=.22*VI(x+.10,.40); ro-=7*VI(x+.10,.36)
-    elif E=='clarao': z+=.10*VI(x,.3)
-    elif E=='radial': z+=.34*VI(x+.06,.30)
-    elif E=='estouro': e=VI(x,.30); dx+=.62*e; z+=.50*e; ro+=9*e
-    elif E=='escuro': e=VI(x,.26); z+=.55*e; ro-=6*e; dx-=.08*e
-    elif E=='blocos': z+=.22*VI(x,.30)
-    if Q=='desce': dy+=.16*VO(y+.02,.22); z+=.05*VO(y,.24)
-    elif Q=='gira': e=VO(y,.24); ro-=11*e; z+=.26*e; dx-=.10*e
-    elif Q=='chic': dx+=CHI(-y)+.03*VO(y,.4); z+=.20*VO(y,.36)
-    elif Q=='neg': dy+=.10*VO(y,.2); z+=.18*VO(y,.25)
-    elif Q=='funde': e=VO(y-.03,.34); z+=.40*e; ro-=9*e; dx+=.04*e
-    elif Q=='clarao': z+=.10*VO(y,.2)
-    elif Q=='radial': z+=.20*VO(y-.03,.24)
-    elif Q=='estouro': e=VO(y,.34); z+=1.05*e; dx+=.42*e; ro+=12*e
-    elif Q=='escuro': z+=.42*VO(y,.24)
-    for q in SEG2:                              # o segundo bumbo da NOSSA musica: tranco curto
-        a=t-q
-        if -.04<a<.5 and s['t0']+.05<q<s['t1']-.10: v=float(sm((a+.03)/.045))*np.exp(-max(0,a)/.12); z+=.11*v; ro+=2.5*v*(1 if s['i']%2 else -1)
+    x=t-s['t0']; y=s['t1']-t; E=S[s['i']-1]['sai']; Q=s['sai']; u=np.clip(x/s['d'],0,1)
+    o,i=OU(y),IN(x); q,e=MV[Q],MV[E]; lim=lambda v,m:float(np.clip(v,-m,m)) 
+    z=.13+.05*u*(1 if Q!='gira' else -1)+q[0]*o-lim(e[0],.34)*.95*i
+    dx=q[1]*o-e[1]*1.1*i; dy=q[2]*o-e[2]*1.2*i; ro=q[3]*o-e[3]*1.1*i
+    if E=='chic': dx+=CHI(x)-1
+    if Q=='chic': dx+=CHI(-y)
+    for p in SEG2:                              # segundo bumbo: respiro liso, sem tranco
+        a=t-p
+        if -.10<a<.6 and s['t0']<p<s['t1']: z+=.030*float(sm((a+.10)/.12))*np.exp(-max(0,a)/.20)
     a=t-k(15.25)
-    if s['n']=='fim' and a>-.03: z+=.20*float(sm((a+.03)/.045))*np.exp(-max(0,a)/.16)
-    return dx,dy,ro,z+.45*abs(dx)*(Q!='chic' and E!='chic')
+    if s['n']=='fim' and a>-.08: z+=.10*float(sm((a+.08)/.10))*np.exp(-max(0,a)/.25)
+    if s['n']=='espaco': dy-=.058*(1-float(sm(u/.7)))   # rosto inteiro no quadro
+    return dx,dy,ro,z
 def radial(o,f,cx=.5,cy=.5,n=10,vert=1.):       # borrao de zoom
     if f<.01: return o
     for j in range(2):                          # dois passes = borrao liso
@@ -68,8 +59,7 @@ def cena(s,t):
     x=t-s['t0']; y=s['t1']-t; o=cor(plano(s,t),s['cor']); E=S[s['i']-1]['sai']
     if s['n'] in('voo','desce'): o=letra(o,s,t)
     if s['sai']=='escuro':                      # reflexo: a copia espelhada entra, fica o par, e a original sai; a cor vai junto
-        b=t-k(round((s['t0']+A-14.42)/.9165)+.5); p=float(sm((b+.20)/.34)); g=float(sm((b+.02)/.22))
-        if p>0: o=o*(1-p)+o[:,::-1]*p if p<1 else o[:,::-1]
+        b=t-k(round((s['t0']+A-14.42)/.9165)+.5); g=float(sm((b+.02)/.26))
         l=(o@LUM)[...,None]; l=np.clip((l/255-.10)*1.45,0,1.25)**1.05*255; o=o*(1-g)+l*g
     if s['cor'] in('fogo','fogo2'):             # a luz estoura depois do chicote e assenta
         e=L_([-.2,.05,.22,.40,.46,.55,.68,.95],[0,.05,.40,1.0,1.0,.55,.20,.05])(x); o=o*(1+.30*e)+f32([4,40,60])*e*.8*(.25+(o@LUM)[...,None]/255); o=brilho(o,.22+.45*e,160)
@@ -112,16 +102,13 @@ def quadro(n,t,s):
         a,b,z=(s,prox,-y) if Q=='chic' and y<.14 else (ant,s,x); tc=b['t0']; f=.20*np.exp(-(z/.11)**2); c=np.clip((CHI(z)*W-xx)/(.10*W)+.5,0,1)[...,None]
         o=esticah(cena(a,min(t,tc)) if z<0 else cena(a,tc),f*.5)*(1-c); nova=esticah(cena(b,max(t,tc)),f+.03); o=o+nova*c
         if z>0: o=esticah(o,.02)
-    elif E=='neg' and x<.083:                   # 2 quadros: metade de cima em negativo azul; 3 quadros: cena nova em cima, negativo branco embaixo
-        ln=yy-(_c*1.0-(xx-_c)*.02); B_=cena(s,t)
-        if x<.032: A_=cena(ant,ant['t1']-1e-3); neg=255-np.clip(A_,0,255); o=np.where((ln<0)[...,None],(neg@LUM)[...,None]*f32([1.0,.55,.50])+f32([95,10,10]),A_)
-        else: neg=255-np.clip(B_*.9,0,255); o=np.where((ln<0)[...,None],B_,neg*f32([1,.99,.97]))
-        o=o+np.exp(-(ln/(2.2*R))**2)[...,None]*120
+    elif E=='neg' and x<.05:                    # cena nova em cima, negativo claro embaixo
+        ln=yy-(_c-(xx-_c)*.02); B_=cena(s,t); o=np.where((ln<0)[...,None],B_,(255-np.clip(B_*.9,0,255))*f32([1,.99,.97]))
     elif Q=='funde' and y<.09 or E=='funde' and x<.09:
-        a,b,z=(s,prox,-y) if Q=='funde' and y<.09 else (ant,s,x); tc=b['t0']; c=float(sm((z+.09)/.17)); A_=radial(cena(a,min(t,tc-1e-3)),.16+.9*(z+.09)); B_=radial(cena(b,max(t,tc)),.45*(1-c)+.10); o=borra(A_*(1-c)+B_*c,15*(1-abs(z)/.14))
+        a,b,z=(s,prox,-y) if Q=='funde' and y<.09 else (ant,s,x); tc=b['t0']; c=float(sm((z+.09)/.17)); A_=radial(cena(a,min(t,tc)),.16+.9*(z+.09)); B_=radial(cena(b,max(t,tc)),.45*(1-c)+.10); o=borra(A_*(1-c)+B_*c,15*(1-abs(z)/.14))
         o=o+18*(1-abs(z)/.09)
     elif Q=='radial' and y<.08 or E=='radial' and x<.07:
-        a,b,z=(s,prox,-y) if Q=='radial' and y<.08 else (ant,s,x); tc=b['t0']; c=float(sm((z+.08)/.14)); o=radial(cena(a,min(t,tc-1e-3))*(1-c)+cena(b,max(t,tc))*c,.95*(1-abs(z)/.17),.5,.42,12,.55)
+        a,b,z=(s,prox,-y) if Q=='radial' and y<.08 else (ant,s,x); tc=b['t0']; c=float(sm((z+.08)/.14)); o=radial(cena(a,min(t,tc))*(1-c)+cena(b,max(t,tc))*c,.95*(1-abs(z)/.17),.5,.42,12,.55)
         o=o*(1+.15*(1-abs(z)/.09))+20*(1-abs(z)/.09)
     if o is None: o=cena(s,t)
     # ---- borroes e luz que sobram dos dois lados
@@ -130,7 +117,7 @@ def quadro(n,t,s):
     if E=='radial' and .07<=x<.17: o=radial(o,.55*(1-(x-.07)/.10),.5,.42,10,.35)
     if Q=='radial' and y>=.08:                  # o clarao: a cena abre do centro, estoura com riscos verticais e prisma
         e=float(np.exp(-max(0,x-.05)/.13)); l=np.clip((o@LUM-150)/90,0,1)[...,None]*o; v=cv2.blur(cv2.blur(f32(l),(1,int(260*R)|1)),(1,int(160*R)|1))
-        o=o*(.90+.85*e)+v*(.9*e+.12)+f32([26,20,16])*e; j=int(22*R*(.25+e)); o=np.dstack([np.roll(o[...,0],j,1),o[...,1],np.roll(o[...,2],-j,1)])
+        o=o*(.90+.85*e)+v*(.9*e+.12)+f32([26,20,16])*e; j=int(11*R*e); o=np.dstack([np.roll(o[...,0],j,1),o[...,1],np.roll(o[...,2],-j,1)])
         ra=.12+1.9*float(sm((x+.01)/.075)); o=o*np.clip((ra-np.hypot(rx,(ry+.12*_c)*1.25)/_c)/.45+.5,0,1)[...,None]
         o=radial(o,.35*float(np.clip(1-(y-.08)/.08,0,1)),.5,.42,10,.55)
     if Q=='clarao' and y<.18:                   # apaga em lente ate sumir
@@ -143,25 +130,25 @@ def quadro(n,t,s):
     if E=='escuro': o=borra(o,11*VI(x,.20)); o=o*(.55+.45*float(sm(x/.12)))
     if E=='gira' and x<.14: o=radial(o,.30*(1-x/.14)**1.5,.45,.3)
     if Q=='gira' and y<.10: o=radial(o,.16*(1-y/.10)**1.5)
-    if Q in('blocos','sinal'): o=linhas(o,x,n,y)
-    if E=='blocos': o=falha(o,x,n); o=radial(o,.25*(1-x/.3) if x<.3 else 0); o=o*(1+.45*np.exp(-x/.14))+70*np.exp(-x/.07)
-    if seg: o=arco(o,.55+.5*np.exp(-min(x,y)/.10))    # segunda volta: franja de arco-iris
-    if E=='vermelho':                           # branco puro, silhueta surge, cinza ate a cor voltar
+    if Q=='blocos' and y<.34:                   # um fio de luz atravessa a tela e abre no branco
+        p=1-y/.34; h=(.0015+.62*max(0,(p-.45)/.55)**3.0)*W; d=np.abs(yy-_c); fio=np.clip((h-d)/(3*R+h*.10)+.5,0,1)*np.clip((p*2.4*_c*1.1-np.abs(rx))/(80*R),0,1); hl=np.exp(-np.maximum(0,d-h)/((8+60*p)*R))*.5*min(1,p*2.5)*np.clip((p*2.4*_c*1.1-np.abs(rx))/(200*R),0,1)
+        fio=np.clip(fio+hl,0,1)[...,None]; o=o*(1-fio)+255*fio
+    if seg: o=arco(o,.55*np.exp(-min(x,y)/.11))    # segunda volta: franja de arco-iris
+    if E in('vermelho','blocos'):                           # branco puro, silhueta surge, cinza ate a cor voltar
         l=(o@LUM)[...,None]; g=float(sm((x-.17)/.12)); o=l*(1-g)+o*g; w=1-float(sm((x+.02)/.15)); o=radial(o,.30*(1-x/.3) if x<.3 else 0); o=o*(1+1.1*w)+(255-o*.35)*w**1.5
         h=L_([0,.05,.13,.20,.30,.36],[.145,.135,.10,.07,.03,-.03])(x); c0=70*(1-float(sm(x/.18)))
         if x<.36: o=barril(o,h,.045,(c0,)*3)
     # segundo bumbo e golpe dentro do plano: pulso de luz
     for q in SEG2:
-        if 0<=t-q<.4 and y>.10: e=np.exp(-(t-q)/.08); o=o*(1+.38*e); o=arco(o,.30*e)
+        if 0<=t-q<.4 and y>.10: e=float(sm((t-q+.01)/.03))*np.exp(-(t-q)/.14); o=o*(1+.14*e)
     if s['n']=='fim':
         a=t-k(15.25)
-        if 0<=a<.5: o=o*(1+1.1*np.exp(-a/.10)); o=arco(o,np.exp(-a/.12))
-        if abs(a-.008)<.018: o=(255-np.clip(o*1.1,0,255)@LUM)[...,None]*f32([1.0,.97,.95])
+        if 0<=a<.5: o=o*(1+.9*float(sm(a/.03))*np.exp(-a/.16))
     o=brilho(o,.22)
     if Q=='desce' and y<.13 or E=='desce' and x<.19: z=-y if Q=='desce' and y<.13 else x; h=L_([-.13,-.07,-.02,.05,.10,.15,.19],[-.02,.05,.135,.165,.12,.05,-.03])(z); o=lados(o,h,.035)
     for tc,inc in((k(2),1.5),(k(10),1.5)):
         if abs(t-tc)<.45: v=float(TAP(t-tc)); q=np.tan(np.deg2rad(inc)); h=(.16*v-.02*(1-v))*W; d=np.minimum(yy-h-q*rx,W-h+q*.6*rx-yy); o=o*np.clip(d/(7*R)+.5,0,1)[...,None]
     return fecho(o*VIN,n,1)
 def fecho(o,n,g):
-    l=(np.clip(o,0,255)@LUM)[...,None]/255; o=o+np.random.default_rng(n).normal(0,2.2,(W,W,1)).astype(f32)*(.4+l*(1-l)*2)*g
+    l=(np.clip(o,0,255)@LUM)[...,None]/255; o=o+np.random.default_rng(n).normal(0,.9,(W,W,1)).astype(f32)*(.4+l*(1-l)*2)*g
     o=np.where(o>225,225+30*(1-np.exp(-(o-225)/30)),o); return np.clip(o+.5,0,255).astype(np.uint8)

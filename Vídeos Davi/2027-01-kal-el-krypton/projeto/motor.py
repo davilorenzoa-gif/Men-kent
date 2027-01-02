@@ -268,7 +268,7 @@ def blocos(o,o2,t,tc):                         # quebra em blocos com barras cla
         o[y:y+h,X0:X1]=v
     k_=int(12*R*x)+1; o[...,0]=np.roll(o[...,0],k_,1); o[...,2]=np.roll(o[...,2],-k_,1); return o
 # tarja do Marcin, medida: so no chicote lateral; 1 3 5 8 10 12 14 15% ate o corte, 14 12 9 6 4 1 depois
-TAC=[(k(2),.15,1.7),(k(10),.15,1.7)]; TAP=PC([-.45,-.35,-.25,-.15,-.05,0,.06,.16,.26,.36,.45],[0,.10,.34,.66,.93,1,.97,.74,.36,.07,0])
+TAC=[]; TAP=PC([-.45,-.35,-.25,-.15,-.05,0,.06,.16,.26,.36,.45],[0,.10,.34,.66,.93,1,.97,.74,.36,.07,0])
 TAR=[(I0+.3,12.3,.085,-1.6,1.6)]                  # a da fala, que ele aprovou
 def _faixa(o,al,an,v,c):
     d1=yy-(al+an*(xx-_c)); d2=(W-al+an*(xx-_c)*.8)-yy; d=np.minimum(d1,d2); m=np.clip(d/(2.5*R)+.5,0,1); bo=np.exp(-(d/(3*R))**2)+.35*np.exp(-np.abs(d)/(12*R))
