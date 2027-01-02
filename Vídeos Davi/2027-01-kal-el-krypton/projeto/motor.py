@@ -32,6 +32,7 @@ VAI=lambda x:np.clip(x,0,1)**3.0; VEM=lambda x:np.clip(1-x,0,1)**4.0
 def cam(s,t):
     u=(t-s['t0'])/s['d']; cx,cy,z=s['pc'](np.clip(u,0,1)); roll=(2.2 if s['i']%2 else -2.2)*(1-2*np.clip(u,0,1))
     if s['n'] in('grua','fala','dor'): roll*=1.31
+    if s['n']=='pes': roll=0
     return cx,cy,z,roll
 # ---- metodo do Marcin (medido quadro a quadro): cada troca tem UM gesto; ele acelera ate o corte e a cena nova segue no MESMO sentido, freando
 # velocidade por quadro de 1/60 s. zoom em ln, deslocamento em telas, giro em graus

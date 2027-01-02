@@ -17,7 +17,10 @@ Base: a régua do Clark (`../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md
 | 14,4 a 29,1 s | 18 planos: olho, redemoinho, celeiro, raio, decolagem, mãe, nuvem, espaço, Terra, radar, queda, avião, porta, mão, cristal |
 | 29,1 a 30,7 s | preto, só o nome aceso |
 
-## v6 (02/01/2027, versão principal)
+## v7 (02/01/2027, versão principal)
+Só a cena dos pés (19,0 a 19,9 s), que o Davi achou "meio bugada". O corte quadrado mostrava o vão entre as pernas, a calça virava bloco preto e o trecho já tinha a ondulação do filme. Agora: quadros 1154 a 1158,5 (antes da ondulação), cena estreitada em 13% para caber os dois pés, câmera sem inclinação, sombras abertas. O resto é igual à v6. Final em 1080.
+
+## v6 (02/01/2027)
 "Esse é o caminho, mas não achei clean, achei que tem algo travando a edição". Mesma ordem de trocas da v5, com a causa medida e corrigida:
 - **câmera que invertia o sentido no corte:** 24 inversões em 16 trocas viraram 0 (`camera.py`). Tabela `MV` no `ref5.py`: a saída acelera por 0,40 s e a entrada freia por 0,62 s no mesmo sentido;
 - **passo irregular da câmera lenta:** a fonte era arredondada a 1/2, 1/4 ou 1/8 de quadro (tremor de 10 a 36%, 9% de quadros repetidos no raio). No refrão agora é 1/64 (tremor de 1 a 4%, zero repetidos; `trava.py`);
