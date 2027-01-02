@@ -17,7 +17,14 @@ Base: a régua do Clark (`../2027-01-clark-igual-a-referencia/MODELO-DE-GOSTO.md
 | 14,4 a 29,1 s | 18 planos: olho, redemoinho, celeiro, raio, decolagem, mãe, nuvem, espaço, Terra, radar, queda, avião, porta, mão, cristal |
 | 29,1 a 30,7 s | preto, só o nome aceso |
 
-## v5 (02/01/2027, versão principal)
+## v6 (02/01/2027, versão principal)
+"Esse é o caminho, mas não achei clean, achei que tem algo travando a edição". Mesma ordem de trocas da v5, com a causa medida e corrigida:
+- **câmera que invertia o sentido no corte:** 24 inversões em 16 trocas viraram 0 (`camera.py`). Tabela `MV` no `ref5.py`: a saída acelera por 0,40 s e a entrada freia por 0,62 s no mesmo sentido;
+- **passo irregular da câmera lenta:** a fonte era arredondada a 1/2, 1/4 ou 1/8 de quadro (tremor de 10 a 36%, 9% de quadros repetidos no raio). No refrão agora é 1/64 (tremor de 1 a 4%, zero repetidos; `trava.py`);
+- **planos que pegavam outro corte do filme** (pés, nuvem, Terra): trechos encurtados. O raio, com 7 quadros de fonte, deu lugar ao redemoinho;
+- **sujeira fora:** tranco do segundo bumbo, blocos e linhas de falha (no lugar, um fio de luz que abre no branco), piscada em negativo, reflexo, arco-íris fixo (só perto do corte) e quase todo o grão.
+
+## v5 (02/01/2027)
 O Davi achou a v4 "melhorzinho... tá faltando algo... não tá muito envolvente" e deu o caminho: "pega um vídeo ali, escolhe um com as batidas, vê as transições, as batidas e faz igual". Referência única: **@marcin_future 7720005168363883796, 36,2 a 48,3 s**. Cada plano dele dura 0,75 s e cada um nosso 0,9165 s: as trocas correm na velocidade real dele e só o miolo calmo do plano estica. São 8 trocas que rodam 2 vezes; na 2ª, cenas novas e franja de arco-íris. Até 14,38 s idêntico à v4.
 
 | Batida (1ª / 2ª volta) | Troca copiada | Cena nossa |
